@@ -31,7 +31,7 @@ declare module 'express' {
  *
  * If verification fails, continue handling the request without the req.user having been set.
  */
-export function verifyAndContinue(
+function verifyAndContinue(
   req: Request,
   res: Response,
   next: NextFunction
@@ -56,4 +56,7 @@ export function verifyAndContinue(
   );
 }
 
+export const authMiddleware = {
+  verifyAndContinue,
+};
 
