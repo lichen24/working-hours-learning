@@ -29,7 +29,8 @@ model User {
   assesser         PeerAssessment[]        @relation("assesser")
   assessed         PeerAssessment[]        @relation("assessed")
   selfAssessments  SelfAssessment[]
-
+  projectWeeks     ProjectWeek[]
+  playBookEntrys   PlayBookEntry[] 
   @@map("users")
 }
 
@@ -171,6 +172,7 @@ model Project {
   openPositionsOnProject OpenPositionsOnProject[]
   peerAssessments        PeerAssessment[]
   selfAssessments        SelfAssessment[]
+  projectWeeks           ProjectWeek[]
 
   @@map("projects")
 }
@@ -215,7 +217,8 @@ model Course {
   applicationsOnProject ApplicationsOnProject[]
   peerAssessments       PeerAssessment[]
   selfAssessments       SelfAssessment[]
-
+  projectWeeks          ProjectWeek[]
+  playBookEntrys        PlayBookEntry[]
   @@map("courses")
 }
 
@@ -307,4 +310,64 @@ model SelfAssessment {
   freeWord           String                  
 
   @@map("self_assessments")
+}
+
+
+model ProjectWeek {
+  student       User          @relation(fields: [userId], references: [id])
+  userId        String
+  course        Course        @relation(fields: [courseId], references: [id])
+  courseId      String
+  project       Project       @relation(fields: [projectId], references: [id])
+  projectId     String
+  isIntern      Boolean
+  week          Int
+  createdAt     DateTime      @default(now())
+  updatedAt     DateTime      @updatedAt
+  adminsComment String?
+  accepted      Boolean       @default(false)
+  sent          Boolean       @default(false)
+  projectWorks  ProjectWork[]
+
+  @@id([courseId, userId, projectId])
+  @@map("project_weeks")
+}
+
+model ProjectWork {
+  id              String      @id
+  projectWeeks    ProjectWeek @relation(fields: [courseId, userId, projectId], references: [courseId, userId, projectId])
+  weekId          String
+  courseId        String
+  projectId       String
+  userId          String
+  date            DateTime    @default(now())
+  remoteWork      Boolean
+  workDescription String?
+  startTime       DateTime    @default(now())
+  endTime         DateTime    @updatedAt
+  sent            Boolean     @default(false)
+  accepted        Boolean     @default(false)
+  adminsComment   String?
+
+  @@map("project_works")
+}
+
+enum Semester {
+  SPRING
+  SUMMER
+  AUTUMN
+}
+
+model PlayBookEntry {
+  id        String   @id
+  semester  Semester
+  isIntern  Boolean
+  accepted  Boolean  @default(false)
+  course    Course   @relation(fields: [courseId], references: [id])
+  courseId  String
+  student   User     @relation(fields: [studentId], references: [id])
+  studentId String
+  createdAt DateTime @default(now())
+
+  @@map("playbook_entries")
 }
