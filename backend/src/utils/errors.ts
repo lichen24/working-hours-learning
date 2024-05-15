@@ -39,14 +39,22 @@ export class InvalidTokenError extends RequestError {
 export class NotAuthorizedAsAdminError extends RequestError {
   /** Error with the message "You are not authorized as an admin" */
   constructor() {
-    super("NotAuthorizedAsAdminError", "You are not authorized as an admin", 403);
+    super(
+      "NotAuthorizedAsAdminError",
+      "You are not authorized as an admin",
+      403
+    );
   }
 }
 
 export class NotAuthorizedToEditError extends RequestError {
   /** Error with the message "Only admins can edit other users' data" */
   constructor() {
-    super("NotAuthorizedToEditError", "Only admins can edit other users' data", 403);
+    super(
+      "NotAuthorizedToEditError",
+      "Only admins can edit other users' data",
+      403
+    );
   }
 }
 
@@ -54,6 +62,13 @@ export class NotFoundError extends RequestError {
   /** Error with the message "{resourceName} not found" */
   constructor(resourceName: string) {
     super("NotFoundError", `${resourceName} not found`, 404);
+  }
+}
+
+export class BadRequestError extends RequestError {
+  /** Error with the message "Unknown endpoint" */
+  constructor(message?: string) {
+    super("BadRequestError", message ?? "Bad Request", 400);
   }
 }
 
