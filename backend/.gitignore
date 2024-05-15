@@ -30,3 +30,5 @@ yarn-error.log*
 
 # production
 /dist
+certs/JWT_RS256.key.pub
+certs/JWT_RS256.key
