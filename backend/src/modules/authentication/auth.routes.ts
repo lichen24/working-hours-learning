@@ -2,12 +2,10 @@ import express from "express";
 import { authController } from "./auth.controller";
 import { authMiddleware } from "../../middleware/auth";
 
-const router = express.Router();
+export const authRouter = express.Router();
 
-router.get(
+authRouter.get(
   "/heartbeat",
   authMiddleware.verifyAndContinue,
   authController.heartbeatRoute
 );
-
-export default router;

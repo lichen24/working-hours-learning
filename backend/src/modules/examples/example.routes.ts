@@ -3,15 +3,13 @@ import { exampleController } from "./example.controller";
 import validator from "../../middleware/validator";
 import { exampleIdSchema } from "./example.validation";
 
-const router = express.Router();
+export const exampleRouter = express.Router();
 
 // GET /examples
-router.get("/", (req, res) => {
+exampleRouter.get("/", (req, res) => {
   res.send("Hello from examples route!");
 });
 
 
-router.get("/", exampleController.listExamplesRoute)
-router.get("/:id", validator(exampleIdSchema), exampleController.listOneExampleRoute)
-
-export default router;
+exampleRouter.get("/", exampleController.listExamplesRoute)
+exampleRouter.get("/:id", validator(exampleIdSchema), exampleController.listOneExampleRoute)
