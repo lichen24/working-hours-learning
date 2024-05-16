@@ -45,6 +45,6 @@ const get = async (unique: Prisma.ProjectWeekWhereUniqueInput) =>  {
 const projectWeekService = {
     create,
     get
-}
+};
 
-export default projectWeekService
+export default projectWeekService;

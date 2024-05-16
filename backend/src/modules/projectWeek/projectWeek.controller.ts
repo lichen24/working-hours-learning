@@ -1,10 +1,21 @@
-import { FastifyReply, FastifyRequest } from "fastify";
-import { createProjectWeek } from "./projectWeek.service";
-import { findUserById } from "../../utils/user";
-import { validator } from "./projectWeek.validator";
-import { z } from "zod";
-import { Prisma } from "@prisma/client";
+import { NextFunction, Request, Response } from "express";
+import projectWeekService from "./projectWeek.service"
+import {z} from "zod"
+import {createProjectWeek} from "./projectWeek.validator";
 
+const createNewProjectWeek = async ( req: Request, res: Response) => {
+  const body = req.body as z.infer<typeof createProjectWeek>;
+  
+  await projectWeekService.create(body);
+  res.status(201);
+
+}
+
+export const projectWeekController = {
+  createNewProjectWeek
+}
+
+/*
 export async function POST(req: FastifyRequest, reply: FastifyReply) {
   const body = req.body as z.infer<typeof validator.post.body>;
   const userId = BigInt(req.auth!.userId);
@@ -40,3 +51,4 @@ export async function POST(req: FastifyRequest, reply: FastifyReply) {
 
   }
 }
+*/
