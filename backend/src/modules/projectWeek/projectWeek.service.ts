@@ -1,10 +1,10 @@
 import client from "../../db/prisma";
-import {createProjectWeek} from "./projectWeek.validator";
+import {updateProjectWeek,createProjectWeek, projectWeekValidator} from "./projectWeek.validator";
 import { z } from "zod";
 import { Prisma } from "@prisma/client";
 
 const create = async (
-    input: z.infer<typeof createProjectWeek>
+    input: z.infer<typeof projectWeekValidator.updateProjectWeek>
 ) => {
     return await client.projectWeek.create({
         data: {
