@@ -28,3 +28,31 @@ File-based routing requires that you follow a few simple file naming conventions
     - When using directories to organize your routes, the route suffix can be used to create a route file at the directory's path. For example, blog.post.route.tsx or blog/post/route.tsx can be used at the route file for the /blog/post route.
 - .lazy.tsx File Type
     - The lazy suffix can be used to code-split components for a route. For example, blog.post.lazy.tsx will be used as the component for the blog.post route.
+
+# Example
+
+Directory Routes
+Directory routes are routes that are nested within a directory, which can be useful for organizing routes into logical groups and also cutting down on the filename length for routes that get deeply nested:
+
+| Filename     | Route Path       |
+|--------------|------------------|
+| __root.tsx   |                  |
+| index.tsx    | / (exact)        |
+| about.tsx    | /about           |
+| posts.tsx    | /posts           |
+| posts (dir)  |                  |
+| - index.tsx  | /posts (exact)   |
+| - $postId.tsx| /posts/$postId   |
+| posts_ (dir) |                  |
+| - $postId (dir) |               |
+| - - edit.tsx | /posts/$postId/edit |
+| settings.tsx | /settings        |
+| settings (dir) |                |
+| - profile.tsx| /settings/profile|
+| - notifications.tsx | /settings/notifications |
+| _layout.tsx  |                  |
+| _layout (dir)|                  |
+| - layout-a.tsx | /layout-a      |
+| - layout-b.tsx | /layout-b      |
+| files (dir)  |                  |
+| - $.tsx      | /files/$         |
