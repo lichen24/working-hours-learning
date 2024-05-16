@@ -279,7 +279,7 @@ model PeerAssessment {
   positiveText     String
   negativeText     String
   workAgainGrade   Int
-  freeWord         String
+  freeWord         String?
 
   @@map("peer_assessments")
 }
@@ -307,7 +307,7 @@ model SelfAssessment {
   presenceGrade      Int
   overallGrade       Int
   overallText        String
-  freeWord           String                  
+  freeWord           String?                  
 
   @@map("self_assessments")
 }
