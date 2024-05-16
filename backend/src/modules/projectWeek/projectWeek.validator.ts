@@ -15,5 +15,4 @@ export const createProjectWeek = z.object({
   courseId,
   userId,
   projectId
-  
 });
