@@ -3,7 +3,7 @@ import { RequestError } from "../../utils/errors";
 import userService from "../users/user.service";
 import bcrypt from "bcrypt";
 import jwt from "jsonwebtoken";
-import { JWT_PRIVATE_KEY } from "../../utils/jwt";
+import { JWT_EXPIRE_IN, JWT_PRIVATE_KEY } from "../../utils/jwt";
 
 interface JWTPayload {
   userId: string
@@ -33,7 +33,7 @@ const login = async (email: string, password: string) => {
 
 const createAccessToken = (payload: JWTPayload) => {
   return jwt.sign(payload, JWT_PRIVATE_KEY, {
-    expiresIn: "2h",
+    expiresIn: JWT_EXPIRE_IN,
   });
 };
 
