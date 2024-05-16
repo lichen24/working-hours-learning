@@ -89,7 +89,11 @@ This is the frontend for the Project Gate 2.0 project.
     - Global components that can be used in multiple pages.
     - Includes navbar and footer.
   - pages (folder)
+
     - Every page (route in navbar) has its own folder here. Inside that folder is a pageName.tsx file and a components folder. You should slice the code into smaller components for more readable code.
+
+  - routes
+    - see docs/routing.md for more info
   - theme (folder)
     - This is our custom ChakraUI theme. We will style the Button, for example, in here.
   - services (folder)

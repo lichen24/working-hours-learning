@@ -1,4 +1,4 @@
-import { Link, Outlet } from "@tanstack/react-router"
+import { Link } from "@tanstack/react-router"
 import { TanStackRouterDevtools } from "@tanstack/router-devtools"
 import {
   Button,
@@ -29,7 +29,6 @@ import {
   faBars,
   faUser,
 } from "@fortawesome/free-solid-svg-icons"
-import Footer from "./Footer"
 
 // TODO
 import logo from "../assets/projectGateFullLogo.svg"
@@ -185,10 +184,6 @@ const Navbar = () => {
           </Flex>
         </Flex>
       </Box>
-
-      {/* This shows the content of the page - see Tanstack router documentation */}
-      <Outlet />
-      <Footer />
     </>
   )
 }
