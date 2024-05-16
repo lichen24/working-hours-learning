@@ -3,29 +3,6 @@ import {createProjectWeek} from "./projectWeek.validator";
 import { z } from "zod";
 import { Prisma } from "@prisma/client";
 
-/*
-export async function createProjectWeek(
-    isIntern: boolean,
-    week: number,
-    adminsComment: string,
-    courseId: bigint,
-    userId: bigint,
-    projectId: bigint
-
-) {
-
-    await client.projectWeek.create({
-        data: {
-            isIntern,
-            week,
-            adminsComment: "add comment",
-            courseId,
-            userId,
-            projectId
-        },
-    });
-}
-*/
 const create = async (
     input: z.infer<typeof createProjectWeek>
 ) => {
