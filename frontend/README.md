@@ -81,6 +81,10 @@ This is the frontend for the Project Gate 2.0 project.
 
 - src
 
+  - assets
+
+    - all of the images and fonts
+
   - components (folder)
     - Global components that can be used in multiple pages.
     - Includes navbar and footer.
@@ -93,7 +97,7 @@ This is the frontend for the Project Gate 2.0 project.
     - All API calls should be done here. Also, the use of dummyData should be moved here at some point.
 
   - main.tsx
-  - Router.tsx
   - index.css (should be avoided to be used)
+  - routeTree.gen.ts
 
 ## Please make sure this file is up-to-date :)
