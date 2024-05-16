@@ -1,29 +1,7 @@
-import fs from "node:fs";
-import path from "node:path";
+
 import jwt from "jsonwebtoken";
 import { NextFunction, Request, Response } from "express";
-
-// Constants
-export const JWT_ALG = "RS256";
-export const JWT_ISSUER = "project-gate-2.0";
-export const JWT_EXPIRE_IN = "1d";
-
-export const JWT_PRIVATE_KEY = fs.readFileSync(
-  path.join(process.cwd(), "certs", "JWT_RS256.key")
-);
-export const JWT_PUBLIC_KEY = fs.readFileSync(
-  path.join(process.cwd(), "certs", "JWT_RS256.key.pub")
-);
-
-export interface JWTPayload {
-  userId: string;
-}
-
-declare module 'express' {
-  interface Request {
-    user?: JWTPayload;
-  }
-}
+import { JWTPayload, JWT_ALG, JWT_ISSUER, JWT_PUBLIC_KEY } from "../utils/jwt";
 
 /**
  * Verifies the access token and, if the token is valid, adds the authenticated
