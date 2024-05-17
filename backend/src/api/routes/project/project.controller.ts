@@ -167,7 +167,9 @@ reply.code(204);
 }
 
 export async function PATCH(req: FastifyRequest, reply: FastifyReply) {
+// TODO: Implement PATCH functionality
 }
 
 export async function DELETE(req: FastifyRequest, reply: FastifyReply) {
+// TODO: Implement DELETE functionality
 }

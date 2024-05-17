@@ -30,6 +30,8 @@ app.setValidatorCompiler(validatorCompiler);
 app.setSerializerCompiler(serializerCompiler);
 
 // Define routes
+
+// POST route for creating a new project
 app.route({
   method: "POST",
   url: "/",
@@ -39,6 +41,7 @@ app.route({
   handler: POST,
 });
 
+// DELETE route for deleting a project
 app.route({
   method: "DELETE",
   url: "/",
@@ -46,6 +49,7 @@ app.route({
   handler: DELETE,
 });
 
+// GET route for retrieving all projects
 app.route({
   method: "GET",
   url: "/",
@@ -53,6 +57,7 @@ app.route({
   handler: GET,
 });
 
+// GET route for retrieving a project by its ID
 app.route({
   method: "GET",
   url: "/:id",

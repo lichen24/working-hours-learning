@@ -16,6 +16,6 @@ async function plugin(app: FastifyInstance, opts: any) {
 
 // Export the plugin function and the PREFIX_ROUTE constant
 export default {
-  plugin,
-  PREFIX_ROUTE,
+  plugin, // The plugin function that registers the track routes
+  PREFIX_ROUTE, // The prefix route for all track routes
 };

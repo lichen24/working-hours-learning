@@ -16,6 +16,6 @@ async function plugin(app: FastifyInstance, opts: any) {
 
 // Export the plugin function and the prefix route
 export default {
-  plugin,
-  PREFIX_ROUTE,
+  plugin, // Export the plugin function
+  PREFIX_ROUTE, // Export the prefix route
 };

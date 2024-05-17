@@ -22,9 +22,9 @@ export async function GET(req: FastifyRequest, reply: FastifyReply) {
     // Return the appropriate tracks based on the trackTypes parameter
     switch (trackTypes) {
       case "competence":
-        return competenceTracks;
+        return competenceTracks; // Return competence tracks if trackTypes is "competence"
       case "study":
-        return studyTracks;
+        return studyTracks; // Return study tracks if trackTypes is "study"
       default:
         // If trackTypes is "all" or an invalid value, return both study and competence tracks
         return {
@@ -41,12 +41,15 @@ export async function GET(req: FastifyRequest, reply: FastifyReply) {
 
 // Handler for POST request
 export async function POST(req: FastifyRequest, reply: FastifyReply) {
+  // Add your code here for handling POST requests
 }
 
 // Handler for PATCH request
 export async function PATCH(req: FastifyRequest, reply: FastifyReply) {
+  // Add your code here for handling PATCH requests
 }
 
 // Handler for DELETE request
 export async function DELETE(req: FastifyRequest, reply: FastifyReply) {
+  // Add your code here for handling DELETE requests
 }
