@@ -17,6 +17,7 @@ import { Route as rootRoute } from './routes/__root'
 // Create Virtual Routes
 
 const WorkingHoursLazyImport = createFileRoute('/workingHours')()
+const TestLazyImport = createFileRoute('/test')()
 const StaffLazyImport = createFileRoute('/staff')()
 const ProjectsLazyImport = createFileRoute('/projects')()
 const ProfileLazyImport = createFileRoute('/profile')()
@@ -30,6 +31,11 @@ const WorkingHoursLazyRoute = WorkingHoursLazyImport.update({
   path: '/workingHours',
   getParentRoute: () => rootRoute,
 } as any).lazy(() => import('./routes/workingHours.lazy').then((d) => d.Route))
+
+const TestLazyRoute = TestLazyImport.update({
+  path: '/test',
+  getParentRoute: () => rootRoute,
+} as any).lazy(() => import('./routes/test.lazy').then((d) => d.Route))
 
 const StaffLazyRoute = StaffLazyImport.update({
   path: '/staff',
@@ -107,6 +113,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof StaffLazyImport
       parentRoute: typeof rootRoute
     }
+    '/test': {
+      id: '/test'
+      path: '/test'
+      fullPath: '/test'
+      preLoaderRoute: typeof TestLazyImport
+      parentRoute: typeof rootRoute
+    }
     '/workingHours': {
       id: '/workingHours'
       path: '/workingHours'
@@ -126,6 +139,7 @@ export const routeTree = rootRoute.addChildren({
   ProfileLazyRoute,
   ProjectsLazyRoute,
   StaffLazyRoute,
+  TestLazyRoute,
   WorkingHoursLazyRoute,
 })
 

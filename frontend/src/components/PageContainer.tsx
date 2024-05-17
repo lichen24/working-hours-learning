@@ -19,7 +19,7 @@ const PageContainer: React.FC<PageContainerProps> = ({ children }) => {
       width="100%"
       maxWidth="1520px"
       minH="70vh"
-      paddingTop="100"
+      paddingTop="10"
       paddingBottom="10"
       margin={isLargerThanBreakpointWidth ? "0 auto" : "0"}
     >

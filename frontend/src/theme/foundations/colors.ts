@@ -36,6 +36,17 @@ const colors = {
     800: "#BB0000",
     900: "#830000",
   },
-};
+  firma: {
+    main: "#6473FF",
+    external: "#DE9E21",
+    internal: "#6473FF",
+    ongoing: "#2F953F",
+    red: "#FD4646",
+    footer: "#0A0D26",
+    current: "#2DAC41",
+    former: "#FD4646",
+    shade: "#8385A4",
+  },
+}
 
-export default colors;
+export default colors

@@ -1,9 +1,9 @@
-import { modalAnatomy as parts } from "@chakra-ui/anatomy";
-import { defineStyle } from "@chakra-ui/react";
-import { createMultiStyleConfigHelpers } from "@chakra-ui/styled-system";
+import { modalAnatomy as parts } from "@chakra-ui/anatomy"
+import { defineStyle } from "@chakra-ui/react"
+import { createMultiStyleConfigHelpers } from "@chakra-ui/styled-system"
 
 const { definePartsStyle, defineMultiStyleConfig } =
-  createMultiStyleConfigHelpers(parts.keys);
+  createMultiStyleConfigHelpers(parts.keys)
 
 const baseStyle = definePartsStyle({
   header: {
@@ -45,34 +45,34 @@ const baseStyle = definePartsStyle({
   footer: {
     padding: "5",
   },
-});
+})
 
 const largeDialog = defineStyle({
   borderRadius: { base: "custom.large", lg: "custom.larger" },
-});
+})
 
 const largeCloseButton = defineStyle({
   top: { base: "5", lg: "10" },
   right: { base: "5", lg: "10" },
   width: { base: "8", lg: "10" },
   height: { base: "8", lg: "10" },
-});
+})
 
 const largeHeader = defineStyle({
   padding: { base: "5", lg: "10" },
   paddingBottom: { base: "5", lg: "7" },
   fontSize: { base: "2xl", lg: "3xl" },
-});
+})
 
 const largeBody = defineStyle({
   paddingLeft: { base: "5", lg: "10" },
   paddingRight: { base: "5", lg: "10" },
-});
+})
 
 const largeFooter = defineStyle({
   padding: { base: "5", lg: "10" },
   paddingTop: { base: "5", lg: "7" },
-});
+})
 
 const defaultLargeConfig = {
   header: largeHeader,
@@ -80,7 +80,7 @@ const defaultLargeConfig = {
   closeButton: largeCloseButton,
   body: largeBody,
   footer: largeFooter,
-};
+}
 
 const sizes = {
   "4xl": defineMultiStyleConfig({
@@ -106,7 +106,7 @@ const sizes = {
       maxWidth: { base: "100%", sm: "100%" },
     },
   }),
-};
+}
 
 export default defineMultiStyleConfig({
   baseStyle,
@@ -114,4 +114,4 @@ export default defineMultiStyleConfig({
   defaultProps: {
     isCentered: true,
   },
-});
+})
