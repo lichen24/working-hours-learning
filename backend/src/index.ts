@@ -6,6 +6,8 @@ import { userController } from "./modules/users/user.controller";
 import { userRouter } from "./modules/users/user.routes";
 import { exampleRouter } from "./modules/examples/example.routes";
 import { authRouter } from "./modules/authentication/auth.routes";
+import { projectWeekRouter } from "./modules/projectWeek/projectWeek.routes";
+import { projectWorkRouter } from "./modules/projectWeek/projectWork/projectWork.routes";
 
 dotenv.config();
 const app = express();
@@ -25,6 +27,9 @@ apiRouter.use(exampleRouter)
 
 apiRouter.use(authRouter)
 apiRouter.use(userRouter)
+
+apiRouter.use(projectWeekRouter)
+apiRouter.use(projectWorkRouter)
 //
 
 app.use("/api/v1", apiRouter);
