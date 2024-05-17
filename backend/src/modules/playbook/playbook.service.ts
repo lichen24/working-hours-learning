@@ -1,12 +1,18 @@
 import client from "../../db/prisma";
-import { createPlaybook } from "./playbook.validator";
+import { createPlaybook, getSemesterFromMonth } from "./playbook.validator";
 import { z } from "zod";
 
 const create = async (input: z.infer<typeof createPlaybook>) => {
+  const currentMonth = new Date().getMonth() + 1;
+
+  const semester = getSemesterFromMonth(currentMonth);
+  const dataWithSemester = {
+    ...input,
+    semester,
+  };
+
   const newEntry = await client.playBookEntry.create({
-    data: {
-      ...input,
-    },
+    data: dataWithSemester,
   });
   return newEntry;
 };

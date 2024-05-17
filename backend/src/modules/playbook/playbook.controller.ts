@@ -3,16 +3,13 @@ import { z } from "zod";
 import playbookService from "./playbook.service";
 import { createPlaybook } from "./playbook.validator";
 
-const createNewPlaybookEntry = async (
-  req: Request,
-  res: Response,
-  next: NextFunction
-) => {
+const createNewPlaybookEntry = async (req: Request, res: Response) => {
   try {
     const body = req.body as z.infer<typeof createPlaybook>;
+    const validatedBody = createPlaybook.parse(body);
 
     if (body.accepted) {
-      await playbookService.create(body);
+      await playbookService.create(validatedBody);
       res.status(201).json({ message: "Playbook entry created successfully" });
     } else {
       return res
