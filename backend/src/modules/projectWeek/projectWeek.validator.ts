@@ -1,7 +1,7 @@
-import { boolean, z } from "zod";
+import { z } from "zod";
 
 const isIntern = z.coerce.boolean();
-const week = z.coerce.number(); //this returns nan does not regonice number
+const week = z.coerce.number().positive();
 const adminsComment = z.coerce.string();
 const courseId = z.coerce.string();
 const userId = z.coerce.string();
@@ -15,7 +15,8 @@ export const createProjectWeek = z.object({
   courseId,
   userId,
   projectId,
-  weekId
+  weekId,
+  week,
 });
 
 export const updateProjectWeek = z.object({

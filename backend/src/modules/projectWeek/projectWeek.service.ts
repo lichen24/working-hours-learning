@@ -9,8 +9,7 @@ const create = async (
     const week = 1 //specifying week int here cant fiugre how to get work in validator sees int as nan 
     return await client.projectWeek.create({
         data: {
-            ...input,
-            week
+            ...input
         },
     });
 };
