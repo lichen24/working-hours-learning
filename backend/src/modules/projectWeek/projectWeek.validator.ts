@@ -6,6 +6,7 @@ const adminsComment = z.coerce.string();
 const courseId = z.coerce.string();
 const userId = z.coerce.string();
 const projectId = z.coerce.string();
+const weekId = z.coerce.string();
 
 
 export const createProjectWeek = z.object({
@@ -13,7 +14,8 @@ export const createProjectWeek = z.object({
   adminsComment,
   courseId,
   userId,
-  projectId
+  projectId,
+  weekId
 });
 
 export const updateProjectWeek = z.object({
@@ -22,7 +24,8 @@ export const updateProjectWeek = z.object({
       adminsComment,
       courseId,
       userId,
-      projectId
+      projectId,
+      weekId
     })
 })
 
