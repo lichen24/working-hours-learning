@@ -4,11 +4,13 @@ import { z } from "zod";
 import { Prisma } from "@prisma/client";
 
 const create = async (
-    input: z.infer<typeof projectWeekValidator.updateProjectWeek>
+    input: z.infer<typeof projectWeekValidator.createProjectWeek>
 ) => {
+    const week = 2
     return await client.projectWeek.create({
         data: {
-            ...input
+            ...input,
+            week
         },
     });
 };
