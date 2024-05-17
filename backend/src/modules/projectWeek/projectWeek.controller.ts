@@ -8,7 +8,7 @@ import { StatusCodes } from "http-status-codes";
 const createNewProjectWeek = async ( req: Request, res: Response) => {
   const body = req.body as z.infer<typeof createProjectWeek>;
   await projectWeekService.create(body);
-  res.status(201);
+  res.status(201).send("Created");
 
 }
 
