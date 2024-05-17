@@ -7,7 +7,6 @@ import bcrypt from "bcrypt";
 const create = async (
   input: z.infer<typeof userValidation.createUserValidation>
 ) => {
-  
   const hash = await bcrypt.hash(input.password, 10);
   return await client.user.create({
     data: {

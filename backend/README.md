@@ -40,7 +40,7 @@ $ npm run prettier # Run prettier formatting
 
 ### Technical Details
 
-This project uses **RS256 Json Web Tokens** for user authtentication. 
-For database operations [Prisma](https://www.prisma.io/) along with **MariaDb/MySQL** is used. 
-Unit tests are run with [Jest](https://jestjs.io/). RESTful API is made with [Fastify](https://fastify.dev/). 
-The API uses [Zod](https://zod.dev/) for validation and typings for a nicer developer experience. 
+This project uses **RS256 Json Web Tokens** for user authtentication.
+For database operations [Prisma](https://www.prisma.io/) along with **MariaDb/MySQL** is used.
+Unit tests are run with [Jest](https://jestjs.io/). RESTful API is made with [Fastify](https://fastify.dev/).
+The API uses [Zod](https://zod.dev/) for validation and typings for a nicer developer experience.

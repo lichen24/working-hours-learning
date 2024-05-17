@@ -2,7 +2,6 @@ import express from "express";
 import cors from "cors";
 import cookieParser from "cookie-parser";
 import dotenv from "dotenv";
-import { userController } from "./modules/users/user.controller";
 import { userRouter } from "./modules/users/user.routes";
 import { exampleRouter } from "./modules/examples/example.routes";
 import { authRouter } from "./modules/authentication/auth.routes";
@@ -24,19 +23,19 @@ app.use(express.json());
 const apiRouter = express.Router();
 
 // Routes go here
-apiRouter.use(exampleRouter)
+apiRouter.use(exampleRouter);
 
-apiRouter.use(authRouter)
-apiRouter.use(userRouter)
+apiRouter.use(authRouter);
+apiRouter.use(userRouter);
 
-apiRouter.use(projectWeekRouter)
-apiRouter.use(projectWorkRouter)
-apiRouter.use(playbookRouter)
+apiRouter.use(projectWeekRouter);
+apiRouter.use(projectWorkRouter);
+apiRouter.use(playbookRouter);
 //
 
 app.use("/api/v1", apiRouter);
 
-const PORT = 3001
+const PORT = 3001;
 app.listen(PORT, () => {
   console.log(`Server running on port ${PORT}`);
 });

@@ -40,13 +40,10 @@ export async function GET(req: FastifyRequest, reply: FastifyReply) {
 }
 
 // Handler for POST request
-export async function POST(req: FastifyRequest, reply: FastifyReply) {
-}
+export async function POST(req: FastifyRequest, reply: FastifyReply) {}
 
 // Handler for PATCH request
-export async function PATCH(req: FastifyRequest, reply: FastifyReply) {
-}
+export async function PATCH(req: FastifyRequest, reply: FastifyReply) {}
 
 // Handler for DELETE request
-export async function DELETE(req: FastifyRequest, reply: FastifyReply) {
-}
+export async function DELETE(req: FastifyRequest, reply: FastifyReply) {}

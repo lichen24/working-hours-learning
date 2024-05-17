@@ -8,7 +8,7 @@ let envSchema = z.object({
 let parsedEnv = envSchema.safeParse(process.env);
 
 if (!parsedEnv.success) {
-  console.error('Failed to parse environment variables:', parsedEnv.error);
+  console.error("Failed to parse environment variables:", parsedEnv.error);
   process.exit(1);
 }
 

@@ -75,8 +75,6 @@ export async function PUT(req: FastifyRequest, reply: FastifyReply) {
   return { msg: "An unknown error occurred." };
 }
 
-export async function PATCH(req: FastifyRequest, reply: FastifyReply) {
-}
+export async function PATCH(req: FastifyRequest, reply: FastifyReply) {}
 
-export async function DELETE(req: FastifyRequest, reply: FastifyReply) {
-}
+export async function DELETE(req: FastifyRequest, reply: FastifyReply) {}

@@ -7,12 +7,11 @@ const courseId = z.string();
 const userId = z.string();
 const projectId = z.string();
 
-
 export const createProjectWeek = z.object({
   isIntern,
   week,
   adminsComment,
   courseId,
   userId,
-  projectId
+  projectId,
 });

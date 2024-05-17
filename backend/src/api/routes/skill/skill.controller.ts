@@ -22,13 +22,10 @@ export async function GET(req: FastifyRequest, reply: FastifyReply) {
 }
 
 // Create a new skill
-export async function POST(req: FastifyRequest, reply: FastifyReply) {
-}
+export async function POST(req: FastifyRequest, reply: FastifyReply) {}
 
 // Update an existing skill
-export async function PATCH(req: FastifyRequest, reply: FastifyReply) {
-}
+export async function PATCH(req: FastifyRequest, reply: FastifyReply) {}
 
 // Delete a skill
-export async function DELETE(req: FastifyRequest, reply: FastifyReply) {
-}
+export async function DELETE(req: FastifyRequest, reply: FastifyReply) {}

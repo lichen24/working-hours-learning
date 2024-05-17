@@ -6,7 +6,7 @@ import jwt from "jsonwebtoken";
 import { JWT_EXPIRE_IN, JWT_PRIVATE_KEY } from "../../utils/jwt";
 
 interface JWTPayload {
-  userId: string
+  userId: string;
 }
 
 const login = async (email: string, password: string) => {
@@ -28,7 +28,7 @@ const login = async (email: string, password: string) => {
 
   const token = createAccessToken({ userId: user.id });
 
-  return token
+  return token;
 };
 
 const createAccessToken = (payload: JWTPayload) => {
@@ -38,5 +38,5 @@ const createAccessToken = (payload: JWTPayload) => {
 };
 
 export const authService = {
-  login
+  login,
 };

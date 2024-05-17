@@ -5,4 +5,8 @@ import { userController } from "./user.controller";
 
 export const userRouter = express.Router();
 
-userRouter.post("/", validator(userValidation.createUserValidation), userController.createUser);
+userRouter.post(
+  "/",
+  validator(userValidation.createUserValidation),
+  userController.createUser
+);
