@@ -5,12 +5,19 @@ import { createPlaybook } from "./playbook.validator";
 
 const createNewPlaybookEntry = async ( req: Request, res: Response, next: NextFunction) => {
   try {
-    console.log("Controller received body: ", req.body);
     const body = req.body as z.infer<typeof createPlaybook>
-    await playbookService.create(body);
-    res.status(201).send("Created");
+
+    if (body.accepted) {
+      await playbookService.create(body);
+      res.status(201).json({ message: "Playbook entry created successfully" });
+    } else {
+    
+      return res.status(400).json({ error: "The play book hasn't been accepted!"});
+    }
+
   } catch (error) {
-    next(error);
+    console.error("Error creating playbook entry:", error);
+    return res.status(500).json({ error: "Internal Server Error" });
   }
 }
 
@@ -23,7 +30,24 @@ const listPlaybooks = async (req: Request, res: Response, next: NextFunction) =>
   }
 }
 
+const listOnePlaybookById = async (req: Request, res: Response) => {
+  try {
+    const { id } = req.params;
+    const playBookEntry = await playbookService.getById(id);
+    
+    if(!playBookEntry) {
+      return res.status(404).json({ error: "Playbook entry not found" });
+    }
+
+    return res.status(200).json(playBookEntry);
+  } catch (error) {
+    console.error("Error getting playbook entry:", error);
+    return res.status(500).json({ error: "Internal Server error"});
+  }
+};
+
 export const playbookController = {
   createNewPlaybookEntry,
-  listPlaybooks
+  listPlaybooks,
+  listOnePlaybookById,
 }
