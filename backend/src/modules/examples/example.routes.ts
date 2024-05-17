@@ -12,4 +12,4 @@ exampleRouter.get("/", (req, res) => {
 
 
 exampleRouter.get("/", exampleController.listExamplesRoute)
-exampleRouter.get("/:id", validator(exampleIdSchema), exampleController.listOneExampleRoute)
+//exampleRouter.get("/:id", validator(exampleIdSchema), exampleController.listOneExampleRoute)
