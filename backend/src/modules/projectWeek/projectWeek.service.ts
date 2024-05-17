@@ -1,14 +1,16 @@
 import client from "../../db/prisma";
-import {createProjectWeek} from "./projectWeek.validator";
+import {updateProjectWeek,createProjectWeek, projectWeekValidator} from "./projectWeek.validator";
 import { z } from "zod";
 import { Prisma } from "@prisma/client";
 
 const create = async (
-    input: z.infer<typeof createProjectWeek>
+    input: z.infer<typeof projectWeekValidator.createProjectWeek>
 ) => {
+    const week = 2 //specifying week int here cant fiugre how to get work in validator sees int as nan 
     return await client.projectWeek.create({
         data: {
-            ...input
+            ...input,
+            week
         },
     });
 };
