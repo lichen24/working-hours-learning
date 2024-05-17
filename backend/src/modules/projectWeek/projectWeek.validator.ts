@@ -1,7 +1,7 @@
 import { boolean, z } from "zod";
 
 const isIntern = z.coerce.boolean();
-const week = z.number();
+const week = z.coerce.number(); //this returns nan does not regonice number
 const adminsComment = z.coerce.string();
 const courseId = z.coerce.string();
 const userId = z.coerce.string();

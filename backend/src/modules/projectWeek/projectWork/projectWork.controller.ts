@@ -5,7 +5,7 @@ import { createProjectWork } from "./projectWork.validator";
 
 const createNewProjectWork = async ( req: Request, res: Response) => {
     const body = req.body as z.infer<typeof createProjectWork>
-
+//No dublicate handling so crashes if that happens also should crash if theres no user, project or course with id existing need to add logic to check and cancel if none found
     await projectWorkService.create(body);
     res.status(201);
 }
