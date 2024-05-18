@@ -1,8 +1,10 @@
 import { FastifyInstance } from "fastify";
 import authMiddleware from "../../middleware/auth/auth.controller";
-import { ZodTypeProvider, 
-  serializerCompiler, 
-  validatorCompiler } from "fastify-type-provider-zod";
+import {
+  ZodTypeProvider,
+  serializerCompiler,
+  validatorCompiler,
+} from "fastify-type-provider-zod";
 import { validator } from "./application.validator";
 import { GET, POST } from "./application.controller";
 

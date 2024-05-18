@@ -5,4 +5,8 @@ import { projectWorkController } from "./projectWork.controller";
 
 export const projectWorkRouter = express.Router();
 
-projectWorkRouter.post("/projectWork", validator(createProjectWork), projectWorkController.createNewProjectWork)
+projectWorkRouter.post(
+  "/projectWork",
+  validator(createProjectWork),
+  projectWorkController.createNewProjectWork
+);

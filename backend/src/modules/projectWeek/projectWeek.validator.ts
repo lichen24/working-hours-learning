@@ -8,7 +8,6 @@ const userId = z.coerce.string();
 const projectId = z.coerce.string();
 const weekId = z.coerce.string();
 
-
 export const createProjectWeek = z.object({
   isIntern,
   adminsComment,
@@ -19,16 +18,17 @@ export const createProjectWeek = z.object({
 });
 
 export const updateProjectWeek = z.object({
-    body: z.object({
-      isIntern,
-      adminsComment,
-      courseId,
-      userId,
-      projectId,
-      weekId
-    })
-})
+  body: z.object({
+    isIntern,
+    adminsComment,
+    courseId,
+    userId,
+    projectId,
+    weekId,
+  }),
+});
 
 export const projectWeekValidator = {
-  createProjectWeek, updateProjectWeek
-}
+  createProjectWeek,
+  updateProjectWeek,
+};

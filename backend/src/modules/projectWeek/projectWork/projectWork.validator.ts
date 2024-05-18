@@ -10,12 +10,12 @@ const workDescription = z.string();
 const adminsComment = z.string();
 
 export const createProjectWork = z.object({
-    id,
-    weekId,
-    courseId,
-    projectId,
-    userId,
-    remoteWork,
-    workDescription,
-    adminsComment
-})
+  id,
+  weekId,
+  courseId,
+  projectId,
+  userId,
+  remoteWork,
+  workDescription,
+  adminsComment,
+});

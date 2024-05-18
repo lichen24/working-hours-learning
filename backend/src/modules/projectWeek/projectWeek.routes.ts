@@ -5,4 +5,8 @@ import { projectWeekController } from "./projectWeek.controller";
 
 export const projectWeekRouter = express.Router();
 
-projectWeekRouter.post("/projectWeek", validator(createProjectWeek), projectWeekController.createNewProjectWeek)
+projectWeekRouter.post(
+  "/projectWeek",
+  validator(createProjectWeek),
+  projectWeekController.createNewProjectWeek
+);

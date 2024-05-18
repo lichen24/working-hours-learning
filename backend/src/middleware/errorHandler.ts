@@ -2,7 +2,12 @@ import { ErrorRequestHandler } from "express";
 import { RequestError } from "../utils/errors";
 
 // eslint-disable-next-line no-unused-vars
-const errorHandler: ErrorRequestHandler = (err: RequestError, req, res, next) => {
+const errorHandler: ErrorRequestHandler = (
+  err: RequestError,
+  req,
+  res,
+  next
+) => {
   console.log(err);
   console.log("--------------------------------------------------------------");
   console.log();
