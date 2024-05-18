@@ -10,12 +10,12 @@ import { StatusCodes } from "http-status-codes";
 const createNewProjectWeek = async ( req: Request, res: Response) => {
   try {
   const body = req.body as z.infer<typeof createProjectWeek>;
-  const week = await projectWeekService.get({
+  const existingWeek = await projectWeekService.get({
     weekId: body.weekId
   })
-  if (week) {
-    console.log(week)
-    res.status(400).json({"Exists": week})
+  if (existingWeek) {
+    console.log(existingWeek)
+    res.status(400).json({"Exists": existingWeek})
   } else {
   await projectWeekService.create(body);
   res.status(201).send("Created" + body);

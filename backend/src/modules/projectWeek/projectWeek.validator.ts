@@ -1,7 +1,7 @@
+import { inspect } from "node:util";
 import { z } from "zod";
 
 const isIntern = z.coerce.boolean();
-const week = z.coerce.number().positive();
 const adminsComment = z.coerce.string();
 const courseId = z.coerce.string();
 const userId = z.coerce.string();
@@ -16,7 +16,6 @@ export const createProjectWeek = z.object({
   userId,
   projectId,
   weekId,
-  week,
 });
 
 export const updateProjectWeek = z.object({

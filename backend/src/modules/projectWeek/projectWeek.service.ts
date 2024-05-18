@@ -1,15 +1,16 @@
 import client from "../../db/prisma";
 import {updateProjectWeek,createProjectWeek, projectWeekValidator} from "./projectWeek.validator";
-import { z } from "zod";
+import { number, z } from "zod";
 import { Prisma } from "@prisma/client";
 
 const create = async (
     input: z.infer<typeof projectWeekValidator.createProjectWeek>
 ) => {
-    const week = 1 //specifying week int here cant fiugre how to get work in validator sees int as nan 
+    const week = getCurrentWeekNumber()
     return await client.projectWeek.create({
         data: {
-            ...input
+            ...input,
+            week
         },
     });
 };
@@ -24,5 +25,19 @@ const projectWeekService = {
     create,
     get
 };
+
+//Function to get current week seems to work
+function getCurrentWeekNumber(): number {
+    const now = new Date();
+    const start = new Date(now.getFullYear(), 0, 1);
+    const diff = now.getTime() - start.getTime();
+    const oneDay = 1000 * 60 * 60 * 24;
+    const dayOfYear = Math.floor(diff / oneDay);
+    return Math.ceil((dayOfYear + start.getDay() + 1) / 7);
+}
+
+console.log(`Current week number is: ${getCurrentWeekNumber()}`);
+
+
 
 export default projectWeekService;
