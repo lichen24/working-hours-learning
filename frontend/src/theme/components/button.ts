@@ -18,20 +18,20 @@ export default defineStyleConfig({
   },
   variants: {
     orange: {
-      bg: "firma.external",
+      bg: "firma.orange",
       color: "white",
       _hover: {
         bg: "white",
-        color: "firma.external",
+        color: "firma.orange",
         border: "1px solid #DE9E21",
       },
     },
     green: {
-      bg: "firma.ongoing",
+      bg: "firma.green",
       color: "white",
       _hover: {
         bg: "white",
-        color: "firma.ongoing",
+        color: "firma.green",
         border: "1px solid #2F953F",
       },
     },

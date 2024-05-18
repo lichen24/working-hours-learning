@@ -3,7 +3,6 @@ import {
   Box,
   Flex,
   Spacer,
-  Image,
   Menu,
   MenuButton,
   MenuList,

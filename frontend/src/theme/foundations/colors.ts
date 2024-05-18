@@ -38,9 +38,8 @@ const colors = {
   },
   firma: {
     main: "#6473FF",
-    external: "#DE9E21",
-    internal: "#6473FF",
-    ongoing: "#2F953F",
+    orange: "#DE9E21",
+    green: "#2F953F",
     red: "#FD4646",
     footer: "#0A0D26",
     current: "#2DAC41",

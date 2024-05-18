@@ -77,6 +77,8 @@ This is the frontend for the Project Gate 2.0 project.
 
 - Do not create .css files. Instead, add your CSS code inside the React code.
 
+- Test page: you can see the firma colors and buttons. (baseurl)/test
+
 ## Folder Structure
 
 - src

@@ -25,12 +25,10 @@ export default function TestPage() {
 
       <Flex pt={5}>
         <ColorPalette color="firma.main" />
-        <ColorPalette color="firma.internal" />
-        <ColorPalette color="firma.external" />
-        <ColorPalette color="firma.ongoing" />
-        {/* <ColorPalette color="firma.red" /> */}
+        <ColorPalette color="firma.orange" />
+        <ColorPalette color="firma.green" />
+        <ColorPalette color="firma.red" />
         <ColorPalette color="firma.current" />
-        <ColorPalette color="firma.former" />
         <ColorPalette color="firma.shade" />
         <ColorPalette color="firma.footer" />
       </Flex>
