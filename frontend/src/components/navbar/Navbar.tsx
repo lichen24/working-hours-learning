@@ -1,5 +1,3 @@
-import { Link } from "@tanstack/react-router"
-import { TanStackRouterDevtools } from "@tanstack/router-devtools"
 import {
   Button,
   Box,
@@ -29,9 +27,8 @@ import {
   faBars,
   faUser,
 } from "@fortawesome/free-solid-svg-icons"
-
-// TODO
-import logo from "../assets/projectGateFullLogo.svg"
+import { Link } from "@tanstack/react-router"
+import NavbarRoutes from "./NavbarRoutes"
 
 // TODO: Translate from JS to TS
 // This navbar should be done better later on
@@ -50,37 +47,6 @@ const Navbar = () => {
     `(min-width: ${menuDrawerBreakpointWidth}px)`
   )
 
-  // Every Link in the navbar
-  // Profile menu is an exception
-  const NavbarRoutes = () => {
-    return (
-      <>
-        <Link to="/projects" color="shade.900">
-          Projects
-        </Link>
-
-        <Link to="/workingHours" color="shade.900">
-          Working Hours
-        </Link>
-
-        <Link to="/playbooks" color="shade.900">
-          Playbooks
-        </Link>
-
-        <Link to="/staff" color="shade.900">
-          Staff
-        </Link>
-
-        <Link to="/events" color="shade.900">
-          Social Media & Events
-        </Link>
-
-        {/* Remove this before deployment */}
-        <TanStackRouterDevtools />
-      </>
-    )
-  }
-
   return (
     <>
       <Box
@@ -92,22 +58,21 @@ const Navbar = () => {
         w="100%"
         borderBottom="1px solid #E2E8F0"
         zIndex={1000}
+        overflow={"hidden"}
       >
-        <Flex maxW="1280px" w="100%" px="20px" alignItems="center">
-          <Flex
-            gap="8px"
-            justifyContent="center"
-            alignItems="center"
-            minW="280px"
-          >
+        <Flex maxW="1280px" w="100%" px="40px" alignItems="center">
+          {/* Logo */}
+          <Flex gap="8px" justifyContent="center" alignItems="center">
             <Link to="/">
-              <Image src={logo} alt="" />
+              <Text fontSize="33px" fontWeight="800" color={"firma.main"}>
+                ProjectGate
+              </Text>
             </Link>
           </Flex>
 
           <Spacer />
 
-          {/* Navigation links */}
+          {/* Navigation links - on large screens */}
           <Show breakpoint={`(min-width: ${menuDrawerBreakpointWidth}px)`}>
             <Flex gap="35px" alignItems="center">
               <NavbarRoutes />
@@ -116,6 +81,7 @@ const Navbar = () => {
 
           <Spacer />
 
+          {/* User menu always and hamburger menu on small screens */}
           <Flex gap="8px" alignItems="center">
             {/* User dropdown menu */}
             <Menu>
@@ -125,26 +91,29 @@ const Navbar = () => {
                 variant="ghost"
                 px="16px"
                 h="48px"
+                _hover={{ bg: "gray.100" }}
               >
                 <Flex alignItems="center" gap={2}>
                   <FontAwesomeIcon icon={faUser} size="lg" />
-                  {/* In small screens, show user name inside of the menu to save space. */}
+                  {/* sm screens - show user name inside of the menu to save space. */}
                   {isLargerThanMenuDrawerBreakpointWidth && (
                     <Text>{`${user.firstname} ${user.lastname}`}</Text>
                   )}
                 </Flex>
               </MenuButton>
+
               <MenuList>
                 {!isLargerThanMenuDrawerBreakpointWidth && (
                   <MenuGroup
                     title={`${user.firstname} ${user.lastname}`}
                   ></MenuGroup>
                 )}
-                {/* // TODO: Can be clicked only from text */}
-                <MenuItem>
-                  <Link to={"/profile"}>Profile</Link>
-                </MenuItem>
 
+                <Link to={"/profile"}>
+                  <MenuItem>Profile</MenuItem>
+                </Link>
+
+                {/* // TODO: Logout */}
                 <MenuItem>
                   Logout
                   <Spacer />
@@ -154,12 +123,15 @@ const Navbar = () => {
             </Menu>
 
             {/* Hamburger menu on small screens */}
-            <Show
-              breakpoint={`(max-width: ${menuDrawerBreakpointWidth - 1}px)`}
-            >
-              <Button variant="ghost" onClick={onOpen}>
+            <Show breakpoint={`(max-width: ${menuDrawerBreakpointWidth}px)`}>
+              <Button
+                variant="ghost"
+                onClick={onOpen}
+                _hover={{ bg: "gray.100" }}
+              >
                 <FontAwesomeIcon icon={faBars} size="2xl" />
               </Button>
+
               <Drawer
                 isOpen={isOpen}
                 placement="right"
@@ -167,10 +139,20 @@ const Navbar = () => {
                 onClose={onClose}
               >
                 <DrawerOverlay />
+
                 <DrawerContent>
-                  <DrawerCloseButton />
+                  <DrawerCloseButton size={"lg"} />
+
                   <DrawerHeader>
-                    <Image src={logo} alt="" mt="18px" />
+                    <Link to="/">
+                      <Text
+                        fontSize="33px"
+                        fontWeight="800"
+                        color={"firma.main"}
+                      >
+                        ProjectGate
+                      </Text>
+                    </Link>
                   </DrawerHeader>
 
                   <DrawerBody onClick={onClose}>
