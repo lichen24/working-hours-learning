@@ -8,16 +8,22 @@ import { StatusCodes } from "http-status-codes";
 
 //No dublicate handling so crashes if that happens also should crash if theres no user, project or course with id existing need to add logic to check and cancel if none found
 const createNewProjectWeek = async ( req: Request, res: Response) => {
+  try {
   const body = req.body as z.infer<typeof createProjectWeek>;
-  const week = await projectWeekService.get({
+  const existingWeek = await projectWeekService.get({
     weekId: body.weekId
   })
-  if (week) {
-    res.status(400).send("Exists")
+  if (existingWeek) {
+    console.log(existingWeek)
+    res.status(400).json({"Exists": existingWeek})
   } else {
   await projectWeekService.create(body);
-  res.status(201).send("Created");
+  res.status(201).send("Created" + body);
+  
  }
+} catch {
+  res.status(409).send("Issue with non existing user, project or course")
+}
 }
 export const projectWeekController = {
   createNewProjectWeek
