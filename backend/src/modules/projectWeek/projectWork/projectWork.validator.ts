@@ -7,7 +7,7 @@ const projectId = z.string();
 const userId = z.string();
 const remoteWork = z.boolean();
 const workDescription = z.string();
-const adminsComment = z.string();
+
 
 export const createProjectWork = z.object({
   id,
@@ -17,5 +17,21 @@ export const createProjectWork = z.object({
   userId,
   remoteWork,
   workDescription,
-  adminsComment,
 });
+
+export const updateProjectWork = z.object({
+  body: z.object({
+  id,
+  weekId,
+  courseId,
+  projectId,
+  userId,
+  remoteWork,
+  workDescription,
+  }),
+});
+
+export const ProjectWorkValidator = {
+  updateProjectWork,
+  createProjectWork
+}

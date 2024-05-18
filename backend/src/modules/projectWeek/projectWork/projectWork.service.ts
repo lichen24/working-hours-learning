@@ -2,8 +2,7 @@ import client from "../../../db/prisma";
 import { createProjectWork } from "./projectWork.validator";
 import { z } from "zod";
 import { Prisma } from "@prisma/client";
-import { updateProjectWeek } from "../projectWeek.validator";
-import { projectWeekValidator } from "../projectWeek.validator";
+
 
 const create = async (input: z.infer<typeof createProjectWork>) => {
   return await client.projectWork.create({
@@ -13,8 +12,15 @@ const create = async (input: z.infer<typeof createProjectWork>) => {
   });
 };
 
+const get = async (unique: Prisma.ProjectWorkWhereUniqueInput) => {
+  return await client.projectWork.findUnique({
+    where: unique,
+  });
+}
+
 const projectWorkService = {
   create,
+  get
 };
 
 export default projectWorkService;
