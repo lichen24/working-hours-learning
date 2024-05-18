@@ -1,0 +1,14 @@
+POST http://localhost:3001/api/v1/projectWork
+Content-Type: application/json
+
+{
+    "id": "1",
+    "weekId": "1",
+    "courseId": "1",
+    "projectId": "1",
+    "userId": "1",
+    "remoteWork": true,
+    "workDescription": "Nukuin"
+}
+
+//Week must be created before creating work
