@@ -26,7 +26,7 @@ const projectWeekService = {
     get
 };
 
-//Function to get current week seems to work
+//Function to get current week seems to work, note considers january 1 to be in first week always and startign from there
 function getCurrentWeekNumber(): number {
     const now = new Date();
     const start = new Date(now.getFullYear(), 0, 1);
