@@ -5,7 +5,7 @@ import { createProjectWeek } from "./projectWeek.validator";
 import { RequestError } from "../../utils/errors";
 import { StatusCodes } from "http-status-codes";
 
-//No dublicate handling so crashes if that happens also should crash if theres no user, project or course with id existing need to add logic to check and cancel if none found
+//Creates new project week, also check that theres no existing week by same id
 const createNewProjectWeek = async (req: Request, res: Response) => {
   try {
     const body = req.body as z.infer<typeof createProjectWeek>;
@@ -20,7 +20,7 @@ const createNewProjectWeek = async (req: Request, res: Response) => {
       res.status(201).send("Created" + body);
     }
   } catch {
-    res.status(409).send("Issue with non existing user, project or course");
+    res.status(409).send("Issue with non existing user, project or course"); //This db structure requires for these 3 fiels to be created because theyre fk and pk same time
   }
 };
 export const projectWeekController = {

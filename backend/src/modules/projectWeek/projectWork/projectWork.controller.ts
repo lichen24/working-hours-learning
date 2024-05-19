@@ -3,10 +3,12 @@ import { z } from "zod";
 import projectWorkService from "./projectWork.service";
 import { createProjectWork } from "./projectWork.validator";
 
+//Creates new projectWork entry
 const createNewProjectWork = async (req: Request, res: Response) => {
   try {
     const body = req.body as z.infer<typeof createProjectWork>;
     const existing = await projectWorkService.get({
+      //verifies that theres no all ready existing entry by same id
       id: body.id,
     });
     if (existing) {

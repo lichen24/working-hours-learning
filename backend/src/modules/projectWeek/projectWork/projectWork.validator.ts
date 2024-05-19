@@ -20,9 +20,9 @@ export const createProjectWork = z.object({
   userId,
   remoteWork,
   workDescription,
-  date,
-  startTime,
-  endTime,
+  date, //DB WILL CREATE THIS IF MISSING
+  startTime, //DB WILL CREATE THIS IF MISSING
+  endTime, //DB WILL CREATE THIS IF MISSING
 });
 
 export const updateProjectWork = z.object({
@@ -34,6 +34,9 @@ export const updateProjectWork = z.object({
     userId,
     remoteWork,
     workDescription,
+    date,
+    startTime,
+    endTime,
   }),
 });
 

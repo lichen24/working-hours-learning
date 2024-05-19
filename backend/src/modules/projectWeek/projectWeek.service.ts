@@ -7,6 +7,7 @@ import {
 import { number, z } from "zod";
 import { Prisma } from "@prisma/client";
 
+//creates week
 const create = async (
   input: z.infer<typeof projectWeekValidator.createProjectWeek>
 ) => {
@@ -18,7 +19,7 @@ const create = async (
     },
   });
 };
-
+//gets existing week
 const get = async (unique: Prisma.ProjectWeekWhereUniqueInput) => {
   return await client.projectWeek.findUnique({
     where: unique,
@@ -30,7 +31,7 @@ const projectWeekService = {
   get,
 };
 
-//Function to get current week seems to work, note considers january 1 to be in first week always and startign from there
+//Function to get current week seems to work, note considers january 1 to be in first week always and startign from there its not perfect
 function getCurrentWeekNumber(): number {
   const now = new Date();
   const start = new Date(now.getFullYear(), 0, 1);
@@ -40,6 +41,7 @@ function getCurrentWeekNumber(): number {
   return Math.ceil((dayOfYear + start.getDay() + 1) / 7);
 }
 
+//gives into api console whats the current week is
 console.log(`Current week number is: ${getCurrentWeekNumber()}`);
 
 export default projectWeekService;
