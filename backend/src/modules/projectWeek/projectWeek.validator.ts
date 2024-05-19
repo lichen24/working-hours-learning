@@ -32,3 +32,17 @@ export const projectWeekValidator = {
   createProjectWeek,
   updateProjectWeek,
 };
+
+
+/*
+https://github.com/colinhacks/zod/issues/2461
+const ZodStringNumberOrNull = z
+  .string()
+  .transform((value) => (value === '' ? null : value))
+  .nullable()
+  .refine((value) => value === null || !isNaN(Number(value)), {
+    message: 'Invalid number',
+  })
+  .transform((value) => (value === null ? null : Number(value)));
+
+*/
