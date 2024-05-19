@@ -14,7 +14,7 @@ const createNewProjectWork = async (req: Request, res: Response) => {
       res.status(400).json({ Exists: existing });
     } else {
       const newWork = await projectWorkService.create(body);
-      res.status(201).json({created: newWork});
+      res.status(201).json({ created: newWork });
     }
   } catch {
     res.status(409).send("Issue with non existing week or wrong fields");
