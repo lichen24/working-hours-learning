@@ -1,13 +1,18 @@
 import { z } from "zod";
 import { Semester } from "@prisma/client";
-import client from "../../db/prisma";
 
+//ID for playbook entry, should get a way to automate this
 const id = z.string();
+//Should get this data from courses and tell if the student is an intern
 const isIntern = z.boolean();
+//This is a boolean for checking if the playbook is accepted (filled completely)
 const accepted = z.boolean();
+//This should be gotten automatically
 const courseId = z.string();
+//This should be gotten automatically
 const studentId = z.string();
 
+// A function to define which semester it is using a month's number which is gotten from service
 export const getSemesterFromMonth = (month: number): Semester => {
   if (month >= 1 && month <= 4) {
     return "SPRING";
