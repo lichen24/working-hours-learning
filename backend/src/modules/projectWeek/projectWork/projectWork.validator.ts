@@ -7,7 +7,11 @@ const projectId = z.coerce.string();
 const userId = z.coerce.string();
 const remoteWork = z.coerce.boolean();
 const workDescription = z.coerce.string();
+const date = z.coerce.string()
+const startTime = z.coerce.string()
+const endTime = z.coerce.string()
 
+//Date must be in format 0000-00-00T00:00:00.000Z
 export const createProjectWork = z.object({
   id,
   weekId,
@@ -16,7 +20,11 @@ export const createProjectWork = z.object({
   userId,
   remoteWork,
   workDescription,
+  date,
+  startTime,
+  endTime
 });
+
 
 export const updateProjectWork = z.object({
   body: z.object({

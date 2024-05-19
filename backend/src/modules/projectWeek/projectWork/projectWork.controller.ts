@@ -2,7 +2,6 @@ import { NextFunction, Request, Response } from "express";
 import { z } from "zod";
 import projectWorkService from "./projectWork.service";
 import { createProjectWork } from "./projectWork.validator";
-import projectWeekService from "../projectWeek.service";
 
 const createNewProjectWork = async (req: Request, res: Response) => {
   try {
@@ -14,11 +13,11 @@ const createNewProjectWork = async (req: Request, res: Response) => {
       console.log(existing);
       res.status(400).json({ Exists: existing });
     } else {
-      await projectWorkService.create(body);
-      res.status(201).send("Created" + body);
+      const newWork = await projectWorkService.create(body);
+      res.status(201).json({created: newWork});
     }
   } catch {
-    res.status(409).send("Issue with non existing week");
+    res.status(409).send("Issue with non existing week or wrong fields");
   }
 };
 
