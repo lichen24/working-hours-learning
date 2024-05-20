@@ -24,20 +24,20 @@ app.use(express.json());
 const apiRouter = express.Router();
 
 // Routes go here
-apiRouter.use(exampleRouter)
+apiRouter.use(exampleRouter);
 
-apiRouter.use(authRouter)
-apiRouter.use(userRouter)
+apiRouter.use(authRouter);
+apiRouter.use(userRouter);
 
-apiRouter.use(projectWeekRouter)
-apiRouter.use(projectWorkRouter)
+apiRouter.use(projectWeekRouter);
+apiRouter.use(projectWorkRouter);
 
-apiRouter.use(peerAssessmentRouter)
+apiRouter.use(peerAssessmentRouter);
 //
 
 app.use("/api/v1", apiRouter);
 
-const PORT = 3001
+const PORT = 3001;
 app.listen(PORT, () => {
   console.log(`Server running on port ${PORT}`);
 });

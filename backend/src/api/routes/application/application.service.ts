@@ -118,14 +118,15 @@ export async function getProjectPositionsOpenCount(
   projectId: bigint,
   roleId: bigint
 ): Promise<number> {
-  const totalOpenPositions = (
-    await client.openPositionsOnProject.findFirst({
-      where: { projectId, roleId },
-      select: {
-        count: true,
-      },
-    })
-  )?.count ?? 0;
+  const totalOpenPositions =
+    (
+      await client.openPositionsOnProject.findFirst({
+        where: { projectId, roleId },
+        select: {
+          count: true,
+        },
+      })
+    )?.count ?? 0;
 
   const positionUsed = await client.positionsOnUser.count({
     where: { projectId, roleId },

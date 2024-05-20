@@ -5,11 +5,12 @@ import { validator } from "./application.validator";
 import { PrismaClientKnownRequestError } from "@prisma/client/runtime/library";
 import { $Enums } from "@prisma/client";
 import {
-createApplication,
-findApplicationByFilter,
-getProjectPositionsOpenCount,
-isUserInActiveCourse,
+  createApplication,
+  findApplicationByFilter,
+  getProjectPositionsOpenCount,
+  isUserInActiveCourse,
 } from "./application.service";
+
 // Define unique constraint names for error handling
 const ROLE_ID_PROJECT_ID_UNIQUE_CONSTRAINT =
   "projects_applications_applicantId_roleId_projectId_key";
@@ -74,7 +75,9 @@ export async function POST(req: FastifyRequest, reply: FastifyReply) {
   );
 
   if (positionsOpen === 0) {
-    return reply.code(400).send({ msg: "There are no open positions for this role." });
+    return reply
+      .code(400)
+      .send({ msg: "There are no open positions for this role." });
   }
 
   if (!(await isUserInActiveCourse(applicant.id, BigInt(courseId)))) {
@@ -134,4 +137,5 @@ export async function POST(req: FastifyRequest, reply: FastifyReply) {
 
 // Handler for DELETE request
 export async function DELETE(req: FastifyRequest, reply: FastifyReply) {
+  // TODO: Implement DELETE functionality
 }

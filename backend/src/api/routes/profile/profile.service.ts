@@ -33,7 +33,9 @@ interface Role {
 }
 
 // Retrieve the full user profile
-export async function getFullProfile(userId: bigint): Promise<FullUserProfile | null> {
+export async function getFullProfile(
+  userId: bigint
+): Promise<FullUserProfile | null> {
   const result = await client.user.findUnique({
     where: { id: userId },
     select: {
@@ -121,7 +123,10 @@ export async function getFullProfile(userId: bigint): Promise<FullUserProfile | 
 }
 
 // Create or modify the user profile
-export async function createOrModifyProfile(userId: bigint, profile: Omit<StudentProfile, "id">) {
+export async function createOrModifyProfile(
+  userId: bigint,
+  profile: Omit<StudentProfile, "id">
+) {
   await client.studentProfile.upsert({
     where: { id: userId },
     update: profile,

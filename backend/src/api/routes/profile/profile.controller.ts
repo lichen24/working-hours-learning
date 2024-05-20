@@ -75,8 +75,12 @@ export async function PUT(req: FastifyRequest, reply: FastifyReply) {
   return { msg: "An unknown error occurred." };
 }
 
+// Update profile
 export async function PATCH(req: FastifyRequest, reply: FastifyReply) {
+  // TODO: Implement logic to update profile
 }
 
+// Delete profile
 export async function DELETE(req: FastifyRequest, reply: FastifyReply) {
+  // TODO: Implement logic to delete profile
 }

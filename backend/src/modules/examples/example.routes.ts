@@ -10,6 +10,9 @@ exampleRouter.get("/", (req, res) => {
   res.send("Hello from examples route!");
 });
 
-
-exampleRouter.get("/", exampleController.listExamplesRoute)
-exampleRouter.get("/:id", validator(exampleIdSchema), exampleController.listOneExampleRoute)
+exampleRouter.get("/", exampleController.listExamplesRoute);
+exampleRouter.get(
+  "/:id",
+  validator(exampleIdSchema),
+  exampleController.listOneExampleRoute
+);

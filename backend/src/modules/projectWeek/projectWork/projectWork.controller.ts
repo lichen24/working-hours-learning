@@ -1,15 +1,28 @@
 import { NextFunction, Request, Response } from "express";
-import {z} from "zod";
+import { z } from "zod";
 import projectWorkService from "./projectWork.service";
 import { createProjectWork } from "./projectWork.validator";
 
-const createNewProjectWork = async ( req: Request, res: Response) => {
-    const body = req.body as z.infer<typeof createProjectWork>
-
-    await projectWorkService.create(body);
-    res.status(201);
-}
+//Creates new projectWork entry
+const createNewProjectWork = async (req: Request, res: Response) => {
+  try {
+    const body = req.body as z.infer<typeof createProjectWork>;
+    const existing = await projectWorkService.get({
+      //verifies that theres no all ready existing entry by same id
+      id: body.id,
+    });
+    if (existing) {
+      console.log(existing);
+      res.status(400).json({ Exists: existing });
+    } else {
+      const newWork = await projectWorkService.create(body);
+      res.status(201).json({ created: newWork });
+    }
+  } catch {
+    res.status(409).send("Issue with non existing week or wrong fields");
+  }
+};
 
 export const projectWorkController = {
-    createNewProjectWork
-}
+  createNewProjectWork,
+};

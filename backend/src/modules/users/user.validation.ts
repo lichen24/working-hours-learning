@@ -37,7 +37,6 @@ export const validator = {
   },
 };
 
-
 export const createUserValidation = z.object({
   firstName,
   lastName,
@@ -45,7 +44,6 @@ export const createUserValidation = z.object({
   enrollmentYear: enrollmentYearValidator,
   password,
 });
-
 
 export const updateUserValidation = z.object({
   body: z.object({
@@ -60,4 +58,4 @@ export const updateUserValidation = z.object({
 export const userValidation = {
   createUserValidation,
   updateUserValidation,
-}
+};

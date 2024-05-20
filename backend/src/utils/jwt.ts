@@ -18,7 +18,7 @@ export interface JWTPayload {
   userId: string;
 }
 
-declare module 'express' {
+declare module "express" {
   interface Request {
     user?: JWTPayload;
   }

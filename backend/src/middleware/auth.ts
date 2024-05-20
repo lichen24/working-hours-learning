@@ -1,4 +1,3 @@
-
 import jwt from "jsonwebtoken";
 import { NextFunction, Request, Response } from "express";
 import { JWTPayload, JWT_ALG, JWT_ISSUER, JWT_PUBLIC_KEY } from "../utils/jwt";
@@ -9,11 +8,7 @@ import { JWTPayload, JWT_ALG, JWT_ISSUER, JWT_PUBLIC_KEY } from "../utils/jwt";
  *
  * If verification fails, continue handling the request without the req.user having been set.
  */
-function verifyAndContinue(
-  req: Request,
-  res: Response,
-  next: NextFunction
-) {
+function verifyAndContinue(req: Request, res: Response, next: NextFunction) {
   const token = req.cookies["auth-token"];
 
   if (!token) {
@@ -37,4 +32,3 @@ function verifyAndContinue(
 export const authMiddleware = {
   verifyAndContinue,
 };
-

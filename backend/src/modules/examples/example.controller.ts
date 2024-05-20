@@ -8,7 +8,7 @@ const listExamplesRoute = (
 ) => {
   const data = exampleService.getAll();
   res.status(200).json(data);
-}
+};
 
 const listOneExampleRoute = (
   req: Request,
@@ -17,7 +17,7 @@ const listOneExampleRoute = (
 ) => {
   const data = exampleService.getById(req.params.id);
   res.status(200).json(data);
-}
+};
 
 export const exampleController = {
   listOneExampleRoute,

@@ -13,55 +13,60 @@ import multipartPreValidation from "../../middleware/multipart/multipart.control
 const PREFIX_ROUTE = "/project";
 
 async function plugin(app: FastifyInstance, opts: any) {
-// Register fastify-multipart plugin
-app.register(fastifyMultipart, {
-  attachFieldsToBody: true,
-  limits: {
-    fieldNameSize: 20,
-    fieldSize: 10000,
-    fields: 10,
-    fileSize: 1000000,
-    files: 1,
-  },
-});
+  // Register fastify-multipart plugin
+  app.register(fastifyMultipart, {
+    attachFieldsToBody: true,
+    limits: {
+      fieldNameSize: 20,
+      fieldSize: 10000,
+      fields: 10,
+      fileSize: 1000000,
+      files: 1,
+    },
+  });
 
-// Set validator and serializer compilers
-app.setValidatorCompiler(validatorCompiler);
-app.setSerializerCompiler(serializerCompiler);
+  // Set validator and serializer compilers
+  app.setValidatorCompiler(validatorCompiler);
+  app.setSerializerCompiler(serializerCompiler);
 
-// Define routes
-app.route({
-  method: "POST",
-  url: "/",
-  preValidation: multipartPreValidation,
-  preHandler: authMiddleware,
-  schema: validator.post,
-  handler: POST,
-});
+  // Define routes
 
-app.route({
-  method: "DELETE",
-  url: "/",
-  preHandler: authMiddleware,
-  handler: DELETE,
-});
+  // POST route for creating a new project
+  app.route({
+    method: "POST",
+    url: "/",
+    preValidation: multipartPreValidation,
+    preHandler: authMiddleware,
+    schema: validator.post,
+    handler: POST,
+  });
 
-app.route({
-  method: "GET",
-  url: "/",
-  preHandler: authMiddleware,
-  handler: GET,
-});
+  // DELETE route for deleting a project
+  app.route({
+    method: "DELETE",
+    url: "/",
+    preHandler: authMiddleware,
+    handler: DELETE,
+  });
 
-app.route({
-  method: "GET",
-  url: "/:id",
-  preHandler: authMiddleware,
-  handler: GET_BY_ID,
-});
+  // GET route for retrieving all projects
+  app.route({
+    method: "GET",
+    url: "/",
+    preHandler: authMiddleware,
+    handler: GET,
+  });
+
+  // GET route for retrieving a project by its ID
+  app.route({
+    method: "GET",
+    url: "/:id",
+    preHandler: authMiddleware,
+    handler: GET_BY_ID,
+  });
 }
 
 export default {
-plugin,
-PREFIX_ROUTE,
+  plugin,
+  PREFIX_ROUTE,
 };
