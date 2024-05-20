@@ -9,12 +9,17 @@ interface SearchBarProps {
 }
 
 export const SearchBar: React.FC<SearchBarProps> = ({
+  // Do not make since atm to make this global component
+  // because the buttons may very, and the logic is simple.
+  // TODO: Maybe create a input theme variant called search?
+
   setSortingValues,
   setNameSearchValue,
 }) => {
   // TODO: Test and think if submit and reset button is not needed
   const inputRef = useRef<HTMLInputElement>(null)
 
+  // 'Search' button clicked
   const handleSubmit = (event: React.FormEvent<HTMLDivElement>) => {
     event.preventDefault()
     if (inputRef.current) {
@@ -24,6 +29,7 @@ export const SearchBar: React.FC<SearchBarProps> = ({
     }
   }
 
+  // The clear all button - left side of 'Search' button
   const clearAllValues = () => {
     setNameSearchValue("")
     setSortingValues([])

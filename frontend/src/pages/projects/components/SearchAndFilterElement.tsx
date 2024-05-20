@@ -18,12 +18,14 @@ interface SearchAndFilterElementProps {
 }
 
 export const SearchAndFilterElement: React.FC<SearchAndFilterElementProps> = ({
+  // TODO: Filter menu closes on select
+  // TODO: Make them go nicely on two rows on smaller screens
+
   sortingValues,
   setSortingValues,
   setNameSearchValue,
 }) => {
   // All of the filter components
-  //
 
   const VerticalDivider: React.FC = () => (
     <Center>
@@ -35,19 +37,11 @@ export const SearchAndFilterElement: React.FC<SearchAndFilterElementProps> = ({
     <Filter
       icon={<Icon />}
       label={"Project Status"}
-      content={["Ongoing", "Upcoming", "Ended"]}
+      content={{
+        "Project Status": ["On-going", "Upcoming", "Ended"],
+        Positions: ["Open positions", "No open positions"],
+      }}
       closeOnSelect={false}
-      sortingValues={sortingValues}
-      setSortingValues={setSortingValues}
-    />
-  )
-
-  const Position: React.FC = () => (
-    <Filter
-      icon={<Icon />}
-      label={"Positions"}
-      content={["Open positions", "No open positions"]}
-      closeOnSelect={true}
       sortingValues={sortingValues}
       setSortingValues={setSortingValues}
     />
@@ -57,8 +51,28 @@ export const SearchAndFilterElement: React.FC<SearchAndFilterElementProps> = ({
     <Filter
       icon={<Icon />}
       label={"Project Type"}
-      content={["Internal", "External"]}
-      closeOnSelect={true}
+      content={{ "Project Type": ["Internal", "External"] }}
+      closeOnSelect={false}
+      sortingValues={sortingValues}
+      setSortingValues={setSortingValues}
+    />
+  )
+
+  const Roles: React.FC = () => (
+    <Filter
+      icon={<Icon />}
+      label={"Roles"}
+      content={{
+        Roles: [
+          "Backend",
+          "Frontend",
+          "Fullstack",
+          "Database",
+          "Design",
+          "Project Management",
+        ],
+      }}
+      closeOnSelect={false}
       sortingValues={sortingValues}
       setSortingValues={setSortingValues}
     />
@@ -67,15 +81,22 @@ export const SearchAndFilterElement: React.FC<SearchAndFilterElementProps> = ({
   const Technology: React.FC = () => (
     <Filter
       icon={<Icon />}
-      label={"Roles"}
-      content={[
-        "Backend",
-        "Frontend",
-        "Fullstack",
-        "Database",
-        "Design",
-        "Project Management",
-      ]}
+      label={"Technologies"}
+      content={{
+        Technologies: [
+          "React",
+          "Figma",
+          "Node.js",
+          "Python",
+          "JavaScript",
+          "TypeScript",
+          "MongoDB",
+          "SQL",
+          "GraphQL",
+          "Docker",
+          "Firebase",
+        ],
+      }}
       closeOnSelect={false}
       sortingValues={sortingValues}
       setSortingValues={setSortingValues}
@@ -124,15 +145,14 @@ export const SearchAndFilterElement: React.FC<SearchAndFilterElementProps> = ({
 
             <VerticalDivider />
 
-            <Position />
-
+            <ProjectType />
             <Hide breakpoint="(max-width: 1180px)">
               <VerticalDivider />
             </Hide>
           </Flex>
 
           <Flex direction="row" flexGrow={1} justifyContent={"space-between"}>
-            <ProjectType />
+            <Roles />
 
             <VerticalDivider />
 

@@ -7,6 +7,11 @@ export interface SortingValueProps {
 }
 
 export const SortingValueElement: React.FC<SortingValueProps> = ({
+  // This is will create empty Flex for potential sorting values
+  // That way all other content does not move when sorting values are added.
+  // And list chosen sorting values and add a 'Remove All' button
+  // if there are > 0 sorting values
+
   sortingValues,
   setSortingValues,
 }) => {

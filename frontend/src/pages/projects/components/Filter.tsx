@@ -15,7 +15,9 @@ import { ChevronDownIcon } from "@chakra-ui/icons"
 interface FilterProps {
   icon: ReactNode
   label: string
-  content: string[]
+  content: {
+    [key: string]: string[]
+  }
   closeOnSelect: boolean
   sortingValues: string[]
   setSortingValues: (values: string[]) => void
@@ -83,21 +85,24 @@ export const Filter: React.FC<FilterProps> = ({
         </MenuButton>
 
         <MenuList>
-          <MenuOptionGroup
-            title={label}
-            type="checkbox"
-            defaultValue={sortingValues}
-          >
-            {content.map((item) => (
-              <MenuItemOption
-                value={item}
-                key={item}
-                onClick={() => setValueClicked(item)}
-              >
-                {item}
-              </MenuItemOption>
-            ))}
-          </MenuOptionGroup>
+          {Object.keys(content).map((subtitle) => (
+            <MenuOptionGroup
+              title={subtitle}
+              key={subtitle}
+              type="checkbox"
+              defaultValue={sortingValues}
+            >
+              {content[subtitle].map((item) => (
+                <MenuItemOption
+                  value={item}
+                  key={item}
+                  onClick={() => setValueClicked(item)}
+                >
+                  {item}
+                </MenuItemOption>
+              ))}
+            </MenuOptionGroup>
+          ))}
         </MenuList>
       </Menu>
     </Flex>

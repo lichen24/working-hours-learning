@@ -1,4 +1,5 @@
-import { Box, Text, Flex, Button } from "@chakra-ui/react"
+import { Box, Text, Flex, Spacer, Divider, Center } from "@chakra-ui/react"
+import { StatusIndicator } from "./StatusIndicator"
 
 interface ProjectContainerProps {
   data: {
@@ -20,25 +21,123 @@ interface ProjectContainerProps {
 }
 
 export const ProjectContainer: React.FC<ProjectContainerProps> = ({ data }) => {
+  const GetProjectManager: React.FC = () => {
+    // This will check if there are any participants in the project
+    // If there is a project manager
+    // Otherwise it will return the first participant name
+
+    const numberOfParticipants = data.participants.length
+
+    if (numberOfParticipants === 0) {
+      return <Text color={"firma.shade"}>No participants</Text>
+    }
+
+    const projectManager = data.participants.find(
+      (participant) => participant.role === "Project Manager"
+    )
+
+    if (projectManager) {
+      return (
+        <Flex align={"baseline"} wrap={"wrap"}>
+          <Text color={"firma.shade"} m={"10px"}>
+            {projectManager.name}
+          </Text>
+
+          <StatusIndicator text={projectManager.role} />
+          {numberOfParticipants > 1 && (
+            <StatusIndicator text={`+${numberOfParticipants - 1}`} />
+          )}
+        </Flex>
+      )
+    } else {
+      return (
+        <Flex align={"baseline"} wrap={"wrap"}>
+          <Text color={"firma.shade"} m={"10px"}>
+            {data.participants[0].name}
+          </Text>
+
+          <StatusIndicator text={data.participants[0].role} />
+          {numberOfParticipants > 1 && (
+            <StatusIndicator text={`+${numberOfParticipants - 1}`} />
+          )}
+        </Flex>
+      )
+    }
+  }
+
   return (
     <Box
       mt={"20px"}
-      p={"20px"}
+      p={"10px"}
       bg={"white"}
-      shadow="0px 2px 2px rgba(0, 0, 0, 0.15)"
+      border={"1px solid #E2E8F0"}
+      _hover={{
+        border: "1px solid white",
+        shadow: "0px 4px 4px rgba(0, 0, 0, 0.15)",
+      }}
     >
-      <Flex>
-        <Text>{data.projectName}</Text>
-        <Button>{data.projectType}</Button>
-        <Button>{data.projectStatus}</Button>
-        <Button>{data.position}</Button>
+      {/* Project name and the status indicators */}
+      <Flex mb={"10px"} wrap={"wrap"} align={"center"}>
+        <Text
+          fontSize={"24px"}
+          fontWeight={600}
+          color={"firma.text"}
+          m={"10px"}
+          flexShrink={0}
+        >
+          {data.projectName}
+        </Text>
+
+        <StatusIndicator text={data.projectType} />
+        <Spacer />
+        <StatusIndicator text={data.projectStatus} />
+        <StatusIndicator text={data.position} />
       </Flex>
 
-      <Text>{data.description}</Text>
+      {/* Description */}
+      <Text
+        fontSize={"16px"}
+        fontWeight={400}
+        lineHeight={"24px"}
+        color={"firma.shade"}
+        m={"10px"}
+      >
+        {data.description}
+      </Text>
 
-      <Flex>
-        <Text>Languages: {data.languages.join(", ")}</Text>
-        <Text>Technologies: {data.technologies.join(", ")}</Text>
+      {/* Languages, participants, and technologies */}
+      <Flex direction={"column"} wrap={"wrap"}>
+        <Flex>
+          <Flex direction={"column"} mr={"40px"}>
+            <Text fontWeight={600} m={"10px"} mb={0}>
+              Language(s)
+            </Text>
+            <Text color={"firma.shade"} m={"10px"}>
+              {data.languages.join(", ")}
+            </Text>
+          </Flex>
+
+          <Center>
+            <Divider orientation={"vertical"} h={"50%"} />
+          </Center>
+
+          <Flex direction={"column"} ml={"40px"}>
+            <Text fontWeight={600} m={"10px"} mb={0}>
+              Participants
+            </Text>
+
+            <GetProjectManager />
+          </Flex>
+        </Flex>
+
+        <Flex direction={"column"}>
+          <Text fontWeight={600} m={"10px"} mb={0}>
+            Technologies
+          </Text>
+          <Text color={"firma.shade"} m={"10px"}>
+            {data.technologies.join("・")}
+          </Text>
+        </Flex>
       </Flex>
     </Box>
   )
