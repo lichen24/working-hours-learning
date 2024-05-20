@@ -45,7 +45,7 @@ export const SearchAndFilterElement: React.FC<SearchAndFilterElementProps> = ({
   const Position: React.FC = () => (
     <Filter
       icon={<Icon />}
-      label={"Position"}
+      label={"Positions"}
       content={["Open positions", "No open positions"]}
       closeOnSelect={true}
       sortingValues={sortingValues}
