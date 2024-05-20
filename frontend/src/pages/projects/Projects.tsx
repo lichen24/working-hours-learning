@@ -59,6 +59,84 @@ export default function Projects() {
         "Prisma",
       ],
     },
+    {
+      id: 2,
+      projectName: "Project Gate 3.0",
+      description:
+        "Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry's standard dummy text ever since the 1500s, when an unknown printer took a galley of type and scrambled it to make a type specimen book.",
+      projectStatus: "Upcoming",
+      position: "Open positions",
+      projectType: "External",
+      languages: ["English", "Finnish"],
+      participants: [
+        {
+          id: 1,
+          name: "Tauno Ykkönen",
+          role: "Project Manager",
+          profileLink: "profileLink1",
+        },
+        {
+          id: 2,
+          name: "Liisa Kakkonen",
+          role: "Frontend Developer",
+          profileLink: "profileLink2",
+        },
+        {
+          id: 3,
+          name: "Toni Kolmonen",
+          role: "Backend Developer",
+          profileLink: "profileLink3",
+        },
+      ],
+      technologies: [
+        "React",
+        "Figma",
+        "TypeScript",
+        "Node.js",
+        "MariaDB",
+        "MySQL",
+        "Prisma",
+      ],
+    },
+    {
+      id: 3,
+      projectName: "Project Gate 1.0",
+      description:
+        "Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry's standard dummy text ever since the 1500s, when an unknown printer took a galley of type and scrambled it to make a type specimen book.",
+      projectStatus: "Ended",
+      position: "No open positions",
+      projectType: "Internal",
+      languages: ["Finnish"],
+      participants: [
+        {
+          id: 1,
+          name: "Tauno Ykkönen",
+          role: "Project Manager",
+          profileLink: "profileLink1",
+        },
+        {
+          id: 2,
+          name: "Liisa Kakkonen",
+          role: "Frontend Developer",
+          profileLink: "profileLink2",
+        },
+        {
+          id: 3,
+          name: "Toni Kolmonen",
+          role: "Backend Developer",
+          profileLink: "profileLink3",
+        },
+      ],
+      technologies: [
+        "React",
+        "Figma",
+        "TypeScript",
+        "Node.js",
+        "MariaDB",
+        "MySQL",
+        "Prisma",
+      ],
+    },
   ]
 
   return (
@@ -80,13 +158,15 @@ export default function Projects() {
         top={"-180px"} // 'SearchAndFilterElement' is moved on top of the hero image - this has to follow :)
       >
         <Heading lineHeight={"84px"}>Find More Projects</Heading>
-        <Text color={"firma.shade"}>
+        <Text color={"firma.shade"} mb={"10px"}>
           Lorem Ipsum has been the industry's standard dummy text
         </Text>
 
-        <Link>
-          <ProjectContainer data={projectDummyData[0]} />
-        </Link>
+        {projectDummyData.map((project) => (
+          <Link key={project.id}>
+            <ProjectContainer data={project} />
+          </Link>
+        ))}
       </Flex>
     </PageContainer>
   )

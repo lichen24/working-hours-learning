@@ -24,7 +24,7 @@ export const SortingValueElement: React.FC<SortingValueProps> = ({
   }
 
   return (
-    <Flex minH={"70px"} w={"100%"} wrap={"wrap"}>
+    <Flex minH={"50px"} w={"100%"} wrap={"wrap"}>
       {sortingValues.length !== 0 && (
         <Button
           variant={"gentleWhite"}

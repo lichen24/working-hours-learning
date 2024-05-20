@@ -67,7 +67,7 @@ export const ProjectContainer: React.FC<ProjectContainerProps> = ({ data }) => {
 
   return (
     <Box
-      mt={"20px"}
+      my={"10px"}
       p={"10px"}
       bg={"white"}
       border={"1px solid #E2E8F0"}
@@ -88,7 +88,7 @@ export const ProjectContainer: React.FC<ProjectContainerProps> = ({ data }) => {
           {data.projectName}
         </Text>
 
-        <StatusIndicator text={data.projectType} />
+        <StatusIndicator text={data.projectType} gategory={"projectType"} />
         <Spacer />
         <StatusIndicator text={data.projectStatus} />
         <StatusIndicator text={data.position} />

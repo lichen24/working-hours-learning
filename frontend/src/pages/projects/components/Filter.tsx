@@ -1,4 +1,4 @@
-import { ReactNode, useState, useEffect } from "react"
+import { ReactNode } from "react"
 import {
   Flex,
   Text,
@@ -31,21 +31,17 @@ export const Filter: React.FC<FilterProps> = ({
   sortingValues,
   setSortingValues,
 }) => {
-  const [valueClicked, setValueClicked] = useState("")
-
   // TODO: A bug that closes the menu when clicked any value
   // This will check if the value is already a soritng value
   // remove it if it is
   // add it if it is not
-  useEffect(() => {
-    if (valueClicked === "") {
-      return
-    } else if (sortingValues.includes(valueClicked)) {
-      setSortingValues(sortingValues.filter((value) => value !== valueClicked))
+  const handleValueClicked = (item: string) => {
+    if (sortingValues.includes(item)) {
+      setSortingValues(sortingValues.filter((value: string) => value !== item))
     } else {
-      setSortingValues([...sortingValues, valueClicked])
+      setSortingValues([...sortingValues, item])
     }
-  }, [valueClicked])
+  }
 
   return (
     <Flex
@@ -96,7 +92,7 @@ export const Filter: React.FC<FilterProps> = ({
                 <MenuItemOption
                   value={item}
                   key={item}
-                  onClick={() => setValueClicked(item)}
+                  onClick={() => handleValueClicked(item)}
                 >
                   {item}
                 </MenuItemOption>

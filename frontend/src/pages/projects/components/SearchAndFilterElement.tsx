@@ -38,7 +38,7 @@ export const SearchAndFilterElement: React.FC<SearchAndFilterElementProps> = ({
       icon={<Icon />}
       label={"Project Status"}
       content={{
-        "Project Status": ["On-going", "Upcoming", "Ended"],
+        "Project Status": ["Ongoing", "Upcoming", "Ended"],
         Positions: ["Open positions", "No open positions"],
       }}
       closeOnSelect={false}
@@ -70,6 +70,7 @@ export const SearchAndFilterElement: React.FC<SearchAndFilterElementProps> = ({
           "Database",
           "Design",
           "Project Management",
+          "Social Media",
         ],
       }}
       closeOnSelect={false}
