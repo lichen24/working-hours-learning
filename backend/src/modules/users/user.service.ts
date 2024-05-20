@@ -1,6 +1,6 @@
 import { Prisma } from "@prisma/client";
 import client from "../../db/prisma";
-import { userValidation } from "./user.validation";
+import { userValidation } from "./user.validator";
 import { z } from "zod";
 import bcrypt from "bcrypt";
 

@@ -27,7 +27,7 @@ const password = z
     message: "Password must contain at least one special character.",
   });
 
-export const validator = {
+const validator = {
   post: {
     body: z.object({
       firstName,
@@ -48,7 +48,7 @@ export const validator = {
   },
 };
 
-export const createUserValidation = z.object({
+const createUserValidation = z.object({
   firstName,
   lastName,
   email,
@@ -56,7 +56,7 @@ export const createUserValidation = z.object({
   password,
 });
 
-export const updateUserValidation = z.object({
+const updateUserValidation = z.object({
   body: z.object({
     firstName,
     lastName,
@@ -69,4 +69,5 @@ export const updateUserValidation = z.object({
 export const userValidation = {
   createUserValidation,
   updateUserValidation,
+  enrollmentYearValidator
 };

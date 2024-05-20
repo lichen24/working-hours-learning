@@ -1,6 +1,6 @@
 import express from "express";
 import validator from "../../middleware/validator";
-import { userValidation } from "./user.validation";
+import { userValidation } from "./user.validator";
 import { userController } from "./user.controller";
 import { authMiddleware } from "../../middleware/auth";
 

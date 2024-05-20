@@ -1,7 +1,7 @@
 import { z } from "zod";
 import userService from "./user.service";
 import { Request, Response } from "express";
-import { userValidation } from "./user.validation";
+import { userValidation } from "./user.validator";
 import { StatusCodes } from "http-status-codes";
 import { RequestError } from "../../utils/errors";
 
