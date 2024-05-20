@@ -12,7 +12,7 @@ projectWeekRouter.post(
 );
 
 projectWeekRouter.put(
-  "/projectWeek/:weekId",
+  "/projectWeek/:id",
   validator(updateProjectWeek),
   projectWeekController.updateExistingProjectWeek
 );

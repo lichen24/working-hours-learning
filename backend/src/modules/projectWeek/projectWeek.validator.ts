@@ -20,7 +20,6 @@ export const createProjectWeek = z.object({
 
 export const updateProjectWeek = z.object({
     isIntern,
-    adminsComment,
     sent
 });
 
