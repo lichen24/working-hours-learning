@@ -1,3 +1,10 @@
-const styles = {};
+const styles = {
+  global: {
+    body: {
+      bg: "firma.whiteBg",
+      overflowX: "hidden",
+    },
+  },
+}
 
-export default styles;
+export default styles

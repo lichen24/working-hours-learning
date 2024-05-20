@@ -1,5 +1,4 @@
 import { Link } from "@tanstack/react-router"
-import { TanStackRouterDevtools } from "@tanstack/router-devtools"
 import { Box, Flex, Text } from "@chakra-ui/react"
 
 // Every Link in the navbar
@@ -48,9 +47,6 @@ const NavbarRoutes = () => {
       {createLinkElement("/events", "Social & Events")}
 
       {createLinkElement("/staff", "Staff")}
-
-      {/* Remove this before deployment */}
-      <TanStackRouterDevtools />
     </>
   )
 }

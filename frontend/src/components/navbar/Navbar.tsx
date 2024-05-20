@@ -40,16 +40,16 @@ const Navbar = () => {
   }
 
   // Drawer attributes
-  const menuDrawerBreakpointWidth = 1024
+  const menuDrawerBreakpointWidth: number = 1050
   const { isOpen, onOpen, onClose } = useDisclosure()
-  const [isLargerThanMenuDrawerBreakpointWidth] = useMediaQuery(
+  const [isLargerThanMenuDrawerBreakpointWidth]: boolean[] = useMediaQuery(
     `(min-width: ${menuDrawerBreakpointWidth}px)`
   )
 
   return (
     <>
       <Box
-        bg="white"
+        bg="firma.whiteBg"
         h="80px"
         display="flex"
         justifyContent="center"
@@ -64,7 +64,7 @@ const Navbar = () => {
           <Flex gap="8px" justifyContent="center" alignItems="center">
             <Link to="/">
               <Text fontSize="33px" fontWeight="800" color={"firma.main"}>
-                ProjectGate
+                Project Gate
               </Text>
             </Link>
           </Flex>
@@ -73,7 +73,7 @@ const Navbar = () => {
 
           {/* Navigation links - on large screens */}
           <Show breakpoint={`(min-width: ${menuDrawerBreakpointWidth}px)`}>
-            <Flex gap="35px" alignItems="center">
+            <Flex gap={"35px"}>
               <NavbarRoutes />
             </Flex>
           </Show>
@@ -87,7 +87,9 @@ const Navbar = () => {
               <MenuButton
                 as={Button}
                 rightIcon={<FontAwesomeIcon icon={faCaretDown} />}
-                variant="ghost"
+                color={"black"}
+                bg={"transparent"}
+                border={"none"}
                 px="16px"
                 h="48px"
                 _hover={{ bg: "gray.100" }}
@@ -122,10 +124,14 @@ const Navbar = () => {
             </Menu>
 
             {/* Hamburger menu on small screens */}
-            <Show breakpoint={`(max-width: ${menuDrawerBreakpointWidth}px)`}>
+            <Show
+              breakpoint={`(max-width: ${menuDrawerBreakpointWidth - 1}px)`}
+            >
               <Button
-                variant="ghost"
                 onClick={onOpen}
+                color={"black"}
+                bg={"transparent"}
+                border={"none"}
                 _hover={{ bg: "gray.100" }}
               >
                 <FontAwesomeIcon icon={faBars} size="2xl" />
@@ -149,7 +155,7 @@ const Navbar = () => {
                         fontWeight="800"
                         color={"firma.main"}
                       >
-                        ProjectGate
+                        Project Gate
                       </Text>
                     </Link>
                   </DrawerHeader>

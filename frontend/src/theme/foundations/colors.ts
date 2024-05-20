@@ -45,6 +45,7 @@ const colors = {
     current: "#2DAC41",
     former: "#FD4646",
     shade: "#8385A4",
+    whiteBg: "#f5f5f5",
   },
 }
 

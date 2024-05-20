@@ -31,6 +31,7 @@ export default function TestPage() {
         <ColorPalette color="firma.current" />
         <ColorPalette color="firma.shade" />
         <ColorPalette color="firma.footer" />
+        <ColorPalette color="firma.whiteBg" />
       </Flex>
 
       <Divider pt={10} />
