@@ -6,7 +6,7 @@ import { StatusCodes } from "http-status-codes";
 import { RequestError } from "../../utils/errors";
 
 const createUser = async (req: Request, res: Response) => {
-  const body = req.body as z.infer<typeof userValidation.createUserValidation>;
+  const body = req.body as z.infer<typeof userValidation.createUserBodyValidation>;
 
   const user = await userService.get({ email: body.email });
   if (user) {

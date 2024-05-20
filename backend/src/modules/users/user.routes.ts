@@ -8,7 +8,7 @@ export const userRouter = express.Router();
 
 userRouter.post(
   "/",
-  validator(userValidation.createUserValidation),
+  validator(userValidation.createUserRouteValidation),
   userController.createUser
 );
 
