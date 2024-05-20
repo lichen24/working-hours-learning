@@ -1,12 +1,12 @@
 import { z } from "zod";
 import userService from "./user.service";
 import { Request, Response } from "express";
-import { userValidation } from "./user.validation";
+import { userValidation } from "./user.validator";
 import { StatusCodes } from "http-status-codes";
 import { RequestError } from "../../utils/errors";
 
 const createUser = async (req: Request, res: Response) => {
-  const body = req.body as z.infer<typeof userValidation.createUserValidation>;
+  const body = req.body as z.infer<typeof userValidation.createUserBodyValidation>;
 
   const user = await userService.get({ email: body.email });
   if (user) {
@@ -17,6 +17,27 @@ const createUser = async (req: Request, res: Response) => {
   res.status(201);
 };
 
+const getUserById = async (req: Request, res: Response) => {
+  let userId = req.user!.userId
+
+  // TODO: Allow fetching other users if the user is admin
+  if (userId !== req.params.userId) {
+    throw new RequestError(StatusCodes.FORBIDDEN, "Cannot access other users");
+  }
+
+  const user = await userService.getSimple({ id: userId })
+
+  res.send(user);
+}
+
+const getSelf = async (req: Request, res: Response) => {
+  const userId = req.user!.userId
+  const user = await userService.getSimple({ id: userId })
+  res.json(user)
+}
+
 export const userController = {
   createUser,
+  getUserById,
+  getSelf
 };

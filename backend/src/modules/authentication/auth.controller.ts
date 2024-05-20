@@ -12,13 +12,12 @@ const loginRoute = async (req: Request, res: Response) => {
     );
   }
 
-  const token = authService.login(req.body.email, req.body.password);
+  const token = await authService.login(req.body.email, req.body.password);
 
   res.cookie("auth-token", token, {
     httpOnly: true,
     maxAge: JWT_EXPIRES_IN_MS,
-  });
-  res.status(200);
+  }).sendStatus(200);
 };
 
 const heartbeatRoute = async (req: Request, res: Response) => {

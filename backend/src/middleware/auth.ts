@@ -1,6 +1,8 @@
 import jwt from "jsonwebtoken";
 import { NextFunction, Request, Response } from "express";
 import { JWTPayload, JWT_ALG, JWT_ISSUER, JWT_PUBLIC_KEY } from "../utils/jwt";
+import { RequestError } from "../utils/errors";
+import { StatusCodes } from "http-status-codes";
 
 /**
  * Verifies the access token and, if the token is valid, adds the authenticated
@@ -29,6 +31,28 @@ function verifyAndContinue(req: Request, res: Response, next: NextFunction) {
   );
 }
 
+function verifyOrThrow(req: Request, res: Response, next: NextFunction) {
+  const token = req.cookies["auth-token"];
+
+  if (!token) {
+    throw new RequestError(StatusCodes.UNAUTHORIZED, "Not logged in");
+  }
+
+  jwt.verify(
+    token,
+    JWT_PUBLIC_KEY,
+    { algorithms: [JWT_ALG], issuer: JWT_ISSUER },
+    (err, decoded) => {
+      if (err || !decoded) {
+        throw new RequestError(StatusCodes.UNAUTHORIZED, "Invalid token");
+      }
+      req.user = decoded as JWTPayload;
+      next();
+    }
+  );
+}
+
 export const authMiddleware = {
   verifyAndContinue,
+  verifyOrThrow
 };

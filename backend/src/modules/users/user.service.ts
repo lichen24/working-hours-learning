@@ -1,6 +1,6 @@
 import { Prisma } from "@prisma/client";
 import client from "../../db/prisma";
-import { userValidation } from "./user.validation";
+import { userValidation } from "./user.validator";
 import { z } from "zod";
 import bcrypt from "bcrypt";
 
@@ -38,6 +38,21 @@ const get = async (unique: Prisma.UserWhereUniqueInput) => {
   });
 };
 
+const getSimple = async (unique: Prisma.UserWhereUniqueInput) => {
+  return await client.user.findUnique({
+    where: unique,
+    select: {
+      bio: true,
+      firstName: true,
+      lastName: true,
+      email: true,
+      id: true,
+      privilege: true,
+      lastLogin: true,
+    }
+  });
+};
+
 const getAll = async () => {
   return await client.user.findMany();
 };
@@ -47,6 +62,7 @@ const userService = {
   update,
   remove,
   get,
+  getSimple,
   getAll,
 };
 

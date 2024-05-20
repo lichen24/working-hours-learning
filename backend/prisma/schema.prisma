@@ -72,7 +72,6 @@ enum Privilege {
 model Skill {
   id           String                  @id @default(uuid())
   name         String                  @db.VarChar(50)
-  color        String                  @db.VarChar(6)
   users        SkillsOnUser[]
   applications ApplicationsOnProject[]
 
@@ -82,7 +81,6 @@ model Skill {
 model Role {
   id                     String                   @id @default(uuid())
   name                   String                   @db.VarChar(50)
-  color                  String                   @db.VarChar(6)
   users                  RolesOnUser[]            @relation("roles")
   positions              PositionsOnUser[]        @relation("positions")
   applications           ApplicationsOnProject[]
