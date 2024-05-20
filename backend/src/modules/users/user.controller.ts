@@ -1,12 +1,12 @@
 import { z } from "zod";
 import userService from "./user.service";
 import { Request, Response } from "express";
-import { userValidation } from "./user.validator";
+import { userValidator } from "./user.validator";
 import { StatusCodes } from "http-status-codes";
 import { RequestError } from "../../utils/errors";
 
 const createUser = async (req: Request, res: Response) => {
-  const body = req.body as z.infer<typeof userValidation.createUserBodyValidation>;
+  const body = req.body as z.infer<typeof userValidator.createUserValidation>['body'];
 
   const user = await userService.get({ email: body.email });
   if (user) {
