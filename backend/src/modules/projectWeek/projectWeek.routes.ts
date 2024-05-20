@@ -8,11 +8,17 @@ export const projectWeekRouter = express.Router();
 projectWeekRouter.post(
   "/projectWeek",
   validator(createProjectWeek),
-  projectWeekController.createNewProjectWeek
+  (res, req) => {projectWeekController.createNewProjectWeek(res, req)}
 );
 
 projectWeekRouter.put(
   "/projectWeek/:id",
   validator(updateProjectWeek),
-  projectWeekController.updateExistingProjectWeek
+  (res, req) => {projectWeekController.updateExistingProjectWeek(res,req)}
+);
+
+projectWeekRouter.put(
+  "/projectWeek/all/:id",
+  validator(updateProjectWeek),
+  (res, req) => {projectWeekController.updateExistingProjectWeek(res, req)}
 );

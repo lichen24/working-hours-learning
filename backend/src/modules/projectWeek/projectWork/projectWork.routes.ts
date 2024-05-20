@@ -1,6 +1,6 @@
 import express from "express";
 import validator from "../../../middleware/validator";
-import { createProjectWork } from "./projectWork.validator";
+import { createProjectWork, updateProjectWork } from "./projectWork.validator";
 import { projectWorkController } from "./projectWork.controller";
 
 export const projectWorkRouter = express.Router();
@@ -8,5 +8,11 @@ export const projectWorkRouter = express.Router();
 projectWorkRouter.post(
   "/projectWork",
   validator(createProjectWork),
-  projectWorkController.createNewProjectWork
+  (res, req) => {projectWorkController.createNewProjectWork(res,req)}
 );
+
+projectWorkRouter.post(
+  "/projectWork/:id",
+  validator(updateProjectWork),
+  (res, req) => {projectWorkController.updateProjectWork(res, req)}
+)

@@ -1,31 +1,42 @@
 import { inspect } from "node:util";
-import { z } from "zod";
+import { boolean, z } from "zod";
 
-const isIntern = z.coerce.boolean();
-const adminsComment = z.coerce.string();
-const courseId = z.coerce.string();
-const userId = z.coerce.string();
-const projectId = z.coerce.string();
-const weekId = z.coerce.string();
-const sent = z.coerce.boolean();
+const isIntern = z.boolean();
+const adminsComment = z.string();
+const courseId = z.string();
+const userId = z.string();
+const projectId = z.string();
+const weekId = z.string();
+const sent = z.boolean();
 
 export const createProjectWeek = z.object({
+  body: z.object({
   isIntern,
   adminsComment,
   courseId,
   userId,
   projectId,
   weekId,
+  })
 });
 
 export const updateProjectWeek = z.object({
-    isIntern,
+  body: z.object({  
+  isIntern,
     sent
+  })
+});
+
+export const sentProjectWeek = z.object({
+  body: z.object({
+    sent
+  })
 });
 
 export const projectWeekValidator = {
   createProjectWeek,
   updateProjectWeek,
+  sentProjectWeek
 };
 
 
