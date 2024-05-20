@@ -1,19 +1,13 @@
-import client from "../../db/prisma";
-import { createPeerAssessment } from "./peerAssessment.validator";
 import { z } from "zod";
 import { Prisma } from "@prisma/client";
+import client from "../../db/prisma";
 
-const create = async (input: z.infer<typeof createPeerAssessment>) => {
+import { createPeerAssessment } from "./peerAssessment.validator";
+
+const create = async (input: z.infer<typeof createPeerAssessment>["body"]) => {
   return await client.peerAssessment.create({
     data: {
       ...input,
-      activeGrade: 2,
-      attendanceGrade: 1,
-      performanceGrade: 4,
-      technicalGrade: 4,
-      softSkillsGrade: 3,
-      describeGrade: 2,
-      workAgainGrade: 2
     },
   });
 };
