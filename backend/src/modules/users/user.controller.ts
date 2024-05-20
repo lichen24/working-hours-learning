@@ -17,6 +17,27 @@ const createUser = async (req: Request, res: Response) => {
   res.status(201);
 };
 
+const getUserById = async (req: Request, res: Response) => {
+  let userId = req.user!.userId
+
+  // TODO: Allow fetching other users if the user is admin
+  if (userId !== req.params.userId) {
+    throw new RequestError(StatusCodes.FORBIDDEN, "Cannot access other users");
+  }
+
+  const user = await userService.get({ id: userId })
+
+  res.send(user);
+}
+
+const getSelf = async (req: Request, res: Response) => {
+  const userId = req.user!.userId
+  const user = await userService.get({ id: userId })
+  res.json(user)
+}
+
 export const userController = {
   createUser,
+  getUserById,
+  getSelf
 };
