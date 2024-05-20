@@ -1,11 +1,7 @@
 import { NextFunction, Request, Response } from "express";
 import { exampleService } from "./example.service";
 
-const listExamplesRoute = (
-  req: Request,
-  res: Response,
-  next: NextFunction
-) => {
+const listExamplesRoute = (req: Request, res: Response, next: NextFunction) => {
   const data = exampleService.getAll();
   res.status(200).json(data);
 };
