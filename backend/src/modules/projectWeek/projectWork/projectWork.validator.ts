@@ -30,7 +30,7 @@ export const createProjectWork = z.object({
 
 export const sentProjectWork = z.object({
   body: z.object({
-    sent: z.boolean(),
+    sent,
   })
 })
 
