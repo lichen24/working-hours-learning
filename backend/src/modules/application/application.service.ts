@@ -1,28 +1,22 @@
-import { $Enums } from "@prisma/client";
+import { ApplicationStatus } from "@prisma/client";
 import assert from "assert";
-import client from "../../../db/client";
-import { genSnowflake } from "../../../id";
+import client from "../../db/prisma";
 
 // Function to create a new application
-export async function createApplication(
-  projectId: bigint,
-  applicantId: bigint,
-  roleId: bigint,
-  skillId: bigint,
-  courseId: bigint,
+async function createApplication(
+  projectId: string,
+  applicantId: string,
+  roleId: string,
+  skillId: string,
+  courseId: string,
   priority: number,
   body: string,
   appliedAt?: Date,
-  status?: $Enums.ApplicationStatus
+  status?: ApplicationStatus
 ) {
-  assert(priority <= 2 && priority >= 0, "Invalid priority");
-
-  const snowflake = genSnowflake();
-
   // Create a new application in the database
   await client.applicationsOnProject.create({
     data: {
-      id: snowflake,
       projectId,
       applicantId,
       skillId,
@@ -37,15 +31,15 @@ export async function createApplication(
 }
 
 interface IApplicationFilter {
-  projectId?: bigint;
-  roleId?: bigint;
-  applicantId?: bigint;
-  courseId?: bigint;
+  projectId?: string;
+  roleId?: string;
+  applicantId?: string;
+  courseId?: string;
   enrollmentYear?: number;
 }
 
 // Function to find applications based on a filter
-export async function findApplicationByFilter(filter: IApplicationFilter) {
+async function findApplicationByFilter(filter: IApplicationFilter) {
   const result = await client.applicationsOnProject.findMany({
     orderBy: {
       priority: "asc",
@@ -102,9 +96,9 @@ export async function findApplicationByFilter(filter: IApplicationFilter) {
 }
 
 // Function to check if a user is enrolled in an active course
-export async function isUserInActiveCourse(
-  userId: bigint,
-  courseId: bigint
+async function isUserInActiveCourse(
+  userId: string,
+  courseId: string
 ): Promise<boolean> {
   const result = await client.coursesOnStudent.findFirst({
     where: { courseId, studentId: userId, course: { isActive: true } },
@@ -114,9 +108,9 @@ export async function isUserInActiveCourse(
 }
 
 // Function to get the count of open positions in a project for a specific role
-export async function getProjectPositionsOpenCount(
-  projectId: bigint,
-  roleId: bigint
+async function getProjectPositionsOpenCount(
+  projectId: string,
+  roleId: string
 ): Promise<number> {
   const totalOpenPositions =
     (
@@ -136,4 +130,11 @@ export async function getProjectPositionsOpenCount(
   if (result < 0) result = 0;
 
   return result;
+}
+
+export const applicationService = {
+  createApplication,
+  findApplicationByFilter,
+  isUserInActiveCourse,
+  getProjectPositionsOpenCount
 }
