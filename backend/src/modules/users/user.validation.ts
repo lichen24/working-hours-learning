@@ -12,9 +12,20 @@ export const enrollmentYearValidator = z
 
 const password = z
   .string()
-  .max(40)
-  // Minimum eight characters, at least one uppercase letter, one lowercase letter and one number
-  .regex(/^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)[a-zA-Z\d]{8,}$/);
+  .max(40, { message: "Password must be 40 characters or fewer." })
+  .min(8, { message: "Password must be at least 8 characters long." })
+  .refine((val) => /[A-Z]/.test(val), {
+    message: "Password must contain at least one uppercase letter.",
+  })
+  .refine((val) => /[a-z]/.test(val), {
+    message: "Password must contain at least one lowercase letter.",
+  })
+  .refine((val) => /\d/.test(val), {
+    message: "Password must contain at least one digit.",
+  })
+  .refine((val) => /[\W_]/.test(val), {
+    message: "Password must contain at least one special character.",
+  });
 
 export const validator = {
   post: {
