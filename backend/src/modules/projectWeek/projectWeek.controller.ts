@@ -39,6 +39,7 @@ const SentWeek = async (req:Request, res: Response) => {
   try {
 const body = req.body as z.infer<typeof sentProjectWeek>["body"];
 const updateWeek = await projectWeekService.sent(req.params.id, body)
+console.log(updateWeek)
 res.status(200).send() 
   } catch {
     res.status(400).send("Issue either nonexistant or bad params")

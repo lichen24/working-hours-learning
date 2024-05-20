@@ -34,23 +34,9 @@ export const sentProjectWork = z.object({
   })
 })
 
-export const updateProjectWork = z.object({
-  body: z.object({
-    id,
-    weekId,
-    courseId,
-    projectId,
-    userId,
-    remoteWork,
-    workDescription,
-    date,
-    startTime,
-    endTime,
-  }),
-});
+
 
 export const ProjectWorkValidator = {
-  updateProjectWork,
   createProjectWork,
   sentProjectWork,
 };

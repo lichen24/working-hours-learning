@@ -25,14 +25,9 @@ const createNewProjectWork = async (req: Request, res: Response) => {
 
 const updateProjectWork = async (req: Request, res: Response) => {
   const body = req.body as z.infer<typeof sentProjectWork>["body"];
-  console.log(body)
-  const data2 = await projectWorkService.getall(req.params.weekId)
-  console.log(data2)
-  if (!data2) {
-    res.status(400).send("no vihhu")
-  }
-  const data = await projectWorkService.sent(req.params.weekId, body)
-  res.status(200).json(data2)
+  const data = await projectWorkService.sent(req.params.id, body)
+  console.log(data)
+  res.status(200).json(data)
 }
 export const projectWorkController = {
   createNewProjectWork,
