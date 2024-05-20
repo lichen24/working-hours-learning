@@ -1,5 +1,8 @@
 import { z } from "zod";
 
+// Two test user IDs, testUser and testUser2
+// testC and testP course and project IDs
+
 const id = z.coerce.string();
 const assesserId = z.coerce.string();
 const assessedId = z.coerce.string();

@@ -7,13 +7,13 @@ const create = async (input: z.infer<typeof createPeerAssessment>) => {
   return await client.peerAssessment.create({
     data: {
       ...input,
-      activeGrade: 3,
-      attendanceGrade: 2,
-      performanceGrade: 2,
-      technicalGrade: 2,
-      softSkillsGrade: 2,
+      activeGrade: 2,
+      attendanceGrade: 1,
+      performanceGrade: 4,
+      technicalGrade: 4,
+      softSkillsGrade: 3,
       describeGrade: 2,
-      workAgainGrade: 2,
+      workAgainGrade: 2
     },
   });
 };
