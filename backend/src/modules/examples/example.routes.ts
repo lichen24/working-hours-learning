@@ -5,14 +5,14 @@ import { exampleIdSchema } from "./example.validation";
 
 export const exampleRouter = express.Router();
 
-// GET /examples
-exampleRouter.get("/", (req, res) => {
-  res.send("Hello from examples route!");
-});
+// exampleRouter.get("/", (req, res) => {
+//   res.send("Hello from examples route!");
+// });
 
 exampleRouter.get("/", exampleController.listExamplesRoute);
-exampleRouter.get(
-  "/:id",
-  validator(exampleIdSchema),
-  exampleController.listOneExampleRoute
-);
+
+// exampleRouter.get(
+//   "/:id",
+//   validator(exampleIdSchema),
+//   exampleController.listOneExampleRoute
+// );
