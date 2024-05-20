@@ -1,7 +1,7 @@
 import { NextFunction, Request, Response } from "express";
 import projectWeekService from "./projectWeek.service";
 import { z } from "zod";
-import { createProjectWeek } from "./projectWeek.validator";
+import { createProjectWeek, updateProjectWeek } from "./projectWeek.validator";
 import { RequestError } from "../../utils/errors";
 import { StatusCodes } from "http-status-codes";
 
@@ -23,6 +23,17 @@ const createNewProjectWeek = async (req: Request, res: Response) => {
     res.status(409).send("Issue with non existing user, project or course"); //This db structure requires for these 3 fiels to be created because theyre fk and pk same time
   }
 };
+
+const updateExistingProjectWeek = async (req: Request, res: Response) => {
+  try {
+    const body = req.body as z.infer<typeof updateProjectWeek>;
+    const updateWeek = await projectWeekService.update(req.params.id, body)
+    res.status(200).json(updateWeek)
+  } catch {
+    res.status(400).send("Issue either nonexistant or bad params")
+  }
+};
 export const projectWeekController = {
   createNewProjectWeek,
+  updateExistingProjectWeek,
 };

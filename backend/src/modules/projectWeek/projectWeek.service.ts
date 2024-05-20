@@ -25,10 +25,24 @@ const get = async (unique: Prisma.ProjectWeekWhereUniqueInput) => {
     where: unique,
   });
 };
+//Update existing week
+const update = async (weekId: string, data:z.infer<typeof projectWeekValidator.updateProjectWeek>) => {
+  await client.projectWeek.update({
+    where: {weekId : weekId},
+    data,
+  });
+};
+  
+//Sent Week -> Also sents all ProjectWor'ks or checks they're sent
+// TO DO
+
+// Admin Verify Week
+// TO DO
 
 const projectWeekService = {
   create,
   get,
+  update,
 };
 
 //Function to get current week seems to work, note considers january 1 to be in first week always and startign from there its not perfect
