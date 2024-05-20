@@ -8,11 +8,15 @@ export const projectWorkRouter = express.Router();
 projectWorkRouter.post(
   "/projectWork",
   validator(createProjectWork),
-  (res, req) => {projectWorkController.createNewProjectWork(res,req)}
+  (res, req) => {
+    projectWorkController.createNewProjectWork(res, req);
+  }
 );
 
 projectWorkRouter.put(
   "/projectWork/:id",
   validator(sentProjectWork),
-  (res, req) => {projectWorkController.updateProjectWork(res, req)}
-)
+  (res, req) => {
+    projectWorkController.updateProjectWork(res, req);
+  }
+);

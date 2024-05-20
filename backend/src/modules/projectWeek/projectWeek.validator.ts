@@ -11,33 +11,32 @@ const sent = z.boolean();
 
 export const createProjectWeek = z.object({
   body: z.object({
-  isIntern,
-  adminsComment,
-  courseId,
-  userId,
-  projectId,
-  weekId,
-  })
+    isIntern,
+    adminsComment,
+    courseId,
+    userId,
+    projectId,
+    weekId,
+  }),
 });
 
 export const updateProjectWeek = z.object({
-  body: z.object({  
-    sent
-  })
+  body: z.object({
+    sent,
+  }),
 });
 
 export const sentProjectWeek = z.object({
   body: z.object({
-    sent
-  })
+    sent,
+  }),
 });
 
 export const projectWeekValidator = {
   createProjectWeek,
   updateProjectWeek,
-  sentProjectWeek
+  sentProjectWeek,
 };
-
 
 /*
 https://github.com/colinhacks/zod/issues/2461

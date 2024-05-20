@@ -14,27 +14,25 @@ const sent = z.boolean();
 
 //Date must be in format 0000-00-00T00:00:00.000Z
 export const createProjectWork = z.object({
-  body: z.object ({
-  id,
-  weekId,
-  courseId,
-  projectId,
-  userId,
-  remoteWork,
-  workDescription,
-  date, //DB WILL CREATE THIS IF MISSING
-  startTime, //DB WILL CREATE THIS IF MISSING
-  endTime, //DB WILL CREATE THIS IF MISSING
-  })
+  body: z.object({
+    id,
+    weekId,
+    courseId,
+    projectId,
+    userId,
+    remoteWork,
+    workDescription,
+    date, //DB WILL CREATE THIS IF MISSING
+    startTime, //DB WILL CREATE THIS IF MISSING
+    endTime, //DB WILL CREATE THIS IF MISSING
+  }),
 });
 
 export const sentProjectWork = z.object({
   body: z.object({
     sent,
-  })
-})
-
-
+  }),
+});
 
 export const ProjectWorkValidator = {
   createProjectWork,

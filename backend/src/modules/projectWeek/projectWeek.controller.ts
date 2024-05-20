@@ -1,7 +1,11 @@
 import { NextFunction, Request, Response } from "express";
 import projectWeekService from "./projectWeek.service";
 import { z } from "zod";
-import { createProjectWeek, sentProjectWeek, updateProjectWeek } from "./projectWeek.validator";
+import {
+  createProjectWeek,
+  sentProjectWeek,
+  updateProjectWeek,
+} from "./projectWeek.validator";
 import { RequestError } from "../../utils/errors";
 import { StatusCodes } from "http-status-codes";
 import projectWorkService from "./projectWork/projectWork.service";
@@ -28,25 +32,27 @@ const createNewProjectWeek = async (req: Request, res: Response) => {
 const updateExistingProjectWeek = async (req: Request, res: Response) => {
   try {
     const body = req.body as z.infer<typeof updateProjectWeek>["body"];
-    const updateWeek = await projectWeekService.update(req.params.id, body)
-    res.status(200).json(updateWeek)
+    const updateWeek = await projectWeekService.update(req.params.id, body);
+    res.status(200).json(updateWeek);
   } catch {
-    res.status(400).send("Issue either nonexistant or bad params")
+    res.status(400).send("Issue either nonexistant or bad params");
   }
 };
 
-const SentWeek = async (req:Request, res: Response) => {
+const SentWeek = async (req: Request, res: Response) => {
   try {
-const body = req.body as z.infer<typeof sentProjectWeek>["body"];
-const updateWeek = await projectWeekService.sent(req.params.id, body)
-console.log(updateWeek)
-res.status(200).send() 
+    const body = req.body as z.infer<typeof sentProjectWeek>["body"];
+    const joku = req.body as z.infer<typeof sentProjectWork>["body"];
+    const updateWeek = await projectWeekService.sent(req.params.id, body);
+    const updateWork = await projectWorkService.sent(req.params.id, joku);
+    console.log(updateWeek, updateWork);
+    res.status(200).send();
   } catch {
-    res.status(400).send("Issue either nonexistant or bad params")
+    res.status(400).send("Issue either nonexistant or bad params");
   }
-}
+};
 export const projectWeekController = {
   createNewProjectWeek,
   updateExistingProjectWeek,
-  SentWeek
+  SentWeek,
 };
