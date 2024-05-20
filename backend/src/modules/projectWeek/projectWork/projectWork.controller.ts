@@ -1,12 +1,12 @@
 import { NextFunction, Request, Response } from "express";
 import { z } from "zod";
 import projectWorkService from "./projectWork.service";
-import { createProjectWork } from "./projectWork.validator";
+import { createProjectWork, sentProjectWork } from "./projectWork.validator";
 
 //Creates new projectWork entry
 const createNewProjectWork = async (req: Request, res: Response) => {
   try {
-    const body = req.body as z.infer<typeof createProjectWork>;
+    const body = req.body as z.infer<typeof createProjectWork>["body"];
     const existing = await projectWorkService.get({
       //verifies that theres no all ready existing entry by same id
       id: body.id,
@@ -23,6 +23,13 @@ const createNewProjectWork = async (req: Request, res: Response) => {
   }
 };
 
+const updateProjectWork = async (req: Request, res: Response) => {
+  const body = req.body as z.infer<typeof sentProjectWork>["body"];
+  const data = await projectWorkService.sent(req.params.id, body);
+  console.log(data);
+  res.status(200).json(data);
+};
 export const projectWorkController = {
   createNewProjectWork,
+  updateProjectWork,
 };

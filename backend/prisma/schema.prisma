@@ -337,7 +337,7 @@ model ProjectWeek {
 model ProjectWork {
   id              String      @id
   projectWeeks    ProjectWeek @relation(fields: [courseId, userId, projectId, weekId], references: [courseId, userId, projectId, weekId])
-  weekId          String
+  weekId          String      
   courseId        String
   projectId       String
   userId          String
