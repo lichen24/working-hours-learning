@@ -35,6 +35,12 @@ const remove = async (userId: string) => {
 const get = async (unique: Prisma.UserWhereUniqueInput) => {
   return await client.user.findUnique({
     where: unique,
+  });
+};
+
+const getSimple = async (unique: Prisma.UserWhereUniqueInput) => {
+  return await client.user.findUnique({
+    where: unique,
     select: {
       bio: true,
       firstName: true,
@@ -56,6 +62,7 @@ const userService = {
   update,
   remove,
   get,
+  getSimple,
   getAll,
 };
 

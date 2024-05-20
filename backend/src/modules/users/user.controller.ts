@@ -25,14 +25,14 @@ const getUserById = async (req: Request, res: Response) => {
     throw new RequestError(StatusCodes.FORBIDDEN, "Cannot access other users");
   }
 
-  const user = await userService.get({ id: userId })
+  const user = await userService.getSimple({ id: userId })
 
   res.send(user);
 }
 
 const getSelf = async (req: Request, res: Response) => {
   const userId = req.user!.userId
-  const user = await userService.get({ id: userId })
+  const user = await userService.getSimple({ id: userId })
   res.json(user)
 }
 

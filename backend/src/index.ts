@@ -27,7 +27,7 @@ const apiRouter = express.Router();
 apiRouter.use(exampleRouter);
 
 apiRouter.use('/auth', authRouter);
-apiRouter.use(userRouter);
+apiRouter.use('/user', userRouter);
 
 apiRouter.use(projectWeekRouter);
 apiRouter.use(projectWorkRouter);

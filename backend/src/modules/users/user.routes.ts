@@ -13,13 +13,13 @@ userRouter.post(
 );
 
 userRouter.get(
-  "/:userId",
-  authMiddleware.verifyOrThrow,
-  userController.getUserById
-);
-
-userRouter.get(
   "/self",
   authMiddleware.verifyOrThrow,
   userController.getSelf
+);
+
+userRouter.get(
+  "/:userId",
+  authMiddleware.verifyOrThrow,
+  userController.getUserById
 );
