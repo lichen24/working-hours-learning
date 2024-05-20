@@ -1,14 +1,14 @@
-import { $Enums, StudentProfile } from "@prisma/client";
-import client from "../../../db/client";
+import { Privilege, StudentProfile } from "@prisma/client";
+import client from "../../db/prisma";
 
 // Interface for the full user profile
 export interface FullUserProfile {
   id: string;
   firstName: string;
   lastName: string;
-  bio: string;
+  bio: string | null;
   email: string;
-  privilege: $Enums.Privilege;
+  privilege: Privilege;
   lastLogin: string;
   hasGraduated: boolean;
   enrollmentYear: number;
@@ -21,20 +21,18 @@ export interface FullUserProfile {
 // Interface for the skill
 interface Skill {
   name: string;
-  color: string;
   isDesired: boolean;
 }
 
 // Interface for the role
 interface Role {
   name: string;
-  color: string;
   isInterested: boolean;
 }
 
 // Retrieve the full user profile
-export async function getFullProfile(
-  userId: bigint
+async function getFullProfile(
+  userId: string
 ): Promise<FullUserProfile | null> {
   const result = await client.user.findUnique({
     where: { id: userId },
@@ -50,7 +48,6 @@ export async function getFullProfile(
           role: {
             select: {
               name: true,
-              color: true,
             },
           },
           isInterested: true,
@@ -61,7 +58,6 @@ export async function getFullProfile(
           skill: {
             select: {
               name: true,
-              color: true,
             },
           },
           isDesired: true,
@@ -79,8 +75,8 @@ export async function getFullProfile(
           competenceTrack: {
             select: {
               name: true,
-            },
-          },
+            }
+          }
         },
       },
     },
@@ -93,19 +89,17 @@ export async function getFullProfile(
   // Map the skills and roles to a simplified structure
   const skills: Skill[] = result.skills.map((skill) => ({
     name: skill.skill.name,
-    color: skill.skill.color,
     isDesired: skill.isDesired,
   }));
 
   const roles: Role[] = result.roles.map((role) => ({
     name: role.role.name,
-    color: role.role.color,
     isInterested: role.isInterested,
   }));
 
   // Create the full profile object
   const profile: FullUserProfile = {
-    id: userId.toString(),
+    id: userId,
     firstName: result.firstName,
     lastName: result.lastName,
     bio: result.bio,
@@ -114,17 +108,19 @@ export async function getFullProfile(
     lastLogin: result.lastLogin.toISOString(),
     skills,
     roles,
-    studyTrack: result.profile?.studyTrack?.name,
-    competenceTrack: result.profile?.competenceTrack?.name,
-    ...result.profile,
+
+    // Again, there is some weird typescript sh*t going on here...
+    ...result.profile!,
+    studyTrack: result.profile!.studyTrack!.name,
+    competenceTrack: result.profile!.competenceTrack!.name,
   };
 
   return profile;
 }
 
 // Create or modify the user profile
-export async function createOrModifyProfile(
-  userId: bigint,
+async function createOrModifyProfile(
+  userId: string,
   profile: Omit<StudentProfile, "id">
 ) {
   await client.studentProfile.upsert({
@@ -132,4 +128,9 @@ export async function createOrModifyProfile(
     update: profile,
     create: { id: userId, ...profile },
   });
+}
+
+export const profileService = {
+  createOrModifyProfile,
+  getFullProfile
 }
