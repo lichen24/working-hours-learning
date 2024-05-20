@@ -4,16 +4,16 @@ import validator from "../../middleware/validator";
 import { applicationValidator } from "./application.validator";
 import { authMiddleware } from "../../middleware/auth";
 
-export const authRouter = express.Router();
+export const applicationRouter = express.Router();
 
-authRouter.post(
+applicationRouter.post(
   "/",
   authMiddleware.verifyOrThrow,
   validator(applicationValidator.createApplicationValidation),
   applicationController.createApplication
 );
 
-authRouter.get(
+applicationRouter.get(
   "/",
   authMiddleware.verifyOrThrow,
   validator(applicationValidator.getApplicationValidation),
