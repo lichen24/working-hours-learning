@@ -27,16 +27,14 @@ const password = z
     message: "Password must contain at least one special character.",
   });
 
-const createUserBodyValidation = z.object({
-  firstName,
-  lastName,
-  email,
-  enrollmentYear: enrollmentYearValidator,
-  password,
-});
-
-const createUserRouteValidation = z.object({
-  body: createUserBodyValidation,
+const createUserValidation = z.object({
+  body: z.object({
+    firstName,
+    lastName,
+    email,
+    enrollmentYear: enrollmentYearValidator,
+    password,
+  }),
 });
 
 const updateUserValidation = z.object({
@@ -49,10 +47,9 @@ const updateUserValidation = z.object({
   }),
 });
 
-export const userValidation = {
-  createUserBodyValidation,
-  createUserRouteValidation,
+export const userValidator = {
+  createUserValidation,
   updateUserValidation,
-  
-  enrollmentYearValidator
+
+  enrollmentYearValidator,
 };

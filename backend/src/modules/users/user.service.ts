@@ -1,11 +1,11 @@
 import { Prisma } from "@prisma/client";
 import client from "../../db/prisma";
-import { userValidation } from "./user.validator";
+import { userValidator } from "./user.validator";
 import { z } from "zod";
 import bcrypt from "bcrypt";
 
 const create = async (
-  input: z.infer<typeof userValidation.createUserValidation>
+  input: z.infer<typeof userValidator.createUserValidation>["body"]
 ) => {
   const hash = await bcrypt.hash(input.password, 10);
   return await client.user.create({
@@ -18,7 +18,7 @@ const create = async (
 
 const update = async (
   userId: string,
-  data: z.infer<typeof userValidation.updateUserValidation>
+  data: z.infer<typeof userValidator.updateUserValidation>
 ) => {
   await client.user.update({
     where: { id: userId },
@@ -49,7 +49,7 @@ const getSimple = async (unique: Prisma.UserWhereUniqueInput) => {
       id: true,
       privilege: true,
       lastLogin: true,
-    }
+    },
   });
 };
 

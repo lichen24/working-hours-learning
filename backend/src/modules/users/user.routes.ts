@@ -1,6 +1,6 @@
 import express from "express";
 import validator from "../../middleware/validator";
-import { userValidation } from "./user.validator";
+import { userValidator } from "./user.validator";
 import { userController } from "./user.controller";
 import { authMiddleware } from "../../middleware/auth";
 
@@ -8,7 +8,7 @@ export const userRouter = express.Router();
 
 userRouter.post(
   "/",
-  validator(userValidation.createUserRouteValidation),
+  validator(userValidator.createUserValidation),
   userController.createUser
 );
 

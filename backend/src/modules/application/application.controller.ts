@@ -4,13 +4,13 @@ import { Privilege } from "@prisma/client";
 import { Request, Response } from "express";
 import userService from "../users/user.service";
 import { RequestError } from "../../utils/errors";
-import { StatusCodes } from "http-status-codes";
 import { applicationService } from "./application.service";
+import { StatusCodes } from "http-status-codes";
 
 async function getApplication(req: Request, res: Response) {
   const query = req.query as z.infer<
-    typeof applicationValidator.getApplicationQueryValidation
-  >;
+    typeof applicationValidator.getApplicationValidation
+  >['query'];
   const user = await userService.get({ id: req.user!.userId });
 
   if (!user) {
@@ -37,8 +37,8 @@ async function getApplication(req: Request, res: Response) {
 // Handler for POST request
 async function createApplication(req: Request, res: Response) {
   const body = req.body as z.infer<
-    typeof applicationValidator.createApplicationBodyValidator
-  >;
+    typeof applicationValidator.createApplicationValidation
+  >['body'];
   const applicant = await userService.get({ id: req.user!.userId });
 
   if (!applicant) {
