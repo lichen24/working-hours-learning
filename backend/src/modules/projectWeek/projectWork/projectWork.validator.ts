@@ -11,7 +11,7 @@ const workDescription = z.string();
 const date = z.string();
 const startTime = z.string();
 const endTime = z.string();
-const sent = z.boolean();
+const sent = z.boolean().default(false);
 const role = z.nativeEnum(Roles);
 
 //Date must be in format 0000-00-00T00:00:00.000Z
@@ -31,13 +31,19 @@ export const createProjectWork = z.object({
   }),
 });
 
-export const sentProjectWork = z.object({
+export const UpdateProjectWork = z.object({
   body: z.object({
     sent,
+    startTime,
+    endTime,
+    role,
+    date,
+    workDescription,
+    remoteWork,
   }),
 });
 
 export const ProjectWorkValidator = {
   createProjectWork,
-  sentProjectWork,
+  UpdateProjectWork,
 };

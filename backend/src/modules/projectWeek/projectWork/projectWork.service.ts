@@ -15,9 +15,9 @@ const create = async (input: z.infer<typeof createProjectWork>["body"]) => {
   });
 };
 
-const sent = async (
+const update = async (
   weekId: string,
-  data: z.infer<typeof ProjectWorkValidator.sentProjectWork>["body"]
+  data: z.infer<typeof ProjectWorkValidator.UpdateProjectWork>["body"]
 ) => {
   return await client.projectWork.updateMany({
     where: { weekId: weekId },
@@ -40,7 +40,7 @@ const getall = async (weekId: string) => {
 const projectWorkService = {
   create,
   get,
-  sent,
+  update,
   getall,
 };
 

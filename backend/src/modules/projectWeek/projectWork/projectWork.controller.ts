@@ -1,7 +1,7 @@
 import { NextFunction, Request, Response } from "express";
 import { z } from "zod";
 import projectWorkService from "./projectWork.service";
-import { createProjectWork, sentProjectWork } from "./projectWork.validator";
+import { createProjectWork, UpdateProjectWork } from "./projectWork.validator";
 
 //Creates new projectWork entry
 const createNewProjectWork = async (req: Request, res: Response) => {
@@ -25,8 +25,8 @@ const createNewProjectWork = async (req: Request, res: Response) => {
 
 //SentsProjectWork
 const sentExistingProjectWork = async (req: Request, res: Response) => {
-  const body = req.body as z.infer<typeof sentProjectWork>["body"];
-  const data = await projectWorkService.sent(req.params.id, body);
+  const body = req.body as z.infer<typeof UpdateProjectWork>["body"];
+  const data = await projectWorkService.update(req.params.id, body);
   console.log(data);
   res.status(200).json(data);
 };
