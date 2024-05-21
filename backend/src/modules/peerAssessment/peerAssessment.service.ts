@@ -13,7 +13,7 @@ const create = async (input: z.infer<typeof createPeerAssessment>) => {
       technicalGrade: 4,
       softSkillsGrade: 3,
       describeGrade: 2,
-      workAgainGrade: 2
+      workAgainGrade: 2,
     },
   });
 };
