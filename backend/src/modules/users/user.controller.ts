@@ -14,7 +14,7 @@ const createUser = async (req: Request, res: Response) => {
   }
 
   await userService.create(body);
-  res.status(201);
+  res.sendStatus(201);
 };
 
 const getUserById = async (req: Request, res: Response) => {
