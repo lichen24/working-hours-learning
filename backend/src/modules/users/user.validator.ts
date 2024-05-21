@@ -1,0 +1,55 @@
+import { z } from "zod";
+
+const firstName = z.string().min(2).max(50);
+const lastName = z.string().min(2).max(50);
+const email = z.string().email();
+export const enrollmentYearValidator = z
+  .number()
+  // for e.g year must be 2023 - 8 so 2015
+  .refine((year) => year >= new Date().getUTCFullYear() - 8)
+  // You cannot set an enrollment year in the future
+  .refine((year) => year <= new Date().getUTCFullYear());
+
+const password = z
+  .string()
+  .max(40, { message: "Password must be 40 characters or fewer." })
+  .min(8, { message: "Password must be at least 8 characters long." })
+  .refine((val) => /[A-Z]/.test(val), {
+    message: "Password must contain at least one uppercase letter.",
+  })
+  .refine((val) => /[a-z]/.test(val), {
+    message: "Password must contain at least one lowercase letter.",
+  })
+  .refine((val) => /\d/.test(val), {
+    message: "Password must contain at least one digit.",
+  })
+  .refine((val) => /[\W_]/.test(val), {
+    message: "Password must contain at least one special character.",
+  });
+
+const createUserValidation = z.object({
+  body: z.object({
+    firstName,
+    lastName,
+    email,
+    enrollmentYear: enrollmentYearValidator,
+    password,
+  }),
+});
+
+const updateUserValidation = z.object({
+  body: z.object({
+    firstName,
+    lastName,
+    email,
+    enrollmentYear: enrollmentYearValidator,
+    password,
+  }),
+});
+
+export const userValidator = {
+  createUserValidation,
+  updateUserValidation,
+
+  enrollmentYearValidator,
+};
