@@ -1,9 +1,9 @@
-import { z } from "zod";
-import userService from "./user.service";
 import { Request, Response } from "express";
-import { userValidator } from "./user.validator";
 import { StatusCodes } from "http-status-codes";
+import { z } from "zod";
 import { RequestError } from "../../utils/errors";
+import userService from "./user.service";
+import { userValidator } from "./user.validator";
 
 const createUser = async (req: Request, res: Response) => {
   const body = req.body as z.infer<
@@ -19,27 +19,29 @@ const createUser = async (req: Request, res: Response) => {
   res.sendStatus(201);
 };
 
-const getUserById = async (req: Request, res: Response) => {
-  let userId = req.user!.userId;
+const getUser = async (req: Request, res: Response) => {
+  const query = req.query as z.infer<
+    typeof userValidator.getUserValidation
+  >["query"];
+  const params = req.params as z.infer<
+    typeof userValidator.getUserValidation
+  >["params"];
 
-  // TODO: Allow fetching other users if the user is admin
-  if (userId !== req.params.userId) {
-    throw new RequestError(StatusCodes.FORBIDDEN, "Cannot access other users");
+  const userId = params.userId ?? req.user!.userId;
+
+  if (query.type === "FULL") {
+    const user = await userService.getUserProfile({
+      id: userId,
+    });
+    res.json(user);
+    return;
   }
 
-  const user = await userService.getSimple({ id: userId });
-
-  res.send(user);
-};
-
-const getSelf = async (req: Request, res: Response) => {
-  const userId = req.user!.userId;
   const user = await userService.getSimple({ id: userId });
   res.json(user);
 };
 
 export const userController = {
   createUser,
-  getUserById,
-  getSelf,
+  getUser,
 };
