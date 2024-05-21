@@ -1,9 +1,9 @@
 import express from "express";
 import { studyTrackSevice } from "./studyTrack.service";
 
-export const studyTrackRoutes = express.Router();
+export const studyTrackRouter = express.Router();
 
-studyTrackRoutes.get(
+studyTrackRouter.get(
   "/:trackTypes(^(study|competence|all)$)",
   studyTrackSevice.getAllStudyTracks
 );
