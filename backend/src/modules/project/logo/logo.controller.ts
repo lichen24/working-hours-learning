@@ -10,16 +10,16 @@ const getProjectLogo = (req: Request<{ logoId: string }>, res: Response) => {
   const filepath = path.join(PROJECT_LOGO_DIRECTORY, `${logoId}.webp`);
 
   if (!existsSync(filepath)) {
-    throw new RequestError(StatusCodes.NOT_FOUND, "Logo not found")
+    throw new RequestError(StatusCodes.NOT_FOUND, "Logo not found");
   }
 
-  const header = { 
+  const header = {
     "Cache-Control": "max-age=28800",
     "Content-Type": "image/webp",
-   };
+  };
   res.header(header).sendFile(filepath);
 };
 
 export const logoController = {
   getProjectLogo,
-}
+};

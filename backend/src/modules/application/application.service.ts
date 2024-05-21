@@ -136,5 +136,5 @@ export const applicationService = {
   createApplication,
   findApplicationByFilter,
   isUserInActiveCourse,
-  getProjectPositionsOpenCount
-}
+  getProjectPositionsOpenCount,
+};

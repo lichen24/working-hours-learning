@@ -59,4 +59,4 @@ async function updateProfile(req: Request, res: Response) {
 export const profileController = {
   getProfileById,
   updateProfile,
-}
+};

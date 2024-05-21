@@ -23,20 +23,20 @@ const getAllProjects = async (req: Request, res: Response) => {
     ownerId: project.ownerId,
     logoId: project.logoId,
   }));
-}
+};
 
 // Get project by ID
 const getProjectById = async (req: Request<{ id: string }>, res: Response) => {
-  const projectIdParam = req.params.id
+  const projectIdParam = req.params.id;
 
   if (!projectIdParam) {
-    throw new RequestError(StatusCodes.BAD_REQUEST, "Project id is required")
+    throw new RequestError(StatusCodes.BAD_REQUEST, "Project id is required");
   }
 
   const project = await projectService.getProjectById(projectIdParam);
 
   if (!project) {
-    throw new RequestError(StatusCodes.NOT_FOUND, "Project not found")
+    throw new RequestError(StatusCodes.NOT_FOUND, "Project not found");
   }
 
   return {
@@ -45,13 +45,15 @@ const getProjectById = async (req: Request<{ id: string }>, res: Response) => {
     managerId: project.managerId,
     ownerId: project.ownerId,
     logoId: project.logoId,
-    members: project.members
+    members: project.members,
   };
-}
+};
 
 // Create a new project
 const createProject = async (req: Request, res: Response) => {
-  const body = req.body as z.infer<typeof projectValidator.updateProjectValidator>['body'];
+  const body = req.body as z.infer<
+    typeof projectValidator.updateProjectValidator
+  >["body"];
   const user = await userService.get({ id: req.user!.userId });
 
   if (!user) {
@@ -95,7 +97,7 @@ const createProject = async (req: Request, res: Response) => {
     if (fileType != "png" && fileType != "jpg") {
       throw new RequestError(
         StatusCodes.UNSUPPORTED_MEDIA_TYPE,
-        "Unsupported logo file type." 
+        "Unsupported logo file type."
       );
     }
 
@@ -131,11 +133,11 @@ const createProject = async (req: Request, res: Response) => {
     }
   }
 
-  res.sendStatus(StatusCodes.NO_CONTENT)
-}
+  res.sendStatus(StatusCodes.NO_CONTENT);
+};
 
 export const projectController = {
   getAllProjects,
   getProjectById,
   createProject,
-}
+};

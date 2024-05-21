@@ -16,4 +16,4 @@ export const fileTypeFromBuffer = (buffer: Buffer): string | undefined => {
   if (!result) return undefined;
 
   return magicNumbers[result];
-}
+};

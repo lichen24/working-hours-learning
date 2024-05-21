@@ -7,4 +7,3 @@ skillRouter.get(
   "/:trackTypes(^(study|competence|all)$)",
   skillService.getAllSkills
 );
-

@@ -1,8 +1,8 @@
 import { Prisma } from "@prisma/client";
+import bcrypt from "bcrypt";
+import { z } from "zod";
 import client from "../../db/prisma";
 import { userValidator } from "./user.validator";
-import { z } from "zod";
-import bcrypt from "bcrypt";
 
 const create = async (
   input: z.infer<typeof userValidator.createUserValidation>["body"]

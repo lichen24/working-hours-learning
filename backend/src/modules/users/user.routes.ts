@@ -12,11 +12,7 @@ userRouter.post(
   userController.createUser
 );
 
-userRouter.get(
-  "/self",
-  authMiddleware.verifyOrThrow,
-  userController.getSelf
-);
+userRouter.get("/self", authMiddleware.verifyOrThrow, userController.getSelf);
 
 userRouter.get(
   "/:userId",

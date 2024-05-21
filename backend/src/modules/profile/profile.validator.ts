@@ -10,5 +10,5 @@ const updateProfileValidator = z.object({
 });
 
 export const profileValidator = {
-  updateProfileValidator
+  updateProfileValidator,
 };

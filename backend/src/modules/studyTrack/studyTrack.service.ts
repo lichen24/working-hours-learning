@@ -11,4 +11,4 @@ async function getAllCompetenceTracks() {
 export const studyTrackSevice = {
   getAllStudyTracks,
   getAllCompetenceTracks,
-}
+};
