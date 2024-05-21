@@ -12,9 +12,9 @@ const create = async (input: z.infer<typeof createPeerAssessment>["body"]) => {
   });
 };
 
-const get = async (unique: Prisma.PeerAssessmentWhereUniqueInput) => {
+const get = async (unique: Prisma.PeerAssessmentWhereUniqueInput["id"]) => {
   return await client.peerAssessment.findUnique({
-    where: unique,
+    where: { id: unique },
   });
 };
 

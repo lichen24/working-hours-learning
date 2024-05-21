@@ -4,6 +4,31 @@ import { Request, Response } from "express";
 import { createPeerAssessment } from "./peerAssessment.validator";
 import peerAssessmentService from "./peerAssessment.service";
 
+const getPeerAssessmentById = async (req: Request, res: Response) => {
+  try {
+    const response = await peerAssessmentService.get(req.params.id);
+
+    if (!response) {
+      return res
+        .status(404)
+        .send("The requested peer assessment could not be found.");
+    }
+
+    res.status(200).json(response);
+  } catch {
+    res.status(500).send("Oops! Something went wrong.");
+  }
+};
+
+const getAllPeerAssessments = async (res: Response) => {
+  try {
+    const response = await peerAssessmentService.getAll();
+    res.status(201).json(response);
+  } catch {
+    res.status(500).send("Oops! Something went wrong.");
+  }
+};
+
 const createNewPeerAssessment = async (req: Request, res: Response) => {
   try {
     const body = req.body as z.infer<typeof createPeerAssessment>["body"];
@@ -15,5 +40,7 @@ const createNewPeerAssessment = async (req: Request, res: Response) => {
 };
 
 export const peerAssessmentController = {
+  getPeerAssessmentById,
+  getAllPeerAssessments,
   createNewPeerAssessment,
 };

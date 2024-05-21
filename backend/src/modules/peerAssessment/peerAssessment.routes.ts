@@ -6,8 +6,16 @@ import { peerAssessmentController } from "./peerAssessment.controller";
 
 export const peerAssessmentRouter = express.Router();
 
+peerAssessmentRouter.get("/peerAssessment/:id", (req, res) => {
+  peerAssessmentController.getPeerAssessmentById(req, res);
+});
+
+peerAssessmentRouter.get("/peerAssessments", (_, res) => {
+  peerAssessmentController.getAllPeerAssessments(res);
+});
+
 peerAssessmentRouter.post(
-  "/peerAssessment",
+  "/createPeerAssessment",
   validator(createPeerAssessment),
   (req, res) => {
     peerAssessmentController.createNewPeerAssessment(req, res);
