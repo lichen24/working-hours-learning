@@ -1,5 +1,5 @@
 import { Box, Text, Flex, Spacer, Divider, Center } from "@chakra-ui/react"
-import { StatusIndicator } from "./StatusIndicator"
+import { Tag } from "../../../components/Tag"
 
 interface ProjectContainerProps {
   data: {
@@ -7,7 +7,7 @@ interface ProjectContainerProps {
     projectName: string
     description: string
     projectStatus: string
-    position: string
+    positions: string
     projectType: string
     languages: string[]
     participants: {
@@ -43,9 +43,12 @@ export const ProjectContainer: React.FC<ProjectContainerProps> = ({ data }) => {
             {projectManager.name}
           </Text>
 
-          <StatusIndicator text={projectManager.role} />
+          <Tag text={projectManager.role} />
           {numberOfParticipants > 1 && (
-            <StatusIndicator text={`+${numberOfParticipants - 1}`} />
+            <Tag
+              text={`+${numberOfParticipants - 1}`}
+              gategory={"participantsNumber"}
+            />
           )}
         </Flex>
       )
@@ -56,9 +59,12 @@ export const ProjectContainer: React.FC<ProjectContainerProps> = ({ data }) => {
             {data.participants[0].name}
           </Text>
 
-          <StatusIndicator text={data.participants[0].role} />
+          <Tag text={data.participants[0].role} />
           {numberOfParticipants > 1 && (
-            <StatusIndicator text={`+${numberOfParticipants - 1}`} />
+            <Tag
+              text={`+${numberOfParticipants - 1}`}
+              gategory={"participantsNumber"}
+            />
           )}
         </Flex>
       )
@@ -88,10 +94,10 @@ export const ProjectContainer: React.FC<ProjectContainerProps> = ({ data }) => {
           {data.projectName}
         </Text>
 
-        <StatusIndicator text={data.projectType} gategory={"projectType"} />
+        <Tag text={data.projectType} gategory={"projectType"} />
         <Spacer />
-        <StatusIndicator text={data.projectStatus} />
-        <StatusIndicator text={data.position} />
+        <Tag text={data.projectStatus} gategory={"projectStatus"} />
+        <Tag text={data.positions} gategory={"positions"} />
       </Flex>
 
       {/* Description */}
