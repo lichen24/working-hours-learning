@@ -2,14 +2,13 @@ import { z } from "zod";
 
 export const createPeerAssessment = z.object({
   body: z.object({
-    id: z.string(),
     assesserId: z.string(),
     assessedId: z.string(),
     courseId: z.string(),
     projectId: z.string(),
     positiveText: z.string(),
     negativeText: z.string(),
-    freeWord: z.string(),
+    freeWord: z.string().nullish(),
     activeGrade: z.number(),
     attendanceGrade: z.number(),
     performanceGrade: z.number(),
