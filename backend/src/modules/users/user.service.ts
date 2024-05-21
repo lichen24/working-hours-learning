@@ -1,5 +1,7 @@
 import { Prisma } from "@prisma/client";
 import bcrypt from "bcrypt";
+import * as fs from "fs/promises";
+import path from "path";
 import { z } from "zod";
 import client from "../../db/prisma";
 import { userValidator } from "./user.validator";
@@ -123,6 +125,12 @@ const getUserProfile = async (unique: Prisma.UserWhereUniqueInput) => {
   });
 };
 
+const isCommonPassword = async (password: string) => {
+  const filename = path.join(process.cwd(), "assets", "common-passwords.txt");
+  const contents = await fs.readFile(filename, "utf-8");
+  return contents.includes(password);
+};
+
 const userService = {
   create,
   update,
@@ -131,6 +139,7 @@ const userService = {
   getSimple,
   getAll,
   getUserProfile,
+  isCommonPassword,
 };
 
 export default userService;

@@ -10,6 +10,10 @@ const createUser = async (req: Request, res: Response) => {
     typeof userValidator.createUserValidation
   >["body"];
 
+  if (!userService.isCommonPassword(body.password)) {
+    throw new RequestError(StatusCodes.BAD_REQUEST, "Password is too common");
+  }
+
   const user = await userService.get({ email: body.email });
   if (user) {
     throw new RequestError(StatusCodes.BAD_REQUEST, "User already exists");
