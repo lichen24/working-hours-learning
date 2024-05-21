@@ -163,7 +163,11 @@ export default function Projects() {
         </Text>
 
         {projectDummyData.map((project) => (
-          <Link key={project.id}>
+          <Link
+            key={project.id}
+            to={`/projects/$projectId`}
+            params={{ projectId: project.id.toString() }}
+          >
             <ProjectContainer data={project} />
           </Link>
         ))}
