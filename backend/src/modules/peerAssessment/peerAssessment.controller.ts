@@ -23,7 +23,7 @@ const getPeerAssessmentById = async (req: Request, res: Response) => {
 const getAllPeerAssessments = async (res: Response) => {
   try {
     const response = await peerAssessmentService.getAll();
-    res.status(201).json(response);
+    res.status(200).json(response);
   } catch {
     res.status(500).send("Oops! Something went wrong.");
   }
