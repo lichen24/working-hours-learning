@@ -16,7 +16,7 @@ const createUser = async (req: Request, res: Response) => {
 
   const user = await userService.get({ email: body.email });
   if (user) {
-    throw new RequestError(StatusCodes.BAD_REQUEST, "User already exists");
+    throw new RequestError(StatusCodes.CONFLICT, "User already exists");
   }
 
   await userService.create(body);
