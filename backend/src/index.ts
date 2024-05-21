@@ -12,6 +12,7 @@ import { projectRouter } from "./modules/project/project.routes";
 import { applicationRouter } from "./modules/application/application.routes";
 import { skillRouter } from "./modules/skill/skill.routes";
 import { studyTrackRouter } from "./modules/studyTrack/studyTrack.routes";
+import { selfAssessmentRouter } from "./modules/selfAssessment/selfAssessment.routes";
 
 dotenv.config();
 const app = express();
@@ -29,18 +30,19 @@ const apiRouter = express.Router();
 // Routes go here
 apiRouter.use(exampleRouter);
 
-apiRouter.use('/auth', authRouter);
-apiRouter.use('/user', userRouter);
+apiRouter.use("/auth", authRouter);
+apiRouter.use("/user", userRouter);
 
-apiRouter.use('/project', projectRouter);
-apiRouter.use('/application', applicationRouter);
-apiRouter.use('/skill', skillRouter);
-apiRouter.use('/study-track', studyTrackRouter);
+apiRouter.use("/project", projectRouter);
+apiRouter.use("/application", applicationRouter);
+apiRouter.use("/skill", skillRouter);
+apiRouter.use("/study-track", studyTrackRouter);
 
 apiRouter.use(projectWeekRouter);
 apiRouter.use(projectWorkRouter);
 
-apiRouter.use(peerAssessmentRouter);
+apiRouter.use("/peer-assessments", peerAssessmentRouter);
+apiRouter.use("/self-assessments", selfAssessmentRouter);
 //
 
 app.use("/api/v1", apiRouter);
