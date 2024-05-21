@@ -9,6 +9,7 @@ import { authRouter } from "./modules/authentication/auth.routes";
 import { projectWeekRouter } from "./modules/projectWeek/projectWeek.routes";
 import { projectWorkRouter } from "./modules/projectWeek/projectWork/projectWork.routes";
 import { peerAssessmentRouter } from "./modules/peerAssessment/peerAssessment.routes";
+import { projectRouter } from "./modules/project/project.routes";
 
 dotenv.config();
 const app = express();
@@ -28,6 +29,8 @@ apiRouter.use(exampleRouter);
 
 apiRouter.use('/auth', authRouter);
 apiRouter.use('/user', userRouter);
+
+apiRouter.use('/project', projectRouter);
 
 apiRouter.use(projectWeekRouter);
 apiRouter.use(projectWorkRouter);
