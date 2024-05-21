@@ -22,10 +22,8 @@ const getAll = async () => {
   return await client.peerAssessment.findMany();
 };
 
-const projectWeekService = {
+export const peerAssessmentService = {
   create,
   get,
   getAll,
 };
-
-export default projectWeekService;
