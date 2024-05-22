@@ -1,9 +1,15 @@
 # Guide to making Git commits according to rules
 
-Please use the following guide for your Git commits. Following this guide will make the content of commits easier to understand for everyone. 
+Please use the following guide for your Git commits. Following this guide will make the content of commits easier to understand for everyone.This can be made slightly easier by downloading `Conventional Commits` extension for VSCode. This extension will add a (`O`) button next to the normal commit button. This app has Gitmojis automatically enabled, prompts for these can be disabled in the extension settings. 
 
 # **NO EMOJIS WILL BE USED IN THE COMMIT MESSAGES**
 
+### Use of `Conventional Commits` guide
+* Pressing `O`, you will be prompted to select the type of commit you will be making.
+* After which you are able to select the scope. The options are `None`, `New scope`, `New scope without saving`. Selecting `New scope` is recommended for scopes that you will make commits to regularly. Otherwise select `New scope without saving`.
+* Then you are prompted to write a short commit message to describe the changes.
+* After commit message you can write the body, which can contain more text about what has been changed.
+* Footer should contain any information about `Breaking changes`
 ### Default
 <pre>
 <b><a href="#types">&lt;type&gt;</a></b></font>(<b><a href="#scopes">&lt;optional scope&gt;</a></b>): <b><a href="#description">&lt;description&gt;</a></b>
@@ -19,7 +25,7 @@ Please use the following guide for your Git commits. Following this guide will m
     * `feat`: You have added or removed a new feature
     * `fix`: You have fixed a bug
 * Changes related to code cleanness
-    * `refactor`: You have rewritten or restructured your code, but API behaviour has not changed
+    * `refactor`: You have rewritten or restructured your code, but API behavior has not changed
         * `perf`: This is a special `refactor` commit which improves performance
     * `style`: You have changed the code functions. (White-space changes, formatting, missing semi-colons, etc)
 * Other types of commits
@@ -50,12 +56,19 @@ Breaking changes should be indicated by an `!` before the `:` in the subject lin
 ## Body
 `body` should include why this change was made
 * This is **optional**
-* Use change instad of "changed" or "changes"
+* Use change instead of "changed" or "changes"
 
 ## Footer
 `footer` should contain information about **Breaking Changes**
 * This is **optional**
 * **Breaking Changes** should start with the word `BREAKING CHANGES:` followed by space or two newlines. The rest of the message is then used for explaining the changes
+
+## References
+This is easier to read:
+https://gist.github.com/qoomon/5dfcdf8eec66a051ecd85625518cfd13#scopes
+
+This site contains more information about conventional commits:
+https://www.conventionalcommits.org/en/v1.0.0/
 
 ### Examples
 * ```
