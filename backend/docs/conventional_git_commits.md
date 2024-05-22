@@ -13,7 +13,6 @@ Please use the following guide for your Git commits. Following this guide will m
 <b><a href="#footer">&lt;optional footer&gt;</a></b>
 </pre>
 
-
 ## Commit types
 
 * Changes related to API
