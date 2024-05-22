@@ -16,7 +16,7 @@ profileRouter.get(
   "/:userId(^[0-9]{19}$)",
   authMiddleware.verifyOrThrow,
   profileController.getProfileById
-)
+);
 
 profileRouter.put(
   "/",

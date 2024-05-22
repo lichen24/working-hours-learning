@@ -31,9 +31,7 @@ interface Role {
 }
 
 // Retrieve the full user profile
-async function getFullProfile(
-  userId: string
-): Promise<FullUserProfile | null> {
+async function getFullProfile(userId: string): Promise<FullUserProfile | null> {
   const result = await client.user.findUnique({
     where: { id: userId },
     select: {
@@ -75,8 +73,8 @@ async function getFullProfile(
           competenceTrack: {
             select: {
               name: true,
-            }
-          }
+            },
+          },
         },
       },
     },
@@ -132,5 +130,5 @@ async function createOrModifyProfile(
 
 export const profileService = {
   createOrModifyProfile,
-  getFullProfile
-}
+  getFullProfile,
+};

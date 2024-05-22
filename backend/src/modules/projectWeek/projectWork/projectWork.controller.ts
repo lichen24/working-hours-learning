@@ -1,7 +1,11 @@
 import { NextFunction, Request, Response } from "express";
 import { z } from "zod";
 import projectWorkService from "./projectWork.service";
-import { createProjectWork, updateProjectWork } from "./projectWork.validator";
+import {
+  createProjectWork,
+  updateProjectWork,
+  verifyProjectWork,
+} from "./projectWork.validator";
 
 //Creates new projectWork entry
 const createNewProjectWork = async (req: Request, res: Response) => {
@@ -19,7 +23,9 @@ const createNewProjectWork = async (req: Request, res: Response) => {
       res.status(201).json({ created: newWork });
     }
   } catch {
-    res.status(409).send("Issue with non existing week or wrong fields");
+    res
+      .status(409)
+      .send("(╬▔皿▔)╯ Issue with non existing week or wrong fields ");
   }
 };
 
@@ -30,7 +36,16 @@ const sentExistingProjectWork = async (req: Request, res: Response) => {
   console.log(data);
   res.status(200).json(data);
 };
+
+//verifySingularProjectWork
+const verifySentProjectWork = async (req: Request, res: Response) => {
+  const body = req.body as z.infer<typeof verifyProjectWork>["body"];
+  const data = await projectWorkService.verify(req.params.id, body);
+  console.log(data);
+  res.status(200).json(data);
+};
 export const projectWorkController = {
   createNewProjectWork,
   sentExistingProjectWork,
+  verifySentProjectWork,
 };

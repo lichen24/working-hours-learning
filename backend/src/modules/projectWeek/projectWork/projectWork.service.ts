@@ -25,6 +25,16 @@ const update = async (
   });
 };
 
+const verify = async (
+  unique: Prisma.ProjectWorkWhereUniqueInput["id"],
+  data: z.infer<typeof ProjectWorkValidator.verifyProjectWork>["body"]
+) => {
+  return await client.projectWork.update({
+    where: { id: unique },
+    data,
+  });
+};
+
 //Service for getting existing projectWork
 const get = async (unique: Prisma.ProjectWorkWhereUniqueInput) => {
   return await client.projectWork.findUnique({
@@ -42,6 +52,7 @@ const projectWorkService = {
   get,
   update,
   getall,
+  verify,
 };
 
 export default projectWorkService;

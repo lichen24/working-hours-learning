@@ -1,10 +1,6 @@
 import client from "../../db/prisma";
-import {
-  updateProjectWeek,
-  createProjectWeek,
-  projectWeekValidator,
-} from "./projectWeek.validator";
-import { number, z } from "zod";
+import { projectWeekValidator } from "./projectWeek.validator";
+import { z } from "zod";
 import { Prisma } from "@prisma/client";
 
 //creates week

@@ -11,7 +11,7 @@ const getCourseByIdRoute = (
   res: Response,
   next: NextFunction
 ) => {
-    /*/ fix error /*/
+  /*/ fix error /*/
   const data = coursesService.getById(req.params.id);
   if (!data) {
     res.status(404).json({ error: "Course not found" });

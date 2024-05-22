@@ -10,7 +10,7 @@ import { StatusCodes } from "http-status-codes";
 async function getApplication(req: Request, res: Response) {
   const query = req.query as z.infer<
     typeof applicationValidator.getApplicationValidation
-  >['query'];
+  >["query"];
   const user = await userService.get({ id: req.user!.userId });
 
   if (!user) {
@@ -38,7 +38,7 @@ async function getApplication(req: Request, res: Response) {
 async function createApplication(req: Request, res: Response) {
   const body = req.body as z.infer<
     typeof applicationValidator.createApplicationValidation
-  >['body'];
+  >["body"];
   const applicant = await userService.get({ id: req.user!.userId });
 
   if (!applicant) {

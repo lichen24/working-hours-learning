@@ -14,10 +14,12 @@ const loginRoute = async (req: Request, res: Response) => {
 
   const token = await authService.login(req.body.email, req.body.password);
 
-  res.cookie("auth-token", token, {
-    httpOnly: true,
-    maxAge: JWT_EXPIRES_IN_MS,
-  }).sendStatus(200);
+  res
+    .cookie("auth-token", token, {
+      httpOnly: true,
+      maxAge: JWT_EXPIRES_IN_MS,
+    })
+    .sendStatus(200);
 };
 
 const heartbeatRoute = async (req: Request, res: Response) => {

@@ -14,8 +14,8 @@ const createApplicationValidation = z.object({
     body: z
       .string()
       .max(150, '"body" must be less than or equal to 150 characters.'),
-  })
-})
+  }),
+});
 
 const getApplicationValidation = z.object({
   query: z.object({
@@ -25,11 +25,10 @@ const getApplicationValidation = z.object({
     courseId: z.string().optional(),
     enrollmentYear: userValidator.enrollmentYearValidator.optional(),
     status: z.enum(["REJECTED", "OPEN", "ACCEPTED"], {}).optional(),
-  })
-})
+  }),
+});
 
 export const applicationValidator = {
   createApplicationValidation,
   getApplicationValidation,
-}
-  
+};

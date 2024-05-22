@@ -4,10 +4,7 @@ import { authMiddleware } from "../../middleware/auth";
 
 export const authRouter = express.Router();
 
-authRouter.post(
-  "/login",
-  authController.loginRoute
-);
+authRouter.post("/login", authController.loginRoute);
 
 authRouter.get(
   "/heartbeat",

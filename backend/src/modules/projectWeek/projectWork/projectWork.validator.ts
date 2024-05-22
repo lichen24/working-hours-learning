@@ -13,6 +13,8 @@ const startTime = z.string();
 const endTime = z.string();
 const sent = z.boolean().default(false);
 const role = z.nativeEnum(Roles);
+const accepted = z.boolean();
+const adminsComment = z.string();
 
 //Date must be in format 0000-00-00T00:00:00.000Z
 export const createProjectWork = z.object({
@@ -43,7 +45,16 @@ export const updateProjectWork = z.object({
   }),
 });
 
+export const verifyProjectWork = z.object({
+  body: z.object({
+    sent,
+    accepted,
+    adminsComment,
+  }),
+});
+
 export const ProjectWorkValidator = {
   createProjectWork,
   updateProjectWork,
+  verifyProjectWork,
 };

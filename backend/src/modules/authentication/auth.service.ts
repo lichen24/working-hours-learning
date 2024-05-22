@@ -3,7 +3,12 @@ import { RequestError } from "../../utils/errors";
 import userService from "../users/user.service";
 import bcrypt from "bcrypt";
 import jwt from "jsonwebtoken";
-import { JWT_ALG, JWT_EXPIRE_IN, JWT_ISSUER, JWT_PRIVATE_KEY } from "../../utils/jwt";
+import {
+  JWT_ALG,
+  JWT_EXPIRE_IN,
+  JWT_ISSUER,
+  JWT_PRIVATE_KEY,
+} from "../../utils/jwt";
 
 interface JWTPayload {
   userId: string;
