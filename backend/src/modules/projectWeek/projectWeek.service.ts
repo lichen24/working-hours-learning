@@ -9,7 +9,7 @@ import { Prisma } from "@prisma/client";
 
 //creates week
 const create = async (
-  input: z.infer<typeof projectWeekValidator.createProjectWeek>
+  input: z.infer<typeof projectWeekValidator.createProjectWeek>["body"]
 ) => {
   const week = getCurrentWeekNumber();
   return await client.projectWeek.create({
@@ -25,10 +25,38 @@ const get = async (unique: Prisma.ProjectWeekWhereUniqueInput) => {
     where: unique,
   });
 };
+//Update existing week
+const update = async (
+  weekId: string,
+  data: z.infer<typeof projectWeekValidator.updateProjectWeek>["body"]
+) => {
+  await client.projectWeek.update({
+    where: { weekId: weekId },
+    data,
+  });
+};
+
+const sent = async (
+  weekId: string,
+  data: z.infer<typeof projectWeekValidator.sentProjectWeek>["body"]
+) => {
+  await client.projectWeek.update({
+    where: { weekId: weekId },
+    data,
+  });
+};
+
+//Sent Week -> Also sents all ProjectWor'ks or checks they're sent
+// TO DO
+
+// Admin Verify Week
+// TO DO
 
 const projectWeekService = {
   create,
   get,
+  update,
+  sent,
 };
 
 //Function to get current week seems to work, note considers january 1 to be in first week always and startign from there its not perfect

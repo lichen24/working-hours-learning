@@ -3,7 +3,7 @@ CREATE TABLE `users` (
     `id` VARCHAR(191) NOT NULL,
     `firstName` VARCHAR(191) NOT NULL,
     `lastName` VARCHAR(191) NOT NULL,
-    `bio` VARCHAR(191) NOT NULL,
+    `bio` VARCHAR(500) NULL,
     `email` VARCHAR(50) NOT NULL,
     `password` VARCHAR(191) NOT NULL,
     `isEmailConfirmed` BOOLEAN NOT NULL DEFAULT false,
@@ -47,7 +47,6 @@ CREATE TABLE `competence_tracks` (
 CREATE TABLE `skills` (
     `id` VARCHAR(191) NOT NULL,
     `name` VARCHAR(50) NOT NULL,
-    `color` VARCHAR(6) NOT NULL,
 
     PRIMARY KEY (`id`)
 ) DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
@@ -56,7 +55,6 @@ CREATE TABLE `skills` (
 CREATE TABLE `roles` (
     `id` VARCHAR(191) NOT NULL,
     `name` VARCHAR(50) NOT NULL,
-    `color` VARCHAR(6) NOT NULL,
 
     PRIMARY KEY (`id`)
 ) DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
@@ -201,7 +199,7 @@ CREATE TABLE `peer_assessments` (
     `positiveText` VARCHAR(191) NOT NULL,
     `negativeText` VARCHAR(191) NOT NULL,
     `workAgainGrade` INTEGER NOT NULL,
-    `freeWord` VARCHAR(191) NOT NULL,
+    `freeWord` VARCHAR(191) NULL,
 
     PRIMARY KEY (`id`)
 ) DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
@@ -227,7 +225,57 @@ CREATE TABLE `self_assessments` (
     `presenceGrade` INTEGER NOT NULL,
     `overallGrade` INTEGER NOT NULL,
     `overallText` VARCHAR(191) NOT NULL,
-    `freeWord` VARCHAR(191) NOT NULL,
+    `freeWord` VARCHAR(191) NULL,
+
+    PRIMARY KEY (`id`)
+) DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+
+-- CreateTable
+CREATE TABLE `project_weeks` (
+    `weekId` VARCHAR(191) NOT NULL,
+    `userId` VARCHAR(191) NOT NULL,
+    `courseId` VARCHAR(191) NOT NULL,
+    `projectId` VARCHAR(191) NOT NULL,
+    `isIntern` BOOLEAN NOT NULL,
+    `week` INTEGER NOT NULL,
+    `createdAt` DATETIME(3) NOT NULL DEFAULT CURRENT_TIMESTAMP(3),
+    `updatedAt` DATETIME(3) NOT NULL,
+    `adminsComment` VARCHAR(191) NULL,
+    `accepted` BOOLEAN NOT NULL DEFAULT false,
+    `sent` BOOLEAN NOT NULL DEFAULT false,
+
+    UNIQUE INDEX `project_weeks_weekId_key`(`weekId`),
+    PRIMARY KEY (`courseId`, `userId`, `projectId`, `weekId`)
+) DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+
+-- CreateTable
+CREATE TABLE `project_works` (
+    `id` VARCHAR(191) NOT NULL,
+    `weekId` VARCHAR(191) NOT NULL,
+    `courseId` VARCHAR(191) NOT NULL,
+    `projectId` VARCHAR(191) NOT NULL,
+    `userId` VARCHAR(191) NOT NULL,
+    `date` DATETIME(3) NOT NULL DEFAULT CURRENT_TIMESTAMP(3),
+    `remoteWork` BOOLEAN NOT NULL,
+    `workDescription` VARCHAR(191) NULL,
+    `startTime` DATETIME(3) NOT NULL DEFAULT CURRENT_TIMESTAMP(3),
+    `endTime` DATETIME(3) NOT NULL,
+    `sent` BOOLEAN NOT NULL DEFAULT false,
+    `accepted` BOOLEAN NOT NULL DEFAULT false,
+    `adminsComment` VARCHAR(191) NULL,
+
+    PRIMARY KEY (`id`)
+) DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+
+-- CreateTable
+CREATE TABLE `playbook_entries` (
+    `id` VARCHAR(191) NOT NULL,
+    `semester` ENUM('SPRING', 'SUMMER', 'AUTUMN') NOT NULL,
+    `isIntern` BOOLEAN NOT NULL,
+    `accepted` BOOLEAN NOT NULL DEFAULT false,
+    `courseId` VARCHAR(191) NOT NULL,
+    `studentId` VARCHAR(191) NOT NULL,
+    `createdAt` DATETIME(3) NOT NULL DEFAULT CURRENT_TIMESTAMP(3),
 
     PRIMARY KEY (`id`)
 ) DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
@@ -327,3 +375,21 @@ ALTER TABLE `self_assessments` ADD CONSTRAINT `self_assessments_courseId_fkey` F
 
 -- AddForeignKey
 ALTER TABLE `self_assessments` ADD CONSTRAINT `self_assessments_projectId_fkey` FOREIGN KEY (`projectId`) REFERENCES `projects`(`id`) ON DELETE RESTRICT ON UPDATE CASCADE;
+
+-- AddForeignKey
+ALTER TABLE `project_weeks` ADD CONSTRAINT `project_weeks_userId_fkey` FOREIGN KEY (`userId`) REFERENCES `users`(`id`) ON DELETE RESTRICT ON UPDATE CASCADE;
+
+-- AddForeignKey
+ALTER TABLE `project_weeks` ADD CONSTRAINT `project_weeks_courseId_fkey` FOREIGN KEY (`courseId`) REFERENCES `courses`(`id`) ON DELETE RESTRICT ON UPDATE CASCADE;
+
+-- AddForeignKey
+ALTER TABLE `project_weeks` ADD CONSTRAINT `project_weeks_projectId_fkey` FOREIGN KEY (`projectId`) REFERENCES `projects`(`id`) ON DELETE RESTRICT ON UPDATE CASCADE;
+
+-- AddForeignKey
+ALTER TABLE `project_works` ADD CONSTRAINT `project_works_courseId_userId_projectId_weekId_fkey` FOREIGN KEY (`courseId`, `userId`, `projectId`, `weekId`) REFERENCES `project_weeks`(`courseId`, `userId`, `projectId`, `weekId`) ON DELETE RESTRICT ON UPDATE CASCADE;
+
+-- AddForeignKey
+ALTER TABLE `playbook_entries` ADD CONSTRAINT `playbook_entries_courseId_fkey` FOREIGN KEY (`courseId`) REFERENCES `courses`(`id`) ON DELETE RESTRICT ON UPDATE CASCADE;
+
+-- AddForeignKey
+ALTER TABLE `playbook_entries` ADD CONSTRAINT `playbook_entries_studentId_fkey` FOREIGN KEY (`studentId`) REFERENCES `users`(`id`) ON DELETE RESTRICT ON UPDATE CASCADE;

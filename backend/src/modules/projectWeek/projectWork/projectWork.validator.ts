@@ -1,31 +1,21 @@
 import { z } from "zod";
+import { Roles } from "@prisma/client";
 
-const id = z.coerce.string();
-const weekId = z.coerce.string();
-const courseId = z.coerce.string();
-const projectId = z.coerce.string();
-const userId = z.coerce.string();
-const remoteWork = z.coerce.boolean();
-const workDescription = z.coerce.string();
-const date = z.coerce.string();
-const startTime = z.coerce.string();
-const endTime = z.coerce.string();
+const id = z.string();
+const weekId = z.string();
+const courseId = z.string();
+const projectId = z.string();
+const userId = z.string();
+const remoteWork = z.boolean();
+const workDescription = z.string();
+const date = z.string();
+const startTime = z.string();
+const endTime = z.string();
+const sent = z.boolean();
+const role = z.nativeEnum(Roles);
 
 //Date must be in format 0000-00-00T00:00:00.000Z
 export const createProjectWork = z.object({
-  id,
-  weekId,
-  courseId,
-  projectId,
-  userId,
-  remoteWork,
-  workDescription,
-  date, //DB WILL CREATE THIS IF MISSING
-  startTime, //DB WILL CREATE THIS IF MISSING
-  endTime, //DB WILL CREATE THIS IF MISSING
-});
-
-export const updateProjectWork = z.object({
   body: z.object({
     id,
     weekId,
@@ -34,13 +24,20 @@ export const updateProjectWork = z.object({
     userId,
     remoteWork,
     workDescription,
-    date,
-    startTime,
-    endTime,
+    date, //DB WILL CREATE THIS IF MISSING
+    startTime, //DB WILL CREATE THIS IF MISSING
+    endTime, //DB WILL CREATE THIS IF MISSING
+    role,
+  }),
+});
+
+export const sentProjectWork = z.object({
+  body: z.object({
+    sent,
   }),
 });
 
 export const ProjectWorkValidator = {
-  updateProjectWork,
   createProjectWork,
+  sentProjectWork,
 };
