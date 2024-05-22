@@ -7,8 +7,9 @@ const NavbarRoutes = () => {
   const createLinkElement = (to: string, label: string) => {
     // This is for the blue underline for active links
     //
-    // window.location.pathname is the current URL
-    const isActive: boolean = window.location.pathname === to
+    // 'to' needs to be at the start of the current path
+    // To make projects/$projectId show to be active as well
+    const isActive: boolean = window.location.pathname.startsWith(to)
 
     return (
       <>

@@ -8,9 +8,52 @@ import { ProjectContainer } from "./components/ProjectContainer.tsx"
 import { Link } from "@tanstack/react-router"
 
 // ../../services
-import { projectsData } from "../../services/dummyData/projects"
+import { fetchProjects } from "../../services/apiServices"
+
+interface ProjectType {
+  id: number
+  projectName: string
+  description: string
+  languages: string
+  projectStatus: string
+  productOwner?: string
+  participants?: [
+    {
+      id: number
+      name: string
+      role: string
+      profileLink: string
+      status: string
+      assesed: string
+    },
+  ]
+  technologies?: string[]
+  dates: {
+    startDate: string
+    endDate: string
+    deadline: string
+  }
+  openPositions?: [
+    {
+      position: string
+      amount: number
+      skills?: string[]
+    },
+  ]
+}
 
 export default function Projects() {
+  // Get data
+  const [projects, setProjects] = useState<ProjectType[]>([])
+  useEffect(() => {
+    const getProjects = async () => {
+      const data = await fetchProjects()
+      setProjects(data)
+    }
+
+    getProjects()
+  }, [])
+
   const [sortingValues, setSortingValues] = useState<string[]>([])
   const [nameSearchValue, setNameSearchValue] = useState<string>("")
 
@@ -45,11 +88,11 @@ export default function Projects() {
           Lorem Ipsum has been the industry's standard dummy text
         </Text>
 
-        {projectsData.map((project) => (
+        {projects.map((project) => (
           <Link
             key={project.id}
             to={`/projects/$projectId`}
-            params={{ projectId: project.id.toString() }}
+            params={{ projectId: project.id }}
           >
             <ProjectContainer data={project} />
           </Link>

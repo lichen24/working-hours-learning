@@ -97,7 +97,9 @@ export const ProjectContainer: React.FC<ProjectContainerProps> = ({ data }) => {
         <Tag text={data.projectType} gategory={"projectType"} />
         <Spacer />
         <Tag text={data.projectStatus} gategory={"projectStatus"} />
-        <Tag text={data.positions} gategory={"positions"} />
+        {data.positions === "Open positions" && (
+          <Tag text={data.positions} gategory={"positions"} />
+        )}
       </Flex>
 
       {/* Description */}

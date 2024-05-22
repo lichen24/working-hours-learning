@@ -6,8 +6,8 @@ interface TagProps {
 }
 
 export const Tag: React.FC<TagProps> = ({ text, gategory }) => {
-  let bg = "shade.100"
-  let borderColor = "#E2E8F0"
+  let bg = "#F8F9FA"
+  let borderColor = "#E9ECEF"
   let color = "firma.text"
 
   if (gategory) {
@@ -45,10 +45,6 @@ export const Tag: React.FC<TagProps> = ({ text, gategory }) => {
           borderColor = "#6473FF"
           color = "#6473FF"
           break
-        case "No open positions":
-          borderColor = "#FD4646"
-          color = "#FD4646"
-          break
       }
     } else if (gategory === "participantsNumber") {
       bg = "transparent"
@@ -70,7 +66,10 @@ export const Tag: React.FC<TagProps> = ({ text, gategory }) => {
       my={"5px"}
       fontSize={"14px"}
       fontWeight={500}
+      lineHeight={"20px"}
       flexShrink={0}
+      w={"fit-content"}
+      whiteSpace="nowrap"
     >
       {text}
     </Box>
