@@ -64,7 +64,10 @@ Breaking changes should be indicated by an `!` before the `:` in the subject lin
 * **Breaking Changes** should start with the word `BREAKING CHANGES:` followed by space or two newlines. The rest of the message is then used for explaining the changes
 
 ## References
+This is easier to read:
 https://gist.github.com/qoomon/5dfcdf8eec66a051ecd85625518cfd13#scopes
+
+This site contains more information about conventional commits:
 https://www.conventionalcommits.org/en/v1.0.0/
 
 ### Examples
