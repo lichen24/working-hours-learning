@@ -2,9 +2,9 @@ import cookieParser from "cookie-parser"
 import cors from "cors"
 import dotenv from "dotenv"
 import express from "express"
+import errorHandler from "./middleware/errorHandler"
 import { applicationRouter } from "./modules/application/application.routes"
 import { authRouter } from "./modules/authentication/auth.routes"
-import { exampleRouter } from "./modules/examples/example.routes"
 import { peerAssessmentRouter } from "./modules/peerAssessment/peerAssessment.routes"
 import { projectRouter } from "./modules/project/project.routes"
 import { projectWeekRouter } from "./modules/projectWeek/projectWeek.routes"
@@ -28,8 +28,6 @@ app.use(express.json())
 const apiRouter = express.Router()
 
 // Routes go here
-apiRouter.use(exampleRouter)
-
 apiRouter.use("/auth", authRouter)
 apiRouter.use("/user", userRouter)
 
@@ -46,6 +44,7 @@ apiRouter.use("/self-assessments", selfAssessmentRouter)
 //
 
 app.use("/api/v1", apiRouter)
+app.use(errorHandler)
 
 const PORT = 3001
 app.listen(PORT, () => {
