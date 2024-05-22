@@ -56,15 +56,50 @@ export default function Projects() {
 
   const [sortingValues, setSortingValues] = useState<string[]>([])
   const [nameSearchValue, setNameSearchValue] = useState<string>("")
+  const [projectsThoseAreShown, setProjectsThoseAreShown] = useState<
+    ProjectType[]
+  >([])
 
-  // useEffect(() => {
-  //   console.log("Sorting values:", sortingValues)
-  // }, [sortingValues])
+  // This will filter  the projects
+  useEffect(() => {
+    let projectsToShow = projects
 
-  // useEffect(() => {
-  //   console.log("Name search value:", nameSearchValue)
-  // }, [nameSearchValue])
+    // Filter by name
+    if (nameSearchValue) {
+      projectsToShow = projectsToShow.filter((project) =>
+        project.projectName
+          .toLowerCase()
+          .includes(nameSearchValue.toLowerCase())
+      )
+    }
 
+    // Filter by sorting values
+    if (sortingValues.length > 0) {
+      projectsToShow = projectsToShow.filter((project) => {
+        let isProjectToShow = false
+        sortingValues.forEach((value) => {
+          console.log("Porject: ", project)
+          console.log("Value: ", value)
+          console.log("project langauge: ", project.languages)
+
+          if (
+            project.projectStatus === value ||
+            project.technologies?.includes(value) ||
+            project.languages[0] === value ||
+            project.positions === value ||
+            project.projectType === value ||
+            // TODO: From open positions ???
+            project.roles?.includes(value)
+          ) {
+            isProjectToShow = true
+          }
+        })
+        return isProjectToShow
+      })
+    }
+
+    setProjectsThoseAreShown(projectsToShow)
+  }, [projects, sortingValues, nameSearchValue])
   return (
     <PageContainer>
       <HeroImage img={projectsPageHero} />
@@ -88,7 +123,7 @@ export default function Projects() {
           Lorem Ipsum has been the industry's standard dummy text
         </Text>
 
-        {projects.map((project) => (
+        {projectsThoseAreShown.map((project) => (
           <Link
             key={project.id}
             to={`/projects/$projectId`}

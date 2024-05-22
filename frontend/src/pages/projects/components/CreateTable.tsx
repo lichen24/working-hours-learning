@@ -4,11 +4,9 @@ import {
   Table,
   Thead,
   Tbody,
-  Tfoot,
   Tr,
   Th,
   Td,
-  TableCaption,
   TableContainer,
   Button,
 } from "@chakra-ui/react"
@@ -84,8 +82,8 @@ export const CreateTable = ({ data, topic }: CreateTableProps) => {
                         _hover={{
                           bg: "#F8F9FA",
                           color: "firma.shade",
+                          cursor: "default",
                         }}
-                        onClick={() => {}}
                       >
                         Assess
                       </Button>

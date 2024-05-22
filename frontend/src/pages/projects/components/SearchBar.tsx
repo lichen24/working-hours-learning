@@ -1,4 +1,4 @@
-import React, { useRef } from "react"
+import React, { useEffect, useRef } from "react"
 import { Input, Button, IconButton, Flex, Text } from "@chakra-ui/react"
 import { SearchIcon, RepeatIcon } from "@chakra-ui/icons"
 import { IconBox } from "../../../components/IconBox"
@@ -77,6 +77,7 @@ export const SearchBar: React.FC<SearchBarProps> = ({
           fontWeight={"500"}
           placeholder={"Search..."}
           _placeholder={{ color: "#2B2E48" }}
+          onChange={(event) => setNameSearchValue(event.target.value)}
         />
       </Flex>
 

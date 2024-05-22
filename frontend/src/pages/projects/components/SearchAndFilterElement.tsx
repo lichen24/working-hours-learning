@@ -51,7 +51,10 @@ export const SearchAndFilterElement: React.FC<SearchAndFilterElementProps> = ({
     <Filter
       icon={<Icon />}
       label={"Project Type"}
-      content={{ "Project Type": ["Internal", "External"] }}
+      content={{
+        "Project Type": ["Internal", "External"],
+        Language: ["English", "Finnish"],
+      }}
       closeOnSelect={false}
       sortingValues={sortingValues}
       setSortingValues={setSortingValues}
