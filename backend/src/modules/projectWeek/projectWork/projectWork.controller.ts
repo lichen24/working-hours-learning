@@ -23,7 +23,8 @@ const createNewProjectWork = async (req: Request, res: Response) => {
   }
 };
 
-const updateProjectWork = async (req: Request, res: Response) => {
+//SentsProjectWork
+const sentExistingProjectWork = async (req: Request, res: Response) => {
   const body = req.body as z.infer<typeof sentProjectWork>["body"];
   const data = await projectWorkService.sent(req.params.id, body);
   console.log(data);
@@ -31,5 +32,5 @@ const updateProjectWork = async (req: Request, res: Response) => {
 };
 export const projectWorkController = {
   createNewProjectWork,
-  updateProjectWork,
+  sentExistingProjectWork,
 };

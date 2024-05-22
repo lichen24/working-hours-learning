@@ -352,6 +352,15 @@ model ProjectWork {
     @@map("project_works")
 }
 
+enum Roles {
+    DEVELOPER
+    STAFF
+    QA
+    SOME
+    PROJECTMANAGER
+    DESIGNER
+}
+
 enum Semester {
     SPRING
     SUMMER

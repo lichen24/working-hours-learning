@@ -17,6 +17,6 @@ projectWorkRouter.put(
   "/projectWork/:id",
   validator(sentProjectWork),
   (res, req) => {
-    projectWorkController.updateProjectWork(res, req);
+    projectWorkController.sentExistingProjectWork(res, req);
   }
 );
