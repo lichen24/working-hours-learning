@@ -1,7 +1,7 @@
 import express from "express";
 import { coursesController } from "./courses.controller";
 import validator from "../../middleware/validator";
-import { courseIdSchema, courseSchema } from "./courses.validation";
+import { courseIdSchema, createCourseSchema } from "./courses.validator";
 
 export const coursesRouter = express.Router();
 
@@ -15,6 +15,6 @@ coursesRouter.get(
 
 coursesRouter.post(
   "/",
-  validator(courseSchema),
+  validator(createCourseSchema),
   coursesController.addCourseRoute
 );

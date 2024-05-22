@@ -9,15 +9,15 @@ let courses: Course[] = [
   { id: 3, name: "Course 3" },
 ];
 
-const getAll = () => {
+const getAll = async () => {
   return courses;
 };
 
-const getById = (id: number) => {
+const getById = async (id: number) => {
   return courses.find((course) => course.id === id);
 };
 
-const addCourse = (newCourse: Course) => {
+const addCourse = async (newCourse: Omit<Course, "id">) => {
   const id = courses.length + 1;
   const courseWithId = { ...newCourse, id };
   courses.push(courseWithId);
