@@ -1,10 +1,45 @@
-import { Heading } from "@chakra-ui/react"
+import React, { useState } from "react"
+import { Box, Flex, Heading, Text, Divider } from "@chakra-ui/react"
 import PageContainer from "../../components/PageContainer"
+import PlaybookTerms from "./components/PlaybookTerms"
+import StatusFilter from "./components/StatusFilter"
 
-function Playbooks() {
+const Playbooks: React.FC = () => {
+  const [status, setStatus] = useState("")
+
   return (
     <PageContainer>
-      <Heading>Playbooks</Heading>
+      <Box>
+        <Flex
+          justifyContent="space-between"
+          alignItems="center"
+          mb={4}
+          paddingTop={"100px"}
+        >
+          <Heading>Playbook (Spring – 2024)</Heading>
+          <StatusFilter setStatus={setStatus} />
+        </Flex>
+        <Divider borderColor="firma.shade" mb={4} />
+        <Text fontSize={["md", "lg"]} color="firma.shade" mb={4}>
+          DESCRIPTION
+        </Text>
+        <Text mb={4}>
+          In order to proceed with addition of your working hours, you are
+          required to fill up playbook as per period/session and level
+          instructed by your teacher.
+        </Text>
+        <Text fontSize={["md", "lg"]} color="firma.shade" mb={4}>
+          INSTRUCTIONS
+        </Text>
+        <Text mb={4}>
+          Tick all boxes after reading through all sections of the playbook and
+          click on submit.
+        </Text>
+        <Divider borderColor="firma.shade" mb={4} />
+
+        {/* Playbook terms */}
+        <PlaybookTerms status={status} />
+      </Box>
     </PageContainer>
   )
 }
