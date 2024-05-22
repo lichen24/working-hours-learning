@@ -1,8 +1,8 @@
-import jwt from "jsonwebtoken";
-import { NextFunction, Request, Response } from "express";
-import { JWTPayload, JWT_ALG, JWT_ISSUER, JWT_PUBLIC_KEY } from "../utils/jwt";
-import { RequestError } from "../utils/errors";
-import { StatusCodes } from "http-status-codes";
+import jwt from "jsonwebtoken"
+import { NextFunction, Request, Response } from "express"
+import { JWTPayload, JWT_ALG, JWT_ISSUER, JWT_PUBLIC_KEY } from "../utils/jwt"
+import { RequestError } from "../utils/errors"
+import { StatusCodes } from "http-status-codes"
 
 /**
  * Verifies the access token and, if the token is valid, adds the authenticated
@@ -11,10 +11,10 @@ import { StatusCodes } from "http-status-codes";
  * If verification fails, continue handling the request without the req.user having been set.
  */
 function verifyAndContinue(req: Request, res: Response, next: NextFunction) {
-  const token = req.cookies["auth-token"];
+  const token = req.cookies["auth-token"]
 
   if (!token) {
-    return next();
+    return next()
   }
 
   jwt.verify(
@@ -23,19 +23,19 @@ function verifyAndContinue(req: Request, res: Response, next: NextFunction) {
     { algorithms: [JWT_ALG], issuer: JWT_ISSUER },
     (err, decoded) => {
       if (err || !decoded) {
-        return next();
+        return next()
       }
-      req.user = decoded as JWTPayload;
-      next();
+      req.user = decoded as JWTPayload
+      next()
     }
-  );
+  )
 }
 
 function verifyOrThrow(req: Request, res: Response, next: NextFunction) {
-  const token = req.cookies["auth-token"];
+  const token = req.cookies["auth-token"]
 
   if (!token) {
-    throw new RequestError(StatusCodes.UNAUTHORIZED, "Not logged in");
+    throw new RequestError(StatusCodes.UNAUTHORIZED, "Not logged in")
   }
 
   jwt.verify(
@@ -44,15 +44,15 @@ function verifyOrThrow(req: Request, res: Response, next: NextFunction) {
     { algorithms: [JWT_ALG], issuer: JWT_ISSUER },
     (err, decoded) => {
       if (err || !decoded) {
-        throw new RequestError(StatusCodes.UNAUTHORIZED, "Invalid token");
+        throw new RequestError(StatusCodes.UNAUTHORIZED, "Invalid token")
       }
-      req.user = decoded as JWTPayload;
-      next();
+      req.user = decoded as JWTPayload
+      next()
     }
-  );
+  )
 }
 
 export const authMiddleware = {
   verifyAndContinue,
   verifyOrThrow,
-};
+}

@@ -1,22 +1,30 @@
-import { Prisma } from "@prisma/client";
-import bcrypt from "bcrypt";
-import * as fs from "fs/promises";
-import path from "path";
-import { z } from "zod";
-import client from "../../db/prisma";
-import { userValidator } from "./user.validator";
+import { Prisma } from "@prisma/client"
+import bcrypt from "bcrypt"
+import * as fs from "fs/promises"
+import { StatusCodes } from "http-status-codes"
+import path from "path"
+import { z } from "zod"
+import client from "../../db/prisma"
+import { RequestError } from "../../utils/errors"
+import { userValidator } from "./user.validator"
+
+export const USER_PROFILE_IMAGES = path.join(
+  process.cwd(),
+  "uploads",
+  "profile-images"
+)
 
 const create = async (
   input: z.infer<typeof userValidator.createUserValidation>["body"]
 ) => {
-  const hash = await bcrypt.hash(input.password, 10);
+  const hash = await bcrypt.hash(input.password, 10)
   return await client.user.create({
     data: {
       ...input,
       password: hash,
     },
-  });
-};
+  })
+}
 
 const update = async (
   userId: string,
@@ -25,18 +33,18 @@ const update = async (
   await client.user.update({
     where: { id: userId },
     data,
-  });
-};
+  })
+}
 
 const remove = async (userId: string) => {
   await client.user.delete({
     where: { id: userId },
-  });
-};
+  })
+}
 
 const getAll = async () => {
-  return await client.user.findMany();
-};
+  return await client.user.findMany()
+}
 
 /**
  *  This user object should not be returned to the client.
@@ -47,8 +55,8 @@ const getAll = async () => {
 const get = async (unique: Prisma.UserWhereUniqueInput) => {
   return await client.user.findUnique({
     where: unique,
-  });
-};
+  })
+}
 
 /**
  * Lightweight version of the user data.
@@ -67,8 +75,8 @@ const getSimple = async (unique: Prisma.UserWhereUniqueInput) => {
       privilege: true,
       lastLogin: true,
     },
-  });
-};
+  })
+}
 
 /**
  * Full profile of the user.
@@ -122,14 +130,33 @@ const getUserProfile = async (unique: Prisma.UserWhereUniqueInput) => {
         },
       },
     },
-  });
-};
+  })
+}
 
 const isCommonPassword = async (password: string) => {
-  const filename = path.join(process.cwd(), "assets", "common-passwords.txt");
-  const contents = await fs.readFile(filename, "utf-8");
-  return contents.includes(password);
-};
+  const filename = path.join(process.cwd(), "assets", "common-passwords.txt")
+  const contents = await fs.readFile(filename, "utf-8")
+  return contents.includes(password)
+}
+
+/**
+ * Retruns the user object with the profile icon id
+ */
+const getUserLogo = async (unique: Prisma.UserWhereUniqueInput) => {
+  const user = await client.user.findUnique({
+    where: unique,
+    select: {
+      id: true,
+      profileIconId: true,
+    },
+  })
+
+  if (!user) {
+    throw new RequestError(StatusCodes.NOT_FOUND, "User not found")
+  }
+
+  return user
+}
 
 const userService = {
   create,
@@ -139,7 +166,8 @@ const userService = {
   getSimple,
   getAll,
   getUserProfile,
+  getUserLogo,
   isCommonPassword,
-};
+}
 
-export default userService;
+export default userService

@@ -1,4 +1,4 @@
-import { z } from "zod";
+import { z } from "zod"
 
 export const updateProjectValidator = z.object({
   body: z.object({
@@ -13,8 +13,8 @@ export const updateProjectValidator = z.object({
     languages: z.string().min(2).max(2).array(),
     logo: z.any(),
   }),
-});
+})
 
 export const projectValidator = {
   updateProjectValidator,
-};
+}

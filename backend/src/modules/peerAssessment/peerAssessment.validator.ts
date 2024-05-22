@@ -1,4 +1,4 @@
-import { z } from "zod";
+import { z } from "zod"
 
 export const createPeerAssessment = z.object({
   body: z.object({
@@ -17,4 +17,4 @@ export const createPeerAssessment = z.object({
     describeGrade: z.number(),
     workAgainGrade: z.number(),
   }),
-});
+})
