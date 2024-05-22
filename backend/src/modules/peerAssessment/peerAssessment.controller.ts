@@ -14,7 +14,7 @@ const getPeerAssessmentById = async (req: Request, res: Response) => {
         .send("The requested peer assessment could not be found.");
     }
 
-    res.status(200).json(response);
+    res.json(response);
   } catch {
     res.status(500).send("Oops! Something went wrong.");
   }
@@ -23,7 +23,7 @@ const getPeerAssessmentById = async (req: Request, res: Response) => {
 const getAllPeerAssessments = async (res: Response) => {
   try {
     const response = await peerAssessmentService.getAll();
-    res.status(200).json(response);
+    res.json(response);
   } catch {
     res.status(500).send("Oops! Something went wrong.");
   }
@@ -40,8 +40,28 @@ const createNewPeerAssessment = async (req: Request, res: Response) => {
   }
 };
 
+const getPeerAssessmentsByAssesserId = async (req: Request, res: Response) => {
+  try {
+    const response = await peerAssessmentService.getByAssesserId(req.params.id);
+    res.json(response);
+  } catch {
+    res.status(500).send("Oops! Something went wrong.");
+  }
+};
+
+const getPeerAssessmentsByAssessedId = async (req: Request, res: Response) => {
+  try {
+    const response = await peerAssessmentService.getByAssessedId(req.params.id);
+    res.json(response);
+  } catch {
+    res.status(500).send("Oops! Something went wrong.");
+  }
+};
+
 export const peerAssessmentController = {
   getPeerAssessmentById,
   getAllPeerAssessments,
   createNewPeerAssessment,
+  getPeerAssessmentsByAssesserId,
+  getPeerAssessmentsByAssessedId,
 };
