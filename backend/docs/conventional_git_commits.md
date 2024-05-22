@@ -1,9 +1,15 @@
 # Guide to making Git commits according to rules
 
-Please use the following guide for your Git commits. Following this guide will make the content of commits easier to understand for everyone. 
+Please use the following guide for your Git commits. Following this guide will make the content of commits easier to understand for everyone.This can be made slightly easier by downloading `Conventional Commits` extension for VSCode. This extension will add a (`O`) button next to the normal commit button. This app has Gitmojis automatically enabled, prompts for these can be disabled in the extension settings. 
 
 # **NO EMOJIS WILL BE USED IN THE COMMIT MESSAGES**
 
+### Use of `Conventional Commits` guide
+* Pressing `O`, you will be prompted to select the type of commit you will be making.
+* After which you are able to select the scope. The options are `None`, `New scope`, `New scope without saving`. Selecting `New scope` is recommended for scopes that you will make commits to regularly. Otherwise select `New scope without saving`.
+* Then you are prompted to write a short commit message to describe the changes.
+* After commit message you can write the body, which can contain more text about what has been changed.
+* Footer should contain any information about `Breaking changes`
 ### Default
 <pre>
 <b><a href="#types">&lt;type&gt;</a></b></font>(<b><a href="#scopes">&lt;optional scope&gt;</a></b>): <b><a href="#description">&lt;description&gt;</a></b>
