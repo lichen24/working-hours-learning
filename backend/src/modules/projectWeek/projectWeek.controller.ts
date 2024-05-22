@@ -12,54 +12,43 @@ import projectWorkService from "./projectWork/projectWork.service";
 import { updateProjectWork } from "./projectWork/projectWork.validator";
 //Creates new project week, also check that theres no existing week by same id
 const createNewProjectWeek = async (req: Request, res: Response) => {
-  try {
-    const body = req.body as z.infer<typeof createProjectWeek>["body"];
-    const existingWeek = await projectWeekService.get({
-      weekId: body.weekId,
-    });
-    if (existingWeek) {
+  const body = req.body as z.infer<typeof createProjectWeek>["body"];
+  const existingWeek = await projectWeekService.get({
+    weekId: body.weekId,
+  });
+  if (existingWeek) {
+    throw new RequestError(
+      StatusCodes.BAD_REQUEST,
+      "Week allready exists (╬▔皿▔)╯"
+    );
+  } else {
+    const week = await projectWeekService.create(body);
+    if (!week) {
       throw new RequestError(
         StatusCodes.BAD_REQUEST,
-        "Week allready exists (╬▔皿▔)╯"
+        "Issue with non existing user, project or course (╬▔皿▔)╯"
       );
     } else {
-      await projectWeekService.create(body);
       res.status(201).send("Created" + body);
     }
-  } catch {
-    res
-      .status(409)
-      .send("Issue with non existing user, project or course (╬▔皿▔)╯"); //This db structure requires for these 3 fiels to be created because theyre fk and pk same time
   }
 };
 
 const updateExistingProjectWeek = async (req: Request, res: Response) => {
-  try {
-    const body = req.body as z.infer<typeof updateProjectWeek>["body"];
-    await projectWeekService.update(req.params.id, body);
-    res.status(200).send("Week status updated (´･ω･`)?");
-  } catch {
-    res
-      .status(400)
-      .send("Issue either nonexistant params or bad params (╬▔皿▔)╯");
-  }
+  const body = req.body as z.infer<typeof updateProjectWeek>["body"];
+  await projectWeekService.update(req.params.id, body);
+  res.status(200).send("Week status updated (´･ω･`)?");
 };
 
 const SentWeek = async (req: Request, res: Response) => {
-  try {
-    const body = req.body as z.infer<typeof sentProjectWeek>["body"];
-    const body2 = req.body as z.infer<typeof updateProjectWork>["body"];
-    const updateWeek = await projectWeekService.sent(req.params.id, body);
-    const updateWork = await projectWorkService.update(req.params.id, body2);
-    console.log(
-      "(👉ﾟヮﾟ)👉 Succsesfully updated these fields: " + updateWeek + updateWork
-    );
-    res.status(200).send("Succesfully sent work for review (✿◡‿◡)");
-  } catch {
-    res
-      .status(400)
-      .send("Issue either nonexistant fields or bad params (╬▔皿▔)╯");
-  }
+  const body = req.body as z.infer<typeof sentProjectWeek>["body"];
+  const body2 = req.body as z.infer<typeof updateProjectWork>["body"];
+  const updateWeek = await projectWeekService.sent(req.params.id, body);
+  const updateWork = await projectWorkService.update(req.params.id, body2);
+  console.log(
+    "(👉ﾟヮﾟ)👉 Succsesfully updated these fields: " + updateWeek + updateWork
+  );
+  res.status(200).send("Succesfully sent work for review (✿◡‿◡)");
 };
 export const projectWeekController = {
   createNewProjectWeek,

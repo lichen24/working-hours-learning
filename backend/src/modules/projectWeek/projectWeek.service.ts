@@ -2,6 +2,8 @@ import client from "../../db/prisma";
 import { projectWeekValidator } from "./projectWeek.validator";
 import { z } from "zod";
 import { Prisma } from "@prisma/client";
+import { RequestError } from "../../utils/errors";
+import { StatusCodes } from "http-status-codes";
 
 //creates week
 const create = async (
@@ -26,10 +28,14 @@ const update = async (
   weekId: string,
   data: z.infer<typeof projectWeekValidator.updateProjectWeek>["body"]
 ) => {
-  await client.projectWeek.update({
+  const weekUpdate = await client.projectWeek.update({
     where: { weekId: weekId },
     data,
   });
+  if (!weekUpdate) {
+    throw new RequestError(StatusCodes.NOT_FOUND, "Week not found");
+  }
+  return weekUpdate;
 };
 
 //sent existing week and all projects under it
@@ -37,10 +43,14 @@ const sent = async (
   weekId: string,
   data: z.infer<typeof projectWeekValidator.sentProjectWeek>["body"]
 ) => {
-  await client.projectWeek.update({
+  const weekSent = await client.projectWeek.update({
     where: { weekId: weekId },
     data,
   });
+  if (!weekSent) {
+    throw new RequestError(StatusCodes.NOT_FOUND, "Week not found");
+  }
+  return weekSent;
 };
 
 // TO DO
