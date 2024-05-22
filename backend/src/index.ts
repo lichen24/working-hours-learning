@@ -9,6 +9,7 @@ import { peerAssessmentRouter } from "./modules/peerAssessment/peerAssessment.ro
 import { projectRouter } from "./modules/project/project.routes"
 import { projectWeekRouter } from "./modules/projectWeek/projectWeek.routes"
 import { projectWorkRouter } from "./modules/projectWeek/projectWork/projectWork.routes"
+import { reservableRouter } from "./modules/reservable/reservable.routes"
 import { selfAssessmentRouter } from "./modules/selfAssessment/selfAssessment.routes"
 import { skillRouter } from "./modules/skill/skill.routes"
 import { studyTrackRouter } from "./modules/studyTrack/studyTrack.routes"
@@ -35,6 +36,8 @@ apiRouter.use("/project", projectRouter)
 apiRouter.use("/application", applicationRouter)
 apiRouter.use("/skill", skillRouter)
 apiRouter.use("/study-track", studyTrackRouter)
+
+apiRouter.use("/reservable", reservableRouter)
 
 apiRouter.use(projectWeekRouter)
 apiRouter.use(projectWorkRouter)
