@@ -1,8 +1,8 @@
 import express from "express";
-import { multipartFormMiddleware } from "../../middleware/multipartForm";
-import { projectController } from "./project.controller";
 import { authMiddleware } from "../../middleware/auth";
+import { multipartFormMiddleware } from "../../middleware/multipartForm";
 import { logoRouter } from "./logo/logo.routes";
+import { projectController } from "./project.controller";
 
 export const projectRouter = express.Router();
 
@@ -15,7 +15,7 @@ projectRouter.post(
   projectController.createProject
 );
 projectRouter.get("/", projectController.getAllProjects);
-projectRouter.get("/", projectController.getProjectById);
+projectRouter.get("/:id", projectController.getProjectById);
 
-// TODO: Implement
+// TODO: Implement only if needed
 // projectRouter.delete('/', projectController.deleteProject)

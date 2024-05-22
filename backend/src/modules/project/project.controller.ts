@@ -1,15 +1,15 @@
-import { Request, Response } from "express";
-import { LangCode, projectService } from "./project.service";
-import { z } from "zod";
-import { projectValidator } from "./project.validator";
-import userService from "../users/user.service";
 import { Privilege } from "@prisma/client";
+import { Request, Response } from "express";
 import { StatusCodes } from "http-status-codes";
-import { RequestError } from "../../utils/errors";
-import { v4 as uuid } from "uuid";
-import { fileTypeFromBuffer } from "../../utils/fileType";
 import sharp from "sharp";
+import { v4 as uuid } from "uuid";
+import { z } from "zod";
+import { RequestError } from "../../utils/errors";
+import { fileTypeFromBuffer } from "../../utils/fileType";
 import { writeImageBuffer } from "../../utils/image";
+import userService from "../users/user.service";
+import { LangCode, projectService } from "./project.service";
+import { projectValidator } from "./project.validator";
 
 // Get all projects
 const getAllProjects = async (req: Request, res: Response) => {
@@ -78,7 +78,7 @@ const createProject = async (req: Request, res: Response) => {
     start,
     end,
     languages,
-  } = body.payload;
+  } = body;
 
   const startDate = new Date(start);
   const endDate = new Date(end);
