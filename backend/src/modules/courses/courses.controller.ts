@@ -1,32 +1,33 @@
-import { NextFunction, Request, Response } from "express";
-import { coursesService } from "./courses.service";
+import { Request, Response } from "express";
+import { StatusCodes } from "http-status-codes";
 import { z } from "zod";
-import { createCourseSchema, courseIdSchema } from "./courses.validator";
+import { coursesService } from "./courses.service";
+import { coursesValidator } from "./courses.validator";
 
-const listCoursesRoute = async (req: Request, res: Response, next: NextFunction) => {
-  const data = await coursesService.getAll();
-  if (!data) {
-    return res.status(500).send("Oops! Something went wrong.");
-  }
-  res.status(200).json(data);
+const listCoursesRoute = async (req: Request, res: Response) => {
+  const courses = await coursesService.getAll();
+  res.json(courses);
 };
 
-const getCourseByIdRoute = async (req: Request, res: Response, next: NextFunction) => {
-  const { id } = req.params as z.infer<typeof courseIdSchema>["params"];
-  const data = await coursesService.getById(id);
-  if (!data) {
-    return res.status(404).send("The requested course could not be found.");
-  }
-  res.status(200).json(data);
+const getCourseByIdRoute = async (
+  req: Request<{ courseId: string }>,
+  res: Response
+) => {
+  const { courseId } = req.params as z.infer<
+    typeof coursesValidator.getCourseValidator
+  >["params"];
+
+  const course = await coursesService.getById({ id: courseId });
+  res.json(course);
 };
 
-const addCourseRoute = async (req: Request, res: Response, next: NextFunction) => {
-  const body = req.body as z.infer<typeof createCourseSchema>["body"];
-  const addedCourse = await coursesService.addCourse(body);
-  if (!addedCourse) {
-    return res.status(500).send("Oops! Something went wrong.");
-  }
-  res.status(201).send("Successfully created new course.");
+const addCourseRoute = async (req: Request, res: Response) => {
+  const body = req.body as z.infer<
+    typeof coursesValidator.createCourseValidator
+  >["body"];
+
+  await coursesService.addCourse(body);
+  res.sendStatus(StatusCodes.CREATED);
 };
 
 export const coursesController = {
