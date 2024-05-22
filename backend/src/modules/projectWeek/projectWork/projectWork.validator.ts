@@ -31,7 +31,7 @@ export const createProjectWork = z.object({
   }),
 });
 
-export const UpdateProjectWork = z.object({
+export const updateProjectWork = z.object({
   body: z.object({
     sent,
     startTime,
@@ -45,5 +45,5 @@ export const UpdateProjectWork = z.object({
 
 export const ProjectWorkValidator = {
   createProjectWork,
-  UpdateProjectWork,
+  updateProjectWork,
 };

@@ -9,7 +9,7 @@ import {
 import { RequestError } from "../../utils/errors";
 import { StatusCodes } from "http-status-codes";
 import projectWorkService from "./projectWork/projectWork.service";
-import { sentProjectWork } from "./projectWork/projectWork.validator";
+import { updateProjectWork } from "./projectWork/projectWork.validator";
 //Creates new project week, also check that theres no existing week by same id
 const createNewProjectWeek = async (req: Request, res: Response) => {
   try {
@@ -42,9 +42,9 @@ const updateExistingProjectWeek = async (req: Request, res: Response) => {
 const SentWeek = async (req: Request, res: Response) => {
   try {
     const body = req.body as z.infer<typeof sentProjectWeek>["body"];
-    const joku = req.body as z.infer<typeof sentProjectWork>["body"];
+    const body2 = req.body as z.infer<typeof updateProjectWork>["body"];
     const updateWeek = await projectWeekService.sent(req.params.id, body);
-    const updateWork = await projectWorkService.sent(req.params.id, joku);
+    const updateWork = await projectWorkService.update(req.params.id, body2);
     console.log(updateWeek, updateWork);
     res.status(200).send();
   } catch {

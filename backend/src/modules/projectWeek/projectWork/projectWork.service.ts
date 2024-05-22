@@ -17,7 +17,7 @@ const create = async (input: z.infer<typeof createProjectWork>["body"]) => {
 
 const update = async (
   weekId: string,
-  data: z.infer<typeof ProjectWorkValidator.UpdateProjectWork>["body"]
+  data: z.infer<typeof ProjectWorkValidator.updateProjectWork>["body"]
 ) => {
   return await client.projectWork.updateMany({
     where: { weekId: weekId },
