@@ -47,7 +47,7 @@ async function findApplicationByFilter(filter: IApplicationFilter) {
     where: {
       ...filter,
       applicant: {
-        profile: {
+        studentProfile: {
           enrollmentYear: filter.enrollmentYear,
         },
       },
