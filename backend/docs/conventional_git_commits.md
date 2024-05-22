@@ -19,7 +19,7 @@ Please use the following guide for your Git commits. Following this guide will m
     * `feat`: You have added or removed a new feature
     * `fix`: You have fixed a bug
 * Changes related to code cleanness
-    * `refactor`: You have rewritten or restructured your code, but API behaviour has not changed
+    * `refactor`: You have rewritten or restructured your code, but API behavior has not changed
         * `perf`: This is a special `refactor` commit which improves performance
     * `style`: You have changed the code functions. (White-space changes, formatting, missing semi-colons, etc)
 * Other types of commits
@@ -50,12 +50,16 @@ Breaking changes should be indicated by an `!` before the `:` in the subject lin
 ## Body
 `body` should include why this change was made
 * This is **optional**
-* Use change instad of "changed" or "changes"
+* Use change instead of "changed" or "changes"
 
 ## Footer
 `footer` should contain information about **Breaking Changes**
 * This is **optional**
 * **Breaking Changes** should start with the word `BREAKING CHANGES:` followed by space or two newlines. The rest of the message is then used for explaining the changes
+
+## References
+https://gist.github.com/qoomon/5dfcdf8eec66a051ecd85625518cfd13#scopes
+https://www.conventionalcommits.org/en/v1.0.0/
 
 ### Examples
 * ```
