@@ -9,7 +9,7 @@ const Playbooks: React.FC = () => {
 
   return (
     <PageContainer>
-      <Box>
+      <Box maxW={"1000px"}>
         <Flex
           justifyContent="space-between"
           alignItems="center"
