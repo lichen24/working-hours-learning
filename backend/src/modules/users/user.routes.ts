@@ -21,3 +21,5 @@ userRouter.get(
   validator(userValidator.getUserValidation),
   userController.getUser
 );
+
+userRouter.get("/:userId/logo", userController.getUserLogo);

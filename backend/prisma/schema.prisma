@@ -17,6 +17,7 @@ model User {
     isEmailConfirmed Boolean                 @default(false)
     privilege        Privilege               @default(STUDENT)
     lastLogin        DateTime                @default(now())
+    profileIconId    String?
     studentProfile   StudentProfile?         @relation()
     skills           SkillsOnUser[]
     roles            RolesOnUser[]

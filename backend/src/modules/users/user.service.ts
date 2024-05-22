@@ -1,10 +1,18 @@
 import { Prisma } from "@prisma/client";
 import bcrypt from "bcrypt";
 import * as fs from "fs/promises";
+import { StatusCodes } from "http-status-codes";
 import path from "path";
 import { z } from "zod";
 import client from "../../db/prisma";
+import { RequestError } from "../../utils/errors";
 import { userValidator } from "./user.validator";
+
+export const USER_PROFILE_IMAGES = path.join(
+  process.cwd(),
+  "uploads",
+  "profile-images"
+);
 
 const create = async (
   input: z.infer<typeof userValidator.createUserValidation>["body"]
@@ -131,6 +139,25 @@ const isCommonPassword = async (password: string) => {
   return contents.includes(password);
 };
 
+/**
+ * Retruns the user object with the profile icon id
+ */
+const getUserLogo = async (unique: Prisma.UserWhereUniqueInput) => {
+  const user = await client.user.findUnique({
+    where: unique,
+    select: {
+      id: true,
+      profileIconId: true,
+    },
+  });
+
+  if (!user) {
+    throw new RequestError(StatusCodes.NOT_FOUND, "User not found");
+  }
+
+  return user;
+};
+
 const userService = {
   create,
   update,
@@ -139,6 +166,7 @@ const userService = {
   getSimple,
   getAll,
   getUserProfile,
+  getUserLogo,
   isCommonPassword,
 };
 

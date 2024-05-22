@@ -1,8 +1,10 @@
 import { Request, Response } from "express";
 import { StatusCodes } from "http-status-codes";
+import { toSvg } from "jdenticon";
+import path from "path";
 import { z } from "zod";
 import { RequestError } from "../../utils/errors";
-import userService from "./user.service";
+import userService, { USER_PROFILE_IMAGES } from "./user.service";
 import { userValidator } from "./user.validator";
 
 const createUser = async (req: Request, res: Response) => {
@@ -45,7 +47,23 @@ const getUser = async (req: Request, res: Response) => {
   res.json(user);
 };
 
+const getUserLogo = async (req: Request<{ userId: string }>, res: Response) => {
+  const userId = req.params.userId;
+  const user = await userService.getUserLogo({ id: userId });
+
+  if (!user.profileIconId) {
+    const svgString = toSvg(user.id, 200);
+    const header = {
+      "Content-Type": "image/svg+xml",
+    };
+    return res.header(header).send(svgString);
+  }
+
+  return res.sendFile(path.join(USER_PROFILE_IMAGES, user.profileIconId));
+};
+
 export const userController = {
   createUser,
   getUser,
+  getUserLogo,
 };
