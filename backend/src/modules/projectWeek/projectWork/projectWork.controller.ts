@@ -1,36 +1,36 @@
-import { NextFunction, Request, Response } from "express";
-import { z } from "zod";
-import projectWorkService from "./projectWork.service";
-import { createProjectWork, sentProjectWork } from "./projectWork.validator";
+import { NextFunction, Request, Response } from "express"
+import { z } from "zod"
+import projectWorkService from "./projectWork.service"
+import { createProjectWork, sentProjectWork } from "./projectWork.validator"
 
 //Creates new projectWork entry
 const createNewProjectWork = async (req: Request, res: Response) => {
   try {
-    const body = req.body as z.infer<typeof createProjectWork>["body"];
+    const body = req.body as z.infer<typeof createProjectWork>["body"]
     const existing = await projectWorkService.get({
       //verifies that theres no all ready existing entry by same id
       id: body.id,
-    });
+    })
     if (existing) {
-      console.log(existing);
-      res.status(400).json({ Exists: existing });
+      console.log(existing)
+      res.status(400).json({ Exists: existing })
     } else {
-      const newWork = await projectWorkService.create(body);
-      res.status(201).json({ created: newWork });
+      const newWork = await projectWorkService.create(body)
+      res.status(201).json({ created: newWork })
     }
   } catch {
-    res.status(409).send("Issue with non existing week or wrong fields");
+    res.status(409).send("Issue with non existing week or wrong fields")
   }
-};
+}
 
 //SentsProjectWork
 const sentExistingProjectWork = async (req: Request, res: Response) => {
-  const body = req.body as z.infer<typeof sentProjectWork>["body"];
-  const data = await projectWorkService.sent(req.params.id, body);
-  console.log(data);
-  res.status(200).json(data);
-};
+  const body = req.body as z.infer<typeof sentProjectWork>["body"]
+  const data = await projectWorkService.sent(req.params.id, body)
+  console.log(data)
+  res.status(200).json(data)
+}
 export const projectWorkController = {
   createNewProjectWork,
   sentExistingProjectWork,
-};
+}

@@ -1,20 +1,30 @@
-import { Prisma } from "@prisma/client";
-import client from "../../db/prisma";
-import { userValidator } from "./user.validator";
-import { z } from "zod";
-import bcrypt from "bcrypt";
+import { Prisma } from "@prisma/client"
+import bcrypt from "bcrypt"
+import * as fs from "fs/promises"
+import { StatusCodes } from "http-status-codes"
+import path from "path"
+import { z } from "zod"
+import client from "../../db/prisma"
+import { RequestError } from "../../utils/errors"
+import { userValidator } from "./user.validator"
+
+export const USER_PROFILE_IMAGES = path.join(
+  process.cwd(),
+  "uploads",
+  "profile-images"
+)
 
 const create = async (
   input: z.infer<typeof userValidator.createUserValidation>["body"]
 ) => {
-  const hash = await bcrypt.hash(input.password, 10);
+  const hash = await bcrypt.hash(input.password, 10)
   return await client.user.create({
     data: {
       ...input,
       password: hash,
     },
-  });
-};
+  })
+}
 
 const update = async (
   userId: string,
@@ -23,21 +33,36 @@ const update = async (
   await client.user.update({
     where: { id: userId },
     data,
-  });
-};
+  })
+}
 
 const remove = async (userId: string) => {
   await client.user.delete({
     where: { id: userId },
-  });
-};
+  })
+}
 
+const getAll = async () => {
+  return await client.user.findMany()
+}
+
+/**
+ *  This user object should not be returned to the client.
+ *  Only for backend usage.
+ *
+ * @param {Prisma.UserWhereUniqueInput} unique - The unique identifier of the user
+ */
 const get = async (unique: Prisma.UserWhereUniqueInput) => {
   return await client.user.findUnique({
     where: unique,
-  });
-};
+  })
+}
 
+/**
+ * Lightweight version of the user data.
+ * Can be returned to the client
+ * @param {Prisma.UserWhereUniqueInput} unique - The unique identifier of the user
+ */
 const getSimple = async (unique: Prisma.UserWhereUniqueInput) => {
   return await client.user.findUnique({
     where: unique,
@@ -50,12 +75,88 @@ const getSimple = async (unique: Prisma.UserWhereUniqueInput) => {
       privilege: true,
       lastLogin: true,
     },
-  });
-};
+  })
+}
 
-const getAll = async () => {
-  return await client.user.findMany();
-};
+/**
+ * Full profile of the user.
+ * Can be returned to the client
+ * @param {Prisma.UserWhereUniqueInput} unique - The unique identifier of the user
+ */
+const getUserProfile = async (unique: Prisma.UserWhereUniqueInput) => {
+  return await client.user.findUnique({
+    where: unique,
+    select: {
+      firstName: true,
+      lastName: true,
+      bio: true,
+      email: true,
+      privilege: true,
+      lastLogin: true,
+      roles: {
+        select: {
+          role: {
+            select: {
+              name: true,
+            },
+          },
+          isInterested: true,
+        },
+      },
+      skills: {
+        select: {
+          skill: {
+            select: {
+              name: true,
+            },
+          },
+          isDesired: true,
+        },
+      },
+      studentProfile: {
+        select: {
+          hasGraduated: true,
+          enrollmentYear: true,
+          studyTrack: {
+            select: {
+              name: true,
+            },
+          },
+          competenceTrack: {
+            select: {
+              name: true,
+            },
+          },
+        },
+      },
+    },
+  })
+}
+
+const isCommonPassword = async (password: string) => {
+  const filename = path.join(process.cwd(), "assets", "common-passwords.txt")
+  const contents = await fs.readFile(filename, "utf-8")
+  return contents.includes(password)
+}
+
+/**
+ * Retruns the user object with the profile icon id
+ */
+const getUserLogo = async (unique: Prisma.UserWhereUniqueInput) => {
+  const user = await client.user.findUnique({
+    where: unique,
+    select: {
+      id: true,
+      profileIconId: true,
+    },
+  })
+
+  if (!user) {
+    throw new RequestError(StatusCodes.NOT_FOUND, "User not found")
+  }
+
+  return user
+}
 
 const userService = {
   create,
@@ -64,6 +165,9 @@ const userService = {
   get,
   getSimple,
   getAll,
-};
+  getUserProfile,
+  getUserLogo,
+  isCommonPassword,
+}
 
-export default userService;
+export default userService

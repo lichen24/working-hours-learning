@@ -1,6 +1,6 @@
-import { ApplicationStatus } from "@prisma/client";
-import assert from "assert";
-import client from "../../db/prisma";
+import { ApplicationStatus } from "@prisma/client"
+import assert from "assert"
+import client from "../../db/prisma"
 
 // Function to create a new application
 async function createApplication(
@@ -27,15 +27,15 @@ async function createApplication(
       appliedAt,
       status,
     },
-  });
+  })
 }
 
 interface IApplicationFilter {
-  projectId?: string;
-  roleId?: string;
-  applicantId?: string;
-  courseId?: string;
-  enrollmentYear?: number;
+  projectId?: string
+  roleId?: string
+  applicantId?: string
+  courseId?: string
+  enrollmentYear?: number
 }
 
 // Function to find applications based on a filter
@@ -47,7 +47,7 @@ async function findApplicationByFilter(filter: IApplicationFilter) {
     where: {
       ...filter,
       applicant: {
-        profile: {
+        studentProfile: {
           enrollmentYear: filter.enrollmentYear,
         },
       },
@@ -59,7 +59,7 @@ async function findApplicationByFilter(filter: IApplicationFilter) {
       course: true,
       skill: true,
     },
-  });
+  })
 
   // Map the result to a simplified format
   return result.map((application) => ({
@@ -92,7 +92,7 @@ async function findApplicationByFilter(filter: IApplicationFilter) {
       ...application.course,
       id: application.id.toString(),
     },
-  }));
+  }))
 }
 
 // Function to check if a user is enrolled in an active course
@@ -102,9 +102,9 @@ async function isUserInActiveCourse(
 ): Promise<boolean> {
   const result = await client.coursesOnStudent.findFirst({
     where: { courseId, studentId: userId, course: { isActive: true } },
-  });
+  })
 
-  return !!result;
+  return !!result
 }
 
 // Function to get the count of open positions in a project for a specific role
@@ -120,21 +120,21 @@ async function getProjectPositionsOpenCount(
           count: true,
         },
       })
-    )?.count ?? 0;
+    )?.count ?? 0
 
   const positionUsed = await client.positionsOnUser.count({
     where: { projectId, roleId },
-  });
+  })
 
-  let result = totalOpenPositions - positionUsed;
-  if (result < 0) result = 0;
+  let result = totalOpenPositions - positionUsed
+  if (result < 0) result = 0
 
-  return result;
+  return result
 }
 
 export const applicationService = {
   createApplication,
   findApplicationByFilter,
   isUserInActiveCourse,
-  getProjectPositionsOpenCount
+  getProjectPositionsOpenCount,
 }

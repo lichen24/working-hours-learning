@@ -1,5 +1,5 @@
-import { logoController } from "./logo.controller";
-import express from "express";
+import { logoController } from "./logo.controller"
+import express from "express"
 
 export const logoRouter = express.Router()
 

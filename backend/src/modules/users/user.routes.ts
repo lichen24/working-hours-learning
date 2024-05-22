@@ -1,25 +1,25 @@
-import express from "express";
-import validator from "../../middleware/validator";
-import { userValidator } from "./user.validator";
-import { userController } from "./user.controller";
-import { authMiddleware } from "../../middleware/auth";
+import express from "express"
+import { authMiddleware } from "../../middleware/auth"
+import validator from "../../middleware/validator"
+import { studentProfileRouter } from "./studentProfile/studentProfile.router"
+import { userController } from "./user.controller"
+import { userValidator } from "./user.validator"
 
-export const userRouter = express.Router();
+export const userRouter = express.Router()
+
+userRouter.use("/student-profile", studentProfileRouter)
 
 userRouter.post(
   "/",
   validator(userValidator.createUserValidation),
   userController.createUser
-);
-
-userRouter.get(
-  "/self",
-  authMiddleware.verifyOrThrow,
-  userController.getSelf
-);
+)
 
 userRouter.get(
   "/:userId",
   authMiddleware.verifyOrThrow,
-  userController.getUserById
-);
+  validator(userValidator.getUserValidation),
+  userController.getUser
+)
+
+userRouter.get("/:userId/logo", userController.getUserLogo)

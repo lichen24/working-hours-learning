@@ -1,33 +1,37 @@
-import { NextFunction, Request, Response } from "express";
-import { coursesService } from "./courses.service";
+import { Request, Response } from "express"
+import { StatusCodes } from "http-status-codes"
+import { z } from "zod"
+import { coursesService } from "./courses.service"
+import { coursesValidator } from "./courses.validator"
 
-const listCoursesRoute = (req: Request, res: Response, next: NextFunction) => {
-  const data = coursesService.getAll();
-  res.status(200).json(data);
-};
+const listCoursesRoute = async (req: Request, res: Response) => {
+  const courses = await coursesService.getAll()
+  res.json(courses)
+}
 
-const getCourseByIdRoute = (
-  req: Request,
-  res: Response,
-  next: NextFunction
+const getCourseByIdRoute = async (
+  req: Request<{ courseId: string }>,
+  res: Response
 ) => {
-    /*/ fix error /*/
-  const data = coursesService.getById(req.params.id);
-  if (!data) {
-    res.status(404).json({ error: "Course not found" });
-    return;
-  }
-  res.status(200).json(data);
-};
+  const { courseId } = req.params as z.infer<
+    typeof coursesValidator.getCourseValidator
+  >["params"]
 
-const addCourseRoute = (req: Request, res: Response, next: NextFunction) => {
-  const newCourse = req.body;
-  const addedCourse = coursesService.addCourse(newCourse);
-  res.status(201).json(addedCourse);
-};
+  const course = await coursesService.getById({ id: courseId })
+  res.json(course)
+}
+
+const addCourseRoute = async (req: Request, res: Response) => {
+  const body = req.body as z.infer<
+    typeof coursesValidator.createCourseValidator
+  >["body"]
+
+  await coursesService.addCourse(body)
+  res.sendStatus(StatusCodes.CREATED)
+}
 
 export const coursesController = {
   listCoursesRoute,
   getCourseByIdRoute,
   addCourseRoute,
-};
+}

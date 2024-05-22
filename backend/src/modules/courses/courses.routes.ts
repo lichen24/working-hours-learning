@@ -1,20 +1,20 @@
-import express from "express";
-import { coursesController } from "./courses.controller";
-import validator from "../../middleware/validator";
-import { courseIdSchema, courseSchema } from "./courses.validation";
+import express from "express"
+import validator from "../../middleware/validator"
+import { coursesController } from "./courses.controller"
+import { coursesValidator } from "./courses.validator"
 
-export const coursesRouter = express.Router();
+export const coursesRouter = express.Router()
 
-coursesRouter.get("/", coursesController.listCoursesRoute);
+coursesRouter.get("/", coursesController.listCoursesRoute)
 
 coursesRouter.get(
-  "/:id",
-  validator(courseIdSchema),
+  "/:courseId",
+  validator(coursesValidator.getCourseValidator),
   coursesController.getCourseByIdRoute
-);
+)
 
 coursesRouter.post(
   "/",
-  validator(courseSchema),
+  validator(coursesValidator.createCourseValidator),
   coursesController.addCourseRoute
-);
+)

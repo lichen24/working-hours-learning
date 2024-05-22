@@ -1,34 +1,34 @@
-import { Response, Request } from "express";
-import { studyTrackSevice } from "./studyTrack.service";
+import { Response, Request } from "express"
+import { studyTrackSevice } from "./studyTrack.service"
 
-type TrackType = "competence" | "study" | "all";
+type TrackType = "competence" | "study" | "all"
 
 // Handler for GET request
 async function getStudyTracks(
   req: Request<{ trackTypes: TrackType }>,
   res: Response
 ) {
-  const trackTypes: TrackType = req.params.trackTypes;
+  const trackTypes: TrackType = req.params.trackTypes
 
-  const studyTracks = await studyTrackSevice.getAllStudyTracks();
-  const competenceTracks = await studyTrackSevice.getAllCompetenceTracks();
+  const studyTracks = await studyTrackSevice.getAllStudyTracks()
+  const competenceTracks = await studyTrackSevice.getAllCompetenceTracks()
 
   switch (trackTypes) {
     case "competence":
-      res.json(competenceTracks);
-      return;
+      res.json(competenceTracks)
+      return
     case "study":
-      res.json(studyTracks);
-      return;
+      res.json(studyTracks)
+      return
     default:
       res.json({
         studyTracks,
         competenceTracks,
-      });
-      return;
+      })
+      return
   }
 }
 
 export const studyTrackController = {
   getStudyTracks,
-};
+}

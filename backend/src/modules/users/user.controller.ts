@@ -1,43 +1,69 @@
-import { z } from "zod";
-import userService from "./user.service";
-import { Request, Response } from "express";
-import { userValidator } from "./user.validator";
-import { StatusCodes } from "http-status-codes";
-import { RequestError } from "../../utils/errors";
+import { Request, Response } from "express"
+import { StatusCodes } from "http-status-codes"
+import { toSvg } from "jdenticon"
+import path from "path"
+import { z } from "zod"
+import { RequestError } from "../../utils/errors"
+import userService, { USER_PROFILE_IMAGES } from "./user.service"
+import { userValidator } from "./user.validator"
 
 const createUser = async (req: Request, res: Response) => {
-  const body = req.body as z.infer<typeof userValidator.createUserValidation>['body'];
+  const body = req.body as z.infer<
+    typeof userValidator.createUserValidation
+  >["body"]
 
-  const user = await userService.get({ email: body.email });
+  if (!userService.isCommonPassword(body.password)) {
+    throw new RequestError(StatusCodes.BAD_REQUEST, "Password is too common")
+  }
+
+  const user = await userService.get({ email: body.email })
   if (user) {
-    throw new RequestError(StatusCodes.BAD_REQUEST, "User already exists");
+    throw new RequestError(StatusCodes.CONFLICT, "User already exists")
   }
 
-  await userService.create(body);
-  res.sendStatus(201);
-};
-
-const getUserById = async (req: Request, res: Response) => {
-  let userId = req.user!.userId
-
-  // TODO: Allow fetching other users if the user is admin
-  if (userId !== req.params.userId) {
-    throw new RequestError(StatusCodes.FORBIDDEN, "Cannot access other users");
-  }
-
-  const user = await userService.getSimple({ id: userId })
-
-  res.send(user);
+  await userService.create(body)
+  res.sendStatus(201)
 }
 
-const getSelf = async (req: Request, res: Response) => {
-  const userId = req.user!.userId
+const getUser = async (req: Request, res: Response) => {
+  const query = req.query as z.infer<
+    typeof userValidator.getUserValidation
+  >["query"]
+  const params = req.params as z.infer<
+    typeof userValidator.getUserValidation
+  >["params"]
+
+  const userId = params.userId ?? req.user!.userId
+
+  if (query.type === "FULL") {
+    const user = await userService.getUserProfile({
+      id: userId,
+    })
+    res.json(user)
+    return
+  }
+
   const user = await userService.getSimple({ id: userId })
   res.json(user)
 }
 
+const getUserLogo = async (req: Request<{ userId: string }>, res: Response) => {
+  const userId = req.params.userId
+  const user = await userService.getUserLogo({ id: userId })
+
+  if (!user.profileIconId) {
+    const svgString = toSvg(user.id, 200)
+    const header = {
+      "Content-Type": "image/svg+xml",
+    }
+    return res.header(header).send(svgString)
+  }
+
+  return res.sendFile(path.join(USER_PROFILE_IMAGES, user.profileIconId))
+}
+
 export const userController = {
   createUser,
-  getUserById,
-  getSelf
-};
+  getUser,
+  getUserLogo,
+}
