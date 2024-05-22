@@ -1,4 +1,4 @@
-import { z } from "zod";
+import { z } from "zod"
 
 export const exampleIdSchema = z.object({
   params: z.object({
@@ -6,4 +6,4 @@ export const exampleIdSchema = z.object({
   }),
   body: z.object({}),
   query: z.object({}),
-});
+})

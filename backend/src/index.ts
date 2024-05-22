@@ -1,53 +1,53 @@
-import cookieParser from "cookie-parser";
-import cors from "cors";
-import dotenv from "dotenv";
-import express from "express";
-import { applicationRouter } from "./modules/application/application.routes";
-import { authRouter } from "./modules/authentication/auth.routes";
-import { exampleRouter } from "./modules/examples/example.routes";
-import { peerAssessmentRouter } from "./modules/peerAssessment/peerAssessment.routes";
-import { projectRouter } from "./modules/project/project.routes";
-import { projectWeekRouter } from "./modules/projectWeek/projectWeek.routes";
-import { projectWorkRouter } from "./modules/projectWeek/projectWork/projectWork.routes";
-import { selfAssessmentRouter } from "./modules/selfAssessment/selfAssessment.routes";
-import { skillRouter } from "./modules/skill/skill.routes";
-import { studyTrackRouter } from "./modules/studyTrack/studyTrack.routes";
-import { userRouter } from "./modules/users/user.routes";
+import cookieParser from "cookie-parser"
+import cors from "cors"
+import dotenv from "dotenv"
+import express from "express"
+import { applicationRouter } from "./modules/application/application.routes"
+import { authRouter } from "./modules/authentication/auth.routes"
+import { exampleRouter } from "./modules/examples/example.routes"
+import { peerAssessmentRouter } from "./modules/peerAssessment/peerAssessment.routes"
+import { projectRouter } from "./modules/project/project.routes"
+import { projectWeekRouter } from "./modules/projectWeek/projectWeek.routes"
+import { projectWorkRouter } from "./modules/projectWeek/projectWork/projectWork.routes"
+import { selfAssessmentRouter } from "./modules/selfAssessment/selfAssessment.routes"
+import { skillRouter } from "./modules/skill/skill.routes"
+import { studyTrackRouter } from "./modules/studyTrack/studyTrack.routes"
+import { userRouter } from "./modules/users/user.routes"
 
-dotenv.config();
-const app = express();
+dotenv.config()
+const app = express()
 
-app.use(cookieParser());
+app.use(cookieParser())
 app.use(
   cors({
     credentials: true,
   })
-);
-app.use(express.json());
+)
+app.use(express.json())
 
-const apiRouter = express.Router();
+const apiRouter = express.Router()
 
 // Routes go here
-apiRouter.use(exampleRouter);
+apiRouter.use(exampleRouter)
 
-apiRouter.use("/auth", authRouter);
-apiRouter.use("/user", userRouter);
+apiRouter.use("/auth", authRouter)
+apiRouter.use("/user", userRouter)
 
-apiRouter.use("/project", projectRouter);
-apiRouter.use("/application", applicationRouter);
-apiRouter.use("/skill", skillRouter);
-apiRouter.use("/study-track", studyTrackRouter);
+apiRouter.use("/project", projectRouter)
+apiRouter.use("/application", applicationRouter)
+apiRouter.use("/skill", skillRouter)
+apiRouter.use("/study-track", studyTrackRouter)
 
-apiRouter.use(projectWeekRouter);
-apiRouter.use(projectWorkRouter);
+apiRouter.use(projectWeekRouter)
+apiRouter.use(projectWorkRouter)
 
-apiRouter.use("/peer-assessments", peerAssessmentRouter);
-apiRouter.use("/self-assessments", selfAssessmentRouter);
+apiRouter.use("/peer-assessments", peerAssessmentRouter)
+apiRouter.use("/self-assessments", selfAssessmentRouter)
 //
 
-app.use("/api/v1", apiRouter);
+app.use("/api/v1", apiRouter)
 
-const PORT = 3001;
+const PORT = 3001
 app.listen(PORT, () => {
-  console.log(`Server running on port ${PORT}`);
-});
+  console.log(`Server running on port ${PORT}`)
+})

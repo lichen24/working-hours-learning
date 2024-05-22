@@ -1,10 +1,10 @@
-import { StatusCodes } from "http-status-codes";
+import { StatusCodes } from "http-status-codes"
 
 export class RequestError extends Error {
-  status: number;
+  status: number
 
   constructor(status: StatusCodes, message: string) {
-    super(message);
-    this.status = status;
+    super(message)
+    this.status = status
   }
 }

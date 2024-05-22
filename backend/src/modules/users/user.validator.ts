@@ -1,14 +1,14 @@
-import { z } from "zod";
+import { z } from "zod"
 
-const firstName = z.string().min(2).max(50);
-const lastName = z.string().min(2).max(50);
-const email = z.string().email();
+const firstName = z.string().min(2).max(50)
+const lastName = z.string().min(2).max(50)
+const email = z.string().email()
 export const enrollmentYearValidator = z
   .number()
   // for e.g year must be 2023 - 8 so 2015
   .refine((year) => year >= new Date().getUTCFullYear() - 8)
   // You cannot set an enrollment year in the future
-  .refine((year) => year <= new Date().getUTCFullYear());
+  .refine((year) => year <= new Date().getUTCFullYear())
 
 const password = z
   .string()
@@ -25,7 +25,7 @@ const password = z
   })
   .refine((val) => /[\W_]/.test(val), {
     message: "Password must contain at least one special character.",
-  });
+  })
 
 const createUserValidation = z.object({
   body: z.object({
@@ -35,7 +35,7 @@ const createUserValidation = z.object({
     enrollmentYear: enrollmentYearValidator,
     password,
   }),
-});
+})
 
 const updateUserValidation = z.object({
   body: z.object({
@@ -45,7 +45,7 @@ const updateUserValidation = z.object({
     enrollmentYear: enrollmentYearValidator,
     password,
   }),
-});
+})
 
 const getUserValidation = z.object({
   query: z.object({
@@ -54,7 +54,7 @@ const getUserValidation = z.object({
   params: z.object({
     userId: z.string().uuid().optional(),
   }),
-});
+})
 
 export const userValidator = {
   getUserValidation,
@@ -62,4 +62,4 @@ export const userValidator = {
   updateUserValidation,
 
   enrollmentYearValidator,
-};
+}

@@ -1,6 +1,6 @@
-import { logoController } from "./logo.controller";
-import express from "express";
+import { logoController } from "./logo.controller"
+import express from "express"
 
-export const logoRouter = express.Router();
+export const logoRouter = express.Router()
 
-logoRouter.get("/:logoId(^[0-9]{19}$)", logoController.getProjectLogo);
+logoRouter.get("/:logoId(^[0-9]{19}$)", logoController.getProjectLogo)
