@@ -54,5 +54,5 @@ function verifyOrThrow(req: Request, res: Response, next: NextFunction) {
 
 export const authMiddleware = {
   verifyAndContinue,
-  verifyOrThrow
+  verifyOrThrow,
 };

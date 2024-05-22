@@ -5,5 +5,5 @@ async function getAllSkills() {
 }
 
 export const skillService = {
-  getAllSkills
-}
+  getAllSkills,
+};

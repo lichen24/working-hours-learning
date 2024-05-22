@@ -1,8 +1,10 @@
 import { Prisma } from "@prisma/client";
+import bcrypt from "bcrypt";
+import * as fs from "fs/promises";
+import path from "path";
+import { z } from "zod";
 import client from "../../db/prisma";
 import { userValidator } from "./user.validator";
-import { z } from "zod";
-import bcrypt from "bcrypt";
 
 const create = async (
   input: z.infer<typeof userValidator.createUserValidation>["body"]
@@ -32,12 +34,27 @@ const remove = async (userId: string) => {
   });
 };
 
+const getAll = async () => {
+  return await client.user.findMany();
+};
+
+/**
+ *  This user object should not be returned to the client.
+ *  Only for backend usage.
+ *
+ * @param {Prisma.UserWhereUniqueInput} unique - The unique identifier of the user
+ */
 const get = async (unique: Prisma.UserWhereUniqueInput) => {
   return await client.user.findUnique({
     where: unique,
   });
 };
 
+/**
+ * Lightweight version of the user data.
+ * Can be returned to the client
+ * @param {Prisma.UserWhereUniqueInput} unique - The unique identifier of the user
+ */
 const getSimple = async (unique: Prisma.UserWhereUniqueInput) => {
   return await client.user.findUnique({
     where: unique,
@@ -53,8 +70,65 @@ const getSimple = async (unique: Prisma.UserWhereUniqueInput) => {
   });
 };
 
-const getAll = async () => {
-  return await client.user.findMany();
+/**
+ * Full profile of the user.
+ * Can be returned to the client
+ * @param {Prisma.UserWhereUniqueInput} unique - The unique identifier of the user
+ */
+const getUserProfile = async (unique: Prisma.UserWhereUniqueInput) => {
+  return await client.user.findUnique({
+    where: unique,
+    select: {
+      firstName: true,
+      lastName: true,
+      bio: true,
+      email: true,
+      privilege: true,
+      lastLogin: true,
+      roles: {
+        select: {
+          role: {
+            select: {
+              name: true,
+            },
+          },
+          isInterested: true,
+        },
+      },
+      skills: {
+        select: {
+          skill: {
+            select: {
+              name: true,
+            },
+          },
+          isDesired: true,
+        },
+      },
+      studentProfile: {
+        select: {
+          hasGraduated: true,
+          enrollmentYear: true,
+          studyTrack: {
+            select: {
+              name: true,
+            },
+          },
+          competenceTrack: {
+            select: {
+              name: true,
+            },
+          },
+        },
+      },
+    },
+  });
+};
+
+const isCommonPassword = async (password: string) => {
+  const filename = path.join(process.cwd(), "assets", "common-passwords.txt");
+  const contents = await fs.readFile(filename, "utf-8");
+  return contents.includes(password);
 };
 
 const userService = {
@@ -64,6 +138,8 @@ const userService = {
   get,
   getSimple,
   getAll,
+  getUserProfile,
+  isCommonPassword,
 };
 
 export default userService;

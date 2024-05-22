@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { userValidator } from "../users/user.validator";
+import { userValidator } from "../user.validator";
 
 const updateProfileValidator = z.object({
   body: z.object({
@@ -10,5 +10,5 @@ const updateProfileValidator = z.object({
 });
 
 export const profileValidator = {
-  updateProfileValidator
+  updateProfileValidator,
 };

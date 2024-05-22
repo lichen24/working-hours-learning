@@ -3,7 +3,7 @@ CREATE TABLE `users` (
     `id` VARCHAR(191) NOT NULL,
     `firstName` VARCHAR(191) NOT NULL,
     `lastName` VARCHAR(191) NOT NULL,
-    `bio` VARCHAR(191) NULL,
+    `bio` VARCHAR(500) NULL,
     `email` VARCHAR(50) NOT NULL,
     `password` VARCHAR(191) NOT NULL,
     `isEmailConfirmed` BOOLEAN NOT NULL DEFAULT false,
@@ -47,7 +47,6 @@ CREATE TABLE `competence_tracks` (
 CREATE TABLE `skills` (
     `id` VARCHAR(191) NOT NULL,
     `name` VARCHAR(50) NOT NULL,
-    `color` VARCHAR(6) NOT NULL,
 
     PRIMARY KEY (`id`)
 ) DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
@@ -56,7 +55,6 @@ CREATE TABLE `skills` (
 CREATE TABLE `roles` (
     `id` VARCHAR(191) NOT NULL,
     `name` VARCHAR(50) NOT NULL,
-    `color` VARCHAR(6) NOT NULL,
 
     PRIMARY KEY (`id`)
 ) DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
@@ -259,7 +257,6 @@ CREATE TABLE `project_works` (
     `userId` VARCHAR(191) NOT NULL,
     `date` DATETIME(3) NOT NULL DEFAULT CURRENT_TIMESTAMP(3),
     `remoteWork` BOOLEAN NOT NULL,
-    `role` ENUM('DEVELOPER', 'STAFF', 'QA', 'SOME', 'PROJECTMANAGER', 'DESIGNER') NOT NULL,
     `workDescription` VARCHAR(191) NULL,
     `startTime` DATETIME(3) NOT NULL DEFAULT CURRENT_TIMESTAMP(3),
     `endTime` DATETIME(3) NOT NULL,

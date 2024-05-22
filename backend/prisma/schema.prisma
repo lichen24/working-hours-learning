@@ -1,383 +1,382 @@
 datasource db {
-  provider = "mysql"
-  url      = env("DATABASE_URL")
+    provider = "mysql"
+    url      = env("DATABASE_URL")
 }
 
 generator client {
-  provider = "prisma-client-js"
+    provider = "prisma-client-js"
 }
 
 model User {
-  id               String                  @id @default(uuid())
-  firstName        String
-  lastName         String
-  bio              String?
-  email            String                  @unique @db.VarChar(50)
-  password         String
-  isEmailConfirmed Boolean                 @default(false)
-  privilege        Privilege               @default(STUDENT)
-  lastLogin        DateTime                @default(now())
-  profile          StudentProfile?         @relation()
-  skills           SkillsOnUser[]
-  roles            RolesOnUser[]
-  positions        PositionsOnUser[]
-  managedProjects  Project[]               @relation("manager")
-  ownedProjects    Project[]               @relation("owner")
-  workTrackings    WorkTracking[]
-  applications     ApplicationsOnProject[]
-  coursesOnStudent CoursesOnStudent[]
-  assesser         PeerAssessment[]        @relation("assesser")
-  assessed         PeerAssessment[]        @relation("assessed")
-  selfAssessments  SelfAssessment[]
-  projectWeeks     ProjectWeek[]
-  playBookEntrys   PlayBookEntry[]
+    id               String                  @id @default(uuid())
+    firstName        String
+    lastName         String
+    bio              String?                 @db.VarChar(500)
+    email            String                  @unique @db.VarChar(50)
+    password         String
+    isEmailConfirmed Boolean                 @default(false)
+    privilege        Privilege               @default(STUDENT)
+    lastLogin        DateTime                @default(now())
+    studentProfile   StudentProfile?         @relation()
+    skills           SkillsOnUser[]
+    roles            RolesOnUser[]
+    positions        PositionsOnUser[]
+    managedProjects  Project[]               @relation("manager")
+    ownedProjects    Project[]               @relation("owner")
+    workTrackings    WorkTracking[]
+    applications     ApplicationsOnProject[]
+    coursesOnStudent CoursesOnStudent[]
+    assesser         PeerAssessment[]        @relation("assesser")
+    assessed         PeerAssessment[]        @relation("assessed")
+    selfAssessments  SelfAssessment[]
+    projectWeeks     ProjectWeek[]
+    playBookEntrys   PlayBookEntry[]
 
-  @@map("users")
+    @@map("users")
 }
 
 model StudentProfile {
-  id                String          @id @default(uuid())
-  studyTrackId      String
-  hasGraduated      Boolean         @default(false)
-  enrollmentYear    Int             @db.Year
-  user              User            @relation(fields: [id], references: [id])
-  studyTrack        StudyTrack      @relation(fields: [studyTrackId], references: [id])
-  competenceTrack   CompetenceTrack @relation(fields: [competenceTrackId], references: [id])
-  competenceTrackId String
+    id                String          @id @default(uuid())
+    studyTrackId      String
+    hasGraduated      Boolean         @default(false)
+    enrollmentYear    Int             @db.Year
+    user              User            @relation(fields: [id], references: [id])
+    studyTrack        StudyTrack      @relation(fields: [studyTrackId], references: [id])
+    competenceTrack   CompetenceTrack @relation(fields: [competenceTrackId], references: [id])
+    competenceTrackId String
 
-  @@map("student_profiles")
+    @@map("student_profiles")
 }
 
 model StudyTrack {
-  id             String           @id @default(uuid())
-  name           String           @unique
-  studentProfile StudentProfile[]
+    id             String           @id @default(uuid())
+    name           String           @unique
+    studentProfile StudentProfile[]
 
-  @@map("study_tracks")
+    @@map("study_tracks")
 }
 
 model CompetenceTrack {
-  id             String           @id @default(uuid())
-  name           String           @unique
-  studentProfile StudentProfile[]
+    id             String           @id @default(uuid())
+    name           String           @unique
+    studentProfile StudentProfile[]
 
-  @@map("competence_tracks")
+    @@map("competence_tracks")
 }
 
 enum Privilege {
-  ADMIN
-  STUDENT
-  STAFF
+    ADMIN
+    STUDENT
+    STAFF
 }
 
 model Skill {
-  id           String                  @id @default(uuid())
-  name         String                  @db.VarChar(50)
-  users        SkillsOnUser[]
-  applications ApplicationsOnProject[]
+    id           String                  @id @default(uuid())
+    name         String                  @db.VarChar(50)
+    users        SkillsOnUser[]
+    applications ApplicationsOnProject[]
 
-  @@map("skills")
+    @@map("skills")
 }
 
 model Role {
-  id                     String                   @id @default(uuid())
-  name                   String                   @db.VarChar(50)
-  users                  RolesOnUser[]            @relation("roles")
-  positions              PositionsOnUser[]        @relation("positions")
-  applications           ApplicationsOnProject[]
-  openPositionsOnProject OpenPositionsOnProject[]
+    id                     String                   @id @default(uuid())
+    name                   String                   @db.VarChar(50)
+    users                  RolesOnUser[]            @relation("roles")
+    positions              PositionsOnUser[]        @relation("positions")
+    applications           ApplicationsOnProject[]
+    openPositionsOnProject OpenPositionsOnProject[]
 
-  @@map("roles")
+    @@map("roles")
 }
 
 model SkillsOnUser {
-  user      User    @relation(fields: [userId], references: [id])
-  userId    String
-  skill     Skill   @relation(fields: [skillId], references: [id])
-  skillId   String
-  isDesired Boolean
+    user      User    @relation(fields: [userId], references: [id])
+    userId    String
+    skill     Skill   @relation(fields: [skillId], references: [id])
+    skillId   String
+    isDesired Boolean
 
-  @@id([userId, skillId])
-  @@map("users_skills")
+    @@id([userId, skillId])
+    @@map("users_skills")
 }
 
 model RolesOnUser {
-  user         User    @relation(fields: [userId], references: [id])
-  userId       String
-  role         Role    @relation("roles", fields: [roleId], references: [id])
-  roleId       String
-  isInterested Boolean
+    user         User    @relation(fields: [userId], references: [id])
+    userId       String
+    role         Role    @relation("roles", fields: [roleId], references: [id])
+    roleId       String
+    isInterested Boolean
 
-  @@id([userId, roleId])
-  @@map("users_roles")
+    @@id([userId, roleId])
+    @@map("users_roles")
 }
 
 model PositionsOnUser {
-  user      User    @relation(fields: [userId], references: [id])
-  userId    String
-  project   Project @relation(fields: [projectId], references: [id])
-  projectId String
-  role      Role    @relation("positions", fields: [roleId], references: [id])
-  roleId    String
+    user      User    @relation(fields: [userId], references: [id])
+    userId    String
+    project   Project @relation(fields: [projectId], references: [id])
+    projectId String
+    role      Role    @relation("positions", fields: [roleId], references: [id])
+    roleId    String
 
-  joinedAt DateTime  @default(now())
-  leftAt   DateTime?
+    joinedAt DateTime  @default(now())
+    leftAt   DateTime?
 
-  @@id([userId, roleId])
-  @@map("users_positions")
+    @@id([userId, roleId])
+    @@map("users_positions")
 }
 
 model OpenPositionsOnProject {
-  id        String  @id @default(uuid())
-  projectId String
-  project   Project @relation(fields: [projectId], references: [id])
-  roleId    String
-  role      Role    @relation(fields: [roleId], references: [id])
-  count     Int     @db.TinyInt
+    id        String  @id @default(uuid())
+    projectId String
+    project   Project @relation(fields: [projectId], references: [id])
+    roleId    String
+    role      Role    @relation(fields: [roleId], references: [id])
+    count     Int     @db.TinyInt
 
-  @@unique([projectId, roleId])
-  @@map("project_open_positions")
+    @@unique([projectId, roleId])
+    @@map("project_open_positions")
 }
 
 enum ProjectScope {
-  INTERNAL
-  EXTERNAL
+    INTERNAL
+    EXTERNAL
 }
 
 enum ProjectStatus {
-  OPEN
-  ONGOING
-  COMPLETED
+    OPEN
+    ONGOING
+    COMPLETED
 }
 
 model Project {
-  id                     String                   @id @default(uuid())
-  name                   String                   @unique @db.VarChar(50)
-  description            String
-  scope                  ProjectScope             @default(INTERNAL)
-  manager                User?                    @relation("manager", fields: [managerId], references: [id])
-  managerId              String?
-  owner                  User                     @relation("owner", fields: [ownerId], references: [id])
-  ownerId                String
-  status                 ProjectStatus
-  start                  DateTime                 @db.Date
-  end                    DateTime                 @db.Date
-  logoId                 String?
-  positions              PositionsOnUser[]
-  workTrackings          WorkTracking[]
-  categories             CategoriesOnProject[]
-  applications           ApplicationsOnProject[]
-  languages              LanguagesOnProject[]
-  openPositionsOnProject OpenPositionsOnProject[]
-  peerAssessments        PeerAssessment[]
-  selfAssessments        SelfAssessment[]
-  projectWeeks           ProjectWeek[]
+    id                     String                   @id @default(uuid())
+    name                   String                   @unique @db.VarChar(50)
+    description            String
+    scope                  ProjectScope             @default(INTERNAL)
+    manager                User?                    @relation("manager", fields: [managerId], references: [id])
+    managerId              String?
+    owner                  User                     @relation("owner", fields: [ownerId], references: [id])
+    ownerId                String
+    status                 ProjectStatus
+    start                  DateTime                 @db.Date
+    end                    DateTime                 @db.Date
+    logoId                 String?
+    positions              PositionsOnUser[]
+    workTrackings          WorkTracking[]
+    categories             CategoriesOnProject[]
+    applications           ApplicationsOnProject[]
+    languages              LanguagesOnProject[]
+    openPositionsOnProject OpenPositionsOnProject[]
+    peerAssessments        PeerAssessment[]
+    selfAssessments        SelfAssessment[]
+    projectWeeks           ProjectWeek[]
 
-  @@map("projects")
+    @@map("projects")
 }
 
 model LanguagesOnProject {
-  id        String  @id @default(uuid())
-  projectId String
-  project   Project @relation(fields: [projectId], references: [id])
-  code      String  @db.VarChar(2)
+    id        String  @id @default(uuid())
+    projectId String
+    project   Project @relation(fields: [projectId], references: [id])
+    code      String  @db.VarChar(2)
 
-  @@unique([projectId, code])
-  @@map("project_languages")
+    @@unique([projectId, code])
+    @@map("project_languages")
 }
 
 model WorkTracking {
-  id          String   @id @default(uuid())
-  user        User     @relation(fields: [userId], references: [id])
-  userId      String
-  project     Project  @relation(fields: [projectId], references: [id])
-  projectId   String
-  description String
-  start       DateTime
-  end         DateTime
+    id          String   @id @default(uuid())
+    user        User     @relation(fields: [userId], references: [id])
+    userId      String
+    project     Project  @relation(fields: [projectId], references: [id])
+    projectId   String
+    description String
+    start       DateTime
+    end         DateTime
 
-  @@map("work_trackings")
+    @@map("work_trackings")
 }
 
 model CategoriesOnProject {
-  id        String  @id @default(uuid())
-  project   Project @relation(fields: [projectId], references: [id])
-  projectId String
-  name      String  @db.VarChar(50)
+    id        String  @id @default(uuid())
+    project   Project @relation(fields: [projectId], references: [id])
+    projectId String
+    name      String  @db.VarChar(50)
 
-  @@map("projects_categories")
+    @@map("projects_categories")
 }
 
 model Course {
-  id                    String                  @id @default(uuid())
-  name                  String                  @unique
-  isActive              Boolean
-  coursesOnStudent      CoursesOnStudent[]
-  applicationsOnProject ApplicationsOnProject[]
-  peerAssessments       PeerAssessment[]
-  selfAssessments       SelfAssessment[]
-  projectWeeks          ProjectWeek[]
-  playBookEntrys        PlayBookEntry[]
+    id                    String                  @id @default(uuid())
+    name                  String                  @unique
+    isActive              Boolean
+    coursesOnStudent      CoursesOnStudent[]
+    applicationsOnProject ApplicationsOnProject[]
+    peerAssessments       PeerAssessment[]
+    selfAssessments       SelfAssessment[]
+    projectWeeks          ProjectWeek[]
+    playBookEntrys        PlayBookEntry[]
 
-  @@map("courses")
+    @@map("courses")
 }
 
 model CoursesOnStudent {
-  courseId  String
-  course    Course @relation(fields: [courseId], references: [id])
-  studentId String
-  student   User   @relation(fields: [studentId], references: [id])
+    courseId  String
+    course    Course @relation(fields: [courseId], references: [id])
+    studentId String
+    student   User   @relation(fields: [studentId], references: [id])
 
-  @@unique([courseId, studentId])
-  @@map("course_students")
+    @@unique([courseId, studentId])
+    @@map("course_students")
 }
 
 enum ApplicationStatus {
-  OPEN
-  REJECTED
-  ACCEPTED
+    OPEN
+    REJECTED
+    ACCEPTED
 }
 
 model ApplicationsOnProject {
-  id          String            @id @default(uuid())
-  project     Project           @relation(fields: [projectId], references: [id])
-  projectId   String
-  applicant   User              @relation(fields: [applicantId], references: [id])
-  applicantId String
-  role        Role              @relation(fields: [roleId], references: [id])
-  roleId      String
-  skill       Skill             @relation(fields: [skillId], references: [id])
-  skillId     String
-  course      Course            @relation(fields: [courseId], references: [id])
-  courseId    String
-  priority    Int               @db.TinyInt
-  body        String
-  appliedAt   DateTime          @default(now())
-  status      ApplicationStatus @default(OPEN)
+    id          String            @id @default(uuid())
+    project     Project           @relation(fields: [projectId], references: [id])
+    projectId   String
+    applicant   User              @relation(fields: [applicantId], references: [id])
+    applicantId String
+    role        Role              @relation(fields: [roleId], references: [id])
+    roleId      String
+    skill       Skill             @relation(fields: [skillId], references: [id])
+    skillId     String
+    course      Course            @relation(fields: [courseId], references: [id])
+    courseId    String
+    priority    Int               @db.TinyInt
+    body        String
+    appliedAt   DateTime          @default(now())
+    status      ApplicationStatus @default(OPEN)
 
-  @@unique([priority, courseId, applicantId])
-  @@unique([applicantId, roleId, projectId])
-  @@map("projects_applications")
+    @@unique([priority, courseId, applicantId])
+    @@unique([applicantId, roleId, projectId])
+    @@map("projects_applications")
 }
 
 model PeerAssessment {
-  id               String  @id @default(uuid())
-  assesser         User    @relation(name: "assesser", fields: [assesserId], references: [id])
-  assesserId       String
-  assessed         User    @relation(name: "assessed", fields: [assessedId], references: [id])
-  assessedId       String
-  course           Course  @relation(fields: [courseId], references: [id])
-  courseId         String
-  project          Project @relation(fields: [projectId], references: [id])
-  projectId        String
-  activeGrade      Int
-  attendanceGrade  Int
-  performanceGrade Int
-  technicalGrade   Int
-  softSkillsGrade  Int
-  describeGrade    Int
-  positiveText     String
-  negativeText     String
-  workAgainGrade   Int
-  freeWord         String?
+    id               String  @id @default(uuid())
+    assesser         User    @relation(name: "assesser", fields: [assesserId], references: [id])
+    assesserId       String
+    assessed         User    @relation(name: "assessed", fields: [assessedId], references: [id])
+    assessedId       String
+    course           Course  @relation(fields: [courseId], references: [id])
+    courseId         String
+    project          Project @relation(fields: [projectId], references: [id])
+    projectId        String
+    activeGrade      Int
+    attendanceGrade  Int
+    performanceGrade Int
+    technicalGrade   Int
+    softSkillsGrade  Int
+    describeGrade    Int
+    positiveText     String
+    negativeText     String
+    workAgainGrade   Int
+    freeWord         String?
 
-  @@map("peer_assessments")
+    @@map("peer_assessments")
 }
 
 model SelfAssessment {
-  id                 String  @id @default(uuid())
-  student            User    @relation(fields: [userId], references: [id])
-  userId             String
-  course             Course  @relation(fields: [courseId], references: [id])
-  courseId           String
-  project            Project @relation(fields: [projectId], references: [id])
-  projectId          String
-  aboutText          String
-  mainTaskText       String
-  outcomeText        String
-  goalsText          String
-  goalOneGrade       Int
-  elaborateOneText   String
-  goalTwoGrade       Int
-  elaborateTwoText   String
-  goalThreeGrade     Int
-  elaborateThreeText String
-  activityGrade      Int
-  timeGrade          Int
-  presenceGrade      Int
-  overallGrade       Int
-  overallText        String
-  freeWord           String?
+    id                 String  @id @default(uuid())
+    student            User    @relation(fields: [userId], references: [id])
+    userId             String
+    course             Course  @relation(fields: [courseId], references: [id])
+    courseId           String
+    project            Project @relation(fields: [projectId], references: [id])
+    projectId          String
+    aboutText          String
+    mainTaskText       String
+    outcomeText        String
+    goalsText          String
+    goalOneGrade       Int
+    elaborateOneText   String
+    goalTwoGrade       Int
+    elaborateTwoText   String
+    goalThreeGrade     Int
+    elaborateThreeText String
+    activityGrade      Int
+    timeGrade          Int
+    presenceGrade      Int
+    overallGrade       Int
+    overallText        String
+    freeWord           String?
 
-  @@map("self_assessments")
+    @@map("self_assessments")
 }
 
 model ProjectWeek {
-  weekId        String        @unique @default(uuid())
-  student       User          @relation(fields: [userId], references: [id])
-  userId        String
-  course        Course        @relation(fields: [courseId], references: [id])
-  courseId      String
-  project       Project       @relation(fields: [projectId], references: [id])
-  projectId     String
-  isIntern      Boolean
-  week          Int
-  createdAt     DateTime      @default(now())
-  updatedAt     DateTime      @updatedAt
-  adminsComment String?
-  accepted      Boolean       @default(false)
-  sent          Boolean       @default(false)
-  projectWorks  ProjectWork[]
+    weekId        String        @unique
+    student       User          @relation(fields: [userId], references: [id])
+    userId        String
+    course        Course        @relation(fields: [courseId], references: [id])
+    courseId      String
+    project       Project       @relation(fields: [projectId], references: [id])
+    projectId     String
+    isIntern      Boolean
+    week          Int
+    createdAt     DateTime      @default(now())
+    updatedAt     DateTime      @updatedAt
+    adminsComment String?
+    accepted      Boolean       @default(false)
+    sent          Boolean       @default(false)
+    projectWorks  ProjectWork[]
 
-  @@id([courseId, userId, projectId, weekId])
-  @@map("project_weeks")
+    @@id([courseId, userId, projectId, weekId])
+    @@map("project_weeks")
 }
 
 model ProjectWork {
-  id              String      @id @default(uuid())
-  projectWeeks    ProjectWeek @relation(fields: [courseId, userId, projectId, weekId], references: [courseId, userId, projectId, weekId])
-  weekId          String
-  courseId        String
-  projectId       String
-  userId          String
-  date            DateTime    @default(now())
-  remoteWork      Boolean
-  role            Roles
-  workDescription String?
-  startTime       DateTime    @default(now())
-  endTime         DateTime    @updatedAt
-  sent            Boolean     @default(false)
-  accepted        Boolean     @default(false)
-  adminsComment   String?
+    id              String      @id
+    projectWeeks    ProjectWeek @relation(fields: [courseId, userId, projectId, weekId], references: [courseId, userId, projectId, weekId])
+    weekId          String
+    courseId        String
+    projectId       String
+    userId          String
+    date            DateTime    @default(now())
+    remoteWork      Boolean
+    workDescription String?
+    startTime       DateTime    @default(now())
+    endTime         DateTime    @updatedAt
+    sent            Boolean     @default(false)
+    accepted        Boolean     @default(false)
+    adminsComment   String?
 
-  @@map("project_works")
+    @@map("project_works")
 }
 
 enum Roles {
-  DEVELOPER
-  STAFF
-  QA
-  SOME
-  PROJECTMANAGER
-  DESIGNER
+    DEVELOPER
+    STAFF
+    QA
+    SOME
+    PROJECTMANAGER
+    DESIGNER
 }
 
 enum Semester {
-  SPRING
-  SUMMER
-  AUTUMN
+    SPRING
+    SUMMER
+    AUTUMN
 }
 
 model PlayBookEntry {
-  id        String   @id @default(uuid())
-  semester  Semester
-  isIntern  Boolean
-  accepted  Boolean  @default(false)
-  course    Course   @relation(fields: [courseId], references: [id])
-  courseId  String
-  student   User     @relation(fields: [studentId], references: [id])
-  studentId String
-  createdAt DateTime @default(now())
+    id        String   @id
+    semester  Semester
+    isIntern  Boolean
+    accepted  Boolean  @default(false)
+    course    Course   @relation(fields: [courseId], references: [id])
+    courseId  String
+    student   User     @relation(fields: [studentId], references: [id])
+    studentId String
+    createdAt DateTime @default(now())
 
-  @@map("playbook_entries")
+    @@map("playbook_entries")
 }

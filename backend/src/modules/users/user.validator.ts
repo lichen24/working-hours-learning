@@ -47,7 +47,17 @@ const updateUserValidation = z.object({
   }),
 });
 
+const getUserValidation = z.object({
+  query: z.object({
+    type: z.enum(["FULL", "SIMPLE"]).default("FULL"),
+  }),
+  params: z.object({
+    userId: z.string().uuid().optional(),
+  }),
+});
+
 export const userValidator = {
+  getUserValidation,
   createUserValidation,
   updateUserValidation,
 

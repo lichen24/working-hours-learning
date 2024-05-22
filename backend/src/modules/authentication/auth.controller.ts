@@ -1,8 +1,8 @@
 import { Request, Response } from "express";
-import { authService } from "./auth.service";
-import { RequestError } from "../../utils/errors";
 import { StatusCodes } from "http-status-codes";
+import { RequestError } from "../../utils/errors";
 import { JWT_EXPIRES_IN_MS } from "../../utils/jwt";
+import { authService } from "./auth.service";
 
 const loginRoute = async (req: Request, res: Response) => {
   if (!req.body.email || !req.body.password) {
@@ -14,14 +14,16 @@ const loginRoute = async (req: Request, res: Response) => {
 
   const token = await authService.login(req.body.email, req.body.password);
 
-  res.cookie("auth-token", token, {
-    httpOnly: true,
-    maxAge: JWT_EXPIRES_IN_MS,
-  }).sendStatus(200);
+  res
+    .cookie("auth-token", token, {
+      httpOnly: true,
+      maxAge: JWT_EXPIRES_IN_MS,
+    })
+    .sendStatus(StatusCodes.OK);
 };
 
 const heartbeatRoute = async (req: Request, res: Response) => {
-  res.status(200).send({ userId: req.user!.userId });
+  res.status(StatusCodes.OK).send({ userId: req.user!.userId });
 };
 
 export const authController = {

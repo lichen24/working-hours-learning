@@ -4,7 +4,7 @@ import bcrypt from "bcrypt";
 const prisma = new PrismaClient();
 
 async function main() {
-  await resetDatabase()
+  await resetDatabase();
 
   await createUsers();
 }
@@ -26,7 +26,7 @@ async function createUsers() {
         password: simplePassword,
         isEmailConfirmed: true,
         privilege: "STUDENT",
-      } as Prisma.UserCreateManyInput)
+      }) as Prisma.UserCreateManyInput
   );
 
   users.push({
@@ -37,7 +37,7 @@ async function createUsers() {
     password: simplePassword,
     isEmailConfirmed: true,
     privilege: "STUDENT",
-  })
+  });
 
   users.push({
     firstName: "Jane",
@@ -47,7 +47,7 @@ async function createUsers() {
     password: simplePassword,
     isEmailConfirmed: true,
     privilege: "ADMIN",
-  })
+  });
 
   users.push({
     firstName: "Joe",
@@ -57,7 +57,7 @@ async function createUsers() {
     password: simplePassword,
     isEmailConfirmed: true,
     privilege: "STAFF",
-  })
+  });
 
   await prisma.user.createMany({
     data: users,
