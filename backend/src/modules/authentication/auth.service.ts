@@ -3,10 +3,10 @@ import { RequestError } from "../../utils/errors";
 import userService from "../users/user.service";
 import bcrypt from "bcrypt";
 import jwt from "jsonwebtoken";
-import { JWT_EXPIRE_IN, JWT_PRIVATE_KEY } from "../../utils/jwt";
+import { JWT_ALG, JWT_EXPIRE_IN, JWT_ISSUER, JWT_PRIVATE_KEY } from "../../utils/jwt";
 
 interface JWTPayload {
-  userId: string
+  userId: string;
 }
 
 const login = async (email: string, password: string) => {
@@ -27,16 +27,17 @@ const login = async (email: string, password: string) => {
   }
 
   const token = createAccessToken({ userId: user.id });
-
-  return token
+  return token;
 };
 
 const createAccessToken = (payload: JWTPayload) => {
   return jwt.sign(payload, JWT_PRIVATE_KEY, {
+    algorithm: JWT_ALG,
+    issuer: JWT_ISSUER,
     expiresIn: JWT_EXPIRE_IN,
   });
 };
 
 export const authService = {
-  login
+  login,
 };

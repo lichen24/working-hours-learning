@@ -1,26 +1,20 @@
-import client from "../../db/prisma";
-import { createPeerAssessment } from "./peerAssessment.validator";
 import { z } from "zod";
 import { Prisma } from "@prisma/client";
+import client from "../../db/prisma";
 
-const create = async (input: z.infer<typeof createPeerAssessment>) => {
+import { createPeerAssessment } from "./peerAssessment.validator";
+
+const create = async (input: z.infer<typeof createPeerAssessment>["body"]) => {
   return await client.peerAssessment.create({
     data: {
       ...input,
-      activeGrade: 2,
-      attendanceGrade: 1,
-      performanceGrade: 4,
-      technicalGrade: 4,
-      softSkillsGrade: 3,
-      describeGrade: 2,
-      workAgainGrade: 2,
     },
   });
 };
 
-const get = async (unique: Prisma.PeerAssessmentWhereUniqueInput) => {
+const get = async (unique: Prisma.PeerAssessmentWhereUniqueInput["id"]) => {
   return await client.peerAssessment.findUnique({
-    where: unique,
+    where: { id: unique },
   });
 };
 
@@ -28,10 +22,26 @@ const getAll = async () => {
   return await client.peerAssessment.findMany();
 };
 
-const projectWeekService = {
+const getByAssesserId = async (
+  unique: Prisma.PeerAssessmentWhereUniqueInput["assesserId"]
+) => {
+  return await client.peerAssessment.findMany({
+    where: { assesserId: unique },
+  });
+};
+
+const getByAssessedId = async (
+  unique: Prisma.PeerAssessmentWhereUniqueInput["assessedId"]
+) => {
+  return await client.peerAssessment.findMany({
+    where: { assessedId: unique },
+  });
+};
+
+export const peerAssessmentService = {
   create,
   get,
   getAll,
+  getByAssesserId,
+  getByAssessedId,
 };
-
-export default projectWeekService;

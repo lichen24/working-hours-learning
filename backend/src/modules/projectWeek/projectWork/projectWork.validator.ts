@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { Roles } from "@prisma/client";
 
 const id = z.string();
 const weekId = z.string();
@@ -7,9 +8,15 @@ const projectId = z.string();
 const userId = z.string();
 const remoteWork = z.boolean();
 const workDescription = z.string();
-const adminsComment = z.string();
+const date = z.string();
+const startTime = z.string();
+const endTime = z.string();
+const sent = z.boolean();
+const role = z.nativeEnum(Roles);
 
+//Date must be in format 0000-00-00T00:00:00.000Z
 export const createProjectWork = z.object({
+  body: z.object({
     id,
     weekId,
     courseId,
@@ -17,5 +24,20 @@ export const createProjectWork = z.object({
     userId,
     remoteWork,
     workDescription,
-    adminsComment
-})
+    date, //DB WILL CREATE THIS IF MISSING
+    startTime, //DB WILL CREATE THIS IF MISSING
+    endTime, //DB WILL CREATE THIS IF MISSING
+    role,
+  }),
+});
+
+export const sentProjectWork = z.object({
+  body: z.object({
+    sent,
+  }),
+});
+
+export const ProjectWorkValidator = {
+  createProjectWork,
+  sentProjectWork,
+};

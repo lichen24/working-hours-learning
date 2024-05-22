@@ -6,13 +6,18 @@ import { JWT_EXPIRES_IN_MS } from "../../utils/jwt";
 
 const loginRoute = async (req: Request, res: Response) => {
   if (!req.body.email || !req.body.password) {
-    throw new RequestError(StatusCodes.BAD_REQUEST, "Email and password are required");
+    throw new RequestError(
+      StatusCodes.BAD_REQUEST,
+      "Email and password are required"
+    );
   }
 
-  const token = authService.login(req.body.email, req.body.password);
+  const token = await authService.login(req.body.email, req.body.password);
 
-  res.cookie('auth-token', token, { httpOnly: true, maxAge: JWT_EXPIRES_IN_MS })
-  res.status(200);
+  res.cookie("auth-token", token, {
+    httpOnly: true,
+    maxAge: JWT_EXPIRES_IN_MS,
+  }).sendStatus(200);
 };
 
 const heartbeatRoute = async (req: Request, res: Response) => {
