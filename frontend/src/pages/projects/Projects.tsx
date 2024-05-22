@@ -6,17 +6,21 @@ import { SearchAndFilterElement } from "./components/SearchAndFilterElement"
 import { Heading, Flex, Text } from "@chakra-ui/react"
 import { ProjectContainer } from "./components/ProjectContainer.tsx"
 import { Link } from "@tanstack/react-router"
+import { searchAlgorithm3000 } from "./components/searchAlgorithm3000.tsx"
 
 // ../../services
 import { fetchProjects } from "../../services/apiServices"
 
-interface ProjectType {
+interface ProjectProps {
   id: number
   projectName: string
   description: string
-  languages: string
+  languages: string[]
   projectStatus: string
   productOwner?: string
+  positions: string
+  projectType: string
+  roles?: string[]
   participants?: [
     {
       id: number
@@ -28,11 +32,7 @@ interface ProjectType {
     },
   ]
   technologies?: string[]
-  dates: {
-    startDate: string
-    endDate: string
-    deadline: string
-  }
+  dates: string[]
   openPositions?: [
     {
       position: string
@@ -43,63 +43,37 @@ interface ProjectType {
 }
 
 export default function Projects() {
-  // Get data
-  const [projects, setProjects] = useState<ProjectType[]>([])
+  // All projects from the DB
+  const [projects, setProjects] = useState<ProjectProps[]>([])
+  const [sortingValues, setSortingValues] = useState<string[]>([])
+  const [nameSearchValue, setNameSearchValue] = useState<string>("")
+  const [memberName, setMemberName] = useState<string>("")
+  // Only these one are matching to the filtering values
+  const [projectsThoseAreShown, setProjectsThoseAreShown] = useState<
+    ProjectProps[]
+  >([])
+
+  // Fetch all projects
   useEffect(() => {
     const getProjects = async () => {
-      const data = await fetchProjects()
+      const data: useState<ProjectProps> = await fetchProjects()
       setProjects(data)
     }
 
     getProjects()
   }, [])
 
-  const [sortingValues, setSortingValues] = useState<string[]>([])
-  const [nameSearchValue, setNameSearchValue] = useState<string>("")
-  const [projectsThoseAreShown, setProjectsThoseAreShown] = useState<
-    ProjectType[]
-  >([])
-
-  // This will filter  the projects
+  // Filter the projects
   useEffect(() => {
-    let projectsToShow = projects
+    const projctsToShow: useState<ProjectProps[]> = searchAlgorithm3000(
+      nameSearchValue,
+      projects,
+      sortingValues,
+      setMemberName
+    )
+    setProjectsThoseAreShown(projctsToShow)
+  }, [nameSearchValue, projects, sortingValues, setMemberName])
 
-    // Filter by name
-    if (nameSearchValue) {
-      projectsToShow = projectsToShow.filter((project) =>
-        project.projectName
-          .toLowerCase()
-          .includes(nameSearchValue.toLowerCase())
-      )
-    }
-
-    // Filter by sorting values
-    if (sortingValues.length > 0) {
-      projectsToShow = projectsToShow.filter((project) => {
-        let isProjectToShow = false
-        sortingValues.forEach((value) => {
-          console.log("Porject: ", project)
-          console.log("Value: ", value)
-          console.log("project langauge: ", project.languages)
-
-          if (
-            project.projectStatus === value ||
-            project.technologies?.includes(value) ||
-            project.languages[0] === value ||
-            project.positions === value ||
-            project.projectType === value ||
-            // TODO: From open positions ???
-            project.roles?.includes(value)
-          ) {
-            isProjectToShow = true
-          }
-        })
-        return isProjectToShow
-      })
-    }
-
-    setProjectsThoseAreShown(projectsToShow)
-  }, [projects, sortingValues, nameSearchValue])
   return (
     <PageContainer>
       <HeroImage img={projectsPageHero} />
@@ -118,18 +92,26 @@ export default function Projects() {
         position={"relative"}
         top={"-180px"} // 'SearchAndFilterElement' is moved on top of the hero image - this has to follow :)
       >
-        <Heading lineHeight={"84px"}>Find More Projects</Heading>
-        <Text color={"firma.shade"} mb={"10px"}>
-          Lorem Ipsum has been the industry's standard dummy text
-        </Text>
+        <Heading lineHeight={"84px"}>Find Projects</Heading>
+        <Flex justifyContent={"space-between"} mb={"10px"}>
+          <Text color={"firma.shade"}>
+            You can find all of theFIRMA projects here.
+          </Text>
+          {/* projectsThoseAreShown / projects */}
+          {projectsThoseAreShown.length < projects.length && (
+            <Text color={"firma.shade"}>
+              {projectsThoseAreShown.length} of {projects.length} Projects Shown
+            </Text>
+          )}
+        </Flex>
 
-        {projectsThoseAreShown.map((project) => (
+        {projectsThoseAreShown?.map((project) => (
           <Link
             key={project.id}
             to={`/projects/$projectId`}
             params={{ projectId: project.id }}
           >
-            <ProjectContainer data={project} />
+            <ProjectContainer data={project} memberName={memberName} />
           </Link>
         ))}
       </Flex>

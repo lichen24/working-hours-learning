@@ -18,16 +18,19 @@ interface ProjectContainerProps {
     }[]
     technologies: string[]
   }
+  memberName: string
 }
 
-export const ProjectContainer: React.FC<ProjectContainerProps> = ({ data }) => {
+export const ProjectContainer: React.FC<ProjectContainerProps> = ({
+  data,
+  memberName,
+}) => {
   const GetProjectManager: React.FC = () => {
     // This will check if there are any participants in the project
     // If there is a project manager
     // Otherwise it will return the first participant name
 
     const numberOfParticipants = data.participants.length
-
     if (numberOfParticipants === 0) {
       return <Text color={"firma.shade"}>No participants</Text>
     }
@@ -36,7 +39,27 @@ export const ProjectContainer: React.FC<ProjectContainerProps> = ({ data }) => {
       (participant) => participant.role === "Project Manager"
     )
 
-    if (projectManager) {
+    let member = null
+    // Normally show PM, but if member name search match -> show memberName
+    if (memberName !== "") {
+      member = data.participants.find(
+        (participant) => participant.name === memberName
+      )
+    }
+    if (member) {
+      return (
+        <Flex align={"baseline"} wrap={"wrap"}>
+          <Text m={"10px"} fontWeight={700} borderBottom={"2px solid #6473FF"}>
+            {member?.name}
+          </Text>
+          <Tag text={member?.role} />
+          <Tag
+            text={`+${data.participants.length - 1}`}
+            gategory={"participantsNumber"}
+          />
+        </Flex>
+      )
+    } else if (projectManager) {
       return (
         <Flex align={"baseline"} wrap={"wrap"}>
           <Text color={"firma.shade"} m={"10px"}>
@@ -44,6 +67,7 @@ export const ProjectContainer: React.FC<ProjectContainerProps> = ({ data }) => {
           </Text>
 
           <Tag text={projectManager.role} />
+
           {numberOfParticipants > 1 && (
             <Tag
               text={`+${numberOfParticipants - 1}`}

@@ -1,7 +1,7 @@
 import { Box } from "@chakra-ui/react"
 
 interface TagProps {
-  text: string
+  text?: string
   gategory?: string
 }
 

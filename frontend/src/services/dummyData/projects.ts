@@ -32,7 +32,7 @@ export const projectsData = [
       },
       {
         id: 3,
-        name: "Toni Kolmonen",
+        name: "Find Me",
         role: "Backend Developer",
         profileLink: "profileLink3",
         status: "Active",
@@ -183,7 +183,7 @@ export const projectsData = [
     participants: [
       {
         id: 1,
-        name: "Tauno Ykkönen",
+        name: "Liisa Ykkönen",
         role: "Project Manager",
         profileLink: "profileLink1",
         // New field
@@ -200,7 +200,7 @@ export const projectsData = [
       },
       {
         id: 3,
-        name: "Toni Kolmonen",
+        name: "Find Me",
         role: "Backend Developer",
         profileLink: "profileLink3",
         status: "Former",
@@ -211,7 +211,7 @@ export const projectsData = [
       // Because might be a long list...
       {
         id: 4,
-        name: "Maija Nelonen",
+        name: "Liisa Nelonen",
         role: "UX Designer",
         profileLink: "profileLink4",
         status: "Former",
@@ -219,15 +219,7 @@ export const projectsData = [
         assesed: "yes",
       },
     ],
-    technologies: [
-      "React",
-      "Figma",
-      "TypeScript",
-      "Node.js",
-      "MariaDB",
-      "MySQL",
-      "Prisma",
-    ],
+    technologies: ["Python"],
     // New field
     dates: {
       startDate: "2021-01-01",
