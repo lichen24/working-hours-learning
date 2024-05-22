@@ -1,5 +1,5 @@
 -- CreateTable
-CREATE TABLE `reservables` (
+CREATE TABLE `bookable_item` (
     `id` VARCHAR(191) NOT NULL,
     `location` VARCHAR(191) NOT NULL,
     `type` ENUM('Computer', 'Item', 'MeetingSpace') NOT NULL,
@@ -28,4 +28,4 @@ CREATE TABLE `reservations` (
 ALTER TABLE `reservations` ADD CONSTRAINT `reservations_userId_fkey` FOREIGN KEY (`userId`) REFERENCES `users`(`id`) ON DELETE RESTRICT ON UPDATE CASCADE;
 
 -- AddForeignKey
-ALTER TABLE `reservations` ADD CONSTRAINT `reservations_reservableId_fkey` FOREIGN KEY (`reservableId`) REFERENCES `reservables`(`id`) ON DELETE RESTRICT ON UPDATE CASCADE;
+ALTER TABLE `reservations` ADD CONSTRAINT `reservations_reservableId_fkey` FOREIGN KEY (`reservableId`) REFERENCES `bookable_item`(`id`) ON DELETE RESTRICT ON UPDATE CASCADE;

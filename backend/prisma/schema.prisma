@@ -34,7 +34,7 @@ model User {
     selfAssessments  SelfAssessment[]
     projectWeeks     ProjectWeek[]
     playBookEntrys   PlayBookEntry[]
-    reservation      Reservation[]
+    booking          Booking[]
 
     @@map("users")
 }
@@ -391,11 +391,11 @@ model Reservable {
     type      ReservableType
     isEnabled Boolean        @default(true)
 
-    createdAt   DateTime      @default(now())
-    updatedAt   DateTime      @updatedAt
-    reservation Reservation[]
+    createdAt DateTime  @default(now())
+    updatedAt DateTime  @updatedAt
+    booking   Booking[]
 
-    @@map("reservables")
+    @@map("bookable_item")
 }
 
 enum ReservableType {
@@ -404,7 +404,7 @@ enum ReservableType {
     MeetingSpace
 }
 
-model Reservation {
+model Booking {
     id           String @id @default(uuid())
     userId       String
     reservableId String
