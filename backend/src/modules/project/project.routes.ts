@@ -17,5 +17,5 @@ projectRouter.post(
 projectRouter.get("/", projectController.getAllProjects);
 projectRouter.get("/:id", projectController.getProjectById);
 
-// TODO: Implement
+// TODO: Implement only if needed
 // projectRouter.delete('/', projectController.deleteProject)
