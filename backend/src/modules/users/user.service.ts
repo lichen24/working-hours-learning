@@ -46,6 +46,22 @@ const getAll = async () => {
   return await client.user.findMany()
 }
 
+const getPrivilege = async (unique: Prisma.UserWhereUniqueInput) => {
+  const user = await client.user.findUnique({
+    where: unique,
+    select: {
+      id: true,
+      privilege: true,
+    },
+  })
+
+  if (!user) {
+    throw new RequestError(StatusCodes.NOT_FOUND, "User not found")
+  }
+
+  return user
+}
+
 /**
  *  This user object should not be returned to the client.
  *  Only for backend usage.
@@ -168,6 +184,7 @@ const userService = {
   getUserProfile,
   getUserLogo,
   isCommonPassword,
+  getPrivilege,
 }
 
 export default userService
