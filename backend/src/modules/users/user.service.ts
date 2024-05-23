@@ -46,6 +46,22 @@ const getAll = async () => {
   return await client.user.findMany()
 }
 
+const getPrivilege = async (unique: Prisma.UserWhereUniqueInput) => {
+  const user = await client.user.findUnique({
+    where: unique,
+    select: {
+      id: true,
+      privilege: true,
+    },
+  })
+
+  if (!user) {
+    throw new RequestError(StatusCodes.NOT_FOUND, "User not found")
+  }
+
+  return user
+}
+
 /**
  *  This user object should not be returned to the client.
  *  Only for backend usage.
@@ -134,7 +150,7 @@ const getUserProfile = async (unique: Prisma.UserWhereUniqueInput) => {
 }
 
 const isCommonPassword = async (password: string) => {
-  const filename = path.join(process.cwd(), "assets", "common-passwords.txt")
+  const filename = path.join(process.cwd(), "assets", "common_passwords.txt")
   const contents = await fs.readFile(filename, "utf-8")
   return contents.includes(password)
 }
@@ -168,6 +184,7 @@ const userService = {
   getUserProfile,
   getUserLogo,
   isCommonPassword,
+  getPrivilege,
 }
 
 export default userService

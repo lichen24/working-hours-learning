@@ -13,6 +13,7 @@ import { applicationRouter } from "./modules/application/application.routes";
 import { skillRouter } from "./modules/skill/skill.routes";
 import { studyTrackRouter } from "./modules/studyTrack/studyTrack.routes";
 import errorHandler from "./middleware/errorHandler"
+import { reservableRouter } from "./modules/reservable/reservable.routes"
 import { selfAssessmentRouter } from "./modules/selfAssessment/selfAssessment.routes"
 
 dotenv.config()
@@ -44,6 +45,8 @@ apiRouter.use("/project", projectRouter)
 apiRouter.use("/application", applicationRouter)
 apiRouter.use("/skill", skillRouter)
 apiRouter.use("/study-track", studyTrackRouter)
+
+apiRouter.use("/reservable", reservableRouter)
 
 apiRouter.use(projectWeekRouter)
 apiRouter.use(projectWorkRouter)

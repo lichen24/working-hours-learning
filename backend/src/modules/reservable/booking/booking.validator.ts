@@ -1,0 +1,37 @@
+import { z } from "zod"
+
+const createBookingValidator = z.object({
+  body: z.object({
+    date: z.date(),
+    startTime: z.number().min(0).max(23),
+    endTime: z.number().min(0).max(23),
+  }),
+  params: z.object({
+    reservableId: z.string().uuid(),
+  }),
+})
+
+const deleteBookingValidator = z.object({
+  body: z.object({
+    userId: z.string().uuid(),
+  }),
+})
+
+const getBookingByIdValidator = z.object({
+  params: z.object({
+    reservableId: z.string().uuid(),
+  }),
+})
+
+const getBookingsByReservableIdValidator = z.object({
+  params: z.object({
+    reservableId: z.string().uuid(),
+  }),
+})
+
+export const bookingValidator = {
+  createBookingValidator,
+  deleteBookingValidator,
+  getBookingByIdValidator,
+  getBookingsByReservableIdValidator,
+}
