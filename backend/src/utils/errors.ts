@@ -26,7 +26,7 @@ export class RequestError extends Error {
       case StatusCodes.CREATED:
         return "(✿◠‿◠)"
       case StatusCodes.ACCEPTED:
-        return "^_^"
+        return "(^_^)"
       case StatusCodes.NON_AUTHORITATIVE_INFORMATION:
         return "(¬_¬)"
       case StatusCodes.NO_CONTENT:
