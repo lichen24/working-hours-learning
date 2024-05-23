@@ -90,3 +90,30 @@ const newImageBuffer = await sharp(imageBuffer)
   .webp()
   .toBuffer()
 ```
+
+## Permission
+
+This middleware will check the token for the current user to see if they have permission
+If it fails it will give error tellin no authentication
+
+**Example:**
+
+```typescript
+projectWeekRouter.post(
+  "/projectWeek",
+  authMiddleware.verifyOrThrow,
+  permissionMiddleware.isAdmin,
+  validator(createProjectWeek),
+  (res, req) => {
+    projectWeekController.createNewProjectWeek(res, req)
+  }
+)
+//permissions that are awaible admin and superadmin can get access to these all except admin cannot access superadmin specific routes
+export const permissionMiddleware = {
+  isSome,
+  isQA,
+  isAdmin,
+  isSuperAdmin,
+  isPM,
+}
+```
