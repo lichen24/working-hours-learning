@@ -1,6 +1,6 @@
 import React from "react"
 import { Box, Heading, Center, Button } from "@chakra-ui/react"
-import ResponsiveTable from "./table"
+import ResponsiveTable from "./Table"
 
 interface PlaybookTermsProps {
   status: string
