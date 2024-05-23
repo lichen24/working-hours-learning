@@ -45,9 +45,8 @@ apiRouter.use(projectWorkRouter)
 apiRouter.use("/peer-assessments", peerAssessmentRouter)
 apiRouter.use("/self-assessments", selfAssessmentRouter)
 //
-
-app.use("/api/v1", apiRouter)
 app.use(errorHandler)
+app.use("/api/v1", apiRouter)
 
 const PORT = 3001
 app.listen(PORT, () => {

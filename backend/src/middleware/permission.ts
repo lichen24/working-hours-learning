@@ -2,11 +2,32 @@ import { NextFunction, Request, Response } from "express"
 import { RequestError } from "../utils/errors"
 import { StatusCodes } from "http-status-codes"
 
-function isSome(req: Request, res: Response, next: NextFunction) {}
+function isSome(req: Request, res: Response, next: NextFunction) {
+  const user = req.user
+  if (user?.privilege == "SOME") {
+    next()
+  } else {
+    throw new RequestError(StatusCodes.UNAUTHORIZED, "Invalid token")
+  }
+}
 
-function isQA(req: Request, res: Response, next: NextFunction) {}
+function isQA(req: Request, res: Response, next: NextFunction) {
+  const user = req.user
+  if (user?.privilege == "QA") {
+    next()
+  } else {
+    throw new RequestError(StatusCodes.UNAUTHORIZED, "Invalid token")
+  }
+}
 
-function isPM(req: Request, res: Response, next: NextFunction) {}
+function isPM(req: Request, res: Response, next: NextFunction) {
+  const user = req.user
+  if (user?.privilege == "PM") {
+    next()
+  } else {
+    throw new RequestError(StatusCodes.UNAUTHORIZED, "Invalid token")
+  }
+}
 
 const isAdmin = async (req: Request, res: Response, next: NextFunction) => {
   const user = req.user
@@ -17,7 +38,14 @@ const isAdmin = async (req: Request, res: Response, next: NextFunction) => {
   }
 }
 
-function isSuperAdmin(req: Request, res: Response, next: NextFunction) {}
+function isSuperAdmin(req: Request, res: Response, next: NextFunction) {
+  const user = req.user
+  if (user?.privilege == "SUPER_ADMIN") {
+    next()
+  } else {
+    throw new RequestError(StatusCodes.UNAUTHORIZED, "Invalid token")
+  }
+}
 
 export const permissionMiddleware = {
   isSome,
