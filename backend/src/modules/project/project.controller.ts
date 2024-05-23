@@ -13,18 +13,24 @@ import { projectValidator } from "./project.validator"
 
 // Get all projects
 const getAllProjects = async (req: Request, res: Response) => {
-  return await projectService.getAllProjects()
+  const { status } = req.query as z.infer<
+    typeof projectValidator.getAllProjectsValidator
+  >["query"]
+  return await projectService.getAllProjects(status)
 }
 
 // Get project by ID
-const getProjectById = async (req: Request<{ id: string }>, res: Response) => {
-  return await projectService.getProjectById({ id: req.params.id })
+const getProjectById = async (
+  req: Request<{ projectId: string }>,
+  res: Response
+) => {
+  return await projectService.getProjectById({ id: req.params.projectId })
 }
 
 // Create a new project
 const createProject = async (req: Request, res: Response) => {
   const body = req.body as z.infer<
-    typeof projectValidator.updateProjectValidator
+    typeof projectValidator.createProjectValidator
   >["body"]
   const user = await userService.get({ id: req.user!.userId })
 
