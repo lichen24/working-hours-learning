@@ -1,20 +1,21 @@
-import express from "express";
-import cors from "cors";
-import cookieParser from "cookie-parser";
-import dotenv from "dotenv";
-import { userRouter } from "./modules/users/user.routes";
-import { authRouter } from "./modules/authentication/auth.routes";
-import { projectWeekRouter } from "./modules/projectWeek/projectWeek.routes";
-import { projectWorkRouter } from "./modules/projectWeek/projectWork/projectWork.routes";
-import { playbookRouter } from "./modules/playbook/playbook.routes";
-import { peerAssessmentRouter } from "./modules/peerAssessment/peerAssessment.routes";
-import { projectRouter } from "./modules/project/project.routes";
-import { applicationRouter } from "./modules/application/application.routes";
-import { skillRouter } from "./modules/skill/skill.routes";
-import { studyTrackRouter } from "./modules/studyTrack/studyTrack.routes";
+import express from "express"
+import cors from "cors"
+import cookieParser from "cookie-parser"
+import dotenv from "dotenv"
+import { userRouter } from "./modules/users/user.routes"
+import { authRouter } from "./modules/authentication/auth.routes"
+import { projectWeekRouter } from "./modules/projectWeek/projectWeek.routes"
+import { projectWorkRouter } from "./modules/projectWeek/projectWork/projectWork.routes"
+import { playbookRouter } from "./modules/playbook/playbook.routes"
+import { peerAssessmentRouter } from "./modules/peerAssessment/peerAssessment.routes"
+import { projectRouter } from "./modules/project/project.routes"
+import { applicationRouter } from "./modules/application/application.routes"
+import { skillRouter } from "./modules/skill/skill.routes"
+import { studyTrackRouter } from "./modules/studyTrack/studyTrack.routes"
 import errorHandler from "./middleware/errorHandler"
 import { reservableRouter } from "./modules/reservable/reservable.routes"
 import { selfAssessmentRouter } from "./modules/selfAssessment/selfAssessment.routes"
+import { coursesRouter } from "./modules/courses/courses.routes"
 
 dotenv.config()
 const app = express()
@@ -30,26 +31,18 @@ app.use(express.json())
 const apiRouter = express.Router()
 
 // Routes go here
+apiRouter.use(projectWeekRouter)
+apiRouter.use(projectWorkRouter)
+apiRouter.use("/course", coursesRouter)
+apiRouter.use("/playbook", playbookRouter)
 apiRouter.use("/auth", authRouter)
 apiRouter.use("/user", userRouter)
-
-apiRouter.use(authRouter);
-apiRouter.use(userRouter);
-
-apiRouter.use(projectWeekRouter);
-apiRouter.use(projectWorkRouter);
-apiRouter.use("/playbook", playbookRouter);
-apiRouter.use('/auth', authRouter);
-apiRouter.use('/user', userRouter);
 apiRouter.use("/project", projectRouter)
 apiRouter.use("/application", applicationRouter)
 apiRouter.use("/skill", skillRouter)
 apiRouter.use("/study-track", studyTrackRouter)
 
 apiRouter.use("/reservable", reservableRouter)
-
-apiRouter.use(projectWeekRouter)
-apiRouter.use(projectWorkRouter)
 
 apiRouter.use("/peer-assessments", peerAssessmentRouter)
 apiRouter.use("/self-assessments", selfAssessmentRouter)

@@ -19,7 +19,7 @@ Description: Retrieves a list of all available courses.
 [
   { id: 1, name: "Course 1" },
   { id: 2, name: "Course 2" },
-  { id: 3, name: "Course 3" }
+  { id: 3, name: "Course 3" },
 ]
 ```
 
@@ -83,7 +83,7 @@ The validation schemas for the course routes are defined in courses.validator.ts
 Validates the path parameter for getting a course by ID.
 
 ```typescript
-import { z } from "zod";
+import { z } from "zod"
 
 export const courseIdSchema = z.object({
   params: z.object({
@@ -91,7 +91,7 @@ export const courseIdSchema = z.object({
   }),
   body: z.object({}),
   query: z.object({}),
-});
+})
 ```
 
 ## Create Course Schema
@@ -99,11 +99,11 @@ export const courseIdSchema = z.object({
 Validates the request body for creating a new course.
 
 ```typescript
-import { z } from "zod";
+import { z } from "zod"
 
 export const createCourseSchema = z.object({
   body: z.object({
     name: z.string().nonempty({ message: "Course name cannot be empty" }),
   }),
-});
+})
 ```
