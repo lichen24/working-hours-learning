@@ -29,7 +29,10 @@ const createNewProjectWeek = async (req: Request, res: Response) => {
         "Issue with non existing user, project or course (╬▔皿▔)╯"
       )
     } else {
-      res.status(201).send("Created" + body)
+      res
+        .status(201)
+        .send("Created" + body)
+        .sendStatus(StatusCodes.CREATED)
     }
   }
 }
@@ -48,7 +51,10 @@ const SentWeek = async (req: Request, res: Response) => {
   console.log(
     "(👉ﾟヮﾟ)👉 Succsesfully updated these fields: " + updateWeek + updateWork
   )
-  res.status(200).send("Succesfully sent work for review (✿◡‿◡)")
+  res
+    .status(200)
+    .send("Succesfully sent work for review (✿◡‿◡)")
+    .sendStatus(StatusCodes.OK)
 }
 export const projectWeekController = {
   createNewProjectWeek,

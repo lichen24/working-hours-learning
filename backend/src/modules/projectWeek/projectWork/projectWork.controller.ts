@@ -21,7 +21,7 @@ const createNewProjectWork = async (req: Request, res: Response) => {
     res.status(400).json({ Exists: existing })
   } else {
     const newWork = await projectWorkService.create(body)
-    res.status(201).json({ created: newWork })
+    res.status(201).json({ created: newWork }).sendStatus(StatusCodes.CREATED)
     if (!newWork) {
       throw new RequestError(
         StatusCodes.BAD_REQUEST,
@@ -36,7 +36,7 @@ const sentExistingProjectWork = async (req: Request, res: Response) => {
   const body = req.body as z.infer<typeof updateProjectWork>["body"]
   const data = await projectWorkService.update(req.params.id, body)
   console.log(data)
-  res.status(200).json(data)
+  res.status(200).json(data).sendStatus(StatusCodes.OK)
 }
 
 //verifySingularProjectWork
@@ -44,7 +44,7 @@ const verifySentProjectWork = async (req: Request, res: Response) => {
   const body = req.body as z.infer<typeof verifyProjectWork>["body"]
   const data = await projectWorkService.verify(req.params.id, body)
   console.log(data)
-  res.status(200).json(data)
+  res.status(200).json(data).sendStatus(StatusCodes.OK)
 }
 export const projectWorkController = {
   createNewProjectWork,
