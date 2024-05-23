@@ -8,7 +8,11 @@ Also if possible merge all these function better into one!
 */
 function isSome(req: Request, res: Response, next: NextFunction) {
   const user = req.user
-  if (user?.privilege == "SOME") {
+  if (
+    user?.privilege == "SOME" ||
+    user?.privilege == "ADMIN" ||
+    user?.privilege == "SUPER_ADMIN"
+  ) {
     next()
   } else {
     throw new RequestError(StatusCodes.UNAUTHORIZED, "Invalid token")
@@ -17,7 +21,11 @@ function isSome(req: Request, res: Response, next: NextFunction) {
 
 function isQA(req: Request, res: Response, next: NextFunction) {
   const user = req.user
-  if (user?.privilege == "QA") {
+  if (
+    user?.privilege == "QA" ||
+    user?.privilege == "ADMIN" ||
+    user?.privilege == "SUPER_ADMIN"
+  ) {
     next()
   } else {
     throw new RequestError(StatusCodes.UNAUTHORIZED, "Invalid token")
@@ -26,7 +34,11 @@ function isQA(req: Request, res: Response, next: NextFunction) {
 
 function isPM(req: Request, res: Response, next: NextFunction) {
   const user = req.user
-  if (user?.privilege == "PM") {
+  if (
+    user?.privilege == "PM" ||
+    user?.privilege == "ADMIN" ||
+    user?.privilege == "SUPER_ADMIN"
+  ) {
     next()
   } else {
     throw new RequestError(StatusCodes.UNAUTHORIZED, "Invalid token")
@@ -35,7 +47,7 @@ function isPM(req: Request, res: Response, next: NextFunction) {
 
 const isAdmin = async (req: Request, res: Response, next: NextFunction) => {
   const user = req.user
-  if (user?.privilege == "ADMIN") {
+  if (user?.privilege == "ADMIN" || user?.privilege == "SUPER_ADMIN") {
     next()
   } else {
     throw new RequestError(StatusCodes.UNAUTHORIZED, "Invalid token")
