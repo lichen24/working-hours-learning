@@ -1,4 +1,4 @@
-import bcrypt from "bcrypt"
+import * as bcrypt from "bcrypt"
 import { StatusCodes } from "http-status-codes"
 import jwt from "jsonwebtoken"
 import { RequestError } from "../../utils/errors"
@@ -36,6 +36,7 @@ const login = async (email: string, password: string) => {
     userId: user.id,
     privilege: user.privilege,
   })
+
   return token
 }
 
