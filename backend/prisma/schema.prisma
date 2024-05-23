@@ -71,7 +71,10 @@ model CompetenceTrack {
 enum Privilege {
   ADMIN
   STUDENT
-  STAFF
+  SOME
+  QA
+  PM
+  SUPER_ADMIN
 }
 
 model Skill {

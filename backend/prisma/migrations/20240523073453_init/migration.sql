@@ -7,8 +7,9 @@ CREATE TABLE `users` (
     `email` VARCHAR(50) NOT NULL,
     `password` VARCHAR(191) NOT NULL,
     `isEmailConfirmed` BOOLEAN NOT NULL DEFAULT false,
-    `privilege` ENUM('ADMIN', 'STUDENT', 'STAFF') NOT NULL DEFAULT 'STUDENT',
+    `privilege` ENUM('ADMIN', 'STUDENT', 'SOME', 'QA', 'PM', 'SUPER_ADMIN') NOT NULL DEFAULT 'STUDENT',
     `lastLogin` DATETIME(3) NOT NULL DEFAULT CURRENT_TIMESTAMP(3),
+    `profileIconId` VARCHAR(191) NULL,
 
     UNIQUE INDEX `users_email_key`(`email`),
     PRIMARY KEY (`id`)
@@ -255,11 +256,11 @@ CREATE TABLE `project_works` (
     `courseId` VARCHAR(191) NOT NULL,
     `projectId` VARCHAR(191) NOT NULL,
     `userId` VARCHAR(191) NOT NULL,
-    `date` DATE NOT NULL DEFAULT CURRENT_TIMESTAMP(3),
+    `date` DATE NOT NULL,
     `remoteWork` BOOLEAN NOT NULL,
     `role` ENUM('DEVELOPER', 'STAFF', 'QA', 'SOME', 'PROJECTMANAGER', 'DESIGNER') NOT NULL,
     `workDescription` VARCHAR(191) NOT NULL,
-    `startTime` TIME NOT NULL DEFAULT CURRENT_TIMESTAMP(3),
+    `startTime` TIME NOT NULL,
     `endTime` TIME NOT NULL,
     `sent` BOOLEAN NOT NULL DEFAULT false,
     `accepted` BOOLEAN NOT NULL DEFAULT false,
@@ -277,6 +278,32 @@ CREATE TABLE `playbook_entries` (
     `courseId` VARCHAR(191) NOT NULL,
     `studentId` VARCHAR(191) NOT NULL,
     `createdAt` DATETIME(3) NOT NULL DEFAULT CURRENT_TIMESTAMP(3),
+
+    PRIMARY KEY (`id`)
+) DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+
+-- CreateTable
+CREATE TABLE `bookable_item` (
+    `id` VARCHAR(191) NOT NULL,
+    `location` VARCHAR(191) NOT NULL,
+    `type` ENUM('Computer', 'Item', 'MeetingSpace') NOT NULL,
+    `isEnabled` BOOLEAN NOT NULL DEFAULT true,
+    `createdAt` DATETIME(3) NOT NULL DEFAULT CURRENT_TIMESTAMP(3),
+    `updatedAt` DATETIME(3) NOT NULL,
+
+    PRIMARY KEY (`id`)
+) DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+
+-- CreateTable
+CREATE TABLE `reservations` (
+    `id` VARCHAR(191) NOT NULL,
+    `userId` VARCHAR(191) NOT NULL,
+    `reservableId` VARCHAR(191) NOT NULL,
+    `date` DATE NOT NULL,
+    `startTime` DATETIME(3) NOT NULL,
+    `endTime` DATETIME(3) NOT NULL,
+    `createdAt` DATETIME(3) NOT NULL DEFAULT CURRENT_TIMESTAMP(3),
+    `updatedAt` DATETIME(3) NOT NULL,
 
     PRIMARY KEY (`id`)
 ) DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
@@ -394,3 +421,9 @@ ALTER TABLE `playbook_entries` ADD CONSTRAINT `playbook_entries_courseId_fkey` F
 
 -- AddForeignKey
 ALTER TABLE `playbook_entries` ADD CONSTRAINT `playbook_entries_studentId_fkey` FOREIGN KEY (`studentId`) REFERENCES `users`(`id`) ON DELETE RESTRICT ON UPDATE CASCADE;
+
+-- AddForeignKey
+ALTER TABLE `reservations` ADD CONSTRAINT `reservations_userId_fkey` FOREIGN KEY (`userId`) REFERENCES `users`(`id`) ON DELETE RESTRICT ON UPDATE CASCADE;
+
+-- AddForeignKey
+ALTER TABLE `reservations` ADD CONSTRAINT `reservations_reservableId_fkey` FOREIGN KEY (`reservableId`) REFERENCES `bookable_item`(`id`) ON DELETE RESTRICT ON UPDATE CASCADE;

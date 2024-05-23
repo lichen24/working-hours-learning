@@ -52,6 +52,30 @@ function verifyOrThrow(req: Request, res: Response, next: NextFunction) {
   )
 }
 
+function privilegeVerification(
+  req: Request,
+  res: Response,
+  next: NextFunction
+) {
+  const token = req.cookies["auth-token"]
+  if (!token) {
+    throw new RequestError(StatusCodes.UNAUTHORIZED, "Not logged in")
+  }
+
+  jwt.verify(
+    token,
+    JWT_PUBLIC_KEY,
+    { algorithms: [JWT_ALG], issuer: JWT_ISSUER },
+    (err, decoded) => {
+      if (err || !decoded) {
+        throw new RequestError(StatusCodes.UNAUTHORIZED, "Invalid token")
+      }
+      const user = (req.user = decoded as JWTPayload)
+      user.privilege
+    }
+  )
+}
+
 export const authMiddleware = {
   verifyAndContinue,
   verifyOrThrow,
