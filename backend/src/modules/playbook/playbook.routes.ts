@@ -1,11 +1,19 @@
-import express from "express";
-import { playbookController } from "./playbook.controller";
+import express from "express"
+import { playbookController } from "./playbook.controller"
+import { createPlaybook } from "./playbook.validator"
+import validator from "../../middleware/validator"
 
-export const playbookRouter = express.Router();
+export const playbookRouter = express.Router()
 
 //POST for playbook entries
-playbookRouter.post("/playbook", playbookController.createNewPlaybookEntry);
+playbookRouter.post(
+  "/",
+  validator(createPlaybook),
+  playbookController.createNewPlaybookEntry
+)
 //GET for all playbooks
-playbookRouter.get("/playbook", playbookController.listPlaybooks);
+playbookRouter.get("/", playbookController.listPlaybooks)
 //GET for playbooks by ID
-playbookRouter.get("/playbook/:id", playbookController.listOnePlaybookById);
+playbookRouter.get("/:id", playbookController.listOnePlaybookById)
+
+playbookRouter.delete("/delete/:id", playbookController.deletePlaybookById)
