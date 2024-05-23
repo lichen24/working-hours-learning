@@ -21,7 +21,7 @@ const Playbooks: React.FC = () => {
       <Box maxW={"1000px"} p={[4, 6]}>
         {isSmallScreen ? (
           <VStack spacing={4} mb={4}>
-            <Heading fontSize={["xl", "2xl", "3xl"]} textAlign="center">
+            <Heading fontSize={["2xl", "3xl"]} textAlign="center">
               Playbook (Spring – 2024)
             </Heading>
             <StatusFilter setStatus={setStatus} />

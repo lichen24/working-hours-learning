@@ -9,6 +9,7 @@ import {
   Td,
   Checkbox,
   Box,
+  Heading,
 } from "@chakra-ui/react"
 import PageContainer from "../../../components/PageContainer"
 
@@ -23,10 +24,13 @@ interface ResponsiveTableProps {
   rows: TableRow[]
 }
 
-const ResponsiveTable: React.FC<ResponsiveTableProps> = ({ rows }) => {
+const ResponsiveTable: React.FC<ResponsiveTableProps> = ({ heading, rows }) => {
   return (
     <PageContainer>
       <Box mb={4}>
+        <Heading as="h2" size="md" color="firma.shade" mb={4}>
+          {heading}
+        </Heading>
         <TableContainer
           overflowX="auto"
           borderRadius="md"
