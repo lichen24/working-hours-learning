@@ -13,40 +13,12 @@ import { projectValidator } from "./project.validator"
 
 // Get all projects
 const getAllProjects = async (req: Request, res: Response) => {
-  const projects = await projectService.getAllProjects()
-
-  // Map bigint fields to string
-  return projects.map((project) => ({
-    ...project,
-    id: project.id,
-    managerId: project.managerId,
-    ownerId: project.ownerId,
-    logoId: project.logoId,
-  }))
+  return await projectService.getAllProjects()
 }
 
 // Get project by ID
 const getProjectById = async (req: Request<{ id: string }>, res: Response) => {
-  const projectIdParam = req.params.id
-
-  if (!projectIdParam) {
-    throw new RequestError(StatusCodes.BAD_REQUEST, "Project id is required")
-  }
-
-  const project = await projectService.getProjectById(projectIdParam)
-
-  if (!project) {
-    throw new RequestError(StatusCodes.NOT_FOUND, "Project not found")
-  }
-
-  return {
-    ...project,
-    id: project.id,
-    managerId: project.managerId,
-    ownerId: project.ownerId,
-    logoId: project.logoId,
-    members: project.members,
-  }
+  return await projectService.getProjectById({ id: req.params.id })
 }
 
 // Create a new project
@@ -55,10 +27,6 @@ const createProject = async (req: Request, res: Response) => {
     typeof projectValidator.updateProjectValidator
   >["body"]
   const user = await userService.get({ id: req.user!.userId })
-
-  if (!user) {
-    throw new RequestError(StatusCodes.BAD_REQUEST, "User not found.")
-  }
 
   // Check user privileges
   if (user.privilege != Privilege.ADMIN) {
@@ -124,7 +92,7 @@ const createProject = async (req: Request, res: Response) => {
     try {
       await writeImageBuffer(modifiedLogoBuffer, logoId)
     } catch (err) {
-      await projectService.deleteProject(projectId!)
+      await projectService.deleteProject({ id: projectId })
 
       throw new RequestError(
         StatusCodes.INTERNAL_SERVER_ERROR,
@@ -133,7 +101,7 @@ const createProject = async (req: Request, res: Response) => {
     }
   }
 
-  res.sendStatus(StatusCodes.NO_CONTENT)
+  res.sendStatus(StatusCodes.OK)
 }
 
 export const projectController = {
