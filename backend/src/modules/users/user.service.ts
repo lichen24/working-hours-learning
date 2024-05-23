@@ -150,7 +150,7 @@ const getUserProfile = async (unique: Prisma.UserWhereUniqueInput) => {
 }
 
 const isCommonPassword = async (password: string) => {
-  const filename = path.join(process.cwd(), "assets", "common-passwords.txt")
+  const filename = path.join(process.cwd(), "assets", "common_passwords.txt")
   const contents = await fs.readFile(filename, "utf-8")
   return contents.includes(password)
 }
