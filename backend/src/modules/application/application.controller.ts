@@ -1,27 +1,27 @@
-import { z } from "zod";
-import { applicationValidator } from "./application.validator";
-import { Privilege } from "@prisma/client";
-import { Request, Response } from "express";
-import userService from "../users/user.service";
-import { RequestError } from "../../utils/errors";
-import { applicationService } from "./application.service";
-import { StatusCodes } from "http-status-codes";
+import { z } from "zod"
+import { applicationValidator } from "./application.validator"
+import { Privilege } from "@prisma/client"
+import { Request, Response } from "express"
+import userService from "../users/user.service"
+import { RequestError } from "../../utils/errors"
+import { applicationService } from "./application.service"
+import { StatusCodes } from "http-status-codes"
 
 async function getApplication(req: Request, res: Response) {
   const query = req.query as z.infer<
     typeof applicationValidator.getApplicationValidation
-  >["query"];
-  const user = await userService.get({ id: req.user!.userId });
+  >["query"]
+  const user = await userService.get({ id: req.user!.userId })
 
   if (!user) {
-    throw new RequestError(StatusCodes.BAD_REQUEST, "User not found.");
+    throw new RequestError(StatusCodes.BAD_REQUEST, "User not found.")
   }
 
   if (user.privilege === Privilege.STUDENT) {
     throw new RequestError(
       StatusCodes.FORBIDDEN,
       "You do not have the privilege required to use this action."
-    );
+    )
   }
 
   // TODO: Handle the result and send the response
@@ -31,18 +31,18 @@ async function getApplication(req: Request, res: Response) {
     applicantId: query.applicantId,
     courseId: query.courseId,
     enrollmentYear: query.enrollmentYear,
-  });
+  })
 }
 
 // Handler for POST request
 async function createApplication(req: Request, res: Response) {
   const body = req.body as z.infer<
     typeof applicationValidator.createApplicationValidation
-  >["body"];
-  const applicant = await userService.get({ id: req.user!.userId });
+  >["body"]
+  const applicant = await userService.get({ id: req.user!.userId })
 
   if (!applicant) {
-    throw new RequestError(StatusCodes.BAD_REQUEST, "User not found.");
+    throw new RequestError(StatusCodes.BAD_REQUEST, "User not found.")
   }
 
   if (applicant.privilege !== "STUDENT") {
@@ -50,33 +50,33 @@ async function createApplication(req: Request, res: Response) {
     throw new RequestError(
       StatusCodes.FORBIDDEN,
       "You must be a student to use this action."
-    );
+    )
   }
 
-  const { projectId, courseId, roleId, skillId } = body;
+  const { projectId, courseId, roleId, skillId } = body
 
   const positionsOpen = await applicationService.getProjectPositionsOpenCount(
     projectId,
     roleId
-  );
+  )
 
   if (positionsOpen === 0) {
     throw new RequestError(
       StatusCodes.BAD_REQUEST,
       "There are no open positions for this role."
-    );
+    )
   }
 
   const isUserInActiveCourse = await applicationService.isUserInActiveCourse(
     applicant.id,
     courseId
-  );
+  )
 
   if (!isUserInActiveCourse) {
     throw new RequestError(
       StatusCodes.BAD_REQUEST,
       'Invalid "courseId". You must be in the course you are using as a reason to apply.'
-    );
+    )
   }
 
   await applicationService.createApplication(
@@ -87,12 +87,12 @@ async function createApplication(req: Request, res: Response) {
     courseId,
     body.priority,
     body.body
-  );
+  )
 
-  res.sendStatus(StatusCodes.CREATED);
+  res.sendStatus(StatusCodes.CREATED)
 }
 
 export const applicationController = {
   createApplication,
   getApplication,
-};
+}

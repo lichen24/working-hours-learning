@@ -49,7 +49,7 @@
         {
             role: { // The actual role
                 name: string,
-            }, 
+            },
             isInterested: boolean, // Whether the user is intereted in the role
         }
     ],

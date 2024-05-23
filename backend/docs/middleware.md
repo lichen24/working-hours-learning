@@ -1,20 +1,24 @@
 # Middleware
 
 ## Authentication
+
 Currently (22.5.2024) there are only two authentication middlewares.
 
 - verifyAndContinue: Only tries to populate `req.user` and if the token verification fails the request handling continues.
 - verifyOrThrow: Tries to populate `req.user`, if token verification fails then throw an error at the user.
 
 ### Notice!
+
 This middleware should always be first when adding them to routes.  
 There might be situations when other middleware require the `req.user` to be populated.
 
 ## Validator
+
 The validator middleware validated the request that has been sent to the endpoint.  
 If validation fails, the Zod Error object is send in the response with a message about the validation error(s).
 
 **Example:**
+
 ```typescript
 const createUserValidation = z.object({
   body: z.object({
@@ -44,18 +48,21 @@ const createUserValidation = z.object({
 ```
 
 ## Error handler
-Handler error responses. 
+
+Handler error responses.
 For creating errors use StatusCodes library to get the error status code needed.  
 When throwing errors you should use the RequestError error object
 
 **Example:**
+
 ```typescript
 if (!user) {
-    throw new RequestError(StatusCodes.BAD_REQUEST, "User not found.");
+  throw new RequestError(StatusCodes.BAD_REQUEST, "User not found.")
 }
 ```
 
 ## Request Logger
+
 This middleware just logs every request in this format
 
 ```log
@@ -67,16 +74,19 @@ This middleware just logs every request in this format
 ```
 
 ## Unknown endpoint
+
 This middleware just default non-valid routes to 404 with an error message of "unkown endpoint"
 
 ## Multipart Form
+
 Simple multipart from parser.  
 For images you should use sharp to transform the images to a more optimized format.
 
 **Example:**
+
 ```typescript
 const newImageBuffer = await sharp(imageBuffer)
-    .resize(256, 256)
-    .webp()
-    .toBuffer();
+  .resize(256, 256)
+  .webp()
+  .toBuffer()
 ```

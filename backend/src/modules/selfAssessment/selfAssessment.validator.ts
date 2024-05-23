@@ -1,4 +1,4 @@
-import { z } from "zod";
+import { z } from "zod"
 
 export const createSelfAssessment = z.object({
   body: z.object({
@@ -22,4 +22,4 @@ export const createSelfAssessment = z.object({
     overallText: z.string(),
     freeWord: z.string().nullish(),
   }),
-});
+})

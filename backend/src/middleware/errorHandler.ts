@@ -1,23 +1,23 @@
-import { ErrorRequestHandler } from "express";
-import { RequestError } from "../utils/errors";
+import { ErrorRequestHandler } from "express"
+import { RequestError } from "../utils/errors"
 
-// eslint-disable-next-line no-unused-vars
 const errorHandler: ErrorRequestHandler = (
   err: RequestError,
   req,
   res,
   next
 ) => {
-  console.log(err);
-  console.log("--------------------------------------------------------------");
-  console.log();
+  console.log(err)
+  console.log("--------------------------------------------------------------")
+  console.log()
 
-  const errorStatus = err.status || 500;
-  const errorMessage = err.message || "Something went wrong";
+  const errorStatus = err.status || 500
+  const errorMessage = err.message || "Something went wrong"
 
-  return res.status(errorStatus).json({
+  res.status(errorStatus).json({
+    status: errorStatus,
     message: errorMessage,
-  });
-};
+  })
+}
 
-export default errorHandler;
+export default errorHandler

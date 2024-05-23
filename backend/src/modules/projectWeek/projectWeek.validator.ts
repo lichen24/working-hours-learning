@@ -1,15 +1,15 @@
-import { ACCEPTED } from "http-status-codes";
-import { inspect } from "node:util";
-import { boolean, z } from "zod";
+import { ACCEPTED } from "http-status-codes"
+import { inspect } from "node:util"
+import { boolean, z } from "zod"
 
-const isIntern = z.boolean();
-const adminsComment = z.string();
-const courseId = z.string();
-const userId = z.string();
-const projectId = z.string();
-const weekId = z.string();
-const sent = z.boolean();
-const accepted = z.boolean();
+const isIntern = z.boolean()
+const adminsComment = z.string()
+const courseId = z.string()
+const userId = z.string()
+const projectId = z.string()
+const weekId = z.string()
+const sent = z.boolean()
+const accepted = z.boolean()
 
 // @param createProjectWeek is oviusly create the db entry needs user, course and project to exist
 export const createProjectWeek = z.object({
@@ -20,7 +20,7 @@ export const createProjectWeek = z.object({
     projectId,
     weekId,
   }),
-});
+})
 
 // @param updateProjectWeek is planned to be only used by admind to verify week and cancel sent for example
 export const updateProjectWeek = z.object({
@@ -29,17 +29,17 @@ export const updateProjectWeek = z.object({
     adminsComment,
     accepted,
   }),
-});
+})
 
 // sent sends the current week and all projectwork under it
 export const sentProjectWeek = z.object({
   body: z.object({
     sent,
   }),
-});
+})
 
 export const projectWeekValidator = {
   createProjectWeek,
   updateProjectWeek,
   sentProjectWeek,
-};
+}

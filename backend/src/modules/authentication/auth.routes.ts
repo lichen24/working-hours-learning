@@ -1,13 +1,13 @@
-import express from "express";
-import { authMiddleware } from "../../middleware/auth";
-import { authController } from "./auth.controller";
+import express from "express"
+import { authMiddleware } from "../../middleware/auth"
+import { authController } from "./auth.controller"
 
-export const authRouter = express.Router();
+export const authRouter = express.Router()
 
-authRouter.post("/login", authController.loginRoute);
+authRouter.post("/login", authController.loginRoute)
 
 authRouter.get(
   "/heartbeat",
   authMiddleware.verifyOrThrow,
   authController.heartbeatRoute
-);
+)

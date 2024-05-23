@@ -1,12 +1,12 @@
-import client from "../../../db/prisma";
+import client from "../../../db/prisma"
 import {
   ProjectWorkValidator,
   createProjectWork,
-} from "./projectWork.validator";
-import { z } from "zod";
-import { Prisma } from "@prisma/client";
-import { RequestError } from "../../../utils/errors";
-import { StatusCodes } from "http-status-codes";
+} from "./projectWork.validator"
+import { z } from "zod"
+import { Prisma } from "@prisma/client"
+import { RequestError } from "../../../utils/errors"
+import { StatusCodes } from "http-status-codes"
 
 //Service for creating projectwork
 const create = async (input: z.infer<typeof createProjectWork>["body"]) => {
@@ -14,8 +14,8 @@ const create = async (input: z.infer<typeof createProjectWork>["body"]) => {
     data: {
       ...input,
     },
-  });
-};
+  })
+}
 
 const update = async (
   weekId: string,
@@ -24,12 +24,12 @@ const update = async (
   const workUpdate = await client.projectWork.updateMany({
     where: { weekId: weekId },
     data,
-  });
+  })
   if (!workUpdate) {
-    throw new RequestError(StatusCodes.NOT_FOUND, "works not found");
+    throw new RequestError(StatusCodes.NOT_FOUND, "works not found")
   }
-  return workUpdate;
-};
+  return workUpdate
+}
 
 const verify = async (
   unique: Prisma.ProjectWorkWhereUniqueInput["id"],
@@ -38,24 +38,24 @@ const verify = async (
   const workUpdate = await client.projectWork.update({
     where: { id: unique },
     data,
-  });
+  })
   if (!workUpdate) {
-    throw new RequestError(StatusCodes.NOT_FOUND, "work not found");
+    throw new RequestError(StatusCodes.NOT_FOUND, "work not found")
   }
-  return workUpdate;
-};
+  return workUpdate
+}
 
 //Service for getting existing projectWork
 const get = async (unique: Prisma.ProjectWorkWhereUniqueInput) => {
   return await client.projectWork.findUnique({
     where: unique,
-  });
-};
+  })
+}
 const getall = async (weekId: string) => {
   return await client.projectWork.findMany({
     where: { weekId: weekId },
-  });
-};
+  })
+}
 
 const projectWorkService = {
   create,
@@ -63,6 +63,6 @@ const projectWorkService = {
   update,
   getall,
   verify,
-};
+}
 
-export default projectWorkService;
+export default projectWorkService

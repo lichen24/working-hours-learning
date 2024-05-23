@@ -1,31 +1,31 @@
-interface Course {
-  id: number;
-  name: string;
-}
-
-let courses: Course[] = [
-  { id: 1, name: "Course 1" },
-  { id: 2, name: "Course 2" },
-  { id: 3, name: "Course 3" },
-];
+import { Prisma } from "@prisma/client"
+import { StatusCodes } from "http-status-codes"
+import client from "../../db/prisma"
+import { RequestError } from "../../utils/errors"
 
 const getAll = async () => {
-  return courses;
-};
+  return await client.course.findMany()
+}
 
-const getById = async (id: number) => {
-  return courses.find((course) => course.id === id);
-};
+const getById = async (unique: Prisma.CourseWhereUniqueInput) => {
+  const course = await client.course.findUnique({ where: unique })
+  if (!course) {
+    throw new RequestError(StatusCodes.NOT_FOUND, "course not found")
+  }
+  return course
+}
 
-const addCourse = async (newCourse: Omit<Course, "id">) => {
-  const id = courses.length + 1;
-  const courseWithId = { ...newCourse, id };
-  courses.push(courseWithId);
-  return courseWithId;
-};
+const addCourse = async (data: Prisma.CourseCreateInput) => {
+  return await client.course.create({
+    data: {
+      name: data.name,
+      isActive: data.isActive,
+    },
+  })
+}
 
 export const coursesService = {
   getAll,
   getById,
   addCourse,
-};
+}

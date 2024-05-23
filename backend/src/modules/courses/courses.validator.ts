@@ -1,15 +1,19 @@
-import { z } from "zod";
+import { z } from "zod"
 
-export const courseIdSchema = z.object({
+const getCourseValidator = z.object({
   params: z.object({
-    id: z.number({ message: "id must be a number" }),
+    courseId: z.string(),
   }),
-  body: z.object({}),
-  query: z.object({}),
-});
+})
 
-export const createCourseSchema = z.object({
+const createCourseValidator = z.object({
   body: z.object({
-    name: z.string().nonempty({ message: "Course name cannot be empty" }),
+    name: z.string({ message: "Course name cannot be empty" }),
+    isActive: z.boolean(),
   }),
-});
+})
+
+export const coursesValidator = {
+  getCourseValidator,
+  createCourseValidator,
+}

@@ -1,28 +1,28 @@
-import client from "../../db/prisma";
-import { projectWeekValidator } from "./projectWeek.validator";
-import { z } from "zod";
-import { Prisma } from "@prisma/client";
-import { RequestError } from "../../utils/errors";
-import { StatusCodes } from "http-status-codes";
+import client from "../../db/prisma"
+import { projectWeekValidator } from "./projectWeek.validator"
+import { z } from "zod"
+import { Prisma } from "@prisma/client"
+import { RequestError } from "../../utils/errors"
+import { StatusCodes } from "http-status-codes"
 
 //creates week
 const create = async (
   input: z.infer<typeof projectWeekValidator.createProjectWeek>["body"]
 ) => {
-  const week = getCurrentWeekNumber();
+  const week = getCurrentWeekNumber()
   return await client.projectWeek.create({
     data: {
       ...input,
       week,
     },
-  });
-};
+  })
+}
 //gets existing week
 const get = async (unique: Prisma.ProjectWeekWhereUniqueInput) => {
   return await client.projectWeek.findUnique({
     where: unique,
-  });
-};
+  })
+}
 //Update existing week only admin
 const update = async (
   weekId: string,
@@ -31,12 +31,12 @@ const update = async (
   const weekUpdate = await client.projectWeek.update({
     where: { weekId: weekId },
     data,
-  });
+  })
   if (!weekUpdate) {
-    throw new RequestError(StatusCodes.NOT_FOUND, "Week not found");
+    throw new RequestError(StatusCodes.NOT_FOUND, "Week not found")
   }
-  return weekUpdate;
-};
+  return weekUpdate
+}
 
 //sent existing week and all projects under it
 const sent = async (
@@ -46,12 +46,12 @@ const sent = async (
   const weekSent = await client.projectWeek.update({
     where: { weekId: weekId },
     data,
-  });
+  })
   if (!weekSent) {
-    throw new RequestError(StatusCodes.NOT_FOUND, "Week not found");
+    throw new RequestError(StatusCodes.NOT_FOUND, "Week not found")
   }
-  return weekSent;
-};
+  return weekSent
+}
 
 // TO DO
 
@@ -63,19 +63,19 @@ const projectWeekService = {
   get,
   update,
   sent,
-};
+}
 
 //Function to get current week seems to work, note considers january 1 to be in first week always and startign from there its not perfect
 function getCurrentWeekNumber(): number {
-  const now = new Date();
-  const start = new Date(now.getFullYear(), 0, 1);
-  const diff = now.getTime() - start.getTime();
-  const oneDay = 1000 * 60 * 60 * 24;
-  const dayOfYear = Math.floor(diff / oneDay);
-  return Math.ceil((dayOfYear + start.getDay() + 1) / 7);
+  const now = new Date()
+  const start = new Date(now.getFullYear(), 0, 1)
+  const diff = now.getTime() - start.getTime()
+  const oneDay = 1000 * 60 * 60 * 24
+  const dayOfYear = Math.floor(diff / oneDay)
+  return Math.ceil((dayOfYear + start.getDay() + 1) / 7)
 }
 
 //gives into api console whats the current week is
-console.log(`Current week number is: ${getCurrentWeekNumber()}`);
+console.log(`Current week number is: ${getCurrentWeekNumber()}`)
 
-export default projectWeekService;
+export default projectWeekService
