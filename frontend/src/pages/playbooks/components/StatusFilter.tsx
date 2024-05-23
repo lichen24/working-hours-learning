@@ -27,7 +27,7 @@ const StatusFilter: React.FC<StatusFilterProps> = ({ setStatus }) => {
         </Text>
         <Select
           placeholder="Select..."
-          size="lg"
+          size="md"
           w="200px"
           onChange={(e) => setStatus(e.target.value)}
         >
