@@ -2,6 +2,10 @@ import { NextFunction, Request, Response } from "express"
 import { RequestError } from "../utils/errors"
 import { StatusCodes } from "http-status-codes"
 
+/*
+Make proper handling of roles so they scale upwards meaning that admin can acces some files but some not admin
+Also if possible merge all these function better into one!
+*/
 function isSome(req: Request, res: Response, next: NextFunction) {
   const user = req.user
   if (user?.privilege == "SOME") {
