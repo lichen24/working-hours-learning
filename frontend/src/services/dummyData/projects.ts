@@ -10,45 +10,39 @@ export const projectsData = [
     positions: "Open positions",
     projectType: "Internal",
     languages: ["English"],
-    // New field
-    productOwner: "Matti Meikäläinen",
+    productOwner: "Matti Meikäläinen", // New field
     participants: [
       {
         id: 1,
         name: "Tauno Ykkönen",
         role: "Project Manager",
-        profileLink: "profileLink1",
-        // New field
         status: "Active",
+        profileLink: "profileLink1", // New field
         assesed: "linkToAssesment1",
       },
       {
         id: 2,
         name: "Liisa Kakkonen",
         role: "Frontend Developer",
-        profileLink: "profileLink2",
         status: "Active",
-        assesed: "linkToAssesment2",
+        profileLink: "profileLink2", // New field
+        assesed: "linkToAssesment2", // New field
       },
       {
         id: 3,
         name: "Find Me",
         role: "Backend Developer",
-        profileLink: "profileLink3",
         status: "Active",
-        // Link to view the assesment ???
-        assesed: "yes",
+        profileLink: "profileLink3", // New field
+        assesed: "yes", // New field
       },
-      // New field - fetching /projects do not get the formers ??
-      // Because might be a long list...
       {
         id: 4,
         name: "Maija Nelonen",
         role: "UX Designer",
-        profileLink: "profileLink4",
         status: "Former",
-        // Link to view the assesment ???
-        assesed: "yes",
+        profileLink: "profileLink4", // New field
+        assesed: "yes", // New field
       },
     ],
     technologies: [
@@ -66,22 +60,21 @@ export const projectsData = [
       endDate: "2021-12-31",
       deadline: "2021-12-31",
     },
-    // New field
     openPositions: [
       {
         position: "Frontend Developer",
-        amount: 3,
-        skills: ["React", "TypeScript", "Teamwork"],
+        amount: 3, // New field
+        skills: ["React", "TypeScript", "Teamwork"], // New field
       },
       {
         position: "Backend Developer",
-        amount: 2,
-        skills: ["Node.js", "SQL", "Teamwork"],
+        amount: 2, // New field
+        skills: ["Node.js", "SQL", "Teamwork"], // New field
       },
       {
         position: "Designer",
-        amount: 1,
-        skills: ["Figma", "UX/UI Design", "Teamwork"],
+        amount: 1, // New field
+        skills: ["Figma", "UX/UI Design", "Teamwork"], // New field
       },
     ],
   },
@@ -174,7 +167,7 @@ export const projectsData = [
     projectName: "Project Gate 1.0",
     description:
       "Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry's standard dummy text ever since the 1500s, when an unknown printer took a galley of type and scrambled it to make a type specimen book.",
-    projectStatus: "Ended",
+    projectStatus: "Finished",
     positions: "No open positions",
     projectType: "Internal",
     languages: ["Finnish"],

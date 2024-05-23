@@ -10,10 +10,14 @@ export const fetchProjects = async () => {
 }
 
 // /projects/$projectId
-
+// TODO: if the project is not found
 export const getProjectById = async (id: number) => {
   console.log("Fetching project by ID...", id)
   const project = projectsData[id - 1]
+  console.log("Project found:", project)
 
+  if (project === undefined) {
+    throw new Error("Project not found")
+  }
   return project
 }

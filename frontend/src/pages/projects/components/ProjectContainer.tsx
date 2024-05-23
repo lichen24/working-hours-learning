@@ -10,40 +10,42 @@ interface ProjectContainerProps {
     positions: string
     projectType: string
     languages: string[]
-    participants: {
-      id: number
-      name: string
-      role: string
-      profileLink: string
-    }[]
+    participants?:
+      | {
+          id?: number | undefined
+          name?: string | undefined
+          role?: string | undefined
+          profileLink?: string | undefined
+        }[]
+      | undefined
     technologies: string[]
   }
   memberName: string
 }
 
-export const ProjectContainer: React.FC<ProjectContainerProps> = ({
+export const ProjectContainer = ({
   data,
   memberName,
-}) => {
+}: ProjectContainerProps) => {
   const GetProjectManager: React.FC = () => {
     // This will check if there are any participants in the project
     // If there is a project manager
     // Otherwise it will return the first participant name
 
-    const numberOfParticipants = data.participants.length
+    const numberOfParticipants = data.participants?.length ?? 0
     if (numberOfParticipants === 0) {
       return <Text color={"firma.shade"}>No participants</Text>
     }
 
-    const projectManager = data.participants.find(
+    const projectManager = data.participants?.find(
       (participant) => participant.role === "Project Manager"
     )
 
     let member = null
     // Normally show PM, but if member name search match -> show memberName
     if (memberName !== "") {
-      member = data.participants.find(
-        (participant) => participant.name === memberName
+      member = data.participants?.find((participant) =>
+        participant.name?.toLowerCase().startsWith(memberName)
       )
     }
     if (member) {
@@ -54,7 +56,7 @@ export const ProjectContainer: React.FC<ProjectContainerProps> = ({
           </Text>
           <Tag text={member?.role} />
           <Tag
-            text={`+${data.participants.length - 1}`}
+            text={`+${data.participants?.length ?? 0 - 1}`}
             gategory={"participantsNumber"}
           />
         </Flex>
@@ -80,10 +82,10 @@ export const ProjectContainer: React.FC<ProjectContainerProps> = ({
       return (
         <Flex align={"baseline"} wrap={"wrap"}>
           <Text color={"firma.shade"} m={"10px"}>
-            {data.participants[0].name}
+            {data.participants?.[0]?.name ?? ""}
           </Text>
 
-          <Tag text={data.participants[0].role} />
+          <Tag text={data.participants?.[0]?.role ?? ""} />
           {numberOfParticipants > 1 && (
             <Tag
               text={`+${numberOfParticipants - 1}`}

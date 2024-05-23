@@ -21,7 +21,7 @@ interface ProjectProps {
   positions: string
   projectType: string
   roles?: string[]
-  participants?: [
+  participants: [
     {
       id: number
       name: string
@@ -97,8 +97,9 @@ export default function Projects() {
           <Text color={"firma.shade"}>
             You can find all of theFIRMA projects here.
           </Text>
+
           {/* projectsThoseAreShown / projects */}
-          {projectsThoseAreShown.length < projects.length && (
+          {(sortingValues.length !== 0 || nameSearchValue !== "") && (
             <Text color={"firma.shade"}>
               {projectsThoseAreShown.length} of {projects.length} Projects Shown
             </Text>
@@ -109,7 +110,7 @@ export default function Projects() {
           <Link
             key={project.id}
             to={`/projects/$projectId`}
-            params={{ projectId: project.id }}
+            params={{ projectId: String(project.id) }}
           >
             <ProjectContainer data={project} memberName={memberName} />
           </Link>

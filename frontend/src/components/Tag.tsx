@@ -33,7 +33,7 @@ export const Tag: React.FC<TagProps> = ({ text, gategory }) => {
           borderColor = "#DE9E21"
           color = "#DE9E21"
           break
-        case "Ended":
+        case "Finished":
           borderColor = "#FD4646"
           color = "#FD4646"
           break

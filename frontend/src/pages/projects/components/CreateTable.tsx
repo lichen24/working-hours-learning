@@ -120,7 +120,7 @@ export const CreateTable = ({ data, topic }: CreateTableProps) => {
               <Thead>
                 <Tr bg={"#F8F9FA"} color={"#8385A4"} border={border} h={"40px"}>
                   <Th w={"200px"}>Role</Th>
-                  <Th>Skills</Th>
+                  <Th border={border}>Skills</Th>
                   <Th border={border} w={"152px"}>
                     Open Positions
                   </Th>

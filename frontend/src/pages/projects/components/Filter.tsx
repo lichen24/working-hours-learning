@@ -77,7 +77,7 @@ export const Filter: React.FC<FilterProps> = ({
           fontSize={"18px"}
           fontWeight={"500"}
         >
-          Select...
+          Select
         </MenuButton>
 
         <MenuList>

@@ -49,6 +49,11 @@ export default function ProjectPage() {
   /projects/$projectId
   */
 
+  // Go to the top of the page
+  useEffect(() => {
+    window.scrollTo(0, 0)
+  }, [])
+
   const params = useParams({ from: "/projects/$projectId" })
   const projectId: number = Number(params.projectId)
 

@@ -35,57 +35,109 @@ export const searchAlgorithm3000 = (
   sortingValues: string[],
   setMemberName: (value: string) => void
 ) => {
-  // Filter by project name (and participants names)
   let projectsToShow = projects
 
+  // Remove all of the highlishted names
   setMemberName("")
 
-  // Filter by project name (and participants names)
+  // Filter by project name
   if (nameSearchValue) {
     projectsToShow = projectsToShow.filter((project) =>
       project.projectName.toLowerCase().includes(nameSearchValue.toLowerCase())
     )
     // If no project names is found, search by participants names
     if (projectsToShow.length === 0) {
-      // Search by participants names and setMemberName if the nameSearchValue is longer than 2 characters
       projectsToShow = projects.filter((project) =>
         project.participants
-          ? project.participants.some((participant) => {
-              if (
-                participant.name
-                  .toLowerCase()
-                  .startsWith(nameSearchValue.toLowerCase())
-              ) {
-                if (nameSearchValue.length > 2) {
-                  setMemberName(participant.name)
-                }
-                return true
-              }
-              return false
-            })
+          ? project.participants.some((participant) =>
+              participant.name
+                .toLowerCase()
+                .startsWith(nameSearchValue.toLowerCase())
+            )
           : false
       )
+      // Highlight the name of the participant
+      if (nameSearchValue.length > 2) {
+        setMemberName(nameSearchValue)
+      }
     }
   }
 
   // Filter by sorting values
   if (sortingValues.length > 0) {
-    projectsToShow = projectsToShow.filter((project) => {
+    const projectStatusContent = ["Ongoing", "Upcoming", "Finished"]
+    const positionsContent = ["Open positions", "No open positions"]
+    const projectTypeContent = ["Internal", "External"]
+    const languageContent = ["English", "Finnish"]
+    const rolesContent = [
+      "Backend",
+      "Frontend",
+      "Fullstack",
+      "Database",
+      "Design",
+      "Project Management",
+      "Social Media",
+    ]
+    const technologiesContent = [
+      "React",
+      "Figma",
+      "Node.js",
+      "Python",
+      "JavaScript",
+      "TypeScript",
+      "MongoDB",
+      "SQL",
+      "GraphQL",
+      "Docker",
+      "Firebase",
+    ]
+
+    //
+    sortingValues.forEach((value) => {
+      if (projectStatusContent.includes(value)) {
+        projectsToShow = projectsToShow.filter(
+          (project) => project.projectStatus === value
+        )
+      }
+      if (positionsContent.includes(value)) {
+        projectsToShow = projectsToShow.filter(
+          (project) => project.positions === value
+        )
+      }
+      if (projectTypeContent.includes(value)) {
+        projectsToShow = projectsToShow.filter(
+          (project) => project.projectType === value
+        )
+      }
+      if (languageContent.includes(value)) {
+        projectsToShow = projectsToShow.filter((project) =>
+          project.languages.includes(value)
+        )
+      }
+      if (rolesContent.includes(value)) {
+        projectsToShow = projectsToShow.filter((project) =>
+          project.roles ? project.roles.includes(value) : false
+        )
+      }
+      if (technologiesContent.includes(value)) {
+        projectsToShow = projectsToShow.filter((project) =>
+          project.technologies ? project.technologies.includes(value) : false
+        )
+      }
+    })
+
+    console.log(projectsToShow)
+
+    projectsToShow = projectsToShow.filter(() => {
       let isProjectToShow = false
       sortingValues.forEach((value) => {
-        console.log("Porject: ", project)
-        console.log("Value: ", value)
-        console.log("project langauge: ", project.languages)
-
         if (
-          project.projectStatus === value ||
-          project.technologies?.includes(value) ||
-          // There can be only one language?
-          project.languages[0] === value ||
-          project.positions === value ||
-          project.projectType === value ||
-          // TODO: From open positions ???
-          project.roles?.includes(value)
+          projectStatusContent.includes(value) ||
+          positionsContent.includes(value) ||
+          projectTypeContent.includes(value) ||
+          languageContent.includes(value) ||
+          rolesContent.includes(value) ||
+          technologiesContent.includes(value)
         ) {
           isProjectToShow = true
         }
