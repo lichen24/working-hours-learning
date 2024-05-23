@@ -78,21 +78,21 @@ Breaking changes should be indicated by an `!` before the `:` in the subject lin
 
 ## References
 
-This is easier to read:
+This is easier to read:  
 https://gist.github.com/qoomon/5dfcdf8eec66a051ecd85625518cfd13#scopes
 
-This site contains more information about conventional commits:
+This site contains more information about conventional commits:  
 https://www.conventionalcommits.org/en/v1.0.0/
 
 ### Examples
 
-Bad examples:
-![Bad example 1](./img/bad_1.png)
-![Bad example 2](./img/bad_2.png)
+Bad examples:  
+![Bad example 1](./img/bad_1.png)  
+![Bad example 2](./img/bad_2.png)  
 
-Good examples:
-![Good example 1](./img/good_1.png)
-![Good example 2](./img/good_2.png)
+Good examples:  
+![Good example 1](./img/good_1.png)  
+![Good example 2](./img/good_2.png)  
 
 - ```
   feat: add email notifications on new direct messages
