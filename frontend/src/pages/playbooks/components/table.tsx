@@ -33,28 +33,47 @@ const ResponsiveTable: React.FC<ResponsiveTableProps> = ({ rows }) => {
           border="1px"
           borderColor="gray.300"
         >
-          <Table variant="striped" colorScheme="gray">
+          <Table colorScheme="gray">
             <Thead>
               <Tr>
-                <Th>Number</Th>
-                <Th>Description</Th>
-                <Th>Agree</Th>
+                <Th
+                  border="1px"
+                  borderColor="gray.300"
+                  backgroundColor="#E9ECEF"
+                >
+                  Number
+                </Th>
+                <Th
+                  border="1px"
+                  borderColor="gray.300"
+                  backgroundColor="#E9ECEF"
+                >
+                  Description
+                </Th>
+                <Th
+                  border="1px"
+                  borderColor="gray.300"
+                  backgroundColor="#E9ECEF"
+                >
+                  Agree
+                </Th>
               </Tr>
             </Thead>
             <Tbody>
               {rows.map((row, index) => (
                 <Tr key={index}>
-                  <Td whiteSpace="normal">{row.number}</Td>
+                  <Td border="1px" borderColor="gray.300" whiteSpace="normal">
+                    {row.number}
+                  </Td>
                   <Td
+                    border="1px"
+                    borderColor="gray.300"
                     whiteSpace="normal"
                     dangerouslySetInnerHTML={{ __html: row.description }}
                   />
 
-                  <Td>
-                    <Checkbox
-                      defaultChecked={row.agree}
-                      colorScheme="#6473FF"
-                    />
+                  <Td border="1px" borderColor="gray.300">
+                    <Checkbox defaultChecked={row.agree} />
                   </Td>
                 </Tr>
               ))}
