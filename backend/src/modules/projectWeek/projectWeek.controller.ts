@@ -3,6 +3,7 @@ import projectWeekService from "./projectWeek.service"
 import { z } from "zod"
 import {
   createProjectWeek,
+  getWeekUser,
   sentProjectWeek,
   updateProjectWeek,
 } from "./projectWeek.validator"
@@ -10,6 +11,7 @@ import { RequestError } from "../../utils/errors"
 import { StatusCodes } from "http-status-codes"
 import projectWorkService from "./projectWork/projectWork.service"
 import { updateProjectWork } from "./projectWork/projectWork.validator"
+
 //Creates new project week, also check that theres no existing week by same id
 const createNewProjectWeek = async (req: Request, res: Response) => {
   const body = req.body as z.infer<typeof createProjectWeek>["body"]
@@ -56,8 +58,15 @@ const SentWeek = async (req: Request, res: Response) => {
     .send("Succesfully sent work for review (✿◡‿◡)")
     .sendStatus(StatusCodes.OK)
 }
+
+const getUserWeeks = async (req: Request, res: Response) => {
+  const params = req.params as z.infer<typeof getWeekUser>["params"]
+  const week = await projectWeekService.get
+}
+
 export const projectWeekController = {
   createNewProjectWeek,
   updateExistingProjectWeek,
   SentWeek,
+  getUserWeeks,
 }
