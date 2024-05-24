@@ -56,25 +56,26 @@
 - 200 OK
 
 **Example Response:**
+
 ```json
 {
-    "id": "bcc2f8c8-9f6a-4adf-ae07-a5ef7fda888a",
-    "name": "Mendelevium",
-    "description": "Amet laboriosam substantia cotidie. Amo deleo vere aveho tergum spiritus aurum. ",
-    "logoUrl": "http://localhost:3001/api/v1/project/logo/bcc2f8c8-9f6a-4adf-ae07-a5ef7fda888a",
-    "projectManager": null,
-    "projectOwner": {
-        "id": "ee24a689-02a5-4ea6-8a12-814835b95adf",
-        "firstName": "Candy",
-        "lastName": "ADMIN",
-        "email": "admin@turkuamk.fi"
-    },
-    "projectMembers": [],
-    "openPositionsOnProject": [],
-    "skillsInProject": [],
-    "startDate": "2023-11-21T00:00:00.000Z",
-    "endDate": "2023-11-21T00:00:00.000Z",
-    "projectPhase": 2
+  "id": "bcc2f8c8-9f6a-4adf-ae07-a5ef7fda888a",
+  "name": "Mendelevium",
+  "description": "Amet laboriosam substantia cotidie. Amo deleo vere aveho tergum spiritus aurum. ",
+  "logoUrl": "http://localhost:3001/api/v1/project/logo/bcc2f8c8-9f6a-4adf-ae07-a5ef7fda888a",
+  "projectManager": null,
+  "projectOwner": {
+    "id": "ee24a689-02a5-4ea6-8a12-814835b95adf",
+    "firstName": "Candy",
+    "lastName": "ADMIN",
+    "email": "admin@turkuamk.fi"
+  },
+  "projectMembers": [],
+  "openPositionsOnProject": [],
+  "skillsInProject": [],
+  "startDate": "2023-11-21T00:00:00.000Z",
+  "endDate": "2023-11-21T00:00:00.000Z",
+  "projectPhase": 2
 }
 ```
 
@@ -103,8 +104,7 @@
 
 - 500 Internal Server Error
 - 403 Forbidden
-    - You do not have the permission to create projects
+  - You do not have the permission to create projects
 - 400 Bad Request
 - 404 Not Found
 - 200 OK
-
