@@ -1,8 +1,6 @@
 import { z } from "zod"
 import { Semester } from "@prisma/client"
 
-//ID for playbook entry, should get a way to automate this
-const id = z.string()
 //Should get this data from courses and tell if the student is an intern
 const isIntern = z.boolean()
 //This is a boolean for checking if the playbook is accepted (filled completely)
@@ -25,7 +23,6 @@ export const getSemesterFromMonth = (month: number): Semester => {
 
 export const createPlaybook = z.object({
   body: z.object({
-    id,
     isIntern,
     accepted,
     courseId,

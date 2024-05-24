@@ -6,16 +6,13 @@ import { z } from "zod"
 
 //Used for creating the playbook entry
 const create = async (input: z.infer<typeof createPlaybook>["body"]) => {
-  const existingPlaybook = await client.playBookEntry.findUnique({
-    where: { id: input.id },
+  const existingPlaybook = await client.playBookEntry.findMany({
+    where: { studentId: input.studentId },
   })
 
-  //Getting current month, +1 is needed because months start from 0 (january = 0 etc.)
   const currentMonth = new Date().getMonth() + 1
 
-  //Adding the semester and using a function in validator which checks which semester it is
   const semester = getSemesterFromMonth(currentMonth)
-  //Combining the data
   const dataWithSemester = {
     ...input,
     semester,
@@ -31,15 +28,14 @@ const create = async (input: z.infer<typeof createPlaybook>["body"]) => {
   if (existingPlaybook) {
     throw new RequestError(
       StatusCodes.CONFLICT,
-      "Playbook entry with this ID already exists"
+      "This student has already returned playbook!"
     )
   }
 
   //Creating the new entry according to the combined data
-  const newEntry = await client.playBookEntry.create({
+  return await client.playBookEntry.create({
     data: dataWithSemester,
   })
-  return newEntry
 }
 
 //Function to get all playbook entries
