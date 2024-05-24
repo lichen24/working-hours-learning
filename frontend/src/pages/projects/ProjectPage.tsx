@@ -1,47 +1,13 @@
-import { useEffect, useState } from "react"
+import { useEffect } from "react"
 import PageContainer from "../../components/PageContainer"
 import { Divider, Flex, Spacer, Text } from "@chakra-ui/react"
 import { Tag } from "../../components/Tag"
 import { CreateTable } from "./components/CreateTable"
 import { Link } from "@tanstack/react-router"
 import { CalendarIcon, ChevronRightIcon } from "@chakra-ui/icons"
-import { useParams } from "@tanstack/react-router"
 
 // Data
-import { getProjectById } from "../../services/apiServices"
-
-interface ProjectProps {
-  id: number
-  projectName: string
-  description: string
-  languages: string
-  projectStatus: string
-  productOwner?: string
-  projectType?: string
-  participants?: [
-    {
-      id: number
-      name: string
-      role: string
-      profileLink: string
-      status: string
-      assesed: string
-    },
-  ]
-  technologies?: string[]
-  dates: {
-    startDate: string
-    endDate: string
-    deadline: string
-  }
-  openPositions?: [
-    {
-      position: string
-      amount: number
-      skills?: string[]
-    },
-  ]
-}
+import { Route } from "../../routes/projects/$projectId"
 
 export default function ProjectPage() {
   /*
@@ -49,54 +15,12 @@ export default function ProjectPage() {
   /projects/$projectId
   */
 
+  // routes/projects/$projectId
+  const project = Route.useLoaderData()
+
   // Go to the top of the page
   useEffect(() => {
     window.scrollTo(0, 0)
-  }, [])
-
-  const params = useParams({ from: "/projects/$projectId" })
-  const projectId: number = Number(params.projectId)
-
-  // Get data
-  const [project, setProject] = useState<ProjectProps>({
-    id: 0,
-    projectName: "",
-    description: "",
-    languages: "",
-    projectStatus: "",
-    productOwner: "",
-    participants: [
-      {
-        id: 0,
-        name: "",
-        role: "",
-        profileLink: "",
-        status: "",
-        assesed: "",
-      },
-    ],
-    technologies: [],
-    dates: {
-      startDate: "",
-      endDate: "",
-      deadline: "",
-    },
-    openPositions: [
-      {
-        position: "",
-        amount: 0,
-        skills: [],
-      },
-    ],
-  })
-
-  useEffect(() => {
-    const getProject = async () => {
-      const data = await getProjectById(projectId)
-      setProject(data)
-    }
-
-    getProject()
   }, [])
 
   return (
@@ -138,7 +62,7 @@ export default function ProjectPage() {
         <Flex align={"center"} w={"100%"} wrap={"wrap"} p={"20px"} pt={0}>
           <Flex shrink={0}>
             <Text color={"firma.shade"} pr={2}>
-              Product Owner:{" "}
+              Product Owner:
             </Text>
             <Text pr={4}>{project.productOwner}</Text>
           </Flex>
@@ -146,10 +70,12 @@ export default function ProjectPage() {
             <Text color={"firma.shade"} pr={2}>
               Project manager:
             </Text>
-            {/* // TODO: if no project manager, show "No project manager" */}
 
             {project.participants?.map((participant) => {
-              if (participant.role === "Project Manager") {
+              if (
+                participant.role === "Project Manager" &&
+                participant.status === "Active"
+              ) {
                 return (
                   <Text key={participant.id} pr={4}>
                     {participant.name}

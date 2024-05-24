@@ -89,45 +89,7 @@ export const projectsData = [
     languages: ["English"],
     // New field
     productOwner: "Matti Meikäläinen",
-    participants: [
-      {
-        id: 1,
-        name: "Tauno Ykkönen",
-        role: "Project Manager",
-        profileLink: "profileLink1",
-        // New field
-        status: "Active",
-        assesed: "linkToAssesment1",
-      },
-      {
-        id: 2,
-        name: "Liisa Kakkonen",
-        role: "Frontend Developer",
-        profileLink: "profileLink2",
-        status: "Active",
-        assesed: "linkToAssesment2",
-      },
-      {
-        id: 3,
-        name: "Toni Kolmonen",
-        role: "Backend Developer",
-        profileLink: "profileLink3",
-        status: "Active",
-        // Link to view the assesment ???
-        assesed: "yes",
-      },
-      // New field - fetching /projects do not get the formers ??
-      // Because might be a long list...
-      {
-        id: 4,
-        name: "Maija Nelonen",
-        role: "UX Designer",
-        profileLink: "profileLink4",
-        status: "Former",
-        // Link to view the assesment ???
-        assesed: "yes",
-      },
-    ],
+    participants: [],
     technologies: [
       "React",
       "Figma",

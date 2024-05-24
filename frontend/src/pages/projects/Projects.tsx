@@ -8,8 +8,7 @@ import { ProjectContainer } from "./components/ProjectContainer.tsx"
 import { Link } from "@tanstack/react-router"
 import { searchAlgorithm3000 } from "./components/searchAlgorithm3000.tsx"
 
-// ../../services
-import { fetchProjects } from "../../services/apiServices"
+import { Route } from "../../routes/projects/index"
 
 interface ProjectProps {
   id: number
@@ -44,7 +43,9 @@ interface ProjectProps {
 
 export default function Projects() {
   // All projects from the DB
-  const [projects, setProjects] = useState<ProjectProps[]>([])
+  // routes/projects/index.tsx
+  const projects = Route.useLoaderData()
+
   const [sortingValues, setSortingValues] = useState<string[]>([])
   const [nameSearchValue, setNameSearchValue] = useState<string>("")
   const [memberName, setMemberName] = useState<string>("")
@@ -52,16 +53,6 @@ export default function Projects() {
   const [projectsThoseAreShown, setProjectsThoseAreShown] = useState<
     ProjectProps[]
   >([])
-
-  // Fetch all projects
-  useEffect(() => {
-    const getProjects = async () => {
-      const data: useState<ProjectProps> = await fetchProjects()
-      setProjects(data)
-    }
-
-    getProjects()
-  }, [])
 
   // Filter the projects
   useEffect(() => {
