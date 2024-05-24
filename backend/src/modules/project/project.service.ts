@@ -13,7 +13,6 @@ type PrismaProjectResponse = Prisma.ProjectGetPayload<{
     name: true
     description: true
     languages: true
-    logoId: true
     projectManager: {
       select: { id: true; firstName: true; lastName: true; email: true }
     }
@@ -96,7 +95,6 @@ const getAllProjects = async (status?: $Enums.ProjectStatus) => {
       name: true,
       description: true,
       languages: true,
-      logoId: true,
       projectManager: {
         select: { id: true, firstName: true, lastName: true, email: true },
       },
@@ -140,7 +138,6 @@ const getProjectById = async (unique: Prisma.ProjectWhereUniqueInput) => {
       name: true,
       description: true,
       languages: true,
-      logoId: true,
       projectManager: {
         select: { id: true, firstName: true, lastName: true, email: true },
       },
@@ -191,7 +188,7 @@ const projectResponseMap = (project: PrismaProjectResponse) => {
     id: project.id,
     name: project.name,
     description: project.description,
-    logoUrl: `${env.BACKEND_URL}/project/logo/${project.logoId}`,
+    logoUrl: `${env.BACKEND_URL}/api/v1/project/logo/${project.id}`,
 
     // Members
     projectManager: project.projectManager,
