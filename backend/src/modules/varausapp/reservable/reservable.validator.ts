@@ -3,7 +3,7 @@ import { z } from "zod"
 
 const getAllReservableValidator = z.object({
   query: z.object({
-    reservationType: z
+    type: z
       .enum([
         ReservableType.Computer,
         ReservableType.MeetingSpace,
@@ -21,7 +21,8 @@ const getReservableValidator = z.object({
 
 const createReservableValidator = z.object({
   body: z.object({
-    location: z.string(),
+    name: z.string().min(1).max(20),
+    location: z.string().min(1).max(30),
     type: z.enum([
       ReservableType.Computer,
       ReservableType.MeetingSpace,

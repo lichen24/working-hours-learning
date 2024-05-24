@@ -28,12 +28,6 @@ const getById = async (id: string) => {
 }
 
 const getAll = async (reservableType?: ReservableType) => {
-  let query: Prisma.ReservableWhereInput = {}
-
-  if (reservableType) {
-    query.type = reservableType
-  }
-
   return await client.reservable.findMany({
     where: { type: reservableType },
   })

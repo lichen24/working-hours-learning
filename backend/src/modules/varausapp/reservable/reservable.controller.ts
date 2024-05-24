@@ -37,10 +37,10 @@ const getReservable = async (req: Request, res: Response) => {
 }
 
 const getAllReservables = async (req: Request, res: Response) => {
-  const { reservationType } = req.query as z.infer<
+  const { type } = req.query as z.infer<
     typeof reservableValidator.getAllReservableValidator
   >["query"]
-  const reservables = await reservableService.getAll(reservationType)
+  const reservables = await reservableService.getAll(type)
   res.json(reservables)
 }
 export const reservableController = {
