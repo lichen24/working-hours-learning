@@ -8,13 +8,12 @@ import {
 } from "./projectWeek.validator"
 import { projectWeekController } from "./projectWeek.controller"
 import { authMiddleware } from "../../middleware/auth"
-import { permission } from "process"
 import { permissionMiddleware } from "../../middleware/permission"
 
 export const projectWeekRouter = express.Router()
 
 projectWeekRouter.get(
-  "/projectWeek/:id",
+  "/projectWeek",
   authMiddleware.verifyOrThrow,
   validator(getWeekUser),
   (res, req) => {

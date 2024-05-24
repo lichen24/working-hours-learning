@@ -60,8 +60,13 @@ const SentWeek = async (req: Request, res: Response) => {
 }
 
 const getUserWeeks = async (req: Request, res: Response) => {
-  const params = req.params as z.infer<typeof getWeekUser>["params"]
-  const week = await projectWeekService.get
+  const week = await projectWeekService.getUser(req.params.id)
+  if (!week) {
+    throw new RequestError(StatusCodes.BAD_REQUEST, "Issue with non existing")
+  } else {
+    res.json(week)
+    return
+  }
 }
 
 export const projectWeekController = {
