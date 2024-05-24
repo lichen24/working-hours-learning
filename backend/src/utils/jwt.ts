@@ -1,3 +1,4 @@
+import { Privilege } from "@prisma/client"
 import fs from "node:fs"
 import path from "node:path"
 
@@ -16,12 +17,11 @@ export const JWT_PUBLIC_KEY = fs.readFileSync(
 
 export interface JWTPayload {
   userId: string
-  privilege: string
+  privilege: Privilege
 }
 
 declare module "express" {
   interface Request {
     user?: JWTPayload
-    privilege?: JWTPayload
   }
 }
