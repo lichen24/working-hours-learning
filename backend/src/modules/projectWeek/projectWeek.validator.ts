@@ -16,9 +16,8 @@ export const createProjectWeek = z.object({
   body: z.object({
     isIntern,
     courseId,
-    userId,
     projectId,
-    weekId,
+    userId,
   }),
 })
 
