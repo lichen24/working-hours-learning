@@ -6,10 +6,9 @@ import { z } from "zod"
 
 //Used for creating the playbook entry
 const create = async (input: z.infer<typeof createPlaybook>["body"]) => {
-
   const existingPlaybook = await client.playBookEntry.findUnique({
     where: { id: input.id },
-  });
+  })
 
   //Getting current month, +1 is needed because months start from 0 (january = 0 etc.)
   const currentMonth = new Date().getMonth() + 1
@@ -30,9 +29,12 @@ const create = async (input: z.infer<typeof createPlaybook>["body"]) => {
   }
 
   if (existingPlaybook) {
-    throw new RequestError(StatusCodes.CONFLICT, "Playbook entry with this ID already exists");
+    throw new RequestError(
+      StatusCodes.CONFLICT,
+      "Playbook entry with this ID already exists"
+    )
   }
-  
+
   //Creating the new entry according to the combined data
   const newEntry = await client.playBookEntry.create({
     data: dataWithSemester,
@@ -68,16 +70,16 @@ const getById = async (id: string) => {
 const deleteById = async (id: string) => {
   const playbook = await client.playBookEntry.findUnique({
     where: { id },
-  });
+  })
 
-  if(!playbook) {
-    throw new RequestError(StatusCodes.NOT_FOUND, "Playbook entry not found");
+  if (!playbook) {
+    throw new RequestError(StatusCodes.NOT_FOUND, "Playbook entry not found")
   }
 
   await client.playBookEntry.delete({
     where: { id },
-  });
-};
+  })
+}
 
 const playbookService = {
   create,
