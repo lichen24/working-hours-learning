@@ -92,41 +92,51 @@ export const searchAlgorithm3000 = (
       "Firebase",
     ]
 
-    //
     sortingValues.forEach((value) => {
       if (projectStatusContent.includes(value)) {
         projectsToShow = projectsToShow.filter(
           (project) => project.projectStatus === value
         )
       }
+
       if (positionsContent.includes(value)) {
         projectsToShow = projectsToShow.filter(
           (project) => project.positions === value
         )
       }
+
       if (projectTypeContent.includes(value)) {
         projectsToShow = projectsToShow.filter(
           (project) => project.projectType === value
         )
       }
+
       if (languageContent.includes(value)) {
         projectsToShow = projectsToShow.filter((project) =>
           project.languages.includes(value)
         )
       }
+
+      // Roles in project's open positions
       if (rolesContent.includes(value)) {
         projectsToShow = projectsToShow.filter((project) =>
-          project.roles ? project.roles.includes(value) : false
+          project.openPositions
+            ? project.openPositions.some((openPosition) => {
+                if (openPosition.position.includes(value)) {
+                  console.log("true")
+                  return true
+                }
+              })
+            : false
         )
       }
+
       if (technologiesContent.includes(value)) {
         projectsToShow = projectsToShow.filter((project) =>
           project.technologies ? project.technologies.includes(value) : false
         )
       }
     })
-
-    console.log(projectsToShow)
 
     projectsToShow = projectsToShow.filter(() => {
       let isProjectToShow = false

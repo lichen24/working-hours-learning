@@ -66,7 +66,7 @@ export const SearchAndFilterElement: React.FC<SearchAndFilterElementProps> = ({
       icon={<Icon />}
       label={"Roles"}
       content={{
-        Roles: [
+        "Roles In Open Positions": [
           "Backend",
           "Frontend",
           "Fullstack",
