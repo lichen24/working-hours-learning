@@ -1,4 +1,4 @@
-import client from "../src/db/prisma"
+import client from "../../src/db/prisma"
 import {
   generateFakeStudents,
   hardcodedCompetenceTracks,
