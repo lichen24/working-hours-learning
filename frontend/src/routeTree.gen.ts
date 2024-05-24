@@ -24,8 +24,8 @@ const StaffLazyImport = createFileRoute('/staff')()
 const PlaybooksLazyImport = createFileRoute('/playbooks')()
 const LoginLazyImport = createFileRoute('/login')()
 const EventsLazyImport = createFileRoute('/events')()
+const ProjectsRouteLazyImport = createFileRoute('/projects')()
 const IndexLazyImport = createFileRoute('/')()
-const ProjectsIndexLazyImport = createFileRoute('/projects/')()
 const ProfileIndexLazyImport = createFileRoute('/profile/')()
 
 // Create/Update Routes
@@ -60,17 +60,17 @@ const EventsLazyRoute = EventsLazyImport.update({
   getParentRoute: () => rootRoute,
 } as any).lazy(() => import('./routes/events.lazy').then((d) => d.Route))
 
+const ProjectsRouteLazyRoute = ProjectsRouteLazyImport.update({
+  path: '/projects',
+  getParentRoute: () => rootRoute,
+} as any).lazy(() =>
+  import('./routes/projects/route.lazy').then((d) => d.Route),
+)
+
 const IndexLazyRoute = IndexLazyImport.update({
   path: '/',
   getParentRoute: () => rootRoute,
 } as any).lazy(() => import('./routes/index.lazy').then((d) => d.Route))
-
-const ProjectsIndexLazyRoute = ProjectsIndexLazyImport.update({
-  path: '/projects/',
-  getParentRoute: () => rootRoute,
-} as any).lazy(() =>
-  import('./routes/projects/index.lazy').then((d) => d.Route),
-)
 
 const ProfileIndexLazyRoute = ProfileIndexLazyImport.update({
   path: '/profile/',
@@ -78,8 +78,8 @@ const ProfileIndexLazyRoute = ProfileIndexLazyImport.update({
 } as any).lazy(() => import('./routes/profile/index.lazy').then((d) => d.Route))
 
 const ProjectsProjectIdRoute = ProjectsProjectIdImport.update({
-  path: '/projects/$projectId',
-  getParentRoute: () => rootRoute,
+  path: '/$projectId',
+  getParentRoute: () => ProjectsRouteLazyRoute,
 } as any)
 
 const ProfileProfileIdRoute = ProfileProfileIdImport.update({
@@ -96,6 +96,13 @@ declare module '@tanstack/react-router' {
       path: '/'
       fullPath: '/'
       preLoaderRoute: typeof IndexLazyImport
+      parentRoute: typeof rootRoute
+    }
+    '/projects': {
+      id: '/projects'
+      path: '/projects'
+      fullPath: '/projects'
+      preLoaderRoute: typeof ProjectsRouteLazyImport
       parentRoute: typeof rootRoute
     }
     '/events': {
@@ -149,23 +156,16 @@ declare module '@tanstack/react-router' {
     }
     '/projects/$projectId': {
       id: '/projects/$projectId'
-      path: '/projects/$projectId'
+      path: '/$projectId'
       fullPath: '/projects/$projectId'
       preLoaderRoute: typeof ProjectsProjectIdImport
-      parentRoute: typeof rootRoute
+      parentRoute: typeof ProjectsRouteLazyImport
     }
     '/profile/': {
       id: '/profile/'
       path: '/profile'
       fullPath: '/profile'
       preLoaderRoute: typeof ProfileIndexLazyImport
-      parentRoute: typeof rootRoute
-    }
-    '/projects/': {
-      id: '/projects/'
-      path: '/projects'
-      fullPath: '/projects'
-      preLoaderRoute: typeof ProjectsIndexLazyImport
       parentRoute: typeof rootRoute
     }
   }
@@ -175,6 +175,9 @@ declare module '@tanstack/react-router' {
 
 export const routeTree = rootRoute.addChildren({
   IndexLazyRoute,
+  ProjectsRouteLazyRoute: ProjectsRouteLazyRoute.addChildren({
+    ProjectsProjectIdRoute,
+  }),
   EventsLazyRoute,
   LoginLazyRoute,
   PlaybooksLazyRoute,
@@ -182,9 +185,7 @@ export const routeTree = rootRoute.addChildren({
   TestLazyRoute,
   WorkingHoursLazyRoute,
   ProfileProfileIdRoute,
-  ProjectsProjectIdRoute,
   ProfileIndexLazyRoute,
-  ProjectsIndexLazyRoute,
 })
 
 /* prettier-ignore-end */

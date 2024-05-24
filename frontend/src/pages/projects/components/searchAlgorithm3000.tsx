@@ -118,12 +118,12 @@ export const searchAlgorithm3000 = (
       }
 
       // Roles in project's open positions
+      // Includes: For example, 'Backend Developer' will return true for 'Backend'
       if (rolesContent.includes(value)) {
         projectsToShow = projectsToShow.filter((project) =>
           project.openPositions
             ? project.openPositions.some((openPosition) => {
                 if (openPosition.position.includes(value)) {
-                  console.log("true")
                   return true
                 }
               })
