@@ -1,5 +1,5 @@
 import { Prisma, ReservableType } from "@prisma/client"
-import client from "../../db/prisma"
+import client from "../../../db/prisma"
 
 const create = async (input: Prisma.ReservableCreateInput) => {
   return await client.reservable.create({ data: input })

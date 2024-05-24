@@ -10,11 +10,11 @@ import { peerAssessmentRouter } from "./modules/peerAssessment/peerAssessment.ro
 import { projectRouter } from "./modules/project/project.routes"
 import { projectWeekRouter } from "./modules/projectWeek/projectWeek.routes"
 import { projectWorkRouter } from "./modules/projectWeek/projectWork/projectWork.routes"
-import { reservableRouter } from "./modules/reservable/reservable.routes"
 import { selfAssessmentRouter } from "./modules/selfAssessment/selfAssessment.routes"
 import { skillRouter } from "./modules/skill/skill.routes"
 import { studyTrackRouter } from "./modules/studyTrack/studyTrack.routes"
 import { userRouter } from "./modules/users/user.routes"
+import { varausAppRouter } from "./modules/varausapp/varausapp.routes"
 
 dotenv.config()
 const app = express()
@@ -39,7 +39,7 @@ apiRouter.use("/skill", skillRouter)
 apiRouter.use("/study-track", studyTrackRouter)
 apiRouter.use("/course", courseRouter)
 
-apiRouter.use("/reservable", reservableRouter)
+apiRouter.use("/varausapp", varausAppRouter)
 
 apiRouter.use(projectWeekRouter)
 apiRouter.use(projectWorkRouter)

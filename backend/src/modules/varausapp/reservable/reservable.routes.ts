@@ -1,14 +1,11 @@
 import express from "express"
-import { authMiddleware } from "../../middleware/auth"
-import { permissionMiddleware } from "../../middleware/permission"
-import validator from "../../middleware/validator"
-import { reservationsRouter } from "./booking/booking.routes"
+import { authMiddleware } from "../../../middleware/auth"
+import { permissionMiddleware } from "../../../middleware/permission"
+import validator from "../../../middleware/validator"
 import { reservableController } from "./reservable.controller"
 import { reservableValidator } from "./reservable.validator"
 
 export const reservableRouter = express.Router()
-
-reservableRouter.use("/reservations", reservationsRouter)
 
 reservableRouter.get(
   "/",
