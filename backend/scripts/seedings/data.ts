@@ -9,7 +9,7 @@ import {
 import bcrypt from "bcrypt"
 import { randomInt } from "crypto"
 import { v4 as uuid } from "uuid"
-import languages from "../src/db/languages.json"
+import languages from "../../src/db/languages.json"
 
 export type LangCode = keyof typeof languages
 
