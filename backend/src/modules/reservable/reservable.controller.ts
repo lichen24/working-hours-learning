@@ -1,19 +1,14 @@
 import { Request, Response } from "express"
 import { StatusCodes } from "http-status-codes"
 import { z } from "zod"
-import { RequestError } from "../../utils/errors"
-import userService from "../users/user.service"
 import { reservableService } from "./reservable.service"
 import { reservableValidator } from "./reservable.validator"
 
 const createReservable = async (req: Request, res: Response) => {
-  const user = await userService.get({ id: req.user?.userId })
-
-  if (!user || user.privilege !== "STUDENT") {
-    throw new RequestError(StatusCodes.FORBIDDEN, "you are not authorized")
-  }
-
-  const computer = await reservableService.create(req.body)
+  const body = req.body as z.infer<
+    typeof reservableValidator.createReservableValidator
+  >["body"]
+  const computer = await reservableService.create(body)
   res.json(computer)
 }
 
@@ -23,12 +18,6 @@ const updateReservable = async (
   >,
   res: Response
 ) => {
-  const user = await userService.get({ id: req.user?.userId })
-
-  if (!user || user.privilege !== "STUDENT") {
-    throw new RequestError(StatusCodes.FORBIDDEN, "you are not authorized")
-  }
-
   const reservable = await reservableService.update(
     { id: req.params.reservableId },
     req.body
@@ -38,12 +27,6 @@ const updateReservable = async (
 }
 
 const deleteReservable = async (req: Request, res: Response) => {
-  const user = await userService.get({ id: req.user?.userId })
-
-  if (!user || user.privilege !== "STUDENT") {
-    throw new RequestError(StatusCodes.FORBIDDEN, "you are not authorized")
-  }
-
   await reservableService.remove(req.params.reservableId)
   res.sendStatus(StatusCodes.OK)
 }

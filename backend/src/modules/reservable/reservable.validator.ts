@@ -19,6 +19,18 @@ const getReservableValidator = z.object({
   }),
 })
 
+const createReservableValidator = z.object({
+  body: z.object({
+    location: z.string(),
+    type: z.enum([
+      ReservableType.Computer,
+      ReservableType.MeetingSpace,
+      ReservableType.Item,
+    ]),
+    isEnabled: z.boolean().optional(),
+  }),
+})
+
 const updateReservableValidator = z.object({
   params: z.object({
     reservableId: z.string().uuid(),
@@ -28,5 +40,6 @@ const updateReservableValidator = z.object({
 export const reservableValidator = {
   getAllReservableValidator,
   getReservableValidator,
+  createReservableValidator,
   updateReservableValidator,
 }
