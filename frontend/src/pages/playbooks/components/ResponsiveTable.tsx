@@ -34,7 +34,7 @@ const ResponsiveTable: React.FC<ResponsiveTableProps> = ({
   submitted,
 }) => {
   return (
-    <Box>
+    <Box mb={6}>
       <Heading size="md" color="firma.shade" p="20px">
         {heading}
       </Heading>
@@ -47,13 +47,29 @@ const ResponsiveTable: React.FC<ResponsiveTableProps> = ({
         <Table variant="simple" size="md">
           <Thead>
             <Tr>
-              <Th border="1px" borderColor="gray.300" backgroundColor="#E9ECEF">
+              <Th
+                border="1px"
+                borderColor="gray.300"
+                backgroundColor="#E9ECEF"
+                w="2vh"
+                textAlign="center"
+              >
                 Number
               </Th>
-              <Th border="1px" borderColor="gray.300" backgroundColor="#E9ECEF">
+              <Th
+                border="1px"
+                borderColor="gray.300"
+                backgroundColor="#E9ECEF"
+                w="100vh"
+              >
                 Description
               </Th>
-              <Th border="1px" borderColor="gray.300" backgroundColor="#E9ECEF">
+              <Th
+                border="1px"
+                borderColor="gray.300"
+                backgroundColor="#E9ECEF"
+                textAlign="center"
+              >
                 Agree
               </Th>
             </Tr>
@@ -72,6 +88,7 @@ const ResponsiveTable: React.FC<ResponsiveTableProps> = ({
                   border="1px"
                   borderColor="gray.300"
                   whiteSpace="normal"
+                  textAlign="center"
                   color={
                     submitted && !checkedRows[row.number]
                       ? "red.500"
@@ -91,8 +108,9 @@ const ResponsiveTable: React.FC<ResponsiveTableProps> = ({
                   }
                   dangerouslySetInnerHTML={{ __html: row.description }}
                 />
-                <Td border="1px" borderColor="gray.300">
+                <Td border="1px" borderColor="gray.300" textAlign="center">
                   <Checkbox
+                    // colorScheme="firma.main" Doesn't show Firma color, instead showing white???
                     isChecked={checkedRows[row.number]}
                     onChange={(e) =>
                       handleCheckboxChange(row.number, e.target.checked)
