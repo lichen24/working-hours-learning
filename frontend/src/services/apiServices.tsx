@@ -21,3 +21,16 @@ export const fetchProjectById = async (id: number) => {
   }
   return project
 }
+
+// /profiles/$profileId
+import { profileData } from "./dummyData/profiles"
+export const fetchProfile = async (id: string) => {
+  console.log("Fetching profile by ID...", id)
+  const profile = profileData.find((profile) => profile.id === Number(id))
+  console.log("Profile found:", profile)
+
+  if (profile === undefined) {
+    throw new Error("Profile not found")
+  }
+  return profile
+}

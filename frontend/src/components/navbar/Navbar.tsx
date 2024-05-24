@@ -32,6 +32,7 @@ import NavbarRoutes from "./NavbarRoutes"
 export default function Navbar() {
   // For dev purposes
   const user = {
+    id: 1,
     firstname: "Debug",
     lastname: "Joe",
   }
@@ -107,7 +108,10 @@ export default function Navbar() {
                   ></MenuGroup>
                 )}
 
-                <Link to={"/profile"}>
+                <Link
+                  to={"/profile/$profileId"}
+                  params={{ profileId: String(user.id) }}
+                >
                   <MenuItem>Profile</MenuItem>
                 </Link>
 
