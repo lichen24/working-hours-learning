@@ -7,8 +7,7 @@ import languages from "../src/db/languages.json"
 
 export type LangCode = keyof typeof languages
 
-/** Hash for "Password123" */
-const PASSWORD = bcrypt.hashSync("Password123", 10)
+const PASSWORD = bcrypt.hashSync("password", 10)
 
 export type CreateUserSeed = User
 export type CreateProjectSeed = Project & {
