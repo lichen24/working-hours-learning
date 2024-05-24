@@ -13,7 +13,7 @@ const createCourseValidator = z.object({
   }),
 })
 
-export const coursesValidator = {
+export const courseValidator = {
   getCourseValidator,
   createCourseValidator,
 }

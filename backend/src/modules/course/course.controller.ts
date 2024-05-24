@@ -1,11 +1,11 @@
 import { Request, Response } from "express"
 import { StatusCodes } from "http-status-codes"
 import { z } from "zod"
-import { coursesService } from "./courses.service"
-import { coursesValidator } from "./courses.validator"
+import { courseService } from "./course.service"
+import { courseValidator } from "./course.validator"
 
 const listCoursesRoute = async (req: Request, res: Response) => {
-  const courses = await coursesService.getAll()
+  const courses = await courseService.getAll()
   res.json(courses)
 }
 
@@ -14,23 +14,23 @@ const getCourseByIdRoute = async (
   res: Response
 ) => {
   const { courseId } = req.params as z.infer<
-    typeof coursesValidator.getCourseValidator
+    typeof courseValidator.getCourseValidator
   >["params"]
 
-  const course = await coursesService.getById({ id: courseId })
+  const course = await courseService.getById({ id: courseId })
   res.json(course)
 }
 
 const addCourseRoute = async (req: Request, res: Response) => {
   const body = req.body as z.infer<
-    typeof coursesValidator.createCourseValidator
+    typeof courseValidator.createCourseValidator
   >["body"]
 
-  await coursesService.addCourse(body)
+  await courseService.addCourse(body)
   res.sendStatus(StatusCodes.CREATED)
 }
 
-export const coursesController = {
+export const courseController = {
   listCoursesRoute,
   getCourseByIdRoute,
   addCourseRoute,
