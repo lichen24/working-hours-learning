@@ -16,10 +16,12 @@ export const JWT_PUBLIC_KEY = fs.readFileSync(
 
 export interface JWTPayload {
   userId: string
+  privilege: string
 }
 
 declare module "express" {
   interface Request {
     user?: JWTPayload
+    privilege?: JWTPayload
   }
 }

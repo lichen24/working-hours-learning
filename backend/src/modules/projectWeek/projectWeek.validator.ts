@@ -1,3 +1,4 @@
+import { ACCEPTED } from "http-status-codes"
 import { inspect } from "node:util"
 import { boolean, z } from "zod"
 
@@ -8,11 +9,12 @@ const userId = z.string()
 const projectId = z.string()
 const weekId = z.string()
 const sent = z.boolean()
+const accepted = z.boolean()
 
+// @param createProjectWeek is oviusly create the db entry needs user, course and project to exist
 export const createProjectWeek = z.object({
   body: z.object({
     isIntern,
-    adminsComment,
     courseId,
     userId,
     projectId,
@@ -20,12 +22,16 @@ export const createProjectWeek = z.object({
   }),
 })
 
+// @param updateProjectWeek is planned to be only used by admind to verify week and cancel sent for example
 export const updateProjectWeek = z.object({
   body: z.object({
     sent,
+    adminsComment,
+    accepted,
   }),
 })
 
+// sent sends the current week and all projectwork under it
 export const sentProjectWeek = z.object({
   body: z.object({
     sent,
@@ -37,16 +43,3 @@ export const projectWeekValidator = {
   updateProjectWeek,
   sentProjectWeek,
 }
-
-/*
-https://github.com/colinhacks/zod/issues/2461
-const ZodStringNumberOrNull = z
-  .string()
-  .transform((value) => (value === '' ? null : value))
-  .nullable()
-  .refine((value) => value === null || !isNaN(Number(value)), {
-    message: 'Invalid number',
-  })
-  .transform((value) => (value === null ? null : Number(value)));
-
-*/

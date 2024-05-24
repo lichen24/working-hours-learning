@@ -1,4 +1,4 @@
-// import { Roles } from "@prisma/client";
+import { Roles } from "@prisma/client"
 import { z } from "zod"
 
 const id = z.string()
@@ -11,8 +11,10 @@ const workDescription = z.string()
 const date = z.string()
 const startTime = z.string()
 const endTime = z.string()
-const sent = z.boolean()
-// const role = z.nativeEnum(Roles);
+const sent = z.boolean().default(false)
+const role = z.nativeEnum(Roles)
+const accepted = z.boolean()
+const adminsComment = z.string()
 
 //Date must be in format 0000-00-00T00:00:00.000Z
 export const createProjectWork = z.object({
@@ -27,17 +29,32 @@ export const createProjectWork = z.object({
     date, //DB WILL CREATE THIS IF MISSING
     startTime, //DB WILL CREATE THIS IF MISSING
     endTime, //DB WILL CREATE THIS IF MISSING
-    // role,
+    role,
   }),
 })
 
-export const sentProjectWork = z.object({
+export const updateProjectWork = z.object({
   body: z.object({
     sent,
+    startTime,
+    endTime,
+    role,
+    date,
+    workDescription,
+    remoteWork,
+  }),
+})
+
+export const verifyProjectWork = z.object({
+  body: z.object({
+    sent,
+    accepted,
+    adminsComment,
   }),
 })
 
 export const ProjectWorkValidator = {
   createProjectWork,
-  sentProjectWork,
+  updateProjectWork,
+  verifyProjectWork,
 }

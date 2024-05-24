@@ -46,8 +46,10 @@ apiRouter.use("/reservable", reservableRouter)
 
 apiRouter.use("/peer-assessments", peerAssessmentRouter)
 apiRouter.use("/self-assessments", selfAssessmentRouter)
-//
 
+apiRouter.use(errorHandler)
+
+//
 app.use("/api/v1", apiRouter)
 app.use(errorHandler)
 

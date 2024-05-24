@@ -1,4 +1,4 @@
-import bcrypt from "bcrypt"
+import * as bcrypt from "bcrypt"
 import { StatusCodes } from "http-status-codes"
 import jwt from "jsonwebtoken"
 import { RequestError } from "../../utils/errors"
@@ -12,6 +12,7 @@ import userService from "../users/user.service"
 
 interface JWTPayload {
   userId: string
+  privilege: string
 }
 
 const login = async (email: string, password: string) => {
@@ -31,7 +32,11 @@ const login = async (email: string, password: string) => {
     throw new RequestError(StatusCodes.UNAUTHORIZED, "Invalid credentials")
   }
 
-  const token = createAccessToken({ userId: user.id })
+  const token = createAccessToken({
+    userId: user.id,
+    privilege: user.privilege,
+  })
+
   return token
 }
 

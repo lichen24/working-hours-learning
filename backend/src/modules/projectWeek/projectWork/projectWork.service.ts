@@ -5,6 +5,8 @@ import {
 } from "./projectWork.validator"
 import { z } from "zod"
 import { Prisma } from "@prisma/client"
+import { RequestError } from "../../../utils/errors"
+import { StatusCodes } from "http-status-codes"
 
 //Service for creating projectwork
 const create = async (input: z.infer<typeof createProjectWork>["body"]) => {
@@ -15,14 +17,32 @@ const create = async (input: z.infer<typeof createProjectWork>["body"]) => {
   })
 }
 
-const sent = async (
+const update = async (
   weekId: string,
-  data: z.infer<typeof ProjectWorkValidator.sentProjectWork>["body"]
+  data: z.infer<typeof ProjectWorkValidator.updateProjectWork>["body"]
 ) => {
-  return await client.projectWork.updateMany({
+  const workUpdate = await client.projectWork.updateMany({
     where: { weekId: weekId },
     data,
   })
+  if (!workUpdate) {
+    throw new RequestError(StatusCodes.NOT_FOUND, "works not found")
+  }
+  return workUpdate
+}
+
+const verify = async (
+  unique: Prisma.ProjectWorkWhereUniqueInput["id"],
+  data: z.infer<typeof ProjectWorkValidator.verifyProjectWork>["body"]
+) => {
+  const workUpdate = await client.projectWork.update({
+    where: { id: unique },
+    data,
+  })
+  if (!workUpdate) {
+    throw new RequestError(StatusCodes.NOT_FOUND, "work not found")
+  }
+  return workUpdate
 }
 
 //Service for getting existing projectWork
@@ -40,8 +60,9 @@ const getall = async (weekId: string) => {
 const projectWorkService = {
   create,
   get,
-  sent,
+  update,
   getall,
+  verify,
 }
 
 export default projectWorkService

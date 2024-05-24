@@ -32,7 +32,6 @@ const createUserValidation = z.object({
     firstName,
     lastName,
     email,
-    enrollmentYear: enrollmentYearValidator,
     password,
   }),
 })
