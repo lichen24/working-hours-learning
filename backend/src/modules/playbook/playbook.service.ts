@@ -3,32 +3,47 @@ import client from "../../db/prisma"
 import { RequestError } from "../../utils/errors"
 import { createPlaybook, getSemesterFromMonth } from "./playbook.validator"
 import { z } from "zod"
-
+import { Request, Response } from "express"
 //Used for creating the playbook entry
-const create = async (input: z.infer<typeof createPlaybook>["body"]) => {
+const create = async (
+  input: z.infer<typeof createPlaybook>["body"],
+  userId: string
+) => {
   const existingPlaybook = await client.playBookEntry.findMany({
-    where: { studentId: input.studentId },
+    where: { studentId: userId },
   })
+
+  const course = await client.course.findUnique({
+    where: { id: input.courseId },
+  })
+
+  if (!course) {
+    throw new RequestError(StatusCodes.NOT_FOUND, "Course doesn't exist!")
+  }
+
+  if (existingPlaybook.length > 0) {
+    throw new RequestError(
+      StatusCodes.CONFLICT,
+      "This student has already returned playbook!"
+    )
+  }
+
+  const isIntern = course.name.toLowerCase() === "internship"
 
   const currentMonth = new Date().getMonth() + 1
 
   const semester = getSemesterFromMonth(currentMonth)
   const dataWithSemester = {
     ...input,
+    studentId: userId,
     semester,
+    isIntern,
   }
 
   if (!dataWithSemester.accepted) {
     throw new RequestError(
       StatusCodes.BAD_REQUEST,
       "Playbook hasn't been filled!(Accepted)"
-    )
-  }
-
-  if (existingPlaybook) {
-    throw new RequestError(
-      StatusCodes.CONFLICT,
-      "This student has already returned playbook!"
     )
   }
 
@@ -77,11 +92,20 @@ const deleteById = async (id: string) => {
   })
 }
 
+const fetchUserId = async (req: Request, res: Response) => {
+  const userId = req.user!.userId
+  if (!userId) {
+    throw new RequestError(StatusCodes.NOT_FOUND, "UserID not found!")
+  }
+  return userId
+}
+
 const playbookService = {
   create,
   getAll,
   getById,
   deleteById,
+  fetchUserId,
 }
 
 export default playbookService
