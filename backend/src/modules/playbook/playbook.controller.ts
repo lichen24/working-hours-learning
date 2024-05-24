@@ -24,7 +24,7 @@ const listOnePlaybookById = async (req: Request, res: Response) => {
   const { id } = req.params
   const playbookEntry = await playbookService.getById(id)
 
-  res.sendStatus(StatusCodes.OK).json(playbookEntry)
+  res.status(StatusCodes.OK).json(playbookEntry)
 }
 
 const deletePlaybookById = async (req: Request, res: Response) => {
