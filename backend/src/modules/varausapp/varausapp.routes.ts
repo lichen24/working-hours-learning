@@ -4,4 +4,4 @@ import { reservableRouter } from "./reservable/reservable.routes"
 
 export const varausAppRouter = express.Router()
 varausAppRouter.use("/booking", bookingRouter)
-varausAppRouter.use("/resevable", reservableRouter)
+varausAppRouter.use("/reservable", reservableRouter)
