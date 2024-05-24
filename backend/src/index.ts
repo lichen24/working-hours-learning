@@ -5,6 +5,7 @@ import express from "express"
 import errorHandler from "./middleware/errorHandler"
 import { applicationRouter } from "./modules/application/application.routes"
 import { authRouter } from "./modules/authentication/auth.routes"
+import { courseRouter } from "./modules/course/course.routes"
 import { peerAssessmentRouter } from "./modules/peerAssessment/peerAssessment.routes"
 import { projectRouter } from "./modules/project/project.routes"
 import { projectWeekRouter } from "./modules/projectWeek/projectWeek.routes"
@@ -36,6 +37,7 @@ apiRouter.use("/project", projectRouter)
 apiRouter.use("/application", applicationRouter)
 apiRouter.use("/skill", skillRouter)
 apiRouter.use("/study-track", studyTrackRouter)
+apiRouter.use("/course", courseRouter)
 
 apiRouter.use("/reservable", reservableRouter)
 

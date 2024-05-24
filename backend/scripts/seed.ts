@@ -1,69 +1,108 @@
-import { Prisma, PrismaClient } from "@prisma/client"
-import { faker } from "@faker-js/faker"
-import bcrypt from "bcrypt"
-const prisma = new PrismaClient()
+import client from "../src/db/prisma"
+import {
+  generateFakeStudents,
+  hardcodedCompetenceTracks,
+  hardcodedProjects,
+  hardcodedRoles,
+  hardcodedSampleUsers,
+  hardcodedSkills,
+  hardcodedStudyTracks,
+} from "./data"
 
 async function main() {
-  await resetDatabase()
+  for (const studyTrack of hardcodedStudyTracks) {
+    try {
+      await client.studyTrack.create({
+        data: studyTrack,
+      })
+      console.log(`Created study track with name "${studyTrack.name}"`)
+    } catch (err) {
+      console.error(
+        `Failed to create study track with name "${studyTrack.name}"`
+      )
+    }
+  }
 
-  await createUsers()
-}
+  for (const competenceTrack of hardcodedCompetenceTracks) {
+    try {
+      await client.competenceTrack.create({
+        data: competenceTrack,
+      })
+      console.log(
+        `Created comptetence track with name "${competenceTrack.name}"`
+      )
+    } catch (err) {
+      console.error(
+        `Failed to create comptetence track with name "${competenceTrack.name}"`
+      )
+    }
+  }
 
-async function resetDatabase() {
-  await prisma.user.deleteMany()
-}
+  for (const skill of hardcodedSkills) {
+    try {
+      await client.skill.create({
+        data: skill,
+      })
+      console.log(`Created skill with name "${skill.name}"`)
+    } catch (err) {
+      console.error(`Failed to create skill with name "${skill.name}"`)
+    }
+  }
 
-async function createUsers() {
-  const simplePassword = await bcrypt.hash("password", 10)
+  for (const role of hardcodedRoles) {
+    try {
+      await client.role.create({
+        data: role,
+      })
+      console.log(`Created role with name "${role.name}"`)
+    } catch (err) {
+      console.error(`Failed to create role with name "${role.name}"`)
+    }
+  }
 
-  const users = Array.from({ length: 10 }).map(
-    () =>
-      ({
-        firstName: faker.person.firstName(),
-        lastName: faker.person.lastName(),
-        bio: faker.lorem.sentence(),
-        email: faker.internet.email(),
-        password: simplePassword,
-        isEmailConfirmed: true,
-        privilege: "STUDENT",
-      }) as Prisma.UserCreateManyInput
-  )
+  const fakeUsers = generateFakeStudents(40)
+  for (const user of [...hardcodedSampleUsers, ...fakeUsers]) {
+    const randomStudyTrack = randomItem(hardcodedStudyTracks)
+    const randomCompetenceTrack = randomItem(hardcodedCompetenceTracks)
 
-  users.push({
-    firstName: "John",
-    lastName: "Doe",
-    bio: faker.lorem.sentence(),
-    email: "student@edu.turkuamk.fi",
-    password: simplePassword,
-    isEmailConfirmed: true,
-    privilege: "STUDENT",
-  })
+    try {
+      await client.user.create({
+        data: {
+          ...user,
+          studentProfile: {
+            create: {
+              competenceTrackId: randomCompetenceTrack.id,
+              studyTrackId: randomStudyTrack.id,
+              enrollmentYear: 2023,
+            },
+          },
+        },
+      })
+      console.log(`Created user with email "${user.email}"`)
+    } catch (err) {
+      console.error(`Failed to create user with email "${user.email}"`)
+    }
+  }
 
-  users.push({
-    firstName: "Jane",
-    lastName: "Smith",
-    bio: faker.lorem.sentence(),
-    email: "admin@turkuamk.fi",
-    password: simplePassword,
-    isEmailConfirmed: true,
-    privilege: "ADMIN",
-  })
-
-  users.push({
-    firstName: "Joe",
-    lastName: "Bloggs",
-    email: "staff@turkuamk.fi",
-    bio: faker.lorem.sentence(),
-    password: simplePassword,
-    isEmailConfirmed: true,
-    privilege: "STAFF",
-  })
-
-  await prisma.user.createMany({
-    data: users,
-  })
-
-  console.log("Seed data created successfully!")
+  for (const project of [...hardcodedProjects]) {
+    const { languages, ...data } = project
+    try {
+      await client.project.create({
+        data: {
+          ...data,
+          languages: {
+            createMany: {
+              data: languages,
+            },
+          },
+        },
+      })
+      console.log(`Created project with name "${project.name}"`)
+    } catch (err) {
+      console.log(err)
+      console.error(`Failed to create project with name "${project.name}"`)
+    }
+  }
 }
 
 main()
@@ -72,5 +111,9 @@ main()
     process.exit(1)
   })
   .finally(async () => {
-    await prisma.$disconnect()
+    await client.$disconnect()
   })
+
+function randomItem<T>(items: T[]) {
+  return items[Math.floor(Math.random() * items.length)]
+}
