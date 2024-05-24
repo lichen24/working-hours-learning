@@ -21,8 +21,8 @@ import { Route as ProfileProfileIdImport } from './routes/profile/$profileId'
 const WorkingHoursLazyImport = createFileRoute('/workingHours')()
 const TestLazyImport = createFileRoute('/test')()
 const StaffLazyImport = createFileRoute('/staff')()
-const ProfileLazyImport = createFileRoute('/profile')()
 const PlaybooksLazyImport = createFileRoute('/playbooks')()
+const LoginLazyImport = createFileRoute('/login')()
 const EventsLazyImport = createFileRoute('/events')()
 const IndexLazyImport = createFileRoute('/')()
 const ProjectsIndexLazyImport = createFileRoute('/projects/')()
@@ -45,15 +45,15 @@ const StaffLazyRoute = StaffLazyImport.update({
   getParentRoute: () => rootRoute,
 } as any).lazy(() => import('./routes/staff.lazy').then((d) => d.Route))
 
-const ProfileLazyRoute = ProfileLazyImport.update({
-  path: '/profile',
-  getParentRoute: () => rootRoute,
-} as any).lazy(() => import('./routes/profile.lazy').then((d) => d.Route))
-
 const PlaybooksLazyRoute = PlaybooksLazyImport.update({
   path: '/playbooks',
   getParentRoute: () => rootRoute,
 } as any).lazy(() => import('./routes/playbooks.lazy').then((d) => d.Route))
+
+const LoginLazyRoute = LoginLazyImport.update({
+  path: '/login',
+  getParentRoute: () => rootRoute,
+} as any).lazy(() => import('./routes/login.lazy').then((d) => d.Route))
 
 const EventsLazyRoute = EventsLazyImport.update({
   path: '/events',
@@ -73,8 +73,8 @@ const ProjectsIndexLazyRoute = ProjectsIndexLazyImport.update({
 )
 
 const ProfileIndexLazyRoute = ProfileIndexLazyImport.update({
-  path: '/',
-  getParentRoute: () => ProfileLazyRoute,
+  path: '/profile/',
+  getParentRoute: () => rootRoute,
 } as any).lazy(() => import('./routes/profile/index.lazy').then((d) => d.Route))
 
 const ProjectsProjectIdRoute = ProjectsProjectIdImport.update({
@@ -83,8 +83,8 @@ const ProjectsProjectIdRoute = ProjectsProjectIdImport.update({
 } as any)
 
 const ProfileProfileIdRoute = ProfileProfileIdImport.update({
-  path: '/$profileId',
-  getParentRoute: () => ProfileLazyRoute,
+  path: '/profile/$profileId',
+  getParentRoute: () => rootRoute,
 } as any)
 
 // Populate the FileRoutesByPath interface
@@ -105,18 +105,18 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof EventsLazyImport
       parentRoute: typeof rootRoute
     }
+    '/login': {
+      id: '/login'
+      path: '/login'
+      fullPath: '/login'
+      preLoaderRoute: typeof LoginLazyImport
+      parentRoute: typeof rootRoute
+    }
     '/playbooks': {
       id: '/playbooks'
       path: '/playbooks'
       fullPath: '/playbooks'
       preLoaderRoute: typeof PlaybooksLazyImport
-      parentRoute: typeof rootRoute
-    }
-    '/profile': {
-      id: '/profile'
-      path: '/profile'
-      fullPath: '/profile'
-      preLoaderRoute: typeof ProfileLazyImport
       parentRoute: typeof rootRoute
     }
     '/staff': {
@@ -142,10 +142,10 @@ declare module '@tanstack/react-router' {
     }
     '/profile/$profileId': {
       id: '/profile/$profileId'
-      path: '/$profileId'
+      path: '/profile/$profileId'
       fullPath: '/profile/$profileId'
       preLoaderRoute: typeof ProfileProfileIdImport
-      parentRoute: typeof ProfileLazyImport
+      parentRoute: typeof rootRoute
     }
     '/projects/$projectId': {
       id: '/projects/$projectId'
@@ -156,10 +156,10 @@ declare module '@tanstack/react-router' {
     }
     '/profile/': {
       id: '/profile/'
-      path: '/'
-      fullPath: '/profile/'
+      path: '/profile'
+      fullPath: '/profile'
       preLoaderRoute: typeof ProfileIndexLazyImport
-      parentRoute: typeof ProfileLazyImport
+      parentRoute: typeof rootRoute
     }
     '/projects/': {
       id: '/projects/'
@@ -176,15 +176,14 @@ declare module '@tanstack/react-router' {
 export const routeTree = rootRoute.addChildren({
   IndexLazyRoute,
   EventsLazyRoute,
+  LoginLazyRoute,
   PlaybooksLazyRoute,
-  ProfileLazyRoute: ProfileLazyRoute.addChildren({
-    ProfileProfileIdRoute,
-    ProfileIndexLazyRoute,
-  }),
   StaffLazyRoute,
   TestLazyRoute,
   WorkingHoursLazyRoute,
+  ProfileProfileIdRoute,
   ProjectsProjectIdRoute,
+  ProfileIndexLazyRoute,
   ProjectsIndexLazyRoute,
 })
 

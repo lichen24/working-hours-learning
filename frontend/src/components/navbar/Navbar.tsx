@@ -29,10 +29,7 @@ import {
 import { Link } from "@tanstack/react-router"
 import NavbarRoutes from "./NavbarRoutes"
 
-// TODO: Translate from JS to TS
-// This navbar should be done better later on
-
-const Navbar = () => {
+export default function Navbar() {
   // For dev purposes
   const user = {
     firstname: "Debug",
@@ -174,5 +171,3 @@ const Navbar = () => {
     </>
   )
 }
-
-export default Navbar

@@ -66,7 +66,7 @@ export const Tag: React.FC<TagProps> = ({ text, gategory }) => {
       my={"5px"}
       fontSize={"14px"}
       fontWeight={500}
-      lineHeight={"20px"}
+      lineHeight={"22px"}
       flexShrink={0}
       w={"fit-content"}
       whiteSpace="nowrap"

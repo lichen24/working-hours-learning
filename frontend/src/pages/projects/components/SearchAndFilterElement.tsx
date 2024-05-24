@@ -150,7 +150,7 @@ export const SearchAndFilterElement: React.FC<SearchAndFilterElementProps> = ({
             <VerticalDivider />
 
             <ProjectType />
-            <Hide breakpoint="(max-width: 1180px)">
+            <Hide breakpoint="(max-width: 950px)">
               <VerticalDivider />
             </Hide>
           </Flex>

@@ -1,12 +1,10 @@
 import { Heading } from "@chakra-ui/react"
 import PageContainer from "../../components/PageContainer"
 
-function Profile() {
+export default function Profile() {
   return (
     <PageContainer>
-      <Heading>Profile</Heading>
+      <Heading>My Profile</Heading>
     </PageContainer>
   )
 }
-
-export default Profile
