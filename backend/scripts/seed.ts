@@ -10,25 +10,6 @@ import {
 } from "./data"
 
 async function main() {
-  for (const project of [...hardcodedProjects]) {
-    const { languages, ...data } = project
-    try {
-      await client.project.create({
-        data: {
-          ...data,
-          languages: {
-            createMany: {
-              data: languages,
-            },
-          },
-        },
-      })
-      console.log(`Created project with name "${project.name}"`)
-    } catch (err) {
-      console.error(`Failed to create project with name "${project.name}"`)
-    }
-  }
-
   for (const studyTrack of hardcodedStudyTracks) {
     try {
       await client.studyTrack.create({
@@ -100,6 +81,26 @@ async function main() {
       console.log(`Created user with email "${user.email}"`)
     } catch (err) {
       console.error(`Failed to create user with email "${user.email}"`)
+    }
+  }
+
+  for (const project of [...hardcodedProjects]) {
+    const { languages, ...data } = project
+    try {
+      await client.project.create({
+        data: {
+          ...data,
+          languages: {
+            createMany: {
+              data: languages,
+            },
+          },
+        },
+      })
+      console.log(`Created project with name "${project.name}"`)
+    } catch (err) {
+      console.log(err)
+      console.error(`Failed to create project with name "${project.name}"`)
     }
   }
 }

@@ -1,5 +1,11 @@
 import { faker } from "@faker-js/faker"
-import { Project, ProjectScope, User } from "@prisma/client"
+import {
+  Privilege,
+  Project,
+  ProjectScope,
+  ProjectStatus,
+  User,
+} from "@prisma/client"
 import bcrypt from "bcrypt"
 import { randomInt } from "crypto"
 import { v4 as uuid } from "uuid"
@@ -17,13 +23,25 @@ export type CreateProjectSeed = Project & {
 export const hardcodedSampleUsers: CreateUserSeed[] = [
   {
     id: uuid(),
-    firstName: "John",
-    lastName: "Doe",
+    firstName: "Joe",
+    lastName: "STUDENT",
     bio: faker.lorem.paragraph(),
     isEmailConfirmed: false,
     email: "student@edu.turkuamk.fi",
     password: PASSWORD,
-    privilege: "STUDENT",
+    privilege: Privilege.STUDENT,
+    lastLogin: new Date(),
+    profileIconId: null,
+  },
+  {
+    id: uuid(),
+    bio: faker.lorem.paragraph(),
+    firstName: "Smith",
+    lastName: "PM",
+    isEmailConfirmed: false,
+    email: "pm@edu.turkuamk.fi",
+    password: PASSWORD,
+    privilege: Privilege.PM,
     lastLogin: new Date(),
     profileIconId: null,
   },
@@ -31,23 +49,47 @@ export const hardcodedSampleUsers: CreateUserSeed[] = [
     id: uuid(),
     bio: faker.lorem.paragraph(),
     firstName: "Jane",
-    lastName: "Smith",
+    lastName: "QA",
     isEmailConfirmed: false,
-    email: "admin@turkuamk.fi",
+    email: "qa@edu.turkuamk.fi",
     password: PASSWORD,
-    privilege: "ADMIN",
+    privilege: Privilege.QA,
     lastLogin: new Date(),
     profileIconId: null,
   },
   {
     id: uuid(),
     bio: faker.lorem.paragraph(),
-    firstName: "Joe",
-    lastName: "Bloggs",
-    email: "staff@turkuamk.fi",
+    firstName: "Michell",
+    lastName: "SOME",
+    isEmailConfirmed: false,
+    email: "some@edu.turkuamk.fi",
+    password: PASSWORD,
+    privilege: Privilege.SOME,
+    lastLogin: new Date(),
+    profileIconId: null,
+  },
+  {
+    id: uuid(),
+    bio: faker.lorem.paragraph(),
+    firstName: "Candy",
+    lastName: "ADMIN",
+    isEmailConfirmed: false,
+    email: "admin@turkuamk.fi",
+    password: PASSWORD,
+    privilege: Privilege.ADMIN,
+    lastLogin: new Date(),
+    profileIconId: null,
+  },
+  {
+    id: uuid(),
+    bio: faker.lorem.paragraph(),
+    firstName: "Bill",
+    lastName: "SUPER ADMIN",
+    email: "superadmin@turkuamk.fi",
     isEmailConfirmed: false,
     password: PASSWORD,
-    privilege: "STAFF",
+    privilege: Privilege.SUPER_ADMIN,
     lastLogin: new Date(),
     profileIconId: null,
   },
@@ -60,8 +102,8 @@ export const hardcodedProjects: CreateProjectSeed[] = [
     description: faker.lorem.paragraph(),
     scope: ProjectScope.INTERNAL,
     projectManagerId: null,
-    projectOwnerId: hardcodedSampleUsers[2].id,
-    status: "OPEN",
+    projectOwnerId: hardcodedSampleUsers[4].id,
+    status: ProjectStatus.OPEN,
     startDate: new Date("2023-11-21"),
     endDate: new Date("2023-11-21"),
     logoId: null,
@@ -91,17 +133,17 @@ export const hardcodedCompetenceTracks = [
 ]
 
 export const hardcodedRoles = [
-  { id: uuid(), name: "Developer", color: "1f437d" },
-  { id: uuid(), name: "UI Designer", color: "451f7d" },
-  { id: uuid(), name: "UX Designer", color: "7d1f46" },
+  { id: uuid(), name: "Developer" },
+  { id: uuid(), name: "UI Designer" },
+  { id: uuid(), name: "UX Designer" },
 ]
 
 export const hardcodedSkills = [
-  { id: uuid(), name: "React.js", color: "1f437d" },
-  { id: uuid(), name: "Node.js", color: "451f7d" },
-  { id: uuid(), name: "Java", color: "7d1f46" },
-  { id: uuid(), name: "JavaScript", color: "301f7d" },
-  { id: uuid(), name: "Typescript", color: "1f5c7d" },
+  { id: uuid(), name: "React.js" },
+  { id: uuid(), name: "Node.js" },
+  { id: uuid(), name: "Java" },
+  { id: uuid(), name: "JavaScript" },
+  { id: uuid(), name: "Typescript" },
 ]
 
 export function generateFakeStudents(amount: number): CreateUserSeed[] {
