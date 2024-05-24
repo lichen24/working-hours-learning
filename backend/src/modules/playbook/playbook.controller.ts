@@ -5,64 +5,32 @@ import { createPlaybook } from "./playbook.validator"
 import { StatusCodes } from "http-status-codes"
 
 //Function to create new playbook entry
-const createNewPlaybookEntry = async (
-  req: Request,
-  res: Response,
-  next: NextFunction
-) => {
-  try {
-    const body = req.body as z.infer<typeof createPlaybook>["body"]
+const createNewPlaybookEntry = async (req: Request, res: Response) => {
+  const body = req.body as z.infer<typeof createPlaybook>["body"]
 
-    //Creating the playbook according to the data given
-    await playbookService.create(body)
-    res.sendStatus(StatusCodes.CREATED)
-  } catch (error) {
-    next(error)
-  }
+  //Creating the playbook according to the data given
+  await playbookService.create(body)
+  res.sendStatus(StatusCodes.CREATED)
 }
 
 //Function to list all playbooks
-const listPlaybooks = async (
-  req: Request,
-  res: Response,
-  next: NextFunction
-) => {
-  try {
-    const data = await playbookService.getAll()
-    res.status(StatusCodes.OK).json(data)
-  } catch (error) {
-    next(error)
-  }
+const listPlaybooks = async (req: Request, res: Response) => {
+  const data = await playbookService.getAll()
+  res.status(StatusCodes.OK).json(data)
 }
 
 //Function to list a playbook by it's ID
-const listOnePlaybookById = async (
-  req: Request,
-  res: Response,
-  next: NextFunction
-) => {
-  try {
-    const { id } = req.params
-    const playbookEntry = await playbookService.getById(id)
+const listOnePlaybookById = async (req: Request, res: Response) => {
+  const { id } = req.params
+  const playbookEntry = await playbookService.getById(id)
 
-    res.sendStatus(StatusCodes.OK).json(playbookEntry)
-  } catch (error) {
-    next(error)
-  }
+  res.sendStatus(StatusCodes.OK).json(playbookEntry)
 }
 
-const deletePlaybookById = async (
-  req: Request,
-  res: Response,
-  next: NextFunction
-) => {
-  try{
-    const { id } = req.params
-    await playbookService.deleteById(id)
-    res.sendStatus(StatusCodes.OK);
-  } catch (error) {
-    next(error)
-  }
+const deletePlaybookById = async (req: Request, res: Response) => {
+  const { id } = req.params
+  await playbookService.deleteById(id)
+  res.sendStatus(StatusCodes.OK)
 }
 
 export const playbookController = {
