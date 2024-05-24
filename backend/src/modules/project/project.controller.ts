@@ -16,7 +16,8 @@ const getAllProjects = async (req: Request, res: Response) => {
   const { status } = req.query as z.infer<
     typeof projectValidator.getAllProjectsValidator
   >["query"]
-  return await projectService.getAllProjects(status)
+  const projects = await projectService.getAllProjects(status)
+  res.json(projects)
 }
 
 // Get project by ID
@@ -24,7 +25,10 @@ const getProjectById = async (
   req: Request<{ projectId: string }>,
   res: Response
 ) => {
-  return await projectService.getProjectById({ id: req.params.projectId })
+  const project = await projectService.getProjectById({
+    id: req.params.projectId,
+  })
+  res.json(project)
 }
 
 // Create a new project
