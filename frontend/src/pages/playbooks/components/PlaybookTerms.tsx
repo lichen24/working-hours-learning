@@ -1,6 +1,6 @@
 import React, { useState } from "react"
 import { Box, Center, Button, Container, useToast } from "@chakra-ui/react"
-import ResponsiveTable from "./Table"
+import ResponsiveTable from "./ResponsiveTable"
 import {
   firmaPractices,
   hourTracking,

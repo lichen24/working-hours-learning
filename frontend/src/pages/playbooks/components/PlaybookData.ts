@@ -153,7 +153,7 @@ export const learningGoals = {
 }
 
 export const workPlacement = {
-  heading: "4. WORK PLACEMENT AT THE FIRMA (FOR INTERNS ONLY)",
+  heading: "4. WORK PLACEMENT AT THE FIRMA",
   rows: [
     {
       number: "4.1",
@@ -211,8 +211,7 @@ export const finalSection = (status: string) => ({
   rows: [
     {
       number: status === "intern" ? "5.1" : "4.1",
-      description:
-        "I know I need to check every single box in this document (except for part 4 IF it's not applicable to me)",
+      description: "I know I need to check every single box in this document",
       agree: false,
     },
     {
