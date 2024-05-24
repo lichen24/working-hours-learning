@@ -1,6 +1,6 @@
 # Courses Module
 
-`/api/v1/courses`
+`/api/v1/course`
 
 ## List Courses
 
