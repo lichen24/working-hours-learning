@@ -321,7 +321,7 @@ const PlaybookTerms: React.FC<PlaybookTermsProps> = ({ status }) => {
           submitted={submitted}
         />
         <Center mt={4}>
-          <Button colorScheme="firma.main" onClick={handleSubmit}>
+          <Button colorScheme="firma.main" onClick={handleSubmit} m="50px">
             Submit
           </Button>
         </Center>
