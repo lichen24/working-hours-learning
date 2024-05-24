@@ -22,12 +22,21 @@ interface TableRow {
 interface ResponsiveTableProps {
   heading: string
   rows: TableRow[]
+  checkedRows: { [key: string]: boolean }
+  handleCheckboxChange: (number: string, checked: boolean) => void
+  submitted: boolean
 }
 
-const ResponsiveTable: React.FC<ResponsiveTableProps> = ({ heading, rows }) => {
+const ResponsiveTable: React.FC<ResponsiveTableProps> = ({
+  heading,
+  rows,
+  checkedRows,
+  handleCheckboxChange,
+  submitted,
+}) => {
   return (
     <PageContainer>
-      <Box>
+      <Box mb={4}>
         <Heading size="md" color="firma.shade" p="20px">
           {heading}
         </Heading>
@@ -36,8 +45,9 @@ const ResponsiveTable: React.FC<ResponsiveTableProps> = ({ heading, rows }) => {
           border="1px"
           borderColor="gray.300"
           mb={0}
+          width="100%"
         >
-          <Table colorScheme="gray">
+          <Table variant="simple" size="md">
             <Thead>
               <Tr>
                 <Th
@@ -65,19 +75,44 @@ const ResponsiveTable: React.FC<ResponsiveTableProps> = ({ heading, rows }) => {
             </Thead>
             <Tbody>
               {rows.map((row, index) => (
-                <Tr key={index}>
-                  <Td border="1px" borderColor="gray.300" whiteSpace="normal">
+                <Tr
+                  key={index}
+                  bg={
+                    submitted && !checkedRows[row.number]
+                      ? "red.50"
+                      : "transparent"
+                  }
+                >
+                  <Td
+                    border="1px"
+                    borderColor="gray.300"
+                    whiteSpace="normal"
+                    color={
+                      submitted && !checkedRows[row.number]
+                        ? "red.500"
+                        : "inherit"
+                    }
+                  >
                     {row.number}
                   </Td>
                   <Td
                     border="1px"
                     borderColor="gray.300"
                     whiteSpace="normal"
+                    color={
+                      submitted && !checkedRows[row.number]
+                        ? "red.500"
+                        : "inherit"
+                    }
                     dangerouslySetInnerHTML={{ __html: row.description }}
                   />
-
                   <Td border="1px" borderColor="gray.300">
-                    <Checkbox defaultChecked={row.agree} />
+                    <Checkbox
+                      isChecked={checkedRows[row.number]}
+                      onChange={(e) =>
+                        handleCheckboxChange(row.number, e.target.checked)
+                      }
+                    />
                   </Td>
                 </Tr>
               ))}

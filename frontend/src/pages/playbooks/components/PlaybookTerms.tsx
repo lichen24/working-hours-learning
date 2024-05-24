@@ -1,5 +1,5 @@
-import React from "react"
-import { Box, Center, Button, Container } from "@chakra-ui/react"
+import React, { useState } from "react"
+import { Box, Center, Button, Container, useToast } from "@chakra-ui/react"
 import ResponsiveTable from "./Table"
 
 interface PlaybookTermsProps {
@@ -7,6 +7,47 @@ interface PlaybookTermsProps {
 }
 
 const PlaybookTerms: React.FC<PlaybookTermsProps> = ({ status }) => {
+  const [checkedRows, setCheckedRows] = useState<{ [key: string]: boolean }>({})
+  const [submitted, setSubmitted] = useState(false)
+  const toast = useToast()
+
+  const handleCheckboxChange = (number: string, checked: boolean) => {
+    setCheckedRows((prev) => ({
+      ...prev,
+      [number]: checked,
+    }))
+  }
+
+  const handleSubmit = () => {
+    const allRows = [
+      ...firmaPractices.rows,
+      ...hourTracking.rows,
+      ...learningGoals.rows,
+      ...(status === "intern" ? workPlacement.rows : []),
+      ...finalSection.rows,
+    ]
+    const allChecked = allRows.every((row) => checkedRows[row.number])
+
+    if (!allChecked) {
+      setSubmitted(true)
+      toast({
+        title: "Error",
+        description: "Please check all boxes before submitting.",
+        status: "error",
+        duration: 3000,
+        isClosable: true,
+      })
+    } else {
+      toast({
+        title: "Success",
+        description: "Form submitted successfully.",
+        status: "success",
+        duration: 3000,
+        isClosable: true,
+      })
+    }
+  }
+
   const firmaPractices = {
     heading: "1. FIRMA PRACTICES",
     rows: [
@@ -241,31 +282,48 @@ const PlaybookTerms: React.FC<PlaybookTermsProps> = ({ status }) => {
 
   return (
     <Box>
-      <Container maxW="container.lg" p={[4, 6, 8]}>
+      <Container maxW="container.2xl">
         <ResponsiveTable
           heading={firmaPractices.heading}
           rows={firmaPractices.rows}
+          checkedRows={checkedRows}
+          handleCheckboxChange={handleCheckboxChange}
+          submitted={submitted}
         />
         <ResponsiveTable
           heading={hourTracking.heading}
           rows={hourTracking.rows}
+          checkedRows={checkedRows}
+          handleCheckboxChange={handleCheckboxChange}
+          submitted={submitted}
         />
         <ResponsiveTable
           heading={learningGoals.heading}
           rows={learningGoals.rows}
+          checkedRows={checkedRows}
+          handleCheckboxChange={handleCheckboxChange}
+          submitted={submitted}
         />
         {status === "intern" && (
           <ResponsiveTable
             heading={workPlacement.heading}
             rows={workPlacement.rows}
+            checkedRows={checkedRows}
+            handleCheckboxChange={handleCheckboxChange}
+            submitted={submitted}
           />
         )}
         <ResponsiveTable
           heading={finalSection.heading}
           rows={finalSection.rows}
+          checkedRows={checkedRows}
+          handleCheckboxChange={handleCheckboxChange}
+          submitted={submitted}
         />
-        <Center>
-          <Button colorScheme="firma.main">Submit</Button>
+        <Center mt={4}>
+          <Button colorScheme="firma.main" onClick={handleSubmit}>
+            Submit
+          </Button>
         </Center>
       </Container>
     </Box>

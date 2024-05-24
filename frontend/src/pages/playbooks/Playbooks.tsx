@@ -19,7 +19,7 @@ const Playbooks: React.FC = () => {
 
   return (
     <PageContainer>
-      <Container maxW="1000px" p={[4, 6, 8]}>
+      <Container maxW="container.xl" p={[4, 6, 8]}>
         <Box p={[4, 6]}>
           {isSmallScreen ? (
             // stack the StatusFilter under the Playbook heading on small screensize
