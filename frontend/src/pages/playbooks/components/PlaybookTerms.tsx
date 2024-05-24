@@ -1,5 +1,5 @@
 import React from "react"
-import { Box, Center, Button } from "@chakra-ui/react"
+import { Box, Center, Button, Container } from "@chakra-ui/react"
 import ResponsiveTable from "./Table"
 
 interface PlaybookTermsProps {
@@ -241,31 +241,33 @@ const PlaybookTerms: React.FC<PlaybookTermsProps> = ({ status }) => {
 
   return (
     <Box>
-      <ResponsiveTable
-        heading={firmaPractices.heading}
-        rows={firmaPractices.rows}
-      />
-      <ResponsiveTable
-        heading={hourTracking.heading}
-        rows={hourTracking.rows}
-      />
-      <ResponsiveTable
-        heading={learningGoals.heading}
-        rows={learningGoals.rows}
-      />
-      {status === "intern" && (
+      <Container maxW="container.lg" p={[4, 6, 8]}>
         <ResponsiveTable
-          heading={workPlacement.heading}
-          rows={workPlacement.rows}
+          heading={firmaPractices.heading}
+          rows={firmaPractices.rows}
         />
-      )}
-      <ResponsiveTable
-        heading={finalSection.heading}
-        rows={finalSection.rows}
-      />
-      <Center mt={6}>
-        <Button colorScheme="blue">Submit</Button>
-      </Center>
+        <ResponsiveTable
+          heading={hourTracking.heading}
+          rows={hourTracking.rows}
+        />
+        <ResponsiveTable
+          heading={learningGoals.heading}
+          rows={learningGoals.rows}
+        />
+        {status === "intern" && (
+          <ResponsiveTable
+            heading={workPlacement.heading}
+            rows={workPlacement.rows}
+          />
+        )}
+        <ResponsiveTable
+          heading={finalSection.heading}
+          rows={finalSection.rows}
+        />
+        <Center>
+          <Button colorScheme="firma.main">Submit</Button>
+        </Center>
+      </Container>
     </Box>
   )
 }

@@ -27,15 +27,15 @@ interface ResponsiveTableProps {
 const ResponsiveTable: React.FC<ResponsiveTableProps> = ({ heading, rows }) => {
   return (
     <PageContainer>
-      <Box mb={4}>
-        <Heading as="h2" size="md" color="firma.shade" mb={4}>
+      <Box>
+        <Heading size="md" color="firma.shade" p="20px">
           {heading}
         </Heading>
         <TableContainer
-          overflowX="auto"
           borderRadius="md"
           border="1px"
           borderColor="gray.300"
+          mb={0}
         >
           <Table colorScheme="gray">
             <Thead>
