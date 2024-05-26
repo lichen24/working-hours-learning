@@ -12,25 +12,15 @@ import { StatusCodes } from "http-status-codes"
 //Creates new projectWork entry
 const createNewProjectWork = async (req: Request, res: Response) => {
   const body = req.body as z.infer<typeof createProjectWork>["body"]
-  const existing = await projectWorkService.get({
-    //verifies that theres no all ready existing entry by same id
-    id: body.id,
-  })
-  if (existing) {
-    console.log(existing)
-    res.status(400).json({ Exists: existing })
-  } else {
-    const newWork = await projectWorkService.create(body)
-    res.status(201).json({ created: newWork }).sendStatus(StatusCodes.CREATED)
-    if (!newWork) {
-      throw new RequestError(
-        StatusCodes.BAD_REQUEST,
-        "Issue with non existing user, project or course or even missing project week (╬▔皿▔)╯"
-      )
-    }
+  const newWork = await projectWorkService.create(body)
+  res.status(201).json({ created: newWork }).sendStatus(StatusCodes.CREATED)
+  if (!newWork) {
+    throw new RequestError(
+      StatusCodes.BAD_REQUEST,
+      "Issue with non existing user, project or course or even missing project week (╬▔皿▔)╯"
+    )
   }
 }
-
 //SentsProjectWork
 const sentExistingProjectWork = async (req: Request, res: Response) => {
   const body = req.body as z.infer<typeof updateProjectWork>["body"]

@@ -364,12 +364,11 @@ model ProjectWork {
     courseId        String
     projectId       String
     userId          String
-    date            DateTime    @db.Date
     remoteWork      Boolean
     role            Roles
     workDescription String
-    startTime       DateTime    @db.Time
-    endTime         DateTime    @db.Time
+    startTime       DateTime    
+    endTime         DateTime   
     sent            Boolean     @default(false)
     accepted        Boolean     @default(false)
     adminsComment   String?
