@@ -8,8 +8,23 @@ import {
   hardcodedSkills,
   hardcodedStudyTracks,
 } from "./data"
+import { generateReservables } from "./varausapp-data"
 
 async function main() {
+  //  Varausapp seed data   //
+
+  try {
+    await client.reservable.createMany({
+      data: generateReservables(),
+    })
+    console.log(`Created reservables`)
+  } catch (err) {
+    console.log(err)
+    console.error(`Failed to create reservables`)
+  }
+
+  //-----------------------//
+
   for (const studyTrack of hardcodedStudyTracks) {
     try {
       await client.studyTrack.create({

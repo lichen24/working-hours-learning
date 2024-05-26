@@ -1,5 +1,5 @@
 import { Prisma, ReservableType } from "@prisma/client"
-import client from "../../db/prisma"
+import client from "../../../db/prisma"
 
 const create = async (input: Prisma.ReservableCreateInput) => {
   return await client.reservable.create({ data: input })
@@ -28,12 +28,6 @@ const getById = async (id: string) => {
 }
 
 const getAll = async (reservableType?: ReservableType) => {
-  let query: Prisma.ReservableWhereInput = {}
-
-  if (reservableType) {
-    query.type = reservableType
-  }
-
   return await client.reservable.findMany({
     where: { type: reservableType },
   })
