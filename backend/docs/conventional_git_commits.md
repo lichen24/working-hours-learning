@@ -1,8 +1,10 @@
 # Guide to making Git commits according to rules
 
-Please use the following guide for your Git commits. Following this guide will make the content of commits easier to understand for everyone.This can be made slightly easier by downloading `Conventional Commits` extension for VSCode. This extension will add a (`O`) button next to the normal commit button. This app has Gitmojis automatically enabled, prompts for these can be disabled in the extension settings.
+Please use the following guide for your Git commits. Following this guide will make the content of commits easier to understand for everyone. This can be made slightly easier by downloading `Conventional Commits` extension for VSCode. This extension will add a (`O`) button next to the normal commit button. This app has Gitmojis automatically enabled, prompts for these should be disabled in the extension settings.  
 
-# **NO EMOJIS WILL BE USED IN THE COMMIT MESSAGES**
+`main` branch is protected, so only owners can merge there. Everyone else should merge their branch with working code to the `dev` branch. Ideally you should not merge broken code anywhere.
+
+### **NO EMOJIS WILL BE USED IN THE COMMIT MESSAGES**
 
 ### Use of `Conventional Commits` guide
 
