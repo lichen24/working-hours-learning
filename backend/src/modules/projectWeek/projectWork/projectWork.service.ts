@@ -3,7 +3,7 @@ import {
   ProjectWorkValidator,
   createProjectWork,
 } from "./projectWork.validator"
-import { z } from "zod"
+import { date, z } from "zod"
 import { Prisma } from "@prisma/client"
 import { RequestError } from "../../../utils/errors"
 import { StatusCodes } from "http-status-codes"
@@ -47,15 +47,32 @@ const verify = async (
 
 //Service for getting existing projectWork
 const get = async (unique: Prisma.ProjectWorkWhereUniqueInput) => {
-  return await client.projectWork.findUnique({
+  const work = await client.projectWork.findUnique({
     where: unique,
   })
+  return work
 }
 const getall = async (weekId: string) => {
   return await client.projectWork.findMany({
     where: { weekId: weekId },
   })
 }
+
+// Assuming you have start and end times as strings in the format 'HH:mm:ss'
+let startTimeString = "09:00:00" // fetched from the database
+let endTimeString = "17:00:00" // fetched from the database
+
+// Convert the time strings to Date objects
+let startDate = new Date(`1970-01-01T${startTimeString}Z`)
+let endDate = new Date(`1970-01-01T${endTimeString}Z`)
+
+// Calculate the difference in milliseconds
+let diff = endDate.getTime() - startDate.getTime()
+
+// Convert to hours
+let hours = diff / 3600000
+
+console.log(hours) // Outputs: 8
 
 const projectWorkService = {
   create,

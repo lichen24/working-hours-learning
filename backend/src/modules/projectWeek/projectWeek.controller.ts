@@ -13,6 +13,7 @@ import projectWorkService from "./projectWork/projectWork.service"
 import { updateProjectWork } from "./projectWork/projectWork.validator"
 
 //Creates new project week, also check that theres no existing week by same id
+//FIGURE OUT HOW TO GET USER ID FROM TOKEN AND ALSO GET VALUES FROM BODY
 const createNewProjectWeek = async (req: Request, res: Response) => {
   const body = req.body as z.infer<typeof createProjectWeek>["body"]
   try {
