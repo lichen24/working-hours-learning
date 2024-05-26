@@ -46,14 +46,15 @@ const getProjectWork = async (req: Request, res: Response) => {
   >["params"]
   const data = await projectWorkService.get({ id: params.id })
   // @ts-ignore: Object is possibly 'null'.
-  const start = data.startTime.toISOString
+  const start = data.startTime
   // @ts-ignore: Object is possibly 'null'.
-  const end = data.endTime.toISOString
+  const end = data.endTime
+
   // @ts-ignore: Object is possibly 'null'.
   const hours = calculateDuration(start, end)
   res.json({
-    data,
-    hours,
+    "ProjectDone: ": data,
+    "Hours done: ": hours,
   })
 }
 
