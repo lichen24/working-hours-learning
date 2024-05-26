@@ -7,7 +7,6 @@ const projectId = z.string()
 const userId = z.string()
 const remoteWork = z.boolean()
 const workDescription = z.string()
-const date = z.string().datetime()
 const startTime = z.string().datetime()
 const endTime = z.string().datetime()
 const sent = z.boolean().default(false)
@@ -24,7 +23,6 @@ export const createProjectWork = z.object({
     userId,
     remoteWork,
     workDescription,
-    date,
     startTime,
     endTime,
     role,
@@ -37,7 +35,6 @@ export const updateProjectWork = z.object({
     startTime,
     endTime,
     role,
-    date,
     workDescription,
     remoteWork,
   }),
