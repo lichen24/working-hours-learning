@@ -24,6 +24,7 @@ Retrieves a list of all skills filtered by track type (study, competence, or all
 Retrieves all skills from the database.
 
 **Returns:**
+
 - `Array`: A list of skills.
 
 ## Routes
