@@ -1,17 +1,16 @@
 import { NextFunction, Request, Response } from "express"
 import { z } from "zod"
 import projectWorkService from "./projectWork.service"
-import {
-  createProjectWork,
-  updateProjectWork,
-  verifyProjectWork,
-} from "./projectWork.validator"
+import { ProjectWorkValidator } from "./projectWork.validator"
 import { RequestError } from "../../../utils/errors"
 import { StatusCodes } from "http-status-codes"
+import { getWeekUser } from "../projectWeek.validator"
 
 //Creates new projectWork entry
 const createNewProjectWork = async (req: Request, res: Response) => {
-  const body = req.body as z.infer<typeof createProjectWork>["body"]
+  const body = req.body as z.infer<
+    typeof ProjectWorkValidator.createProjectWork
+  >["body"]
   const newWork = await projectWorkService.create(body)
   res.status(201).json({ created: newWork }).sendStatus(StatusCodes.CREATED)
   if (!newWork) {
@@ -23,7 +22,9 @@ const createNewProjectWork = async (req: Request, res: Response) => {
 }
 //SentsProjectWork
 const sentExistingProjectWork = async (req: Request, res: Response) => {
-  const body = req.body as z.infer<typeof updateProjectWork>["body"]
+  const body = req.body as z.infer<
+    typeof ProjectWorkValidator.updateProjectWork
+  >["body"]
   const data = await projectWorkService.update(req.params.id, body)
   console.log(data)
   res.status(200).json(data).sendStatus(StatusCodes.OK)
@@ -31,13 +32,55 @@ const sentExistingProjectWork = async (req: Request, res: Response) => {
 
 //verifySingularProjectWork
 const verifySentProjectWork = async (req: Request, res: Response) => {
-  const body = req.body as z.infer<typeof verifyProjectWork>["body"]
+  const body = req.body as z.infer<
+    typeof ProjectWorkValidator.verifyProjectWork
+  >["body"]
   const data = await projectWorkService.verify(req.params.id, body)
   console.log(data)
   res.status(200).json(data).sendStatus(StatusCodes.OK)
 }
+
+const getProjectWork = async (req: Request, res: Response) => {
+  const params = req.params as z.infer<
+    typeof ProjectWorkValidator.projectworkgetById
+  >["params"]
+  const data = await projectWorkService.get({ id: params.id })
+  // @ts-ignore: Object is possibly 'null'.
+  const start = data.startTime.toISOString
+  // @ts-ignore: Object is possibly 'null'.
+  const end = data.endTime.toISOString
+  // @ts-ignore: Object is possibly 'null'.
+  const hours = calculateDuration(start, end)
+  res.json({
+    data,
+    hours,
+  })
+}
+
 export const projectWorkController = {
   createNewProjectWork,
   sentExistingProjectWork,
   verifySentProjectWork,
+  getProjectWork,
+}
+
+function calculateDuration(startTime: string, endTime: string) {
+  // Convert ISO datetime strings to Date objects
+  let startDate = new Date(startTime)
+  let endDate = new Date(endTime)
+
+  // Calculate the difference in milliseconds
+  let durationMillis = endDate.getTime() - startDate.getTime()
+
+  // Convert milliseconds to seconds
+  let durationSeconds = durationMillis / 1000
+
+  // Convert seconds to minutes
+  let durationMinutes = durationSeconds / 60
+
+  // Convert minutes to hours
+  let durationHours = durationMinutes / 60
+
+  // Return the duration in hours
+  return durationHours
 }

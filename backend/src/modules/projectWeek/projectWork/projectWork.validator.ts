@@ -13,7 +13,7 @@ const sent = z.boolean().default(false)
 const role = z.nativeEnum(Roles)
 const accepted = z.boolean()
 const adminsComment = z.string()
-
+const id = z.string().uuid()
 //Date must be in format 0000-00-00T00:00:00.000Z
 export const createProjectWork = z.object({
   body: z.object({
@@ -48,8 +48,15 @@ export const verifyProjectWork = z.object({
   }),
 })
 
+export const projectworkgetById = z.object({
+  params: z.object({
+    id,
+  }),
+})
+
 export const ProjectWorkValidator = {
   createProjectWork,
   updateProjectWork,
   verifyProjectWork,
+  projectworkgetById,
 }
