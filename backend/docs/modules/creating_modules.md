@@ -4,10 +4,10 @@ The backend is organized into different modules, each containing a feature and i
 
 src/modules/users/
 
-- user.controller.js
-- user.routes.js
-- user.service.js
-- user.validation.js // If required for validating requests
+- user.controller.ts
+- user.routes.ts
+- user.service.ts
+- user.validation.ts    // If required for validating requests
 
 If you want to create modules, you can use the examples modules as an example.
 
