@@ -20,12 +20,14 @@ export const createProjectWork = z.object({
     weekId,
     courseId,
     projectId,
-    userId,
     remoteWork,
     workDescription,
     startTime,
     endTime,
     role,
+  }),
+  params: z.object({
+    userId: z.string().uuid().optional(),
   }),
 })
 

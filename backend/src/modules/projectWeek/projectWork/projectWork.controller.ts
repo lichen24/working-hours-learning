@@ -5,19 +5,23 @@ import { ProjectWorkValidator } from "./projectWork.validator"
 import { RequestError } from "../../../utils/errors"
 import { StatusCodes } from "http-status-codes"
 import { getWeekUser } from "../projectWeek.validator"
+import { FetchUser } from "../projectWeek.controller"
 
 //Creates new projectWork entry
 const createNewProjectWork = async (req: Request, res: Response) => {
   const body = req.body as z.infer<
     typeof ProjectWorkValidator.createProjectWork
   >["body"]
-  const newWork = await projectWorkService.create(body)
-  res.status(201).json({ created: newWork }).sendStatus(StatusCodes.CREATED)
+  const userId = await FetchUser(req, res)
+  const newWork = await projectWorkService.create(body, userId)
+
   if (!newWork) {
     throw new RequestError(
       StatusCodes.BAD_REQUEST,
       "Issue with non existing user, project or course or even missing project week (╬▔皿▔)╯"
     )
+  } else {
+    res.json({ created: newWork })
   }
 }
 //SentsProjectWork

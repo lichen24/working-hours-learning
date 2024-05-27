@@ -9,10 +9,14 @@ import { RequestError } from "../../../utils/errors"
 import { StatusCodes } from "http-status-codes"
 
 //Service for creating projectwork
-const create = async (input: z.infer<typeof createProjectWork>["body"]) => {
+const create = async (
+  input: z.infer<typeof createProjectWork>["body"],
+  id: string
+) => {
   return await client.projectWork.create({
     data: {
       ...input,
+      userId: id,
     },
   })
 }

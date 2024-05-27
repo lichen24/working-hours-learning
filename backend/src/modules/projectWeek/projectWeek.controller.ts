@@ -13,7 +13,7 @@ import projectWorkService from "./projectWork/projectWork.service"
 import { updateProjectWork } from "./projectWork/projectWork.validator"
 
 //FetchUser
-const FetchUser = async (req: Request, res: Response) => {
+export const FetchUser = async (req: Request, res: Response) => {
   const userId = req.user!.userId
   if (!userId) {
     throw new RequestError(StatusCodes.NOT_FOUND, "USER NOT FOUND")

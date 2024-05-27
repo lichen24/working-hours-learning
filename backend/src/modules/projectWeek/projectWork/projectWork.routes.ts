@@ -6,11 +6,13 @@ import {
   updateProjectWork,
 } from "./projectWork.validator"
 import { projectWorkController } from "./projectWork.controller"
+import { authMiddleware } from "../../../middleware/auth"
 
 export const projectWorkRouter = express.Router()
 
 projectWorkRouter.post(
   "/projectWork/:id",
+  authMiddleware.verifyOrThrow,
   validator(createProjectWork),
   (res, req) => {
     projectWorkController.createNewProjectWork(res, req)
