@@ -1,6 +1,18 @@
 import React from "react"
-import { Flex, Box, Text, Select, Icon, Center } from "@chakra-ui/react"
-import { FaCode } from "react-icons/fa"
+import {
+  Flex,
+  Box,
+  Text,
+  Icon,
+  Center,
+  Menu,
+  MenuButton,
+  MenuList,
+  MenuOptionGroup,
+  MenuItemOption,
+  Button,
+} from "@chakra-ui/react"
+import { QuestionOutlineIcon } from "@chakra-ui/icons"
 
 interface StatusFilterProps {
   setStatus: (status: string) => void
@@ -19,21 +31,28 @@ const StatusFilter: React.FC<StatusFilterProps> = ({ setStatus }) => {
         mr={[2, 4]}
         mb={[2, 0]}
       >
-        <Icon as={FaCode} boxSize={4} color="black" />
+        <Icon as={QuestionOutlineIcon} boxSize={4} />
       </Center>
       <Box>
-        <Text fontSize="md" color="gray.500" mb={1}>
+        <Text fontSize="md" textAlign={"center"} color="gray.500" mb={1}>
           Status Type
         </Text>
-        <Select
-          placeholder="Select..."
-          size="lg"
-          w="200px"
-          onChange={(e) => setStatus(e.target.value)}
-        >
-          <option value="student">Student</option>
-          <option value="intern">Intern</option>
-        </Select>
+        <Menu>
+          <MenuButton as={Button} size="lg" w="150px">
+            Select...
+          </MenuButton>
+          <MenuList>
+            <MenuOptionGroup
+              defaultValue=""
+              title="Status"
+              type="radio"
+              onChange={(value) => setStatus(value as string)}
+            >
+              <MenuItemOption value="student">Student</MenuItemOption>
+              <MenuItemOption value="intern">Intern</MenuItemOption>
+            </MenuOptionGroup>
+          </MenuList>
+        </Menu>
       </Box>
     </Flex>
   )
