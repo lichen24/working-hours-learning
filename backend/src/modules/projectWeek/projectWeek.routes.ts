@@ -22,7 +22,7 @@ projectWeekRouter.get(
 )
 
 projectWeekRouter.post(
-  "/projectWeek",
+  "/projectWeek/:id",
   authMiddleware.verifyOrThrow,
   validator(createProjectWeek),
   (res, req) => {

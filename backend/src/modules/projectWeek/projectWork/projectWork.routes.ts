@@ -10,7 +10,7 @@ import { projectWorkController } from "./projectWork.controller"
 export const projectWorkRouter = express.Router()
 
 projectWorkRouter.post(
-  "/projectWork",
+  "/projectWork/:id",
   validator(createProjectWork),
   (res, req) => {
     projectWorkController.createNewProjectWork(res, req)
