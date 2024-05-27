@@ -112,11 +112,54 @@ enum Privilege {
   - User already exists
 - 200 OK
 
+## Update user
+
+Description: This is an endpoint for the user logged in to update their profile.
+
+**Endpoint:** `POST /update`
+
+**Body (zod validator):**
+
+```typescript
+{
+    firstName: z.string().min(2).max(50),
+    lastName: z.string().min(2).max(50),
+    email: z.string().email(),
+    password: z.string()
+        .max(40, { message: "Password must be 40 characters or fewer." })
+        .min(8, { message: "Password must be at least 8 characters long." })
+        .refine((val) => /[A-Z]/.test(val), {
+            message: "Password must contain at least one uppercase letter.",
+        })
+        .refine((val) => /[a-z]/.test(val), {
+            message: "Password must contain at least one lowercase letter.",
+        })
+        .refine((val) => /\d/.test(val), {
+            message: "Password must contain at least one digit.",
+        })
+        .refine((val) => /[\W_]/.test(val), {
+            message: "Password must contain at least one special character.",
+        })
+    enrollmentYear: z.number().optional(),
+    bio: z.string().optional(),
+}
+```
+
+**Password Requirements:**
+
+- Min length is 8
+- Max length is 40
+- The password must contain atleast one uppercase and one lowercase letter
+- The password must contain one digit, and one symbol
+
+**Response:**
+
+- 500 Internal Server Error
+- 400 Bad Request
+  - Too common of a password
+- 200 OK
+
 ## Student Profile
 
 The Student Profile is a sub-module of the User Module. It manages the student-specific data and operations.  
 The documnetation for it is [here](./student_profile_submodule.md)
-
-## Validation
-
-If required for validating requests, a user.validation.js file should be included in the module directory. This file will contain validation logic for the user data.
