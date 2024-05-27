@@ -12,10 +12,6 @@ const createUser = async (req: Request, res: Response) => {
     typeof userValidator.createUserValidation
   >["body"]
 
-  if (!userService.isCommonPassword(body.password)) {
-    throw new RequestError(StatusCodes.BAD_REQUEST, "Password is too common")
-  }
-
   const user = await userService.get({ email: body.email })
   if (user) {
     throw new RequestError(StatusCodes.CONFLICT, "User already exists")
@@ -62,8 +58,18 @@ const getUserLogo = async (req: Request<{ userId: string }>, res: Response) => {
   return res.sendFile(path.join(USER_PROFILE_IMAGES, user.profileIconId))
 }
 
+const updateUser = async (req: Request, res: Response) => {
+  const body = req.body as z.infer<
+    typeof userValidator.updateUserValidation
+  >["body"]
+
+  await userService.update(req.user!.userId, body)
+  res.sendStatus(StatusCodes.OK)
+}
+
 export const userController = {
   createUser,
+  updateUser,
   getUser,
   getUserLogo,
 }

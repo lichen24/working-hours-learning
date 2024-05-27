@@ -17,7 +17,12 @@ export const USER_PROFILE_IMAGES = path.join(
 const create = async (
   input: z.infer<typeof userValidator.createUserValidation>["body"]
 ) => {
+  if (!isCommonPassword(input.password)) {
+    throw new RequestError(StatusCodes.BAD_REQUEST, "Password is too common")
+  }
+
   const hash = await bcrypt.hash(input.password, 10)
+
   return await client.user.create({
     data: {
       ...input,
@@ -28,11 +33,22 @@ const create = async (
 
 const update = async (
   userId: string,
-  data: z.infer<typeof userValidator.updateUserValidation>
+  input: z.infer<typeof userValidator.updateUserValidation>["body"]
 ) => {
+  // This is to update the user password correctly
+  if (input.password) {
+    if (!isCommonPassword(input.password)) {
+      throw new RequestError(StatusCodes.BAD_REQUEST, "Password is too common")
+    }
+
+    input.password = await bcrypt.hash(input.password, 10)
+  }
+
   await client.user.update({
     where: { id: userId },
-    data,
+    data: {
+      ...input,
+    },
   })
 }
 

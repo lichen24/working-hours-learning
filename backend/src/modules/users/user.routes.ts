@@ -15,6 +15,12 @@ userRouter.post(
   userController.createUser
 )
 
+userRouter.post(
+  "/update",
+  validator(userValidator.updateUserValidation),
+  userController.updateUser
+)
+
 userRouter.get(
   "/:userId",
   authMiddleware.verifyOrThrow,

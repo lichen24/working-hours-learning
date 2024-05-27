@@ -38,11 +38,12 @@ const createUserValidation = z.object({
 
 const updateUserValidation = z.object({
   body: z.object({
-    firstName,
-    lastName,
-    email,
-    enrollmentYear: enrollmentYearValidator,
-    password,
+    firstName: firstName.optional(),
+    lastName: lastName.optional(),
+    email: email.optional(),
+    password: password.optional(),
+    enrollmentYear: enrollmentYearValidator.optional(),
+    bio: z.string().optional(),
   }),
 })
 
