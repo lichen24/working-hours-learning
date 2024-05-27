@@ -38,7 +38,6 @@ const PlaybookTerms: React.FC<PlaybookTermsProps> = ({ status }) => {
     if (!allChecked) {
       setSubmitted(true)
       toast({
-        title: "Error",
         description: "Please check all boxes before submitting.",
         status: "error",
         duration: 3000,
