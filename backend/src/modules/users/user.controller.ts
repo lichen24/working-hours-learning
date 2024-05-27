@@ -3,6 +3,7 @@ import { StatusCodes } from "http-status-codes"
 import { toSvg } from "jdenticon"
 import path from "path"
 import { z } from "zod"
+import env from "../../utils/env"
 import { RequestError } from "../../utils/errors"
 import userService, { USER_PROFILE_IMAGES } from "./user.service"
 import { userValidator } from "./user.validator"
@@ -11,10 +12,6 @@ const createUser = async (req: Request, res: Response) => {
   const body = req.body as z.infer<
     typeof userValidator.createUserValidation
   >["body"]
-
-  if (!userService.isCommonPassword(body.password)) {
-    throw new RequestError(StatusCodes.BAD_REQUEST, "Password is too common")
-  }
 
   const user = await userService.get({ email: body.email })
   if (user) {
@@ -62,8 +59,28 @@ const getUserLogo = async (req: Request<{ userId: string }>, res: Response) => {
   return res.sendFile(path.join(USER_PROFILE_IMAGES, user.profileIconId))
 }
 
+const updateUser = async (req: Request, res: Response) => {
+  const body = req.body as z.infer<
+    typeof userValidator.updateUserValidation
+  >["body"]
+
+  await userService.update(req.user!.userId, body)
+  res.sendStatus(StatusCodes.OK)
+}
+
+const confirmUserEmail = async (req: Request, res: Response) => {
+  const query = req.body as z.infer<
+    typeof userValidator.confirmUserEmailValidation
+  >["query"]
+
+  await userService.confirmUserEmail(query.userId, query.token)
+  res.redirect(env.FRONTEND_HOST)
+}
+
 export const userController = {
   createUser,
+  updateUser,
   getUser,
   getUserLogo,
+  confirmUserEmail,
 }
