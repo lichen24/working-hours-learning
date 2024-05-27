@@ -45,12 +45,12 @@ const getProjectWork = async (req: Request, res: Response) => {
     typeof ProjectWorkValidator.projectworkgetById
   >["params"]
   const data = await projectWorkService.get({ id: params.id })
-  // @ts-ignore: Object is possibly 'null'.
-  const start = data.startTime
-  // @ts-ignore: Object is possibly 'null'.
-  const end = data.endTime
+  //Dates are in iso format so DATEANDTIME together
+  const start = data!.startTime
 
-  // @ts-ignore: Object is possibly 'null'.
+  const end = data!.endTime
+
+  // @ts-ignore: Object is possibly 'null' or date stuff.
   const hours = calculateDuration(start, end)
   res.json({
     "ProjectDone: ": data,
@@ -58,11 +58,24 @@ const getProjectWork = async (req: Request, res: Response) => {
   })
 }
 
+const getWeeksProjectWork = async (req: Request, res: Response) => {
+  const body = req.body as z.infer<
+    typeof ProjectWorkValidator.projectWorkWeekGet
+  >["body"]
+  const getWeek = await projectWorkService.getUsersWeek(req.params.id, body)
+  const map = getWeek.map((element) => {
+    // @ts-ignore: Object is possibly 'null' or date stuff.
+    calculateDuration(element.startTime, element.endTime)
+  })
+  res.json({ getWeek, map })
+}
+
 export const projectWorkController = {
   createNewProjectWork,
   sentExistingProjectWork,
   verifySentProjectWork,
   getProjectWork,
+  getWeeksProjectWork,
 }
 
 function calculateDuration(startTime: string, endTime: string) {

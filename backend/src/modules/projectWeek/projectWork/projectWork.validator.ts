@@ -54,9 +54,19 @@ export const projectworkgetById = z.object({
   }),
 })
 
+export const projectWorkWeekGet = z.object({
+  body: z.object({
+    weekId,
+  }),
+  params: z.object({
+    userId,
+  }),
+})
+
 export const ProjectWorkValidator = {
   createProjectWork,
   updateProjectWork,
   verifyProjectWork,
   projectworkgetById,
+  projectWorkWeekGet,
 }

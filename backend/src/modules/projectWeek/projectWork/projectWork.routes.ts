@@ -32,3 +32,11 @@ projectWorkRouter.get(
     projectWorkController.getProjectWork(res, req)
   }
 )
+
+projectWorkRouter.get(
+  "projectWork/week/:id",
+  validator(ProjectWorkValidator.projectWorkWeekGet),
+  (res, req) => {
+    projectWorkController.getProjectWork(res, req)
+  }
+)
