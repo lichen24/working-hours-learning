@@ -24,7 +24,7 @@ const addCourse = async (data: Prisma.CourseCreateInput) => {
   })
 }
 
-export const coursesService = {
+export const courseService = {
   getAll,
   getById,
   addCourse,

@@ -4,17 +4,17 @@ import validator from "../../../middleware/validator"
 import { bookingController } from "./booking.controller"
 import { bookingValidator } from "./booking.validator"
 
-export const reservationsRouter = express.Router()
+export const bookingRouter = express.Router()
 
 // Get all bookings
-reservationsRouter.get(
+bookingRouter.get(
   "/",
   authMiddleware.verifyOrThrow,
   bookingController.getBookings
 )
 
 // Get all bookings by the reserved item/space/computer
-reservationsRouter.get(
+bookingRouter.get(
   "/:reservableId",
   authMiddleware.verifyOrThrow,
   validator(bookingValidator.getBookingsByReservableIdValidator),
@@ -22,7 +22,7 @@ reservationsRouter.get(
 )
 
 // Create a booking
-reservationsRouter.post(
+bookingRouter.post(
   "/:reservableId",
   authMiddleware.verifyOrThrow,
   validator(bookingValidator.createBookingValidator),
@@ -30,7 +30,7 @@ reservationsRouter.post(
 )
 
 // Get a booking by Id
-reservationsRouter.get(
+bookingRouter.get(
   "/:bookingId",
   authMiddleware.verifyOrThrow,
   validator(bookingValidator.getBookingByIdValidator),
@@ -38,7 +38,7 @@ reservationsRouter.get(
 )
 
 // Delete a booking
-reservationsRouter.delete(
+bookingRouter.delete(
   "/:bookingId",
   authMiddleware.verifyOrThrow,
   validator(bookingValidator.deleteBookingValidator),

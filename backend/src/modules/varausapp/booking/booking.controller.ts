@@ -2,7 +2,6 @@ import { Privilege } from "@prisma/client"
 import { Request, Response } from "express"
 import { StatusCodes } from "http-status-codes"
 import { RequestError } from "../../../utils/errors"
-import userService from "../../users/user.service"
 import reservationService from "./booking.service"
 
 const createBooking = async (req: Request, res: Response) => {
@@ -20,11 +19,9 @@ const createBooking = async (req: Request, res: Response) => {
 }
 
 const deleteBooking = async (req: Request, res: Response) => {
-  const userPrivilege = await userService.getPrivilege({ id: req.user!.userId })
-
   if (
     req.user!.userId != req.body.userId ||
-    userPrivilege.privilege === Privilege.STUDENT
+    req.user!.privilege === Privilege.STUDENT
   ) {
     throw new RequestError(StatusCodes.UNAUTHORIZED, "Unauthorized")
   }

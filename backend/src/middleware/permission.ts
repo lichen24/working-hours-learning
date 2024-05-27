@@ -1,66 +1,81 @@
+import { Privilege } from "@prisma/client"
 import { NextFunction, Request, Response } from "express"
-import { RequestError } from "../utils/errors"
 import { StatusCodes } from "http-status-codes"
+import { RequestError } from "../utils/errors"
+
+type PermissionMap = { [key: string]: Privilege[] }
+const permissionMap: PermissionMap = {
+  SOME: [Privilege.SOME, Privilege.ADMIN, Privilege.SUPER_ADMIN],
+  QA: [Privilege.QA, Privilege.ADMIN, Privilege.SUPER_ADMIN],
+  PM: [Privilege.PM, Privilege.ADMIN, Privilege.SUPER_ADMIN],
+  ADMIN: [Privilege.ADMIN, Privilege.SUPER_ADMIN],
+  SUPER_ADMIN: [Privilege.SUPER_ADMIN],
+}
 
 /*
 Make proper handling of roles so they scale upwards meaning that admin can acces some files but some not admin
-Also if possible merge all these function better into one!
 */
-function isSome(req: Request, res: Response, next: NextFunction) {
-  const user = req.user
-  if (
-    user?.privilege == "SOME" ||
-    user?.privilege == "ADMIN" ||
-    user?.privilege == "SUPER_ADMIN"
-  ) {
+
+const hasPrivilege = (privilege: Privilege) => {
+  return (req: Request, res: Response, next: NextFunction) => {
+    const user = req.user
+
+    if (!permissionMap[privilege].includes(user!.privilege)) {
+      throw new RequestError(StatusCodes.UNAUTHORIZED, "Invalid token")
+    }
+
     next()
-  } else {
-    throw new RequestError(StatusCodes.UNAUTHORIZED, "Invalid token")
   }
 }
 
-function isQA(req: Request, res: Response, next: NextFunction) {
+const isSome = (req: Request, res: Response, next: NextFunction) => {
   const user = req.user
-  if (
-    user?.privilege == "QA" ||
-    user?.privilege == "ADMIN" ||
-    user?.privilege == "SUPER_ADMIN"
-  ) {
-    next()
-  } else {
+
+  if (!permissionMap[Privilege.SOME].includes(user!.privilege)) {
     throw new RequestError(StatusCodes.UNAUTHORIZED, "Invalid token")
   }
+
+  next()
 }
 
-function isPM(req: Request, res: Response, next: NextFunction) {
+const isQA = (req: Request, res: Response, next: NextFunction) => {
   const user = req.user
-  if (
-    user?.privilege == "PM" ||
-    user?.privilege == "ADMIN" ||
-    user?.privilege == "SUPER_ADMIN"
-  ) {
-    next()
-  } else {
+
+  if (!permissionMap[Privilege.QA].includes(user!.privilege)) {
     throw new RequestError(StatusCodes.UNAUTHORIZED, "Invalid token")
   }
+
+  next()
 }
 
-const isAdmin = async (req: Request, res: Response, next: NextFunction) => {
+const isPM = (req: Request, res: Response, next: NextFunction) => {
   const user = req.user
-  if (user?.privilege == "ADMIN" || user?.privilege == "SUPER_ADMIN") {
-    next()
-  } else {
+
+  if (!permissionMap[Privilege.PM].includes(user!.privilege)) {
     throw new RequestError(StatusCodes.UNAUTHORIZED, "Invalid token")
   }
+
+  next()
 }
 
-function isSuperAdmin(req: Request, res: Response, next: NextFunction) {
+const isAdmin = (req: Request, res: Response, next: NextFunction) => {
   const user = req.user
-  if (user?.privilege == "SUPER_ADMIN") {
-    next()
-  } else {
+
+  if (!permissionMap[Privilege.ADMIN].includes(user!.privilege)) {
     throw new RequestError(StatusCodes.UNAUTHORIZED, "Invalid token")
   }
+
+  next()
+}
+
+const isSuperAdmin = (req: Request, res: Response, next: NextFunction) => {
+  const user = req.user
+
+  if (!permissionMap[Privilege.SUPER_ADMIN].includes(user!.privilege)) {
+    throw new RequestError(StatusCodes.UNAUTHORIZED, "Invalid token")
+  }
+
+  next()
 }
 
 export const permissionMiddleware = {
@@ -69,4 +84,5 @@ export const permissionMiddleware = {
   isAdmin,
   isSuperAdmin,
   isPM,
+  hasPrivilege,
 }

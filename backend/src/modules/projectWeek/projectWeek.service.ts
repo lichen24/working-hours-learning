@@ -10,14 +10,18 @@ const create = async (
   input: z.infer<typeof projectWeekValidator.createProjectWeek>["body"]
 ) => {
   const week = getCurrentWeekNumber()
-  return await client.projectWeek.create({
+  const createWeek = await client.projectWeek.create({
     data: {
       ...input,
       week,
     },
   })
+  if (!createWeek) {
+    throw new RequestError(StatusCodes.CONFLICT, "Allready exists")
+  }
+  return createWeek
 }
-//gets existing week
+//gets existing week by weekId
 const get = async (unique: Prisma.ProjectWeekWhereUniqueInput) => {
   return await client.projectWeek.findUnique({
     where: unique,
@@ -53,8 +57,26 @@ const sent = async (
   return weekSent
 }
 
-// TO DO
+const getUser = async (userId: string) => {
+  const weekUser = await client.projectWeek.findMany({
+    where: { userId: userId },
+  })
+  if (!weekUser) {
+    throw new RequestError(StatusCodes.NOT_FOUND, "Weeks not found")
+  }
+  return weekUser
+}
 
+const getCurrentWeek = async (userId: string) => {
+  const week = getCurrentWeekNumber()
+  const weekUser = await client.projectWeek.findMany({
+    where: { userId: userId, week },
+  })
+  if (!weekUser) {
+    throw new RequestError(StatusCodes.NOT_FOUND, "Weeks not found")
+  }
+  return weekUser
+}
 // Admin Verify Week
 // TO DO
 
@@ -63,6 +85,8 @@ const projectWeekService = {
   get,
   update,
   sent,
+  getUser,
+  getCurrentWeek,
 }
 
 //Function to get current week seems to work, note considers january 1 to be in first week always and startign from there its not perfect

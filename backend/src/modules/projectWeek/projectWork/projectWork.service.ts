@@ -3,7 +3,7 @@ import {
   ProjectWorkValidator,
   createProjectWork,
 } from "./projectWork.validator"
-import { z } from "zod"
+import { date, z } from "zod"
 import { Prisma } from "@prisma/client"
 import { RequestError } from "../../../utils/errors"
 import { StatusCodes } from "http-status-codes"
@@ -47,9 +47,10 @@ const verify = async (
 
 //Service for getting existing projectWork
 const get = async (unique: Prisma.ProjectWorkWhereUniqueInput) => {
-  return await client.projectWork.findUnique({
+  const work = await client.projectWork.findUnique({
     where: unique,
   })
+  return work
 }
 const getall = async (weekId: string) => {
   return await client.projectWork.findMany({

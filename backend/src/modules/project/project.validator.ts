@@ -1,6 +1,17 @@
 import { z } from "zod"
 
-export const updateProjectValidator = z.object({
+const getProjectByIdValidator = z.object({
+  params: z.object({
+    projectId: z.string().uuid(),
+  }),
+})
+const getAllProjectsValidator = z.object({
+  query: z.object({
+    status: z.enum(["OPEN", "ONGOING", "COMPLETED"]).optional(),
+  }),
+})
+
+const createProjectValidator = z.object({
   body: z.object({
     name: z.string().min(2).max(40),
     description: z.string().min(0).max(150),
@@ -11,10 +22,13 @@ export const updateProjectValidator = z.object({
     start: z.string(),
     end: z.string(),
     languages: z.string().min(2).max(2).array(),
+    isUnderNDA: z.boolean(),
     logo: z.any(),
   }),
 })
 
 export const projectValidator = {
-  updateProjectValidator,
+  getProjectByIdValidator,
+  getAllProjectsValidator,
+  createProjectValidator,
 }

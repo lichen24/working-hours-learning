@@ -3,6 +3,7 @@ import projectWeekService from "./projectWeek.service"
 import { z } from "zod"
 import {
   createProjectWeek,
+  getWeekUser,
   sentProjectWeek,
   updateProjectWeek,
 } from "./projectWeek.validator"
@@ -10,18 +11,12 @@ import { RequestError } from "../../utils/errors"
 import { StatusCodes } from "http-status-codes"
 import projectWorkService from "./projectWork/projectWork.service"
 import { updateProjectWork } from "./projectWork/projectWork.validator"
+
 //Creates new project week, also check that theres no existing week by same id
+//FIGURE OUT HOW TO GET USER ID FROM TOKEN AND ALSO GET VALUES FROM BODY
 const createNewProjectWeek = async (req: Request, res: Response) => {
   const body = req.body as z.infer<typeof createProjectWeek>["body"]
-  const existingWeek = await projectWeekService.get({
-    weekId: body.weekId,
-  })
-  if (existingWeek) {
-    throw new RequestError(
-      StatusCodes.BAD_REQUEST,
-      "Week allready exists (╬▔皿▔)╯"
-    )
-  } else {
+  try {
     const week = await projectWeekService.create(body)
     if (!week) {
       throw new RequestError(
@@ -29,11 +24,11 @@ const createNewProjectWeek = async (req: Request, res: Response) => {
         "Issue with non existing user, project or course (╬▔皿▔)╯"
       )
     } else {
-      res
-        .status(201)
-        .send("Created" + body)
-        .sendStatus(StatusCodes.CREATED)
+      return res.send(week)
     }
+  } catch {
+    //IN CATCH BECAUSE CRASH ON FOREIGN KEY FAILURE COULD NOT SOLVE ANYOTHER WAY
+    res.status(500).send("Oops! Something went wrong.")
   }
 }
 
@@ -56,8 +51,20 @@ const SentWeek = async (req: Request, res: Response) => {
     .send("Succesfully sent work for review (✿◡‿◡)")
     .sendStatus(StatusCodes.OK)
 }
+
+const getUserWeeks = async (req: Request, res: Response) => {
+  const week = await projectWeekService.getUser(req.params.id)
+  if (!week) {
+    throw new RequestError(StatusCodes.BAD_REQUEST, "Issue with non existing")
+  } else {
+    res.json(week)
+    return
+  }
+}
+
 export const projectWeekController = {
   createNewProjectWeek,
   updateExistingProjectWeek,
   SentWeek,
+  getUserWeeks,
 }

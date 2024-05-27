@@ -1,6 +1,12 @@
-import { logoController } from "./logo.controller"
 import express from "express"
+import validator from "../../../middleware/validator"
+import { logoController } from "./logo.controller"
+import { logoValidator } from "./logo.validator"
 
 export const logoRouter = express.Router()
 
-logoRouter.get("/:logoId(^[0-9]{19}$)", logoController.getProjectLogo)
+logoRouter.get(
+  "/:projectId",
+  validator(logoValidator.getLogoValidator),
+  logoController.getProjectLogo
+)
