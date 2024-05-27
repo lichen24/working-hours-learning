@@ -109,7 +109,7 @@ model User {
 
 * Define relations clearly and use meaningful names for relation fields.
 
-* Always map the model in plural e.g. ``"users"`` instead of ``"user"``.
+* Always map the model in plural like ``"users"`` instead of ``"user"``.
 
 ### Migrations
 * Keep migration files organized and provide meaningful names for each migration.
