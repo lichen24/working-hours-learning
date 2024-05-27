@@ -407,6 +407,7 @@ model PlayBookEntry {
 
 model Reservable {
     id        String         @id @default(uuid())
+    name      String
     location  String
     type      ReservableType
     isEnabled Boolean        @default(true)
@@ -415,7 +416,7 @@ model Reservable {
     updatedAt DateTime  @updatedAt
     booking   Booking[]
 
-    @@map("bookable_item")
+    @@map("reservable")
 }
 
 enum ReservableType {
@@ -439,5 +440,5 @@ model Booking {
     user       User       @relation(fields: [userId], references: [id])
     reservable Reservable @relation(fields: [reservableId], references: [id])
 
-    @@map("reservations")
+    @@map("booking")
 }

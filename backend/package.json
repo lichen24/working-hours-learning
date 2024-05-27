@@ -9,7 +9,7 @@
     "build": "tsc -p",
     "test": "jest jest --verbose ./tests",
     "prettier": "npx prettier . --write",
-    "seed:up": "ts-node ./scripts/seed.ts",
+    "seed:up": "ts-node ./scripts/seeding/seed.ts",
     "seed:down": "prisma migrate reset"
   },
   "keywords": [],

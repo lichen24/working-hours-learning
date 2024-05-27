@@ -86,11 +86,11 @@ https://www.conventionalcommits.org/en/v1.0.0/
 
 ### Examples
 
-Bad examples:
+Bad examples:  
 ![Bad example 1](./img/bad_1.png)
 ![Bad example 2](./img/bad_2.png)
 
-Good examples:
+Good examples:  
 ![Good example 1](./img/good_1.png)
 ![Good example 2](./img/good_2.png)
 
