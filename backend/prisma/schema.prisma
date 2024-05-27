@@ -8,13 +8,14 @@ generator client {
 }
 
 model User {
-    id               String  @id @default(uuid())
-    firstName        String
-    lastName         String
-    bio              String? @db.VarChar(500)
-    email            String  @unique @db.VarChar(50)
-    password         String
-    isEmailConfirmed Boolean @default(false)
+    id                     String  @id @default(uuid())
+    firstName              String
+    lastName               String
+    bio                    String? @db.VarChar(500)
+    email                  String  @unique @db.VarChar(50)
+    password               String
+    isEmailConfirmed       Boolean @default(false)
+    emailConfirmationToken String?
 
     privilege      Privilege       @default(STUDENT)
     lastLogin      DateTime        @default(now())
@@ -112,7 +113,7 @@ model SkillsOnUser {
 model SkillOnProject {
     skill     Skill   @relation(fields: [skillId], references: [id])
     skillId   String
-    Project   Project @relation(fields: [projectId], references: [id])
+    project   Project @relation(fields: [projectId], references: [id])
     projectId String
 
     @@id([skillId, projectId])
@@ -178,6 +179,7 @@ model Project {
     projectOwner     User          @relation("owner", fields: [projectOwnerId], references: [id])
     projectOwnerId   String
     status           ProjectStatus
+    isUnderNDA       Boolean
 
     logoId String?
 

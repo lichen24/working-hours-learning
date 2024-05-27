@@ -1,11 +1,11 @@
-import { z } from "zod"
-import { applicationValidator } from "./application.validator"
 import { Privilege } from "@prisma/client"
 import { Request, Response } from "express"
-import userService from "../users/user.service"
-import { RequestError } from "../../utils/errors"
-import { applicationService } from "./application.service"
 import { StatusCodes } from "http-status-codes"
+import { z } from "zod"
+import { RequestError } from "../../utils/errors"
+import userService from "../users/user.service"
+import { applicationService } from "./application.service"
+import { applicationValidator } from "./application.validator"
 
 async function getApplication(req: Request, res: Response) {
   const query = req.query as z.infer<
@@ -24,36 +24,28 @@ async function getApplication(req: Request, res: Response) {
     )
   }
 
-  // TODO: Handle the result and send the response
-  const result = await applicationService.findApplicationByFilter({
+  const results = await applicationService.findApplicationByFilter({
     projectId: query.projectId,
     roleId: query.roleId,
     applicantId: query.applicantId,
     courseId: query.courseId,
     enrollmentYear: query.enrollmentYear,
   })
+
+  res.json(results)
 }
 
-// Handler for POST request
 async function createApplication(req: Request, res: Response) {
-  const body = req.body as z.infer<
+  const {
+    projectId,
+    courseId,
+    roleId,
+    skillId,
+    priority,
+    body: applicationContent,
+  } = req.body as z.infer<
     typeof applicationValidator.createApplicationValidation
   >["body"]
-  const applicant = await userService.get({ id: req.user!.userId })
-
-  if (!applicant) {
-    throw new RequestError(StatusCodes.BAD_REQUEST, "User not found.")
-  }
-
-  if (applicant.privilege !== "STUDENT") {
-    // TODO: This might be changed. Currently only students can create applications for projects but what about other roles?
-    throw new RequestError(
-      StatusCodes.FORBIDDEN,
-      "You must be a student to use this action."
-    )
-  }
-
-  const { projectId, courseId, roleId, skillId } = body
 
   const positionsOpen = await applicationService.getProjectPositionsOpenCount(
     projectId,
@@ -68,7 +60,7 @@ async function createApplication(req: Request, res: Response) {
   }
 
   const isUserInActiveCourse = await applicationService.isUserInActiveCourse(
-    applicant.id,
+    req.user!.userId,
     courseId
   )
 
@@ -79,15 +71,15 @@ async function createApplication(req: Request, res: Response) {
     )
   }
 
-  await applicationService.createApplication(
+  await applicationService.createApplication({
     projectId,
-    applicant.id,
+    applicantId: req.user!.userId,
     roleId,
     skillId,
     courseId,
-    body.priority,
-    body.body
-  )
+    priority,
+    body: applicationContent,
+  })
 
   res.sendStatus(StatusCodes.CREATED)
 }

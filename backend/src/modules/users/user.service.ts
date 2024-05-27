@@ -1,10 +1,13 @@
 import { Prisma } from "@prisma/client"
 import bcrypt from "bcrypt"
+import crypto from "crypto"
 import * as fs from "fs/promises"
 import { StatusCodes } from "http-status-codes"
 import path from "path"
 import { z } from "zod"
 import client from "../../db/prisma"
+import { emailUtils } from "../../utils/email"
+import env from "../../utils/env"
 import { RequestError } from "../../utils/errors"
 import { userValidator } from "./user.validator"
 
@@ -17,22 +20,60 @@ export const USER_PROFILE_IMAGES = path.join(
 const create = async (
   input: z.infer<typeof userValidator.createUserValidation>["body"]
 ) => {
+  if (!isCommonPassword(input.password)) {
+    throw new RequestError(StatusCodes.BAD_REQUEST, "Password is too common")
+  }
+
   const hash = await bcrypt.hash(input.password, 10)
-  return await client.user.create({
+
+  const emailConfirmationToken = crypto.randomBytes(12).toString("hex")
+
+  const user = await client.user.create({
     data: {
       ...input,
       password: hash,
+      isEmailConfirmed: env.REQUIRE_EMAIL_CONFIRMATION ? false : true,
+      emailConfirmationToken,
+    },
+  })
+
+  if (env.REQUIRE_EMAIL_CONFIRMATION) {
+    await emailUtils.sendMail({
+      email: input.email,
+      subject: "Confirm your email",
+      text: `Click on the link to confirm your email: ${env.BACKEND_HOST}/api/v1/user/confirm-email?token=${emailConfirmationToken}?userId=${user.id}`,
+    })
+  }
+}
+
+const confirmUserEmail = async (userId: string, token: string) => {
+  await client.user.update({
+    where: { id: userId, emailConfirmationToken: token },
+    data: {
+      isEmailConfirmed: true,
+      emailConfirmationToken: null,
     },
   })
 }
 
 const update = async (
   userId: string,
-  data: z.infer<typeof userValidator.updateUserValidation>
+  input: z.infer<typeof userValidator.updateUserValidation>["body"]
 ) => {
+  // This is to update the user password correctly
+  if (input.password) {
+    if (!isCommonPassword(input.password)) {
+      throw new RequestError(StatusCodes.BAD_REQUEST, "Password is too common")
+    }
+
+    input.password = await bcrypt.hash(input.password, 10)
+  }
+
   await client.user.update({
     where: { id: userId },
-    data,
+    data: {
+      ...input,
+    },
   })
 }
 
@@ -191,6 +232,7 @@ const userService = {
   getUserLogo,
   isCommonPassword,
   getPrivilege,
+  confirmUserEmail,
 }
 
 export default userService
