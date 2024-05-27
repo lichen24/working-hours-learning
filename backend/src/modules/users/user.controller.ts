@@ -3,6 +3,7 @@ import { StatusCodes } from "http-status-codes"
 import { toSvg } from "jdenticon"
 import path from "path"
 import { z } from "zod"
+import env from "../../utils/env"
 import { RequestError } from "../../utils/errors"
 import userService, { USER_PROFILE_IMAGES } from "./user.service"
 import { userValidator } from "./user.validator"
@@ -67,9 +68,19 @@ const updateUser = async (req: Request, res: Response) => {
   res.sendStatus(StatusCodes.OK)
 }
 
+const confirmUserEmail = async (req: Request, res: Response) => {
+  const query = req.body as z.infer<
+    typeof userValidator.confirmUserEmailValidation
+  >["query"]
+
+  await userService.confirmUserEmail(query.userId, query.token)
+  res.redirect(env.FRONTEND_HOST)
+}
+
 export const userController = {
   createUser,
   updateUser,
   getUser,
   getUserLogo,
+  confirmUserEmail,
 }

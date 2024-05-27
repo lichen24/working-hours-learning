@@ -1,10 +1,13 @@
 import { Prisma } from "@prisma/client"
 import bcrypt from "bcrypt"
+import crypto from "crypto"
 import * as fs from "fs/promises"
 import { StatusCodes } from "http-status-codes"
 import path from "path"
 import { z } from "zod"
 import client from "../../db/prisma"
+import { emailUtils } from "../../utils/email"
+import env from "../../utils/env"
 import { RequestError } from "../../utils/errors"
 import { userValidator } from "./user.validator"
 
@@ -23,10 +26,32 @@ const create = async (
 
   const hash = await bcrypt.hash(input.password, 10)
 
-  return await client.user.create({
+  const emailConfirmationToken = crypto.randomBytes(12).toString("hex")
+
+  const user = await client.user.create({
     data: {
       ...input,
       password: hash,
+      isEmailConfirmed: env.REQUIRE_EMAIL_CONFIRMATION ? false : true,
+      emailConfirmationToken,
+    },
+  })
+
+  if (env.REQUIRE_EMAIL_CONFIRMATION) {
+    await emailUtils.sendMail({
+      email: input.email,
+      subject: "Confirm your email",
+      text: `Click on the link to confirm your email: ${env.BACKEND_HOST}/api/v1/user/confirm-email?token=${emailConfirmationToken}?userId=${user.id}`,
+    })
+  }
+}
+
+const confirmUserEmail = async (userId: string, token: string) => {
+  await client.user.update({
+    where: { id: userId, emailConfirmationToken: token },
+    data: {
+      isEmailConfirmed: true,
+      emailConfirmationToken: null,
     },
   })
 }
@@ -207,6 +232,7 @@ const userService = {
   getUserLogo,
   isCommonPassword,
   getPrivilege,
+  confirmUserEmail,
 }
 
 export default userService
