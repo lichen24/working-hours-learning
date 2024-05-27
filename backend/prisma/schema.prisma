@@ -179,6 +179,7 @@ model Project {
     projectOwner     User          @relation("owner", fields: [projectOwnerId], references: [id])
     projectOwnerId   String
     status           ProjectStatus
+    isUnderNDA       Boolean
 
     logoId String?
 
