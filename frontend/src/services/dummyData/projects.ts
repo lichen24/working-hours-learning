@@ -17,7 +17,6 @@ export const projectsData = [
         name: "Tauno Ykkönen",
         role: "Project Manager",
         status: "Active",
-        profileLink: "profileLink1", // New field
         assesed: "linkToAssesment1",
       },
       {
@@ -25,15 +24,13 @@ export const projectsData = [
         name: "Liisa Kakkonen",
         role: "Frontend Developer",
         status: "Active",
-        profileLink: "profileLink2", // New field
         assesed: "linkToAssesment2", // New field
       },
       {
         id: 3,
-        name: "Find Me",
+        name: "Liisa Kolmonen",
         role: "Backend Developer",
         status: "Active",
-        profileLink: "profileLink3", // New field
         assesed: "yes", // New field
       },
       {
@@ -41,7 +38,6 @@ export const projectsData = [
         name: "Maija Nelonen",
         role: "UX Designer",
         status: "Former",
-        profileLink: "profileLink4", // New field
         assesed: "yes", // New field
       },
     ],
@@ -137,40 +133,32 @@ export const projectsData = [
     productOwner: "Matti Meikäläinen",
     participants: [
       {
-        id: 1,
-        name: "Liisa Ykkönen",
+        id: 5,
+        name: "Jouni Kelonen",
         role: "Project Manager",
-        profileLink: "profileLink1",
-        // New field
         status: "Former",
         assesed: "yes",
       },
       {
-        id: 2,
-        name: "Liisa Kakkonen",
+        id: 6,
+        name: "Tauno Ilmonen",
         role: "Frontend Developer",
-        profileLink: "profileLink2",
         status: "Former",
         assesed: "yes",
       },
       {
-        id: 3,
-        name: "Find Me",
+        id: 7,
+        name: "Taina-Kaisa Kukkonen",
         role: "Backend Developer",
-        profileLink: "profileLink3",
         status: "Former",
         // Link to view the assesment ???
         assesed: "yes",
       },
-      // New field - fetching /projects do not get the formers ??
-      // Because might be a long list...
       {
-        id: 4,
-        name: "Liisa Nelonen",
+        id: 8,
+        name: "Maija-Liisa Lohkonen",
         role: "UX Designer",
-        profileLink: "profileLink4",
         status: "Former",
-        // Link to view the assesment ???
         assesed: "yes",
       },
     ],

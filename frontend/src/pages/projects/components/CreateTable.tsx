@@ -61,7 +61,12 @@ export const CreateTable = ({ data, topic }: CreateTableProps) => {
                 {data.map((member: any) => (
                   <Tr key={member.name} bg={"white"} border={border}>
                     <Td _hover={{ color: "firma.main" }} h={"65px"}>
-                      <Link to="/profile">{member.name}</Link>
+                      <Link
+                        to="/profile/$profileId"
+                        params={{ profileId: member.id }}
+                      >
+                        {member.name}
+                      </Link>
                     </Td>
                     <Td border={border}>{member.role}</Td>
                     <Td
