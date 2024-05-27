@@ -4,7 +4,12 @@ let envSchema = z.object({
   NODE_ENV: z.enum(["development", "production"]).default("development"),
   PORT: z.number().default(3001),
   DATABASE_URL: z.string().min(1),
-  BACKEND_URL: z.string().default("http://localhost:3001"),
+  BACKEND_HOST: z.string().default("http://localhost:3001"),
+  FRONTEND_HOST: z.string().default("http://localhost:3000"),
+
+  REQUIRE_EMAIL_CONFIRMATION: z.boolean().default(false),
+  GMAIL_USERNAME: z.string().optional(),
+  GMAIL_PASSWORD: z.string().optional(),
 })
 
 let parsedEnv = envSchema.safeParse(process.env)
