@@ -17,7 +17,7 @@ const Playbooks: React.FC = () => {
   const isSmallScreen = useBreakpointValue({ base: true, md: false })
 
   return (
-    <Container maxW="container.xl">
+    <Container maxW="container.xl" minH="90vh">
       <Box p={[4, 6]}>
         {isSmallScreen ? (
           // stack the StatusFilter under the Playbook heading on small screensize
