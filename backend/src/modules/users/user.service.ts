@@ -124,22 +124,32 @@ const get = async (unique: Prisma.UserWhereUniqueInput) => {
 /**
  * Lightweight version of the user data.
  * Can be returned to the client
- * @param {Prisma.UserWhereUniqueInput} unique - The unique identifier of the user
+ * @param {Prisma.UserWhereUniqueInput} unique - The unique identifier(s) of the user
  */
-const getSimple = async (unique: Prisma.UserWhereUniqueInput) => {
+const getSimple = async (unique: Prisma.UserWhereUniqueInput | string[]) => {
+  const select = {
+    bio: true,
+    firstName: true,
+    lastName: true,
+    email: true,
+    id: true,
+    privilege: true,
+    lastLogin: true,
+  };
+
+  if (Array.isArray(unique)) {
+    // FIXME: only searching through user id's for now
+    return await client.user.findMany({
+      where: { id: { in: unique } },
+      select,
+    });
+  }
+
   return await client.user.findUnique({
     where: unique,
-    select: {
-      bio: true,
-      firstName: true,
-      lastName: true,
-      email: true,
-      id: true,
-      privilege: true,
-      lastLogin: true,
-    },
-  })
-}
+    select,
+  });
+};
 
 /**
  * Full profile of the user.
