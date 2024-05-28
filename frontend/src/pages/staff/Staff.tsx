@@ -4,6 +4,7 @@ import { HeroImage } from "../../components/HeroImage"
 import projectsPageHero from "../../assets/projectsPageHero.png"
 import { SearchBar } from "./components/SearchBar"
 
+
 interface SearchAndFilterElementProps {
   sortingValues: string[]
   setSortingValues: (values: string[]) => void
@@ -48,8 +49,6 @@ const Staff:React.FC<SearchAndFilterElementProps> = ({
         ></SearchBar>
       </Flex>
       
-
-
     </PageContainer>
   )
 }
