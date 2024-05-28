@@ -6,13 +6,11 @@ import { SearchBar } from "./components/SearchBar"
 
 
 interface SearchAndFilterElementProps {
-  sortingValues: string[]
   setSortingValues: (values: string[]) => void
   setNameSearchValue: (value: string) => void
 }
 
 const Staff:React.FC<SearchAndFilterElementProps> = ({
-  sortingValues,
   setSortingValues,
   setNameSearchValue,}) => {
   return (
