@@ -3,13 +3,35 @@ import { z } from "zod"
 import playbookService from "./playbook.service"
 import { createPlaybook } from "./playbook.validator"
 import { StatusCodes } from "http-status-codes"
+import { RequestError } from "../../utils/errors"
 //Function to create new playbook entry
 const createNewPlaybookEntry = async (req: Request, res: Response) => {
   const body = req.body as z.infer<typeof createPlaybook>["body"]
   const userId = await playbookService.fetchUserId(req, res)
 
+  const studentsCourses = await playbookService.getStudentsCourses(userId)
+  const reversedStudentsCourses = studentsCourses.slice().reverse()
+
+  const isIntern = reversedStudentsCourses.some((course) => course.isInternship)
+  const courseId = isIntern
+    ? reversedStudentsCourses.find((course) => course.isInternship)?.courseId
+    : reversedStudentsCourses.length > 0
+      ? reversedStudentsCourses[0].courseId
+      : ""
+
+  if (courseId === undefined) {
+    throw new RequestError(StatusCodes.NOT_FOUND, "CourseId not found")
+  }
+
+  const dataWithCourseId = {
+    ...body,
+    courseId: courseId,
+    isIntern: isIntern,
+    studentId: userId,
+  }
+
   //Creating the playbook according to the data given
-  await playbookService.create(body, userId)
+  await playbookService.create(dataWithCourseId, userId, courseId, isIntern)
   res.sendStatus(StatusCodes.CREATED)
 }
 

@@ -4,21 +4,23 @@ import { RequestError } from "../../utils/errors"
 import { createPlaybook, getSemesterFromMonth } from "./playbook.validator"
 import { z } from "zod"
 import { Request, Response } from "express"
+import { countReset } from "node:console"
 //Used for creating the playbook entry
 const create = async (
   input: z.infer<typeof createPlaybook>["body"],
-  userId: string
+  studentId: string,
+  courseId: string,
+  isIntern: boolean
 ) => {
   const existingPlaybook = await client.playBookEntry.findMany({
-    where: { studentId: userId },
+    where: { studentId: studentId },
   })
 
-  const course = await client.course.findUnique({
-    where: { id: input.courseId },
-  })
-
-  if (!course) {
-    throw new RequestError(StatusCodes.NOT_FOUND, "Course doesn't exist!")
+  if (!courseId) {
+    throw new RequestError(
+      StatusCodes.NOT_FOUND,
+      "This student isn't on any courses!"
+    )
   }
 
   if (existingPlaybook.length > 0) {
@@ -28,16 +30,15 @@ const create = async (
     )
   }
 
-  const isIntern = course.name.toLowerCase() === "internship"
-
   const currentMonth = new Date().getMonth() + 1
 
   const semester = getSemesterFromMonth(currentMonth)
   const dataWithSemester = {
     ...input,
-    studentId: userId,
+    studentId: studentId,
     semester,
-    isIntern,
+    isIntern: isIntern,
+    courseId: courseId,
   }
 
   if (!dataWithSemester.accepted) {
@@ -100,12 +101,47 @@ const fetchUserId = async (req: Request, res: Response) => {
   return userId
 }
 
+const getStudentsCourses = async (studentId: string) => {
+  const studentsCourses = await client.coursesOnStudent.findMany({
+    where: {
+      studentId,
+    },
+  })
+
+  const processedStudentsCourses = await Promise.all(
+    studentsCourses.map(async (course) => {
+      const courseDetails = await client.course.findUnique({
+        where: {
+          id: course.courseId,
+        },
+      })
+      if (!courseDetails) {
+        throw new RequestError(
+          StatusCodes.NOT_FOUND,
+          "Course details not found!"
+        )
+      }
+      return {
+        courseId: course.courseId,
+        courseName: courseDetails.name,
+        isInternship: courseDetails.name.toLowerCase() === "internship",
+      }
+    })
+  )
+
+  const validStudentsCourses = processedStudentsCourses.filter(
+    (course) => course !== null
+  )
+  return validStudentsCourses
+}
+
 const playbookService = {
   create,
   getAll,
   getById,
   deleteById,
   fetchUserId,
+  getStudentsCourses,
 }
 
 export default playbookService
