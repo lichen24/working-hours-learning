@@ -1,31 +1,35 @@
-import { Heading, Flex } from "@chakra-ui/react"
+import { 
+  Heading, 
+  Flex, 
+  Text,
+  TableContainer, 
+  } from "@chakra-ui/react"
 import PageContainer from "../../components/PageContainer"
 import { HeroImage } from "../../components/HeroImage"
 import projectsPageHero from "../../assets/projectsPageHero.png"
 import { SearchBar } from "./components/SearchBar"
+import { StaffContainer } from "./components/StaffContainer"
+import { useState } from "react"
 
 
-interface SearchAndFilterElementProps {
-  setSortingValues: (values: string[]) => void
-  setNameSearchValue: (value: string) => void
-}
 
-const Staff:React.FC<SearchAndFilterElementProps> = ({
-  setSortingValues,
-  setNameSearchValue,}) => {
+
+const Staff:React.FC = () => {
+  const [sortingValues, setSortingValues] = useState<string[]>([]);
+  const [nameSearchValue, setNameSearchValue] = useState<string>("");
   return (
     <PageContainer>
       <HeroImage img={projectsPageHero}></HeroImage>
 
       <Flex
       direction="column"
-      top="-180px"
+      top="-150px"
       position="relative"
       w={"80%"}
       maxW="80%"
       >
         <Heading color="white" mt="20px" mb="20px">
-          Staff
+          Staffs
         </Heading>
       </Flex>
 
@@ -46,7 +50,28 @@ const Staff:React.FC<SearchAndFilterElementProps> = ({
         setNameSearchValue={setNameSearchValue}
         ></SearchBar>
       </Flex>
-      
+
+      <Flex
+        mt="20px"
+        mb="20px"
+        w="80%"
+        position="relative"
+        direction="column"
+        top="-100px"
+      >
+        <Heading>
+        Staff Members
+        </Heading>
+        <Text 
+          color={"firma.shade"}
+          fontSize={"14px"}
+          lineHeight={"24px"}
+          fontWeight={"500"}
+        >
+          Lorem Ipsum has been the industry's standard dummy text
+        </Text>
+      </Flex>
+      <StaffContainer></StaffContainer>
     </PageContainer>
   )
 }
