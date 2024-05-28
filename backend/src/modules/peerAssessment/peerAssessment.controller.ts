@@ -34,6 +34,10 @@ const createNewPeerAssessment = async (req: Request, res: Response) => {
   try {
     const body = req.body as z.infer<typeof createPeerAssessment>["body"]
 
+    if (body.assessedId == body.assesserId) {
+      res.status(400).send("You cannot create peer assessments for yourself.")
+    }
+
     await peerAssessmentService.create(body)
     res.status(201).send("Successfully created new peer assessment.")
   } catch {
