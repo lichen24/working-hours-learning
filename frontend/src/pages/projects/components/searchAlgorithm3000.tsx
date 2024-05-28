@@ -8,7 +8,7 @@ interface ProjectProps {
   positions: string
   projectType: string
   roles?: string[]
-  participants?: [
+  participants: [
     {
       id: number
       name: string
