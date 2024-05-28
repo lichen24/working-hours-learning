@@ -25,7 +25,7 @@ export const Route = createRootRoute({
       <Navbar />
       <Outlet />
       <Footer />
-      {/* Remove this before deployment */}
+      {/* TODO: Remove this before deployment */}
       <TanStackRouterDevtools />
     </>
   ),
