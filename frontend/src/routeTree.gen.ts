@@ -13,18 +13,19 @@ import { createFileRoute } from '@tanstack/react-router'
 // Import Routes
 
 import { Route as rootRoute } from './routes/__root'
+import { Route as ProjectsIndexImport } from './routes/projects/index'
 import { Route as ProjectsProjectIdImport } from './routes/projects/$projectId'
+import { Route as ProfileProfileIdImport } from './routes/profile.$profileId'
 
 // Create Virtual Routes
 
 const WorkingHoursLazyImport = createFileRoute('/workingHours')()
 const TestLazyImport = createFileRoute('/test')()
 const StaffLazyImport = createFileRoute('/staff')()
-const ProfileLazyImport = createFileRoute('/profile')()
 const PlaybooksLazyImport = createFileRoute('/playbooks')()
+const LoginLazyImport = createFileRoute('/login')()
 const EventsLazyImport = createFileRoute('/events')()
 const IndexLazyImport = createFileRoute('/')()
-const ProjectsIndexLazyImport = createFileRoute('/projects/')()
 
 // Create/Update Routes
 
@@ -43,15 +44,15 @@ const StaffLazyRoute = StaffLazyImport.update({
   getParentRoute: () => rootRoute,
 } as any).lazy(() => import('./routes/staff.lazy').then((d) => d.Route))
 
-const ProfileLazyRoute = ProfileLazyImport.update({
-  path: '/profile',
-  getParentRoute: () => rootRoute,
-} as any).lazy(() => import('./routes/profile.lazy').then((d) => d.Route))
-
 const PlaybooksLazyRoute = PlaybooksLazyImport.update({
   path: '/playbooks',
   getParentRoute: () => rootRoute,
 } as any).lazy(() => import('./routes/playbooks.lazy').then((d) => d.Route))
+
+const LoginLazyRoute = LoginLazyImport.update({
+  path: '/login',
+  getParentRoute: () => rootRoute,
+} as any).lazy(() => import('./routes/login.lazy').then((d) => d.Route))
 
 const EventsLazyRoute = EventsLazyImport.update({
   path: '/events',
@@ -63,15 +64,18 @@ const IndexLazyRoute = IndexLazyImport.update({
   getParentRoute: () => rootRoute,
 } as any).lazy(() => import('./routes/index.lazy').then((d) => d.Route))
 
-const ProjectsIndexLazyRoute = ProjectsIndexLazyImport.update({
+const ProjectsIndexRoute = ProjectsIndexImport.update({
   path: '/projects/',
   getParentRoute: () => rootRoute,
-} as any).lazy(() =>
-  import('./routes/projects/index.lazy').then((d) => d.Route),
-)
+} as any)
 
 const ProjectsProjectIdRoute = ProjectsProjectIdImport.update({
   path: '/projects/$projectId',
+  getParentRoute: () => rootRoute,
+} as any)
+
+const ProfileProfileIdRoute = ProfileProfileIdImport.update({
+  path: '/profile/$profileId',
   getParentRoute: () => rootRoute,
 } as any)
 
@@ -93,18 +97,18 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof EventsLazyImport
       parentRoute: typeof rootRoute
     }
+    '/login': {
+      id: '/login'
+      path: '/login'
+      fullPath: '/login'
+      preLoaderRoute: typeof LoginLazyImport
+      parentRoute: typeof rootRoute
+    }
     '/playbooks': {
       id: '/playbooks'
       path: '/playbooks'
       fullPath: '/playbooks'
       preLoaderRoute: typeof PlaybooksLazyImport
-      parentRoute: typeof rootRoute
-    }
-    '/profile': {
-      id: '/profile'
-      path: '/profile'
-      fullPath: '/profile'
-      preLoaderRoute: typeof ProfileLazyImport
       parentRoute: typeof rootRoute
     }
     '/staff': {
@@ -128,6 +132,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof WorkingHoursLazyImport
       parentRoute: typeof rootRoute
     }
+    '/profile/$profileId': {
+      id: '/profile/$profileId'
+      path: '/profile/$profileId'
+      fullPath: '/profile/$profileId'
+      preLoaderRoute: typeof ProfileProfileIdImport
+      parentRoute: typeof rootRoute
+    }
     '/projects/$projectId': {
       id: '/projects/$projectId'
       path: '/projects/$projectId'
@@ -139,7 +150,7 @@ declare module '@tanstack/react-router' {
       id: '/projects/'
       path: '/projects'
       fullPath: '/projects'
-      preLoaderRoute: typeof ProjectsIndexLazyImport
+      preLoaderRoute: typeof ProjectsIndexImport
       parentRoute: typeof rootRoute
     }
   }
@@ -150,13 +161,14 @@ declare module '@tanstack/react-router' {
 export const routeTree = rootRoute.addChildren({
   IndexLazyRoute,
   EventsLazyRoute,
+  LoginLazyRoute,
   PlaybooksLazyRoute,
-  ProfileLazyRoute,
   StaffLazyRoute,
   TestLazyRoute,
   WorkingHoursLazyRoute,
+  ProfileProfileIdRoute,
   ProjectsProjectIdRoute,
-  ProjectsIndexLazyRoute,
+  ProjectsIndexRoute,
 })
 
 /* prettier-ignore-end */

@@ -1,5 +1,5 @@
 import { Box, Text, Flex, Spacer, Divider, Center } from "@chakra-ui/react"
-import { StatusIndicator } from "./StatusIndicator"
+import { Tag } from "../../../components/Tag"
 
 interface ProjectContainerProps {
   data: {
@@ -7,45 +7,74 @@ interface ProjectContainerProps {
     projectName: string
     description: string
     projectStatus: string
-    position: string
+    positions: string
     projectType: string
     languages: string[]
-    participants: {
-      id: number
-      name: string
-      role: string
-      profileLink: string
-    }[]
+    participants?:
+      | {
+          id?: number | undefined
+          name?: string | undefined
+          role?: string | undefined
+          profileLink?: string | undefined
+        }[]
+      | undefined
     technologies: string[]
   }
+  memberName: string
 }
 
-export const ProjectContainer: React.FC<ProjectContainerProps> = ({ data }) => {
+export const ProjectContainer = ({
+  data,
+  memberName,
+}: ProjectContainerProps) => {
   const GetProjectManager: React.FC = () => {
     // This will check if there are any participants in the project
     // If there is a project manager
     // Otherwise it will return the first participant name
 
-    const numberOfParticipants = data.participants.length
-
+    const numberOfParticipants = data.participants?.length ?? 0
     if (numberOfParticipants === 0) {
       return <Text color={"firma.shade"}>No participants</Text>
     }
 
-    const projectManager = data.participants.find(
+    const projectManager = data.participants?.find(
       (participant) => participant.role === "Project Manager"
     )
 
-    if (projectManager) {
+    let member = null
+    // Normally show PM, but if member name search match -> show memberName
+    if (memberName !== "") {
+      member = data.participants?.find((participant) =>
+        participant.name?.toLowerCase().startsWith(memberName)
+      )
+    }
+    if (member) {
+      return (
+        <Flex align={"baseline"} wrap={"wrap"}>
+          <Text m={"10px"} fontWeight={700} borderBottom={"2px solid #6473FF"}>
+            {member?.name}
+          </Text>
+          <Tag text={member?.role} />
+          <Tag
+            text={`+${data.participants?.length ?? 0 - 1}`}
+            gategory={"participantsNumber"}
+          />
+        </Flex>
+      )
+    } else if (projectManager) {
       return (
         <Flex align={"baseline"} wrap={"wrap"}>
           <Text color={"firma.shade"} m={"10px"}>
             {projectManager.name}
           </Text>
 
-          <StatusIndicator text={projectManager.role} />
+          <Tag text={projectManager.role} />
+
           {numberOfParticipants > 1 && (
-            <StatusIndicator text={`+${numberOfParticipants - 1}`} />
+            <Tag
+              text={`+${numberOfParticipants - 1}`}
+              gategory={"participantsNumber"}
+            />
           )}
         </Flex>
       )
@@ -53,12 +82,15 @@ export const ProjectContainer: React.FC<ProjectContainerProps> = ({ data }) => {
       return (
         <Flex align={"baseline"} wrap={"wrap"}>
           <Text color={"firma.shade"} m={"10px"}>
-            {data.participants[0].name}
+            {data.participants?.[0]?.name ?? ""}
           </Text>
 
-          <StatusIndicator text={data.participants[0].role} />
+          <Tag text={data.participants?.[0]?.role ?? ""} />
           {numberOfParticipants > 1 && (
-            <StatusIndicator text={`+${numberOfParticipants - 1}`} />
+            <Tag
+              text={`+${numberOfParticipants - 1}`}
+              gategory={"participantsNumber"}
+            />
           )}
         </Flex>
       )
@@ -88,10 +120,12 @@ export const ProjectContainer: React.FC<ProjectContainerProps> = ({ data }) => {
           {data.projectName}
         </Text>
 
-        <StatusIndicator text={data.projectType} gategory={"projectType"} />
+        <Tag text={data.projectType} gategory={"projectType"} />
         <Spacer />
-        <StatusIndicator text={data.projectStatus} />
-        <StatusIndicator text={data.position} />
+        <Tag text={data.projectStatus} gategory={"projectStatus"} />
+        {data.positions === "Open positions" && (
+          <Tag text={data.positions} gategory={"positions"} />
+        )}
       </Flex>
 
       {/* Description */}

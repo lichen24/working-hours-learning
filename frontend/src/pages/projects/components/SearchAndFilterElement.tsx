@@ -38,7 +38,7 @@ export const SearchAndFilterElement: React.FC<SearchAndFilterElementProps> = ({
       icon={<Icon />}
       label={"Project Status"}
       content={{
-        "Project Status": ["Ongoing", "Upcoming", "Ended"],
+        "Project Status": ["Ongoing", "Upcoming", "Finished"],
         Positions: ["Open positions", "No open positions"],
       }}
       closeOnSelect={false}
@@ -51,7 +51,10 @@ export const SearchAndFilterElement: React.FC<SearchAndFilterElementProps> = ({
     <Filter
       icon={<Icon />}
       label={"Project Type"}
-      content={{ "Project Type": ["Internal", "External"] }}
+      content={{
+        "Project Type": ["Internal", "External"],
+        Language: ["English", "Finnish"],
+      }}
       closeOnSelect={false}
       sortingValues={sortingValues}
       setSortingValues={setSortingValues}
@@ -63,7 +66,7 @@ export const SearchAndFilterElement: React.FC<SearchAndFilterElementProps> = ({
       icon={<Icon />}
       label={"Roles"}
       content={{
-        Roles: [
+        "Roles In Open Positions": [
           "Backend",
           "Frontend",
           "Fullstack",
@@ -147,7 +150,7 @@ export const SearchAndFilterElement: React.FC<SearchAndFilterElementProps> = ({
             <VerticalDivider />
 
             <ProjectType />
-            <Hide breakpoint="(max-width: 1180px)">
+            <Hide breakpoint="(max-width: 950px)">
               <VerticalDivider />
             </Hide>
           </Flex>

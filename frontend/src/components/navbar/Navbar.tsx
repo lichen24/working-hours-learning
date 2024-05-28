@@ -29,12 +29,10 @@ import {
 import { Link } from "@tanstack/react-router"
 import NavbarRoutes from "./NavbarRoutes"
 
-// TODO: Translate from JS to TS
-// This navbar should be done better later on
-
-const Navbar = () => {
+export default function Navbar() {
   // For dev purposes
   const user = {
+    id: 1,
     firstname: "Debug",
     lastname: "Joe",
   }
@@ -110,7 +108,10 @@ const Navbar = () => {
                   ></MenuGroup>
                 )}
 
-                <Link to={"/profile"}>
+                <Link
+                  to={"/profile/$profileId"}
+                  params={{ profileId: String(user.id) }}
+                >
                   <MenuItem>Profile</MenuItem>
                 </Link>
 
@@ -174,5 +175,3 @@ const Navbar = () => {
     </>
   )
 }
-
-export default Navbar

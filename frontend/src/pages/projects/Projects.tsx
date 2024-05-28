@@ -6,138 +6,64 @@ import { SearchAndFilterElement } from "./components/SearchAndFilterElement"
 import { Heading, Flex, Text } from "@chakra-ui/react"
 import { ProjectContainer } from "./components/ProjectContainer.tsx"
 import { Link } from "@tanstack/react-router"
+import { searchAlgorithm3000 } from "./components/searchAlgorithm3000.tsx"
 
-export default function Projects() {
-  const [sortingValues, setSortingValues] = useState<string[]>([])
-  const [nameSearchValue, setNameSearchValue] = useState<string>("")
+import { Route } from "../../routes/projects/index"
 
-  // useEffect(() => {
-  //   console.log("Sorting values:", sortingValues)
-  // }, [sortingValues])
-
-  // useEffect(() => {
-  //   console.log("Name search value:", nameSearchValue)
-  // }, [nameSearchValue])
-
-  const projectDummyData = [
+interface ProjectProps {
+  id: number
+  projectName: string
+  description: string
+  languages: string[]
+  projectStatus: string
+  productOwner?: string
+  positions: string
+  projectType: string
+  roles?: string[]
+  participants: [
     {
-      id: 1,
-      projectName: "Project Gate 2.0",
-      description:
-        "Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry's standard dummy text ever since the 1500s, when an unknown printer took a galley of type and scrambled it to make a type specimen book.",
-      projectStatus: "Ongoing",
-      position: "No open positions",
-      projectType: "Internal",
-      languages: ["English"],
-      participants: [
-        {
-          id: 1,
-          name: "Tauno Ykkönen",
-          role: "Project Manager",
-          profileLink: "profileLink1",
-        },
-        {
-          id: 2,
-          name: "Liisa Kakkonen",
-          role: "Frontend Developer",
-          profileLink: "profileLink2",
-        },
-        {
-          id: 3,
-          name: "Toni Kolmonen",
-          role: "Backend Developer",
-          profileLink: "profileLink3",
-        },
-      ],
-      technologies: [
-        "React",
-        "Figma",
-        "TypeScript",
-        "Node.js",
-        "MariaDB",
-        "MySQL",
-        "Prisma",
-      ],
-    },
-    {
-      id: 2,
-      projectName: "Project Gate 3.0",
-      description:
-        "Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry's standard dummy text ever since the 1500s, when an unknown printer took a galley of type and scrambled it to make a type specimen book.",
-      projectStatus: "Upcoming",
-      position: "Open positions",
-      projectType: "External",
-      languages: ["English", "Finnish"],
-      participants: [
-        {
-          id: 1,
-          name: "Tauno Ykkönen",
-          role: "Project Manager",
-          profileLink: "profileLink1",
-        },
-        {
-          id: 2,
-          name: "Liisa Kakkonen",
-          role: "Frontend Developer",
-          profileLink: "profileLink2",
-        },
-        {
-          id: 3,
-          name: "Toni Kolmonen",
-          role: "Backend Developer",
-          profileLink: "profileLink3",
-        },
-      ],
-      technologies: [
-        "React",
-        "Figma",
-        "TypeScript",
-        "Node.js",
-        "MariaDB",
-        "MySQL",
-        "Prisma",
-      ],
-    },
-    {
-      id: 3,
-      projectName: "Project Gate 1.0",
-      description:
-        "Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry's standard dummy text ever since the 1500s, when an unknown printer took a galley of type and scrambled it to make a type specimen book.",
-      projectStatus: "Ended",
-      position: "No open positions",
-      projectType: "Internal",
-      languages: ["Finnish"],
-      participants: [
-        {
-          id: 1,
-          name: "Tauno Ykkönen",
-          role: "Project Manager",
-          profileLink: "profileLink1",
-        },
-        {
-          id: 2,
-          name: "Liisa Kakkonen",
-          role: "Frontend Developer",
-          profileLink: "profileLink2",
-        },
-        {
-          id: 3,
-          name: "Toni Kolmonen",
-          role: "Backend Developer",
-          profileLink: "profileLink3",
-        },
-      ],
-      technologies: [
-        "React",
-        "Figma",
-        "TypeScript",
-        "Node.js",
-        "MariaDB",
-        "MySQL",
-        "Prisma",
-      ],
+      id: number
+      name: string
+      role: string
+      profileLink: string
+      status: string
+      assesed: string
     },
   ]
+  technologies?: string[]
+  dates: string[]
+  openPositions?: [
+    {
+      position: string
+      amount: number
+      skills?: string[]
+    },
+  ]
+}
+
+export default function Projects() {
+  // All projects from the DB
+  // routes/projects/index.tsx
+  const projects = Route.useLoaderData()
+
+  const [sortingValues, setSortingValues] = useState<string[]>([])
+  const [nameSearchValue, setNameSearchValue] = useState<string>("")
+  const [memberName, setMemberName] = useState<string>("")
+  // Only these one are matching to the filtering values
+  const [projectsThoseAreShown, setProjectsThoseAreShown] = useState<
+    ProjectProps[]
+  >([])
+
+  // Filter the projects
+  useEffect(() => {
+    const projctsToShow: useState<ProjectProps[]> = searchAlgorithm3000(
+      nameSearchValue,
+      projects,
+      sortingValues,
+      setMemberName
+    )
+    setProjectsThoseAreShown(projctsToShow)
+  }, [nameSearchValue, projects, sortingValues, setMemberName])
 
   return (
     <PageContainer>
@@ -157,18 +83,27 @@ export default function Projects() {
         position={"relative"}
         top={"-180px"} // 'SearchAndFilterElement' is moved on top of the hero image - this has to follow :)
       >
-        <Heading lineHeight={"84px"}>Find More Projects</Heading>
-        <Text color={"firma.shade"} mb={"10px"}>
-          Lorem Ipsum has been the industry's standard dummy text
-        </Text>
+        <Heading lineHeight={"84px"}>Find Projects</Heading>
+        <Flex justifyContent={"space-between"} mb={"10px"}>
+          <Text color={"firma.shade"}>
+            You can find all of theFIRMA projects here.
+          </Text>
 
-        {projectDummyData.map((project) => (
+          {/* projectsThoseAreShown / projects */}
+          {(sortingValues.length !== 0 || nameSearchValue !== "") && (
+            <Text color={"firma.shade"}>
+              {projectsThoseAreShown.length} of {projects.length} Projects Shown
+            </Text>
+          )}
+        </Flex>
+
+        {projectsThoseAreShown?.map((project) => (
           <Link
             key={project.id}
             to={`/projects/$projectId`}
-            params={{ projectId: project.id.toString() }}
+            params={{ projectId: String(project.id) }}
           >
-            <ProjectContainer data={project} />
+            <ProjectContainer data={project} memberName={memberName} />
           </Link>
         ))}
       </Flex>

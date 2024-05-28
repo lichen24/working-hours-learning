@@ -35,22 +35,18 @@ export const Filter: React.FC<FilterProps> = ({
   // This will check if the value is already a soritng value
   // remove it if it is
   // add it if it is not
+
   const handleValueClicked = (item: string) => {
     if (sortingValues.includes(item)) {
       setSortingValues(sortingValues.filter((value: string) => value !== item))
     } else {
       setSortingValues([...sortingValues, item])
+      console.log("sorting values: ", sortingValues)
     }
   }
 
   return (
-    <Flex
-      position={"relative"}
-      w={"220px"}
-      minW={"220px"}
-      maxW={"220px"}
-      alignItems={"center"}
-    >
+    <Flex position={"relative"} w={"full"} alignItems={"center"}>
       <Text
         pl={"75px"}
         color={"firma.shade"}
@@ -63,7 +59,11 @@ export const Filter: React.FC<FilterProps> = ({
         {label}
       </Text>
 
-      <Menu closeOnSelect={closeOnSelect} isLazy={true}>
+      <Menu
+        closeOnSelect={closeOnSelect}
+        isLazy={true}
+        lazyBehavior="keepMounted"
+      >
         <MenuButton
           as={Button}
           p={"15px"}
@@ -77,7 +77,7 @@ export const Filter: React.FC<FilterProps> = ({
           fontSize={"18px"}
           fontWeight={"500"}
         >
-          Select...
+          Select
         </MenuButton>
 
         <MenuList>

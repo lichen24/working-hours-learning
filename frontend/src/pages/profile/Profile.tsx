@@ -1,12 +1,171 @@
-import { Heading } from "@chakra-ui/react"
 import PageContainer from "../../components/PageContainer"
+import { useEffect } from "react"
+import {
+  Heading,
+  Image,
+  Flex,
+  Text,
+  Icon,
+  Tab,
+  TabList,
+  Tabs,
+  TabPanels,
+  TabPanel,
+} from "@chakra-ui/react"
+import { Route } from "../../routes/profile.$profileId"
+import { Biography } from "./components/Biography"
+import { ProjectHistory } from "./components/ProjectHistory"
+import { OpenApplications } from "./components/OpenApplications"
+import { OwnProjects } from "./components/OwnProjects"
+import defaultProfileBg from "../../assets/defaultProfileBg.png"
+import profileAvatar from "../../assets/profileAvatar.png"
 
-function Profile() {
+export default function Profile() {
+  // routes/profile.$profileId.tsx
+  const profile = Route.useLoaderData()
+
+  useEffect(() => {
+    window.scrollTo(0, 0)
+  }, [])
+
+  const IconText = ({ children }: { children: React.ReactNode }) => (
+    <Flex align={"center"} gap={2} flexShrink={0} mr={"20px"}>
+      {children}
+    </Flex>
+  )
+
   return (
     <PageContainer>
-      <Heading>Profile</Heading>
+      <Flex
+        w={{ sm: "100%", md: "80%" }}
+        border={"1px solid #E9ECEF"}
+        minH={"80vh"}
+        direction={"column"}
+        alignItems={"center"}
+        mt={"50px"}
+      >
+        <Flex minH={"150px"} maxH={"250px"}>
+          <Image src={defaultProfileBg} alt={profile.name} />{" "}
+        </Flex>
+
+        {/* Profile img, name, and other info */}
+        <Flex
+          w={{ sm: "90%", md: "85%" }}
+          top={{ sm: "-50px", md: "-75px" }}
+          position={"relative"}
+          align={"center"}
+        >
+          <Image
+            src={profileAvatar}
+            alt={profile.name}
+            h={{ sm: "100px", md: "150px" }}
+          />
+
+          <Flex direction={"column"} ml={"20px"} h={"90px"} w={"full"}>
+            {/* Make sure the white text is visible */}
+            <Flex>
+              <Heading
+                color={"white"}
+                bg={"rgb(0,0,0,0.5)"}
+                boxShadow={"0px 0px 4px 4px rgba(0,0,0,0.5)"}
+                size={"lg"}
+              >
+                {profile.name}
+              </Heading>
+            </Flex>
+
+            <Flex
+              color={"firma.shade"}
+              align={"center"}
+              mt={"20px"}
+              wrap={"wrap"}
+            >
+              <IconText>
+                <Icon />
+                <Text>{profile.email}</Text>
+              </IconText>
+              <IconText>
+                <Icon />
+                <Text>{profile.class}</Text>
+              </IconText>
+              <IconText>
+                <Icon />
+                <Text>{profile.graduated ? "Yes" : "No"}</Text>
+              </IconText>
+              <IconText>
+                <Icon />
+                <Text>{profile.available ? "Yes" : "No"}</Text>
+              </IconText>
+            </Flex>
+          </Flex>
+        </Flex>
+
+        {/* Tabs */}
+        <Flex
+          w={{ sm: "90%", md: "85%" }}
+          position={"relative"}
+          top={{ sm: "-50px", md: "-75px" }}
+          mt={"20px"}
+        >
+          <Tabs isLazy>
+            <TabList>
+              <Tab
+                _selected={{
+                  color: "firma.main",
+                  borderBottom: "2px solid",
+                }}
+              >
+                Biography
+              </Tab>
+              <Tab
+                _selected={{
+                  color: "firma.main",
+                  borderBottom: "2px solid",
+                }}
+              >
+                Project History
+              </Tab>
+              <Tab
+                _selected={{
+                  color: "firma.main",
+                  borderBottom: "2px solid",
+                }}
+              >
+                Open Applications
+              </Tab>
+              <Tab
+                _selected={{
+                  color: "firma.main",
+                  borderBottom: "2px solid",
+                }}
+              >
+                Own Projects
+              </Tab>
+            </TabList>
+
+            <TabPanels>
+              <TabPanel>
+                <Biography
+                  aboutMe={profile.aboutMe}
+                  interestedRoles={profile.interestedRoles}
+                  notInterestedRoles={profile.notInterestedRoles}
+                  skills={profile.skills}
+                  skillsToLearn={profile.skillsToLearn}
+                />
+              </TabPanel>
+              <TabPanel>
+                <ProjectHistory />
+              </TabPanel>
+              <TabPanel>
+                <OpenApplications />
+              </TabPanel>
+              <TabPanel>
+                <OwnProjects />
+              </TabPanel>
+            </TabPanels>
+          </Tabs>
+        </Flex>
+      </Flex>
     </PageContainer>
   )
 }
-
-export default Profile
