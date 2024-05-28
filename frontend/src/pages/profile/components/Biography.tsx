@@ -57,7 +57,10 @@ export const Biography: React.FC<BiographyProps> = ({
         <Flex wrap={"wrap"} left={"-10px"} position={"relative"}>
           {skillsToLearn?.map((skill) => <Tag key={skill} text={skill} />)}
         </Flex>
-        <Button rightIcon={<Icon />}>Edit Profile</Button>
+
+        <Button rightIcon={<Icon />} mt={"auto"}>
+          Edit Profile
+        </Button>
       </Flex>
     </Flex>
   )

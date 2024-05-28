@@ -38,7 +38,7 @@ export default function Profile() {
     <PageContainer>
       <Flex
         w={{ sm: "100%", md: "80%" }}
-        border={"1px solid black"}
+        border={"1px solid #E9ECEF"}
         minH={"80vh"}
         direction={"column"}
         alignItems={"center"}
@@ -50,7 +50,7 @@ export default function Profile() {
 
         {/* Profile img, name, and other info */}
         <Flex
-          w={{ sm: "95%", md: "80%" }}
+          w={{ sm: "90%", md: "85%" }}
           top={{ sm: "-50px", md: "-75px" }}
           position={"relative"}
           align={"center"}
@@ -102,7 +102,7 @@ export default function Profile() {
 
         {/* Tabs */}
         <Flex
-          w={{ sm: "95%", md: "80%" }}
+          w={{ sm: "90%", md: "85%" }}
           position={"relative"}
           top={{ sm: "-50px", md: "-75px" }}
           mt={"20px"}
