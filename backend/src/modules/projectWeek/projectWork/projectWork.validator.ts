@@ -20,12 +20,14 @@ export const createProjectWork = z.object({
     weekId,
     courseId,
     projectId,
-    userId,
     remoteWork,
     workDescription,
     startTime,
     endTime,
     role,
+  }),
+  params: z.object({
+    userId: z.string().uuid().optional(),
   }),
 })
 
@@ -54,9 +56,19 @@ export const projectworkgetById = z.object({
   }),
 })
 
+export const projectWorkWeekGet = z.object({
+  body: z.object({
+    weekId,
+  }),
+  params: z.object({
+    userId,
+  }),
+})
+
 export const ProjectWorkValidator = {
   createProjectWork,
   updateProjectWork,
   verifyProjectWork,
   projectworkgetById,
+  projectWorkWeekGet,
 }

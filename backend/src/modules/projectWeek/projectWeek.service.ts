@@ -7,13 +7,15 @@ import { StatusCodes } from "http-status-codes"
 
 //creates week
 const create = async (
-  input: z.infer<typeof projectWeekValidator.createProjectWeek>["body"]
+  input: z.infer<typeof projectWeekValidator.createProjectWeek>["body"],
+  id: string
 ) => {
   const week = getCurrentWeekNumber()
   const createWeek = await client.projectWeek.create({
     data: {
       ...input,
       week,
+      userId: id,
     },
   })
   if (!createWeek) {
