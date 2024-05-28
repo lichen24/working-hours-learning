@@ -2,6 +2,8 @@
 
 Please use the following guide for your Git commits. Following this guide will make the content of commits easier to understand for everyone. This can be made slightly easier by downloading `Conventional Commits` extension for VSCode. This extension will add a (`O`) button next to the normal commit button. This app has Gitmojis automatically enabled, prompts for these should be disabled in the extension settings.  
 
+Make commits every time a part of your route works. If you make a big commit it makes reviewing the code more difficult and you cannot really specify the type and scope of what you were doing.
+
 `main` branch is protected, so only owners can merge there. Everyone else should merge their branch with working code to the `dev` branch. Ideally you should not merge broken code anywhere.
 
 ### **NO EMOJIS WILL BE USED IN THE COMMIT MESSAGES**
