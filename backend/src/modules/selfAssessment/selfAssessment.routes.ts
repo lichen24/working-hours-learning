@@ -26,8 +26,8 @@ selfAssessmentRouter.get("/course/:id/grades-average", (req, res) => {
   selfAssessmentController.calculateUsersGradesAverageOnCourseByCourseId(
     req,
     res
-  );
-});
+  )
+})
 
 selfAssessmentRouter.get("/project/:id", (req, res) => {
   selfAssessmentController.getSelfAssessmentsByProjectId(req, res)
