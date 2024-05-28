@@ -50,10 +50,16 @@ const updateExistingProjectWeek = async (req: Request, res: Response) => {
 }
 
 const SentWeek = async (req: Request, res: Response) => {
-  const body = req.body as z.infer<typeof sentProjectWeek>["body"]
-  const body2 = req.body as z.infer<typeof updateProjectWork>["body"]
-  const updateWeek = await projectWeekService.sent(req.params.id, body)
-  const updateWork = await projectWorkService.update(req.params.id, body2)
+  const projectWeekBody = req.body as z.infer<typeof sentProjectWeek>["body"]
+  const projectWorkBody = req.body as z.infer<typeof updateProjectWork>["body"]
+  const updateWeek = await projectWeekService.sent(
+    req.params.id,
+    projectWeekBody
+  )
+  const updateWork = await projectWorkService.update(
+    req.params.id,
+    projectWorkBody
+  )
   console.log(
     "(👉ﾟヮﾟ)👉 Succsesfully updated these fields: " + updateWeek + updateWork
   )
