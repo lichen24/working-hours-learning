@@ -4,6 +4,7 @@ import Footer from "../components/Footer"
 import { TanStackRouterDevtools } from "@tanstack/router-devtools"
 import PageContainer from "../components/PageContainer"
 import { Flex, Heading } from "@chakra-ui/react"
+import { isAuthenticated } from "../utils/auth"
 
 export const Route = createRootRoute({
   notFoundComponent: () => (
@@ -13,6 +14,12 @@ export const Route = createRootRoute({
       </Flex>
     </PageContainer>
   ),
+  beforeLoad: async () => {
+    if (!isAuthenticated()) {
+      console.log("User is not authenticated")
+      throw redirect({ to: "/login" })
+    }
+  },
   component: () => (
     <>
       <Navbar />

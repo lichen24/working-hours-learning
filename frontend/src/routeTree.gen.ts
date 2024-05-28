@@ -13,6 +13,7 @@ import { createFileRoute } from '@tanstack/react-router'
 // Import Routes
 
 import { Route as rootRoute } from './routes/__root'
+import { Route as LoginImport } from './routes/login'
 import { Route as ProjectsIndexImport } from './routes/projects/index'
 import { Route as ProjectsProjectIdImport } from './routes/projects/$projectId'
 import { Route as ProfileProfileIdImport } from './routes/profile.$profileId'
@@ -23,7 +24,6 @@ const WorkingHoursLazyImport = createFileRoute('/workingHours')()
 const TestLazyImport = createFileRoute('/test')()
 const StaffLazyImport = createFileRoute('/staff')()
 const PlaybooksLazyImport = createFileRoute('/playbooks')()
-const LoginLazyImport = createFileRoute('/login')()
 const EventsLazyImport = createFileRoute('/events')()
 const IndexLazyImport = createFileRoute('/')()
 
@@ -49,15 +49,15 @@ const PlaybooksLazyRoute = PlaybooksLazyImport.update({
   getParentRoute: () => rootRoute,
 } as any).lazy(() => import('./routes/playbooks.lazy').then((d) => d.Route))
 
-const LoginLazyRoute = LoginLazyImport.update({
-  path: '/login',
-  getParentRoute: () => rootRoute,
-} as any).lazy(() => import('./routes/login.lazy').then((d) => d.Route))
-
 const EventsLazyRoute = EventsLazyImport.update({
   path: '/events',
   getParentRoute: () => rootRoute,
 } as any).lazy(() => import('./routes/events.lazy').then((d) => d.Route))
+
+const LoginRoute = LoginImport.update({
+  path: '/login',
+  getParentRoute: () => rootRoute,
+} as any)
 
 const IndexLazyRoute = IndexLazyImport.update({
   path: '/',
@@ -90,18 +90,18 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexLazyImport
       parentRoute: typeof rootRoute
     }
+    '/login': {
+      id: '/login'
+      path: '/login'
+      fullPath: '/login'
+      preLoaderRoute: typeof LoginImport
+      parentRoute: typeof rootRoute
+    }
     '/events': {
       id: '/events'
       path: '/events'
       fullPath: '/events'
       preLoaderRoute: typeof EventsLazyImport
-      parentRoute: typeof rootRoute
-    }
-    '/login': {
-      id: '/login'
-      path: '/login'
-      fullPath: '/login'
-      preLoaderRoute: typeof LoginLazyImport
       parentRoute: typeof rootRoute
     }
     '/playbooks': {
@@ -160,8 +160,8 @@ declare module '@tanstack/react-router' {
 
 export const routeTree = rootRoute.addChildren({
   IndexLazyRoute,
+  LoginRoute,
   EventsLazyRoute,
-  LoginLazyRoute,
   PlaybooksLazyRoute,
   StaffLazyRoute,
   TestLazyRoute,
