@@ -1,18 +1,24 @@
 # Backend coding conduct
 
 ### Naming Conventions
-* Variables and Functions: Use camelCase.  
+
+- Variables and Functions: Use camelCase.
+
 ```typescript
-const courseId = z.string();
-const userId = z.string();
+const courseId = z.string()
+const userId = z.string()
 ```
 
 ### Commenting and Documentation
-* Single-line Comments: Use for brief explanations.
+
+- Single-line Comments: Use for brief explanations.
+
 ```typescript
 // This function retrieves user data by ID
 ```
-* Multi-line Comments: Use for more detailed explanations or complex logic.
+
+- Multi-line Comments: Use for more detailed explanations or complex logic.
+
 ```typescript
 /**
  * Retrieves user data by ID.
@@ -21,24 +27,31 @@ const userId = z.string();
  */
 function getUserById(userId: string): User { ... }
 ```
+
 ### Code Organization (Not necessary)
-* Imports: Organize imports in the following sequence:
-    1. Node.js built-in modules
-    2. Third-party modules
-    3. Internal modules
+
+- Imports: Organize imports in the following sequence:
+  1. Node.js built-in modules
+  2. Third-party modules
+  3. Internal modules
+
 ```typescript
-import fs from 'fs'; // Node.js built-in
-import express from 'express'; // Third-party
-import { getUserById } from './services/userService'; // Internal
+import fs from "fs" // Node.js built-in
+import express from "express" // Third-party
+import { getUserById } from "./services/userService" // Internal
 ```
+
 ### Error Handling
-* Handle errors gracefully and provide meaningful error messages.
-* Use try-catch blocks where necessary and avoid leaving unhandled promises.
+
+- Handle errors gracefully and provide meaningful error messages.
+- Use try-catch blocks where necessary and avoid leaving unhandled promises.
 
 ### Testing
-* Route Testing: Create .rest files for route testing.
-* Documentation: Write documentation for routes after they are completed.
-Example .rest File
+
+- Route Testing: Create .rest files for route testing.
+- Documentation: Write documentation for routes after they are completed.
+  Example .rest File
+
 ```http
 # Get User By ID
 GET http://localhost:3001/api/v1/user/:userid
@@ -47,7 +60,9 @@ Cookie: auth-token=TOKEN_HERE
 ```
 
 ## API Design and RESTful Principles
-* RESTful Routes: Follow RESTful principles for designing routes. Use appropriate HTTP methods and status codes.
+
+- RESTful Routes: Follow RESTful principles for designing routes. Use appropriate HTTP methods and status codes.
+
 ```http
 GET /users/:id       // Get a user by ID
 POST /users          // Create a new user
@@ -55,7 +70,8 @@ PUT /users/:id       // Update a user by ID
 DELETE /users/:id    // Delete a user by ID
 ```
 
-* Request Validation: Validate incoming requests using a schema validation library like Zod.
+- Request Validation: Validate incoming requests using a schema validation library like Zod.
+
 ```typescript
 export const updateProjectValidator = z.object({
   body: z.object({
@@ -74,20 +90,24 @@ export const updateProjectValidator = z.object({
 ```
 
 ## Version Control and Collaboration
-* Use GitLab for version control
-* Code Reviews: Code reviews will be conducted when the dev branch and main branch get merged by an owner.
-* Commit Messages: Use meaningful and descriptive commit messages.
+
+- Use GitLab for version control
+- Code Reviews: Code reviews will be conducted when the dev branch and main branch get merged by an owner.
+- Commit Messages: Use meaningful and descriptive commit messages.
+
 ```text
 feat: add user authentication
 fix: correct validation logic for user input
 ```
 
 ### Best Practices
-* Fix Issues Promptly: Do not leave issues for others to fix. Address problems as soon as they are identified.
-* Consistent Formatting: Use a formatter like Prettier to maintain consistent code formatting.
-* Linting: Use ESLint to enforce code quality and consistency.  
+
+- Fix Issues Promptly: Do not leave issues for others to fix. Address problems as soon as they are identified.
+- Consistent Formatting: Use a formatter like Prettier to maintain consistent code formatting.
+- Linting: Use ESLint to enforce code quality and consistency.
 
 ## Schema Guide
+
 ### Prisma Schema
 
 ```prisma
@@ -105,15 +125,17 @@ model User {
     @@map("users")
 }
 ```
-* Naming Conventions: Use PascalCase for model names and camelCase for field names.
 
-* Define relations clearly and use meaningful names for relation fields.
+- Naming Conventions: Use PascalCase for model names and camelCase for field names.
 
-* Always map the model in plural like ``"users"`` instead of ``"user"``.
+- Define relations clearly and use meaningful names for relation fields.
+
+- Always map the model in plural like `"users"` instead of `"user"`.
 
 ### Migrations
-* Keep migration files organized and provide meaningful names for each migration.
+
+- Keep migration files organized and provide meaningful names for each migration.
 
 ### Database Configuration
-* Ensure the database configuration is stored securely and not hard-coded in the application code. Use environment variables.
 
+- Ensure the database configuration is stored securely and not hard-coded in the application code. Use environment variables.
