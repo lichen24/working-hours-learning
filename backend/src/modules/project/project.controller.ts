@@ -47,6 +47,7 @@ const createProject = async (req: Request, res: Response) => {
     start,
     end,
     languages,
+    isUnderNDA,
   } = body
 
   const startDate = new Date(start)
@@ -86,6 +87,7 @@ const createProject = async (req: Request, res: Response) => {
     startDate,
     endDate,
     languages as LangCode[],
+    isUnderNDA,
     logoId
   )
 

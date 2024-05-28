@@ -13,6 +13,7 @@ type PrismaProjectResponse = Prisma.ProjectGetPayload<{
     name: true
     description: true
     languages: true
+    isUnderNDA: true
     projectManager: {
       select: { id: true; firstName: true; lastName: true; email: true }
     }
@@ -55,6 +56,7 @@ const createProject = async (
   startDate: Date,
   endDate: Date,
   languageCodes: LangCode[],
+  isUnderNDA: boolean,
   logoId?: string
 ) => {
   const createdProject = await client.project.create({
@@ -74,6 +76,7 @@ const createProject = async (
           })),
         },
       },
+      isUnderNDA,
       logoId,
     },
   })
@@ -95,6 +98,7 @@ const getAllProjects = async (status?: $Enums.ProjectStatus) => {
       name: true,
       description: true,
       languages: true,
+      isUnderNDA: true,
       projectManager: {
         select: { id: true, firstName: true, lastName: true, email: true },
       },
@@ -138,6 +142,7 @@ const getProjectById = async (unique: Prisma.ProjectWhereUniqueInput) => {
       name: true,
       description: true,
       languages: true,
+      isUnderNDA: true,
       projectManager: {
         select: { id: true, firstName: true, lastName: true, email: true },
       },
@@ -188,7 +193,7 @@ const projectResponseMap = (project: PrismaProjectResponse) => {
     id: project.id,
     name: project.name,
     description: project.description,
-    logoUrl: `${env.BACKEND_URL}/api/v1/project/logo/${project.id}`,
+    logoUrl: `${env.BACKEND_HOST}/api/v1/project/logo/${project.id}`,
 
     // Members
     projectManager: project.projectManager,
@@ -200,6 +205,8 @@ const projectResponseMap = (project: PrismaProjectResponse) => {
       email: member.user.email,
       role: member.role.name,
     })),
+
+    isUnderNDA: project.isUnderNDA,
 
     // Opens positions and skills
     openPositionsOnProject: project.openPositionsOnProject.map((position) => ({
