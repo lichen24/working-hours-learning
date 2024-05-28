@@ -36,7 +36,7 @@ Description: Retrieves a list of all available courses.
 ```typescript
 {
   name: string
-  isActive: string
+  isActive: boolean
 }
 ```
 
