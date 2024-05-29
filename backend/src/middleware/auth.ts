@@ -1,6 +1,7 @@
 import { NextFunction, Request, Response } from "express"
 import { StatusCodes } from "http-status-codes"
 import jwt from "jsonwebtoken"
+import client from "../db/prisma"
 import { RequestError } from "../utils/errors"
 import { JWTPayload, JWT_ALG, JWT_ISSUER, JWT_PUBLIC_KEY } from "../utils/jwt"
 
@@ -27,6 +28,13 @@ function verifyAndContinue(req: Request, res: Response, next: NextFunction) {
         return next()
       }
       req.user = decoded as JWTPayload
+
+      const user = client.user.findUnique({ where: { id: req.user.userId } })
+      if (!user) {
+        res.clearCookie("auth-token")
+        throw new RequestError(StatusCodes.UNAUTHORIZED, "Invalid token")
+      }
+
       next()
     }
   )
@@ -49,6 +57,13 @@ function verifyOrThrow(req: Request, res: Response, next: NextFunction) {
         throw new RequestError(StatusCodes.UNAUTHORIZED, "Invalid token")
       }
       req.user = decoded as JWTPayload
+
+      const user = client.user.findUnique({ where: { id: req.user.userId } })
+      if (!user) {
+        res.clearCookie("auth-token")
+        throw new RequestError(StatusCodes.UNAUTHORIZED, "Invalid token")
+      }
+
       next()
     }
   )
