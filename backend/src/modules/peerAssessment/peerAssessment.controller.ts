@@ -24,6 +24,11 @@ const getPeerAssessmentById = async (req: Request, res: Response) => {
 const getAllPeerAssessments = async (res: Response) => {
   try {
     const response = await peerAssessmentService.getAll()
+
+    if (!response.length) {
+      return res.status(404).send("No peer assessment records were found.")
+    }
+
     res.json(response)
   } catch {
     res.status(500).send("Oops! Something went wrong.")
@@ -48,6 +53,13 @@ const createNewPeerAssessment = async (req: Request, res: Response) => {
 const getPeerAssessmentsByAssesserId = async (req: Request, res: Response) => {
   try {
     const response = await peerAssessmentService.getByAssesserId(req.params.id)
+
+    if (!response.length) {
+      return res
+        .status(404)
+        .send("No peer assessments were found for the requested assesser.")
+    }
+
     res.json(response)
   } catch {
     res.status(500).send("Oops! Something went wrong.")
@@ -57,6 +69,13 @@ const getPeerAssessmentsByAssesserId = async (req: Request, res: Response) => {
 const getPeerAssessmentsByAssessedId = async (req: Request, res: Response) => {
   try {
     const response = await peerAssessmentService.getByAssessedId(req.params.id)
+
+    if (!response.length) {
+      return res
+        .status(404)
+        .send("No peer assessments were found for the requested assessed.")
+    }
+
     res.json(response)
   } catch {
     res.status(500).send("Oops! Something went wrong.")
@@ -73,7 +92,9 @@ const calculateUsersGradesAverageOnCourseByCourseId = async (
     )
 
     if (!peerAssessments.length) {
-      return res.status(400).send("The requested course could not be found.")
+      return res
+        .status(404)
+        .send("No peer assessments were found for the requested course.")
     }
 
     // use userId's included in peerAssessments to find the corresponding user's data
