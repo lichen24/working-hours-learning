@@ -264,23 +264,19 @@
 [
   {
     "selfAssessmentId": "9dc17e35-5068-447a-bd2f-7b147250e836",
-    "assesserId": "e2f36e1a-3b2c-4042-97c2-98e3d3a9d6e3",
-    "assessedId": "44c31e7d-2de7-40a3-b03c-f9fb3a28dc29",
+    "userId": "e2f36e1a-3b2c-4042-97c2-98e3d3a9d6e3",
     "courseId": "7ab16827-ec3e-49e0-8f3d-01f8c750e44c",
     "projectId": "431a40a4-8ef6-4cf0-9eae-b216bce3de75",
     "gradesAverage": "3.75",
-    "assesserStudentName": "john doe",
-    "assessedStudentName": "jane doe"
+    "studentName": "john doe"
   },
   {
     "selfAssessmentId": "98b67568-0d94-4b11-ba26-4b7a53907d42",
-    "assesserId": "11db89cb-f1cf-484a-bf3e-17d3c0d6f80f",
-    "assessedId": "6bfa8d57-38fc-4d29-b079-7b03743d4578",
+    "userId": "11db89cb-f1cf-484a-bf3e-17d3c0d6f80f",
     "courseId": "db0b6f8c-4b17-4f69-a030-2e0ee162667b",
     "projectId": "08e7c26e-06a2-4bc7-9e32-7d6ed02fd6b2",
     "gradesAverage": "2.50",
-    "assesserStudentName": "alice smith",
-    "assessedStudentName": "bob brown"
+    "studentName": "alice smith"
   }
 ]
 ```
