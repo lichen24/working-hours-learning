@@ -5,6 +5,7 @@ import {
   ProjectScope,
   ProjectStatus,
   User,
+  Course,
 } from "@prisma/client"
 import bcrypt from "bcrypt"
 import { randomInt } from "crypto"
@@ -19,6 +20,7 @@ export type CreateUserSeed = User
 export type CreateProjectSeed = Project & {
   languages: { id: string; code: LangCode }[]
 }
+export type CreateCourseSeed = Course
 
 export const hardcodedSampleUsers: CreateUserSeed[] = [
   {
@@ -151,6 +153,14 @@ export const hardcodedSkills = [
   { id: uuid(), name: "Java" },
   { id: uuid(), name: "JavaScript" },
   { id: uuid(), name: "Typescript" },
+]
+
+export const hardcodedCourse: CreateCourseSeed[] = [
+  {
+    id: uuid(),
+    name: "Internship",
+    isActive: true,
+  },
 ]
 
 export function generateFakeStudents(amount: number): CreateUserSeed[] {
