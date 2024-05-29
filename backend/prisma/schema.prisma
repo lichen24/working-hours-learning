@@ -369,8 +369,8 @@ model ProjectWork {
     remoteWork      Boolean
     role            Roles
     workDescription String
-    startTime       DateTime    
-    endTime         DateTime   
+    startTime       DateTime
+    endTime         DateTime
     sent            Boolean     @default(false)
     accepted        Boolean     @default(false)
     adminsComment   String?
@@ -433,8 +433,8 @@ model Booking {
     reservableId String
 
     date      DateTime @db.Date
-    startTime DateTime
-    endTime   DateTime
+    startTime Int
+    endTime   Int
 
     createdAt DateTime @default(now())
     updatedAt DateTime @updatedAt
