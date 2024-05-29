@@ -3,10 +3,11 @@ export const profileData = [
     id: 1,
     name: "Tauno Ykkönen",
     status: "Active",
-    email: "tauno.ykkönen@edu.turkuamk.fi",
+    email: "tauno.ykkonen@edu.turkuamk.fi",
     class: "PTIVIS21O",
     graduated: false,
     available: true,
+    visiableInStaffPage: true,
     aboutMe:
       "I am a student at Turku University of Applied Sciences. I am studying Information Technology. I am interested in web development and I am looking for a job as a frontend developer.",
     interestedRoles: ["Frontend Developer"],

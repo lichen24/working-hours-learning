@@ -12,13 +12,14 @@ import {
   TabPanels,
   TabPanel,
 } from "@chakra-ui/react"
-import { Route } from "../../routes/profile.$profileId"
 import { Biography } from "./components/Biography"
 import { ProjectHistory } from "./components/ProjectHistory"
 import { OpenApplications } from "./components/OpenApplications"
 import { CurrentProjects } from "./components/CurrentProjects"
 import defaultProfileBg from "../../assets/defaultProfileBg.png"
 import profileAvatar from "../../assets/profileAvatar.png"
+
+import { Route } from "../../routes/profile.$profileId/index"
 
 export default function Profile() {
   // routes/profile.$profileId.tsx
@@ -158,6 +159,7 @@ export default function Profile() {
                   notInterestedRoles={profile.notInterestedRoles}
                   skills={profile.skills}
                   skillsToLearn={profile.skillsToLearn}
+                  profileId={String(profile.id)}
                 />
               </TabPanel>
               <TabPanel>

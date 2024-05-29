@@ -116,7 +116,7 @@ export default function Navbar() {
                     to={"/profile/$profileId"}
                     params={{ profileId: String(user.id) }}
                   >
-                    <MenuItem>Profile</MenuItem>
+                    <MenuItem>My Profile</MenuItem>
                   </Link>
 
                   {/* // TODO: Logout */}

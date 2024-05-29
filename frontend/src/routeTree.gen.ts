@@ -16,7 +16,8 @@ import { Route as rootRoute } from './routes/__root'
 import { Route as LoginImport } from './routes/login'
 import { Route as ProjectsIndexImport } from './routes/projects/index'
 import { Route as ProjectsProjectIdImport } from './routes/projects/$projectId'
-import { Route as ProfileProfileIdImport } from './routes/profile.$profileId'
+import { Route as ProfileProfileIdIndexImport } from './routes/profile.$profileId/index'
+import { Route as ProfileProfileIdEditImport } from './routes/profile.$profileId/edit'
 
 // Create Virtual Routes
 
@@ -74,8 +75,13 @@ const ProjectsProjectIdRoute = ProjectsProjectIdImport.update({
   getParentRoute: () => rootRoute,
 } as any)
 
-const ProfileProfileIdRoute = ProfileProfileIdImport.update({
-  path: '/profile/$profileId',
+const ProfileProfileIdIndexRoute = ProfileProfileIdIndexImport.update({
+  path: '/profile/$profileId/',
+  getParentRoute: () => rootRoute,
+} as any)
+
+const ProfileProfileIdEditRoute = ProfileProfileIdEditImport.update({
+  path: '/profile/$profileId/edit',
   getParentRoute: () => rootRoute,
 } as any)
 
@@ -132,13 +138,6 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof WorkingHoursLazyImport
       parentRoute: typeof rootRoute
     }
-    '/profile/$profileId': {
-      id: '/profile/$profileId'
-      path: '/profile/$profileId'
-      fullPath: '/profile/$profileId'
-      preLoaderRoute: typeof ProfileProfileIdImport
-      parentRoute: typeof rootRoute
-    }
     '/projects/$projectId': {
       id: '/projects/$projectId'
       path: '/projects/$projectId'
@@ -151,6 +150,20 @@ declare module '@tanstack/react-router' {
       path: '/projects'
       fullPath: '/projects'
       preLoaderRoute: typeof ProjectsIndexImport
+      parentRoute: typeof rootRoute
+    }
+    '/profile/$profileId/edit': {
+      id: '/profile/$profileId/edit'
+      path: '/profile/$profileId/edit'
+      fullPath: '/profile/$profileId/edit'
+      preLoaderRoute: typeof ProfileProfileIdEditImport
+      parentRoute: typeof rootRoute
+    }
+    '/profile/$profileId/': {
+      id: '/profile/$profileId/'
+      path: '/profile/$profileId'
+      fullPath: '/profile/$profileId'
+      preLoaderRoute: typeof ProfileProfileIdIndexImport
       parentRoute: typeof rootRoute
     }
   }
@@ -166,9 +179,10 @@ export const routeTree = rootRoute.addChildren({
   StaffLazyRoute,
   TestLazyRoute,
   WorkingHoursLazyRoute,
-  ProfileProfileIdRoute,
   ProjectsProjectIdRoute,
   ProjectsIndexRoute,
+  ProfileProfileIdEditRoute,
+  ProfileProfileIdIndexRoute,
 })
 
 /* prettier-ignore-end */

@@ -1,5 +1,7 @@
 import { Flex, Text, Divider, Center, Button, Icon } from "@chakra-ui/react"
 import { Tag } from "../../../components/Tag"
+import { Link } from "@tanstack/react-router"
+import { EditIcon } from "@chakra-ui/icons"
 
 export interface BiographyProps {
   aboutMe?: string
@@ -7,6 +9,7 @@ export interface BiographyProps {
   notInterestedRoles?: string[]
   skills?: string[]
   skillsToLearn?: string[]
+  profileId: string
 }
 
 export const Biography: React.FC<BiographyProps> = ({
@@ -15,6 +18,7 @@ export const Biography: React.FC<BiographyProps> = ({
   notInterestedRoles,
   skills,
   skillsToLearn,
+  profileId,
 }) => {
   return (
     <Flex direction={"column"} pt={"20px"}>
@@ -62,10 +66,14 @@ export const Biography: React.FC<BiographyProps> = ({
         <Flex wrap={"wrap"} left={"-10px"} position={"relative"}>
           {skillsToLearn?.map((skill) => <Tag key={skill} text={skill} />)}
         </Flex>
-
-        <Button rightIcon={<Icon />} mt={"auto"}>
-          Edit Profile
-        </Button>
+        <Link
+          to={"/profile/$profileId/edit"}
+          params={{ profileId: String(profileId) }}
+        >
+          <Button rightIcon={<EditIcon />} mt={"auto"}>
+            Edit Profile
+          </Button>
+        </Link>
       </Flex>
     </Flex>
   )
