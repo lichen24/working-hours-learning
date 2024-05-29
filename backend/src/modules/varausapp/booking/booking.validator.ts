@@ -2,7 +2,7 @@ import { z } from "zod"
 
 const createBookingValidator = z.object({
   body: z.object({
-    date: z.date(),
+    date: z.string().datetime(),
     startTime: z.number().min(0).max(23),
     endTime: z.number().min(0).max(23),
   }),
