@@ -38,10 +38,19 @@ const getByAssessedId = async (
   })
 }
 
+const getByCourseId = async (
+  unique: Prisma.PeerAssessmentWhereUniqueInput["courseId"]
+) => {
+  return await client.peerAssessment.findMany({
+    where: { courseId: unique },
+  })
+}
+
 export const peerAssessmentService = {
   create,
   get,
   getAll,
   getByAssesserId,
   getByAssessedId,
+  getByCourseId,
 }

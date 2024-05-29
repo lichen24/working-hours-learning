@@ -119,6 +119,7 @@ const calculateUsersGradesAverageOnCourseByCourseId = async (
           selfAssessmentId: assessment.id,
           userId: assessment.userId,
           courseId: assessment.courseId,
+          projectId: assessment.projectId,
           gradesAverage: gradesAverage.toFixed(2),
           studentName: studentNames[assessment.userId],
         }

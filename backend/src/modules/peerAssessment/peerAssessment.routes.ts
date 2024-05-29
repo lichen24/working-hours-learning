@@ -22,6 +22,13 @@ peerAssessmentRouter.get("/assessed/:id", (req, res) => {
   peerAssessmentController.getPeerAssessmentsByAssessedId(req, res)
 })
 
+peerAssessmentRouter.get("/course/:id/grades-average", (req, res) => {
+  peerAssessmentController.calculateUsersGradesAverageOnCourseByCourseId(
+    req,
+    res
+  )
+})
+
 peerAssessmentRouter.post("/", validator(createPeerAssessment), (req, res) => {
   peerAssessmentController.createNewPeerAssessment(req, res)
 })
