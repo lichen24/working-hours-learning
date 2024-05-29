@@ -47,12 +47,10 @@ import { getUserById } from "./services/userService" // Internal
 - Use try-catch blocks where necessary and avoid leaving unhandled promises.
 
 ### Testing
-
-- Route Testing: Create .rest files for route testing.
-- Documentation: Write documentation for routes after they are completed.
-  Example .rest File
-
-```http
+* Route Testing: Create .rest files for route testing.
+* Documentation: Write documentation for routes after they are completed.
+Example .rest File
+```https
 # Get User By ID
 GET http://localhost:3001/api/v1/user/:userid
 Content-Type: application/json
@@ -60,10 +58,8 @@ Cookie: auth-token=TOKEN_HERE
 ```
 
 ## API Design and RESTful Principles
-
-- RESTful Routes: Follow RESTful principles for designing routes. Use appropriate HTTP methods and status codes.
-
-```http
+* RESTful Routes: Follow RESTful principles for designing routes. Use appropriate HTTP methods and status codes.
+```https
 GET /users/:id       // Get a user by ID
 POST /users          // Create a new user
 PUT /users/:id       // Update a user by ID
