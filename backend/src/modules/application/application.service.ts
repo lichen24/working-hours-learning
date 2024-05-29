@@ -1,32 +1,11 @@
-import { ApplicationStatus } from "@prisma/client"
-import assert from "assert"
+import { Prisma } from "@prisma/client"
 import client from "../../db/prisma"
 
-// Function to create a new application
 async function createApplication(
-  projectId: string,
-  applicantId: string,
-  roleId: string,
-  skillId: string,
-  courseId: string,
-  priority: number,
-  body: string,
-  appliedAt?: Date,
-  status?: ApplicationStatus
+  createInput: Prisma.ApplicationsOnProjectUncheckedCreateInput
 ) {
-  // Create a new application in the database
   await client.applicationsOnProject.create({
-    data: {
-      projectId,
-      applicantId,
-      skillId,
-      roleId,
-      courseId,
-      priority,
-      body,
-      appliedAt,
-      status,
-    },
+    data: createInput,
   })
 }
 
@@ -63,39 +42,32 @@ async function findApplicationByFilter(filter: IApplicationFilter) {
 
   // Map the result to a simplified format
   return result.map((application) => ({
-    id: application.id.toString(),
+    id: application.id,
     status: application.status,
     priority: application.priority,
-    appliedAt: application.appliedAt.toISOString(),
+    appliedAt: application.appliedAt,
     project: {
-      id: application.project.id.toString(),
+      id: application.project.id,
       name: application.project.name,
       description: application.project.description,
       scope: application.project.scope,
     },
-    role: {
-      ...application.role,
-      id: application.roleId.toString(),
-    },
-    skill: {
-      ...application.skill,
-      id: application.skillId.toString(),
-    },
+    role: application.role,
+    skill: application.skill,
     applicant: {
-      id: application.applicantId.toString(),
+      id: application.applicantId,
       firstName: application.applicant.firstName,
       lastName: application.applicant.lastName,
       email: application.applicant.email,
       bio: application.applicant.bio,
     },
-    course: {
-      ...application.course,
-      id: application.id.toString(),
-    },
+    course: application.course,
   }))
 }
 
-// Function to check if a user is enrolled in an active course
+/**
+ * Function to check if a user is enrolled in an active course
+ */
 async function isUserInActiveCourse(
   userId: string,
   courseId: string
@@ -107,7 +79,9 @@ async function isUserInActiveCourse(
   return !!result
 }
 
-// Function to get the count of open positions in a project for a specific role
+/**
+ * Function to get the count of open positions in a project for a specific role
+ */
 async function getProjectPositionsOpenCount(
   projectId: string,
   roleId: string

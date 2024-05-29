@@ -3,6 +3,7 @@ import projectWeekService from "./projectWeek.service"
 import { z } from "zod"
 import {
   createProjectWeek,
+  getWeekUser,
   sentProjectWeek,
   updateProjectWeek,
 } from "./projectWeek.validator"
@@ -10,30 +11,35 @@ import { RequestError } from "../../utils/errors"
 import { StatusCodes } from "http-status-codes"
 import projectWorkService from "./projectWork/projectWork.service"
 import { updateProjectWork } from "./projectWork/projectWork.validator"
+
+//FetchUser
+export const FetchUser = async (req: Request, res: Response) => {
+  const userId = req.user!.userId
+  if (!userId) {
+    throw new RequestError(StatusCodes.NOT_FOUND, "USER NOT FOUND")
+  }
+  return userId
+}
+
 //Creates new project week, also check that theres no existing week by same id
+
+//try catch me could not get foreign key error handling to work otherwise
 const createNewProjectWeek = async (req: Request, res: Response) => {
-  const body = req.body as z.infer<typeof createProjectWeek>["body"]
-  const existingWeek = await projectWeekService.get({
-    weekId: body.weekId,
-  })
-  if (existingWeek) {
-    throw new RequestError(
-      StatusCodes.BAD_REQUEST,
-      "Week allready exists (╬▔皿▔)╯"
-    )
-  } else {
-    const week = await projectWeekService.create(body)
+  try {
+    const body = req.body as z.infer<typeof createProjectWeek>["body"]
+    const userId = await FetchUser(req, res)
+    const week = await projectWeekService.create(body, userId)
     if (!week) {
       throw new RequestError(
         StatusCodes.BAD_REQUEST,
         "Issue with non existing user, project or course (╬▔皿▔)╯"
       )
     } else {
-      res
-        .status(201)
-        .send("Created" + body)
-        .sendStatus(StatusCodes.CREATED)
+      return res.send(week)
     }
+  } catch {
+    console.log("Foreign key issue with given params")
+    res.status(400).send("Foreign key")
   }
 }
 
@@ -56,8 +62,20 @@ const SentWeek = async (req: Request, res: Response) => {
     .send("Succesfully sent work for review (✿◡‿◡)")
     .sendStatus(StatusCodes.OK)
 }
+
+const getUserWeeks = async (req: Request, res: Response) => {
+  const week = await projectWeekService.getUser(req.params.id)
+  if (!week) {
+    throw new RequestError(StatusCodes.BAD_REQUEST, "Issue with non existing")
+  } else {
+    res.json(week)
+    return
+  }
+}
+
 export const projectWeekController = {
   createNewProjectWeek,
   updateExistingProjectWeek,
   SentWeek,
+  getUserWeeks,
 }

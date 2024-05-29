@@ -1,39 +1,34 @@
 import { NextFunction, Request, Response } from "express"
 import { z } from "zod"
 import projectWorkService from "./projectWork.service"
-import {
-  createProjectWork,
-  updateProjectWork,
-  verifyProjectWork,
-} from "./projectWork.validator"
+import { ProjectWorkValidator } from "./projectWork.validator"
 import { RequestError } from "../../../utils/errors"
 import { StatusCodes } from "http-status-codes"
+import { getWeekUser } from "../projectWeek.validator"
+import { FetchUser } from "../projectWeek.controller"
 
 //Creates new projectWork entry
 const createNewProjectWork = async (req: Request, res: Response) => {
-  const body = req.body as z.infer<typeof createProjectWork>["body"]
-  const existing = await projectWorkService.get({
-    //verifies that theres no all ready existing entry by same id
-    id: body.id,
-  })
-  if (existing) {
-    console.log(existing)
-    res.status(400).json({ Exists: existing })
+  const body = req.body as z.infer<
+    typeof ProjectWorkValidator.createProjectWork
+  >["body"]
+  const userId = await FetchUser(req, res)
+  const newWork = await projectWorkService.create(body, userId)
+
+  if (!newWork) {
+    throw new RequestError(
+      StatusCodes.BAD_REQUEST,
+      "Issue with non existing user, project or course or even missing project week (╬▔皿▔)╯"
+    )
   } else {
-    const newWork = await projectWorkService.create(body)
-    res.status(201).json({ created: newWork }).sendStatus(StatusCodes.CREATED)
-    if (!newWork) {
-      throw new RequestError(
-        StatusCodes.BAD_REQUEST,
-        "Issue with non existing user, project or course or even missing project week (╬▔皿▔)╯"
-      )
-    }
+    res.json({ created: newWork })
   }
 }
-
 //SentsProjectWork
 const sentExistingProjectWork = async (req: Request, res: Response) => {
-  const body = req.body as z.infer<typeof updateProjectWork>["body"]
+  const body = req.body as z.infer<
+    typeof ProjectWorkValidator.updateProjectWork
+  >["body"]
   const data = await projectWorkService.update(req.params.id, body)
   console.log(data)
   res.status(200).json(data).sendStatus(StatusCodes.OK)
@@ -41,13 +36,69 @@ const sentExistingProjectWork = async (req: Request, res: Response) => {
 
 //verifySingularProjectWork
 const verifySentProjectWork = async (req: Request, res: Response) => {
-  const body = req.body as z.infer<typeof verifyProjectWork>["body"]
+  const body = req.body as z.infer<
+    typeof ProjectWorkValidator.verifyProjectWork
+  >["body"]
   const data = await projectWorkService.verify(req.params.id, body)
   console.log(data)
   res.status(200).json(data).sendStatus(StatusCodes.OK)
 }
+
+const getProjectWork = async (req: Request, res: Response) => {
+  const params = req.params as z.infer<
+    typeof ProjectWorkValidator.projectworkgetById
+  >["params"]
+  const data = await projectWorkService.get({ id: params.id })
+  //Dates are in iso format so DATEANDTIME together
+  const start = data!.startTime
+
+  const end = data!.endTime
+
+  // @ts-ignore: Object is possibly 'null' or date stuff.
+  const hours = calculateDuration(start, end)
+  res.json({
+    "ProjectDone: ": data,
+    "Hours done: ": hours,
+  })
+}
+
+const getWeeksProjectWork = async (req: Request, res: Response) => {
+  const body = req.body as z.infer<
+    typeof ProjectWorkValidator.projectWorkWeekGet
+  >["body"]
+  const getWeek = await projectWorkService.getUsersWeek(req.params.id, body)
+  const map = getWeek.map((element) => {
+    // @ts-ignore: Object is possibly 'null' or date stuff.
+    calculateDuration(element.startTime, element.endTime)
+  })
+  res.json({ getWeek, map })
+}
+
 export const projectWorkController = {
   createNewProjectWork,
   sentExistingProjectWork,
   verifySentProjectWork,
+  getProjectWork,
+  getWeeksProjectWork,
+}
+
+function calculateDuration(startTime: string, endTime: string) {
+  // Convert ISO datetime strings to Date objects
+  let startDate = new Date(startTime)
+  let endDate = new Date(endTime)
+
+  // Calculate the difference in milliseconds
+  let durationMillis = endDate.getTime() - startDate.getTime()
+
+  // Convert milliseconds to seconds
+  let durationSeconds = durationMillis / 1000
+
+  // Convert seconds to minutes
+  let durationMinutes = durationSeconds / 60
+
+  // Convert minutes to hours
+  let durationHours = durationMinutes / 60
+
+  // Return the duration in hours
+  return durationHours
 }

@@ -8,13 +8,14 @@ generator client {
 }
 
 model User {
-    id               String  @id @default(uuid())
-    firstName        String
-    lastName         String
-    bio              String? @db.VarChar(500)
-    email            String  @unique @db.VarChar(50)
-    password         String
-    isEmailConfirmed Boolean @default(false)
+    id                     String  @id @default(uuid())
+    firstName              String
+    lastName               String
+    bio                    String? @db.VarChar(500)
+    email                  String  @unique @db.VarChar(50)
+    password               String
+    isEmailConfirmed       Boolean @default(false)
+    emailConfirmationToken String?
 
     privilege      Privilege       @default(STUDENT)
     lastLogin      DateTime        @default(now())
@@ -112,7 +113,7 @@ model SkillsOnUser {
 model SkillOnProject {
     skill     Skill   @relation(fields: [skillId], references: [id])
     skillId   String
-    Project   Project @relation(fields: [projectId], references: [id])
+    project   Project @relation(fields: [projectId], references: [id])
     projectId String
 
     @@id([skillId, projectId])
@@ -178,6 +179,7 @@ model Project {
     projectOwner     User          @relation("owner", fields: [projectOwnerId], references: [id])
     projectOwnerId   String
     status           ProjectStatus
+    isUnderNDA       Boolean
 
     logoId String?
 
@@ -364,12 +366,11 @@ model ProjectWork {
     courseId        String
     projectId       String
     userId          String
-    date            DateTime    @db.Date
     remoteWork      Boolean
     role            Roles
     workDescription String
-    startTime       DateTime    @db.Time
-    endTime         DateTime    @db.Time
+    startTime       DateTime    
+    endTime         DateTime   
     sent            Boolean     @default(false)
     accepted        Boolean     @default(false)
     adminsComment   String?
@@ -408,6 +409,7 @@ model PlayBookEntry {
 
 model Reservable {
     id        String         @id @default(uuid())
+    name      String
     location  String
     type      ReservableType
     isEnabled Boolean        @default(true)
@@ -416,7 +418,7 @@ model Reservable {
     updatedAt DateTime  @updatedAt
     booking   Booking[]
 
-    @@map("bookable_item")
+    @@map("reservable")
 }
 
 enum ReservableType {
@@ -440,5 +442,5 @@ model Booking {
     user       User       @relation(fields: [userId], references: [id])
     reservable Reservable @relation(fields: [reservableId], references: [id])
 
-    @@map("reservations")
+    @@map("booking")
 }

@@ -22,6 +22,7 @@ const createProjectValidator = z.object({
     start: z.string(),
     end: z.string(),
     languages: z.string().min(2).max(2).array(),
+    isUnderNDA: z.boolean(),
     logo: z.any(),
   }),
 })

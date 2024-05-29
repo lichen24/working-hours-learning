@@ -1,0 +1,19 @@
+POST http://localhost:3001/api/v1/peer-assessments
+Content-Type: application/json
+
+{
+    "assesserId": "123e4567-e89b-12d3-a456-426614174000",
+    "assessedId": "123e4567-e89b-12d3-a456-426614174001",
+    "courseId": "123e4567-e89b-12d3-a456-426614174002",
+    "projectId": "123e4567-e89b-12d3-a456-426614174003",
+    "positiveText": "Great work on the project!",
+    "negativeText": "Needs to improve on meeting deadlines.",
+    "freeWord": "Keep up the good work!",
+    "activeGrade": 4,
+    "attendanceGrade": 3,
+    "performanceGrade": 5,
+    "technicalGrade": 4,
+    "softSkillsGrade": 4,
+    "describeGrade": 5,
+    "workAgainGrade": 4
+}

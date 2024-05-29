@@ -9,12 +9,19 @@ import { RequestError } from "../../../utils/errors"
 import { StatusCodes } from "http-status-codes"
 
 //Service for creating projectwork
-const create = async (input: z.infer<typeof createProjectWork>["body"]) => {
-  return await client.projectWork.create({
+const create = async (
+  input: z.infer<typeof createProjectWork>["body"],
+  id: string
+) => {
+  const week = await client.projectWork.create({
     data: {
       ...input,
+      userId: id,
     },
   })
+  if (!week) {
+    throw new RequestError(StatusCodes.BAD_REQUEST, "Bad query")
+  } else return week
 }
 
 const update = async (
@@ -47,14 +54,29 @@ const verify = async (
 
 //Service for getting existing projectWork
 const get = async (unique: Prisma.ProjectWorkWhereUniqueInput) => {
-  return await client.projectWork.findUnique({
+  const work = await client.projectWork.findUnique({
     where: unique,
   })
+  return work
 }
 const getall = async (weekId: string) => {
   return await client.projectWork.findMany({
     where: { weekId: weekId },
   })
+}
+
+const getUsersWeek = async (
+  userId: string,
+  input: z.infer<typeof ProjectWorkValidator.projectWorkWeekGet>["body"]
+) => {
+  const week = await client.projectWork.findMany({
+    where: { weekId: input.weekId, userId: userId },
+  })
+  if (!week) {
+    throw new RequestError(StatusCodes.NOT_FOUND, "Non existant user or week")
+  } else {
+    return week
+  }
 }
 
 const projectWorkService = {
@@ -63,6 +85,7 @@ const projectWorkService = {
   update,
   getall,
   verify,
+  getUsersWeek,
 }
 
 export default projectWorkService
