@@ -73,7 +73,7 @@ export const OpenApplications: React.FC = () => {
                     color={"firma.green"}
                     _hover={{
                       bg: "firma.green",
-                      border: "1px solid green",
+                      border: "none",
                       color: "white",
                     }}
                   />
@@ -86,7 +86,7 @@ export const OpenApplications: React.FC = () => {
                     color={"firma.red"}
                     _hover={{
                       bg: "firma.red",
-                      border: "1px solid red",
+                      border: "none",
                       color: "white",
                     }}
                   />

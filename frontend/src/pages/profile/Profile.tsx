@@ -82,7 +82,14 @@ export default function Profile() {
             >
               <IconText>
                 <Icon />
-                <Text>{profile.email}</Text>
+                <Text
+                  _hover={{
+                    color: "firma.text",
+                    textDecoration: "underline #6473FF",
+                  }}
+                >
+                  <a href={`mailto:${profile.email}`}>{profile.email}</a>
+                </Text>
               </IconText>
               <IconText>
                 <Icon />
