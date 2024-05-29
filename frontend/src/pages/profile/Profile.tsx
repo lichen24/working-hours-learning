@@ -16,7 +16,7 @@ import { Route } from "../../routes/profile.$profileId"
 import { Biography } from "./components/Biography"
 import { ProjectHistory } from "./components/ProjectHistory"
 import { OpenApplications } from "./components/OpenApplications"
-import { OwnProjects } from "./components/OwnProjects"
+import { CurrentProjects } from "./components/CurrentProjects"
 import defaultProfileBg from "../../assets/defaultProfileBg.png"
 import profileAvatar from "../../assets/profileAvatar.png"
 
@@ -107,7 +107,7 @@ export default function Profile() {
           top={{ sm: "-50px", md: "-75px" }}
           mt={"20px"}
         >
-          <Tabs isLazy>
+          <Tabs isLazy w={"full"}>
             <TabList>
               <Tab
                 _selected={{
@@ -116,6 +116,14 @@ export default function Profile() {
                 }}
               >
                 Biography
+              </Tab>
+              <Tab
+                _selected={{
+                  color: "firma.main",
+                  borderBottom: "2px solid",
+                }}
+              >
+                Current Projects
               </Tab>
               <Tab
                 _selected={{
@@ -133,14 +141,6 @@ export default function Profile() {
               >
                 Open Applications
               </Tab>
-              <Tab
-                _selected={{
-                  color: "firma.main",
-                  borderBottom: "2px solid",
-                }}
-              >
-                Own Projects
-              </Tab>
             </TabList>
 
             <TabPanels>
@@ -154,13 +154,13 @@ export default function Profile() {
                 />
               </TabPanel>
               <TabPanel>
+                <CurrentProjects />
+              </TabPanel>
+              <TabPanel>
                 <ProjectHistory />
               </TabPanel>
               <TabPanel>
                 <OpenApplications />
-              </TabPanel>
-              <TabPanel>
-                <OwnProjects />
               </TabPanel>
             </TabPanels>
           </Tabs>

@@ -34,3 +34,27 @@ export const fetchProfile = async (id: string) => {
   }
   return profile
 }
+
+// /profiles/$profileId/projectHistory
+import { projectHistory } from "./dummyData/projectHistory"
+export const fetchProjectHistory = async (id: string) => {
+  console.log("Fetching project history by ID...", id)
+
+  return projectHistory
+}
+
+// /profiles/$profileId/currentProjects
+import { currentProjects } from "./dummyData/currentProjects"
+export const fetchCurrentProjects = async (id: string) => {
+  console.log("Fetching current projects by ID...", id)
+
+  return currentProjects
+}
+
+// /profiles/$profileId/openApplications
+import { openApplications } from "./dummyData/openApplications"
+export const fetchOpenApplications = async (id: string) => {
+  console.log("Fetching open applications by ID...", id)
+
+  return openApplications
+}

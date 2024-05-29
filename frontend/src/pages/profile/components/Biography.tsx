@@ -17,14 +17,19 @@ export const Biography: React.FC<BiographyProps> = ({
   skillsToLearn,
 }) => {
   return (
-    <Flex direction={"column"}>
+    <Flex direction={"column"} pt={"20px"}>
       <Text color={"firma.shade"}>ABOUT ME</Text>
-      <Text>{aboutMe}</Text>
+      <Text mt={"10px"}>{aboutMe}</Text>
 
       <Flex mt={"20px"}>
         <Flex direction={"column"}>
           <Text color={"firma.shade"}>INTERESTED IN ROLES</Text>
-          <Flex direction={"column"} left={"-10px"} position={"relative"}>
+          <Flex
+            direction={"column"}
+            left={"-10px"}
+            position={"relative"}
+            mt={"10px"}
+          >
             {interestedRoles?.map((role) => <Tag key={role} text={role} />)}
           </Flex>
         </Flex>
@@ -35,7 +40,7 @@ export const Biography: React.FC<BiographyProps> = ({
 
         <Flex direction={"column"}>
           <Text color={"firma.shade"}>NOT INTERESTED IN ROLES</Text>
-          <Flex wrap={"wrap"} left={"-10px"} position={"relative"}>
+          <Flex wrap={"wrap"} left={"-10px"} position={"relative"} mt={"10px"}>
             {notInterestedRoles?.map((role) => <Tag key={role} text={role} />)}
           </Flex>
         </Flex>
@@ -44,7 +49,7 @@ export const Biography: React.FC<BiographyProps> = ({
       <Text color={"firma.shade"} mt={"20px"}>
         MY SKILLS
       </Text>
-      <Flex wrap={"wrap"} left={"-10px"} position={"relative"}>
+      <Flex wrap={"wrap"} left={"-10px"} position={"relative"} mt={"10px"}>
         <Flex wrap={"wrap"}>
           {skills?.map((skill) => <Tag key={skill} text={skill} />)}
         </Flex>
@@ -53,7 +58,7 @@ export const Biography: React.FC<BiographyProps> = ({
       <Text color={"firma.shade"} mt={"20px"}>
         SKILLS I WOULD LIKE TO LEARN
       </Text>
-      <Flex justifyContent={"space-between"}>
+      <Flex justifyContent={"space-between"} mt={"10px"}>
         <Flex wrap={"wrap"} left={"-10px"} position={"relative"}>
           {skillsToLearn?.map((skill) => <Tag key={skill} text={skill} />)}
         </Flex>
