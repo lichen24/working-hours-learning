@@ -37,22 +37,6 @@ const create = async (input: Prisma.BookingUncheckedCreateInput) => {
     }
   }
 
-  // Only digits allowed for startTime
-  if (!/^\d+$/.test(input.startTime as string)) {
-    throw new RequestError(
-      StatusCodes.BAD_REQUEST,
-      `startTime should contain only digits. Got '${input.startTime}'.`
-    )
-  }
-
-  // Only digits allowed for endTime
-  if (!/^\d+$/.test(input.endTime as string)) {
-    throw new RequestError(
-      StatusCodes.BAD_REQUEST,
-      `endTime should contain only digits. Got '${input.endTime}'.`
-    )
-  }
-
   const overlappingReservations = await client.booking.findMany({
     where: {
       reservableId: input.reservableId,
