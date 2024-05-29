@@ -13,12 +13,15 @@ const create = async (
   input: z.infer<typeof createProjectWork>["body"],
   id: string
 ) => {
-  return await client.projectWork.create({
+  const week = await client.projectWork.create({
     data: {
       ...input,
       userId: id,
     },
   })
+  if (!week) {
+    throw new RequestError(StatusCodes.BAD_REQUEST, "Bad query")
+  } else return week
 }
 
 const update = async (

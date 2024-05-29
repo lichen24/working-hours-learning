@@ -22,18 +22,24 @@ export const FetchUser = async (req: Request, res: Response) => {
 }
 
 //Creates new project week, also check that theres no existing week by same id
-//FIGURE OUT HOW TO GET USER ID FROM TOKEN AND ALSO GET VALUES FROM BODY
+
+//try catch me could not get foreign key error handling to work otherwise
 const createNewProjectWeek = async (req: Request, res: Response) => {
-  const body = req.body as z.infer<typeof createProjectWeek>["body"]
-  const userId = await FetchUser(req, res)
-  const week = await projectWeekService.create(body, userId)
-  if (!week) {
-    throw new RequestError(
-      StatusCodes.BAD_REQUEST,
-      "Issue with non existing user, project or course (╬▔皿▔)╯"
-    )
-  } else {
-    return res.send(week)
+  try {
+    const body = req.body as z.infer<typeof createProjectWeek>["body"]
+    const userId = await FetchUser(req, res)
+    const week = await projectWeekService.create(body, userId)
+    if (!week) {
+      throw new RequestError(
+        StatusCodes.BAD_REQUEST,
+        "Issue with non existing user, project or course (╬▔皿▔)╯"
+      )
+    } else {
+      return res.send(week)
+    }
+  } catch {
+    console.log("Foreign key issue with given params")
+    res.status(400).send("Foreign key")
   }
 }
 
@@ -44,10 +50,16 @@ const updateExistingProjectWeek = async (req: Request, res: Response) => {
 }
 
 const SentWeek = async (req: Request, res: Response) => {
-  const body = req.body as z.infer<typeof sentProjectWeek>["body"]
-  const body2 = req.body as z.infer<typeof updateProjectWork>["body"]
-  const updateWeek = await projectWeekService.sent(req.params.id, body)
-  const updateWork = await projectWorkService.update(req.params.id, body2)
+  const projectWeekBody = req.body as z.infer<typeof sentProjectWeek>["body"]
+  const projectWorkBody = req.body as z.infer<typeof updateProjectWork>["body"]
+  const updateWeek = await projectWeekService.sent(
+    req.params.id,
+    projectWeekBody
+  )
+  const updateWork = await projectWorkService.update(
+    req.params.id,
+    projectWorkBody
+  )
   console.log(
     "(👉ﾟヮﾟ)👉 Succsesfully updated these fields: " + updateWeek + updateWork
   )

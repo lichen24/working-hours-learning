@@ -6,6 +6,14 @@ This is the backend for the Project Gate 2.0 project.
 
 The API docs can be found [here](https://git.dc.turkuamk.fi/project-gate-2.0/project-gate-2.0/-/tree/main/backend/docs/Endpoints.md?ref_type=heads).
 
+### Git Docs
+
+GitLab commit documentation can be found [here](https://git.dc.turkuamk.fi/cataclysm/pg2.0-backend/-/blob/dev/docs/conventional_git_commits.md?ref_type=heads).
+
+### Style guide
+
+Style guide docs can be found [here](https://git.dc.turkuamk.fi/cataclysm/pg2.0-backend/-/blob/dev/docs/conventional_coding.md?ref_type=heads)
+
 ### Technologies used
 
 - Node.js v20.9.0
@@ -42,7 +50,7 @@ $ npm run prettier # Run prettier formatting
 
 This project uses **RS256 Json Web Tokens** for user authtentication.
 For database operations [Prisma](https://www.prisma.io/) along with **MariaDb/MySQL** is used.
-Unit tests are run with [Jest](https://jestjs.io/). RESTful API is made with [Fastify](https://fastify.dev/).
+Unit tests are run with [Jest](https://jestjs.io/). RESTful API is made with [Express](https://expressjs.com/).
 The API uses [Zod](https://zod.dev/) for validation and typings for a nicer developer experience.
 
 ### Security Details - WHAT TO KNOW FOR FILLING AND FILL ME
