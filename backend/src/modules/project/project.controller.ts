@@ -36,15 +36,6 @@ const createProject = async (req: Request, res: Response) => {
   const body = req.body as z.infer<
     typeof projectValidator.createProjectValidator
   >["body"]
-  const user = await userService.get({ id: req.user!.userId })
-
-  // Check user privileges
-  if (user.privilege != Privilege.ADMIN) {
-    throw new RequestError(
-      StatusCodes.FORBIDDEN,
-      "You do not have the permission to create projects."
-    )
-  }
 
   const {
     name,

@@ -95,7 +95,7 @@
     status: z.enum(["OPEN", "ONGOING", "COMPLETED"]),
     start: z.string(),
     end: z.string(),
-    languages: z.string().min(2).max(2).array(),
+    languages: z.string().min(2).max(2).array(), // [en , fi]
     logo: z.any(), //Multipart form file
 }
 ```

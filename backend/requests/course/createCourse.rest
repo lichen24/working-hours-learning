@@ -1,0 +1,7 @@
+POST http://localhost:3001/api/v1/courses
+Content-Type: application/json
+
+{
+    "name": "Introduction to Programming",
+    "isActive": true
+}

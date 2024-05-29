@@ -12,12 +12,23 @@ import { StatusCodes } from "http-status-codes"
 import projectWorkService from "./projectWork/projectWork.service"
 import { updateProjectWork } from "./projectWork/projectWork.validator"
 
+//FetchUser
+export const FetchUser = async (req: Request, res: Response) => {
+  const userId = req.user!.userId
+  if (!userId) {
+    throw new RequestError(StatusCodes.NOT_FOUND, "USER NOT FOUND")
+  }
+  return userId
+}
+
 //Creates new project week, also check that theres no existing week by same id
-//FIGURE OUT HOW TO GET USER ID FROM TOKEN AND ALSO GET VALUES FROM BODY
+
+//try catch me could not get foreign key error handling to work otherwise
 const createNewProjectWeek = async (req: Request, res: Response) => {
-  const body = req.body as z.infer<typeof createProjectWeek>["body"]
   try {
-    const week = await projectWeekService.create(body)
+    const body = req.body as z.infer<typeof createProjectWeek>["body"]
+    const userId = await FetchUser(req, res)
+    const week = await projectWeekService.create(body, userId)
     if (!week) {
       throw new RequestError(
         StatusCodes.BAD_REQUEST,
@@ -27,8 +38,8 @@ const createNewProjectWeek = async (req: Request, res: Response) => {
       return res.send(week)
     }
   } catch {
-    //IN CATCH BECAUSE CRASH ON FOREIGN KEY FAILURE COULD NOT SOLVE ANYOTHER WAY
-    res.status(500).send("Oops! Something went wrong.")
+    console.log("Foreign key issue with given params")
+    res.status(400).send("Foreign key")
   }
 }
 
