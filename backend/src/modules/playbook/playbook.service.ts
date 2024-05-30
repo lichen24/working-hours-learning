@@ -125,6 +125,12 @@ const fetchUserId = async (req: Request, res: Response) => {
   return userId
 }
 
+/**
+ * Function to get student's courses and process them
+ * 
+ * @param studentId - Student's ID
+ * @returns - An array of objects which have student's courses information, ID, name and if it is an internship
+ */
 const getStudentsCourses = async (studentId: string) => {
   const studentsCourses = await client.coursesOnStudent.findMany({
     where: {
