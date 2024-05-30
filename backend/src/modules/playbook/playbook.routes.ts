@@ -1,17 +1,16 @@
 import express from "express"
 import { playbookController } from "./playbook.controller"
-import { createPlaybook } from "./playbook.validator"
+import { playbookValidator } from "./playbook.validator"
 import validator from "../../middleware/validator"
 import { authMiddleware } from "../../middleware/auth"
 
 export const playbookRouter = express.Router()
 
-
 //Route for creating a new playbook entry from POST requests
 playbookRouter.post(
   "/",
   authMiddleware.verifyOrThrow,
-  validator(createPlaybook),
+  validator(playbookValidator.createPlaybook),
   playbookController.createNewPlaybookEntry
 )
 
@@ -26,6 +25,7 @@ playbookRouter.get(
 playbookRouter.get(
   "/:id",
   authMiddleware.verifyOrThrow,
+  validator(playbookValidator.getPlaybookById),
   playbookController.listOnePlaybookById
 )
 

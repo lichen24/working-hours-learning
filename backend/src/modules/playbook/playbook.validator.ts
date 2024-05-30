@@ -20,8 +20,19 @@ export const getSemesterFromMonth = (month: number): Semester => {
   }
 }
 
-export const createPlaybook = z.object({
+const createPlaybook = z.object({
   body: z.object({
     accepted,
   }),
 })
+
+const getPlaybookById = z.object({
+  params: z.object({
+    id: z.string()
+  })
+})
+
+export const playbookValidator = {
+  createPlaybook,
+  getPlaybookById,
+}

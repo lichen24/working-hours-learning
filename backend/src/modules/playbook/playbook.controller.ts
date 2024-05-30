@@ -1,7 +1,7 @@
 import { Request, Response } from "express"
 import { z } from "zod"
 import playbookService from "./playbook.service"
-import { createPlaybook } from "./playbook.validator"
+import { playbookValidator } from "./playbook.validator"
 import { StatusCodes } from "http-status-codes"
 import { RequestError } from "../../utils/errors"
 
@@ -14,7 +14,7 @@ import { RequestError } from "../../utils/errors"
  * @param res 
  */
 const createNewPlaybookEntry = async (req: Request, res: Response) => {
-  const body = req.body as z.infer<typeof createPlaybook>["body"]
+  const body = req.body as z.infer<typeof playbookValidator.createPlaybook>["body"]
   const userId = await playbookService.fetchUserId(req, res)
 
   const studentsCourses = await playbookService.getStudentsCourses(userId)

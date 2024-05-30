@@ -1,7 +1,7 @@
 import { StatusCodes } from "http-status-codes"
 import client from "../../db/prisma"
 import { RequestError } from "../../utils/errors"
-import { createPlaybook, getSemesterFromMonth } from "./playbook.validator"
+import { playbookValidator, getSemesterFromMonth } from "./playbook.validator"
 import { z } from "zod"
 import { Request, Response } from "express"
 
@@ -15,7 +15,7 @@ import { Request, Response } from "express"
  * @returns created playbook entry object
  */
 const create = async (
-  input: z.infer<typeof createPlaybook>["body"],
+  input: z.infer<typeof playbookValidator.createPlaybook>["body"],
   studentId: string,
   courseId: string,
   isIntern: boolean
