@@ -68,14 +68,16 @@ const getProjectWork = async (req: Request, res: Response) => {
 }
 
 const getWeeksProjectWork = async (req: Request, res: Response) => {
+  const userId = await FetchUser(req, res)
   const body = req.body as z.infer<
     typeof ProjectWorkValidator.projectWorkWeekGet
   >["body"]
-  const getWeek = await projectWorkService.getUsersWeek(req.params.id, body)
+  const getWeek = await projectWorkService.getUsersWeek(userId, body)
   const map = getWeek.map((element) => {
     // @ts-ignore: Object is possibly 'null' or date stuff.
-    calculateDuration(element.startTime, element.endTime)
+    return calculateDuration(element.startTime, element.endTime)
   })
+  console.log(map)
   res.json({ getWeek, map })
 }
 
@@ -87,7 +89,7 @@ export const projectWorkController = {
   getWeeksProjectWork,
 }
 
-function calculateDuration(startTime: string, endTime: string) {
+function calculateDuration(startTime: Date, endTime: Date) {
   // Convert ISO datetime strings to Date objects
   let startDate = new Date(startTime)
   let endDate = new Date(endTime)
