@@ -56,7 +56,6 @@ export const profileData = [
     name: "Taina-Kaisa Kukkonen",
     role: "Backend Developer",
     status: "Former",
-    // Link to view the assesment ???
     assesed: "yes",
   },
   {

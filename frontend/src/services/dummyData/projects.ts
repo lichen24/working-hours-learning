@@ -1,4 +1,4 @@
-// Purpose: Provide dummy data for /projects
+// /projects
 
 export const projectsData = [
   {

@@ -2,7 +2,6 @@
 
 // /projects
 import { projectsData } from "./dummyData/projects"
-
 export const fetchProjects = async () => {
   console.log("Fetching projects")
 
@@ -14,11 +13,12 @@ export const fetchProjects = async () => {
 export const fetchProjectById = async (id: number) => {
   console.log("Fetching project by ID...", id)
   const project = projectsData[id - 1]
-  console.log("Project found:", project)
 
   if (project === undefined) {
     throw new Error("Project not found")
   }
+
+  console.log("Project found:", project)
   return project
 }
 
@@ -27,11 +27,12 @@ import { profileData } from "./dummyData/profiles"
 export const fetchProfile = async (id: string) => {
   console.log("Fetching profile by ID...", id)
   const profile = profileData.find((profile) => profile.id === Number(id))
-  console.log("Profile found:", profile)
 
   if (profile === undefined) {
     throw new Error("Profile not found")
   }
+
+  console.log("Profile found:", profile)
   return profile
 }
 

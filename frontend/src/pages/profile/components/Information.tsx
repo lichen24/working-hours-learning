@@ -7,9 +7,13 @@ import {
   InputLeftElement,
   Textarea,
   Checkbox,
+  Heading,
 } from "@chakra-ui/react"
+import { useState } from "react"
 
 export const Information: React.FC = ({ profileData }) => {
+  const [roles, setRoles] = useState<string[]>([])
+
   const InputElement = ({
     text,
     value,
@@ -106,6 +110,7 @@ export const Information: React.FC = ({ profileData }) => {
       gap={"20px"}
       px={"30px"}
     >
+      <Heading size={"md"}>Information</Heading>
       {/* Text Inputs */}
       <Flex wrap={"wrap"}>
         <InputElement text={"Name"} value={profileData.name} />
@@ -126,6 +131,10 @@ export const Information: React.FC = ({ profileData }) => {
         <CheckboxElement text={"Graduated"} value={profileData.graduated} />
       </Flex>
 
+      <Heading size={"md"} mt={"20px"}>
+        Biography
+      </Heading>
+
       {/* About Me */}
       <Flex wrap={"wrap"}>
         <Flex direction={"column"} w={"full"}>
@@ -145,6 +154,8 @@ export const Information: React.FC = ({ profileData }) => {
           />
         </Flex>
       </Flex>
+
+      {/* Select Roles Section */}
     </Flex>
   )
 }

@@ -1,3 +1,5 @@
+// for all profiles
+
 export const currentProjects = [
   {
     projectName: "Project Gate 2.0",

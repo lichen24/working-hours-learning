@@ -1,3 +1,5 @@
+// for all profiles
+
 export const openApplications = [
   {
     projectName: "Project Gate 3.0",

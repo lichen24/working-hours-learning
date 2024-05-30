@@ -1,3 +1,5 @@
+// for all profiles
+
 export const projectHistory = [
   {
     projectName: "Project Gate 1.0",
