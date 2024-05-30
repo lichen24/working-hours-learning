@@ -110,7 +110,8 @@ const ResponsiveTable: React.FC<ResponsiveTableProps> = ({
                 />
                 <Td border="1px" borderColor="gray.300" textAlign="center">
                   <Checkbox
-                    // colorScheme="firma.main" Doesn't show Firma color, instead showing white???
+                    // colorScheme="firma.main"
+                    // Doesn't show Firma color, instead showing white???
                     isChecked={checkedRows[row.number]}
                     onChange={(e) =>
                       handleCheckboxChange(row.number, e.target.checked)
