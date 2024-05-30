@@ -1,4 +1,4 @@
-import React, { useState } from "react"
+import { useState } from "react"
 import { Container, Heading, Text, Divider } from "@chakra-ui/react"
 import PlaybookTerms from "./components/PlaybookTerms"
 import StatusSelection from "./components/StatusSelection"
@@ -13,7 +13,7 @@ const Playbooks: React.FC = () => {
   return (
     <Container maxW="container.xl" minH="90vh" mt="100px">
       <Heading as="h1" mb={6}>
-        Playbook (Spring 2024)
+        Playbook – Spring 2024
       </Heading>
       {!status ? (
         <StatusSelection onSelectStatus={handleStatusSelect} />

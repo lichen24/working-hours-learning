@@ -24,27 +24,27 @@ const StatusSelection: React.FC<StatusSelectionProps> = ({
         PLEASE CHOOSE YOUR STATUS
       </Text>
 
-      <Flex justify="center" wrap="wrap" gap={4}>
+      <Flex justify="center" gap={4}>
         <Button
-          colorScheme="firma.main"
-          flex="1"
-          minW="300px"
+          variant="white"
+          w="250px"
           h="150px"
           fontSize="1.2em"
           fontWeight="bold"
-          borderRadius="10px"
+          borderRadius="15px"
+          border={"white"}
           onClick={() => onSelectStatus("student")}
         >
           STUDENT
         </Button>
         <Button
-          colorScheme="firma.main"
-          flex="1"
-          minW="300px"
+          variant="white"
+          w="250px"
           h="150px"
           fontSize="1.2em"
           fontWeight="bold"
-          borderRadius="10px"
+          borderRadius="15px"
+          border={"white"}
           onClick={() => onSelectStatus("intern")}
         >
           INTERN
