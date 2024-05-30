@@ -9,7 +9,6 @@ const PageContainer: React.FC<PageContainerProps> = ({ children }) => {
   // On large screens add margins to center the content
   const breakpointWidth: number = 1520
   const mediaQuery: string = `(min-width: ${breakpointWidth}px)`
-
   const [isLargerThanBreakpointWidth]: boolean[] = useMediaQuery(mediaQuery)
 
   return (

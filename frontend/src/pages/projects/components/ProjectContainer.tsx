@@ -3,7 +3,7 @@ import { Tag } from "../../../components/Tag"
 
 interface ProjectContainerProps {
   data: {
-    id: number
+    id: string
     projectName: string
     description: string
     projectStatus: string
@@ -12,7 +12,7 @@ interface ProjectContainerProps {
     languages: string[]
     participants?:
       | {
-          id?: number | undefined
+          id?: string | undefined
           name?: string | undefined
           role?: string | undefined
           profileLink?: string | undefined

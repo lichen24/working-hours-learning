@@ -1,4 +1,4 @@
-import React, { useEffect, useRef } from "react"
+import React, { useRef } from "react"
 import { Input, Button, IconButton, Flex, Text } from "@chakra-ui/react"
 import { SearchIcon, RepeatIcon } from "@chakra-ui/icons"
 import { IconBox } from "../../../components/IconBox"

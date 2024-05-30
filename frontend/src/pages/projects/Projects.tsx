@@ -11,7 +11,7 @@ import { searchAlgorithm3000 } from "./components/searchAlgorithm3000.tsx"
 import { Route } from "../../routes/projects/index"
 
 interface ProjectProps {
-  id: number
+  id: string
   projectName: string
   description: string
   languages: string[]
@@ -101,7 +101,7 @@ export default function Projects() {
           <Link
             key={project.id}
             to={`/projects/$projectId`}
-            params={{ projectId: String(project.id) }}
+            params={{ projectId: project.id }}
           >
             <ProjectContainer data={project} memberName={memberName} />
           </Link>

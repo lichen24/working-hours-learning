@@ -6,6 +6,8 @@ interface IconBoxProps {
 }
 
 export const IconBox: React.FC<IconBoxProps> = ({ icon }) => {
+  // Used for example in the SearchBar filters
+
   return (
     <Box
       bg={"#F8F9FA"}

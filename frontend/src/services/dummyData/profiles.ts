@@ -1,7 +1,6 @@
 export const profileData = [
   {
-    // TODO id to string
-    id: 1,
+    id: "1",
     name: "Tauno Ykkönen",
     // TODO boolean active or not
     status: "Active",
@@ -66,49 +65,49 @@ export const profileData = [
   // ---------------------------- OTHER PROFILES ----------------------------
 
   {
-    id: 2,
+    id: "2",
     name: "Liisa Kakkonen",
     role: "Frontend Developer",
     status: "Active",
     assesed: "linkToAssesment2",
   },
   {
-    id: 3,
+    id: "3",
     name: "Liisa Kolmonen",
     role: "Backend Developer",
     status: "Active",
     assesed: "yes",
   },
   {
-    id: 4,
+    id: "4",
     name: "Maija Nelonen",
     role: "UX Designer",
     status: "Former",
     assesed: "yes",
   },
   {
-    id: 5,
+    id: "5",
     name: "Jouni Kelonen",
     role: "Project Manager",
     status: "Former",
     assesed: "yes",
   },
   {
-    id: 6,
+    id: "6",
     name: "Tauno Ilmonen",
     role: "Frontend Developer",
     status: "Former",
     assesed: "yes",
   },
   {
-    id: 7,
+    id: "7",
     name: "Taina-Kaisa Kukkonen",
     role: "Backend Developer",
     status: "Former",
     assesed: "yes",
   },
   {
-    id: 8,
+    id: "8",
     name: "Maija-Liisa Lohkonen",
     role: "UX Designer",
     status: "Former",

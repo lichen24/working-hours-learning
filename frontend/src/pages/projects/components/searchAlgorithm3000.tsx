@@ -1,5 +1,5 @@
 interface ProjectProps {
-  id: number
+  id: string
   projectName: string
   description: string
   languages: string[]
