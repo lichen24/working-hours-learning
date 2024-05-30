@@ -9,11 +9,12 @@ import {
   Checkbox,
   Heading,
 } from "@chakra-ui/react"
-import { useState } from "react"
 
-export const Information: React.FC = ({ profileData }) => {
-  const [roles, setRoles] = useState<string[]>([])
+import { ProfileProps } from "../../../types/ProfileProps"
 
+export const Information: React.FC<{ profileData: ProfileProps }> = ({
+  profileData,
+}) => {
   const InputElement = ({
     text,
     value,

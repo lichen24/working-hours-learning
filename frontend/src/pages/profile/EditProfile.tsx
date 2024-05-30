@@ -27,16 +27,26 @@ export default function Profile() {
   const handleSubmit = () => {
     // Handle form submission
     // Id name is the same as the text on the page
-    profileData.name = document.getElementById("Name").value
-    profileData.email = document.getElementById("Email").value
-    profileData.class = document.getElementById("Class Name").value
-    profileData.aboutMe = document.getElementById("About Me").value
-    profileData.graduated = document.getElementById("Graduated").checked
-    profileData.available = document.getElementById(
-      "Available For a New Project"
+    profileData.name = (
+      document.getElementById("Name") as HTMLInputElement
+    ).value
+    profileData.email = (
+      document.getElementById("Email") as HTMLInputElement
+    ).value
+    profileData.class = (
+      document.getElementById("Class Name") as HTMLInputElement
+    ).value
+    profileData.aboutMe = (
+      document.getElementById("About Me") as HTMLInputElement
+    ).value
+    profileData.graduated = (
+      document.getElementById("Graduated") as HTMLInputElement
     ).checked
-    profileData.visiableInStaffPage = document.getElementById(
-      "Visiable on Staff Page"
+    profileData.available = (
+      document.getElementById("Available For a New Project") as HTMLInputElement
+    ).checked
+    profileData.visiableInStaffPage = (
+      document.getElementById("Visiable on Staff Page") as HTMLInputElement
     ).checked
 
     setProfileData(profileData)

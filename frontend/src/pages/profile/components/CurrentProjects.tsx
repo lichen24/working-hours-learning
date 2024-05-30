@@ -13,11 +13,10 @@ import {
 import { Tag } from "../../../components/Tag"
 import { Link } from "@tanstack/react-router"
 
-// Data
 import { fetchCurrentProjects } from "../../../services/apiServices"
 
 export const CurrentProjects: React.FC = () => {
-  const [data, setData] = useState<
+  const [projectHistory, setProjectHistory] = useState<
     {
       projectName: string
       projectId: string
@@ -28,11 +27,11 @@ export const CurrentProjects: React.FC = () => {
 
   useEffect(() => {
     const fetchData = async () => {
-      // Fetch the data
+      // Fetch the projectHistory
       const projectHistory = await fetchCurrentProjects("1")
-      setData(projectHistory)
+      setProjectHistory(projectHistory)
     }
-    if (data.length === 0) {
+    if (projectHistory.length === 0) {
       fetchData()
     }
   }, [])
@@ -53,7 +52,7 @@ export const CurrentProjects: React.FC = () => {
             </Tr>
           </Thead>
           <Tbody>
-            {data.map((project) => (
+            {projectHistory.map((project) => (
               <Tr key={project.projectName} bg={"white"} border={border}>
                 <Td _hover={{ color: "firma.main" }}>
                   <Link to={`/projects/${project.projectId}`}>

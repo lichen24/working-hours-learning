@@ -1,4 +1,4 @@
-import { Flex, Text, Divider, Center, Button, Icon } from "@chakra-ui/react"
+import { Flex, Text, Divider, Center, Button } from "@chakra-ui/react"
 import { Tag } from "../../../components/Tag"
 import { Link } from "@tanstack/react-router"
 import { EditIcon } from "@chakra-ui/icons"

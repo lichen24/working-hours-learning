@@ -112,6 +112,10 @@ This is the frontend for the Project Gate 2.0 project.
 
     - Utility functions (apuohjelmafunktiot) For example, user authentication.
 
+  - types
+
+    - Add commonly used and long props here to simplify the code.
+
   - main.tsx
   - index.css (should be avoided to be used)
   - routeTree.gen.ts

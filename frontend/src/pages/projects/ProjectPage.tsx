@@ -113,16 +113,12 @@ export default function ProjectPage() {
           <Text color={"firma.shade"} py={"5px"}>
             DESCRIPTION
           </Text>
-          <Text fontSize={"20px"} fontWeight={500}>
-            {project.description}
-          </Text>
+          <Text fontWeight={500}>{project.description}</Text>
 
           <Text color={"firma.shade"} pt={"10px"} py={"5px"} mt={"20px"}>
             LANGUAGES
           </Text>
-          <Text fontSize={"20px"} fontWeight={500}>
-            {project.languages}
-          </Text>
+          <Text fontWeight={500}>{project.languages}</Text>
 
           <Text color={"firma.shade"} pt={"10px"} py={"5px"} mt={"20px"}>
             TECHNOLOGIES
