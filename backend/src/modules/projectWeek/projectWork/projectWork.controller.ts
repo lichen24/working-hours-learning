@@ -73,12 +73,15 @@ const getWeeksProjectWork = async (req: Request, res: Response) => {
     typeof ProjectWorkValidator.projectWorkWeekGet
   >["body"]
   const getWeek = await projectWorkService.getUsersWeek(userId, body)
-  const map = getWeek.map((element) => {
+  var total = 0
+  var map = getWeek.map((element) => {
     // @ts-ignore: Object is possibly 'null' or date stuff.
-    return calculateDuration(element.startTime, element.endTime)
+    var hours = calculateDuration(element.startTime, element.endTime)
+    total += hours
+    return hours
   })
-  console.log(map)
-  res.json({ getWeek, map })
+  console.log(map, total)
+  res.json({ getWeek, "Hours: ": map, "Total: ": total })
 }
 
 export const projectWorkController = {
