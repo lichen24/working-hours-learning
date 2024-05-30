@@ -4,7 +4,15 @@ import playbookService from "./playbook.service"
 import { createPlaybook } from "./playbook.validator"
 import { StatusCodes } from "http-status-codes"
 import { RequestError } from "../../utils/errors"
-//Function to create new playbook entry
+
+/**
+ * Function that creates a new playbook entry for student
+ * 
+ * Extracts the request body, fetches user's ID, fetches user's courses
+ * and checks if the student is an intern by checking if they are on any internship course
+ * @param req 
+ * @param res 
+ */
 const createNewPlaybookEntry = async (req: Request, res: Response) => {
   const body = req.body as z.infer<typeof createPlaybook>["body"]
   const userId = await playbookService.fetchUserId(req, res)
@@ -30,21 +38,28 @@ const createNewPlaybookEntry = async (req: Request, res: Response) => {
     studentId: userId,
   }
 
-  //Creating the playbook according to the data given
   await playbookService.create(dataWithCourseId, userId, courseId, isIntern)
   res.sendStatus(StatusCodes.CREATED)
 }
 
-//Function to list all playbooks
+/**
+ * Function that lists all playbooks
+ * 
+ * @param req
+ * @param res 
+ */
 const listPlaybooks = async (req: Request, res: Response) => {
   const data = await playbookService.getAll()
   playbookService.fetchUserId(req, res)
   res.status(StatusCodes.OK).json(data)
 }
 
-// Call the function to fetch the userId
-
-//Function to list a playbook by it's ID
+/**
+ * Function that lists a single playbook by its ID
+ * 
+ * @param req - Contains playbook's ID in the URL params
+ * @param res 
+ */
 const listOnePlaybookById = async (req: Request, res: Response) => {
   const { id } = req.params
   const playbookEntry = await playbookService.getById(id)
@@ -52,6 +67,12 @@ const listOnePlaybookById = async (req: Request, res: Response) => {
   res.status(StatusCodes.OK).json(playbookEntry)
 }
 
+/**
+ * Function that deletes a playbook by its ID
+ * 
+ * @param req - Contains playbook's ID in URL params
+ * @param res 
+ */
 const deletePlaybookById = async (req: Request, res: Response) => {
   const { id } = req.params
   await playbookService.deleteById(id)
