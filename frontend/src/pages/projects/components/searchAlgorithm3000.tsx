@@ -1,3 +1,12 @@
+import {
+  projectStatuses,
+  positions,
+  projectTypes,
+  languages,
+  roles,
+  technologies,
+} from "../../../config/constants"
+
 interface ProjectProps {
   id: string
   projectName: string
@@ -65,53 +74,26 @@ export const searchAlgorithm3000 = (
 
   // Filter by sorting values
   if (sortingValues.length > 0) {
-    const projectStatusContent = ["Ongoing", "Upcoming", "Finished"]
-    const positionsContent = ["Open positions", "No open positions"]
-    const projectTypeContent = ["Internal", "External"]
-    const languageContent = ["English", "Finnish"]
-    const rolesContent = [
-      "Backend",
-      "Frontend",
-      "Fullstack",
-      "Database",
-      "Design",
-      "Project Management",
-      "Social Media",
-    ]
-    const technologiesContent = [
-      "React",
-      "Figma",
-      "Node.js",
-      "Python",
-      "JavaScript",
-      "TypeScript",
-      "MongoDB",
-      "SQL",
-      "GraphQL",
-      "Docker",
-      "Firebase",
-    ]
-
     sortingValues.forEach((value) => {
-      if (projectStatusContent.includes(value)) {
+      if (projectStatuses.includes(value)) {
         projectsToShow = projectsToShow.filter(
           (project) => project.projectStatus === value
         )
       }
 
-      if (positionsContent.includes(value)) {
+      if (positions.includes(value)) {
         projectsToShow = projectsToShow.filter(
           (project) => project.positions === value
         )
       }
 
-      if (projectTypeContent.includes(value)) {
+      if (projectTypes.includes(value)) {
         projectsToShow = projectsToShow.filter(
           (project) => project.projectType === value
         )
       }
 
-      if (languageContent.includes(value)) {
+      if (languages.includes(value)) {
         projectsToShow = projectsToShow.filter((project) =>
           project.languages.includes(value)
         )
@@ -119,7 +101,7 @@ export const searchAlgorithm3000 = (
 
       // Roles in project's open positions
       // Includes: For example, 'Backend Developer' will return true for 'Backend'
-      if (rolesContent.includes(value)) {
+      if (roles.includes(value)) {
         projectsToShow = projectsToShow.filter((project) =>
           project.openPositions
             ? project.openPositions.some((openPosition) => {
@@ -131,7 +113,7 @@ export const searchAlgorithm3000 = (
         )
       }
 
-      if (technologiesContent.includes(value)) {
+      if (technologies.includes(value)) {
         projectsToShow = projectsToShow.filter((project) =>
           project.technologies ? project.technologies.includes(value) : false
         )
@@ -142,12 +124,12 @@ export const searchAlgorithm3000 = (
       let isProjectToShow = false
       sortingValues.forEach((value) => {
         if (
-          projectStatusContent.includes(value) ||
-          positionsContent.includes(value) ||
-          projectTypeContent.includes(value) ||
-          languageContent.includes(value) ||
-          rolesContent.includes(value) ||
-          technologiesContent.includes(value)
+          projectStatuses.includes(value) ||
+          positions.includes(value) ||
+          projectTypes.includes(value) ||
+          languages.includes(value) ||
+          roles.includes(value) ||
+          technologies.includes(value)
         ) {
           isProjectToShow = true
         }

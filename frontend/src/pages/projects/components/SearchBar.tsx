@@ -41,7 +41,7 @@ export const SearchBar: React.FC<SearchBarProps> = ({
   return (
     <Flex
       as="form"
-      alignItems={"baseline"}
+      alignItems={"center"}
       pl={"19px"}
       pr={"19px"}
       onSubmit={handleSubmit}
