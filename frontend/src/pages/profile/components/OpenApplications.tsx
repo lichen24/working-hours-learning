@@ -1,4 +1,3 @@
-import { useEffect, useState } from "react"
 import {
   Flex,
   Text,
@@ -12,32 +11,14 @@ import {
   IconButton,
 } from "@chakra-ui/react"
 import { EditIcon, DeleteIcon } from "@chakra-ui/icons"
-
 import { Link } from "@tanstack/react-router"
-import { fetchOpenApplications } from "../../../services/apiServices"
+import { OpenApplicationsProps } from "../../../types/ProfileProps"
 
-export const OpenApplications: React.FC = () => {
-  const [data, setData] = useState<
-    {
-      projectName: string
-      projectId: string
-      role: string
-      appliedDate: string
-      applicationId: string
-    }[]
-  >([])
-
-  useEffect(() => {
-    const fetchData = async () => {
-      // StudentId needed ?
-      const OpenApplications = await fetchOpenApplications("1")
-      setData(OpenApplications)
-    }
-    if (data.length === 0) {
-      fetchData()
-    }
-  }, [])
-
+export const OpenApplications = ({
+  openApplications,
+}: {
+  openApplications: OpenApplicationsProps[]
+}) => {
   const border = "1px solid #E9ECEF"
 
   return (
@@ -55,7 +36,7 @@ export const OpenApplications: React.FC = () => {
             </Tr>
           </Thead>
           <Tbody>
-            {data.map((project) => (
+            {openApplications.map((project) => (
               <Tr key={project.projectName} bg={"white"} border={border}>
                 <Td border={border} _hover={{ color: "firma.main" }}>
                   <Link to={`/projects/${project.projectId}`}>

@@ -1,3 +1,26 @@
+export interface OpenApplicationsProps {
+  projectId: string
+  projectName: string
+  role: string
+  appliedDate: string
+  applicationId: string
+}
+
+export interface CurrentProjectsProps {
+  projectId: string
+  projectName: string
+  role: string
+  startDate: string
+}
+
+export interface ProjectHistoryProps {
+  projectId: string
+  projectName: string
+  role: string
+  startDate: string
+  endDate: string
+}
+
 export interface ProfileProps {
   id: string
   name: string
@@ -12,24 +35,7 @@ export interface ProfileProps {
   notInterestedRoles: string[]
   skills: string[]
   skillsToLearn: string[]
-  openApplications: {
-    projectId: string // TODO: Name to id
-    projectName: string
-    role: string
-    appliedDate: string // TODO: Date to ISO string
-    applicationId: string // Modificate application, or delete it
-  }[]
-  currentProjects: {
-    projectId: string
-    projectName: string
-    role: string
-    startDate: string
-  }[]
-  projectHistory: {
-    projectId: string
-    projectName: string
-    role: string
-    startDate: string
-    endDate: string
-  }[]
+  openApplications: OpenApplicationsProps[]
+  currentProjects: CurrentProjectsProps[]
+  projectHistory: ProjectHistoryProps[]
 }

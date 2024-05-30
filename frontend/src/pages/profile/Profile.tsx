@@ -163,13 +163,13 @@ export default function Profile() {
                 />
               </TabPanel>
               <TabPanel>
-                <CurrentProjects />
+                <CurrentProjects currentProjects={profile.currentProjects} />
               </TabPanel>
               <TabPanel>
-                <ProjectHistory />
+                <ProjectHistory projectHistory={profile.projectHistory} />
               </TabPanel>
               <TabPanel>
-                <OpenApplications />
+                <OpenApplications openApplications={profile.openApplications} />
               </TabPanel>
             </TabPanels>
           </Tabs>

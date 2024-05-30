@@ -1,4 +1,3 @@
-import { useEffect, useState } from "react"
 import {
   Flex,
   Text,
@@ -12,32 +11,13 @@ import {
 } from "@chakra-ui/react"
 import { Tag } from "../../../components/Tag"
 import { Link } from "@tanstack/react-router"
+import { ProjectHistoryProps } from "../../../types/ProfileProps"
 
-// Data
-import { fetchProjectHistory } from "../../../services/apiServices"
-
-export const ProjectHistory: React.FC = () => {
-  const [data, setData] = useState<
-    {
-      projectName: string
-      projectId: string
-      role: string
-      startDate: string
-      endDate: string
-    }[]
-  >([])
-
-  useEffect(() => {
-    const fetchData = async () => {
-      // StudentId needed ?
-      const projectHistory = await fetchProjectHistory("1")
-      setData(projectHistory)
-    }
-    if (data.length === 0) {
-      fetchData()
-    }
-  }, [])
-
+export const ProjectHistory = ({
+  projectHistory,
+}: {
+  projectHistory: ProjectHistoryProps[]
+}) => {
   const border = "1px solid #E9ECEF"
 
   return (
@@ -55,7 +35,7 @@ export const ProjectHistory: React.FC = () => {
             </Tr>
           </Thead>
           <Tbody>
-            {data.map((project) => (
+            {projectHistory.map((project) => (
               <Tr key={project.projectName} bg={"white"} border={border}>
                 <Td _hover={{ color: "firma.main" }}>
                   <Link to={`/projects/${project.projectId}`}>
