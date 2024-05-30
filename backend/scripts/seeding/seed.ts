@@ -1,3 +1,4 @@
+import { da } from "@faker-js/faker"
 import client from "../../src/db/prisma"
 import {
   generateFakeStudents,
@@ -7,6 +8,7 @@ import {
   hardcodedSampleUsers,
   hardcodedSkills,
   hardcodedStudyTracks,
+  hardcodedCourse,
 } from "./data"
 import { generateReservables } from "./varausapp-data"
 
@@ -116,6 +118,16 @@ async function main() {
     } catch (err) {
       console.log(err)
       console.error(`Failed to create project with name "${project.name}"`)
+    }
+  }
+  for (const course of hardcodedCourse) {
+    try {
+      await client.course.create({
+        data: course,
+      })
+      console.log(`Created course with name "${course.name}"`)
+    } catch (err) {
+      console.error(`Failed to create course with name "${course.name}"`)
     }
   }
 }

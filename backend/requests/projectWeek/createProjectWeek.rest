@@ -1,13 +1,10 @@
-POST http://localhost:3001/api/v1/projectWeek
+POST http://localhost:3001/api/v1/projectWeek/auth-token
 Content-Type: application/json
 
 {    
     "isIntern": true,
-    "adminsComment": "1",
-    "courseId": "1",
-    "userId": "1",
-    "projectId": "1",
-    "weekId": "1"
+    "courseId": "COURSE ID",
+    "projectId": "PROJECT ID"
 }
 
 /*  Week is automated and given that way from creation time to avoid false values
