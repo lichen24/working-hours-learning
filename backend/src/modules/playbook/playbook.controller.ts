@@ -68,6 +68,19 @@ const listOnePlaybookById = async (req: Request, res: Response) => {
 }
 
 /**
+ * Function to fetch playbooks by student's ID
+ * 
+ * @param req - Contains student's ID in the URL params
+ * @param res 
+ */
+const listPlayBookByStudentId = async (req: Request, res: Response) => {
+  const { studentId } = req.params
+  const playbookEntry = await playbookService.getByStudentId(studentId)
+
+  res.status(StatusCodes.OK).json(playbookEntry)
+}
+
+/**
  * Function that deletes a playbook by its ID
  * 
  * @param req - Contains playbook's ID in URL params
@@ -84,4 +97,5 @@ export const playbookController = {
   listPlaybooks,
   listOnePlaybookById,
   deletePlaybookById,
+  listPlayBookByStudentId,
 }

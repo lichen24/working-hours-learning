@@ -4,6 +4,7 @@ import { RequestError } from "../../utils/errors"
 import { playbookValidator, getSemesterFromMonth } from "./playbook.validator"
 import { z } from "zod"
 import { Request, Response } from "express"
+import { Prisma } from "@prisma/client"
 
 /**
  * Function to create new playbook entries
@@ -94,6 +95,20 @@ const getById = async (id: string) => {
 }
 
 /**
+ * Function to fetch playbook entry with student's ID
+ * 
+ * @param unique 
+ * @returns playbook entry for the student
+ */
+const getByStudentId = async (
+  unique: Prisma.PlayBookEntryWhereUniqueInput["studentId"]
+) => {
+  return await client.playBookEntry.findMany({
+    where: { studentId: unique },
+  })
+}
+
+/**
  * Used to delete playbooks by their ID
  * @param id - Playbook's ID
  */
@@ -172,6 +187,7 @@ const playbookService = {
   deleteById,
   fetchUserId,
   getStudentsCourses,
+  getByStudentId,
 }
 
 export default playbookService

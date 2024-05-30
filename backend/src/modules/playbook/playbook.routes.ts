@@ -29,6 +29,13 @@ playbookRouter.get(
   playbookController.listOnePlaybookById
 )
 
+//Route for fetching a playbook by student's ID
+playbookRouter.get(
+  "/student/:studentId",
+  authMiddleware.verifyOrThrow,
+  playbookController.listPlayBookByStudentId
+)
+
 //Route for deleting a playbook by its ID from DELETE requests
 playbookRouter.delete(
   "/delete/:id",
