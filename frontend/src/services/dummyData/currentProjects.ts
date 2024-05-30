@@ -1,5 +1,5 @@
 // for all profiles
-
+// TODO delet this file
 export const currentProjects = [
   {
     projectName: "Project Gate 2.0",

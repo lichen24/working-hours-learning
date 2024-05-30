@@ -1,5 +1,6 @@
 // for all profiles
 
+// TODO; Delete this file
 export const openApplications = [
   {
     projectName: "Project Gate 3.0",

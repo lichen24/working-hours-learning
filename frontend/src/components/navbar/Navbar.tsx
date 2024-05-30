@@ -119,8 +119,6 @@ export default function Navbar() {
                     <MenuItem>My Profile</MenuItem>
                   </Link>
 
-                  {/* // TODO: Logout */}
-
                   <MenuItem onClick={() => signOut()}>
                     Logout
                     <Spacer />

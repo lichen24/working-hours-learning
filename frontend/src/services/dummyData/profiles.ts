@@ -1,9 +1,14 @@
 export const profileData = [
   {
+    // TODO id to string
     id: 1,
     name: "Tauno Ykkönen",
+    // TODO boolean active or not
     status: "Active",
     email: "tauno.ykkonen@edu.turkuamk.fi",
+    // TODO optional to add discord
+    discord: "",
+    // TODO change better name than class
     class: "PTIVIS21O",
     graduated: false,
     available: true,
@@ -14,7 +19,51 @@ export const profileData = [
     notInterestedRoles: ["Backend Developer", "UX Designer", "Project Manager"],
     skills: ["HTML", "CSS", "JavaScript", "React"],
     skillsToLearn: ["TypeScript", "Vue", "Angular"],
+    openApplications: [
+      {
+        // TODO name to id
+        projectId: "2",
+        projectName: "Project Gate 3.0",
+        role: "Frontend Developer",
+        // TODO date to iso string
+        appliedDate: "2021-01-01",
+        // modificate application, or delete it
+        applicationId: "no id",
+      },
+    ],
+    currentProjects: [
+      {
+        projectId: "1",
+        projectName: "Project Gate 2.0",
+        role: "Developer",
+        startDate: "2021-01-01",
+      },
+      {
+        projectId: "2",
+        projectName: "Project 3.0",
+        role: "Project Manager",
+        startDate: "2021-01-01",
+      },
+    ],
+    projectHistory: [
+      {
+        projectName: "Project Gate 1.0",
+        projectId: "3",
+        role: "Developer",
+        startDate: "2021-01-01",
+        endDate: "2021-06-01",
+      },
+      {
+        projectName: "Project Gate 2.0",
+        projectId: "1",
+        role: "Project Manager",
+        startDate: "2021-01-01",
+        endDate: "2021-06-01",
+      },
+    ],
   },
+
+  // ---------------------------- OTHER PROFILES ----------------------------
 
   {
     id: 2,
