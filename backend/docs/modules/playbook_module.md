@@ -69,13 +69,15 @@ enum Semester {
 
 ```typescript
 {
-    id: string
-    isIntern: boolean
     accepted: boolean
-    courseId: string,
-    studentId: string
 }
 ```
+**Requirements:**
+
+- Must be logged in
+- The student that has logged in must be on a course
+- Student doesn't have existing playbooks 
+- Playbook must be filled (accepted must be true)
 
 **Response:**
 

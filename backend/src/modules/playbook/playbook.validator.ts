@@ -4,7 +4,12 @@ import { Semester } from "@prisma/client"
 //This is a boolean for checking if the playbook is accepted (filled completely)
 const accepted = z.boolean()
 
-// A function to define which semester it is using a month's number which is gotten from service
+/**
+ * Function that determines the current semester based on provided month
+ * 
+ * @param month - The numeric value of current month (January = 1, February = 2 etc.)
+ * @returns - The current semester: SPRING for january to April, SUMMER for May to August and AUTUMN for September to December
+ */
 export const getSemesterFromMonth = (month: number): Semester => {
   if (month >= 1 && month <= 4) {
     return "SPRING"

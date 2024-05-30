@@ -6,26 +6,30 @@ import { authMiddleware } from "../../middleware/auth"
 
 export const playbookRouter = express.Router()
 
-//POST for playbook entries
+
+//Route for creating a new playbook entry from POST requests
 playbookRouter.post(
   "/",
   authMiddleware.verifyOrThrow,
   validator(createPlaybook),
   playbookController.createNewPlaybookEntry
 )
-//GET for all playbooks
+
+//Route for fetching all playbooks from GET requests
 playbookRouter.get(
   "/",
   authMiddleware.verifyOrThrow,
   playbookController.listPlaybooks
 )
-//GET for playbooks by ID
+
+//Route for fetching a playbook by its ID from GET requests
 playbookRouter.get(
   "/:id",
   authMiddleware.verifyOrThrow,
   playbookController.listOnePlaybookById
 )
 
+//Route for deleting a playbook by its ID from DELETE requests
 playbookRouter.delete(
   "/delete/:id",
   authMiddleware.verifyOrThrow,
