@@ -1,50 +1,35 @@
 import { Box, Text, Flex, Spacer, Divider, Center } from "@chakra-ui/react"
 import { Tag } from "../../../components/Tag"
-
-interface ProjectContainerProps {
-  data: {
-    id: string
-    projectName: string
-    description: string
-    projectStatus: string
-    positions: string
-    projectType: string
-    languages: string[]
-    participants?:
-      | {
-          id?: string | undefined
-          name?: string | undefined
-          role?: string | undefined
-          profileLink?: string | undefined
-        }[]
-      | undefined
-    technologies: string[]
-  }
-  memberName: string
-}
+import { ProjectProps, ParticipantProps } from "../../../types/ProjectProps"
 
 export const ProjectContainer = ({
-  data,
+  project,
   memberName,
-}: ProjectContainerProps) => {
+}: {
+  project: ProjectProps
+  memberName: string
+}) => {
   const GetProjectManager: React.FC = () => {
     // This will check if there are any participants in the project
     // If there is a project manager
     // Otherwise it will return the first participant name
 
-    const numberOfParticipants = data.participants?.length ?? 0
+    const numberOfParticipants = project.participants?.length ?? 0
     if (numberOfParticipants === 0) {
       return <Text color={"firma.shade"}>No participants</Text>
     }
 
-    const projectManager = data.participants?.find(
-      (participant) => participant.role === "Project Manager"
-    )
+    const projectManager: ParticipantProps | undefined =
+      project.participants?.find(
+        (participant: ParticipantProps) =>
+          participant.role === "Project Manager"
+      )
 
     let member = null
+
     // Normally show PM, but if member name search match -> show memberName
     if (memberName !== "") {
-      member = data.participants?.find((participant) =>
+      member = project.participants?.find((participant: ParticipantProps) =>
         participant.name?.toLowerCase().startsWith(memberName)
       )
     }
@@ -56,7 +41,7 @@ export const ProjectContainer = ({
           </Text>
           <Tag text={member?.role} />
           <Tag
-            text={`+${data.participants?.length ?? 0 - 1}`}
+            text={`+${project.participants?.length ?? 0 - 1}`}
             gategory={"participantsNumber"}
           />
         </Flex>
@@ -82,10 +67,10 @@ export const ProjectContainer = ({
       return (
         <Flex align={"baseline"} wrap={"wrap"}>
           <Text color={"firma.shade"} m={"10px"}>
-            {data.participants?.[0]?.name ?? ""}
+            {project.participants?.[0]?.name ?? ""}
           </Text>
 
-          <Tag text={data.participants?.[0]?.role ?? ""} />
+          <Tag text={project.participants?.[0]?.role ?? ""} />
           {numberOfParticipants > 1 && (
             <Tag
               text={`+${numberOfParticipants - 1}`}
@@ -117,14 +102,14 @@ export const ProjectContainer = ({
           m={"10px"}
           flexShrink={0}
         >
-          {data.projectName}
+          {project.projectName}
         </Text>
 
-        <Tag text={data.projectType} gategory={"projectType"} />
+        <Tag text={project.projectType} gategory={"projectType"} />
         <Spacer />
-        <Tag text={data.projectStatus} gategory={"projectStatus"} />
-        {data.positions === "Open positions" && (
-          <Tag text={data.positions} gategory={"positions"} />
+        <Tag text={project.projectStatus} gategory={"projectStatus"} />
+        {project.positions === "Open positions" && (
+          <Tag text={project.positions} gategory={"positions"} />
         )}
       </Flex>
 
@@ -136,7 +121,7 @@ export const ProjectContainer = ({
         color={"firma.shade"}
         m={"10px"}
       >
-        {data.description}
+        {project.description}
       </Text>
 
       {/* Languages, participants, and technologies */}
@@ -147,7 +132,7 @@ export const ProjectContainer = ({
               Language(s)
             </Text>
             <Text color={"firma.shade"} m={"10px"}>
-              {data.languages.join(", ")}
+              {project.languages.join(", ")}
             </Text>
           </Flex>
 
@@ -169,7 +154,7 @@ export const ProjectContainer = ({
             Technologies
           </Text>
           <Text color={"firma.shade"} m={"10px"}>
-            {data.technologies.join("・")}
+            {project.technologies.join("・")}
           </Text>
         </Flex>
       </Flex>

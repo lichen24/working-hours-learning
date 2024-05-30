@@ -6,7 +6,6 @@ import { CreateTable } from "./components/CreateTable"
 import { Link } from "@tanstack/react-router"
 import { CalendarIcon, ChevronRightIcon } from "@chakra-ui/icons"
 
-// Data
 import { Route } from "../../routes/projects/$projectId"
 
 export default function ProjectPage() {
@@ -15,10 +14,8 @@ export default function ProjectPage() {
   /projects/$projectId
   */
 
-  // routes/projects/$projectId
   const project = Route.useLoaderData()
 
-  // Go to the top of the page
   useEffect(() => {
     window.scrollTo(0, 0)
   }, [])

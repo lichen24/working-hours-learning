@@ -6,37 +6,7 @@ import {
   roles,
   technologies,
 } from "../../../config/constants"
-
-interface ProjectProps {
-  id: string
-  projectName: string
-  description: string
-  languages: string[]
-  projectStatus: string
-  productOwner?: string
-  positions: string
-  projectType: string
-  roles?: string[]
-  participants: [
-    {
-      id: number
-      name: string
-      role: string
-      profileLink: string
-      status: string
-      assesed: string
-    },
-  ]
-  technologies?: string[]
-  dates: string[]
-  openPositions?: [
-    {
-      position: string
-      amount: number
-      skills?: string[]
-    },
-  ]
-}
+import { ProjectProps } from "../../../types/ProjectProps"
 
 export const searchAlgorithm3000 = (
   nameSearchValue: string,

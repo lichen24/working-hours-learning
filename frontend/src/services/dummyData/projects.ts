@@ -2,7 +2,6 @@
 
 export const projectsData = [
   {
-    // TODO string
     id: "1",
     projectName: "Project Gate 2.0",
     description:
