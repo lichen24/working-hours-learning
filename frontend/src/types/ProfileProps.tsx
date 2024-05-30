@@ -1,7 +1,6 @@
 export interface ProfileProps {
   id: string
   name: string
-  status: "Active" | "Inactive" // Active or not //TODO change to boolean
   email: string
   discord?: string // Optional to add discord
   class: string // TODO: Better name than class

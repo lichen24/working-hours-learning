@@ -1,5 +1,3 @@
-// /projects
-
 export const projectsData = [
   {
     id: "1",

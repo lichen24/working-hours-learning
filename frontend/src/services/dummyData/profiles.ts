@@ -2,12 +2,9 @@ export const profileData = [
   {
     id: "1",
     name: "Tauno Ykkönen",
-    // TODO boolean active or not
-    status: "Active",
+    active: true,
     email: "tauno.ykkonen@edu.turkuamk.fi",
-    // TODO optional to add discord
     discord: "",
-    // TODO change better name than class
     class: "PTIVIS21O",
     graduated: false,
     available: true,
@@ -20,13 +17,10 @@ export const profileData = [
     skillsToLearn: ["TypeScript", "Vue", "Angular"],
     openApplications: [
       {
-        // TODO name to id
         projectId: "2",
         projectName: "Project Gate 3.0",
         role: "Frontend Developer",
-        // TODO date to iso string
         appliedDate: "2021-01-01",
-        // modificate application, or delete it
         applicationId: "no id",
       },
     ],
@@ -60,57 +54,5 @@ export const profileData = [
         endDate: "2021-06-01",
       },
     ],
-  },
-
-  // ---------------------------- OTHER PROFILES ----------------------------
-
-  {
-    id: "2",
-    name: "Liisa Kakkonen",
-    role: "Frontend Developer",
-    status: "Active",
-    assesed: "linkToAssesment2",
-  },
-  {
-    id: "3",
-    name: "Liisa Kolmonen",
-    role: "Backend Developer",
-    status: "Active",
-    assesed: "yes",
-  },
-  {
-    id: "4",
-    name: "Maija Nelonen",
-    role: "UX Designer",
-    status: "Former",
-    assesed: "yes",
-  },
-  {
-    id: "5",
-    name: "Jouni Kelonen",
-    role: "Project Manager",
-    status: "Former",
-    assesed: "yes",
-  },
-  {
-    id: "6",
-    name: "Tauno Ilmonen",
-    role: "Frontend Developer",
-    status: "Former",
-    assesed: "yes",
-  },
-  {
-    id: "7",
-    name: "Taina-Kaisa Kukkonen",
-    role: "Backend Developer",
-    status: "Former",
-    assesed: "yes",
-  },
-  {
-    id: "8",
-    name: "Maija-Liisa Lohkonen",
-    role: "UX Designer",
-    status: "Former",
-    assesed: "yes",
   },
 ]

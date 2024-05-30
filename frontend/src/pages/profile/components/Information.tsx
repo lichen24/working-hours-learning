@@ -12,9 +12,7 @@ import {
 
 import { ProfileProps } from "../../../types/ProfileProps"
 
-export const Information: React.FC<{ profileData: ProfileProps }> = ({
-  profileData,
-}) => {
+export const Information = ({ profile }: { profile: ProfileProps }) => {
   const InputElement = ({
     text,
     value,
@@ -114,22 +112,22 @@ export const Information: React.FC<{ profileData: ProfileProps }> = ({
       <Heading size={"md"}>Information</Heading>
       {/* Text Inputs */}
       <Flex wrap={"wrap"}>
-        <InputElement text={"Name"} value={profileData.name} />
-        <InputElement text={"Email"} value={profileData.email} type={"email"} />
-        <InputElement text={"Class Name"} value={profileData.class} />
+        <InputElement text={"Name"} value={profile.name} />
+        <InputElement text={"Email"} value={profile.email} type={"email"} />
+        <InputElement text={"Class Name"} value={profile.class} />
       </Flex>
 
       {/* Checkboxes */}
       <Flex wrap={"wrap"}>
         <CheckboxElement
           text={"Available For a New Project"}
-          value={profileData.available}
+          value={profile.available}
         />
         <CheckboxElement
           text={"Visiable on Staff Page"}
-          value={profileData.visiableInStaffPage}
+          value={profile.visiableInStaffPage}
         />
-        <CheckboxElement text={"Graduated"} value={profileData.graduated} />
+        <CheckboxElement text={"Graduated"} value={profile.graduated} />
       </Flex>
 
       <Heading size={"md"} mt={"20px"}>
@@ -147,7 +145,7 @@ export const Information: React.FC<{ profileData: ProfileProps }> = ({
             bg={"#F8F9FA"}
             border={"1px solid #E9ECEF"}
             borderRadius={"20px"}
-            defaultValue={profileData.aboutMe}
+            defaultValue={profile.aboutMe}
             maxH={"200px"}
             minLength={50}
             maxLength={500}

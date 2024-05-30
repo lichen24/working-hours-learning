@@ -132,7 +132,7 @@ export default function Profile() {
             handleSubmit()
           }}
         >
-          <Information profileData={profileData} />
+          <Information profile={profile} />
           <Flex justifyContent={"center"} gap={"10px"} mb={"10px"}>
             <Link
               to={"/profile/$profileId"}
