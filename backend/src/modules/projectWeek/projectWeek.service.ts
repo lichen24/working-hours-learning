@@ -79,8 +79,16 @@ const getCurrentWeek = async (userId: string) => {
   }
   return weekUser
 }
-// Admin Verify Week
-// TO DO
+
+const getCourse = async (unique: Prisma.CourseWhereUniqueInput) => {
+  const course = await client.course.findUnique({
+    where: unique,
+  })
+  if (!course) {
+    throw new RequestError(StatusCodes.NOT_FOUND, "Foreignkey error")
+  }
+  return course
+}
 
 const projectWeekService = {
   create,

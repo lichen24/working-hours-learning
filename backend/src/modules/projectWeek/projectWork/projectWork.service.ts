@@ -79,6 +79,36 @@ const getUsersWeek = async (
   }
 }
 
+const getCourse = async (unique: Prisma.CourseWhereUniqueInput) => {
+  const course = await client.course.findUnique({
+    where: unique,
+  })
+  if (!course) {
+    throw new RequestError(StatusCodes.NOT_FOUND, "Foreignkey error")
+  }
+  return course
+}
+
+const getProject = async (unique: Prisma.ProjectWhereUniqueInput) => {
+  const project = await client.project.findUnique({
+    where: unique,
+  })
+  if (!project) {
+    throw new RequestError(StatusCodes.NOT_FOUND, "Foreignkey error")
+  }
+  return project
+}
+
+const getWeek = async (unique: Prisma.ProjectWeekWhereUniqueInput) => {
+  const project = await client.projectWeek.findUnique({
+    where: unique,
+  })
+  if (!project) {
+    throw new RequestError(StatusCodes.NOT_FOUND, "Foreignkey error")
+  }
+  return project
+}
+
 const projectWorkService = {
   create,
   get,
