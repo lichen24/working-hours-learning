@@ -79,10 +79,10 @@ const getAll = async () => {
  * @param id - playbook's ID
  * @returns a playbook
  */
-const getById = async (id: string) => {
+const getById = async (unique: Prisma.PlayBookEntryWhereUniqueInput["id"]) => {
   const playbook = await client.playBookEntry.findUnique({
     where: {
-      id,
+      id: unique
     },
   })
   if (!playbook) {
@@ -98,14 +98,18 @@ const getById = async (id: string) => {
  * Function to fetch playbook entry with student's ID
  * 
  * @param unique 
- * @returns playbook entry for the student
+ * @returns playbook entries for the specific student
  */
 const getByStudentId = async (
   unique: Prisma.PlayBookEntryWhereUniqueInput["studentId"]
 ) => {
-  return await client.playBookEntry.findMany({
+  const playbook =  await client.playBookEntry.findMany({
     where: { studentId: unique },
   })
+  if (playbook.length === 0) {
+    throw new RequestError(StatusCodes.NOT_FOUND, "Playbook entry not found")
+  }
+  return playbook
 }
 
 /**
