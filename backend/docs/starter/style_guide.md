@@ -47,6 +47,7 @@ import { getUserById } from "./services/userService" // Internal
 - Use try-catch blocks where necessary and avoid leaving unhandled promises.
 
 ### Testing
+
 * Route Testing: Create .rest files for route testing.
 * Documentation: Write documentation for routes after they are completed.
 Example .rest File
