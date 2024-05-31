@@ -13,7 +13,7 @@ import { useState } from "react"
 
 
 
-const Staff:React.FC = () => {
+export default function Staff(){
   const [sortingValues, setSortingValues] = useState<string[]>([]);
   const [nameSearchValue, setNameSearchValue] = useState<string>("");
   return (
@@ -75,4 +75,3 @@ const Staff:React.FC = () => {
   )
 }
 
-export default Staff

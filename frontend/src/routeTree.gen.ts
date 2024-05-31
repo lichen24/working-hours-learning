@@ -16,6 +16,7 @@ import { Route as rootRoute } from './routes/__root'
 import { Route as LoginImport } from './routes/login'
 import { Route as ProjectsIndexImport } from './routes/projects/index'
 import { Route as ProjectsProjectIdImport } from './routes/projects/$projectId'
+import { Route as StaffStaffIdIndexImport } from './routes/staff.$staffId/index'
 import { Route as ProfileProfileIdIndexImport } from './routes/profile.$profileId/index'
 import { Route as ProfileProfileIdEditImport } from './routes/profile.$profileId/edit'
 
@@ -73,6 +74,11 @@ const ProjectsIndexRoute = ProjectsIndexImport.update({
 const ProjectsProjectIdRoute = ProjectsProjectIdImport.update({
   path: '/projects/$projectId',
   getParentRoute: () => rootRoute,
+} as any)
+
+const StaffStaffIdIndexRoute = StaffStaffIdIndexImport.update({
+  path: '/$staffId/',
+  getParentRoute: () => StaffLazyRoute,
 } as any)
 
 const ProfileProfileIdIndexRoute = ProfileProfileIdIndexImport.update({
@@ -166,6 +172,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ProfileProfileIdIndexImport
       parentRoute: typeof rootRoute
     }
+    '/staff/$staffId/': {
+      id: '/staff/$staffId/'
+      path: '/$staffId'
+      fullPath: '/staff/$staffId'
+      preLoaderRoute: typeof StaffStaffIdIndexImport
+      parentRoute: typeof StaffLazyImport
+    }
   }
 }
 
@@ -176,7 +189,7 @@ export const routeTree = rootRoute.addChildren({
   LoginRoute,
   EventsLazyRoute,
   PlaybooksLazyRoute,
-  StaffLazyRoute,
+  StaffLazyRoute: StaffLazyRoute.addChildren({ StaffStaffIdIndexRoute }),
   TestLazyRoute,
   WorkingHoursLazyRoute,
   ProjectsProjectIdRoute,
