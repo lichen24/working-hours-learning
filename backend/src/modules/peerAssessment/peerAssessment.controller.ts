@@ -106,7 +106,6 @@ const calculateUsersGradesAverageOnCourseByCourseId = async (
     if (Array.isArray(usersData)) {
       usersData.forEach((user) => {
         studentNames[user.id] = `${user.firstName} ${user.lastName}`
-        studentNames[user.id] = `${user.firstName} ${user.lastName}`
       })
     }
 
