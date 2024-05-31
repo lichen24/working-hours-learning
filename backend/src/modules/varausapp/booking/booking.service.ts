@@ -61,6 +61,10 @@ const create = async (input: Prisma.BookingUncheckedCreateInput) => {
 
   return await client.booking.create({
     data: input,
+    include: {
+      reservable: true,
+      user: { select: { id: true, firstName: true, lastName: true } },
+    },
   })
 }
 
@@ -84,14 +88,20 @@ const remove = async (bookingId: string) => {
 const getById = async (id: string) => {
   return await client.booking.findUnique({
     where: { id },
-    include: { reservable: true },
+    include: {
+      reservable: true,
+      user: { select: { id: true, firstName: true, lastName: true } },
+    },
   })
 }
 
 const getByUserId = async (userId: string) => {
   return await client.booking.findMany({
     where: { userId },
-    include: { reservable: true },
+    include: {
+      reservable: true,
+      user: { select: { id: true, firstName: true, lastName: true } },
+    },
   })
 }
 
@@ -104,7 +114,6 @@ const getAll = async () => {
           id: true,
           firstName: true,
           lastName: true,
-          email: true,
         },
       },
     },
@@ -121,7 +130,6 @@ const getAllByReservableId = async (reservableId: string) => {
           id: true,
           firstName: true,
           lastName: true,
-          email: true,
         },
       },
     },
