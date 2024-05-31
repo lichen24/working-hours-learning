@@ -127,29 +127,29 @@ const get = async (unique: Prisma.UserWhereUniqueInput) => {
  * @param {Prisma.UserWhereUniqueInput} unique - The unique identifier(s) of the user
  */
 const getSimple = async (unique: Prisma.UserWhereUniqueInput | string[]) => {
-  const select = {
-    bio: true,
+  const select: Prisma.UserSelect = {
+    id: true,
     firstName: true,
     lastName: true,
     email: true,
-    id: true,
+    bio: true,
     privilege: true,
     lastLogin: true,
-  };
+  }
 
   if (Array.isArray(unique)) {
     // FIXME: only searching through user id's for now
     return await client.user.findMany({
       where: { id: { in: unique } },
       select,
-    });
+    })
   }
 
   return await client.user.findUnique({
     where: unique,
     select,
-  });
-};
+  })
+}
 
 /**
  * Full profile of the user.
@@ -220,7 +220,6 @@ const getUserLogo = async (unique: Prisma.UserWhereUniqueInput) => {
     where: unique,
     select: {
       id: true,
-      profileIconId: true,
     },
   })
 
