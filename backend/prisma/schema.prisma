@@ -197,7 +197,7 @@ model Project {
     openPositionsOnProject OpenPositionsOnProject[]
     peerAssessments        PeerAssessment[]
     selfAssessments        SelfAssessment[]
-    projectWeeks           ProjectWeek[]
+    projectWorks           ProjectWork[]
 
     @@map("projects")
 }
@@ -344,8 +344,6 @@ model ProjectWeek {
     userId        String
     course        Course        @relation(fields: [courseId], references: [id])
     courseId      String
-    project       Project       @relation(fields: [projectId], references: [id])
-    projectId     String
     isIntern      Boolean
     week          Int
     createdAt     DateTime      @default(now())
@@ -355,16 +353,17 @@ model ProjectWeek {
     sent          Boolean       @default(false)
     projectWorks  ProjectWork[]
 
-    @@id([courseId, userId, projectId, weekId])
+    @@id([courseId, userId, weekId])
     @@map("project_weeks")
 }
 
 model ProjectWork {
     id              String      @id @default(uuid())
-    projectWeeks    ProjectWeek @relation(fields: [courseId, userId, projectId, weekId], references: [courseId, userId, projectId, weekId])
+    project         Project     @relation(fields: [projectId], references: [id])
+    projectId       String
+    projectWeeks    ProjectWeek @relation(fields: [courseId, userId, weekId], references: [courseId, userId, weekId])
     weekId          String
     courseId        String
-    projectId       String
     userId          String
     remoteWork      Boolean
     role            Roles
