@@ -3,6 +3,7 @@ import cors from "cors"
 import dotenv from "dotenv"
 import express from "express"
 import errorHandler from "./middleware/errorHandler"
+import requestLogger from "./middleware/requestLogger"
 import { applicationRouter } from "./modules/application/application.routes"
 import { authRouter } from "./modules/authentication/auth.routes"
 import { courseRouter } from "./modules/course/course.routes"
@@ -28,6 +29,7 @@ app.use(
   })
 )
 app.use(express.json())
+app.use(requestLogger)
 
 const apiRouter = express.Router()
 
