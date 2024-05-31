@@ -29,7 +29,9 @@ export const CurrentProjects = ({
           <Thead>
             <Tr bg={"#F8F9FA"} color={"#8385A4"} border={border} h={"40px"}>
               <Th>Project Name</Th>
+
               <Th border={border}>Role</Th>
+
               <Th>Start Date</Th>
             </Tr>
           </Thead>
@@ -41,7 +43,9 @@ export const CurrentProjects = ({
                     {project.projectName}
                   </Link>
                 </Td>
+
                 <Td border={border}>{project.role}</Td>
+
                 <Td w={"125px"}>
                   <Flex wrap={"wrap"} align={"center"}>
                     <Tag text={project.startDate} />

@@ -29,8 +29,11 @@ export const ProjectHistory = ({
           <Thead>
             <Tr bg={"#F8F9FA"} color={"#8385A4"} border={border} h={"40px"}>
               <Th>Project Name</Th>
+
               <Th border={border}>Role</Th>
+
               <Th>Start Date</Th>
+
               <Th border={border}>End Date</Th>
             </Tr>
           </Thead>
@@ -42,10 +45,13 @@ export const ProjectHistory = ({
                     {project.projectName}
                   </Link>
                 </Td>
+
                 <Td border={border}>{project.role}</Td>
+
                 <Td w={"125px"}>
                   <Tag text={project.startDate} />
                 </Td>
+
                 <Td w={"125px"} border={border}>
                   <Tag text={project.endDate} />
                 </Td>

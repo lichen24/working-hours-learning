@@ -13,6 +13,7 @@ import {
 import { EditIcon, DeleteIcon } from "@chakra-ui/icons"
 import { Link } from "@tanstack/react-router"
 import { OpenApplicationsProps } from "../../../types/ProfileProps"
+import { Tag } from "../../../components/Tag"
 
 export const OpenApplications = ({
   openApplications,
@@ -30,8 +31,11 @@ export const OpenApplications = ({
           <Thead>
             <Tr bg={"#F8F9FA"} color={"#8385A4"} border={border} h={"40px"}>
               <Th>Project Name</Th>
-              <Th border={border}>Applied</Th>
-              <Th>Role</Th>
+
+              <Th border={border}>Role</Th>
+
+              <Th>Applied</Th>
+
               <Th border={border}>Action</Th>
             </Tr>
           </Thead>
@@ -43,8 +47,13 @@ export const OpenApplications = ({
                     {project.projectName}
                   </Link>
                 </Td>
-                <Td>{project.appliedDate}</Td>
+
                 <Td border={border}>{project.role}</Td>
+
+                <Td w={"125px"}>
+                  <Tag text={project.appliedDate} />
+                </Td>
+
                 <Td border={border} w={"125px"}>
                   <IconButton
                     aria-label={"Modify Application"}

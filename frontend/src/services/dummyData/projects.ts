@@ -76,28 +76,20 @@ export const projectsData = [
     id: "2",
     projectName: "Project Gate 3.0",
     description:
-      "Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry's standard dummy text ever since the 1500s, when an unknown printer took a galley of type and scrambled it to make a type specimen book.",
+      "Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry's standard dummy text ever since the 1500s, when an unknown printer took a galley of type and scrambled it to make a type specimen bookLorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry's standard dummy text ever since the 1500s, when an unknown printer took a galley of type and scrambled it to make a type specimen bookLorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry's standard dummy text ever since the 1500s, when an unknown printer took a galley of type and scrambled it to make a type specimen book.",
     projectStatus: "Upcoming",
     positions: "Open positions",
     projectType: "External",
-    languages: ["English"],
+    languages: [],
     // New field
     productOwner: "Matti Meikäläinen",
     participants: [],
-    technologies: [
-      "React",
-      "Figma",
-      "TypeScript",
-      "Node.js",
-      "MariaDB",
-      "MySQL",
-      "Prisma",
-    ],
+    technologies: [],
     // New field
     dates: {
       startDate: "2021-01-01",
-      endDate: "2021-12-31",
-      deadline: "2021-12-31",
+      endDate: "",
+      deadline: "",
     },
     // New field
     openPositions: [
@@ -126,7 +118,7 @@ export const projectsData = [
     projectStatus: "Finished",
     positions: "No open positions",
     projectType: "Internal",
-    languages: ["Finnish"],
+    languages: ["English", "Finnish"],
     // New field
     productOwner: "Matti Meikäläinen",
     participants: [

@@ -120,6 +120,8 @@ export const ProjectContainer = ({
         lineHeight={"24px"}
         color={"firma.shade"}
         m={"10px"}
+        maxBlockSize={"100px"}
+        overflow={"hidden"}
       >
         {project.description}
       </Text>
@@ -129,9 +131,10 @@ export const ProjectContainer = ({
         <Flex>
           <Flex direction={"column"} mr={"40px"}>
             <Text fontWeight={600} m={"10px"} mb={0}>
-              Language(s)
+              Language
             </Text>
             <Text color={"firma.shade"} m={"10px"}>
+              {project.languages.length === 0 && "No language specified"}
               {project.languages.join(", ")}
             </Text>
           </Flex>
@@ -154,6 +157,7 @@ export const ProjectContainer = ({
             Technologies
           </Text>
           <Text color={"firma.shade"} m={"10px"}>
+            {project.technologies.length === 0 && "No technologies"}
             {project.technologies.join("・")}
           </Text>
         </Flex>
