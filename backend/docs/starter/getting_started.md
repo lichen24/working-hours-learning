@@ -1,6 +1,6 @@
 ### API Docs
 
-The API docs can be found [here](https://git.dc.turkuamk.fi/cataclysm/pg2.0-backend/-/blob/mathias/docs/endpoints.md?ref_type=heads).
+The API docs can be found [here](https://git.dc.turkuamk.fi/cataclysm/pg2.0-backend/-/tree/mathias/docs/modules?ref_type=heads).
 
 ### Git Docs
 
@@ -44,6 +44,14 @@ $ npm start # Run the production build
 $ npm run build # Build TypeScript into JavaScript
 $ npm run test # Run unit tests
 $ npm run prettier # Run prettier formatting
+```
+
+### Database scripts
+
+```bash
+npx prisma migrate # Migrate changes made to the database
+npx prisma generate # Generate Prisma client, should run after each change in the database
+npm run seed # Seed the database with pre-generated data
 ```
 
 ### Technical Details

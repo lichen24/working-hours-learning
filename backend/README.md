@@ -27,6 +27,6 @@ If you do not follow this guide, your commits will not be accepted.
 
 ## API docs
 
-Docs regarding our [**API**](https://git.dc.turkuamk.fi/cataclysm/pg2.0-backend/-/blob/mathias/docs/endpoints.md?ref_type=heads). This might need updating at some point.
+Docs regarding our [**API**](https://git.dc.turkuamk.fi/cataclysm/pg2.0-backend/-/tree/mathias/docs/modules?ref_type=heads).
 
 ### Good luck!
