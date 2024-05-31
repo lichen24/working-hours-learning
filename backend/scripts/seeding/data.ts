@@ -33,7 +33,6 @@ export const hardcodedSampleUsers: CreateUserSeed[] = [
     password: PASSWORD,
     privilege: Privilege.STUDENT,
     lastLogin: new Date(),
-    profileIconId: null,
     emailConfirmationToken: null,
   },
   {
@@ -46,7 +45,6 @@ export const hardcodedSampleUsers: CreateUserSeed[] = [
     password: PASSWORD,
     privilege: Privilege.PM,
     lastLogin: new Date(),
-    profileIconId: null,
     emailConfirmationToken: null,
   },
   {
@@ -59,7 +57,6 @@ export const hardcodedSampleUsers: CreateUserSeed[] = [
     password: PASSWORD,
     privilege: Privilege.QA,
     lastLogin: new Date(),
-    profileIconId: null,
     emailConfirmationToken: null,
   },
   {
@@ -72,7 +69,6 @@ export const hardcodedSampleUsers: CreateUserSeed[] = [
     password: PASSWORD,
     privilege: Privilege.SOME,
     lastLogin: new Date(),
-    profileIconId: null,
     emailConfirmationToken: null,
   },
   {
@@ -85,7 +81,6 @@ export const hardcodedSampleUsers: CreateUserSeed[] = [
     password: PASSWORD,
     privilege: Privilege.ADMIN,
     lastLogin: new Date(),
-    profileIconId: null,
     emailConfirmationToken: null,
   },
   {
@@ -98,7 +93,6 @@ export const hardcodedSampleUsers: CreateUserSeed[] = [
     password: PASSWORD,
     privilege: Privilege.SUPER_ADMIN,
     lastLogin: new Date(),
-    profileIconId: null,
     emailConfirmationToken: null,
   },
 ]
@@ -179,7 +173,6 @@ export function generateFakeStudents(amount: number): CreateUserSeed[] {
       password: PASSWORD,
       privilege: "STUDENT",
       lastLogin: new Date(),
-      profileIconId: null,
       emailConfirmationToken: null,
     }
   })
