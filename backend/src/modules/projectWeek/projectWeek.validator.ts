@@ -6,7 +6,6 @@ const isIntern = z.boolean()
 const adminsComment = z.string()
 const courseId = z.string()
 const userId = z.string()
-const projectId = z.string()
 const weekId = z.string()
 const sent = z.boolean()
 const accepted = z.boolean()
@@ -16,7 +15,6 @@ export const createProjectWeek = z.object({
   body: z.object({
     isIntern,
     courseId,
-    projectId,
   }),
   params: z.object({
     userId: z.string().uuid().optional(),
