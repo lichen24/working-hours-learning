@@ -80,6 +80,26 @@ const getCurrentWeek = async (userId: string) => {
   return weekUser
 }
 
+const getCourseAllHours = async (
+  userId: string,
+  data: z.infer<typeof projectWeekValidator.getFullCourse>["body"]
+) => {
+  const course = await client.projectWeek.findMany({
+    where: {
+      userId: userId,
+      courseId: data.courseId,
+    },
+  })
+  if (!course) {
+    throw new RequestError(
+      StatusCodes.BAD_REQUEST,
+      "No work done under user or wrong course"
+    )
+  } else {
+    return course
+  }
+}
+
 const getCourse = async (unique: Prisma.CourseWhereUniqueInput) => {
   const course = await client.course.findUnique({
     where: unique,
@@ -98,6 +118,7 @@ const projectWeekService = {
   getUser,
   getCurrentWeek,
   getCourse,
+  getCourseAllHours,
 }
 
 //Function to get current week seems to work, note considers january 1 to be in first week always and startign from there its not perfect

@@ -4,6 +4,7 @@ import { z } from "zod"
 import {
   createProjectWeek,
   getWeekUser,
+  projectWeekValidator,
   sentProjectWeek,
   updateProjectWeek,
 } from "./projectWeek.validator"
@@ -79,10 +80,10 @@ const getUserWeeks = async (req: Request, res: Response) => {
 const getHoursFromFullCourse = async (req: Request, res: Response) => {
   const userId = await FetchUser(req, res)
   const body = req.body as z.infer<
-    typeof ProjectWorkValidator.projectWorkWeekGet
+    typeof projectWeekValidator.getFullCourse
   >["body"]
-  await projectWorkService.getWeek({ weekId: body.weekId })
-  const getWeek = await projectWorkService.getUsersWeek(userId, body)
+  await projectWeekService.getCourse({ id: body.courseId })
+  const getWeek = await projectWeekService.getUsersWeek(userId, body)
   var total = 0
   var map = getWeek.map((element) => {
     var hours = calculateDuration(element.startTime, element.endTime)
