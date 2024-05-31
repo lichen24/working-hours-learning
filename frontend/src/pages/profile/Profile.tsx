@@ -12,13 +12,14 @@ import {
   TabPanels,
   TabPanel,
 } from "@chakra-ui/react"
-import { Route } from "../../routes/profile.$profileId"
 import { Biography } from "./components/Biography"
 import { ProjectHistory } from "./components/ProjectHistory"
 import { OpenApplications } from "./components/OpenApplications"
-import { OwnProjects } from "./components/OwnProjects"
+import { CurrentProjects } from "./components/CurrentProjects"
 import defaultProfileBg from "../../assets/defaultProfileBg.png"
 import profileAvatar from "../../assets/profileAvatar.png"
+
+import { Route } from "../../routes/profile.$profileId/index"
 
 export default function Profile() {
   // routes/profile.$profileId.tsx
@@ -82,7 +83,14 @@ export default function Profile() {
             >
               <IconText>
                 <Icon />
-                <Text>{profile.email}</Text>
+                <Text
+                  _hover={{
+                    color: "firma.text",
+                    textDecoration: "underline #6473FF",
+                  }}
+                >
+                  <a href={`mailto:${profile.email}`}>{profile.email}</a>
+                </Text>
               </IconText>
               <IconText>
                 <Icon />
@@ -107,7 +115,7 @@ export default function Profile() {
           top={{ sm: "-50px", md: "-75px" }}
           mt={"20px"}
         >
-          <Tabs isLazy>
+          <Tabs isLazy w={"full"}>
             <TabList>
               <Tab
                 _selected={{
@@ -116,6 +124,14 @@ export default function Profile() {
                 }}
               >
                 Biography
+              </Tab>
+              <Tab
+                _selected={{
+                  color: "firma.main",
+                  borderBottom: "2px solid",
+                }}
+              >
+                Current Projects
               </Tab>
               <Tab
                 _selected={{
@@ -133,14 +149,6 @@ export default function Profile() {
               >
                 Open Applications
               </Tab>
-              <Tab
-                _selected={{
-                  color: "firma.main",
-                  borderBottom: "2px solid",
-                }}
-              >
-                Own Projects
-              </Tab>
             </TabList>
 
             <TabPanels>
@@ -151,16 +159,17 @@ export default function Profile() {
                   notInterestedRoles={profile.notInterestedRoles}
                   skills={profile.skills}
                   skillsToLearn={profile.skillsToLearn}
+                  profileId={String(profile.id)}
                 />
               </TabPanel>
               <TabPanel>
-                <ProjectHistory />
+                <CurrentProjects currentProjects={profile.currentProjects} />
               </TabPanel>
               <TabPanel>
-                <OpenApplications />
+                <ProjectHistory projectHistory={profile.projectHistory} />
               </TabPanel>
               <TabPanel>
-                <OwnProjects />
+                <OpenApplications openApplications={profile.openApplications} />
               </TabPanel>
             </TabPanels>
           </Tabs>

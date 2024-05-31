@@ -1,4 +1,4 @@
-import React, { useEffect, useRef } from "react"
+import React, { useRef } from "react"
 import { Input, Button, IconButton, Flex, Text } from "@chakra-ui/react"
 import { SearchIcon, RepeatIcon } from "@chakra-ui/icons"
 import { IconBox } from "../../../components/IconBox"
@@ -41,7 +41,7 @@ export const SearchBar: React.FC<SearchBarProps> = ({
   return (
     <Flex
       as="form"
-      alignItems={"baseline"}
+      alignItems={"center"}
       pl={"19px"}
       pr={"19px"}
       onSubmit={handleSubmit}

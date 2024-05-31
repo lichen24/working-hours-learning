@@ -10,6 +10,14 @@ import {
 import { SearchBar } from "./SearchBar"
 import { Filter } from "./Filter"
 import { SortingValueElement } from "./SortingValueElement"
+import {
+  projectStatuses,
+  positions,
+  projectTypes,
+  languages,
+  roles,
+  technologies,
+} from "../../../config/constants"
 
 interface SearchAndFilterElementProps {
   sortingValues: string[]
@@ -25,8 +33,6 @@ export const SearchAndFilterElement: React.FC<SearchAndFilterElementProps> = ({
   setSortingValues,
   setNameSearchValue,
 }) => {
-  // All of the filter components
-
   const VerticalDivider: React.FC = () => (
     <Center>
       <Divider orientation="vertical" h="35px" pr="4px" mt="10px" pb="10px" />
@@ -38,8 +44,8 @@ export const SearchAndFilterElement: React.FC<SearchAndFilterElementProps> = ({
       icon={<Icon />}
       label={"Project Status"}
       content={{
-        "Project Status": ["Ongoing", "Upcoming", "Finished"],
-        Positions: ["Open positions", "No open positions"],
+        "Project Status": projectStatuses,
+        Positions: positions,
       }}
       closeOnSelect={false}
       sortingValues={sortingValues}
@@ -52,8 +58,8 @@ export const SearchAndFilterElement: React.FC<SearchAndFilterElementProps> = ({
       icon={<Icon />}
       label={"Project Type"}
       content={{
-        "Project Type": ["Internal", "External"],
-        Language: ["English", "Finnish"],
+        "Project Type": projectTypes,
+        Language: languages,
       }}
       closeOnSelect={false}
       sortingValues={sortingValues}
@@ -66,15 +72,7 @@ export const SearchAndFilterElement: React.FC<SearchAndFilterElementProps> = ({
       icon={<Icon />}
       label={"Roles"}
       content={{
-        "Roles In Open Positions": [
-          "Backend",
-          "Frontend",
-          "Fullstack",
-          "Database",
-          "Design",
-          "Project Management",
-          "Social Media",
-        ],
+        "Roles In Open Positions": roles,
       }}
       closeOnSelect={false}
       sortingValues={sortingValues}
@@ -87,19 +85,7 @@ export const SearchAndFilterElement: React.FC<SearchAndFilterElementProps> = ({
       icon={<Icon />}
       label={"Technologies"}
       content={{
-        Technologies: [
-          "React",
-          "Figma",
-          "Node.js",
-          "Python",
-          "JavaScript",
-          "TypeScript",
-          "MongoDB",
-          "SQL",
-          "GraphQL",
-          "Docker",
-          "Firebase",
-        ],
+        Technologies: technologies,
       }}
       closeOnSelect={false}
       sortingValues={sortingValues}

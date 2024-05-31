@@ -9,7 +9,6 @@ const PageContainer: React.FC<PageContainerProps> = ({ children }) => {
   // On large screens add margins to center the content
   const breakpointWidth: number = 1520
   const mediaQuery: string = `(min-width: ${breakpointWidth}px)`
-
   const [isLargerThanBreakpointWidth]: boolean[] = useMediaQuery(mediaQuery)
 
   return (
@@ -18,7 +17,7 @@ const PageContainer: React.FC<PageContainerProps> = ({ children }) => {
       alignItems="center"
       width="100%"
       maxWidth="1520px"
-      minH="70vh"
+      minH="calc(100vh - 80px)" // 80px is the height of the navbar
       paddingBottom="10"
       margin={isLargerThanBreakpointWidth ? "0 auto" : "0"}
     >

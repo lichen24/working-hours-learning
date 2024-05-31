@@ -88,8 +88,10 @@ This is the frontend for the Project Gate 2.0 project.
     - all of the images and fonts
 
   - components (folder)
+
     - Global components that can be used in multiple pages.
     - Includes navbar and footer.
+
   - pages (folder)
 
     - Every page (route in navbar) has its own folder here. Inside that folder is a pageName.tsx file and a components folder. You should slice the code into smaller components for more readable code.
@@ -101,6 +103,18 @@ This is the frontend for the Project Gate 2.0 project.
   - services (folder)
 
     - All API calls should be done here. Also, the use of dummyData should be moved here at some point.
+
+  - config
+
+    - For example the technologies and project roles are listed in here. So they can be modified easily.
+
+  - utils
+
+    - Utility functions (apuohjelmafunktiot) For example, user authentication.
+
+  - types
+
+    - Add commonly used and long props here to simplify the code.
 
   - main.tsx
   - index.css (should be avoided to be used)

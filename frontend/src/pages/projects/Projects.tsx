@@ -7,39 +7,9 @@ import { Heading, Flex, Text } from "@chakra-ui/react"
 import { ProjectContainer } from "./components/ProjectContainer.tsx"
 import { Link } from "@tanstack/react-router"
 import { searchAlgorithm3000 } from "./components/searchAlgorithm3000.tsx"
+import { ProjectProps } from "../../types/ProjectProps.tsx"
 
 import { Route } from "../../routes/projects/index"
-
-interface ProjectProps {
-  id: number
-  projectName: string
-  description: string
-  languages: string[]
-  projectStatus: string
-  productOwner?: string
-  positions: string
-  projectType: string
-  roles?: string[]
-  participants: [
-    {
-      id: number
-      name: string
-      role: string
-      profileLink: string
-      status: string
-      assesed: string
-    },
-  ]
-  technologies?: string[]
-  dates: string[]
-  openPositions?: [
-    {
-      position: string
-      amount: number
-      skills?: string[]
-    },
-  ]
-}
 
 export default function Projects() {
   // All projects from the DB
@@ -56,7 +26,7 @@ export default function Projects() {
 
   // Filter the projects
   useEffect(() => {
-    const projctsToShow: useState<ProjectProps[]> = searchAlgorithm3000(
+    const projctsToShow = searchAlgorithm3000(
       nameSearchValue,
       projects,
       sortingValues,
@@ -101,9 +71,9 @@ export default function Projects() {
           <Link
             key={project.id}
             to={`/projects/$projectId`}
-            params={{ projectId: String(project.id) }}
+            params={{ projectId: project.id }}
           >
-            <ProjectContainer data={project} memberName={memberName} />
+            <ProjectContainer project={project} memberName={memberName} />
           </Link>
         ))}
       </Flex>

@@ -6,7 +6,6 @@ import { CreateTable } from "./components/CreateTable"
 import { Link } from "@tanstack/react-router"
 import { CalendarIcon, ChevronRightIcon } from "@chakra-ui/icons"
 
-// Data
 import { Route } from "../../routes/projects/$projectId"
 
 export default function ProjectPage() {
@@ -15,12 +14,11 @@ export default function ProjectPage() {
   /projects/$projectId
   */
 
-  // routes/projects/$projectId
   const project = Route.useLoaderData()
 
-  // Go to the top of the page
   useEffect(() => {
     window.scrollTo(0, 0)
+    console.log(project)
   }, [])
 
   return (
@@ -55,7 +53,7 @@ export default function ProjectPage() {
             {project.projectName}
           </Text>
 
-          <Tag text={project.projectStatus || ""} gategory={"projectStatus"} />
+          <Tag text={project.projectStatus} gategory={"projectStatus"} />
         </Flex>
 
         {/* product owner, project manager, dates */}
@@ -64,48 +62,63 @@ export default function ProjectPage() {
             <Text color={"firma.shade"} pr={2}>
               Product Owner:
             </Text>
-            <Text pr={4}>{project.productOwner}</Text>
+            <Text pr={4}>{project.productOwner || "-"}</Text>
           </Flex>
           <Flex shrink={0}>
             <Text color={"firma.shade"} pr={2}>
               Project manager:
             </Text>
-
-            {project.participants?.map((participant) => {
-              if (
-                participant.role === "Project Manager" &&
-                participant.status === "Active"
-              ) {
-                return (
-                  <Text key={participant.id} pr={4}>
-                    {participant.name}
-                  </Text>
-                )
-              }
-            })}
+            {project.participants.length > 0 ? (
+              project.participants.map((participant) => {
+                if (
+                  participant.role === "Project Manager" &&
+                  participant.status === "Active"
+                ) {
+                  return (
+                    <Text key={participant.id} pr={4}>
+                      {participant.name}
+                    </Text>
+                  )
+                }
+              })
+            ) : (
+              <Text>-</Text>
+            )}
           </Flex>
 
           <Spacer />
 
           <Flex align={"center"} wrap={"wrap"} py={1}>
-            <CalendarIcon color={"firma.shade"} />
-            <Text color={"firma.shade"} px={2}>
-              Start:
-            </Text>
-            <Text pr={4}>{project.dates?.startDate ?? "No start date"}</Text>
+            {project.dates.startDate && (
+              <>
+                <CalendarIcon color={"firma.shade"} />
+                <Text color={"firma.shade"} px={2}>
+                  Start:
+                </Text>
+                <Text pr={4}>{project.dates.startDate}</Text>
+              </>
+            )}
 
-            <CalendarIcon color={"firma.shade"} />
-            <Text color={"firma.shade"} px={2}>
-              End:
-            </Text>
-            <Text pr={4}>{project.dates?.endDate ?? "No end date"}</Text>
+            {project.dates.endDate && (
+              <>
+                <CalendarIcon color={"firma.shade"} />
+                <Text color={"firma.shade"} px={2}>
+                  End:
+                </Text>
+                <Text pr={4}>{project.dates.endDate}</Text>
+              </>
+            )}
 
-            <Flex shrink={0} align={"center"}>
-              <CalendarIcon color={"#EA3C3C"} />
-              <Text color={"#EA3C3C"} px={2}>
-                Deadline: {project.dates?.deadline ?? "No deadline"}
-              </Text>
-            </Flex>
+            {project.dates.deadline && (
+              <>
+                <Flex shrink={0} align={"center"}>
+                  <CalendarIcon color={"#EA3C3C"} />
+                  <Text color={"#EA3C3C"} px={2}>
+                    Deadline: {project.dates.deadline}
+                  </Text>
+                </Flex>
+              </>
+            )}
           </Flex>
         </Flex>
 
@@ -116,24 +129,30 @@ export default function ProjectPage() {
           <Text color={"firma.shade"} py={"5px"}>
             DESCRIPTION
           </Text>
-          <Text fontSize={"20px"} fontWeight={500}>
-            {project.description}
+          <Text fontWeight={500}>
+            {project.description || "Coming soon..."}
           </Text>
 
           <Text color={"firma.shade"} pt={"10px"} py={"5px"} mt={"20px"}>
-            LANGUAGES
+            LANGUAGE
           </Text>
-          <Text fontSize={"20px"} fontWeight={500}>
-            {project.languages}
+          <Text fontWeight={500}>
+            {project.languages.length > 0
+              ? project.languages
+              : "Not yet specified"}
           </Text>
 
           <Text color={"firma.shade"} pt={"10px"} py={"5px"} mt={"20px"}>
             TECHNOLOGIES
           </Text>
           <Flex wrap={"wrap"} left={"-10px"} position={"relative"}>
-            {project.technologies?.map((technology) => (
-              <Tag key={technology} text={technology} />
-            ))}
+            {project.technologies.length > 0 ? (
+              project.technologies.map((technology) => (
+                <Tag key={technology} text={technology} />
+              ))
+            ) : (
+              <Text ml={"10px"}>Not yet selected</Text>
+            )}
           </Flex>
 
           <Text color={"firma.shade"} pt={"10px"} py={"5px"} mt={"20px"}>

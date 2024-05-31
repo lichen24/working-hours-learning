@@ -1,14 +1,20 @@
-import { Heading, Text } from "@chakra-ui/react"
+import { Flex, Button } from "@chakra-ui/react"
+import { useRouter } from "@tanstack/react-router"
+import { signIn } from "../../utils/auth"
 
 export default function Login() {
+  const router = useRouter()
+
   return (
-    <>
-      <Heading>Login</Heading>
-      <Text>
-        At this point when we dont have the auth and login features ready, you
-        can create the login window still. Just ignore the navbar and footer and
-        imagine they are not there :D{" "}
-      </Text>
-    </>
+    <Flex w={"full"} h={"100vh"} justifyContent={"center"} align={"center"}>
+      <Button
+        onClick={async () => {
+          signIn()
+          router.invalidate()
+        }}
+      >
+        Login - DEBUG BTN
+      </Button>
+    </Flex>
   )
 }

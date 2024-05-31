@@ -33,9 +33,7 @@ export const CreateTable = ({ data, topic }: CreateTableProps) => {
           <Text color={"firma.shade"} py={"10px"}>
             {topic}
           </Text>
-          <Text fontSize={"20px"} fontWeight={500}>
-            No members
-          </Text>
+          <Text fontWeight={500}>No members</Text>
         </Flex>
       )
     } else {
@@ -121,9 +119,7 @@ export const CreateTable = ({ data, topic }: CreateTableProps) => {
           <Text color={"firma.shade"} py={"10px"}>
             {topic}
           </Text>
-          <Text fontSize={"20px"} fontWeight={500}>
-            No open positions
-          </Text>
+          <Text fontWeight={500}>No open positions</Text>
         </Flex>
       )
     } else {

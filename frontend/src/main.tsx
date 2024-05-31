@@ -23,9 +23,9 @@ import theme from "./theme"
 const rootElement = document.getElementById("root")!
 if (!rootElement.innerHTML) {
   const root = ReactDOM.createRoot(rootElement)
+  // TODO: Remove StrickMode. It calls all useEffects twice to help catch bugs etc.
+
   root.render(
-    // StrickMode calls all Effects twice to help catch bugs
-    // remove it in production
     <StrictMode>
       <ChakraBaseProvider theme={theme}>
         <RouterProvider router={router} />

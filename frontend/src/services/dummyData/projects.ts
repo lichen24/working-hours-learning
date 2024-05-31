@@ -1,8 +1,6 @@
-// Purpose: Provide dummy data for /projects
-
 export const projectsData = [
   {
-    id: 1,
+    id: "1",
     projectName: "Project Gate 2.0",
     description:
       "Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry's standard dummy text ever since the 1500s, when an unknown printer took a galley of type and scrambled it to make a type specimen book.",
@@ -13,28 +11,28 @@ export const projectsData = [
     productOwner: "Matti Meikäläinen", // New field
     participants: [
       {
-        id: 1,
+        id: "1",
         name: "Tauno Ykkönen",
         role: "Project Manager",
         status: "Active",
         assesed: "linkToAssesment1",
       },
       {
-        id: 2,
+        id: "2",
         name: "Liisa Kakkonen",
         role: "Frontend Developer",
         status: "Active",
         assesed: "linkToAssesment2", // New field
       },
       {
-        id: 3,
+        id: "3",
         name: "Liisa Kolmonen",
         role: "Backend Developer",
         status: "Active",
         assesed: "yes", // New field
       },
       {
-        id: 4,
+        id: "4",
         name: "Maija Nelonen",
         role: "UX Designer",
         status: "Former",
@@ -75,31 +73,23 @@ export const projectsData = [
     ],
   },
   {
-    id: 2,
+    id: "2",
     projectName: "Project Gate 3.0",
     description:
-      "Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry's standard dummy text ever since the 1500s, when an unknown printer took a galley of type and scrambled it to make a type specimen book.",
+      "Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry's standard dummy text ever since the 1500s, when an unknown printer took a galley of type and scrambled it to make a type specimen bookLorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry's standard dummy text ever since the 1500s, when an unknown printer took a galley of type and scrambled it to make a type specimen bookLorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry's standard dummy text ever since the 1500s, when an unknown printer took a galley of type and scrambled it to make a type specimen book.",
     projectStatus: "Upcoming",
     positions: "Open positions",
     projectType: "External",
-    languages: ["English"],
+    languages: [],
     // New field
     productOwner: "Matti Meikäläinen",
     participants: [],
-    technologies: [
-      "React",
-      "Figma",
-      "TypeScript",
-      "Node.js",
-      "MariaDB",
-      "MySQL",
-      "Prisma",
-    ],
+    technologies: [],
     // New field
     dates: {
       startDate: "2021-01-01",
-      endDate: "2021-12-31",
-      deadline: "2021-12-31",
+      endDate: "",
+      deadline: "",
     },
     // New field
     openPositions: [
@@ -121,33 +111,33 @@ export const projectsData = [
     ],
   },
   {
-    id: 3,
+    id: "3",
     projectName: "Project Gate 1.0",
     description:
       "Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry's standard dummy text ever since the 1500s, when an unknown printer took a galley of type and scrambled it to make a type specimen book.",
     projectStatus: "Finished",
     positions: "No open positions",
     projectType: "Internal",
-    languages: ["Finnish"],
+    languages: ["English", "Finnish"],
     // New field
     productOwner: "Matti Meikäläinen",
     participants: [
       {
-        id: 5,
+        id: "5",
         name: "Jouni Kelonen",
         role: "Project Manager",
         status: "Former",
         assesed: "yes",
       },
       {
-        id: 6,
+        id: "6",
         name: "Tauno Ilmonen",
         role: "Frontend Developer",
         status: "Former",
         assesed: "yes",
       },
       {
-        id: 7,
+        id: "7",
         name: "Taina-Kaisa Kukkonen",
         role: "Backend Developer",
         status: "Former",
@@ -155,7 +145,7 @@ export const projectsData = [
         assesed: "yes",
       },
       {
-        id: 8,
+        id: "8",
         name: "Maija-Liisa Lohkonen",
         role: "UX Designer",
         status: "Former",
