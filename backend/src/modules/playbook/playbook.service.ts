@@ -4,8 +4,16 @@ import { RequestError } from "../../utils/errors"
 import { createPlaybook, getSemesterFromMonth } from "./playbook.validator"
 import { z } from "zod"
 import { Request, Response } from "express"
-import { countReset } from "node:console"
-//Used for creating the playbook entry
+
+/**
+ * Function to create new playbook entries
+ * 
+ * @param input - Is playbook filled
+ * @param studentId - Student's ID
+ * @param courseId - Course's ID
+ * @param isIntern - Is the student an intern
+ * @returns created playbook entry object
+ */
 const create = async (
   input: z.infer<typeof createPlaybook>["body"],
   studentId: string,
@@ -33,7 +41,7 @@ const create = async (
   const currentMonth = new Date().getMonth() + 1
 
   const semester = getSemesterFromMonth(currentMonth)
-  const dataWithSemester = {
+  const playbookData = {
     ...input,
     studentId: studentId,
     semester,
@@ -41,20 +49,22 @@ const create = async (
     courseId: courseId,
   }
 
-  if (!dataWithSemester.accepted) {
+  if (!playbookData.accepted) {
     throw new RequestError(
       StatusCodes.BAD_REQUEST,
       "Playbook hasn't been filled!(Accepted)"
     )
   }
 
-  //Creating the new entry according to the combined data
   return await client.playBookEntry.create({
-    data: dataWithSemester,
+    data: playbookData,
   })
 }
 
-//Function to get all playbook entries
+/**
+ * Function used to get all playbooks
+ * @returns all playbooks
+ */
 const getAll = async () => {
   const playbooks = await client.playBookEntry.findMany()
   if (playbooks.length === 0) {
@@ -63,7 +73,11 @@ const getAll = async () => {
   return playbooks
 }
 
-//Function to get single playbook entries using ID (api/v1/playbook/:id)
+/**
+ * Function to fetch playbook by its ID
+ * @param id - playbook's ID
+ * @returns a playbook
+ */
 const getById = async (id: string) => {
   const playbook = await client.playBookEntry.findUnique({
     where: {
@@ -79,6 +93,10 @@ const getById = async (id: string) => {
   return playbook
 }
 
+/**
+ * Used to delete playbooks by their ID
+ * @param id - Playbook's ID
+ */
 const deleteById = async (id: string) => {
   const playbook = await client.playBookEntry.findUnique({
     where: { id },
@@ -93,6 +111,12 @@ const deleteById = async (id: string) => {
   })
 }
 
+/**
+ * Function used to fetch the ID of currently logged-in user
+ * @param req 
+ * @param res 
+ * @returns user's ID
+ */
 const fetchUserId = async (req: Request, res: Response) => {
   const userId = req.user!.userId
   if (!userId) {

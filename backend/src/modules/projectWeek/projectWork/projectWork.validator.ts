@@ -61,7 +61,7 @@ export const projectWorkWeekGet = z.object({
     weekId,
   }),
   params: z.object({
-    userId,
+    userId: z.string().uuid().optional(),
   }),
 })
 

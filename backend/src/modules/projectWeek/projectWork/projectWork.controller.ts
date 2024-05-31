@@ -9,19 +9,24 @@ import { FetchUser } from "../projectWeek.controller"
 
 //Creates new projectWork entry
 const createNewProjectWork = async (req: Request, res: Response) => {
-  const body = req.body as z.infer<
-    typeof ProjectWorkValidator.createProjectWork
-  >["body"]
-  const userId = await FetchUser(req, res)
-  const newWork = await projectWorkService.create(body, userId)
+  try {
+    const body = req.body as z.infer<
+      typeof ProjectWorkValidator.createProjectWork
+    >["body"]
+    const userId = await FetchUser(req, res)
+    const newWork = await projectWorkService.create(body, userId)
 
-  if (!newWork) {
-    throw new RequestError(
-      StatusCodes.BAD_REQUEST,
-      "Issue with non existing user, project or course or even missing project week (╬▔皿▔)╯"
-    )
-  } else {
-    res.json({ created: newWork })
+    if (!newWork) {
+      throw new RequestError(
+        StatusCodes.BAD_REQUEST,
+        "Issue with non existing user, project or course or even missing project week (╬▔皿▔)╯"
+      )
+    } else {
+      res.json({ created: newWork })
+    }
+  } catch {
+    console.log("foreignkey failed")
+    res.status(400).send("Foreingkey failed")
   }
 }
 //SentsProjectWork
@@ -63,15 +68,20 @@ const getProjectWork = async (req: Request, res: Response) => {
 }
 
 const getWeeksProjectWork = async (req: Request, res: Response) => {
+  const userId = await FetchUser(req, res)
   const body = req.body as z.infer<
     typeof ProjectWorkValidator.projectWorkWeekGet
   >["body"]
-  const getWeek = await projectWorkService.getUsersWeek(req.params.id, body)
-  const map = getWeek.map((element) => {
+  const getWeek = await projectWorkService.getUsersWeek(userId, body)
+  var total = 0
+  var map = getWeek.map((element) => {
     // @ts-ignore: Object is possibly 'null' or date stuff.
-    calculateDuration(element.startTime, element.endTime)
+    var hours = calculateDuration(element.startTime, element.endTime)
+    total += hours
+    return hours
   })
-  res.json({ getWeek, map })
+  console.log(map, total)
+  res.json({ getWeek, "Hours: ": map, "Total: ": total })
 }
 
 export const projectWorkController = {
@@ -82,7 +92,7 @@ export const projectWorkController = {
   getWeeksProjectWork,
 }
 
-function calculateDuration(startTime: string, endTime: string) {
+function calculateDuration(startTime: Date, endTime: Date) {
   // Convert ISO datetime strings to Date objects
   let startDate = new Date(startTime)
   let endDate = new Date(endTime)

@@ -8,11 +8,13 @@ import userService from "../users/user.service"
 const getSelfAssessmentById = async (req: Request, res: Response) => {
   try {
     const response = await selfAssessmentService.get(req.params.id)
+
     if (!response) {
       return res
         .status(404)
         .send("The requested self assessment could not be found.")
     }
+
     res.json(response)
   } catch {
     res.status(500).send("Oops! Something went wrong.")
@@ -22,6 +24,11 @@ const getSelfAssessmentById = async (req: Request, res: Response) => {
 const getAllSelfAssessments = async (res: Response) => {
   try {
     const response = await selfAssessmentService.getAll()
+
+    if (!response.length) {
+      return res.status(404).send("No self assessment records were found.")
+    }
+
     res.json(response)
   } catch {
     res.status(500).send("Oops! Something went wrong.")
@@ -42,6 +49,13 @@ const createNewSelfAssessment = async (req: Request, res: Response) => {
 const getSelfAssessmentsByUserId = async (req: Request, res: Response) => {
   try {
     const response = await selfAssessmentService.getByUserId(req.params.id)
+
+    if (!response.length) {
+      return res
+        .status(404)
+        .send("No self assessments were found for the requested user.")
+    }
+
     res.json(response)
   } catch {
     res.status(500).send("Oops! Something went wrong.")
@@ -51,6 +65,13 @@ const getSelfAssessmentsByUserId = async (req: Request, res: Response) => {
 const getSelfAssessmentsByCourseId = async (req: Request, res: Response) => {
   try {
     const response = await selfAssessmentService.getByCourseId(req.params.id)
+
+    if (!response.length) {
+      return res
+        .status(404)
+        .send("No self assessments were found for the requested course.")
+    }
+
     res.json(response)
   } catch {
     res.status(500).send("Oops! Something went wrong.")
@@ -60,6 +81,13 @@ const getSelfAssessmentsByCourseId = async (req: Request, res: Response) => {
 const getSelfAssessmentsByProjectId = async (req: Request, res: Response) => {
   try {
     const response = await selfAssessmentService.getByProjectId(req.params.id)
+
+    if (!response.length) {
+      return res
+        .status(404)
+        .send("No self assessments were found for the requested project.")
+    }
+
     res.json(response)
   } catch {
     res.status(500).send("Oops! Something went wrong.")
@@ -76,7 +104,9 @@ const calculateUsersGradesAverageOnCourseByCourseId = async (
     )
 
     if (!selfAssessments.length) {
-      return res.status(400).send("The requested course could not be found.")
+      return res
+        .status(404)
+        .send("No self assessments were found for the requested course.")
     }
 
     // use userId's included in selfAssessments to find the corresponding user's data
