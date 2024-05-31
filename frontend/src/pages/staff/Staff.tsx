@@ -2,7 +2,6 @@ import {
   Heading, 
   Flex, 
   Text,
-  TableContainer, 
   } from "@chakra-ui/react"
 import PageContainer from "../../components/PageContainer"
 import { HeroImage } from "../../components/HeroImage"

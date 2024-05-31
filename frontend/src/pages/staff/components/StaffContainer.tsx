@@ -38,27 +38,22 @@ export const StaffContainer = () => {
         top = '-7em'
         border= '1px'
         borderColor={'#CCCCCC'}>
-            <Tabs 
-            color = "firma.main" 
-            colorScheme='firma.main'
+            <Tabs  
             position='relative'
-            alignContent='center'
             variant='unstyled'
             >
-                <TabList mt='10px' borderBottom='1px' borderColor='#CCCCCC'>
-                    <Tab fontSize={`${fontSize}px`}>theFIRMA Teachers</Tab>
-                    <Tab fontSize={`${fontSize}px`}>Project Managers</Tab>
-                    <Tab fontSize={`${fontSize}px`}>Developers</Tab>
-                    <Tab fontSize={`${fontSize}px`}>Designers</Tab>
-                    <Tab fontSize={`${fontSize}px`}>Mentor</Tab>
+                <TabList  mt='10px' borderBottom='1px' borderColor='#CCCCCC'>
+                    <Tab fontSize={`${fontSize}px`} _selected={{ color: 'firma.main' }}>theFIRMA Teachers</Tab>
+                    <Tab fontSize={`${fontSize}px`} _selected={{ color: 'firma.main' }}>Project Managers</Tab>
+                    <Tab fontSize={`${fontSize}px`} _selected={{ color: 'firma.main' }}>Developers</Tab>
+                    <Tab fontSize={`${fontSize}px`} _selected={{ color: 'firma.main' }}>Designers</Tab>
+                    <Tab fontSize={`${fontSize}px`} _selected={{ color: 'firma.main' }}>Mentor</Tab>
                 </TabList>
                 <TabIndicator 
-                position='absolute'
                 mt='-1.5px' 
                 height='1px' 
                 bg='firma.main' 
                 borderRadius='1px'
-            
                 />
                 <TabPanels color='black'>
                     <TabPanel>
