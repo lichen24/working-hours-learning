@@ -116,6 +116,9 @@ const projectWorkService = {
   getall,
   verify,
   getUsersWeek,
+  getProject,
+  getCourse,
+  getWeek,
 }
 
 export default projectWorkService

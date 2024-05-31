@@ -11,6 +11,7 @@ import { RequestError } from "../../utils/errors"
 import { StatusCodes } from "http-status-codes"
 import projectWorkService from "./projectWork/projectWork.service"
 import { updateProjectWork } from "./projectWork/projectWork.validator"
+import { projectWorkController } from "./projectWork/projectWork.controller"
 
 //FetchUser
 export const FetchUser = async (req: Request, res: Response) => {
@@ -25,21 +26,17 @@ export const FetchUser = async (req: Request, res: Response) => {
 
 //try catch me could not get foreign key error handling to work otherwise
 const createNewProjectWeek = async (req: Request, res: Response) => {
-  try {
-    const body = req.body as z.infer<typeof createProjectWeek>["body"]
-    const userId = await FetchUser(req, res)
-    const week = await projectWeekService.create(body, userId)
-    if (!week) {
-      throw new RequestError(
-        StatusCodes.BAD_REQUEST,
-        "Issue with non existing user, project or course (╬▔皿▔)╯"
-      )
-    } else {
-      return res.send(week)
-    }
-  } catch {
-    console.log("Foreign key issue with given params")
-    res.status(400).send("Foreign key")
+  const body = req.body as z.infer<typeof createProjectWeek>["body"]
+  const userId = await FetchUser(req, res)
+  await projectWorkService.getCourse({ id: body.courseId })
+  const week = await projectWeekService.create(body, userId)
+  if (!week) {
+    throw new RequestError(
+      StatusCodes.BAD_REQUEST,
+      "Issue with non existing user, project or course (╬▔皿▔)╯"
+    )
+  } else {
+    return res.send(week)
   }
 }
 
@@ -77,6 +74,23 @@ const getUserWeeks = async (req: Request, res: Response) => {
     res.json(week)
     return
   }
+}
+
+const getHoursFromFullCourse = async (req: Request, res: Response) => {
+  const userId = await FetchUser(req, res)
+  const body = req.body as z.infer<
+    typeof ProjectWorkValidator.projectWorkWeekGet
+  >["body"]
+  await projectWorkService.getWeek({ weekId: body.weekId })
+  const getWeek = await projectWorkService.getUsersWeek(userId, body)
+  var total = 0
+  var map = getWeek.map((element) => {
+    var hours = calculateDuration(element.startTime, element.endTime)
+    total += hours
+    return hours
+  })
+  console.log(map, total)
+  res.json({ getWeek, "Hours: ": map, "Total: ": total })
 }
 
 export const projectWeekController = {
