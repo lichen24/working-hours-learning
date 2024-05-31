@@ -1,6 +1,6 @@
 ### API Docs
 
-The API docs can be found [here](https://git.dc.turkuamk.fi/project-gate-2.0/project-gate-2.0/-/tree/main/backend/docs/Endpoints.md?ref_type=heads).
+The API docs can be found [here](https://git.dc.turkuamk.fi/cataclysm/pg2.0-backend/-/blob/mathias/docs/endpoints.md?ref_type=heads).
 
 ### Git Docs
 
@@ -25,12 +25,16 @@ Style guide docs can be found [here](https://git.dc.turkuamk.fi/cataclysm/pg2.0-
 
 ⚠️ **Note**: This project requires Node.js 20.9.0 to run
 
+Name your branch `firstname-dev`. This is not conventional, but it is a school project and this way it is known who is making changes.
+
 ```bash
 $ git clone https://git.dc.turkuamk.fi/cataclysm/pg2.0-backend.git # Clone this repository
 $ cd pg2.0-backend # Go into the backend directory
 ```
 
 If you're using Windows, run the `./setup.sh {YOUR DATABASE URL HERE}` file using git bash inside the backend directory. If you're using linux you can just run the file as is.
+
+Most of the time your database url should look something like this `mysql username:password@localhost:3306/database_name`. Just change `username`, `password`(if it exists) to match yours. `Database name` can be whatever you want, but it is recommended to use projectgate.
 
 ### Npm scripts
 
