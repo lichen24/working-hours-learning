@@ -1,8 +1,10 @@
 import { Privilege } from "@prisma/client"
 import { Request, Response } from "express"
 import { StatusCodes } from "http-status-codes"
+import { z } from "zod"
 import { RequestError } from "../../../utils/errors"
 import reservationService from "./booking.service"
+import { bookingValidator } from "./booking.validator"
 
 const createBooking = async (req: Request, res: Response) => {
   const reservableId = req.params.reservableId
@@ -20,13 +22,18 @@ const createBooking = async (req: Request, res: Response) => {
 
 const deleteBooking = async (req: Request, res: Response) => {
   if (
-    req.user!.userId != req.body.userId ||
+    req.query.userId &&
+    req.query.userId != req.user!.userId &&
     req.user!.privilege === Privilege.STUDENT
   ) {
     throw new RequestError(StatusCodes.UNAUTHORIZED, "Unauthorized")
   }
 
-  await reservationService.remove(req.params.reservationId)
+  const { bookingId } = req.params as z.infer<
+    typeof bookingValidator.deleteBookingValidator
+  >["params"]
+
+  await reservationService.remove(bookingId)
   res.sendStatus(StatusCodes.OK)
 }
 
