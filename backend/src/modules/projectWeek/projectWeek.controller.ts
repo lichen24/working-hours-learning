@@ -83,15 +83,11 @@ const getHoursFromFullCourse = async (req: Request, res: Response) => {
     typeof projectWeekValidator.getFullCourse
   >["body"]
   await projectWeekService.getCourse({ id: body.courseId })
-  const getWeek = await projectWeekService.getUsersWeek(userId, body)
-  var total = 0
-  var map = getWeek.map((element) => {
-    var hours = calculateDuration(element.startTime, element.endTime)
-    total += hours
-    return hours
+  const getWeeks = await projectWeekService.getCourseAllHours(userId, body)
+  var map = getWeeks.map((element) => {
+    projectWorkService.getUsersWeek(userId, { weekId: element.weekId })
   })
-  console.log(map, total)
-  res.json({ getWeek, "Hours: ": map, "Total: ": total })
+  return map
 }
 
 export const projectWeekController = {
@@ -99,4 +95,26 @@ export const projectWeekController = {
   updateExistingProjectWeek,
   SentWeek,
   getUserWeeks,
+  getHoursFromFullCourse,
+}
+
+function calculateDuration(startTime: Date, endTime: Date) {
+  // Convert ISO datetime strings to Date objects
+  let startDate = new Date(startTime)
+  let endDate = new Date(endTime)
+
+  // Calculate the difference in milliseconds
+  let durationMillis = endDate.getTime() - startDate.getTime()
+
+  // Convert milliseconds to seconds
+  let durationSeconds = durationMillis / 1000
+
+  // Convert seconds to minutes
+  let durationMinutes = durationSeconds / 60
+
+  // Convert minutes to hours
+  let durationHours = durationMinutes / 60
+
+  // Return the duration in hours
+  return durationHours
 }
