@@ -11,7 +11,10 @@ import {
 import { RequestError } from "../../utils/errors"
 import { StatusCodes } from "http-status-codes"
 import projectWorkService from "./projectWork/projectWork.service"
-import { updateProjectWork } from "./projectWork/projectWork.validator"
+import {
+  ProjectWorkValidator,
+  updateProjectWork,
+} from "./projectWork/projectWork.validator"
 import { projectWorkController } from "./projectWork/projectWork.controller"
 
 //FetchUser
@@ -80,10 +83,10 @@ const getUserWeeks = async (req: Request, res: Response) => {
 const getHoursFromFullCourse = async (req: Request, res: Response) => {
   const userId = await FetchUser(req, res)
   const body = req.body as z.infer<
-    typeof projectWeekValidator.getFullCourse
+    typeof ProjectWorkValidator.getFullCourse
   >["body"]
   await projectWeekService.getCourse({ id: body.courseId })
-  const getWeeks = await projectWeekService.getCourseAllHours(userId, body)
+  const getWeeks = await projectWorkService.getCourseAllHours(userId, body)
   var map = getWeeks.map((element) => {
     projectWorkService.getUsersWeek(userId, { weekId: element.weekId })
   })
@@ -95,7 +98,6 @@ export const projectWeekController = {
   updateExistingProjectWeek,
   SentWeek,
   getUserWeeks,
-  getHoursFromFullCourse,
 }
 
 function calculateDuration(startTime: Date, endTime: Date) {

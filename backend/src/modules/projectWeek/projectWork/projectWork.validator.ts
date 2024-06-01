@@ -65,10 +65,20 @@ export const projectWorkWeekGet = z.object({
   }),
 })
 
+export const getFullCourse = z.object({
+  params: z.object({
+    userId: z.string().uuid().optional(),
+  }),
+  body: z.object({
+    courseId,
+  }),
+})
+
 export const ProjectWorkValidator = {
   createProjectWork,
   updateProjectWork,
   verifyProjectWork,
   projectworkgetById,
   projectWorkWeekGet,
+  getFullCourse,
 }
