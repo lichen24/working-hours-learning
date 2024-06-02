@@ -46,6 +46,7 @@ bookingRouter.post(
 )
 
 // Delete a booking
+// This route has permission check in controller.
 bookingRouter.delete(
   "/:bookingId",
   authMiddleware.verifyOrThrow,
