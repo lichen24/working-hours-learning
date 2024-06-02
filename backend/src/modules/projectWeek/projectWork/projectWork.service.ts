@@ -113,7 +113,7 @@ const getCourseAllHours = async (
   userId: string,
   data: z.infer<typeof ProjectWorkValidator.getFullCourse>["body"]
 ) => {
-  const course = await client.projectWeek.findMany({
+  const course = await client.projectWork.findMany({
     where: {
       userId: userId,
       courseId: data.courseId,

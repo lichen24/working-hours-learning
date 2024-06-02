@@ -85,6 +85,23 @@ const getWeeksProjectWork = async (req: Request, res: Response) => {
   res.json({ getWeek, "Hours: ": map, "Total: ": total })
 }
 
+const getHoursFromFullCourse = async (req: Request, res: Response) => {
+  const userId = await FetchUser(req, res)
+  const body = req.body as z.infer<
+    typeof ProjectWorkValidator.getFullCourse
+  >["body"]
+  var total = 0
+  await projectWorkService.getCourse({ id: body.courseId })
+  const getWeeks = await projectWorkService.getCourseAllHours(userId, body)
+  var map = getWeeks.map((element) => {
+    var hours = calculateDuration(element.startTime, element.endTime)
+    total += hours
+    return hours
+  })
+  console.log(map, total)
+  res.json({ getWeeks, "Hours: ": map, "Total: ": total })
+}
+
 export const projectWorkController = {
   createNewProjectWork,
   sentExistingProjectWork,

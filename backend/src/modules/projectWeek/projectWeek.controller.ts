@@ -80,19 +80,6 @@ const getUserWeeks = async (req: Request, res: Response) => {
   }
 }
 
-const getHoursFromFullCourse = async (req: Request, res: Response) => {
-  const userId = await FetchUser(req, res)
-  const body = req.body as z.infer<
-    typeof ProjectWorkValidator.getFullCourse
-  >["body"]
-  await projectWeekService.getCourse({ id: body.courseId })
-  const getWeeks = await projectWorkService.getCourseAllHours(userId, body)
-  var map = getWeeks.map((element) => {
-    projectWorkService.getUsersWeek(userId, { weekId: element.weekId })
-  })
-  return map
-}
-
 export const projectWeekController = {
   createNewProjectWeek,
   updateExistingProjectWeek,
