@@ -151,7 +151,7 @@ cron.schedule("0 3 * * 0", deleteOldReservations, {
   timezone: "Europe/Helsinki",
 })
 
-const reservationService = {
+export const bookingService = {
   create,
   remove,
   getById,
@@ -159,5 +159,3 @@ const reservationService = {
   getAll,
   getAllByReservableId,
 }
-
-export default reservationService
