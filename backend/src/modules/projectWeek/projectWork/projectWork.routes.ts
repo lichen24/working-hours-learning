@@ -43,3 +43,12 @@ projectWorkRouter.get(
     projectWorkController.getWeeksProjectWork(res, req)
   }
 )
+
+projectWorkRouter.get(
+  "/projectWork/course/:id",
+  authMiddleware.verifyOrThrow,
+  validator(ProjectWorkValidator.getFullCourse),
+  (res, req) => {
+    projectWorkController.ProjectHoursFromFullCourse(res, req)
+  }
+)

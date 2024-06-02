@@ -85,7 +85,7 @@ const getWeeksProjectWork = async (req: Request, res: Response) => {
   res.json({ getWeek, "Hours: ": map, "Total: ": total })
 }
 
-const getHoursFromFullCourse = async (req: Request, res: Response) => {
+const ProjectHoursFromFullCourse = async (req: Request, res: Response) => {
   const userId = await FetchUser(req, res)
   const body = req.body as z.infer<
     typeof ProjectWorkValidator.getFullCourse
@@ -108,6 +108,7 @@ export const projectWorkController = {
   verifySentProjectWork,
   getProjectWork,
   getWeeksProjectWork,
+  ProjectHoursFromFullCourse,
 }
 
 function calculateDuration(startTime: Date, endTime: Date) {
