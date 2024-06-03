@@ -29,6 +29,7 @@ projectWorkRouter.put(
 
 projectWorkRouter.get(
   "/projectWork/:id",
+  authMiddleware.verifyAndContinue,
   validator(ProjectWorkValidator.projectworkgetById),
   (res, req) => {
     projectWorkController.getProjectWork(res, req)

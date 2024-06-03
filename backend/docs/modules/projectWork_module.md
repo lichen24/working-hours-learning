@@ -4,7 +4,7 @@
 
 ## Create project work
 
-**Endpoint:** `POST /`
+**Endpoint:** `POST /:id`
 
 **Response:**
 
@@ -36,3 +36,29 @@ enum roles {
     DESIGNER: "DESIGNER";
 }
 ```
+
+## Sent projectwork for review
+
+**Endpoint:** `PUT /:id`
+**Response:**
+
+- 200 OK
+- 402 Error
+
+## Get project work
+
+**Endpoint:** `GET /:id`
+
+```typescript
+{
+  id
+}
+```
+
+## Get project work for week
+
+**Endpoint:** `GET /week/:id`
+
+## Get project work for course
+
+**Endpoint:** `GET /course/:id`
