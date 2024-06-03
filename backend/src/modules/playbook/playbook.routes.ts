@@ -49,5 +49,6 @@ playbookRouter.get(
 playbookRouter.delete(
   "/delete/:id",
   authMiddleware.verifyOrThrow,
+  permissionMiddleware.isAdmin || permissionMiddleware.isSuperAdmin,
   playbookController.deletePlaybookById
 )
