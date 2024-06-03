@@ -49,7 +49,7 @@ const createNewPlaybookEntry = async (req: Request, res: Response) => {
  * @param res 
  */
 const listPlaybooks = async (req: Request, res: Response) => {
-  const data = await playbookService.getAll(req)
+  const data = await playbookService.getAll()
   playbookService.fetchUserId(req, res)
   res.status(StatusCodes.OK).json(data)
 }

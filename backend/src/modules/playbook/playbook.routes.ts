@@ -3,6 +3,7 @@ import { playbookController } from "./playbook.controller"
 import { playbookValidator } from "./playbook.validator"
 import validator from "../../middleware/validator"
 import { authMiddleware } from "../../middleware/auth"
+import { permissionMiddleware } from "../../middleware/permission"
 
 export const playbookRouter = express.Router()
 
@@ -18,6 +19,7 @@ playbookRouter.post(
 playbookRouter.get(
   "/",
   authMiddleware.verifyOrThrow,
+  permissionMiddleware.isAdmin || permissionMiddleware.isSuperAdmin,
   playbookController.listPlaybooks
 )
 

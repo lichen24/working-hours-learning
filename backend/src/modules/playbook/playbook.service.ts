@@ -68,14 +68,7 @@ const create = async (
  * @param req 
  * @returns all playbook entries
  */
-const getAll = async (req: Request) => {
-  const privilege = await fetchUserPrivilege(req)
-
-  console.log(privilege)
-  if (privilege !== "ADMIN" && privilege !== "SUPER_ADMIN") {
-    throw new RequestError(StatusCodes.UNAUTHORIZED, "You don't have permissions to see all playbooks.")
-  }
-
+const getAll = async () => {
   const playbooks = await client.playBookEntry.findMany()
   if (playbooks.length === 0) {
     throw new RequestError(StatusCodes.NOT_FOUND, "No playbook entries found!")
@@ -169,11 +162,6 @@ const fetchUserId = async (req: Request, res: Response) => {
     throw new RequestError(StatusCodes.NOT_FOUND, "UserID not found!")
   }
   return userId
-}
-
-const fetchUserPrivilege = async (req: Request) => {
-  const privilege = req.user!.privilege
-  return privilege
 }
 
 /**
