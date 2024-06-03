@@ -44,7 +44,7 @@ enum roles {
 
 **Path Parameters:**
 
-- `userId`: The unique identifier of the user (UUID) user also must be at least admin
+- `userId`: The unique identifier of the user (UUID)
 
 - 200 OK
 - 402 Error
@@ -76,7 +76,7 @@ enum roles {
 
 **Path Parameters:**
 
-- `userId`: The unique identifier of the user (UUID) user also must be at least admin
+- `userId`: The unique identifier of the user (UUID)
 
 ```typescript
 {
@@ -90,7 +90,7 @@ enum roles {
 
 **Path Parameters:**
 
-- `userId`: The unique identifier of the user (UUID) user also must be at least admin
+- `userId`: The unique identifier of the user (UUID)
 
 ## Get project work for course
 
@@ -98,4 +98,4 @@ enum roles {
 
 **Path Parameters:**
 
-- `userId`: The unique identifier of the user (UUID) user also must be at least admin
+- `userId`: The unique identifier of the user (UUID)

@@ -8,9 +8,8 @@ _EndPoint_ `GET /:userId`
 
 **Path Parameters:**
 
-- `userId`: The unique identifier of the user (UUID) user also must be at least admin
-
-**Responses:**
+- `userId`: The unique identifier of the user (UUID)
+  **Responses:**
 
 - 400 Bad Request
 - 404 Not Found
@@ -22,9 +21,8 @@ _EndPoint_ `POST /:userId`
 
 **Path Parameters:**
 
-- `userId`: The unique identifier of the user (UUID) user also must be at least admin
-
-**Responses:**
+- `userId`: The unique identifier of the user (UUID)
+  **Responses:**
 
 - 400 Bad Request
 - 404 Not Found
@@ -59,9 +57,8 @@ _EndPoint_ `PUT /:userId/sent`
 
 **Path Parameters:**
 
-- `userId`: The unique identifier of the user (UUID) user also must be at least admin
-
-**Responses:**
+- `userId`: The unique identifier of the user (UUID)
+  **Responses:**
 
 - 400 Bad Request
 - 404 Not Found
