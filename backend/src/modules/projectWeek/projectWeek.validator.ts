@@ -19,6 +19,12 @@ export const createProjectWeek = z.object({
   }),
 })
 
+export const deleteProjectWeek = z.object({
+  body: z.object({
+    weekId,
+  }),
+})
+
 // @param updateProjectWeek is planned to be only used by admind to verify week and cancel sent for example
 export const updateProjectWeek = z.object({
   body: z.object({
@@ -56,4 +62,5 @@ export const projectWeekValidator = {
   sentProjectWeek,
   getWeekUser,
   getFullCourse,
+  deleteProjectWeek,
 }

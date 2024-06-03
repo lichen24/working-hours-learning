@@ -5,6 +5,7 @@ import {
   getWeekUser,
   sentProjectWeek,
   updateProjectWeek,
+  projectWeekValidator,
 } from "./projectWeek.validator"
 import { projectWeekController } from "./projectWeek.controller"
 import { authMiddleware } from "../../middleware/auth"
@@ -18,6 +19,15 @@ projectWeekRouter.get(
   validator(getWeekUser),
   (res, req) => {
     projectWeekController.getUserWeeks(res, req)
+  }
+)
+
+projectWeekRouter.delete(
+  "/projectWeek/:id",
+  authMiddleware.verifyOrThrow,
+  validator(projectWeekValidator.deleteProjectWeek),
+  (res, req) => {
+    projectWeekController.deleteWeek(res, req)
   }
 )
 
@@ -41,7 +51,7 @@ projectWeekRouter.put(
 )
 
 projectWeekRouter.put(
-  "/projectWeek/:id/sent",
+  "/projectWeek/sent/:id/",
   authMiddleware.verifyOrThrow,
   validator(sentProjectWeek),
 

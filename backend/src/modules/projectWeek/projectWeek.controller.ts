@@ -80,11 +80,21 @@ const getUserWeeks = async (req: Request, res: Response) => {
   }
 }
 
+const deleteWeek = async (req: Request, res: Response) => {
+  const week = await projectWeekService.deleteWeek(req.body.weekId)
+  if (!week) {
+    throw new RequestError(StatusCodes.BAD_REQUEST, "Issue with non existing")
+  } else {
+    res.sendStatus(StatusCodes.ACCEPTED).send("Removed")
+  }
+}
+
 export const projectWeekController = {
   createNewProjectWeek,
   updateExistingProjectWeek,
   SentWeek,
   getUserWeeks,
+  deleteWeek,
 }
 
 function calculateDuration(startTime: Date, endTime: Date) {
