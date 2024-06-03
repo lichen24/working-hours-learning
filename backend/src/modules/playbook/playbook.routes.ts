@@ -35,6 +35,7 @@ playbookRouter.get(
 playbookRouter.get(
   "/student/:studentId",
   authMiddleware.verifyOrThrow,
+  permissionMiddleware.isAdmin ||permissionMiddleware.isSuperAdmin,
   playbookController.listPlayBookByStudentId
 )
 
