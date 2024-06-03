@@ -37,22 +37,6 @@ const create = async (input: Prisma.BookingUncheckedCreateInput) => {
     }
   }
 
-  // Only digits allowed for startTime
-  if (!/^\d+$/.test(input.startTime as string)) {
-    throw new RequestError(
-      StatusCodes.BAD_REQUEST,
-      `startTime should contain only digits. Got '${input.startTime}'.`
-    )
-  }
-
-  // Only digits allowed for endTime
-  if (!/^\d+$/.test(input.endTime as string)) {
-    throw new RequestError(
-      StatusCodes.BAD_REQUEST,
-      `endTime should contain only digits. Got '${input.endTime}'.`
-    )
-  }
-
   const overlappingReservations = await client.booking.findMany({
     where: {
       reservableId: input.reservableId,
@@ -77,6 +61,10 @@ const create = async (input: Prisma.BookingUncheckedCreateInput) => {
 
   return await client.booking.create({
     data: input,
+    include: {
+      reservable: true,
+      user: { select: { id: true, firstName: true, lastName: true } },
+    },
   })
 }
 
@@ -100,14 +88,20 @@ const remove = async (bookingId: string) => {
 const getById = async (id: string) => {
   return await client.booking.findUnique({
     where: { id },
-    include: { reservable: true },
+    include: {
+      reservable: true,
+      user: { select: { id: true, firstName: true, lastName: true } },
+    },
   })
 }
 
 const getByUserId = async (userId: string) => {
   return await client.booking.findMany({
     where: { userId },
-    include: { reservable: true },
+    include: {
+      reservable: true,
+      user: { select: { id: true, firstName: true, lastName: true } },
+    },
   })
 }
 
@@ -120,7 +114,6 @@ const getAll = async () => {
           id: true,
           firstName: true,
           lastName: true,
-          email: true,
         },
       },
     },
@@ -137,7 +130,6 @@ const getAllByReservableId = async (reservableId: string) => {
           id: true,
           firstName: true,
           lastName: true,
-          email: true,
         },
       },
     },
@@ -159,7 +151,7 @@ cron.schedule("0 3 * * 0", deleteOldReservations, {
   timezone: "Europe/Helsinki",
 })
 
-const reservationService = {
+export const bookingService = {
   create,
   remove,
   getById,
@@ -167,5 +159,3 @@ const reservationService = {
   getAll,
   getAllByReservableId,
 }
-
-export default reservationService
