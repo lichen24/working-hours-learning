@@ -110,15 +110,9 @@ const getPrivilege = async (unique: Prisma.UserWhereUniqueInput) => {
  * @param {Prisma.UserWhereUniqueInput} unique - The unique identifier of the user
  */
 const get = async (unique: Prisma.UserWhereUniqueInput) => {
-  const user = await client.user.findUnique({
+  return await client.user.findUnique({
     where: unique,
   })
-
-  if (!user) {
-    throw new RequestError(StatusCodes.NOT_FOUND, "User not found")
-  }
-
-  return user
 }
 
 /**
