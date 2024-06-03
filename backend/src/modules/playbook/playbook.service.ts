@@ -21,9 +21,6 @@ const create = async (
   courseId: string,
   isIntern: boolean
 ) => {
-  const existingPlaybook = await client.playBookEntry.findMany({
-    where: { studentId: studentId },
-  })
 
   if (!courseId) {
     throw new RequestError(
@@ -31,6 +28,16 @@ const create = async (
       "This student isn't on any courses!"
     )
   }
+  const currentMonth = new Date().getMonth() + 1
+
+  const semester = getSemesterFromMonth(currentMonth)
+
+  const existingPlaybook = await client.playBookEntry.findMany({
+    where: { 
+      studentId: studentId,
+      semester: semester
+    },
+  })
 
   if (existingPlaybook.length > 0) {
     throw new RequestError(
@@ -39,9 +46,6 @@ const create = async (
     )
   }
 
-  const currentMonth = new Date().getMonth() + 1
-
-  const semester = getSemesterFromMonth(currentMonth)
   const playbookData = {
     ...input,
     studentId: studentId,
