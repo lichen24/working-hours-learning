@@ -1,10 +1,10 @@
 import { StatusCodes } from "http-status-codes"
 import client from "../../db/prisma"
 import { RequestError } from "../../utils/errors"
-import { playbookValidator, getSemesterFromMonth } from "./playbook.validator"
+import { playbookValidator } from "./playbook.validator"
 import { z } from "zod"
 import { Request, Response } from "express"
-import { Prisma } from "@prisma/client"
+import { Prisma, Semester } from "@prisma/client"
 
 /**
  * Function to create new playbook entries
@@ -67,7 +67,7 @@ const create = async (
 }
 
 /**
- * Function for getting all playbooks if the current user is admin or super admin
+ * Function for getting all playbooks
  * 
  * @param req 
  * @returns all playbook entries
@@ -206,6 +206,22 @@ const getStudentsCourses = async (studentId: string) => {
     (course) => course !== null
   )
   return validStudentsCourses
+}
+
+/**
+ * Function that determines the current semester based on provided month
+ * 
+ * @param month - The numeric value of current month (January = 1, February = 2 etc.)
+ * @returns - The current semester: SPRING for january to April, SUMMER for May to August and AUTUMN for September to December
+ */
+const getSemesterFromMonth = (month: number): Semester => {
+  if (month >= 1 && month <= 4) {
+    return "SPRING"
+  } else if (month >= 5 && month <= 8) {
+    return "SUMMER"
+  } else {
+    return "AUTUMN"
+  }
 }
 
 const playbookService = {
