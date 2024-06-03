@@ -1,4 +1,5 @@
 import { Request, Response } from "express"
+import fs from "fs"
 import { StatusCodes } from "http-status-codes"
 import { toSvg } from "jdenticon"
 import path from "path"
@@ -19,7 +20,7 @@ const createUser = async (req: Request, res: Response) => {
   }
 
   await userService.create(body)
-  res.sendStatus(201)
+  res.sendStatus(StatusCodes.OK)
 }
 
 const getUser = async (req: Request, res: Response) => {
@@ -48,7 +49,9 @@ const getUserLogo = async (req: Request<{ userId: string }>, res: Response) => {
   const userId = req.params.userId
   const user = await userService.getUserLogo({ id: userId })
 
-  if (!user.profileIconId) {
+  const logoPath = path.join(USER_PROFILE_IMAGES, user.id)
+
+  if (!fs.existsSync(logoPath)) {
     const svgString = toSvg(user.id, 200)
     const header = {
       "Content-Type": "image/svg+xml",
@@ -56,7 +59,7 @@ const getUserLogo = async (req: Request<{ userId: string }>, res: Response) => {
     return res.header(header).send(svgString)
   }
 
-  return res.sendFile(path.join(USER_PROFILE_IMAGES, user.profileIconId))
+  return res.sendFile(logoPath)
 }
 
 const updateUser = async (req: Request, res: Response) => {

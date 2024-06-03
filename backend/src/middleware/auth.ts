@@ -1,8 +1,9 @@
-import jwt from "jsonwebtoken"
 import { NextFunction, Request, Response } from "express"
-import { JWTPayload, JWT_ALG, JWT_ISSUER, JWT_PUBLIC_KEY } from "../utils/jwt"
-import { RequestError } from "../utils/errors"
 import { StatusCodes } from "http-status-codes"
+import jwt from "jsonwebtoken"
+import client from "../db/prisma"
+import { RequestError } from "../utils/errors"
+import { JWTPayload, JWT_ALG, JWT_ISSUER, JWT_PUBLIC_KEY } from "../utils/jwt"
 
 /**
  * Verifies the access token and, if the token is valid, adds the authenticated
@@ -23,9 +24,17 @@ function verifyAndContinue(req: Request, res: Response, next: NextFunction) {
     { algorithms: [JWT_ALG], issuer: JWT_ISSUER },
     (err, decoded) => {
       if (err || !decoded) {
+        res.clearCookie("auth-token")
         return next()
       }
       req.user = decoded as JWTPayload
+
+      const user = client.user.findUnique({ where: { id: req.user.userId } })
+      if (!user) {
+        res.clearCookie("auth-token")
+        throw new RequestError(StatusCodes.UNAUTHORIZED, "Invalid token")
+      }
+
       next()
     }
   )
@@ -44,9 +53,17 @@ function verifyOrThrow(req: Request, res: Response, next: NextFunction) {
     { algorithms: [JWT_ALG], issuer: JWT_ISSUER },
     (err, decoded) => {
       if (err || !decoded) {
+        res.clearCookie("auth-token")
         throw new RequestError(StatusCodes.UNAUTHORIZED, "Invalid token")
       }
       req.user = decoded as JWTPayload
+
+      const user = client.user.findUnique({ where: { id: req.user.userId } })
+      if (!user) {
+        res.clearCookie("auth-token")
+        throw new RequestError(StatusCodes.UNAUTHORIZED, "Invalid token")
+      }
+
       next()
     }
   )

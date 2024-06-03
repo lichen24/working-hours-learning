@@ -11,3 +11,5 @@ authRouter.get(
   authMiddleware.verifyOrThrow,
   authController.heartbeatRoute
 )
+
+authRouter.delete("/logout", authController.logoutRoute)

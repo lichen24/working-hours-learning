@@ -19,7 +19,6 @@ model User {
 
     privilege      Privilege       @default(STUDENT)
     lastLogin      DateTime        @default(now())
-    profileIconId  String?
     studentProfile StudentProfile? @relation()
 
     skills           SkillsOnUser[]
@@ -368,8 +367,8 @@ model ProjectWork {
     remoteWork      Boolean
     role            Roles
     workDescription String
-    startTime       DateTime    
-    endTime         DateTime   
+    startTime       DateTime
+    endTime         DateTime
     sent            Boolean     @default(false)
     accepted        Boolean     @default(false)
     adminsComment   String?
@@ -432,14 +431,14 @@ model Booking {
     reservableId String
 
     date      DateTime @db.Date
-    startTime DateTime
-    endTime   DateTime
+    startTime Int
+    endTime   Int
 
     createdAt DateTime @default(now())
     updatedAt DateTime @updatedAt
 
-    user       User       @relation(fields: [userId], references: [id])
-    reservable Reservable @relation(fields: [reservableId], references: [id])
+    user       User       @relation(fields: [userId], references: [id], onDelete: Cascade)
+    reservable Reservable @relation(fields: [reservableId], references: [id], onDelete: Cascade)
 
     @@map("booking")
 }
