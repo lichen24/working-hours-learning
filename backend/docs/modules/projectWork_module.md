@@ -42,22 +42,41 @@ enum roles {
 **Endpoint:** `PUT /:id`
 **Response:**
 
+**Path Parameters:**
+
+- `userId`: The unique identifier of the user (UUID) user also must be at least admin
+
 - 200 OK
 - 402 Error
 
-```
-    sent,
-    startTime,
-    endTime,
-    role,
-    workDescription,
-    remoteWork,
+```typescript
+    sent: string,
+    startTime: date,
+    endTime: date,
+    role: enum,
+    workDescription: string,
+    remoteWork: boolean,
 
+```
+
+```typescript
+enum roles {
+    DEVELOPER: "DEVELOPER";
+    STAFF: "STAFF";
+    QA: "QA";
+    SOME: "SOME";
+    PROJECTMANAGER: "PROJECTMANAGER";
+    DESIGNER: "DESIGNER";
+}
 ```
 
 ## Get project work
 
 **Endpoint:** `GET /:id`
+
+**Path Parameters:**
+
+- `userId`: The unique identifier of the user (UUID) user also must be at least admin
 
 ```typescript
 {
@@ -69,6 +88,14 @@ enum roles {
 
 **Endpoint:** `GET /week/:id`
 
+**Path Parameters:**
+
+- `userId`: The unique identifier of the user (UUID) user also must be at least admin
+
 ## Get project work for course
 
 **Endpoint:** `GET /course/:id`
+
+**Path Parameters:**
+
+- `userId`: The unique identifier of the user (UUID) user also must be at least admin
