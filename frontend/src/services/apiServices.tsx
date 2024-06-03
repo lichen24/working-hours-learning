@@ -49,3 +49,9 @@ export const fetchStaff = async (id: string) => {
   console.log("Staff found:", staff)
   return staff
 }
+
+export const fetchStaff1 = async () => {
+  console.log("Fetching staffs")
+
+  return staffsData
+}

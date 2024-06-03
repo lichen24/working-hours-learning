@@ -2,25 +2,29 @@ export const staffsData = [
     {
         id: '1',
         img: '',
-        name: '1',
-        email: 'email@turkuamk.fi'
+        name: '123',
+        email: 'email@turkuamk.fi',
+        role: 'theFIRMA Teachers'
     },
     {
         id: '2',
         img: '',
         name: '2',
-        email: 'email@edu.turkuamk.fi'
+        email: 'email@edu.turkuamk.fi',
+        role: 'theFIRMA Teachers'
     },
     {
         id: '3',
         img: '',
         name: '3',
-        email: 'email@edu.turkuamk.fi'
+        email: 'email@edu.turkuamk.fi',
+        role: 'Project Managers'
     },
     {
         id: '4',
         img: '',
         name: '4',
-        email: 'email@edu.turkuamk.fi'
+        email: 'email@edu.turkuamk.fi',
+        role: 'teacher'
     },
 ]

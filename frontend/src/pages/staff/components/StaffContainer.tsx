@@ -5,10 +5,14 @@ import {
     TabPanels, 
     Tab, 
     TabPanel,
-    TabIndicator} from "@chakra-ui/react"
+    TabIndicator,} from "@chakra-ui/react"
 import React, { useState, useEffect } from 'react';
+import { StaffProps } from "../../../types/StaffProps";
+import { StaffCard } from "./StaffCard";
 
-export const StaffContainer = () => {
+export const StaffContainer = (
+    {staff}:{staff: StaffProps[]}
+) => {
     const [fontSize, setFontSize] = useState(16);
 
     useEffect(() => {
@@ -28,6 +32,8 @@ export const StaffContainer = () => {
         return () => window.removeEventListener('resize', handleResize);
     }, []);
 
+    const categories = ["theFIRMA Teachers", "Project Managers", "Developers", "Designers", "Mentors"];
+
     return(
         <Flex 
         mt="20px"
@@ -38,39 +44,28 @@ export const StaffContainer = () => {
         top = '-7em'
         border= '1px'
         borderColor={'#CCCCCC'}>
-            <Tabs  
-            position='relative'
-            variant='unstyled'
-            >
-                <TabList  mt='10px' borderBottom='1px' borderColor='#CCCCCC'>
-                    <Tab fontSize={`${fontSize}px`} _selected={{ color: 'firma.main' }}>theFIRMA Teachers</Tab>
-                    <Tab fontSize={`${fontSize}px`} _selected={{ color: 'firma.main' }}>Project Managers</Tab>
-                    <Tab fontSize={`${fontSize}px`} _selected={{ color: 'firma.main' }}>Developers</Tab>
-                    <Tab fontSize={`${fontSize}px`} _selected={{ color: 'firma.main' }}>Designers</Tab>
-                    <Tab fontSize={`${fontSize}px`} _selected={{ color: 'firma.main' }}>Mentor</Tab>
+            <Tabs position='relative' variant='unstyled'>
+                <TabList mt='10px' borderBottom='1px' borderColor='#CCCCCC'>
+                    {categories.map((category) => (
+                        <Tab key={category} fontSize={`${fontSize}px`} _selected={{ color: 'firma.main' }}>
+                            {category}
+                        </Tab>
+                    ))}
                 </TabList>
-                <TabIndicator 
-                mt='-1.5px' 
-                height='1px' 
-                bg='firma.main' 
-                borderRadius='1px'
-                />
+                <TabIndicator mt='-1.5px' height='1px' bg='firma.main' borderRadius='1px' />
                 <TabPanels color='black'>
-                    <TabPanel>
-                        <p>one!</p>
-                    </TabPanel>
-                    <TabPanel>
-                        <p>two!</p>
-                    </TabPanel>
-                    <TabPanel>
-                        <p>three!</p>
-                    </TabPanel>
-                    <TabPanel>
-                        <p>three!</p>
-                    </TabPanel>
-                    <TabPanel>
-                        <p>three!</p>
-                    </TabPanel>
+                    {categories.map((category, index) => (
+                        <TabPanel key={index}>
+                            {staff
+                                .filter((member) => member.role === category)
+                                .map((filteredStaff) => (
+                                    <StaffCard key={filteredStaff.id} staff={filteredStaff} />
+                                ))
+                                
+                            }
+                            
+                        </TabPanel>
+                    ))}
                 </TabPanels>
             </Tabs>
         </Flex>

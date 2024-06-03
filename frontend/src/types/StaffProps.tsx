@@ -1,6 +1,7 @@
 export interface StaffProps{
-    id: String
-    img: String
-    name: String
-    email: String
+    id: string
+    img: string
+    name: string
+    email: string
+    role: string
 }

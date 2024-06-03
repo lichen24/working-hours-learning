@@ -8,14 +8,26 @@ import { HeroImage } from "../../components/HeroImage"
 import projectsPageHero from "../../assets/projectsPageHero.png"
 import { SearchBar } from "./components/SearchBar"
 import { StaffContainer } from "./components/StaffContainer"
-import { useState } from "react"
+import { useEffect, useState } from "react"
+import { Route } from "../../routes/staff.lazy"
+import { StaffProps } from "../../types/StaffProps"
+
 
 
 
 
 export default function Staff(){
+  const staff = Route.useLoaderData<StaffProps[]>()
   const [sortingValues, setSortingValues] = useState<string[]>([]);
   const [nameSearchValue, setNameSearchValue] = useState<string>("");
+  const [staffShowing, setStaffShowing] = useState<
+  StaffProps[]
+>([])
+
+  useEffect(() => {
+    const staffToShow = staff;
+    setStaffShowing(staffToShow);
+  }), [staff]
   return (
     <PageContainer>
       <HeroImage img={projectsPageHero}></HeroImage>
@@ -70,7 +82,7 @@ export default function Staff(){
           Lorem Ipsum has been the industry's standard dummy text
         </Text>
       </Flex>
-      <StaffContainer></StaffContainer>
+      <StaffContainer staff={staffShowing} />
     </PageContainer>
   )
 }
