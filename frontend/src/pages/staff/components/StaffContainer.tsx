@@ -6,7 +6,7 @@ import {
     Tab, 
     TabPanel,
     TabIndicator,} from "@chakra-ui/react"
-import React, { useState, useEffect } from 'react';
+import { useState, useEffect } from 'react';
 import { StaffProps } from "../../../types/StaffProps";
 import { StaffCard } from "./StaffCard";
 
@@ -38,7 +38,7 @@ export const StaffContainer = (
         <Flex 
         mt="20px"
         mb="20px"
-        w="80%"
+        w="85%"
         position="relative"
         direction="column"
         top = '-7em'
@@ -56,14 +56,15 @@ export const StaffContainer = (
                 <TabPanels color='black'>
                     {categories.map((category, index) => (
                         <TabPanel key={index}>
-                            {staff
-                                .filter((member) => member.role === category)
-                                .map((filteredStaff) => (
-                                    <StaffCard key={filteredStaff.id} staff={filteredStaff} />
-                                ))
-                                
-                            }
-                            
+                            <Flex flexWrap='wrap' >
+                                {staff
+                                    .filter((member) => member.role === category)
+                                    .map((filteredStaff) => (
+                                        <StaffCard key={filteredStaff.id} staff={filteredStaff} />
+                                    ))
+                                    
+                                }
+                            </Flex>
                         </TabPanel>
                     ))}
                 </TabPanels>

@@ -38,19 +38,7 @@ export const fetchProjectById = async (id: string) => {
 }
 
 import {staffsData} from "./dummyData/staffs"
-export const fetchStaff = async (id: string) => {
-  console.log("Fetching staff by ID...", id)
-  const staff = staffsData.find((staff) => staff.id === id)
-
-  if (staff === undefined) {
-    throw new Error("Staff not found")
-  }
-
-  console.log("Staff found:", staff)
-  return staff
-}
-
-export const fetchStaff1 = async () => {
+export const fetchStaff = async () => {
   console.log("Fetching staffs")
 
   return staffsData
