@@ -51,8 +51,11 @@ export const verifyProjectWork = z.object({
 })
 
 export const projectworkgetById = z.object({
-  params: z.object({
+  body: z.object({
     id,
+  }),
+  params: z.object({
+    userId: z.string().uuid().optional(),
   }),
 })
 

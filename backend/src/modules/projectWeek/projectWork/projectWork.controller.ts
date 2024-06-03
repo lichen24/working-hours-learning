@@ -52,10 +52,10 @@ const verifySentProjectWork = async (req: Request, res: Response) => {
 }
 
 const getProjectWork = async (req: Request, res: Response) => {
-  const params = req.params as z.infer<
+  const body = req.body as z.infer<
     typeof ProjectWorkValidator.projectworkgetById
-  >["params"]
-  const data = await projectWorkService.get({ id: params.id })
+  >["body"]
+  const data = await projectWorkService.get({ id: body.id })
   //Dates are in iso format so DATEANDTIME together
   const start = data!.startTime
 

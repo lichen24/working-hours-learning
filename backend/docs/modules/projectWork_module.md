@@ -37,13 +37,23 @@ enum roles {
 }
 ```
 
-## Sent projectwork for review
+## Sent projectwork for review or update
 
 **Endpoint:** `PUT /:id`
 **Response:**
 
 - 200 OK
 - 402 Error
+
+```
+    sent,
+    startTime,
+    endTime,
+    role,
+    workDescription,
+    remoteWork,
+
+```
 
 ## Get project work
 
