@@ -40,7 +40,7 @@
 ]
 ```
 
-## Get by reservable id
+## Get by reservable Id
 
 **Endpoint:** `GET /by-reservable/:reservableId`
 
@@ -48,10 +48,10 @@
 
 - `reservableId`: The unique identifier of a reservable (UUID)
 
-**Types:**
+**Return type:**
 
 ```typescript
-export interface Booking {
+interface Booking {
   id: string
   date: Date
   startTime: number
@@ -82,10 +82,10 @@ export interface Booking {
 
 - `userId`: The unique identifier of an user (UUID)
 
-**Types:**
+**Return type:**
 
 ```typescript
-export interface Booking {
+interface Booking {
   id: string
   date: Date
   startTime: number
@@ -116,10 +116,10 @@ export interface Booking {
 
 - `bookingId`: The unique identifier of a booking (UUID)
 
-**Types:**
+**Return type:**
 
 ```typescript
-export interface Booking {
+interface Booking {
   id: string
   date: Date
   startTime: number
@@ -151,7 +151,7 @@ export interface Booking {
 
 - `reservableId`: The unique identifier of a reservable (UUID)
 
-**Types:**
+**Body (zod validator):**
 
 ```typescript
 body: z.object({

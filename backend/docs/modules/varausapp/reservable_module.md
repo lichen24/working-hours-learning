@@ -8,6 +8,10 @@
 
 **Description:** Retrieves a list of all reservables (computers, items, meeting spaces).
 
+**Query Parameters:**
+
+- `type`: You can specify the type of reservable: "Computer", "Item", "MeetingSpace"
+
 **Response:**
 
 - 500 Internal Server Error
@@ -46,7 +50,7 @@
 
 **Path Parameters:**
 
-- `reservableId`: The unique identifier of the reservable (UUID)
+- `reservableId`: The unique identifier of a reservable (UUID)
 
 **Response:**
 
@@ -115,7 +119,7 @@ enum ReservableType {
 
 **Path Parameters:**
 
-- `reservableId`: The unique identifier of the reservable (UUID)
+- `reservableId`: The unique identifier of a reservable (UUID)
 
 
 **Body:**
@@ -151,7 +155,7 @@ enum ReservableType {
 
 **Path Parameters:**
 
-- `reservableId`: The unique identifier of the reservable (UUID)
+- `reservableId`: The unique identifier of a reservable (UUID)
 
 **Response:**
 
