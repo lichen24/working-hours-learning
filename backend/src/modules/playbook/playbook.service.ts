@@ -113,6 +113,24 @@ const getByStudentId = async (
 }
 
 /**
+ * Function to fetch playbook entry with course's ID
+ * 
+ * @param unique 
+ * @returns playbook entries for the specific course
+ */
+const getByCourseId = async (
+  unique: Prisma.PlayBookEntryWhereUniqueInput["courseId"]
+) => {
+  const playbook = await client.playBookEntry.findMany({
+    where: {courseId: unique }
+  })
+  if (playbook.length === unique) {
+    throw new RequestError(StatusCodes.NOT_FOUND, "Playbook entry not found")
+  }
+  return playbook
+}
+
+/**
  * Used to delete playbooks by their ID
  * @param id - Playbook's ID
  */
@@ -192,6 +210,7 @@ const playbookService = {
   fetchUserId,
   getStudentsCourses,
   getByStudentId,
+  getByCourseId,
 }
 
 export default playbookService

@@ -80,6 +80,13 @@ const listPlayBookByStudentId = async (req: Request, res: Response) => {
   res.status(StatusCodes.OK).json(playbookEntry)
 }
 
+const listPlayBooksByCourseId = async (req: Request, res: Response) => {
+  const { courseId } = req.params
+  const playbookEntry = await playbookService.getByCourseId(courseId)
+
+  res.status(StatusCodes.OK).json(playbookEntry)
+}
+
 /**
  * Function that deletes a playbook by its ID
  * 
@@ -98,4 +105,5 @@ export const playbookController = {
   listOnePlaybookById,
   deletePlaybookById,
   listPlayBookByStudentId,
+  listPlayBooksByCourseId,
 }
