@@ -9,3 +9,12 @@ Content-Type: application/json
     "priority": 1,
     "body": "I am interested in this position because..."
 }
+
+/*  This endpoint is used to create a new application.
+    Ensure that the projectId, roleId, skillId, and courseId provided exist in the database,
+    otherwise, you will encounter an error.
+
+    Note:
+    - Make sure to create user, project, role, skill, and course entries before creating an application to avoid errors.
+    - Priority should be an integer where a lower number indicates higher priority.
+*/

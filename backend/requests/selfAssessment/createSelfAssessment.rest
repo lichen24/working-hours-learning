@@ -22,3 +22,11 @@ Content-Type: application/json
   "overallText": "This is overall text",
   "freeWord": "This is a free word"
 }
+
+/*  This endpoint is used to create a new self-assessment.
+    Ensure that all required fields are provided and correctly formatted.
+
+    Note:
+    - Ensure that all UUID fields (userId, courseId, projectId) are valid UUIDs.
+    - Ensure that the user is authenticated and has the necessary permissions to create a self-assessment.
+*/

@@ -36,9 +36,19 @@ projectWorkRouter.get(
 )
 
 projectWorkRouter.get(
-  "projectWork/week/:id",
+  "/projectWork/week/:id",
+  authMiddleware.verifyOrThrow,
   validator(ProjectWorkValidator.projectWorkWeekGet),
   (res, req) => {
-    projectWorkController.getProjectWork(res, req)
+    projectWorkController.getWeeksProjectWork(res, req)
+  }
+)
+
+projectWorkRouter.get(
+  "/projectWork/course/:id",
+  authMiddleware.verifyOrThrow,
+  validator(ProjectWorkValidator.getFullCourse),
+  (res, req) => {
+    projectWorkController.ProjectHoursFromFullCourse(res, req)
   }
 )

@@ -41,8 +41,28 @@ const getAllReservables = async (req: Request, res: Response) => {
     typeof reservableValidator.getAllReservableValidator
   >["query"]
   const reservables = await reservableService.getAll(type)
-  res.json(reservables)
+
+  /**
+   * Sorts by the last number in the name, so that the reservables are in order
+   *
+   * For example, if the names are "Computer 1", "Computer 2", "Computer 3", the order will be
+   * "Computer 1", "Computer 2", "Computer 3"
+   *
+   * TODO: Don't blindly assume that the last word is a number, add validation
+   */
+  const sorted = reservables.sort((a, b) => {
+    const aSplit = a.name.split(" ")
+    const bSplit = b.name.split(" ")
+
+    const lastA = aSplit[aSplit.length - 1]
+    const lastB = bSplit[bSplit.length - 1]
+
+    return Number(lastA) - Number(lastB)
+  })
+
+  res.json(sorted)
 }
+
 export const reservableController = {
   createReservable,
   updateReservable,

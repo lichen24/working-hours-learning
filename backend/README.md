@@ -1,61 +1,32 @@
-## Project Gate 2.0 Backend
+# **Welcome to Cataclysm!**
 
-This is the backend for the Project Gate 2.0 project.
+This is the backend repo for Project Gate 2.0. Here you can find our documentation regarding coding.  
 
-### API Docs
+Anyone working on this project is expected to get familiar with all of these documents and follow the rules that have been set up. These have been set up to make sure Project Gate 2.0 codebase does not end up as broken and confusing as the first version.
 
-The API docs can be found [here](https://git.dc.turkuamk.fi/project-gate-2.0/project-gate-2.0/-/tree/main/backend/docs/Endpoints.md?ref_type=heads).
+## Getting started
 
-### Git Docs
+Check [**this**](https://git.dc.turkuamk.fi/cataclysm/pg2.0-backend/-/blob/mathias/docs/starter/getting_started.md?ref_type=heads) doc to get started on this project.  
+* This should be the first document you read.
+* Contains information on how to set up your machine for the project
 
-GitLab commit documentation can be found [here](https://git.dc.turkuamk.fi/cataclysm/pg2.0-backend/-/blob/dev/docs/conventional_git_commits.md?ref_type=heads).
+## Git commits
 
-### Style guide
+[**This**](https://git.dc.turkuamk.fi/cataclysm/pg2.0-backend/-/blob/mathias/docs/starter/conventional_git_commits.md?ref_type=heads) document will go over how GitLab commits should be done during the project.  
 
-Style guide docs can be found [here](https://git.dc.turkuamk.fi/cataclysm/pg2.0-backend/-/blob/dev/docs/conventional_coding.md?ref_type=heads)
+* With this finding and fixing problematic commits is easier and faster. 
+* Committing in this way will let everyone know where and what has been changed.
 
-### Technologies used
+If you do not follow this guide, your commits will not be accepted.
 
-- Node.js v20.9.0
-- Typescript
-- ESlint
-- MariaDB / MySQL
-- ExpressJS
-- Jest
-- Prisma
-- Bcrypt
+## Style guide
 
-### Quickstart
+[**Here**](https://git.dc.turkuamk.fi/cataclysm/pg2.0-backend/-/blob/mathias/docs/starter/style_guide.md?ref_type=heads) you can find the doc regarding how you are expected to code during this project.  
 
-⚠️ **Note**: This project requires Node.js 20.9.0 to run
+* This guide should help keep the codebase structure clear and your code quality high.
 
-```bash
-$ git clone https://git.dc.turkuamk.fi/cataclysm/pg2.0-backend.git # Clone this repository
-$ cd pg2.0-backend # Go into the backend directory
-```
+## API docs
 
-If you're using Windows, run the `./setup.sh {YOUR DATABASE URL HERE}` file using git bash inside the backend directory. If you're using linux you can just run the file as is.
+Docs regarding our [**API**](https://git.dc.turkuamk.fi/cataclysm/pg2.0-backend/-/tree/mathias/docs/modules?ref_type=heads).
 
-### Npm scripts
-
-```bash
-$ npm run dev # Run the development version using Nodemon
-$ npm start # Run the production build
-$ npm run build # Build TypeScript into JavaScript
-$ npm run test # Run unit tests
-$ npm run prettier # Run prettier formatting
-```
-
-### Technical Details
-
-This project uses **RS256 Json Web Tokens** for user authtentication.
-For database operations [Prisma](https://www.prisma.io/) along with **MariaDb/MySQL** is used.
-Unit tests are run with [Jest](https://jestjs.io/). RESTful API is made with [Express](https://expressjs.com/).
-The API uses [Zod](https://zod.dev/) for validation and typings for a nicer developer experience.
-
-### Security Details - WHAT TO KNOW FOR FILLING AND FILL ME
-
-Whitelist is needed for file formats that are to be saved in database, example for image files and document files.
-Make sure you cant just take admin cookie
-Maybe store token also in back end for login and for session for extra security ????
-OWASP TOP 10 CHECK
+### Good luck!

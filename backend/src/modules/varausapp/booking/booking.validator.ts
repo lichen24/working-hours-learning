@@ -2,7 +2,7 @@ import { z } from "zod"
 
 const createBookingValidator = z.object({
   body: z.object({
-    date: z.date(),
+    date: z.string().datetime(),
     startTime: z.number().min(0).max(23),
     endTime: z.number().min(0).max(23),
   }),
@@ -12,8 +12,11 @@ const createBookingValidator = z.object({
 })
 
 const deleteBookingValidator = z.object({
-  body: z.object({
-    userId: z.string().uuid(),
+  query: z.object({
+    userId: z.string().uuid().optional(),
+  }),
+  params: z.object({
+    bookingId: z.string().uuid(),
   }),
 })
 
@@ -29,9 +32,17 @@ const getBookingsByReservableIdValidator = z.object({
   }),
 })
 
+const getBookingsByUserIdValidator = z.object({
+  params: z.object({
+    userId: z.string().uuid(),
+  }),
+})
+
 export const bookingValidator = {
   createBookingValidator,
   deleteBookingValidator,
+
   getBookingByIdValidator,
   getBookingsByReservableIdValidator,
+  getBookingsByUserIdValidator,
 }
