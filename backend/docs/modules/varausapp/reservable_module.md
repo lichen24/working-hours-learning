@@ -4,7 +4,7 @@
 
 ## List all reservable's
 
-**Endpoint:** `GET /`
+**Endpoint:** `GET /all`
 
 **Description:** Retrieves a list of all reservables (computers, items, meeting spaces).
 
@@ -56,15 +56,21 @@
 
 **Example Response:**
 
-```json
-{
-  "id": "0754efcf-9de8-4d33-93f5-868febe79a4c",
-  "name": "Computer 1",
-  "location": "Computer 1",
-  "type": "Computer",
-  "isEnabled": true,
-  "createdAt": "2024-05-24T09:23:57.494Z",
-  "updatedAt": "2024-05-24T09:23:57.494Z"
+```typescript
+interface Reservable {
+  id: string,
+  name: string,
+  location: string,
+  type: ReservableType,
+  isEnabled: boolean,
+  createdAt: Date
+  updatedAt: Date
+}
+
+enum ReservableType {
+    Computer = "Computer",
+    Item = "Item",
+    MeetingSpace = "MeetingSpace",
 }
 ```
 
@@ -85,6 +91,12 @@
     ]),
     isEnabled: z.boolean().optional(),
 }
+
+enum ReservableType {
+    Computer = "Computer",
+    Item = "Item",
+    MeetingSpace = "MeetingSpace",
+}
 ```
 
 **Response:**
@@ -94,4 +106,54 @@
   - You do not have the permission to create projects
 - 400 Bad Request
 - 404 Not Found
+- 200 OK
+
+## Update Reservable
+
+**Endpoint:** `PUT /:reservableId`
+
+
+**Path Parameters:**
+
+- `reservableId`: The unique identifier of the reservable (UUID)
+
+
+**Body:**
+
+```typescript
+{
+    name: z.string().min(1).max(20).optional(),
+    location: z.string().min(1).max(30).optional(),
+    type: z.enum([
+      ReservableType.Computer,
+      ReservableType.MeetingSpace,
+      ReservableType.Item,
+    ]).optional(),
+    isEnabled: z.boolean().optional(),
+}
+
+enum ReservableType {
+    Computer = "Computer",
+    Item = "Item",
+    MeetingSpace = "MeetingSpace",
+}
+```
+
+**Response:**
+
+- 500 Internal Server Error
+- 200 OK
+
+
+## Delete Reservable
+
+**Endpoint:** `POST /:reservableId`
+
+**Path Parameters:**
+
+- `reservableId`: The unique identifier of the reservable (UUID)
+
+**Response:**
+
+- 500 Internal Server Error
 - 200 OK
