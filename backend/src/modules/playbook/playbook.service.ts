@@ -42,7 +42,7 @@ const create = async (
   if (existingPlaybook.length > 0) {
     throw new RequestError(
       StatusCodes.CONFLICT,
-      "This student has already returned playbook!"
+      "This student has already returned playbook in this semester!"
     )
   }
 
