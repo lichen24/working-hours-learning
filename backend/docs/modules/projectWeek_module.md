@@ -16,7 +16,7 @@ _EndPoint_ `GET /:userId`
 - 404 Not Found
 - 200 OK
 
-## Post weeks
+## Create week
 
 _EndPoint_ `POST /:userId`
 
@@ -30,7 +30,16 @@ _EndPoint_ `POST /:userId`
 - 404 Not Found
 - 200 OK
 
-## Put weeks Admin To verify
+**Body:**
+
+```typescript
+{
+  isIntern: boolean
+  courseId: string
+}
+```
+
+## Update weeks Admin To verify
 
 _EndPoint_ `PUT /:userId`
 
@@ -44,7 +53,7 @@ _EndPoint_ `PUT /:userId`
 - 404 Not Found
 - 200 OK
 
-## Put weeks Sents all work done that week
+## Update weeks Sents all work done that week
 
 _EndPoint_ `PUT /:userId/sent`
 
@@ -57,3 +66,5 @@ _EndPoint_ `PUT /:userId/sent`
 - 400 Bad Request
 - 404 Not Found
 - 200 OK
+
+## Delete weeks
