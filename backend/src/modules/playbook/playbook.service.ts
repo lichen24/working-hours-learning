@@ -63,10 +63,17 @@ const create = async (
 }
 
 /**
- * Function used to get all playbooks
- * @returns all playbooks
+ * Function for getting all playbooks if the current user is admin or super admin
+ * 
+ * @param req 
+ * @returns all playbook entries
  */
-const getAll = async () => {
+const getAll = async (req: Request) => {
+  const privilege = req.user!.privilege
+  if (privilege !== "ADMIN" && privilege !== "SUPER_ADMIN") {
+    throw new RequestError(StatusCodes.UNAUTHORIZED, "You don't have permissions to see all playbooks.")
+  }
+  
   const playbooks = await client.playBookEntry.findMany()
   if (playbooks.length === 0) {
     throw new RequestError(StatusCodes.NOT_FOUND, "No playbook entries found!")
