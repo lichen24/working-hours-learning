@@ -31,6 +31,10 @@ export const updateProjectWeek = z.object({
     sent,
     adminsComment,
     accepted,
+    weekId,
+  }),
+  params: z.object({
+    userId: z.string().uuid().optional(),
   }),
 })
 
@@ -38,6 +42,10 @@ export const updateProjectWeek = z.object({
 export const sentProjectWeek = z.object({
   body: z.object({
     sent,
+    weekId,
+  }),
+  params: z.object({
+    userId: z.string().uuid().optional(),
   }),
 })
 
