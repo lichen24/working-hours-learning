@@ -1,19 +1,30 @@
 import { Text, Flex, Image} from '@chakra-ui/react';
+import { useEffect, useState } from 'react';
 import { StaffProps } from '../../../types/StaffProps';
-import defaultAvatar from '../../../assets/staffAvatar.png';
+import defaultAvatar from '../../../assets/staffAvatar1.png';
 
 
 
 export const StaffCard = ({ staff }: { staff: StaffProps }) => {
-    const getImageSrc = (img: string) => {
-        try {
-            return img ? require(`../assets/${img}`) : defaultAvatar;
-        } catch (error) {
-            return defaultAvatar;
-        }
-    };
+    const [imageUrl, setImageUrl] = useState<string>(defaultAvatar);
 
-    const imageUrl = getImageSrc(staff.img);
+    useEffect(() => {
+        const loadImage = async () => {
+            if (staff.img) {
+                try {
+                    const img = await import(`${staff.img}`);
+                    setImageUrl(img.default);
+                } catch (error) {
+                    setImageUrl(defaultAvatar);
+                }
+            } else {
+                setImageUrl(defaultAvatar);
+            }
+        };
+
+        loadImage();
+    }, [staff.img]);
+
     return (
         <Flex w = '260px' h='430px' marginLeft='15px' borderRadius={'0px'} direction='column' textAlign='center'>
             <Image src={imageUrl} h='260' borderRadius='100%' objectFit='cover' objectPosition='0 0'></Image>
