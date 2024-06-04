@@ -40,12 +40,15 @@ model User {
 }
 
 model StudentProfile {
-    id                String          @id @default(uuid())
-    studyTrackId      String
-    hasGraduated      Boolean         @default(false)
-    enrollmentYear    Int             @db.Year
-    user              User            @relation(fields: [id], references: [id])
-    studyTrack        StudyTrack      @relation(fields: [studyTrackId], references: [id])
+    id   String @id @default(uuid())
+    user User   @relation(fields: [id], references: [id])
+
+    hasGraduated   Boolean @default(false)
+    enrollmentYear Int     @db.Year
+
+    studyTrackId String
+    studyTrack   StudyTrack @relation(fields: [studyTrackId], references: [id])
+
     competenceTrack   CompetenceTrack @relation(fields: [competenceTrackId], references: [id])
     competenceTrackId String
 
