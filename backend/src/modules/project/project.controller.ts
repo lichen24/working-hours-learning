@@ -1,7 +1,9 @@
 import { Request, Response } from "express"
 import { StatusCodes } from "http-status-codes"
 import { z } from "zod"
+import { RequestError } from "../../utils/errors"
 import { LangCode, projectService } from "./project.service"
+import { projectUtils } from "./project.utils"
 import { projectValidator } from "./project.validator"
 
 // Get all projects
@@ -10,7 +12,8 @@ const getAllProjects = async (req: Request, res: Response) => {
     typeof projectValidator.getAllProjectsValidator
   >["query"]
   const projects = await projectService.getAllProjects(status)
-  res.json(projects)
+  const mappedProjects = projects.map(projectUtils.projectResponseMap)
+  res.json(mappedProjects)
 }
 
 // Get project by ID
@@ -21,7 +24,12 @@ const getProjectById = async (
   const project = await projectService.getProjectById({
     id: req.params.projectId,
   })
-  res.json(project)
+
+  if (!project) {
+    throw new RequestError(StatusCodes.NOT_FOUND, "Project not found")
+  }
+
+  res.json(projectUtils.projectResponseMap(project))
 }
 
 // Create a new project
