@@ -33,15 +33,23 @@ const getUser = async (req: Request, res: Response) => {
 
   const userId = params.userId ?? req.user!.userId
 
-  if (query.type === "FULL") {
-    const user = await userService.getUserProfile({
-      id: userId,
-    })
+  if (query.type === "SIMPLE") {
+    const user = await userService.getUserSimple({ id: userId })
+    if (!user) {
+      throw new RequestError(StatusCodes.NOT_FOUND, "User not found")
+    }
     res.json(user)
     return
   }
 
-  const user = await userService.getSimple({ id: userId })
+  const user = await userService.getUser({
+    id: userId,
+  })
+
+  if (!user) {
+    throw new RequestError(StatusCodes.NOT_FOUND, "User not found")
+  }
+
   res.json(user)
 }
 

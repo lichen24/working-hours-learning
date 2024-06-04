@@ -1,4 +1,3 @@
-import { Privilege } from "@prisma/client"
 import { Request, Response } from "express"
 import { StatusCodes } from "http-status-codes"
 import sharp from "sharp"
@@ -7,7 +6,6 @@ import { z } from "zod"
 import { RequestError } from "../../utils/errors"
 import { fileTypeFromBuffer } from "../../utils/fileType"
 import { writeImageBuffer } from "../../utils/image"
-import userService from "../users/user.service"
 import { LangCode, projectService } from "./project.service"
 import { projectValidator } from "./project.validator"
 

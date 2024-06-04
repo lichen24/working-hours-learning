@@ -3,6 +3,7 @@ import { StatusCodes } from "http-status-codes"
 import { RequestError } from "../../utils/errors"
 import { JWT_EXPIRES_IN_MS } from "../../utils/jwt"
 import userService from "../users/user.service"
+import { userUtils } from "../users/user.utils"
 import { authService } from "./auth.service"
 
 const loginRoute = async (req: Request, res: Response) => {
@@ -25,8 +26,13 @@ const loginRoute = async (req: Request, res: Response) => {
 
 //What does heartbeatroute mean maybe add it here also?
 const heartbeatRoute = async (req: Request, res: Response) => {
-  const user = await userService.getSimple({ id: req.user!.userId })
-  res.status(StatusCodes.OK).send(user)
+  const user = await userService.getUserSimple({ id: req.user!.userId })
+
+  if (!user) {
+    throw new RequestError(StatusCodes.NOT_FOUND, "User not found")
+  }
+
+  res.status(StatusCodes.OK).send(userUtils.userSimpleResponseMap(user))
 }
 
 const logoutRoute = async (req: Request, res: Response) => {
