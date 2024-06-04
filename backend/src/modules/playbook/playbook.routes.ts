@@ -1,17 +1,17 @@
 import express from "express"
 import { playbookController } from "./playbook.controller"
-import { createPlaybook } from "./playbook.validator"
+import { playbookValidator } from "./playbook.validator"
 import validator from "../../middleware/validator"
 import { authMiddleware } from "../../middleware/auth"
+import { permissionMiddleware } from "../../middleware/permission"
 
 export const playbookRouter = express.Router()
-
 
 //Route for creating a new playbook entry from POST requests
 playbookRouter.post(
   "/",
   authMiddleware.verifyOrThrow,
-  validator(createPlaybook),
+  validator(playbookValidator.createPlaybook),
   playbookController.createNewPlaybookEntry
 )
 
@@ -19,6 +19,7 @@ playbookRouter.post(
 playbookRouter.get(
   "/",
   authMiddleware.verifyOrThrow,
+  permissionMiddleware.isAdmin || permissionMiddleware.isSuperAdmin,
   playbookController.listPlaybooks
 )
 
@@ -26,12 +27,31 @@ playbookRouter.get(
 playbookRouter.get(
   "/:id",
   authMiddleware.verifyOrThrow,
+  validator(playbookValidator.getPlaybookById),
   playbookController.listOnePlaybookById
+)
+
+//Route for fetching a playbook by student's ID
+playbookRouter.get(
+  "/student/:studentId",
+  authMiddleware.verifyOrThrow,
+  validator(playbookValidator.getPlaybookByStudentId),
+  permissionMiddleware.isAdmin ||permissionMiddleware.isSuperAdmin,
+  playbookController.listPlayBookByStudentId
+)
+
+//Route for fetching a playbook by student's ID
+playbookRouter.get(
+  "/course/:courseId",
+  authMiddleware.verifyOrThrow,
+  validator(playbookValidator.getPlaybookByCourseId),
+  playbookController.listPlayBooksByCourseId
 )
 
 //Route for deleting a playbook by its ID from DELETE requests
 playbookRouter.delete(
   "/delete/:id",
   authMiddleware.verifyOrThrow,
+  permissionMiddleware.isAdmin || permissionMiddleware.isSuperAdmin,
   playbookController.deletePlaybookById
 )

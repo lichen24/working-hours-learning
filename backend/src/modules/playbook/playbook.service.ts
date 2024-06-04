@@ -1,9 +1,10 @@
 import { StatusCodes } from "http-status-codes"
 import client from "../../db/prisma"
 import { RequestError } from "../../utils/errors"
-import { createPlaybook, getSemesterFromMonth } from "./playbook.validator"
+import { playbookValidator } from "./playbook.validator"
 import { z } from "zod"
 import { Request, Response } from "express"
+import { Prisma, Semester } from "@prisma/client"
 
 /**
  * Function to create new playbook entries
@@ -15,14 +16,11 @@ import { Request, Response } from "express"
  * @returns created playbook entry object
  */
 const create = async (
-  input: z.infer<typeof createPlaybook>["body"],
+  input: z.infer<typeof playbookValidator.createPlaybook>["body"],
   studentId: string,
   courseId: string,
   isIntern: boolean
 ) => {
-  const existingPlaybook = await client.playBookEntry.findMany({
-    where: { studentId: studentId },
-  })
 
   if (!courseId) {
     throw new RequestError(
@@ -30,17 +28,24 @@ const create = async (
       "This student isn't on any courses!"
     )
   }
+  const currentMonth = new Date().getMonth() + 1
+
+  const semester = getSemesterFromMonth(currentMonth)
+
+  const existingPlaybook = await client.playBookEntry.findMany({
+    where: { 
+      studentId: studentId,
+      semester: semester
+    },
+  })
 
   if (existingPlaybook.length > 0) {
     throw new RequestError(
       StatusCodes.CONFLICT,
-      "This student has already returned playbook!"
+      "This student has already returned playbook in this semester!"
     )
   }
 
-  const currentMonth = new Date().getMonth() + 1
-
-  const semester = getSemesterFromMonth(currentMonth)
   const playbookData = {
     ...input,
     studentId: studentId,
@@ -62,8 +67,10 @@ const create = async (
 }
 
 /**
- * Function used to get all playbooks
- * @returns all playbooks
+ * Function for getting all playbooks
+ * 
+ * @param req 
+ * @returns all playbook entries
  */
 const getAll = async () => {
   const playbooks = await client.playBookEntry.findMany()
@@ -78,10 +85,10 @@ const getAll = async () => {
  * @param id - playbook's ID
  * @returns a playbook
  */
-const getById = async (id: string) => {
+const getById = async (unique: Prisma.PlayBookEntryWhereUniqueInput["id"]) => {
   const playbook = await client.playBookEntry.findUnique({
     where: {
-      id,
+      id: unique
     },
   })
   if (!playbook) {
@@ -89,6 +96,42 @@ const getById = async (id: string) => {
       StatusCodes.NOT_FOUND,
       "No playbook entry with this ID"
     )
+  }
+  return playbook
+}
+
+/**
+ * Function to fetch playbook entry with student's ID
+ * 
+ * @param unique 
+ * @returns playbook entries for the specific student
+ */
+const getByStudentId = async (
+  unique: Prisma.PlayBookEntryWhereUniqueInput["studentId"]
+) => {
+  const playbook =  await client.playBookEntry.findMany({
+    where: { studentId: unique },
+  })
+  if (playbook.length === 0) {
+    throw new RequestError(StatusCodes.NOT_FOUND, "Playbook entry not found")
+  }
+  return playbook
+}
+
+/**
+ * Function to fetch playbook entry with course's ID
+ * 
+ * @param unique 
+ * @returns playbook entries for the specific course
+ */
+const getByCourseId = async (
+  unique: Prisma.PlayBookEntryWhereUniqueInput["courseId"]
+) => {
+  const playbook = await client.playBookEntry.findMany({
+    where: {courseId: unique }
+  })
+  if (playbook.length === unique) {
+    throw new RequestError(StatusCodes.NOT_FOUND, "Playbook entry not found")
   }
   return playbook
 }
@@ -125,6 +168,12 @@ const fetchUserId = async (req: Request, res: Response) => {
   return userId
 }
 
+/**
+ * Function to get student's courses and process them
+ * 
+ * @param studentId - Student's ID
+ * @returns - An array of objects which have student's courses information, ID, name and if it is an internship
+ */
 const getStudentsCourses = async (studentId: string) => {
   const studentsCourses = await client.coursesOnStudent.findMany({
     where: {
@@ -159,6 +208,22 @@ const getStudentsCourses = async (studentId: string) => {
   return validStudentsCourses
 }
 
+/**
+ * Function that determines the current semester based on provided month
+ * 
+ * @param month - The numeric value of current month (January = 1, February = 2 etc.)
+ * @returns - The current semester: SPRING for january to April, SUMMER for May to August and AUTUMN for September to December
+ */
+const getSemesterFromMonth = (month: number): Semester => {
+  if (month >= 1 && month <= 4) {
+    return "SPRING"
+  } else if (month >= 5 && month <= 8) {
+    return "SUMMER"
+  } else {
+    return "AUTUMN"
+  }
+}
+
 const playbookService = {
   create,
   getAll,
@@ -166,6 +231,8 @@ const playbookService = {
   deleteById,
   fetchUserId,
   getStudentsCourses,
+  getByStudentId,
+  getByCourseId,
 }
 
 export default playbookService

@@ -2,13 +2,14 @@
 
 `/api/v1/playbook`
 
-## List playbooks
+## List all playbooks
 
 **Endpoint:** `GET /`
 
 **Response:**
 
 - 500 Internal Server Error
+- 401 Unauthorized
 - 200 OK
 
 **Body:**
@@ -32,6 +33,8 @@ enum Semester {
     AUTUMN
 }
 ```
+**Requirements**
+- Current logged-in user must be admin or super admin
 
 ## Get playbook by ID
 
