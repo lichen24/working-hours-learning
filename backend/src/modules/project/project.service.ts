@@ -53,8 +53,8 @@ const createProject = async (
   projectManagerId: string | undefined,
   projectOwnerId: string,
   status: $Enums.ProjectStatus,
-  startDate: Date,
-  endDate: Date,
+  startDate: string,
+  endDate: string,
   languageCodes: LangCode[],
   isUnderNDA: boolean,
   logoId?: string

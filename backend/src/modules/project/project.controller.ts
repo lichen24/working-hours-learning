@@ -1,11 +1,6 @@
 import { Request, Response } from "express"
 import { StatusCodes } from "http-status-codes"
-import sharp from "sharp"
-import { v4 as uuid } from "uuid"
 import { z } from "zod"
-import { RequestError } from "../../utils/errors"
-import { fileTypeFromBuffer } from "../../utils/fileType"
-import { writeImageBuffer } from "../../utils/image"
 import { LangCode, projectService } from "./project.service"
 import { projectValidator } from "./project.validator"
 
@@ -42,40 +37,13 @@ const createProject = async (req: Request, res: Response) => {
     managerId,
     ownerId,
     status,
-    start,
-    end,
+    startDate,
+    endDate,
     languages,
     isUnderNDA,
   } = body
 
-  const startDate = new Date(start)
-  const endDate = new Date(end)
-
-  if (isNaN(startDate.getTime()) || isNaN(endDate.getTime())) {
-    throw new RequestError(StatusCodes.BAD_REQUEST, "Invalid date format")
-  }
-
-  const logoBuffer: Buffer | undefined = body.logo
-  const logoId = uuid()
-  let modifiedLogoBuffer
-
-  if (logoBuffer) {
-    const fileType = fileTypeFromBuffer(logoBuffer)
-
-    if (fileType != "png" && fileType != "jpg") {
-      throw new RequestError(
-        StatusCodes.UNSUPPORTED_MEDIA_TYPE,
-        "Unsupported logo file type."
-      )
-    }
-
-    modifiedLogoBuffer = await sharp(logoBuffer)
-      .resize(256, 256)
-      .webp()
-      .toBuffer()
-  }
-
-  const projectId = await projectService.createProject(
+  await projectService.createProject(
     name,
     description,
     scope,
@@ -85,22 +53,8 @@ const createProject = async (req: Request, res: Response) => {
     startDate,
     endDate,
     languages as LangCode[],
-    isUnderNDA,
-    logoId
+    isUnderNDA
   )
-
-  if (modifiedLogoBuffer && logoId) {
-    try {
-      await writeImageBuffer(modifiedLogoBuffer, logoId)
-    } catch (err) {
-      await projectService.deleteProject({ id: projectId })
-
-      throw new RequestError(
-        StatusCodes.INTERNAL_SERVER_ERROR,
-        "An unknown error occurred when uploading project logo."
-      )
-    }
-  }
 
   res.sendStatus(StatusCodes.OK)
 }
