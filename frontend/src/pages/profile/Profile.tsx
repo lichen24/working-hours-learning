@@ -25,6 +25,8 @@ export default function Profile() {
   // routes/profile.$profileId.tsx
   const profile = Route.useLoaderData()
 
+  const name = profile.firstName + " " + profile.lastName
+
   useEffect(() => {
     window.scrollTo(0, 0)
   }, [])
@@ -46,7 +48,7 @@ export default function Profile() {
         mt={"50px"}
       >
         <Flex minH={"150px"} maxH={"250px"}>
-          <Image src={defaultProfileBg} alt={profile.name} />{" "}
+          <Image src={defaultProfileBg} alt={name} />{" "}
         </Flex>
 
         {/* Profile img, name, and other info */}
@@ -58,7 +60,7 @@ export default function Profile() {
         >
           <Image
             src={profileAvatar}
-            alt={profile.name}
+            alt={name}
             h={{ sm: "100px", md: "150px" }}
           />
 
@@ -71,7 +73,7 @@ export default function Profile() {
                 boxShadow={"0px 0px 4px 4px rgba(0,0,0,0.5)"}
                 size={"lg"}
               >
-                {profile.name}
+                {name}
               </Heading>
             </Flex>
 

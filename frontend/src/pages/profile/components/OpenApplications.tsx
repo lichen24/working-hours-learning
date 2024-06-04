@@ -43,7 +43,7 @@ export const OpenApplications = ({
             {openApplications.map((project) => (
               <Tr key={project.projectName} bg={"white"} border={border}>
                 <Td border={border} _hover={{ color: "firma.main" }}>
-                  <Link to={`/projects/${project.projectId}`}>
+                  <Link to={`/projects/${project.id}`}>
                     {project.projectName}
                   </Link>
                 </Td>
