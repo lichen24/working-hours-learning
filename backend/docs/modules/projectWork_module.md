@@ -40,14 +40,15 @@ enum roles {
 ## Sent projectwork for review or update
 
 **Endpoint:** `PUT /:id`
+
 **Response:**
+
+- 200 OK
+- 402 Error
 
 **Path Parameters:**
 
 - `userId`: The unique identifier of the user (UUID)
-
-- 200 OK
-- 402 Error
 
 **Body:**
 

@@ -27,6 +27,8 @@ _EndPoint_ `GET /:userId`
 
 _EndPoint_ `POST /:userId`
 
+Description: Week number is automaticly given by the api.
+
 **Path Parameters:**
 
 - `userId`: The unique identifier of the user (UUID)
