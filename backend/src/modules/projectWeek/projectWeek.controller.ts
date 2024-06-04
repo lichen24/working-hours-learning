@@ -92,24 +92,3 @@ export const projectWeekController = {
   getUserWeeks,
   deleteWeek,
 }
-
-function calculateDuration(startTime: Date, endTime: Date) {
-  // Convert ISO datetime strings to Date objects
-  let startDate = new Date(startTime)
-  let endDate = new Date(endTime)
-
-  // Calculate the difference in milliseconds
-  let durationMillis = endDate.getTime() - startDate.getTime()
-
-  // Convert milliseconds to seconds
-  let durationSeconds = durationMillis / 1000
-
-  // Convert seconds to minutes
-  let durationMinutes = durationSeconds / 60
-
-  // Convert minutes to hours
-  let durationHours = durationMinutes / 60
-
-  // Return the duration in hours
-  return durationHours
-}
