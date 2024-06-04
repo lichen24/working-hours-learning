@@ -31,11 +31,10 @@ const get = async (unique: Prisma.ProjectWeekWhereUniqueInput) => {
 }
 //Update existing week only admin
 const update = async (
-  weekId: string,
   data: z.infer<typeof projectWeekValidator.updateProjectWeek>["body"]
 ) => {
   const weekUpdate = await client.projectWeek.update({
-    where: { weekId: weekId },
+    where: { weekId: data.weekId },
     data,
   })
   if (!weekUpdate) {
@@ -46,11 +45,10 @@ const update = async (
 
 //sent existing week and all projects under it
 const sent = async (
-  weekId: string,
   data: z.infer<typeof projectWeekValidator.sentProjectWeek>["body"]
 ) => {
   const weekSent = await client.projectWeek.update({
-    where: { weekId: weekId },
+    where: { weekId: data.weekId },
     data,
   })
   if (!weekSent) {

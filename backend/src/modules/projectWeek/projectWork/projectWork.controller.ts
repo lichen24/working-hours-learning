@@ -4,7 +4,6 @@ import projectWorkService from "./projectWork.service"
 import { ProjectWorkValidator } from "./projectWork.validator"
 import { RequestError } from "../../../utils/errors"
 import { StatusCodes } from "http-status-codes"
-import { getWeekUser } from "../projectWeek.validator"
 import { FetchUser } from "../projectWeek.controller"
 
 //Creates new projectWork entry
@@ -52,10 +51,10 @@ const verifySentProjectWork = async (req: Request, res: Response) => {
 }
 
 const getProjectWork = async (req: Request, res: Response) => {
-  const params = req.params as z.infer<
+  const body = req.body as z.infer<
     typeof ProjectWorkValidator.projectworkgetById
-  >["params"]
-  const data = await projectWorkService.get({ id: params.id })
+  >["body"]
+  const data = await projectWorkService.get({ id: body.id })
   //Dates are in iso format so DATEANDTIME together
   const start = data!.startTime
 
@@ -102,6 +101,14 @@ const ProjectHoursFromFullCourse = async (req: Request, res: Response) => {
   res.json({ getWeeks, "Hours: ": map, "Total: ": total })
 }
 
+const ProjectWeekRemove = async (req: Request, res: Response) => {
+  const body = req.body as z.infer<
+    typeof ProjectWorkValidator.projectworkgetById
+  >["body"]
+  const remove = await projectWorkService.deleteProjectWork(body)
+  res.json({ Removed: remove })
+}
+
 export const projectWorkController = {
   createNewProjectWork,
   sentExistingProjectWork,
@@ -109,6 +116,7 @@ export const projectWorkController = {
   getProjectWork,
   getWeeksProjectWork,
   ProjectHoursFromFullCourse,
+  ProjectWeekRemove,
 }
 
 function calculateDuration(startTime: Date, endTime: Date) {

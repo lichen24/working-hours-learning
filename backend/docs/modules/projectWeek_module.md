@@ -4,7 +4,53 @@
 
 ## Get weeks
 
-_EndPoint_ `GET /:userId`
+**EndPoint** `GET /:userId`
+
+**Path Parameters:**
+
+- `userId`: The unique identifier of the user (UUID)
+
+**Responses:**
+
+- 400 Bad Request
+- 404 Not Found
+- 200 OK
+
+**Body:**
+
+```typescript
+{
+  weekId: string //weekId is this tables unique
+}
+```
+
+## Create week
+
+**EndPoint** `POST /:userId`
+
+Description: Week number is automaticly given by the api.
+
+**Path Parameters:**
+
+- `userId`: The unique identifier of the user (UUID)
+  **Responses:**
+
+- 400 Bad Request
+- 404 Not Found
+- 200 OK
+
+**Body:**
+
+```typescript
+{
+  isIntern: boolean
+  courseId: string
+}
+```
+
+## Update weeks Admin To verify
+
+**EndPoint** `PUT /:userId`
 
 **Path Parameters:**
 
@@ -16,13 +62,24 @@ _EndPoint_ `GET /:userId`
 - 404 Not Found
 - 200 OK
 
-## Post weeks
+**Body:**
 
-_EndPoint_ `POST /:userId`
+```typescript
+{
+  sent: boolean
+  accepted: boolean
+  weekId: string //unique identifier
+  adminsComment: string
+}
+```
+
+## Update weeks Sents all work done that week
+
+**EndPoint** `PUT /:userId/sent`
 
 **Path Parameters:**
 
-- `userId`: The unique identifier of the user (UUID) user also must be at least admin
+- `userId`: The unique identifier of the user (UUID)
 
 **Responses:**
 
@@ -30,13 +87,24 @@ _EndPoint_ `POST /:userId`
 - 404 Not Found
 - 200 OK
 
-## Put weeks Admin To verify
+**Body:**
 
-_EndPoint_ `PUT /:userId`
+```typescript
+{
+  sent: boolean
+  weekId: string //unique identifier
+}
+```
+
+## Delete week
+
+Description need handling to also remove works under
+
+**EndPoint** `DELETE /:userId`
 
 **Path Parameters:**
 
-- `userId`: The unique identifier of the user (UUID) user also must be at least admin
+- `userId`: The unique identifier of the user (UUID) - Making sure that its user or adming removing
 
 **Responses:**
 
@@ -44,16 +112,10 @@ _EndPoint_ `PUT /:userId`
 - 404 Not Found
 - 200 OK
 
-## Put weeks Sents all work done that week
+**Body:**
 
-_EndPoint_ `PUT /:userId/sent`
-
-**Path Parameters:**
-
-- `userId`: The unique identifier of the user (UUID) user also must be at least admin
-
-**Responses:**
-
-- 400 Bad Request
-- 404 Not Found
-- 200 OK
+```typescript
+{
+  weekId: string //unique identifier
+}
+```
