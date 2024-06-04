@@ -101,7 +101,7 @@ const ProjectHoursFromFullCourse = async (req: Request, res: Response) => {
   res.json({ getWeeks, "Hours: ": map, "Total: ": total })
 }
 
-const ProjectWeekRemove = async (req: Request, res: Response) => {
+const ProjectWorkRemove = async (req: Request, res: Response) => {
   const body = req.body as z.infer<
     typeof ProjectWorkValidator.projectworkgetById
   >["body"]
@@ -116,7 +116,7 @@ export const projectWorkController = {
   getProjectWork,
   getWeeksProjectWork,
   ProjectHoursFromFullCourse,
-  ProjectWeekRemove,
+  ProjectWorkRemove,
 }
 
 //m( _ _ )m

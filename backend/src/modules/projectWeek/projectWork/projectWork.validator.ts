@@ -15,6 +15,18 @@ const accepted = z.boolean()
 const adminsComment = z.string()
 const id = z.string()
 //Date must be in format 0000-00-00T00:00:00.000Z
+
+/*
+(alias) const Roles: {
+    DEVELOPER: "DEVELOPER";
+    STAFF: "STAFF";
+    QA: "QA";
+    SOME: "SOME";
+    PROJECTMANAGER: "PROJECTMANAGER";
+    DESIGNER: "DESIGNER";
+}
+import Roles
+*/
 const createProjectWork = z.object({
   body: z.object({
     weekId,

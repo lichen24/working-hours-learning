@@ -49,3 +49,12 @@ projectWorkRouter.get(
     projectWorkController.ProjectHoursFromFullCourse(res, req)
   }
 )
+
+projectWorkRouter.delete(
+  "/projectWork/:id",
+  authMiddleware.verifyOrThrow,
+  validator(ProjectWorkValidator.projectworkgetById),
+  (res, req) => {
+    projectWorkController.ProjectWorkRemove(res, req)
+  }
+)
