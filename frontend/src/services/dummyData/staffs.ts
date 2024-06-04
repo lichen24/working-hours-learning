@@ -1,14 +1,16 @@
+import staffAvatar from '../../assets/staffAvatar.png'
+
 export const staffsData = [
     {
         id: '1',
-        img: '',
+        img: '../../assets/staffAvatar.png',
         name: '123',
         email: 'email@turkuamk.fi',
         role: 'theFIRMA Teachers'
     },
     {
         id: '2',
-        img: '',
+        img: '../../assets/staffAvatar.png',
         name: '2',
         email: 'email@edu.turkuamk.fi',
         role: 'theFIRMA Teachers'
