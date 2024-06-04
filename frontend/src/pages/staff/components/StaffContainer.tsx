@@ -46,7 +46,7 @@ export const StaffContainer = (
         borderColor={'#CCCCCC'}>
             <Tabs position='relative' variant='unstyled'>
                 <TabList mt='10px' borderBottom='1px' borderColor='#CCCCCC'>
-                    {categories.map((category) => (
+                    {categories.map((category) => ( 
                         <Tab key={category} fontSize={`${fontSize}px`} _selected={{ color: 'firma.main' }}>
                             {category}
                         </Tab>
@@ -62,7 +62,6 @@ export const StaffContainer = (
                                     .map((filteredStaff) => (
                                         <StaffCard key={filteredStaff.id} staff={filteredStaff} />
                                     ))
-                                    
                                 }
                             </Flex>
                         </TabPanel>
