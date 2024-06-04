@@ -4,7 +4,8 @@ export const staffsData = [
     {
         id: '1',
         img: '../../assets/staffAvatar.png',
-        name: '123',
+        firstName: 'Jacob',
+        lastName: 'Andrew',
         email: 'email@turkuamk.fi',
         role: 'theFIRMA Teachers'
     },

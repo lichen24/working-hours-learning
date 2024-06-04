@@ -55,7 +55,7 @@ export const StaffContainer = (
                 <TabIndicator mt='-1.5px' height='1px' bg='firma.main' borderRadius='1px' />
                 <TabPanels color='black'>
                     {categories.map((category, index) => (
-                        <TabPanel key={index}>
+                        <TabPanel key={index} paddingLeft='0'>
                             <Flex flexWrap='wrap' >
                                 {staff
                                     .filter((member) => member.role === category)
