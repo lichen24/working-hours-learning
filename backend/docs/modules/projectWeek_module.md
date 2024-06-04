@@ -15,6 +15,14 @@ _EndPoint_ `GET /:userId`
 - 404 Not Found
 - 200 OK
 
+**Body:**
+
+```typescript
+{
+  weekId: string //weekId is this tables unique
+}
+```
+
 ## Create week
 
 _EndPoint_ `POST /:userId`
@@ -51,6 +59,17 @@ _EndPoint_ `PUT /:userId`
 - 404 Not Found
 - 200 OK
 
+**Body:**
+
+```typescript
+{
+  sent: boolean
+  accepted: boolean
+  weekId: string //unique identifier
+  adminsComment: string
+}
+```
+
 ## Update weeks Sents all work done that week
 
 _EndPoint_ `PUT /:userId/sent`
@@ -58,10 +77,20 @@ _EndPoint_ `PUT /:userId/sent`
 **Path Parameters:**
 
 - `userId`: The unique identifier of the user (UUID)
-  **Responses:**
+
+**Responses:**
 
 - 400 Bad Request
 - 404 Not Found
 - 200 OK
+
+**Body:**
+
+```typescript
+{
+  sent: boolean
+  weekId: string //unique identifier
+}
+```
 
 ## Delete weeks
