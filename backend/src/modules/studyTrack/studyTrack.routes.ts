@@ -1,9 +1,12 @@
 import express from "express"
-import { studyTrackSevice } from "./studyTrack.service"
+import { studyTrackController } from "./studyTrack.controller"
 
 export const studyTrackRouter = express.Router()
 
-studyTrackRouter.get(
-  "/:trackTypes(^(study|competence|all)$)",
-  studyTrackSevice.getAllStudyTracks
-)
+studyTrackRouter.get("/", (_, res) => {
+  studyTrackController.getStudyTracks(res)
+})
+
+studyTrackRouter.post("/", (req, res) => {
+  studyTrackController.createNewStudyTrack(req, res)
+})

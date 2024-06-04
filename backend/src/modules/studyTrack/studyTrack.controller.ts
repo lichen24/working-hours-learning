@@ -1,34 +1,31 @@
-import { Response, Request } from "express"
+import { z } from "zod"
+import { Request, Response } from "express"
+
 import { studyTrackSevice } from "./studyTrack.service"
+import { createStudyTrack } from "./studyTrack.validator"
 
-type TrackType = "competence" | "study" | "all"
+const getStudyTracks = async (res: Response) => {
+  const response = await studyTrackSevice.getAll()
 
-// Handler for GET request
-async function getStudyTracks(
-  req: Request<{ trackTypes: TrackType }>,
-  res: Response
-) {
-  const trackTypes: TrackType = req.params.trackTypes
+  if (!response.length) {
+    return res.status(404).send("No study track records were found.")
+  }
 
-  const studyTracks = await studyTrackSevice.getAllStudyTracks()
-  const competenceTracks = await studyTrackSevice.getAllCompetenceTracks()
+  res.json(response)
+}
 
-  switch (trackTypes) {
-    case "competence":
-      res.json(competenceTracks)
-      return
-    case "study":
-      res.json(studyTracks)
-      return
-    default:
-      res.json({
-        studyTracks,
-        competenceTracks,
-      })
-      return
+const createNewStudyTrack = async (req: Request, res: Response) => {
+  try {
+    const body = req.body as z.infer<typeof createStudyTrack>["body"]
+
+    await studyTrackSevice.create(body)
+    res.status(201).send("Successfully created new study track")
+  } catch {
+    res.status(500).send("Oops! Something went wrong.")
   }
 }
 
 export const studyTrackController = {
   getStudyTracks,
+  createNewStudyTrack,
 }
