@@ -49,6 +49,8 @@ enum roles {
 - 200 OK
 - 402 Error
 
+**Body:**
+
 ```typescript
     sent: string,
     startTime: date,
@@ -78,9 +80,11 @@ enum roles {
 
 - `userId`: The unique identifier of the user (UUID)
 
+**Body:**
+
 ```typescript
 {
-  id
+  id: String
 }
 ```
 
@@ -92,6 +96,14 @@ enum roles {
 
 - `userId`: The unique identifier of the user (UUID)
 
+**Body:**
+
+```typescript
+{
+  week: int
+}
+```
+
 ## Get project work for course
 
 **Endpoint:** `GET /course/:id`
@@ -99,3 +111,27 @@ enum roles {
 **Path Parameters:**
 
 - `userId`: The unique identifier of the user (UUID)
+
+**Body:**
+
+```typescript
+{
+  courseId: String
+}
+```
+
+## Delete project work
+
+**Endpoint:** `Delete /:id `
+
+**Path Parameters:**
+
+- `userId`: The unique identifier of t
+
+**Body:**
+
+```typescript
+{
+  id: string
+}
+```
