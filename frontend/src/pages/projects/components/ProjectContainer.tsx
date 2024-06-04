@@ -70,10 +70,10 @@ export const ProjectContainer = ({
           <Text color={"firma.shade"} m={"10px"}>
             {project.projectMembers?.[0].firstName +
               " " +
-              project.projectMembers?.[0].lastName ?? ""}
+              project.projectMembers?.[0].lastName}
           </Text>
 
-          <Tag text={project.projectMembers?.[0]?.role ?? ""} />
+          <Tag text={project.projectMembers?.[0].role} />
           {numberOfParticipants > 1 && (
             <Tag
               text={`+${numberOfParticipants - 1}`}
