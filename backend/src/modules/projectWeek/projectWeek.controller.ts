@@ -1,20 +1,11 @@
 import { NextFunction, Request, Response } from "express"
 import projectWeekService from "./projectWeek.service"
 import { z } from "zod"
-import {
-  createProjectWeek,
-  getWeekUser,
-  projectWeekValidator,
-  sentProjectWeek,
-  updateProjectWeek,
-} from "./projectWeek.validator"
+import { projectWeekValidator } from "./projectWeek.validator"
 import { RequestError } from "../../utils/errors"
 import { StatusCodes } from "http-status-codes"
 import projectWorkService from "./projectWork/projectWork.service"
-import {
-  ProjectWorkValidator,
-  updateProjectWork,
-} from "./projectWork/projectWork.validator"
+import { ProjectWorkValidator } from "./projectWork/projectWork.validator"
 import { projectWorkController } from "./projectWork/projectWork.controller"
 
 //FetchUser
@@ -30,7 +21,9 @@ export const FetchUser = async (req: Request, res: Response) => {
 
 //try catch me could not get foreign key error handling to work otherwise
 const createNewProjectWeek = async (req: Request, res: Response) => {
-  const body = req.body as z.infer<typeof createProjectWeek>["body"]
+  const body = req.body as z.infer<
+    typeof projectWeekValidator.createProjectWeek
+  >["body"]
   const userId = await FetchUser(req, res)
   await projectWorkService.getCourse({ id: body.courseId })
   const week = await projectWeekService.create(body, userId)
@@ -45,14 +38,20 @@ const createNewProjectWeek = async (req: Request, res: Response) => {
 }
 
 const updateExistingProjectWeek = async (req: Request, res: Response) => {
-  const body = req.body as z.infer<typeof updateProjectWeek>["body"]
+  const body = req.body as z.infer<
+    typeof projectWeekValidator.updateProjectWeek
+  >["body"]
   await projectWeekService.update(body)
   res.status(200).send("Week status updated (´･ω･`)?")
 }
 
 const SentWeek = async (req: Request, res: Response) => {
-  const projectWeekBody = req.body as z.infer<typeof sentProjectWeek>["body"]
-  const projectWorkBody = req.body as z.infer<typeof updateProjectWork>["body"]
+  const projectWeekBody = req.body as z.infer<
+    typeof projectWeekValidator.sentProjectWeek
+  >["body"]
+  const projectWorkBody = req.body as z.infer<
+    typeof ProjectWorkValidator.updateProjectWork
+  >["body"]
   const updateWeek = await projectWeekService.sent(projectWeekBody)
   const updateWork = await projectWorkService.update(
     req.params.id,
@@ -92,25 +91,4 @@ export const projectWeekController = {
   SentWeek,
   getUserWeeks,
   deleteWeek,
-}
-
-function calculateDuration(startTime: Date, endTime: Date) {
-  // Convert ISO datetime strings to Date objects
-  let startDate = new Date(startTime)
-  let endDate = new Date(endTime)
-
-  // Calculate the difference in milliseconds
-  let durationMillis = endDate.getTime() - startDate.getTime()
-
-  // Convert milliseconds to seconds
-  let durationSeconds = durationMillis / 1000
-
-  // Convert seconds to minutes
-  let durationMinutes = durationSeconds / 60
-
-  // Convert minutes to hours
-  let durationHours = durationMinutes / 60
-
-  // Return the duration in hours
-  return durationHours
 }

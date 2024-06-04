@@ -15,7 +15,7 @@ const accepted = z.boolean()
 const adminsComment = z.string()
 const id = z.string()
 //Date must be in format 0000-00-00T00:00:00.000Z
-export const createProjectWork = z.object({
+const createProjectWork = z.object({
   body: z.object({
     weekId,
     courseId,
@@ -31,7 +31,7 @@ export const createProjectWork = z.object({
   }),
 })
 
-export const updateProjectWork = z.object({
+const updateProjectWork = z.object({
   body: z.object({
     sent,
     startTime,
@@ -42,7 +42,7 @@ export const updateProjectWork = z.object({
   }),
 })
 
-export const verifyProjectWork = z.object({
+const verifyProjectWork = z.object({
   body: z.object({
     sent,
     accepted,
@@ -50,7 +50,7 @@ export const verifyProjectWork = z.object({
   }),
 })
 
-export const projectworkgetById = z.object({
+const projectworkgetById = z.object({
   body: z.object({
     id,
   }),
@@ -59,7 +59,7 @@ export const projectworkgetById = z.object({
   }),
 })
 
-export const projectWorkWeekGet = z.object({
+const projectWorkWeekGet = z.object({
   body: z.object({
     weekId,
   }),
@@ -68,7 +68,7 @@ export const projectWorkWeekGet = z.object({
   }),
 })
 
-export const getFullCourse = z.object({
+const getFullCourse = z.object({
   params: z.object({
     userId: z.string().uuid().optional(),
   }),

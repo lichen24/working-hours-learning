@@ -1,12 +1,6 @@
 import express from "express"
 import validator from "../../middleware/validator"
-import {
-  createProjectWeek,
-  getWeekUser,
-  sentProjectWeek,
-  updateProjectWeek,
-  projectWeekValidator,
-} from "./projectWeek.validator"
+import { projectWeekValidator } from "./projectWeek.validator"
 import { projectWeekController } from "./projectWeek.controller"
 import { authMiddleware } from "../../middleware/auth"
 import { permissionMiddleware } from "../../middleware/permission"
@@ -16,7 +10,7 @@ export const projectWeekRouter = express.Router()
 projectWeekRouter.get(
   "/projectWeek/:id",
   authMiddleware.verifyOrThrow,
-  validator(getWeekUser),
+  validator(projectWeekValidator.getWeekUser),
   (res, req) => {
     projectWeekController.getUserWeeks(res, req)
   }
@@ -34,7 +28,7 @@ projectWeekRouter.delete(
 projectWeekRouter.post(
   "/projectWeek/:id",
   authMiddleware.verifyOrThrow,
-  validator(createProjectWeek),
+  validator(projectWeekValidator.createProjectWeek),
   (res, req) => {
     projectWeekController.createNewProjectWeek(res, req)
   }
@@ -44,7 +38,7 @@ projectWeekRouter.put(
   "/projectWeek/:id",
   authMiddleware.verifyOrThrow,
   permissionMiddleware.isAdmin,
-  validator(updateProjectWeek),
+  validator(projectWeekValidator.updateProjectWeek),
   (res, req) => {
     projectWeekController.updateExistingProjectWeek(res, req)
   }
@@ -53,7 +47,7 @@ projectWeekRouter.put(
 projectWeekRouter.put(
   "/projectWeek/sent/:id/",
   authMiddleware.verifyOrThrow,
-  validator(sentProjectWeek),
+  validator(projectWeekValidator.sentProjectWeek),
 
   (res, req) => {
     projectWeekController.SentWeek(res, req)
