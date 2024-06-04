@@ -50,14 +50,14 @@
             role: { // The actual role
                 name: string,
             },
-            isInterested: boolean, // Whether the user is intereted in the role
+            isInterested: boolean, // Whether the user is interested in the role
         }
     ],
     skills: { // SkillsOnUser
         skill: { // The actual skill
             name: string
         },
-        isDesired: boolean, // Whether the user is intereted in the skill
+        isDesired: boolean, // Whether the user is interested in the skill
     },
     studentProfile: {
         hasGraduated: boolean,
@@ -100,7 +100,7 @@ enum Privilege {
 
 - Min length is 8
 - Max length is 40
-- The password must contain atleast one uppercase and one lowercase letter
+- The password must contain at least one uppercase and one lowercase letter
 - The password must contain one digit, and one symbol
 
 **Response:**
@@ -149,7 +149,7 @@ Description: This is an endpoint for the user logged in to update their profile.
 
 - Min length is 8
 - Max length is 40
-- The password must contain atleast one uppercase and one lowercase letter
+- The password must contain at least one uppercase and one lowercase letter
 - The password must contain one digit, and one symbol
 
 **Response:**
@@ -162,4 +162,4 @@ Description: This is an endpoint for the user logged in to update their profile.
 ## Student Profile
 
 The Student Profile is a sub-module of the User Module. It manages the student-specific data and operations.  
-The documnetation for it is [here](./student_profile_submodule.md)
+The documentation for it is [here](./student_profile_submodule.md)
