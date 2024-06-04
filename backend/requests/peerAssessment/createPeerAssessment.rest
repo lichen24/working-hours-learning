@@ -17,3 +17,13 @@ Content-Type: application/json
     "describeGrade": 5,
     "workAgainGrade": 4
 }
+
+/*  This endpoint is used to create a new peer assessment.
+    Ensure that all the necessary IDs are provided and valid in the database,
+    otherwise, you will encounter an error.
+
+    Note:
+    - All ID fields are required and must be valid UUIDs.
+    - Text fields (positiveText, negativeText, freeWord) are optional but recommended for a comprehensive assessment.
+    - Grade fields must be integers, typically within the range of 1 to 5, where 1 is the lowest and 5 is the highest.
+*/

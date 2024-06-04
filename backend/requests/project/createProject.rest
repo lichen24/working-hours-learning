@@ -14,3 +14,14 @@ Content-Type: application/json
     "isUnderNDA": true,
     "logo": "<base64-encoded-image>"
 }
+
+/*  This endpoint is used to create a new project.
+    Ensure that all required fields are provided and correctly formatted.
+
+    Note:
+    - Ensure that all UUID fields (managerId, ownerId) are valid UUIDs.
+    - Dates must be in the format YYYY-MM-DD.
+    - The 'languages' array should contain valid language codes.
+    - If the 'logo' field is provided, it should be a valid base64-encoded string representing the image.
+    - Ensure that the user is authenticated and has the necessary permissions to create a project.
+*/

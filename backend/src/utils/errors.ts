@@ -2,10 +2,12 @@ import { StatusCodes } from "http-status-codes"
 
 export class RequestError extends Error {
   status: number
+  error: any
 
-  constructor(status: StatusCodes, message: string) {
+  constructor(status: StatusCodes, message: string, error?: any) {
     super(`${RequestError.getKaomoji(status)} - ${message}`)
     this.status = status
+    this.error = error
   }
 
   private static getKaomoji(status: StatusCodes) {

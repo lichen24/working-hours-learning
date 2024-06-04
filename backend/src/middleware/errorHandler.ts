@@ -17,6 +17,7 @@ const errorHandler: ErrorRequestHandler = (
   res.status(errorStatus).json({
     status: errorStatus,
     message: errorMessage,
+    error: err.error,
   })
 }
 

@@ -19,7 +19,6 @@ model User {
 
     privilege      Privilege       @default(STUDENT)
     lastLogin      DateTime        @default(now())
-    profileIconId  String?
     studentProfile StudentProfile? @relation()
 
     skills           SkillsOnUser[]
@@ -197,7 +196,7 @@ model Project {
     openPositionsOnProject OpenPositionsOnProject[]
     peerAssessments        PeerAssessment[]
     selfAssessments        SelfAssessment[]
-    projectWeeks           ProjectWeek[]
+    projectWorks           ProjectWork[]
 
     @@map("projects")
 }
@@ -344,8 +343,6 @@ model ProjectWeek {
     userId        String
     course        Course        @relation(fields: [courseId], references: [id])
     courseId      String
-    project       Project       @relation(fields: [projectId], references: [id])
-    projectId     String
     isIntern      Boolean
     week          Int
     createdAt     DateTime      @default(now())
@@ -355,22 +352,23 @@ model ProjectWeek {
     sent          Boolean       @default(false)
     projectWorks  ProjectWork[]
 
-    @@id([courseId, userId, projectId, weekId])
+    @@id([courseId, userId, weekId])
     @@map("project_weeks")
 }
 
 model ProjectWork {
     id              String      @id @default(uuid())
-    projectWeeks    ProjectWeek @relation(fields: [courseId, userId, projectId, weekId], references: [courseId, userId, projectId, weekId])
+    project         Project     @relation(fields: [projectId], references: [id])
+    projectId       String
+    projectWeeks    ProjectWeek @relation(fields: [courseId, userId, weekId], references: [courseId, userId, weekId])
     weekId          String
     courseId        String
-    projectId       String
     userId          String
     remoteWork      Boolean
     role            Roles
     workDescription String
-    startTime       DateTime    
-    endTime         DateTime   
+    startTime       DateTime
+    endTime         DateTime
     sent            Boolean     @default(false)
     accepted        Boolean     @default(false)
     adminsComment   String?
@@ -433,14 +431,14 @@ model Booking {
     reservableId String
 
     date      DateTime @db.Date
-    startTime DateTime
-    endTime   DateTime
+    startTime Int
+    endTime   Int
 
     createdAt DateTime @default(now())
     updatedAt DateTime @updatedAt
 
-    user       User       @relation(fields: [userId], references: [id])
-    reservable Reservable @relation(fields: [reservableId], references: [id])
+    user       User       @relation(fields: [userId], references: [id], onDelete: Cascade)
+    reservable Reservable @relation(fields: [reservableId], references: [id], onDelete: Cascade)
 
     @@map("booking")
 }

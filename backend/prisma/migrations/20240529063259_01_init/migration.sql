@@ -311,8 +311,8 @@ CREATE TABLE `booking` (
     `userId` VARCHAR(191) NOT NULL,
     `reservableId` VARCHAR(191) NOT NULL,
     `date` DATE NOT NULL,
-    `startTime` DATETIME(3) NOT NULL,
-    `endTime` DATETIME(3) NOT NULL,
+    `startTime` INTEGER NOT NULL,
+    `endTime` INTEGER NOT NULL,
     `createdAt` DATETIME(3) NOT NULL DEFAULT CURRENT_TIMESTAMP(3),
     `updatedAt` DATETIME(3) NOT NULL,
 

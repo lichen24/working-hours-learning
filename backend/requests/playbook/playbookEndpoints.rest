@@ -4,3 +4,12 @@ Content-Type: application/json
 {
     "accepted": true
 }
+
+/*  This endpoint is used to create a new playbook entry.
+    Ensure that the 'accepted' field is provided and set appropriately.
+
+    Note:
+    - The 'accepted' field is required and must be a boolean.
+    - Additional fields may be automatically populated by the server based on the user's context and associated data.
+    - Ensure that the user is authenticated and has the necessary permissions to create a playbook entry.
+*/
