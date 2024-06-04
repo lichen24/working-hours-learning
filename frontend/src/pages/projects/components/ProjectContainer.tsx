@@ -1,6 +1,6 @@
 import { Box, Text, Flex, Spacer, Divider, Center } from "@chakra-ui/react"
 import { Tag } from "../../../components/Tag"
-import { ProjectProps, ParticipantProps } from "../../../types/ProjectProps"
+import { ProjectProps, ProjectMembersProps } from "../../../types/ProjectProps"
 
 export const ProjectContainer = ({
   project,
@@ -10,18 +10,18 @@ export const ProjectContainer = ({
   memberName: string
 }) => {
   const GetProjectManager: React.FC = () => {
-    // This will check if there are any participants in the project
+    // This will check if there are any projectMembers in the project
     // If there is a project manager
     // Otherwise it will return the first participant name
 
-    const numberOfParticipants = project.participants?.length ?? 0
+    const numberOfParticipants = project.projectMembers?.length ?? 0
     if (numberOfParticipants === 0) {
-      return <Text color={"firma.shade"}>No participants</Text>
+      return <Text color={"firma.shade"}>No project members</Text>
     }
 
-    const projectManager: ParticipantProps | undefined =
-      project.participants?.find(
-        (participant: ParticipantProps) =>
+    const projectManager: ProjectMembersProps | undefined =
+      project.projectMembers?.find(
+        (participant: ProjectMembersProps) =>
           participant.role === "Project Manager"
       )
 
@@ -29,20 +29,21 @@ export const ProjectContainer = ({
 
     // Normally show PM, but if member name search match -> show memberName
     if (memberName !== "") {
-      member = project.participants?.find((participant: ParticipantProps) =>
-        participant.name?.toLowerCase().startsWith(memberName)
-      )
+      member = project.projectMembers?.find((member: ProjectMembersProps) => {
+        const name = member.firstName + " " + member.lastName
+        return name.toLowerCase().startsWith(memberName)
+      })
     }
     if (member) {
       return (
         <Flex align={"baseline"} wrap={"wrap"}>
           <Text m={"10px"} fontWeight={700} borderBottom={"2px solid #6473FF"}>
-            {member?.name}
+            {member.firstName} {member.lastName}
           </Text>
-          <Tag text={member?.role} />
+          <Tag text={member.role} />
           <Tag
-            text={`+${project.participants?.length ?? 0 - 1}`}
-            gategory={"participantsNumber"}
+            text={`+${project.projectMembers?.length ?? 0 - 1}`}
+            gategory={"projectMembersNumber"}
           />
         </Flex>
       )
@@ -50,7 +51,7 @@ export const ProjectContainer = ({
       return (
         <Flex align={"baseline"} wrap={"wrap"}>
           <Text color={"firma.shade"} m={"10px"}>
-            {projectManager.name}
+            {projectManager.firstName} {projectManager.lastName}
           </Text>
 
           <Tag text={projectManager.role} />
@@ -58,7 +59,7 @@ export const ProjectContainer = ({
           {numberOfParticipants > 1 && (
             <Tag
               text={`+${numberOfParticipants - 1}`}
-              gategory={"participantsNumber"}
+              gategory={"projectMembersNumber"}
             />
           )}
         </Flex>
@@ -67,14 +68,16 @@ export const ProjectContainer = ({
       return (
         <Flex align={"baseline"} wrap={"wrap"}>
           <Text color={"firma.shade"} m={"10px"}>
-            {project.participants?.[0]?.name ?? ""}
+            {project.projectMembers?.[0].firstName +
+              " " +
+              project.projectMembers?.[0].lastName ?? ""}
           </Text>
 
-          <Tag text={project.participants?.[0]?.role ?? ""} />
+          <Tag text={project.projectMembers?.[0]?.role ?? ""} />
           {numberOfParticipants > 1 && (
             <Tag
               text={`+${numberOfParticipants - 1}`}
-              gategory={"participantsNumber"}
+              gategory={"projectMembersNumber"}
             />
           )}
         </Flex>
@@ -126,7 +129,7 @@ export const ProjectContainer = ({
         {project.description}
       </Text>
 
-      {/* Languages, participants, and technologies */}
+      {/* Languages, projectMembers, and technologies */}
       <Flex direction={"column"} wrap={"wrap"}>
         <Flex>
           <Flex direction={"column"} mr={"40px"}>
@@ -134,8 +137,8 @@ export const ProjectContainer = ({
               Language
             </Text>
             <Text color={"firma.shade"} m={"10px"}>
-              {project.languages.length === 0 && "No language specified"}
-              {project.languages.join(", ")}
+              {project.languages?.length === 0 && "No language specified"}
+              {project.languages?.join(", ")}
             </Text>
           </Flex>
 
@@ -157,8 +160,8 @@ export const ProjectContainer = ({
             Technologies
           </Text>
           <Text color={"firma.shade"} m={"10px"}>
-            {project.technologies.length === 0 && "No technologies"}
-            {project.technologies.join("・")}
+            {project.technologies?.length === 0 && "No technologies"}
+            {project.technologies?.join("・")}
           </Text>
         </Flex>
       </Flex>

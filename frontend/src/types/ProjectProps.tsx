@@ -1,34 +1,39 @@
-export interface ParticipantProps {
+interface ProductOwnerProps {
   id: string
-  name: string
-  role: string
-  status: string
-  assesed: string
+  firstName: string
+  lastName: string
 }
 
-interface DateInfoProps {
-  startDate: string
-  endDate: string
-  deadline: string
+export interface ProjectMembersProps {
+  id: string
+  firstName: string
+  lastName: string
+  role: string
+  status: string
+  assesed: boolean
 }
 
 interface OpenPositionProps {
   position: string
   amount: number
-  skills: string[]
+  skills?: string[]
 }
 
 export interface ProjectProps {
   id: string
   projectName: string
-  description: string
+  description?: string
   projectStatus: string
   positions: string
   projectType: string
-  languages: string[]
-  productOwner?: string
-  participants: ParticipantProps[]
-  technologies: string[]
-  dates: DateInfoProps
-  openPositions: OpenPositionProps[]
+  languages?: string[]
+  isUnderNDA: boolean
+  productOwner?: ProductOwnerProps
+  projectMembers?: ProjectMembersProps[]
+  technologies?: string[]
+  startDate?: string
+  endDate?: string
+  deadline?: string
+  projectPhase: number
+  openPositions?: OpenPositionProps[]
 }

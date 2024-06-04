@@ -62,21 +62,26 @@ export default function ProjectPage() {
             <Text color={"firma.shade"} pr={2}>
               Product Owner:
             </Text>
-            <Text pr={4}>{project.productOwner || "-"}</Text>
+            {/* TODO: */}
+            <Text pr={4}>
+              {typeof project.productOwner === "object"
+                ? `${project.productOwner.firstName} ${project.productOwner.lastName}`
+                : "-"}
+            </Text>
           </Flex>
           <Flex shrink={0}>
             <Text color={"firma.shade"} pr={2}>
               Project manager:
             </Text>
-            {project.participants.length > 0 ? (
-              project.participants.map((participant) => {
+            {project.projectMembers?.length ?? 0 > 0 ? (
+              project.projectMembers?.map((member) => {
                 if (
-                  participant.role === "Project Manager" &&
-                  participant.status === "Active"
+                  member.role === "Project Manager" &&
+                  member.status === "Active"
                 ) {
                   return (
-                    <Text key={participant.id} pr={4}>
-                      {participant.name}
+                    <Text key={member.id} pr={4}>
+                      {member.firstName} {member.lastName}
                     </Text>
                   )
                 }
@@ -89,32 +94,32 @@ export default function ProjectPage() {
           <Spacer />
 
           <Flex align={"center"} wrap={"wrap"} py={1}>
-            {project.dates.startDate && (
+            {project.startDate && (
               <>
                 <CalendarIcon color={"firma.shade"} />
                 <Text color={"firma.shade"} px={2}>
                   Start:
                 </Text>
-                <Text pr={4}>{project.dates.startDate}</Text>
+                <Text pr={4}>{project.startDate}</Text>
               </>
             )}
 
-            {project.dates.endDate && (
+            {project.endDate && (
               <>
                 <CalendarIcon color={"firma.shade"} />
                 <Text color={"firma.shade"} px={2}>
                   End:
                 </Text>
-                <Text pr={4}>{project.dates.endDate}</Text>
+                <Text pr={4}>{project.endDate}</Text>
               </>
             )}
 
-            {project.dates.deadline && (
+            {project.deadline && (
               <>
                 <Flex shrink={0} align={"center"}>
                   <CalendarIcon color={"#EA3C3C"} />
                   <Text color={"#EA3C3C"} px={2}>
-                    Deadline: {project.dates.deadline}
+                    Deadline: {project.deadline}
                   </Text>
                 </Flex>
               </>
@@ -165,7 +170,10 @@ export default function ProjectPage() {
           <Divider pt={"30px"} />
 
           {/* Tables */}
-          <CreateTable data={project.participants} topic={"PROJECT MEMBERS"} />
+          <CreateTable
+            data={project.projectMembers}
+            topic={"PROJECT MEMBERS"}
+          />
           <CreateTable data={project.openPositions} topic={"OPEN POSITIONS"} />
         </Flex>
       </Flex>

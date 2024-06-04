@@ -37,7 +37,7 @@ export const projectsData = [
       },
       {
         id: "4",
-        firsName: "Maija",
+        firstName: "Maija",
         lastName: "Nelonen",
         role: "UX Designer",
         status: "Former",
