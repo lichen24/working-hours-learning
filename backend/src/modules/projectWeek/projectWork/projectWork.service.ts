@@ -126,7 +126,18 @@ const getCourseAllHours = async (
   }
 }
 
-const deleteProjectWork = async () => {}
+const deleteProjectWork = async (
+  unique: Prisma.ProjectWorkWhereUniqueInput
+) => {
+  const remove = await client.projectWork.findUnique({
+    where: unique,
+  })
+  if (!remove) {
+    throw new RequestError(StatusCodes.NOT_FOUND, "NonExistant")
+  } else {
+    return remove
+  }
+}
 
 const projectWorkService = {
   create,
@@ -139,6 +150,7 @@ const projectWorkService = {
   getCourse,
   getWeek,
   getCourseAllHours,
+  deleteProjectWork,
 }
 
 export default projectWorkService

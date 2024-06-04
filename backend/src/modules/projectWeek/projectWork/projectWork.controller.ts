@@ -101,6 +101,14 @@ const ProjectHoursFromFullCourse = async (req: Request, res: Response) => {
   res.json({ getWeeks, "Hours: ": map, "Total: ": total })
 }
 
+const ProjectWeekRemove = async (req: Request, res: Response) => {
+  const body = req.body as z.infer<
+    typeof ProjectWorkValidator.projectworkgetById
+  >["body"]
+  const remove = await projectWorkService.deleteProjectWork(body)
+  res.json({ Removed: remove })
+}
+
 export const projectWorkController = {
   createNewProjectWork,
   sentExistingProjectWork,
@@ -108,6 +116,7 @@ export const projectWorkController = {
   getProjectWork,
   getWeeksProjectWork,
   ProjectHoursFromFullCourse,
+  ProjectWeekRemove,
 }
 
 function calculateDuration(startTime: Date, endTime: Date) {

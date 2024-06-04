@@ -9,7 +9,8 @@
 **Path Parameters:**
 
 - `userId`: The unique identifier of the user (UUID)
-  **Responses:**
+
+**Responses:**
 
 - 400 Bad Request
 - 404 Not Found
