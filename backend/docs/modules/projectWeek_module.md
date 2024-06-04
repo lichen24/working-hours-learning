@@ -4,7 +4,7 @@
 
 ## Get weeks
 
-_EndPoint_ `GET /:userId`
+**EndPoint** `GET /:userId`
 
 **Path Parameters:**
 
@@ -25,7 +25,7 @@ _EndPoint_ `GET /:userId`
 
 ## Create week
 
-_EndPoint_ `POST /:userId`
+**EndPoint** `POST /:userId`
 
 Description: Week number is automaticly given by the api.
 
@@ -49,7 +49,7 @@ Description: Week number is automaticly given by the api.
 
 ## Update weeks Admin To verify
 
-_EndPoint_ `PUT /:userId`
+**EndPoint** `PUT /:userId`
 
 **Path Parameters:**
 
@@ -74,7 +74,7 @@ _EndPoint_ `PUT /:userId`
 
 ## Update weeks Sents all work done that week
 
-_EndPoint_ `PUT /:userId/sent`
+**EndPoint** `PUT /:userId/sent`
 
 **Path Parameters:**
 
@@ -95,4 +95,26 @@ _EndPoint_ `PUT /:userId/sent`
 }
 ```
 
-## Delete weeks
+## Delete week
+
+Description need handling to also remove works under
+
+**EndPoint** `DELETE /:userId`
+
+**Path Parameters:**
+
+- `userId`: The unique identifier of the user (UUID) - Making sure that its user or adming removing
+
+**Responses:**
+
+- 400 Bad Request
+- 404 Not Found
+- 200 OK
+
+**Body:**
+
+```typescript
+{
+  weekId: string //unique identifier
+}
+```
