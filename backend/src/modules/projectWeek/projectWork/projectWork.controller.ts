@@ -49,7 +49,7 @@ const verifySentProjectWork = async (req: Request, res: Response) => {
   console.log(data)
   res.status(200).json(data).sendStatus(StatusCodes.OK)
 }
-
+//Get one single work done
 const getProjectWork = async (req: Request, res: Response) => {
   const body = req.body as z.infer<
     typeof ProjectWorkValidator.projectworkgetById
@@ -66,7 +66,7 @@ const getProjectWork = async (req: Request, res: Response) => {
     "Hours done: ": hours,
   })
 }
-
+//Get all work done in week
 const getWeeksProjectWork = async (req: Request, res: Response) => {
   const userId = await FetchUser(req, res)
   const body = req.body as z.infer<
@@ -83,7 +83,7 @@ const getWeeksProjectWork = async (req: Request, res: Response) => {
   console.log(map, total)
   res.json({ getWeek, "Hours: ": map, "Total: ": total })
 }
-
+//Get all work done for course
 const ProjectHoursFromFullCourse = async (req: Request, res: Response) => {
   const userId = await FetchUser(req, res)
   const body = req.body as z.infer<
@@ -100,7 +100,7 @@ const ProjectHoursFromFullCourse = async (req: Request, res: Response) => {
   console.log(map, total)
   res.json({ getWeeks, "Hours: ": map, "Total: ": total })
 }
-
+//Remove work done
 const ProjectWorkRemove = async (req: Request, res: Response) => {
   const body = req.body as z.infer<
     typeof ProjectWorkValidator.projectworkgetById

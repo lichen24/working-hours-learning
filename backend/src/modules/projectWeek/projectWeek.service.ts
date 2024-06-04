@@ -77,8 +77,8 @@ const getCurrentWeek = async (userId: string) => {
   }
   return weekUser
 }
-
-const getCourseAllHours = async (
+//Gets all work done but not hours calculated
+const getCourseAllWork = async (
   userId: string,
   data: z.infer<typeof projectWeekValidator.getFullCourse>["body"]
 ) => {
@@ -126,7 +126,7 @@ const projectWeekService = {
   getUser,
   getCurrentWeek,
   getCourse,
-  getCourseAllHours,
+  getCourseAllWork,
   deleteWeek,
 }
 

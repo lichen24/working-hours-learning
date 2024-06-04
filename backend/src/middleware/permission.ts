@@ -5,7 +5,7 @@ import { RequestError } from "../utils/errors"
 import { permissionMap } from "../utils/permission"
 
 /*
-Make proper handling of roles so they scale upwards meaning that admin can acces some files but some not admin
+Handles user permissions for list on which account have access to what check /utils/permissons
 */
 
 const hasPrivilege = (privilege: Privilege) => {

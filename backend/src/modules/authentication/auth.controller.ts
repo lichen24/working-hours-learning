@@ -23,6 +23,7 @@ const loginRoute = async (req: Request, res: Response) => {
     .sendStatus(StatusCodes.OK)
 }
 
+//What does heartbeatroute mean maybe add it here also?
 const heartbeatRoute = async (req: Request, res: Response) => {
   const user = await userService.getSimple({ id: req.user!.userId })
   res.status(StatusCodes.OK).send(user)
