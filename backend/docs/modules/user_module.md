@@ -13,7 +13,7 @@
 **Query Parameters:**
 
 - `type (optional)`: "FULL" or "SIMPLE", defaults to "FULL"
-  - `SIMPLE`: Gives basic information, like names, email, priviledge
+  - `SIMPLE`: Gives basic information, like names, email, privilege
   - `FULL`: Gives full profile information, from competence tracks to courses.
 
 **Response:**
