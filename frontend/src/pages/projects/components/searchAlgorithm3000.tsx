@@ -24,18 +24,19 @@ export const searchAlgorithm3000 = (
     projectsToShow = projectsToShow.filter((project) =>
       project.projectName.toLowerCase().includes(nameSearchValue.toLowerCase())
     )
-    // If no project names is found, search by participants names
+    // If no project names is found, search by projectMembers names
     if (projectsToShow.length === 0) {
       projectsToShow = projects.filter((project) =>
-        project.participants
-          ? project.participants.some((participant) =>
-              participant.name
+        project.projectMembers
+          ? project.projectMembers.some((member) => {
+              const name = member.firstName + " " + member.lastName
+              return name
                 .toLowerCase()
                 .startsWith(nameSearchValue.toLowerCase())
-            )
+            })
           : false
       )
-      // Highlight the name of the participant
+      // Highlight the name of the member
       if (nameSearchValue.length > 2) {
         setMemberName(nameSearchValue)
       }
@@ -65,7 +66,7 @@ export const searchAlgorithm3000 = (
 
       if (languages.includes(value)) {
         projectsToShow = projectsToShow.filter((project) =>
-          project.languages.includes(value)
+          project.languages?.includes(value)
         )
       }
 

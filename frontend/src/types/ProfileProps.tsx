@@ -1,20 +1,20 @@
 export interface OpenApplicationsProps {
-  projectId: string
+  id: string // Project id
+  applicationId: string // TODO
   projectName: string
   role: string
   appliedDate: string
-  applicationId: string
 }
 
 export interface CurrentProjectsProps {
-  projectId: string
+  id: string
   projectName: string
   role: string
   startDate: string
 }
 
 export interface ProjectHistoryProps {
-  projectId: string
+  id: string
   projectName: string
   role: string
   startDate: string
@@ -23,14 +23,15 @@ export interface ProjectHistoryProps {
 
 export interface ProfileProps {
   id: string
-  name: string
+  firstName: string
+  lastName: string
   email: string
-  discord?: string // Optional to add discord
+  discord?: string
   class: string // TODO: Better name than class
   graduated: boolean
   available: boolean
   visiableInStaffPage: boolean
-  aboutMe: string
+  aboutMe?: string
   interestedRoles: string[]
   notInterestedRoles: string[]
   skills: string[]

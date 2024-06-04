@@ -112,7 +112,8 @@ export const Information = ({ profile }: { profile: ProfileProps }) => {
       <Heading size={"md"}>Information</Heading>
       {/* Text Inputs */}
       <Flex wrap={"wrap"}>
-        <InputElement text={"Name"} value={profile.name} />
+        <InputElement text={"First Name"} value={profile.firstName} />
+        <InputElement text={"Last Name"} value={profile.lastName} />
         <InputElement text={"Email"} value={profile.email} type={"email"} />
         <InputElement text={"Class Name"} value={profile.class} />
       </Flex>

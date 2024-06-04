@@ -8,35 +8,40 @@ export const projectsData = [
     positions: "Open positions",
     projectType: "Internal",
     languages: ["English"],
-    productOwner: "Matti Meikäläinen", // New field
-    participants: [
+    isUnderNDA: false,
+    productOwner: { id: "1", firstName: "Matti", lastName: "Meikäläinen" },
+    projectMembers: [
       {
         id: "1",
-        name: "Tauno Ykkönen",
+        firstName: "Tauno",
+        lastName: "Ykkönen",
         role: "Project Manager",
         status: "Active",
-        assesed: "linkToAssesment1",
+        assesed: false,
       },
       {
         id: "2",
-        name: "Liisa Kakkonen",
+        firstName: "Liisa",
+        lastName: "Kakkonen",
         role: "Frontend Developer",
         status: "Active",
-        assesed: "linkToAssesment2", // New field
+        assesed: false,
       },
       {
         id: "3",
-        name: "Liisa Kolmonen",
+        firstName: "Liisa",
+        lastName: "Kolmonen",
         role: "Backend Developer",
         status: "Active",
-        assesed: "yes", // New field
+        assesed: true,
       },
       {
         id: "4",
-        name: "Maija Nelonen",
+        firstName: "Maija",
+        lastName: "Nelonen",
         role: "UX Designer",
         status: "Former",
-        assesed: "yes", // New field
+        assesed: true,
       },
     ],
     technologies: [
@@ -48,27 +53,25 @@ export const projectsData = [
       "MySQL",
       "Prisma",
     ],
-    // New field
-    dates: {
-      startDate: "2021-01-01",
-      endDate: "2021-12-31",
-      deadline: "2021-12-31",
-    },
+    startDate: "2021-01-01",
+    endDate: "2021-12-31",
+    deadline: "2021-12-31",
+    projectPhase: 2,
     openPositions: [
       {
         position: "Frontend Developer",
-        amount: 3, // New field
-        skills: ["React", "TypeScript", "Teamwork"], // New field
+        amount: 3,
+        skills: ["React", "TypeScript", "Teamwork"],
       },
       {
         position: "Backend Developer",
-        amount: 2, // New field
-        skills: ["Node.js", "SQL", "Teamwork"], // New field
+        amount: 2,
+        skills: ["Node.js", "SQL", "Teamwork"],
       },
       {
         position: "Designer",
-        amount: 1, // New field
-        skills: ["Figma", "UX/UI Design", "Teamwork"], // New field
+        amount: 1,
+        skills: ["Figma", "UX/UI Design", "Teamwork"],
       },
     ],
   },

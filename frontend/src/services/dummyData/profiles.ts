@@ -1,7 +1,8 @@
 export const profileData = [
   {
     id: "1",
-    name: "Tauno Ykkönen",
+    firstName: "Tauno",
+    lastName: "Ykkönen",
     active: true,
     email: "tauno.ykkonen@edu.turkuamk.fi",
     discord: "",
@@ -17,22 +18,22 @@ export const profileData = [
     skillsToLearn: ["TypeScript", "Vue", "Angular"],
     openApplications: [
       {
-        projectId: "2",
+        id: "2",
         projectName: "Project Gate 3.0",
         role: "Frontend Developer",
         appliedDate: "2021-01-01",
-        applicationId: "no id",
+        applicationId: "",
       },
     ],
     currentProjects: [
       {
-        projectId: "1",
+        id: "1",
         projectName: "Project Gate 2.0",
         role: "Developer",
         startDate: "2021-01-01",
       },
       {
-        projectId: "2",
+        id: "2",
         projectName: "Project 3.0",
         role: "Project Manager",
         startDate: "2021-01-01",
@@ -40,15 +41,15 @@ export const profileData = [
     ],
     projectHistory: [
       {
+        id: "3",
         projectName: "Project Gate 1.0",
-        projectId: "3",
         role: "Developer",
         startDate: "2021-01-01",
         endDate: "2021-06-01",
       },
       {
+        id: "1",
         projectName: "Project Gate 2.0",
-        projectId: "1",
         role: "Project Manager",
         startDate: "2021-01-01",
         endDate: "2021-06-01",

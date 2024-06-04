@@ -39,7 +39,7 @@ export const CurrentProjects = ({
             {currentProjects.map((project) => (
               <Tr key={project.projectName} bg={"white"} border={border}>
                 <Td _hover={{ color: "firma.main" }}>
-                  <Link to={`/projects/${project.projectId}`}>
+                  <Link to={`/projects/${project.id}`}>
                     {project.projectName}
                   </Link>
                 </Td>

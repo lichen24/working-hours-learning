@@ -18,6 +18,9 @@ import { Route } from "../../routes/profile.$profileId/edit"
 
 export default function Profile() {
   const profile = Route.useLoaderData()
+
+  const name = profile.firstName + " " + profile.lastName
+
   const [profileData, setProfileData] = useState(profile)
 
   useEffect(() => {
@@ -27,8 +30,11 @@ export default function Profile() {
   const handleSubmit = () => {
     // Handle form submission
     // Id name is the same as the text on the page
-    profileData.name = (
-      document.getElementById("Name") as HTMLInputElement
+    profileData.firstName = (
+      document.getElementById("First Name") as HTMLInputElement
+    ).value
+    profileData.lastName = (
+      document.getElementById("Last Name") as HTMLInputElement
     ).value
     profileData.email = (
       document.getElementById("Email") as HTMLInputElement
@@ -77,7 +83,7 @@ export default function Profile() {
         position="relative"
       >
         <Flex minH={"150px"} maxH={"250px"} position={"relative"}>
-          <Image src={defaultProfileBg} alt={profile.name} />
+          <Image src={defaultProfileBg} alt={name} />
           <IconButton
             aria-label="Change profile background"
             icon={<EditIcon />}
@@ -98,7 +104,7 @@ export default function Profile() {
           <Flex flexShrink={0} position={"relative"}>
             <Image
               src={profileAvatar}
-              alt={profile.name}
+              alt={name}
               h={{ sm: "100px", md: "150px" }}
             />
             <IconButton
@@ -121,7 +127,7 @@ export default function Profile() {
                 boxShadow={"0px 0px 4px 4px rgba(0,0,0,0.5)"}
                 size={"lg"}
               >
-                {profile.name}
+                {name}
               </Heading>
             </Flex>
           </Flex>
