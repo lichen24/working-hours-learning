@@ -61,7 +61,7 @@ const getall = async (weekId: string) => {
     where: { weekId: weekId },
   })
 }
-
+//Gets users week
 const getUsersWeek = async (
   userId: string,
   input: z.infer<typeof ProjectWorkValidator.projectWorkWeekGet>["body"]
@@ -75,7 +75,7 @@ const getUsersWeek = async (
     return week
   }
 }
-
+//Gets users course
 const getCourse = async (unique: Prisma.CourseWhereUniqueInput) => {
   const course = await client.course.findUnique({
     where: unique,
@@ -85,7 +85,7 @@ const getCourse = async (unique: Prisma.CourseWhereUniqueInput) => {
   }
   return course
 }
-
+//Gets users project
 const getProject = async (unique: Prisma.ProjectWhereUniqueInput) => {
   const project = await client.project.findUnique({
     where: unique,
@@ -95,7 +95,7 @@ const getProject = async (unique: Prisma.ProjectWhereUniqueInput) => {
   }
   return project
 }
-
+//Gets users week used for checking if exists the projectWeek could most likely be merged with getUsersWeek
 const getWeek = async (unique: Prisma.ProjectWeekWhereUniqueInput) => {
   const project = await client.projectWeek.findUnique({
     where: unique,
@@ -105,7 +105,7 @@ const getWeek = async (unique: Prisma.ProjectWeekWhereUniqueInput) => {
   }
   return project
 }
-
+//Get all hours done for course
 const getCourseAllHours = async (
   userId: string,
   data: z.infer<typeof ProjectWorkValidator.getFullCourse>["body"]
@@ -125,7 +125,7 @@ const getCourseAllHours = async (
     return course
   }
 }
-
+//Delete work done for project
 const deleteProjectWork = async (
   unique: Prisma.ProjectWorkWhereUniqueInput
 ) => {

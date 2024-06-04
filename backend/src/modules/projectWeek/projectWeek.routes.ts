@@ -53,3 +53,12 @@ projectWeekRouter.put(
     projectWeekController.SentWeek(res, req)
   }
 )
+
+projectWeekRouter.delete(
+  "/projectWeek/:id",
+  authMiddleware.verifyOrThrow,
+  validator(projectWeekValidator.deleteProjectWeek),
+  (res, req) => {
+    projectWeekController.deleteWeek(res, req)
+  }
+)

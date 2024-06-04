@@ -44,7 +44,7 @@ const updateExistingProjectWeek = async (req: Request, res: Response) => {
   await projectWeekService.update(body)
   res.status(200).send("Week status updated (´･ω･`)?")
 }
-
+//Sents week for review
 const SentWeek = async (req: Request, res: Response) => {
   const projectWeekBody = req.body as z.infer<
     typeof projectWeekValidator.sentProjectWeek
