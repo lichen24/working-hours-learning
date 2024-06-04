@@ -1,10 +1,6 @@
 import express from "express"
 import validator from "../../../middleware/validator"
-import {
-  ProjectWorkValidator,
-  createProjectWork,
-  updateProjectWork,
-} from "./projectWork.validator"
+import { ProjectWorkValidator } from "./projectWork.validator"
 import { projectWorkController } from "./projectWork.controller"
 import { authMiddleware } from "../../../middleware/auth"
 
@@ -13,7 +9,7 @@ export const projectWorkRouter = express.Router()
 projectWorkRouter.post(
   "/projectWork/:id",
   authMiddleware.verifyOrThrow,
-  validator(createProjectWork),
+  validator(ProjectWorkValidator.createProjectWork),
   (res, req) => {
     projectWorkController.createNewProjectWork(res, req)
   }
@@ -21,7 +17,7 @@ projectWorkRouter.post(
 
 projectWorkRouter.put(
   "/projectWork/:id",
-  validator(updateProjectWork),
+  validator(ProjectWorkValidator.updateProjectWork),
   (res, req) => {
     projectWorkController.sentExistingProjectWork(res, req)
   }

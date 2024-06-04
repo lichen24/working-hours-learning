@@ -4,7 +4,6 @@ import projectWorkService from "./projectWork.service"
 import { ProjectWorkValidator } from "./projectWork.validator"
 import { RequestError } from "../../../utils/errors"
 import { StatusCodes } from "http-status-codes"
-import { getWeekUser } from "../projectWeek.validator"
 import { FetchUser } from "../projectWeek.controller"
 
 //Creates new projectWork entry

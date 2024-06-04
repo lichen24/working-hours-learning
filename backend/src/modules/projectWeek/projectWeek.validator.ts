@@ -9,7 +9,7 @@ const sent = z.boolean()
 const accepted = z.boolean()
 
 // @param createProjectWeek is oviusly create the db entry needs user, course and project to exist
-export const createProjectWeek = z.object({
+const createProjectWeek = z.object({
   body: z.object({
     isIntern,
     courseId,
@@ -19,14 +19,14 @@ export const createProjectWeek = z.object({
   }),
 })
 
-export const deleteProjectWeek = z.object({
+const deleteProjectWeek = z.object({
   body: z.object({
     weekId,
   }),
 })
 
 // @param updateProjectWeek is planned to be only used by admind to verify week and cancel sent for example
-export const updateProjectWeek = z.object({
+const updateProjectWeek = z.object({
   body: z.object({
     sent,
     adminsComment,
@@ -39,7 +39,7 @@ export const updateProjectWeek = z.object({
 })
 
 // sent sends the current week and all projectwork under it
-export const sentProjectWeek = z.object({
+const sentProjectWeek = z.object({
   body: z.object({
     sent,
     weekId,
@@ -49,13 +49,13 @@ export const sentProjectWeek = z.object({
   }),
 })
 
-export const getWeekUser = z.object({
+const getWeekUser = z.object({
   params: z.object({
     userId: z.string().uuid().optional(),
   }),
 })
 
-export const getFullCourse = z.object({
+const getFullCourse = z.object({
   params: z.object({
     userId: z.string().uuid().optional(),
   }),

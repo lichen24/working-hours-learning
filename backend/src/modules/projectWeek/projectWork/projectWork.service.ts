@@ -1,8 +1,5 @@
 import client from "../../../db/prisma"
-import {
-  ProjectWorkValidator,
-  createProjectWork,
-} from "./projectWork.validator"
+import { ProjectWorkValidator } from "./projectWork.validator"
 import { z } from "zod"
 import { Prisma } from "@prisma/client"
 import { RequestError } from "../../../utils/errors"
@@ -10,7 +7,7 @@ import { StatusCodes } from "http-status-codes"
 
 //Service for creating projectwork
 const create = async (
-  input: z.infer<typeof createProjectWork>["body"],
+  input: z.infer<typeof ProjectWorkValidator.createProjectWork>["body"],
   id: string
 ) => {
   const week = await client.projectWork.create({
@@ -128,6 +125,8 @@ const getCourseAllHours = async (
     return course
   }
 }
+
+const deleteProjectWork = async () => {}
 
 const projectWorkService = {
   create,
