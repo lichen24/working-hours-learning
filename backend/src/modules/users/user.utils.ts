@@ -1,0 +1,152 @@
+import { Prisma } from "@prisma/client"
+import env from "../../utils/env"
+
+type PrismaUserPayload = Prisma.UserGetPayload<{
+  select: typeof userSelectInput
+}>
+
+type PrismaUserSimplePayload = Prisma.UserGetPayload<{
+  select: typeof userSimpleSelectInput
+}>
+
+const userSelectInput = Prisma.validator<Prisma.UserSelect>()({
+  id: true,
+  firstName: true,
+  lastName: true,
+  bio: true,
+  email: true,
+  privilege: true,
+  lastLogin: true,
+  roles: {
+    select: {
+      role: {
+        select: {
+          name: true,
+        },
+      },
+      isInterested: true,
+    },
+  },
+  skills: {
+    select: {
+      skill: {
+        select: {
+          name: true,
+        },
+      },
+      isDesired: true,
+    },
+  },
+  studentProfile: {
+    select: {
+      hasGraduated: true,
+      enrollmentYear: true,
+      studyTrack: {
+        select: {
+          name: true,
+        },
+      },
+      competenceTrack: {
+        select: {
+          name: true,
+        },
+      },
+    },
+  },
+})
+
+const userSimpleSelectInput = Prisma.validator<Prisma.UserSelect>()({
+  id: true,
+  firstName: true,
+  lastName: true,
+  email: true,
+  privilege: true,
+  lastLogin: true,
+  studentProfile: {
+    select: {
+      hasGraduated: true,
+      enrollmentYear: true,
+      studyTrack: {
+        select: {
+          name: true,
+        },
+      },
+      competenceTrack: {
+        select: {
+          name: true,
+        },
+      },
+    },
+  },
+})
+
+const userResponseMap = (user: PrismaUserPayload) => {
+  return {
+    // Basic information
+    id: user.id,
+    firstName: user.firstName,
+    lastName: user.lastName,
+    email: user.email,
+
+    // Profile
+    bio: user.bio,
+    profileImage: `${env.BACKEND_HOST}/api/v1/user/logo/${user.id}`,
+
+    // Misc
+    privilege: user.privilege,
+    lastLogin: user.lastLogin,
+
+    // Roles
+    roles: user.roles.map((role) => ({
+      name: role.role.name,
+      isInterested: role.isInterested,
+    })),
+
+    // Skills
+    skills: user.skills.map((skill) => ({
+      name: skill.skill.name,
+      isDesired: skill.isDesired,
+    })),
+
+    // Student profile | user.studentProfile && {} is used to prevent null errors
+    studentProfile: user.studentProfile && {
+      hasGraduated: user.studentProfile.hasGraduated,
+      enrollmentYear: user.studentProfile.enrollmentYear,
+      studyTrack: user.studentProfile.studyTrack.name,
+      competenceTrack: user.studentProfile.competenceTrack.name,
+    },
+  }
+}
+
+const userSimpleResponseMap = (user: PrismaUserSimplePayload) => {
+  return {
+    // Basic information
+    id: user.id,
+    firstName: user.firstName,
+    lastName: user.lastName,
+    email: user.email,
+
+    // Profile
+    profileImage: `${env.BACKEND_HOST}/api/v1/user/logo/${user.id}`,
+
+    // Misc
+    privilege: user.privilege,
+    lastLogin: user.lastLogin,
+
+    // Student profile | user.studentProfile && {} is used to prevent null errors
+    studentProfile: user.studentProfile && {
+      hasGraduated: user.studentProfile.hasGraduated,
+      enrollmentYear: user.studentProfile.enrollmentYear,
+      studyTrack: user.studentProfile.studyTrack.name,
+      competenceTrack: user.studentProfile.competenceTrack.name,
+    },
+  }
+}
+
+export const userUtils = {
+  userSelectInput,
+  userSimpleSelectInput,
+
+  userResponseMap,
+  userSimpleResponseMap,
+}
