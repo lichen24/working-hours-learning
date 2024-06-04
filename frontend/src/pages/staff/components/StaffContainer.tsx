@@ -18,7 +18,7 @@ export const StaffContainer = (
     useEffect(() => {
         const handleResize = () => {
         const width = window.innerWidth; 
-        let newFontSize = 14
+        let newFontSize = 16
         if (width < 768){
             newFontSize = 9
         } else {
@@ -38,7 +38,7 @@ export const StaffContainer = (
         <Flex 
         mt="20px"
         mb="20px"
-        w="85%"
+        w={{ sm: "90%", md: "85%" }}
         position="relative"
         direction="column"
         top = '-7em'
