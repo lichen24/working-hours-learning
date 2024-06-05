@@ -139,6 +139,17 @@ const deleteProjectWork = async (
   }
 }
 
+const getRole = async (unique: Prisma.RoleWhereUniqueInput) => {
+  const Role = await client.role.findUnique({
+    where: unique,
+  })
+  if (!Role) {
+    throw new RequestError(StatusCodes.NOT_FOUND, "NonExistant")
+  } else {
+    return Role
+  }
+}
+
 const projectWorkService = {
   create,
   get,
@@ -151,6 +162,7 @@ const projectWorkService = {
   getWeek,
   getCourseAllHours,
   deleteProjectWork,
+  getRole,
 }
 
 export default projectWorkService
