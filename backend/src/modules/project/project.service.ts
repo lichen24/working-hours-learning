@@ -1,11 +1,11 @@
 import { $Enums, Prisma } from "@prisma/client"
 import { StatusCodes } from "http-status-codes"
-import languages from "../../db/languages.json"
+import { languageMap } from "../../db/languages"
 import client from "../../db/prisma"
 import { RequestError } from "../../utils/errors"
 import { projectUtils } from "./project.utils"
 
-export type LangCode = keyof typeof languages
+export type LangCode = typeof languageMap
 
 // Create a new project
 const createProject = async (data: Prisma.ProjectCreateInput) => {
