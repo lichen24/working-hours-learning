@@ -79,7 +79,7 @@ export default function Staff(){
           lineHeight={"24px"}
           fontWeight={"500"}
         >
-          Lorem Ipsum has been the industry's standard dummy text
+          Here are all the wonderful staff in our organization
         </Text>
       </Flex>
       <StaffContainer staff={staffShowing} />
