@@ -7,9 +7,9 @@ model Project {
     isUnderNDA  Boolean
 
     // Dates and phases
-    startDate    DateTime       @db.Date
-    endDate      DateTime?      @db.Date
-    projectPhase ProjectPhase[]
+    startDate     DateTime       @db.Date
+    endDate       DateTime?      @db.Date
+    projectPhases ProjectPhase[]
 
     skillsInProject SkillOnProject[]
 
