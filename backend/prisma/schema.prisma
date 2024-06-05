@@ -18,6 +18,9 @@ model User {
     isEmailConfirmed       Boolean @default(false)
     emailConfirmationToken String?
 
+    discordUsername String?
+    linkedInLink    String?
+
     privilege      Privilege       @default(STUDENT)
     lastLogin      DateTime        @default(now())
     studentProfile StudentProfile? @relation()

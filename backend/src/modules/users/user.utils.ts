@@ -17,6 +17,8 @@ const userSelectInput = Prisma.validator<Prisma.UserSelect>()({
   email: true,
   privilege: true,
   lastLogin: true,
+  discordUsername: true,
+  linkedInLink: true,
   roles: {
     select: {
       role: {
@@ -87,6 +89,10 @@ const userResponseMap = (user: PrismaUserPayload) => {
     firstName: user.firstName,
     lastName: user.lastName,
     email: user.email,
+
+    // Socials
+    discord: user.discordUsername,
+    linkedIn: user.linkedInLink,
 
     // Profile
     bio: user.bio,
