@@ -24,7 +24,7 @@
 **SIMPLE:**
 
 ```typescript
-{
+interface SimpleProfile {
     id: string,
     firstName: string,
     lastName: string,
@@ -38,46 +38,61 @@
 **FULL:**
 
 ```typescript
-{
-    firstName: string,
-    lastName: string,
-    bio: string,
-    email: string,
-    privilege: Privilege,
-    lastLogin: Date,
-    roles: [ // RolesOnUser
-        {
-            role: { // The actual role
-                name: string,
-            },
-            isInterested: boolean, // Whether the user is interested in the role
-        }
-    ],
-    skills: { // SkillsOnUser
-        skill: { // The actual skill
-            name: string
-        },
-        isDesired: boolean, // Whether the user is interested in the skill
-    },
-    studentProfile: {
-        hasGraduated: boolean,
-        enrollmentYear: number,
-        studyTrack: {
-            name: string
-        },
-        competenceTrack: {
-            name: string
-        }
-    },
+interface FullProfile {
+    // Basic information
+    id: string
+    firstName: string
+    lastName: string
+    email: string
+
+    // Profile
+    bio: string | null
+    profileImage: string
+
+    // Misc
+    privilege: Privilege
+    lastLogin: string // ISO date string
+
+    // Roles and skills
+    roles: RolesOnUser[]
+    skills: SkillsOnUser[]
+
+    // Student profile
+    studentProfile: StudentProfile | null
+}
+
+interface StudentProfile {
+    hasGraduated: boolean
+    enrollmentYear: number
+    studyTrack: string
+    competenceTrack: string
+}
+
+
+interface RoleOnUser {
+    id: string
+    name: string
+    isInterested: boolean
+}
+
+interface SkillsOnUser {
+    id: string
+    name: string
+    isInterestedInLearningSkills: boolean
+}
+
+enum Privilege {
+  ADMIN = "ADMIN",
+  STUDENT = "STUDENT",
+  SOME = "SOME",
+  QA = "QA",
+  PM = "PM",
+  SUPER_ADMIN = "SUPER_ADMIN",
 }
 ```
 
 ```typescript
-enum Privilege {
-    ADMIN
-    STUDENT
-    STAFF
-}
+
 ```
 
 ## Create user
