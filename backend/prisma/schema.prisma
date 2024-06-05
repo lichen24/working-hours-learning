@@ -78,8 +78,10 @@ enum Privilege {
 }
 
 model Skill {
-    id           String                  @id @default(uuid())
-    name         String                  @db.VarChar(50)
+    id            String          @id @default(uuid())
+    name          String          @db.VarChar(50)
+    rolesOnSkills RolesOnSkills[]
+
     applications ApplicationsOnProject[]
     users        SkillsOnUser[]
     projects     SkillOnProject[]
@@ -96,8 +98,19 @@ model Role {
     applications           ApplicationsOnProject[]
     openPositionsOnProject OpenPositionsOnProject[]
     projectWork            ProjectWork[]
+    rolesOnSkills          RolesOnSkills[]
 
     @@map("roles")
+}
+
+model RolesOnSkills {
+    skillId String
+    skill   Skill  @relation(fields: [skillId], references: [id])
+    roleId  String
+    role    Role   @relation(fields: [roleId], references: [id])
+
+    @@id([skillId, roleId])
+    @@map("skills_roles")
 }
 
 model SkillsOnUser {
