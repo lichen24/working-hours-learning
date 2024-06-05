@@ -10,15 +10,23 @@ type PrismaUserSimplePayload = Prisma.UserGetPayload<{
 }>
 
 const userSelectInput = Prisma.validator<Prisma.UserSelect>()({
+  // Basic info
   id: true,
   firstName: true,
   lastName: true,
-  bio: true,
   email: true,
-  privilege: true,
-  lastLogin: true,
+
+  // Socials
   discordUsername: true,
   linkedInLink: true,
+
+  // Misc
+  isAvailable: true,
+  bio: true,
+  privilege: true,
+  lastLogin: true,
+
+  // Roles
   roles: {
     select: {
       role: {
@@ -29,6 +37,8 @@ const userSelectInput = Prisma.validator<Prisma.UserSelect>()({
       isInterested: true,
     },
   },
+
+  // Skills
   skills: {
     select: {
       skill: {
@@ -36,9 +46,11 @@ const userSelectInput = Prisma.validator<Prisma.UserSelect>()({
           name: true,
         },
       },
-      isDesired: true,
+      wantToLearn: true,
     },
   },
+
+  // Student profile
   studentProfile: {
     select: {
       hasGraduated: true,
@@ -82,7 +94,7 @@ const userSimpleSelectInput = Prisma.validator<Prisma.UserSelect>()({
   },
 })
 
-const userResponseMap = (user: PrismaUserPayload) => {
+const userResponseMap = (user: PrismaUserPayload, isIntern: boolean) => {
   return {
     // Basic information
     id: user.id,
@@ -95,8 +107,10 @@ const userResponseMap = (user: PrismaUserPayload) => {
     linkedIn: user.linkedInLink,
 
     // Profile
+    isIntern,
     bio: user.bio,
-    profileImage: `${env.BACKEND_HOST}/api/v1/user/picture/${user.id}`,
+    profileImage: `${env.BACKEND_HOST}/api/v1/user/image/${user.id}`,
+    isAvailable: user.isAvailable,
 
     // Misc
     privilege: user.privilege,
@@ -111,7 +125,7 @@ const userResponseMap = (user: PrismaUserPayload) => {
     // Skills
     skills: user.skills.map((skill) => ({
       name: skill.skill.name,
-      isDesired: skill.isDesired,
+      wantToLearn: skill.wantToLearn,
     })),
 
     // Student profile | user.studentProfile && {} is used to prevent null errors
@@ -133,7 +147,7 @@ const userSimpleResponseMap = (user: PrismaUserSimplePayload) => {
     email: user.email,
 
     // Profile
-    profileImage: `${env.BACKEND_HOST}/api/v1/user/picture/${user.id}`,
+    profileImage: `${env.BACKEND_HOST}/api/v1/user/image/${user.id}`,
 
     // Misc
     privilege: user.privilege,

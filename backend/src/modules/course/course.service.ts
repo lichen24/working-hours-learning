@@ -20,12 +20,23 @@ const addCourse = async (data: Prisma.CourseCreateInput) => {
     data: {
       name: data.name,
       isActive: data.isActive,
+      isInternship: data.isInternship,
     },
+  })
+}
+
+const getCoursesByUserId = async (userId: string) => {
+  return await client.coursesOnStudent.findMany({
+    where: {
+      studentId: userId,
+    },
+    include: { course: true, student: true },
   })
 }
 
 export const courseService = {
   getAll,
   getById,
+  getCoursesByUserId,
   addCourse,
 }
