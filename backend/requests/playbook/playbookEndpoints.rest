@@ -1,5 +1,5 @@
 ### Create New Playbook
-POST http://localhost:3001/api/v1/playbooks
+POST http://localhost:3001/api/v1/playbook
 Content-Type: application/json
 
 {
@@ -7,19 +7,19 @@ Content-Type: application/json
 }
 
 ### List All Playbooks
-GET http://localhost:3001/api/v1/playbooks
+GET http://localhost:3001/api/v1/playbook
 
 ### List a Playbook by ID
-GET http://localhost:3001/api/v1/playbooks/123e4567-e89b-12d3-a456-426614174000
+GET http://localhost:3001/api/v1/playbook/123e4567-e89b-12d3-a456-426614174000
 
 ### Delete a Playbook by ID
-DELETE http://localhost:3001/api/v1/playbooks/delete/123e4567-e89b-12d3-a456-426614174000
+DELETE http://localhost:3001/api/v1/playbook/delete/123e4567-e89b-12d3-a456-426614174000
 
 ### List Playbooks by Student ID
-GET http://localhost:3001/api/v1/playbooks/student/{studentId}
+GET http://localhost:3001/api/v1/playbook/student/{studentId}
 
 ### List Playbooks by Course ID
-GET http://localhost:3001/api/v1/playbooks/course/{courseId}
+GET http://localhost:3001/api/v1/playbook/course/{courseId}
 
 /* These endpoints facilitate the management of playbooks within the system. 
 
