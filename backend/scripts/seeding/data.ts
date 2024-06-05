@@ -1,6 +1,7 @@
 import { faker } from "@faker-js/faker"
 import {
   Course,
+  Prisma,
   Privilege,
   Project,
   ProjectStatus,
@@ -8,7 +9,6 @@ import {
   User,
 } from "@prisma/client"
 import bcrypt from "bcrypt"
-import { randomInt } from "crypto"
 import { v4 as uuid } from "uuid"
 import languages from "../../src/db/languages.json"
 
@@ -19,6 +19,7 @@ const PASSWORD = bcrypt.hashSync("password", 10)
 export type CreateUserSeed = User
 export type CreateProjectSeed = Project & {
   languages: { id: string; code: LangCode }[]
+  projectPhases: Prisma.ProjectPhaseCreateWithoutProjectInput[]
 }
 export type CreateCourseSeed = Course
 
@@ -34,6 +35,9 @@ export const hardcodedSampleUsers: CreateUserSeed[] = [
     privilege: Privilege.STUDENT,
     lastLogin: new Date(),
     emailConfirmationToken: null,
+    isAvailable: true,
+    discordUsername: "student#1234",
+    linkedInLink: "https://www.linkedin.com/",
   },
   {
     id: uuid(),
@@ -46,6 +50,9 @@ export const hardcodedSampleUsers: CreateUserSeed[] = [
     privilege: Privilege.PM,
     lastLogin: new Date(),
     emailConfirmationToken: null,
+    isAvailable: true,
+    discordUsername: "pm#1234",
+    linkedInLink: "https://www.linkedin.com/",
   },
   {
     id: uuid(),
@@ -58,6 +65,9 @@ export const hardcodedSampleUsers: CreateUserSeed[] = [
     privilege: Privilege.QA,
     lastLogin: new Date(),
     emailConfirmationToken: null,
+    isAvailable: true,
+    discordUsername: "qa#1234",
+    linkedInLink: "https://www.linkedin.com/",
   },
   {
     id: uuid(),
@@ -70,6 +80,9 @@ export const hardcodedSampleUsers: CreateUserSeed[] = [
     privilege: Privilege.SOME,
     lastLogin: new Date(),
     emailConfirmationToken: null,
+    isAvailable: true,
+    discordUsername: "some#1234",
+    linkedInLink: "https://www.linkedin.com/",
   },
   {
     id: uuid(),
@@ -82,6 +95,9 @@ export const hardcodedSampleUsers: CreateUserSeed[] = [
     privilege: Privilege.ADMIN,
     lastLogin: new Date(),
     emailConfirmationToken: null,
+    isAvailable: true,
+    discordUsername: "admin#1234",
+    linkedInLink: "https://www.linkedin.com/",
   },
   {
     id: uuid(),
@@ -91,9 +107,12 @@ export const hardcodedSampleUsers: CreateUserSeed[] = [
     email: "superadmin@turkuamk.fi",
     isEmailConfirmed: true,
     password: PASSWORD,
-    privilege: Privilege.SUPER_ADMIN,
+    privilege: Privilege.TEACHER,
     lastLogin: new Date(),
     emailConfirmationToken: null,
+    isAvailable: true,
+    discordUsername: "teacher#1234",
+    linkedInLink: "https://www.linkedin.com/",
   },
 ]
 
@@ -106,7 +125,9 @@ export const hardcodedProjects: CreateProjectSeed[] = [
     status: ProjectStatus.UPCOMING,
     startDate: new Date("2023-11-21"),
     endDate: new Date("2024-11-21"),
-    projectPhase: randomInt(0, 3),
+    projectPhases: [
+      { id: uuid(), phase: 1, startDate: new Date("2023-11-21") },
+    ],
     languages: [
       {
         id: uuid(),
@@ -171,6 +192,9 @@ export function generateFakeStudents(amount: number): CreateUserSeed[] {
       privilege: "STUDENT",
       lastLogin: new Date(),
       emailConfirmationToken: null,
+      discordUsername: null,
+      linkedInLink: null,
+      isAvailable: true,
     }
   })
 }
