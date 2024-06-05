@@ -94,6 +94,7 @@ model Role {
     positions              PositionsOnUser[]        @relation("positions")
     applications           ApplicationsOnProject[]
     openPositionsOnProject OpenPositionsOnProject[]
+    projectWorks           ProjectWork[]
 
     @@map("roles")
 }
@@ -365,7 +366,8 @@ model ProjectWork {
     courseId        String
     userId          String
     remoteWork      Boolean
-    role            Roles
+    roles           Role        @relation(fields: [roleId], references: [id])
+    roleId          String
     workDescription String
     startTime       DateTime
     endTime         DateTime
@@ -374,15 +376,6 @@ model ProjectWork {
     adminsComment   String?
 
     @@map("project_works")
-}
-
-enum Roles {
-    DEVELOPER
-    STAFF
-    QA
-    SOME
-    PROJECTMANAGER
-    DESIGNER
 }
 
 enum Semester {

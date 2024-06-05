@@ -1,4 +1,3 @@
-import { Roles } from "@prisma/client"
 import { z } from "zod"
 
 const weekId = z.string()
@@ -10,7 +9,7 @@ const workDescription = z.string()
 const startTime = z.string().datetime()
 const endTime = z.string().datetime()
 const sent = z.boolean().default(false)
-const role = z.nativeEnum(Roles)
+const roleId = z.string()
 const accepted = z.boolean()
 const adminsComment = z.string()
 const id = z.string()
@@ -36,7 +35,7 @@ const createProjectWork = z.object({
     workDescription,
     startTime,
     endTime,
-    role,
+    roleId,
   }),
   params: z.object({
     userId: z.string().uuid().optional(),
@@ -48,7 +47,7 @@ const updateProjectWork = z.object({
     sent,
     startTime,
     endTime,
-    role,
+    roleId,
     workDescription,
     remoteWork,
   }),
