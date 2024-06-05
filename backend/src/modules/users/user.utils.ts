@@ -133,7 +133,7 @@ const userSimpleResponseMap = (user: PrismaUserSimplePayload) => {
     email: user.email,
 
     // Profile
-    profileImage: `${env.BACKEND_HOST}/api/v1/user/logo/${user.id}`,
+    profileImage: `${env.BACKEND_HOST}/api/v1/user/picture/${user.id}`,
 
     // Misc
     privilege: user.privilege,

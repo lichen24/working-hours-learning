@@ -53,7 +53,7 @@ const getUser = async (req: Request, res: Response) => {
   res.json(user)
 }
 
-const getUserPicture = async (
+const getUserProfileImage = async (
   req: Request<{ userId: string }>,
   res: Response
 ) => {
@@ -95,6 +95,6 @@ export const userController = {
   createUser,
   updateUser,
   getUser,
-  getUserPicture,
+  getUserProfileImage,
   confirmUserEmail,
 }
