@@ -42,7 +42,7 @@ const createProject = async (req: Request, res: Response) => {
 
   await projectService.createProject({
     ...projectCreateData,
-    projectPhase: {
+    projectPhases: {
       create: {
         startDate: new Date(),
       },

@@ -46,18 +46,18 @@ const getProjectById = async (unique: Prisma.ProjectWhereUniqueInput) => {
 const startNewPhase = async (projectId: string, startDate: string) => {
   const project = await client.project.findUnique({
     where: { id: projectId },
-    select: { id: true, projectPhase: { orderBy: { phase: "desc" } } },
+    select: { id: true, projectPhases: { orderBy: { phase: "desc" } } },
   })
 
   if (!project) {
     throw new RequestError(StatusCodes.NOT_FOUND, "Project not found")
   }
 
-  const newPhase = project.projectPhase[0].phase + 1
+  const newPhase = project.projectPhases[0].phase + 1
 
   await client.projectPhase.update({
     where: {
-      id: project.projectPhase[0].id,
+      id: project.projectPhases[0].id,
     },
     data: {
       endDate: startDate,

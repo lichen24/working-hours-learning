@@ -29,7 +29,7 @@ const projectSelectInput = Prisma.validator<Prisma.ProjectSelect>()({
   },
   startDate: true,
   endDate: true,
-  projectPhase: true,
+  projectPhases: true,
   openPositionsOnProject: {
     select: {
       count: true,
@@ -73,7 +73,7 @@ const projectResponseMap = (project: PrismaProjectPayload) => {
     // Dates
     startDate: project.startDate,
     endDate: project.endDate,
-    projectPhase: project.projectPhase,
+    projectPhases: project.projectPhases,
   }
 }
 
