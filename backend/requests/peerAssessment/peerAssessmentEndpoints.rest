@@ -38,3 +38,17 @@ Content-Type: application/json
 ### Calculate users' grades average on a course by course ID
 GET http://localhost:3001/api/v1/peer-assessments/course/{id}/grades-average
 Content-Type: application/json
+
+/* These endpoints allow the management of peer assessments within the system.
+
+"Create a new peer assessment" creates a new peer assessment with detailed grading information.
+
+"Get a peer assessment by ID" retrieves a specific peer assessment based on its unique ID.
+
+"Get all peer assessments" fetches a list of all available peer assessments.
+
+"Get peer assessments by assessor ID" and "Get peer assessments by assessed ID"
+ retrieve peer assessments based on the assessor's and assessed user's IDs respectively.
+  
+"Calculate users' grades average on a course by course ID" calculates the
+ average grades of users on a specific course based on peer assessments. */

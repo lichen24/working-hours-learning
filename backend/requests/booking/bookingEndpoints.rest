@@ -27,3 +27,13 @@ Content-Type: application/json
     "startTime": 10,
     "endTime": 12
 }
+
+/* These endpoints facilitate the management of bookings. "Get All Bookings" retrieves all existing bookings, 
+while "Get All Bookings by Reservable ID" allows you to fetch bookings based on a specific reservable ID. 
+
+"Get Bookings by User ID" retrieves bookings associated with a particular user ID, 
+and "Get a Booking by ID" fetches a booking based on its unique ID. 
+
+"Create a Booking" endpoint enables the creation of new bookings for a specific reservable ID, 
+and "Delete a Booking" allows you to remove a booking by its ID. When creating a booking, 
+ensure to provide the necessary information such as the date, start time, and end time. */

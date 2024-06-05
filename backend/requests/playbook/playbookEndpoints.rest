@@ -20,3 +20,16 @@ GET http://localhost:3001/api/v1/playbooks/student/{studentId}
 
 ### List Playbooks by Course ID
 GET http://localhost:3001/api/v1/playbooks/course/{courseId}
+
+/* These endpoints facilitate the management of playbooks within the system. 
+
+"Create New Playbook" allows the creation of a new playbook with an acceptance status. 
+
+"List All Playbooks" retrieves a list of all available playbooks. 
+
+"List a Playbook by ID" fetches a specific playbook based on its unique ID. 
+
+"Delete a Playbook by ID" removes a playbook from the system based on its ID. 
+
+"List Playbooks by Student ID" and "List Playbooks by Course ID" retrieve 
+playbooks associated with a specific student or course ID respectively. */

@@ -23,3 +23,13 @@ Content-Type: application/json
     "isUnderNDA": true,
     "logo": "<base64-encoded-image>"
 }
+
+/* These endpoints serve the management of projects within the system. 
+
+"getProjectById" retrieves a specific project based on its unique ID. 
+
+"getAllProjects" fetches all projects with the status "OPEN". 
+
+"createProject" allows the creation of a new project with various attributes 
+like name, description, scope, manager ID, owner ID, status, start and end dates, 
+supported languages, whether it's under NDA, and a base64-encoded logo image. */

@@ -23,3 +23,11 @@ Content-Type: application/json
     "enrollmentYear": 2023,
     "status": "OPEN"
 }
+
+/* These endpoints allow you to create new applications for projects and retrieve all existing applications.
+
+When creating a new application, make sure to provide the necessary information such as project ID, role ID, 
+skill ID, course ID, priority, and a brief description of why you are interested in the position.
+ 
+The "Get All Applications" endpoint returns a list of applications based on specific criteria like project ID, 
+role ID, applicant ID, course ID, enrollment year, and status. */

@@ -15,6 +15,6 @@ Content-Type: application/json
     "endTime": "2024-05-19T14:33:58.462Z"  // optional; creates current day and time if not given
 }
 
-// Week must be created before creating work
+/* Week must be created before creating work
 
-// Time must be given like : 0000-00-00T00:00:00.000Z
+ Time must be given like : 0000-00-00T00:00:00.000Z */

@@ -9,3 +9,9 @@ Content-Type: application/json
 {
     "name": "Your Study Track Name"
 }
+
+/* These endpoints facilitate the management of study tracks. 
+
+"Get All Study Tracks" retrieves all existing study tracks. 
+
+"Create New Study Track" allows the addition of a new study track with the specified name. */

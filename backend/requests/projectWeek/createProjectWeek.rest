@@ -12,5 +12,4 @@ Content-Type: application/json
     Also to note that you must create user, project, and course for this to work. It will give you an error if they are missing.
     Should check for duplicates through weekId
 
-    Currently, id fields are just placeholders. Change these to match what they are in your database.
-*/
+    Currently, id fields are just placeholders. Change these to match what they are in your database.*/
