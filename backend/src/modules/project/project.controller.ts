@@ -2,7 +2,7 @@ import { Request, Response } from "express"
 import { StatusCodes } from "http-status-codes"
 import { z } from "zod"
 import { RequestError } from "../../utils/errors"
-import { LangCode, projectService } from "./project.service"
+import { projectService } from "./project.service"
 import { projectUtils } from "./project.utils"
 import { projectValidator } from "./project.validator"
 
@@ -38,31 +38,18 @@ const createProject = async (req: Request, res: Response) => {
     typeof projectValidator.createProjectValidator
   >["body"]
 
-  const {
-    name,
-    description,
-    scope,
-    managerId,
-    ownerId,
-    status,
-    startDate,
-    endDate,
-    languages,
-    isUnderNDA,
-  } = body
+  const { languages, ...projectCreateData } = body
 
-  await projectService.createProject(
-    name,
-    description,
-    scope,
-    managerId ?? undefined,
-    ownerId,
-    status,
-    startDate,
-    endDate,
-    languages as LangCode[],
-    isUnderNDA
-  )
+  await projectService.createProject({
+    ...projectCreateData,
+    languages: {
+      createMany: {
+        data: languages.map((langCode) => ({
+          code: langCode,
+        })),
+      },
+    },
+  })
 
   res.sendStatus(StatusCodes.OK)
 }

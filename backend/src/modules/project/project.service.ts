@@ -1,4 +1,4 @@
-import { $Enums, Prisma, ProjectScope } from "@prisma/client"
+import { $Enums, Prisma } from "@prisma/client"
 import languages from "../../db/languages.json"
 import client from "../../db/prisma"
 import { projectUtils } from "./project.utils"
@@ -6,39 +6,9 @@ import { projectUtils } from "./project.utils"
 export type LangCode = keyof typeof languages
 
 // Create a new project
-const createProject = async (
-  name: string,
-  description: string,
-  scope: ProjectScope,
-  projectManagerId: string | undefined,
-  projectOwnerId: string,
-  status: $Enums.ProjectStatus,
-  startDate: string,
-  endDate: string,
-  languageCodes: LangCode[],
-  isUnderNDA: boolean,
-  logoId?: string
-) => {
+const createProject = async (data: Prisma.ProjectCreateInput) => {
   const createdProject = await client.project.create({
-    data: {
-      name,
-      description,
-      scope,
-      projectManagerId,
-      projectOwnerId,
-      status,
-      startDate,
-      endDate,
-      languages: {
-        createMany: {
-          data: languageCodes.map((langCode) => ({
-            code: langCode,
-          })),
-        },
-      },
-      isUnderNDA,
-      logoId,
-    },
+    data,
   })
 
   return createdProject.id

@@ -10,22 +10,7 @@ const projectSelectInput = Prisma.validator<Prisma.ProjectSelect>()({
   description: true,
   languages: true,
   isUnderNDA: true,
-  projectManager: {
-    select: {
-      id: true,
-      firstName: true,
-      lastName: true,
-      email: true,
-    },
-  },
-  projectOwner: {
-    select: {
-      id: true,
-      firstName: true,
-      lastName: true,
-      email: true,
-    },
-  },
+  type: true,
   projectMembers: {
     select: {
       user: {
@@ -66,13 +51,12 @@ const projectResponseMap = (project: PrismaProjectPayload) => {
     description: project.description,
 
     // Members
-    projectManager: project.projectManager,
-    projectOwner: project.projectOwner,
     projectMembers: project.projectMembers.map((member) => ({
       userId: member.user.id,
       firstName: member.user.firstName,
       lastName: member.user.lastName,
       email: member.user.email,
+      // TODO: add status (inactive, active, etc.)
       role: member.role.name,
     })),
 
