@@ -32,8 +32,11 @@ CREATE TABLE `courses` (
     `id` VARCHAR(191) NOT NULL,
     `name` VARCHAR(191) NOT NULL,
     `isActive` BOOLEAN NOT NULL,
+    `isInternship` BOOLEAN NOT NULL,
+    `priorityIndex` INTEGER NOT NULL AUTO_INCREMENT,
 
     UNIQUE INDEX `courses_name_key`(`name`),
+    UNIQUE INDEX `courses_priorityIndex_key`(`priorityIndex`),
     PRIMARY KEY (`id`)
 ) DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
 
@@ -181,7 +184,6 @@ CREATE TABLE `project_phases` (
 CREATE TABLE `skills` (
     `id` VARCHAR(191) NOT NULL,
     `name` VARCHAR(50) NOT NULL,
-    `wantToLearn` BOOLEAN NOT NULL,
 
     PRIMARY KEY (`id`)
 ) DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
@@ -206,7 +208,7 @@ CREATE TABLE `skills_roles` (
 CREATE TABLE `users_skills` (
     `userId` VARCHAR(191) NOT NULL,
     `skillId` VARCHAR(191) NOT NULL,
-    `isDesired` BOOLEAN NOT NULL,
+    `wantToLearn` BOOLEAN NOT NULL,
 
     PRIMARY KEY (`userId`, `skillId`)
 ) DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
