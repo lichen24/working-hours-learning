@@ -106,7 +106,7 @@ const getPrivilege = async (unique: Prisma.UserWhereUniqueInput) => {
 
 /**
  *  This user object should not be returned to the client.
- *  Only for backend usage.
+ *  ! Only for backend usage!
  *
  * @param {Prisma.UserWhereUniqueInput} unique - The unique identifier of the user
  */
