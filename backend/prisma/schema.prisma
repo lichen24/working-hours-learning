@@ -75,7 +75,7 @@ enum Privilege {
     SOME
     QA
     PM
-    SUPER_ADMIN
+    TEACHER
 }
 
 model Skill {
