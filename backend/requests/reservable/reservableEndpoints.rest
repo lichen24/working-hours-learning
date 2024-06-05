@@ -1,0 +1,33 @@
+#### Get All Reservables
+GET http://localhost:3001/api/v1/reservable/all
+Content-Type: application/json
+
+#### Get Reservable by ID
+GET http://localhost:3001/api/v1/reservable/:reservableId
+Content-Type: application/json
+
+#### Create New Reservable
+POST http://localhost:3001/api/v1/reservable
+Content-Type: application/json
+
+{
+    "name": "Your Reservable Name",
+    "location": "Your Reservable Location",
+    "type": "Computer",
+    "isEnabled": true
+}
+
+### Update Reservable
+PUT http://localhost:3001/api/v1/reservable/:reservableId
+Content-Type: application/json
+
+{
+    "name": "Updated Reservable Name",
+    "location": "Updated Reservable Location",
+    "type": "MeetingSpace",
+    "isEnabled": true
+}
+
+### Delete Reservable
+DELETE http://localhost:3001/api/v1/reservable/:reservableId
+Content-Type: application/json

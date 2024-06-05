@@ -1,1 +1,11 @@
-GET http://localhost:3001/api/v1/skills
+### Get All Skills
+GET http://localhost:3001/api/v1/skills/all
+Content-Type: application/json
+
+### Get Skills by Track Type (Study)
+GET http://localhost:3001/api/v1/skills/study
+Content-Type: application/json
+
+### Get Skills by Track Type (Competence)
+GET http://localhost:3001/api/v1/skills/competence
+Content-Type: application/json

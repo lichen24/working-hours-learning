@@ -1,0 +1,11 @@
+### Get All Study Tracks
+GET http://localhost:3001/api/v1/studyTracks/all
+Content-Type: application/json
+
+### Create New Study Track
+POST http://localhost:3001/api/v1/studyTracks
+Content-Type: application/json
+
+{
+    "name": "Your Study Track Name"
+}

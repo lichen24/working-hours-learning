@@ -1,3 +1,4 @@
+### Generate Auth Token for Project Week
 POST http://localhost:3001/api/v1/projectWeek/auth-token
 Content-Type: application/json
 
@@ -8,8 +9,8 @@ Content-Type: application/json
 }
 
 /*  Week is automated and given that way from creation time to avoid false values
-    Also to note that you must create user, project and course for this to work it will give you error these missing if not.
-    Should check for dublicate trough weekId
+    Also to note that you must create user, project, and course for this to work. It will give you an error if they are missing.
+    Should check for duplicates through weekId
 
-    Currently id fields just 1 change these to match what they're in you're db
+    Currently, id fields are just placeholders. Change these to match what they are in your database.
 */

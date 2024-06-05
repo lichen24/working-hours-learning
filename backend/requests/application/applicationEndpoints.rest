@@ -1,0 +1,25 @@
+### Create New Application
+POST http://localhost:3001/api/v1/applications
+Content-Type: application/json
+
+{
+    "projectId": "123e4567-e89b-12d3-a456-426614174000",
+    "roleId": "123e4567-e89b-12d3-a456-426614174001",
+    "skillId": "123e4567-e89b-12d3-a456-426614174002",
+    "courseId": "123e4567-e89b-12d3-a456-426614174003",
+    "priority": 1,
+    "body": "I am interested in this position because..."
+}
+
+### Get All Applications
+GET http://localhost:3001/api/v1/applications
+Content-Type: application/json
+
+{
+    "projectId": "123e4567-e89b-12d3-a456-426614174000",
+    "roleId": "123e4567-e89b-12d3-a456-426614174001",
+    "applicantId": "123e4567-e89b-12d3-a456-426614174004",
+    "courseId": "123e4567-e89b-12d3-a456-426614174003",
+    "enrollmentYear": 2023,
+    "status": "OPEN"
+}

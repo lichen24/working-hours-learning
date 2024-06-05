@@ -1,0 +1,29 @@
+#### Get All Bookings
+GET http://localhost:3001/api/v1/booking/all
+Content-Type: application/json
+
+#### Get All Bookings by Reservable ID
+GET http://localhost:3001/api/v1/booking/by-reservable/:reservableId
+Content-Type: application/json
+
+#### Get Bookings by User ID
+GET http://localhost:3001/api/v1/booking/by-user/:userId
+Content-Type: application/json
+
+#### Get a Booking by ID
+GET http://localhost:3001/api/v1/booking/by-booking/:bookingId
+Content-Type: application/json
+
+#### Create a Booking
+POST http://localhost:3001/api/v1/booking/:reservableId
+Content-Type: application/json
+
+### Delete a Booking
+DELETE http://localhost:3001/api/v1/booking/:bookingId
+Content-Type: application/json
+
+{
+    "date": "2024-06-05T12:00:00",
+    "startTime": 10,
+    "endTime": 12
+}
