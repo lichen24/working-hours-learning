@@ -25,13 +25,13 @@
 
 ```typescript
 interface SimpleProfile {
-    id: string,
-    firstName: string,
-    lastName: string,
-    email: string,
-    bio: string,
-    privilege: Privilege,
-    lastLogin: Date,
+  id: string
+  firstName: string
+  lastName: string
+  email: string
+  bio: string
+  privilege: Privilege
+  lastLogin: Date
 }
 ```
 
@@ -39,46 +39,45 @@ interface SimpleProfile {
 
 ```typescript
 interface FullProfile {
-    // Basic information
-    id: string
-    firstName: string
-    lastName: string
-    email: string
+  // Basic information
+  id: string
+  firstName: string
+  lastName: string
+  email: string
 
-    // Profile
-    bio: string | null
-    profileImage: string
+  // Profile
+  bio: string | null
+  profileImage: string
 
-    // Misc
-    privilege: Privilege
-    lastLogin: string // ISO date string
+  // Misc
+  privilege: Privilege
+  lastLogin: string // ISO date string
 
-    // Roles and skills
-    roles: RolesOnUser[]
-    skills: SkillsOnUser[]
+  // Roles and skills
+  roles: RolesOnUser[]
+  skills: SkillsOnUser[]
 
-    // Student profile
-    studentProfile: StudentProfile | null
+  // Student profile
+  studentProfile: StudentProfile | null
 }
 
 interface StudentProfile {
-    hasGraduated: boolean
-    enrollmentYear: number
-    studyTrack: string
-    competenceTrack: string
+  hasGraduated: boolean
+  enrollmentYear: number
+  studyTrack: string
+  competenceTrack: string
 }
 
-
 interface RoleOnUser {
-    id: string
-    name: string
-    isInterested: boolean
+  id: string
+  name: string
+  isInterested: boolean
 }
 
 interface SkillsOnUser {
-    id: string
-    name: string
-    isInterestedInLearningSkills: boolean
+  id: string
+  name: string
+  isInterestedInLearningSkills: boolean
 }
 
 enum Privilege {
@@ -102,12 +101,11 @@ enum Privilege {
 **Body:**
 
 ```typescript
-{
-    firstName: string
-    lastName: string
-    email: string
-    enrollmentYear: number,
-    password: string
+interface UserCreate {
+  firstName: string
+  lastName: string
+  email: string
+  password: string
 }
 ```
 
@@ -136,7 +134,19 @@ Description: This is an endpoint for the user logged in to update their profile.
 **Body (zod validator):**
 
 ```typescript
-{
+// This will be updated in the future.
+// But this is the current functionality (5.6.2024)
+
+interface UserUpdate {
+    firstName: string
+    lastName: string
+    email: string
+    password: string
+    bio: string
+}
+
+// Zed Schema
+const schema = {   
     firstName: z.string().min(2).max(50),
     lastName: z.string().min(2).max(50),
     email: z.string().email(),
@@ -155,17 +165,24 @@ Description: This is an endpoint for the user logged in to update their profile.
         .refine((val) => /[\W_]/.test(val), {
             message: "Password must contain at least one special character.",
         })
-    enrollmentYear: z.number().optional(),
     bio: z.string().optional(),
 }
 ```
 
-**Password Requirements:**
-
-- Min length is 8
-- Max length is 40
-- The password must contain at least one uppercase and one lowercase letter
-- The password must contain one digit, and one symbol
+**Body Requirements:**
+- firstName:
+    Min 2 characthers, max 50 characters
+- lastName:
+    Min 2 characthers, max 50 characters
+- email: 
+    - Is an email
+- password: 
+    - Min length is 8
+    - Max length is 40
+    - The password must contain at least one uppercase and one lowercase letter
+    - The password must contain one digit, and one symbol
+- bio
+    - Max 500 characters
 
 **Response:**
 
