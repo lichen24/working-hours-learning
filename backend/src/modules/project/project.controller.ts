@@ -42,6 +42,11 @@ const createProject = async (req: Request, res: Response) => {
 
   await projectService.createProject({
     ...projectCreateData,
+    projectPhase: {
+      create: {
+        startDate: new Date(),
+      },
+    },
     languages: {
       createMany: {
         data: languages.map((langCode) => ({

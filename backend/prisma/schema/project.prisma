@@ -6,9 +6,10 @@ model Project {
     status      ProjectStatus
     isUnderNDA  Boolean
 
-    startDate    DateTime  @db.Date
-    endDate      DateTime? @db.Date
-    projectPhase Int       @default(0)
+    // Dates and phases
+    startDate    DateTime       @db.Date
+    endDate      DateTime?      @db.Date
+    projectPhase ProjectPhase[]
 
     skillsInProject SkillOnProject[]
 
@@ -31,6 +32,19 @@ model LanguagesOnProject {
 
     @@unique([projectId, code])
     @@map("project_languages")
+}
+
+model ProjectPhase {
+    id String @id @default(uuid())
+
+    phase     Int       @default(0)
+    startDate DateTime  @db.Date
+    endDate   DateTime? @db.Date
+
+    projectId String
+    project   Project @relation(fields: [projectId], references: [id])
+
+    @@map("project_phases")
 }
 
 enum ProjectType {
