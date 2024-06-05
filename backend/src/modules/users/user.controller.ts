@@ -53,14 +53,17 @@ const getUser = async (req: Request, res: Response) => {
   res.json(user)
 }
 
-const getUserLogo = async (req: Request<{ userId: string }>, res: Response) => {
+const getUserPicture = async (
+  req: Request<{ userId: string }>,
+  res: Response
+) => {
   const userId = req.params.userId
   const user = await userService.getUserLogo({ id: userId })
 
   const logoPath = path.join(USER_PROFILE_IMAGES, user.id)
 
   if (!fs.existsSync(logoPath)) {
-    const svgString = toSvg(user.id, 200)
+    const svgString = toSvg(user.id, 300)
     const header = {
       "Content-Type": "image/svg+xml",
     }
@@ -92,6 +95,6 @@ export const userController = {
   createUser,
   updateUser,
   getUser,
-  getUserLogo,
+  getUserPicture,
   confirmUserEmail,
 }
