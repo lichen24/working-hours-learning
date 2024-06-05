@@ -1,14 +1,13 @@
-import { da } from "@faker-js/faker"
 import client from "../../src/db/prisma"
 import {
   generateFakeStudents,
   hardcodedCompetenceTracks,
+  hardcodedCourse,
   hardcodedProjects,
   hardcodedRoles,
   hardcodedSampleUsers,
   hardcodedSkills,
   hardcodedStudyTracks,
-  hardcodedCourse,
 } from "./data"
 import { generateReservables } from "./varausapp-data"
 
@@ -55,17 +54,6 @@ async function main() {
     }
   }
 
-  for (const skill of hardcodedSkills) {
-    try {
-      await client.skill.create({
-        data: skill,
-      })
-      console.log(`Created skill with name "${skill.name}"`)
-    } catch (err) {
-      console.error(`Failed to create skill with name "${skill.name}"`)
-    }
-  }
-
   for (const role of hardcodedRoles) {
     try {
       await client.role.create({
@@ -74,6 +62,22 @@ async function main() {
       console.log(`Created role with name "${role.name}"`)
     } catch (err) {
       console.error(`Failed to create role with name "${role.name}"`)
+    }
+  }
+
+  for (const skill of hardcodedSkills) {
+    try {
+      await client.skill.create({
+        data: {
+          name: skill.name,
+          rolesOnSkills: {
+            createMany: { data: skill.roles.map((roleId) => ({ roleId })) },
+          },
+        },
+      })
+      console.log(`Created skill with name "${skill.name}"`)
+    } catch (err) {
+      console.error(`Failed to create skill with name "${skill.name}"`)
     }
   }
 
@@ -102,11 +106,16 @@ async function main() {
   }
 
   for (const project of [...hardcodedProjects]) {
-    const { languages, ...data } = project
+    const { languages, projectPhases, ...data } = project
     try {
       await client.project.create({
         data: {
           ...data,
+          projectPhases: {
+            createMany: {
+              data: projectPhases,
+            },
+          },
           languages: {
             createMany: {
               data: languages,

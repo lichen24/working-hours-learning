@@ -154,17 +154,31 @@ export const hardcodedCompetenceTracks = [
 ]
 
 export const hardcodedRoles = [
-  { id: uuid(), name: "Developer" },
-  { id: uuid(), name: "UI Designer" },
-  { id: uuid(), name: "UX Designer" },
+  { id: uuid(), name: "Project Manager" },
+  { id: uuid(), name: "Frontend Developer" },
+  { id: uuid(), name: "Backend Developer" },
+  { id: uuid(), name: "UI/UX Designer" },
 ]
 
 export const hardcodedSkills = [
-  { id: uuid(), name: "React.js" },
-  { id: uuid(), name: "Node.js" },
-  { id: uuid(), name: "Java" },
-  { id: uuid(), name: "JavaScript" },
-  { id: uuid(), name: "Typescript" },
+  { id: uuid(), name: "React.js", roles: [hardcodedRoles[1].id] },
+  { id: uuid(), name: "Node.js", roles: [hardcodedRoles[2].id] },
+  { id: uuid(), name: "Java", roles: [hardcodedRoles[2].id] },
+  {
+    id: uuid(),
+    name: "JavaScript",
+    roles: [hardcodedRoles[1].id, hardcodedRoles[2].id],
+  },
+  {
+    id: uuid(),
+    name: "Typescript",
+    roles: [hardcodedRoles[1].id, hardcodedRoles[2].id],
+  },
+  {
+    id: uuid(),
+    name: "Figma",
+    roles: [hardcodedRoles[3].id],
+  },
 ]
 
 export const hardcodedCourse: CreateCourseSeed[] = [
@@ -172,6 +186,8 @@ export const hardcodedCourse: CreateCourseSeed[] = [
     id: uuid(),
     name: "Internship",
     isActive: true,
+    isInternship: true,
+    priorityIndex: 1,
   },
 ]
 
