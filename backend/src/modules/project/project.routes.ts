@@ -15,6 +15,14 @@ projectRouter.post(
   projectController.createProject
 )
 
+projectRouter.post(
+  "/:projectId/start-new-phase",
+  authMiddleware.verifyOrThrow,
+  permissionMiddleware.isAdmin,
+  validator(projectValidator.startNewPhaseValidator),
+  projectController.startNewPhase
+)
+
 projectRouter.get("/", projectController.getAllProjects)
 
 projectRouter.get(

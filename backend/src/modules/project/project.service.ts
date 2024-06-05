@@ -1,6 +1,8 @@
 import { $Enums, Prisma } from "@prisma/client"
+import { StatusCodes } from "http-status-codes"
 import languages from "../../db/languages.json"
 import client from "../../db/prisma"
+import { RequestError } from "../../utils/errors"
 import { projectUtils } from "./project.utils"
 
 export type LangCode = keyof typeof languages
@@ -35,9 +37,47 @@ const getProjectById = async (unique: Prisma.ProjectWhereUniqueInput) => {
   })
 }
 
+/**
+ * Start a new phase of a project
+ *
+ * @param projectId Project ID
+ * @param startDate ISO Date as string
+ */
+const startNewPhase = async (projectId: string, startDate: string) => {
+  const project = await client.project.findUnique({
+    where: { id: projectId },
+    select: { id: true, projectPhase: { orderBy: { phase: "desc" } } },
+  })
+
+  if (!project) {
+    throw new RequestError(StatusCodes.NOT_FOUND, "Project not found")
+  }
+
+  const newPhase = project.projectPhase[0].phase + 1
+
+  await client.projectPhase.update({
+    where: {
+      id: project.projectPhase[0].id,
+    },
+    data: {
+      endDate: startDate,
+    },
+  })
+
+  await client.projectPhase.create({
+    data: {
+      startDate,
+      phase: newPhase,
+      projectId,
+    },
+  })
+}
+
 export const projectService = {
   createProject,
   deleteProject,
   getAllProjects,
   getProjectById,
+
+  startNewPhase,
 }
