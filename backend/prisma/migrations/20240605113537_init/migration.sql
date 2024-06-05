@@ -8,7 +8,9 @@ CREATE TABLE `users` (
     `password` VARCHAR(191) NOT NULL,
     `isEmailConfirmed` BOOLEAN NOT NULL DEFAULT false,
     `emailConfirmationToken` VARCHAR(191) NULL,
-    `privilege` ENUM('ADMIN', 'STUDENT', 'SOME', 'QA', 'PM', 'SUPER_ADMIN') NOT NULL DEFAULT 'STUDENT',
+    `discordUsername` VARCHAR(191) NULL,
+    `linkedInLink` VARCHAR(191) NULL,
+    `privilege` ENUM('ADMIN', 'STUDENT', 'SOME', 'QA', 'PM', 'TEACHER') NOT NULL DEFAULT 'STUDENT',
     `lastLogin` DATETIME(3) NOT NULL DEFAULT CURRENT_TIMESTAMP(3),
 
     UNIQUE INDEX `users_email_key`(`email`),
