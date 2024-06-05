@@ -1,9 +1,9 @@
-import { z } from "zod"
 import { Request, Response } from "express"
+import { z } from "zod"
 
-import { createPeerAssessment } from "./peerAssessment.validator"
-import { peerAssessmentService } from "./peerAssessment.service"
 import userService from "../users/user.service"
+import { peerAssessmentService } from "./peerAssessment.service"
+import { createPeerAssessment } from "./peerAssessment.validator"
 
 const getPeerAssessmentById = async (req: Request, res: Response) => {
   try {
@@ -97,9 +97,10 @@ const calculateUsersGradesAverageOnCourseByCourseId = async (
         .send("No peer assessments were found for the requested course.")
     }
 
-    // use userId's included in peerAssessments to find the corresponding user's data
-    const usersIds = peerAssessments.map(({ assessedId }) => assessedId)
-    const usersData = await userService.getSimple(usersIds)
+    // use userId's (assessedId) included in peerAssessments to find the corresponding user's data
+    const usersData = await userService.getUsersSimple({
+      id: { in: peerAssessments.map(({ assessedId }) => assessedId) },
+    })
 
     // collect student names into an object that can be indexed with userId
     let studentNames: { [key: string]: string } = {}
