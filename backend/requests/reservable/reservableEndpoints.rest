@@ -1,0 +1,43 @@
+#### Get All Reservables
+GET http://localhost:3001/api/v1/reservable/all
+Content-Type: application/json
+
+#### Get Reservable by ID
+GET http://localhost:3001/api/v1/reservable/:reservableId
+Content-Type: application/json
+
+#### Create New Reservable
+POST http://localhost:3001/api/v1/reservable
+Content-Type: application/json
+
+{
+    "name": "Your Reservable Name",
+    "location": "Your Reservable Location",
+    "type": "Computer",
+    "isEnabled": true
+}
+
+### Update Reservable
+PUT http://localhost:3001/api/v1/reservable/:reservableId
+Content-Type: application/json
+
+{
+    "name": "Updated Reservable Name",
+    "location": "Updated Reservable Location",
+    "type": "MeetingSpace",
+    "isEnabled": true
+}
+
+### Delete Reservable
+DELETE http://localhost:3001/api/v1/reservable/:reservableId
+Content-Type: application/json
+
+/* These endpoints facilitate the management of reservables within the system. 
+
+"Get All Reservables" retrieves all reservables available. 
+
+"Get Reservable by ID" fetches a specific reservable based on its unique ID. 
+
+"Create New Reservable" allows the creation of a new reservable with attributes like name,
+ location, type, and whether it's enabled. "Update Reservable" updates the details
+  of a reservable identified by its ID. "Delete Reservable" deletes a reservable based on its ID. */

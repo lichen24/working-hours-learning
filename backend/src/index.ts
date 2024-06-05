@@ -17,6 +17,7 @@ import { skillRouter } from "./modules/skill/skill.routes"
 import { studyTrackRouter } from "./modules/studyTrack/studyTrack.routes"
 import { userRouter } from "./modules/users/user.routes"
 import { varausAppRouter } from "./modules/varausapp/varausapp.routes"
+import { competenceTrackRouter } from "./modules/competenceTrack/competenceTrack.routes"
 
 dotenv.config()
 const app = express()
@@ -43,7 +44,8 @@ apiRouter.use("/user", userRouter)
 apiRouter.use("/project", projectRouter)
 apiRouter.use("/application", applicationRouter)
 apiRouter.use("/skill", skillRouter)
-apiRouter.use("/study-track", studyTrackRouter)
+apiRouter.use("/study-tracks", studyTrackRouter)
+apiRouter.use("/competence-tracks", competenceTrackRouter)
 apiRouter.use("/course", courseRouter)
 
 apiRouter.use("/varausapp", varausAppRouter)

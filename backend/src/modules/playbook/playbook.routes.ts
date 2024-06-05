@@ -50,7 +50,7 @@ playbookRouter.get(
 
 //Route for deleting a playbook by its ID from DELETE requests
 playbookRouter.delete(
-  "/delete/:id",
+  "/:id",
   authMiddleware.verifyOrThrow,
   permissionMiddleware.isAdmin,
   playbookController.deletePlaybookById

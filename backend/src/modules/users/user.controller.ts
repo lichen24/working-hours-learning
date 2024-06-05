@@ -33,26 +33,37 @@ const getUser = async (req: Request, res: Response) => {
 
   const userId = params.userId ?? req.user!.userId
 
-  if (query.type === "FULL") {
-    const user = await userService.getUserProfile({
-      id: userId,
-    })
+  if (query.type === "SIMPLE") {
+    const user = await userService.getUserSimple({ id: userId })
+    if (!user) {
+      throw new RequestError(StatusCodes.NOT_FOUND, "User not found")
+    }
     res.json(user)
     return
   }
 
-  const user = await userService.getSimple({ id: userId })
+  const user = await userService.getUser({
+    id: userId,
+  })
+
+  if (!user) {
+    throw new RequestError(StatusCodes.NOT_FOUND, "User not found")
+  }
+
   res.json(user)
 }
 
-const getUserLogo = async (req: Request<{ userId: string }>, res: Response) => {
+const getUserPicture = async (
+  req: Request<{ userId: string }>,
+  res: Response
+) => {
   const userId = req.params.userId
   const user = await userService.getUserLogo({ id: userId })
 
   const logoPath = path.join(USER_PROFILE_IMAGES, user.id)
 
   if (!fs.existsSync(logoPath)) {
-    const svgString = toSvg(user.id, 200)
+    const svgString = toSvg(user.id, 300)
     const header = {
       "Content-Type": "image/svg+xml",
     }
@@ -84,6 +95,6 @@ export const userController = {
   createUser,
   updateUser,
   getUser,
-  getUserLogo,
+  getUserPicture,
   confirmUserEmail,
 }

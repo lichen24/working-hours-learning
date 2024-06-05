@@ -50,7 +50,7 @@ async function findApplicationByFilter(filter: IApplicationFilter) {
       id: application.project.id,
       name: application.project.name,
       description: application.project.description,
-      scope: application.project.scope,
+      type: application.project.type,
     },
     role: application.role,
     skill: application.skill,

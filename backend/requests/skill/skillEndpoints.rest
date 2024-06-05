@@ -1,1 +1,19 @@
-GET http://localhost:3001/api/v1/skills
+### Get All Skills
+GET http://localhost:3001/api/v1/skills/all
+Content-Type: application/json
+
+### Get Skills by Track Type (Study)
+GET http://localhost:3001/api/v1/skills/study
+Content-Type: application/json
+
+### Get Skills by Track Type (Competence)
+GET http://localhost:3001/api/v1/skills/competence
+Content-Type: application/json
+
+/* These endpoints handle the retrieval of skills data within the system. 
+
+"Get All Skills" retrieves all available skills. 
+
+"Get Skills by Track Type (Study)" fetches skills categorized under the study track type. 
+
+"Get Skills by Track Type (Competence)" retrieves skills categorized under the competence track type. */

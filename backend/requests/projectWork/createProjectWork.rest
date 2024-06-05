@@ -1,3 +1,4 @@
+### Create Project Work
 POST http://localhost:3001/api/v1/projectWork
 Content-Type: application/json
 
@@ -7,13 +8,13 @@ Content-Type: application/json
     "courseId": "1",
     "projectId": "1",
     "userId": "1",
-    "date": "2024-05-19T11:33:58.462Z", //optional creates current day and time if not given
+    "date": "2024-05-19T11:33:58.462Z", // optional; creates current day and time if not given
     "remoteWork": true,
     "workDescription": "Nukuin",
-    "startTime": "2024-05-19T11:33:58.462Z", //optional creates current day and time if not given
-    "endTime": "2024-05-19T14:33:58.462Z",  //optional creates current  and time if not given
+    "startTime": "2024-05-19T11:33:58.462Z", // optional; creates current day and time if not given
+    "endTime": "2024-05-19T14:33:58.462Z"  // optional; creates current day and time if not given
 }
 
-//Week must be created before creating work
+/* Week must be created before creating work
 
-// Time must be given like : 0000-00-00T00:00:00.000Z
+ Time must be given like : 0000-00-00T00:00:00.000Z */

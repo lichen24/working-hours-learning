@@ -1,3 +1,4 @@
+### Create New Playbook
 POST http://localhost:3001/api/v1/playbooks
 Content-Type: application/json
 
@@ -5,11 +6,30 @@ Content-Type: application/json
     "accepted": true
 }
 
-/*  This endpoint is used to create a new playbook entry.
-    Ensure that the 'accepted' field is provided and set appropriately.
+### List All Playbooks
+GET http://localhost:3001/api/v1/playbooks
 
-    Note:
-    - The 'accepted' field is required and must be a boolean.
-    - Additional fields may be automatically populated by the server based on the user's context and associated data.
-    - Ensure that the user is authenticated and has the necessary permissions to create a playbook entry.
-*/
+### List a Playbook by ID
+GET http://localhost:3001/api/v1/playbooks/123e4567-e89b-12d3-a456-426614174000
+
+### Delete a Playbook by ID
+DELETE http://localhost:3001/api/v1/playbooks/delete/123e4567-e89b-12d3-a456-426614174000
+
+### List Playbooks by Student ID
+GET http://localhost:3001/api/v1/playbooks/student/{studentId}
+
+### List Playbooks by Course ID
+GET http://localhost:3001/api/v1/playbooks/course/{courseId}
+
+/* These endpoints facilitate the management of playbooks within the system. 
+
+"Create New Playbook" allows the creation of a new playbook with an acceptance status. 
+
+"List All Playbooks" retrieves a list of all available playbooks. 
+
+"List a Playbook by ID" fetches a specific playbook based on its unique ID. 
+
+"Delete a Playbook by ID" removes a playbook from the system based on its ID. 
+
+"List Playbooks by Student ID" and "List Playbooks by Course ID" retrieve 
+playbooks associated with a specific student or course ID respectively. */

@@ -1,0 +1,35 @@
+### getProjectById
+GET http://localhost:3001/api/v1/projects/123e4567-e89b-12d3-a456-426614174000
+Content-Type: application/json
+
+### getAllProjects
+GET http://localhost:3001/api/v1/projects?status=OPEN
+Content-Type: application/json
+
+### createProject
+POST http://localhost:3001/api/v1/projects
+Content-Type: application/json
+
+{
+    "name": "New Project",
+    "description": "This is a new project description.",
+    "scope": "INTERNAL",
+    "managerId": "123e4567-e89b-12d3-a456-426614174004",
+    "ownerId": "123e4567-e89b-12d3-a456-426614174005",
+    "status": "OPEN",
+    "start": "2024-06-01",
+    "end": "2024-12-01",
+    "languages": ["en", "fr"],
+    "isUnderNDA": true,
+    "logo": "<base64-encoded-image>"
+}
+
+/* These endpoints serve the management of projects within the system. 
+
+"getProjectById" retrieves a specific project based on its unique ID. 
+
+"getAllProjects" fetches all projects with the status "OPEN". 
+
+"createProject" allows the creation of a new project with various attributes 
+like name, description, scope, manager ID, owner ID, status, start and end dates, 
+supported languages, whether it's under NDA, and a base64-encoded logo image. */

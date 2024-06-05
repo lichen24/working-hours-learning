@@ -1,0 +1,21 @@
+### Create New Course
+POST http://localhost:3001/api/v1/courses
+Content-Type: application/json
+
+{
+    "name": "Introduction to Programming",
+    "isActive": true
+}
+
+### List Courses
+GET http://localhost:3001/api/v1/courses
+
+### Get Course by ID 
+GET http://localhost:3001/api/v1/courses/123e4567-e89b-12d3-a456-426614174000
+
+/* These endpoints manage courses within the system. 
+
+"Create New Course" allows the addition of a new course with a specified name and whether it is active or not. 
+
+"List Courses" retrieves a list of all available courses, 
+and "Get Course by ID" fetches details of a specific course based on its unique ID. */

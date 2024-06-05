@@ -36,6 +36,18 @@ const updateReservableValidator = z.object({
   params: z.object({
     reservableId: z.string().uuid(),
   }),
+  body: z.object({
+    name: z.string().min(1).max(20).optional(),
+    location: z.string().min(1).max(30).optional(),
+    type: z
+      .enum([
+        ReservableType.Computer,
+        ReservableType.MeetingSpace,
+        ReservableType.Item,
+      ])
+      .optional(),
+    isEnabled: z.boolean().optional(),
+  }),
 })
 
 export const reservableValidator = {

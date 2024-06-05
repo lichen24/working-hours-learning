@@ -42,8 +42,7 @@ const updateUserValidation = z.object({
     lastName: lastName.optional(),
     email: email.optional(),
     password: password.optional(),
-    enrollmentYear: enrollmentYearValidator.optional(),
-    bio: z.string().optional(),
+    bio: z.string().max(500).optional(),
   }),
 })
 

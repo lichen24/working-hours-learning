@@ -4,7 +4,8 @@ datasource db {
 }
 
 generator client {
-    provider = "prisma-client-js"
+    provider        = "prisma-client-js"
+    previewFeatures = ["prismaSchemaFolder"]
 }
 
 model User {
@@ -24,9 +25,6 @@ model User {
     skills           SkillsOnUser[]
     roles            RolesOnUser[]
     positions        PositionsOnUser[]
-    managedProjects  Project[]               @relation("manager")
-    ownedProjects    Project[]               @relation("owner")
-    workTrackings    WorkTracking[]
     applications     ApplicationsOnProject[]
     coursesOnStudent CoursesOnStudent[]
     assesser         PeerAssessment[]        @relation("assesser")
@@ -40,12 +38,15 @@ model User {
 }
 
 model StudentProfile {
-    id                String          @id @default(uuid())
-    studyTrackId      String
-    hasGraduated      Boolean         @default(false)
-    enrollmentYear    Int             @db.Year
-    user              User            @relation(fields: [id], references: [id])
-    studyTrack        StudyTrack      @relation(fields: [studyTrackId], references: [id])
+    id   String @id @default(uuid())
+    user User   @relation(fields: [id], references: [id])
+
+    hasGraduated   Boolean @default(false)
+    enrollmentYear Int     @db.Year
+
+    studyTrackId String
+    studyTrack   StudyTrack @relation(fields: [studyTrackId], references: [id])
+
     competenceTrack   CompetenceTrack @relation(fields: [competenceTrackId], references: [id])
     competenceTrackId String
 
@@ -78,8 +79,10 @@ enum Privilege {
 }
 
 model Skill {
-    id           String                  @id @default(uuid())
-    name         String                  @db.VarChar(50)
+    id            String          @id @default(uuid())
+    name          String          @db.VarChar(50)
+    rolesOnSkills RolesOnSkills[]
+
     applications ApplicationsOnProject[]
     users        SkillsOnUser[]
     projects     SkillOnProject[]
@@ -88,15 +91,27 @@ model Skill {
 }
 
 model Role {
-    id                     String                   @id @default(uuid())
-    name                   String                   @db.VarChar(50)
+    id   String @id @default(uuid())
+    name String @db.VarChar(50)
+
     users                  RolesOnUser[]            @relation("roles")
     positions              PositionsOnUser[]        @relation("positions")
     applications           ApplicationsOnProject[]
     openPositionsOnProject OpenPositionsOnProject[]
-    projectWorks           ProjectWork[]
+    projectWork            ProjectWork[]
+    rolesOnSkills          RolesOnSkills[]
 
     @@map("roles")
+}
+
+model RolesOnSkills {
+    skillId String
+    skill   Skill  @relation(fields: [skillId], references: [id])
+    roleId  String
+    role    Role   @relation(fields: [roleId], references: [id])
+
+    @@id([skillId, roleId])
+    @@map("skills_roles")
 }
 
 model SkillsOnUser {
@@ -158,40 +173,32 @@ model OpenPositionsOnProject {
     @@map("project_open_positions")
 }
 
-enum ProjectScope {
+enum ProjectType {
     INTERNAL
     EXTERNAL
 }
 
 enum ProjectStatus {
-    OPEN
+    UPCOMING
     ONGOING
     COMPLETED
 }
 
 model Project {
-    id               String        @id @default(uuid())
-    name             String        @unique @db.VarChar(50)
-    description      String
-    scope            ProjectScope  @default(INTERNAL)
-    projectManager   User?         @relation("manager", fields: [projectManagerId], references: [id])
-    projectManagerId String?
-    projectOwner     User          @relation("owner", fields: [projectOwnerId], references: [id])
-    projectOwnerId   String
-    status           ProjectStatus
-    isUnderNDA       Boolean
+    id          String        @id @default(uuid())
+    name        String        @unique @db.VarChar(50)
+    description String
+    type        ProjectType   @default(INTERNAL)
+    status      ProjectStatus
+    isUnderNDA  Boolean
 
-    logoId String?
-
-    startDate    DateTime @db.Date
-    endDate      DateTime @db.Date
-    projectPhase Int      @default(0)
+    startDate    DateTime  @db.Date
+    endDate      DateTime? @db.Date
+    projectPhase Int       @default(0)
 
     skillsInProject SkillOnProject[]
 
     projectMembers         PositionsOnUser[]
-    workTrackings          WorkTracking[]
-    categories             CategoriesOnProject[]
     applications           ApplicationsOnProject[]
     languages              LanguagesOnProject[]
     openPositionsOnProject OpenPositionsOnProject[]
@@ -210,28 +217,6 @@ model LanguagesOnProject {
 
     @@unique([projectId, code])
     @@map("project_languages")
-}
-
-model WorkTracking {
-    id          String   @id @default(uuid())
-    user        User     @relation(fields: [userId], references: [id])
-    userId      String
-    project     Project  @relation(fields: [projectId], references: [id])
-    projectId   String
-    description String
-    start       DateTime
-    end         DateTime
-
-    @@map("work_trackings")
-}
-
-model CategoriesOnProject {
-    id        String  @id @default(uuid())
-    project   Project @relation(fields: [projectId], references: [id])
-    projectId String
-    name      String  @db.VarChar(50)
-
-    @@map("projects_categories")
 }
 
 model Course {
@@ -265,21 +250,28 @@ enum ApplicationStatus {
 }
 
 model ApplicationsOnProject {
-    id          String            @id @default(uuid())
-    project     Project           @relation(fields: [projectId], references: [id])
-    projectId   String
-    applicant   User              @relation(fields: [applicantId], references: [id])
+    id String @id @default(uuid())
+
+    project   Project @relation(fields: [projectId], references: [id])
+    projectId String
+
+    applicant   User   @relation(fields: [applicantId], references: [id])
     applicantId String
-    role        Role              @relation(fields: [roleId], references: [id])
-    roleId      String
-    skill       Skill             @relation(fields: [skillId], references: [id])
-    skillId     String
-    course      Course            @relation(fields: [courseId], references: [id])
-    courseId    String
-    priority    Int               @db.TinyInt
-    body        String
-    appliedAt   DateTime          @default(now())
-    status      ApplicationStatus @default(OPEN)
+
+    role   Role   @relation(fields: [roleId], references: [id])
+    roleId String
+
+    skill   Skill  @relation(fields: [skillId], references: [id])
+    skillId String
+
+    course   Course @relation(fields: [courseId], references: [id])
+    courseId String
+
+    priority  Int      @db.TinyInt
+    body      String
+    appliedAt DateTime @default(now())
+
+    status ApplicationStatus @default(OPEN)
 
     @@unique([priority, courseId, applicantId])
     @@unique([applicantId, roleId, projectId])
