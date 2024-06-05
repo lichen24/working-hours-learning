@@ -11,7 +11,7 @@ export const selfAssessmentRouter = express.Router()
 selfAssessmentRouter.get(
   "/",
   authMiddleware.verifyOrThrow,
-  permissionMiddleware.isSuperAdmin,
+  permissionMiddleware.isTeacher,
   (_, res) => {
     selfAssessmentController.getAllSelfAssessments(res)
   }
@@ -20,7 +20,7 @@ selfAssessmentRouter.get(
 selfAssessmentRouter.get(
   "/:id",
   authMiddleware.verifyOrThrow,
-  permissionMiddleware.isSuperAdmin,
+  permissionMiddleware.isTeacher,
   (req, res) => {
     selfAssessmentController.getSelfAssessmentById(req, res)
   }
@@ -29,7 +29,7 @@ selfAssessmentRouter.get(
 selfAssessmentRouter.get(
   "/user/:id",
   authMiddleware.verifyOrThrow,
-  permissionMiddleware.isSuperAdmin,
+  permissionMiddleware.isTeacher,
   (req, res) => {
     selfAssessmentController.getSelfAssessmentsByUserId(req, res)
   }
@@ -38,7 +38,7 @@ selfAssessmentRouter.get(
 selfAssessmentRouter.get(
   "/course/:id",
   authMiddleware.verifyOrThrow,
-  permissionMiddleware.isSuperAdmin,
+  permissionMiddleware.isTeacher,
   (req, res) => {
     selfAssessmentController.getSelfAssessmentsByCourseId(req, res)
   }
@@ -47,7 +47,7 @@ selfAssessmentRouter.get(
 selfAssessmentRouter.get(
   "/course/:id/grades-average",
   authMiddleware.verifyOrThrow,
-  permissionMiddleware.isSuperAdmin,
+  permissionMiddleware.isTeacher,
   (req, res) => {
     selfAssessmentController.calculateUsersGradesAverageOnCourseByCourseId(
       req,
@@ -59,7 +59,7 @@ selfAssessmentRouter.get(
 selfAssessmentRouter.get(
   "/project/:id",
   authMiddleware.verifyOrThrow,
-  permissionMiddleware.isSuperAdmin,
+  permissionMiddleware.isTeacher,
   (req, res) => {
     selfAssessmentController.getSelfAssessmentsByProjectId(req, res)
   }

@@ -19,7 +19,7 @@ playbookRouter.post(
 playbookRouter.get(
   "/",
   authMiddleware.verifyOrThrow,
-  permissionMiddleware.isAdmin || permissionMiddleware.isSuperAdmin,
+  permissionMiddleware.isAdmin,
   playbookController.listPlaybooks
 )
 
@@ -36,7 +36,7 @@ playbookRouter.get(
   "/student/:studentId",
   authMiddleware.verifyOrThrow,
   validator(playbookValidator.getPlaybookByStudentId),
-  permissionMiddleware.isAdmin || permissionMiddleware.isSuperAdmin,
+  permissionMiddleware.isAdmin,
   playbookController.listPlayBookByStudentId
 )
 
@@ -52,6 +52,6 @@ playbookRouter.get(
 playbookRouter.delete(
   "/delete/:id",
   authMiddleware.verifyOrThrow,
-  permissionMiddleware.isAdmin || permissionMiddleware.isSuperAdmin,
+  permissionMiddleware.isAdmin,
   playbookController.deletePlaybookById
 )

@@ -11,7 +11,7 @@ export const peerAssessmentRouter = express.Router()
 peerAssessmentRouter.get(
   "/",
   authMiddleware.verifyOrThrow,
-  permissionMiddleware.isSuperAdmin,
+  permissionMiddleware.isTeacher,
   (_, res) => {
     peerAssessmentController.getAllPeerAssessments(res)
   }
@@ -20,7 +20,7 @@ peerAssessmentRouter.get(
 peerAssessmentRouter.get(
   "/:id",
   authMiddleware.verifyOrThrow,
-  permissionMiddleware.isSuperAdmin,
+  permissionMiddleware.isTeacher,
   (req, res) => {
     peerAssessmentController.getPeerAssessmentById(req, res)
   }
@@ -29,7 +29,7 @@ peerAssessmentRouter.get(
 peerAssessmentRouter.get(
   "/assesser/:id",
   authMiddleware.verifyOrThrow,
-  permissionMiddleware.isSuperAdmin,
+  permissionMiddleware.isTeacher,
   (req, res) => {
     peerAssessmentController.getPeerAssessmentsByAssesserId(req, res)
   }
@@ -38,7 +38,7 @@ peerAssessmentRouter.get(
 peerAssessmentRouter.get(
   "/assessed/:id",
   authMiddleware.verifyOrThrow,
-  permissionMiddleware.isSuperAdmin,
+  permissionMiddleware.isTeacher,
   (req, res) => {
     peerAssessmentController.getPeerAssessmentsByAssessedId(req, res)
   }
@@ -47,7 +47,7 @@ peerAssessmentRouter.get(
 peerAssessmentRouter.get(
   "/course/:id/grades-average",
   authMiddleware.verifyOrThrow,
-  permissionMiddleware.isSuperAdmin,
+  permissionMiddleware.isTeacher,
   (req, res) => {
     peerAssessmentController.calculateUsersGradesAverageOnCourseByCourseId(
       req,

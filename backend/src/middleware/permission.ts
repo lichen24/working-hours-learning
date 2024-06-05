@@ -60,10 +60,10 @@ const isAdmin = (req: Request, res: Response, next: NextFunction) => {
   next()
 }
 
-const isSuperAdmin = (req: Request, res: Response, next: NextFunction) => {
+const isTeacher = (req: Request, res: Response, next: NextFunction) => {
   const user = req.user
 
-  if (!permissionMap[Privilege.SUPER_ADMIN].includes(user!.privilege)) {
+  if (!permissionMap[Privilege.TEACHER].includes(user!.privilege)) {
     throw new RequestError(StatusCodes.UNAUTHORIZED, "Invalid token")
   }
 
@@ -74,7 +74,7 @@ export const permissionMiddleware = {
   isSome,
   isQA,
   isAdmin,
-  isSuperAdmin,
+  isTeacher,
   isPM,
   hasPrivilege,
 }
