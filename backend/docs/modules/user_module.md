@@ -91,7 +91,11 @@ enum Privilege {
 ```
 
 ```typescript
-
+enum Privilege {
+    ADMIN
+    STUDENT
+    STAFF
+}
 ```
 
 ## Create user

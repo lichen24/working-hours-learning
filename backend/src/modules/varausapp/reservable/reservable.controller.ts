@@ -1,7 +1,6 @@
 import { Request, Response } from "express"
 import { StatusCodes } from "http-status-codes"
 import { z } from "zod"
-import { RequestError } from "../../../utils/errors"
 import { reservableService } from "./reservable.service"
 import { reservableValidator } from "./reservable.validator"
 
@@ -34,11 +33,6 @@ const deleteReservable = async (req: Request, res: Response) => {
 
 const getReservable = async (req: Request, res: Response) => {
   const reservable = await reservableService.getById(req.params.reservableId)
-
-  if (!reservable) {
-    throw new RequestError(StatusCodes.NOT_FOUND, "Reservable not found")
-  }
-
   res.json(reservable)
 }
 

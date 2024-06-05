@@ -10,6 +10,7 @@ CREATE TABLE `users` (
     `emailConfirmationToken` VARCHAR(191) NULL,
     `privilege` ENUM('ADMIN', 'STUDENT', 'SOME', 'QA', 'PM', 'SUPER_ADMIN') NOT NULL DEFAULT 'STUDENT',
     `lastLogin` DATETIME(3) NOT NULL DEFAULT CURRENT_TIMESTAMP(3),
+    `profileIconId` VARCHAR(191) NULL,
 
     UNIQUE INDEX `users_email_key`(`email`),
     PRIMARY KEY (`id`)
@@ -18,9 +19,9 @@ CREATE TABLE `users` (
 -- CreateTable
 CREATE TABLE `student_profiles` (
     `id` VARCHAR(191) NOT NULL,
+    `studyTrackId` VARCHAR(191) NOT NULL,
     `hasGraduated` BOOLEAN NOT NULL DEFAULT false,
     `enrollmentYear` YEAR NOT NULL,
-    `studyTrackId` VARCHAR(191) NOT NULL,
     `competenceTrackId` VARCHAR(191) NOT NULL,
 
     PRIMARY KEY (`id`)
@@ -58,14 +59,6 @@ CREATE TABLE `roles` (
     `name` VARCHAR(50) NOT NULL,
 
     PRIMARY KEY (`id`)
-) DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
-
--- CreateTable
-CREATE TABLE `skills_roles` (
-    `skillId` VARCHAR(191) NOT NULL,
-    `roleId` VARCHAR(191) NOT NULL,
-
-    PRIMARY KEY (`skillId`, `roleId`)
 ) DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
 
 -- CreateTable
@@ -121,11 +114,14 @@ CREATE TABLE `projects` (
     `id` VARCHAR(191) NOT NULL,
     `name` VARCHAR(50) NOT NULL,
     `description` VARCHAR(191) NOT NULL,
-    `type` ENUM('INTERNAL', 'EXTERNAL') NOT NULL DEFAULT 'INTERNAL',
-    `status` ENUM('UPCOMING', 'ONGOING', 'COMPLETED') NOT NULL,
+    `scope` ENUM('INTERNAL', 'EXTERNAL') NOT NULL DEFAULT 'INTERNAL',
+    `projectManagerId` VARCHAR(191) NULL,
+    `projectOwnerId` VARCHAR(191) NOT NULL,
+    `status` ENUM('OPEN', 'ONGOING', 'COMPLETED') NOT NULL,
     `isUnderNDA` BOOLEAN NOT NULL,
+    `logoId` VARCHAR(191) NULL,
     `startDate` DATE NOT NULL,
-    `endDate` DATE NULL,
+    `endDate` DATE NOT NULL,
     `projectPhase` INTEGER NOT NULL DEFAULT 0,
 
     UNIQUE INDEX `projects_name_key`(`name`),
@@ -139,6 +135,27 @@ CREATE TABLE `project_languages` (
     `code` VARCHAR(2) NOT NULL,
 
     UNIQUE INDEX `project_languages_projectId_code_key`(`projectId`, `code`),
+    PRIMARY KEY (`id`)
+) DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+
+-- CreateTable
+CREATE TABLE `work_trackings` (
+    `id` VARCHAR(191) NOT NULL,
+    `userId` VARCHAR(191) NOT NULL,
+    `projectId` VARCHAR(191) NOT NULL,
+    `description` VARCHAR(191) NOT NULL,
+    `start` DATETIME(3) NOT NULL,
+    `end` DATETIME(3) NOT NULL,
+
+    PRIMARY KEY (`id`)
+) DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+
+-- CreateTable
+CREATE TABLE `projects_categories` (
+    `id` VARCHAR(191) NOT NULL,
+    `projectId` VARCHAR(191) NOT NULL,
+    `name` VARCHAR(50) NOT NULL,
+
     PRIMARY KEY (`id`)
 ) DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
 
@@ -230,6 +247,7 @@ CREATE TABLE `project_weeks` (
     `weekId` VARCHAR(191) NOT NULL,
     `userId` VARCHAR(191) NOT NULL,
     `courseId` VARCHAR(191) NOT NULL,
+    `projectId` VARCHAR(191) NOT NULL,
     `isIntern` BOOLEAN NOT NULL,
     `week` INTEGER NOT NULL,
     `createdAt` DATETIME(3) NOT NULL DEFAULT CURRENT_TIMESTAMP(3),
@@ -239,18 +257,18 @@ CREATE TABLE `project_weeks` (
     `sent` BOOLEAN NOT NULL DEFAULT false,
 
     UNIQUE INDEX `project_weeks_weekId_key`(`weekId`),
-    PRIMARY KEY (`courseId`, `userId`, `weekId`)
+    PRIMARY KEY (`courseId`, `userId`, `projectId`, `weekId`)
 ) DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
 
 -- CreateTable
 CREATE TABLE `project_works` (
     `id` VARCHAR(191) NOT NULL,
-    `projectId` VARCHAR(191) NOT NULL,
     `weekId` VARCHAR(191) NOT NULL,
     `courseId` VARCHAR(191) NOT NULL,
+    `projectId` VARCHAR(191) NOT NULL,
     `userId` VARCHAR(191) NOT NULL,
     `remoteWork` BOOLEAN NOT NULL,
-    `roleId` VARCHAR(191) NOT NULL,
+    `role` ENUM('DEVELOPER', 'STAFF', 'QA', 'SOME', 'PROJECTMANAGER', 'DESIGNER') NOT NULL,
     `workDescription` VARCHAR(191) NOT NULL,
     `startTime` DATETIME(3) NOT NULL,
     `endTime` DATETIME(3) NOT NULL,
@@ -311,12 +329,6 @@ ALTER TABLE `student_profiles` ADD CONSTRAINT `student_profiles_studyTrackId_fke
 ALTER TABLE `student_profiles` ADD CONSTRAINT `student_profiles_competenceTrackId_fkey` FOREIGN KEY (`competenceTrackId`) REFERENCES `competence_tracks`(`id`) ON DELETE RESTRICT ON UPDATE CASCADE;
 
 -- AddForeignKey
-ALTER TABLE `skills_roles` ADD CONSTRAINT `skills_roles_skillId_fkey` FOREIGN KEY (`skillId`) REFERENCES `skills`(`id`) ON DELETE RESTRICT ON UPDATE CASCADE;
-
--- AddForeignKey
-ALTER TABLE `skills_roles` ADD CONSTRAINT `skills_roles_roleId_fkey` FOREIGN KEY (`roleId`) REFERENCES `roles`(`id`) ON DELETE RESTRICT ON UPDATE CASCADE;
-
--- AddForeignKey
 ALTER TABLE `users_skills` ADD CONSTRAINT `users_skills_userId_fkey` FOREIGN KEY (`userId`) REFERENCES `users`(`id`) ON DELETE RESTRICT ON UPDATE CASCADE;
 
 -- AddForeignKey
@@ -350,7 +362,22 @@ ALTER TABLE `project_open_positions` ADD CONSTRAINT `project_open_positions_proj
 ALTER TABLE `project_open_positions` ADD CONSTRAINT `project_open_positions_roleId_fkey` FOREIGN KEY (`roleId`) REFERENCES `roles`(`id`) ON DELETE RESTRICT ON UPDATE CASCADE;
 
 -- AddForeignKey
+ALTER TABLE `projects` ADD CONSTRAINT `projects_projectManagerId_fkey` FOREIGN KEY (`projectManagerId`) REFERENCES `users`(`id`) ON DELETE SET NULL ON UPDATE CASCADE;
+
+-- AddForeignKey
+ALTER TABLE `projects` ADD CONSTRAINT `projects_projectOwnerId_fkey` FOREIGN KEY (`projectOwnerId`) REFERENCES `users`(`id`) ON DELETE RESTRICT ON UPDATE CASCADE;
+
+-- AddForeignKey
 ALTER TABLE `project_languages` ADD CONSTRAINT `project_languages_projectId_fkey` FOREIGN KEY (`projectId`) REFERENCES `projects`(`id`) ON DELETE RESTRICT ON UPDATE CASCADE;
+
+-- AddForeignKey
+ALTER TABLE `work_trackings` ADD CONSTRAINT `work_trackings_userId_fkey` FOREIGN KEY (`userId`) REFERENCES `users`(`id`) ON DELETE RESTRICT ON UPDATE CASCADE;
+
+-- AddForeignKey
+ALTER TABLE `work_trackings` ADD CONSTRAINT `work_trackings_projectId_fkey` FOREIGN KEY (`projectId`) REFERENCES `projects`(`id`) ON DELETE RESTRICT ON UPDATE CASCADE;
+
+-- AddForeignKey
+ALTER TABLE `projects_categories` ADD CONSTRAINT `projects_categories_projectId_fkey` FOREIGN KEY (`projectId`) REFERENCES `projects`(`id`) ON DELETE RESTRICT ON UPDATE CASCADE;
 
 -- AddForeignKey
 ALTER TABLE `course_students` ADD CONSTRAINT `course_students_courseId_fkey` FOREIGN KEY (`courseId`) REFERENCES `courses`(`id`) ON DELETE RESTRICT ON UPDATE CASCADE;
@@ -401,13 +428,10 @@ ALTER TABLE `project_weeks` ADD CONSTRAINT `project_weeks_userId_fkey` FOREIGN K
 ALTER TABLE `project_weeks` ADD CONSTRAINT `project_weeks_courseId_fkey` FOREIGN KEY (`courseId`) REFERENCES `courses`(`id`) ON DELETE RESTRICT ON UPDATE CASCADE;
 
 -- AddForeignKey
-ALTER TABLE `project_works` ADD CONSTRAINT `project_works_projectId_fkey` FOREIGN KEY (`projectId`) REFERENCES `projects`(`id`) ON DELETE RESTRICT ON UPDATE CASCADE;
+ALTER TABLE `project_weeks` ADD CONSTRAINT `project_weeks_projectId_fkey` FOREIGN KEY (`projectId`) REFERENCES `projects`(`id`) ON DELETE RESTRICT ON UPDATE CASCADE;
 
 -- AddForeignKey
-ALTER TABLE `project_works` ADD CONSTRAINT `project_works_courseId_userId_weekId_fkey` FOREIGN KEY (`courseId`, `userId`, `weekId`) REFERENCES `project_weeks`(`courseId`, `userId`, `weekId`) ON DELETE RESTRICT ON UPDATE CASCADE;
-
--- AddForeignKey
-ALTER TABLE `project_works` ADD CONSTRAINT `project_works_roleId_fkey` FOREIGN KEY (`roleId`) REFERENCES `roles`(`id`) ON DELETE RESTRICT ON UPDATE CASCADE;
+ALTER TABLE `project_works` ADD CONSTRAINT `project_works_courseId_userId_projectId_weekId_fkey` FOREIGN KEY (`courseId`, `userId`, `projectId`, `weekId`) REFERENCES `project_weeks`(`courseId`, `userId`, `projectId`, `weekId`) ON DELETE RESTRICT ON UPDATE CASCADE;
 
 -- AddForeignKey
 ALTER TABLE `playbook_entries` ADD CONSTRAINT `playbook_entries_courseId_fkey` FOREIGN KEY (`courseId`) REFERENCES `courses`(`id`) ON DELETE RESTRICT ON UPDATE CASCADE;
@@ -416,7 +440,7 @@ ALTER TABLE `playbook_entries` ADD CONSTRAINT `playbook_entries_courseId_fkey` F
 ALTER TABLE `playbook_entries` ADD CONSTRAINT `playbook_entries_studentId_fkey` FOREIGN KEY (`studentId`) REFERENCES `users`(`id`) ON DELETE RESTRICT ON UPDATE CASCADE;
 
 -- AddForeignKey
-ALTER TABLE `booking` ADD CONSTRAINT `booking_userId_fkey` FOREIGN KEY (`userId`) REFERENCES `users`(`id`) ON DELETE CASCADE ON UPDATE CASCADE;
+ALTER TABLE `booking` ADD CONSTRAINT `booking_userId_fkey` FOREIGN KEY (`userId`) REFERENCES `users`(`id`) ON DELETE RESTRICT ON UPDATE CASCADE;
 
 -- AddForeignKey
-ALTER TABLE `booking` ADD CONSTRAINT `booking_reservableId_fkey` FOREIGN KEY (`reservableId`) REFERENCES `reservable`(`id`) ON DELETE CASCADE ON UPDATE CASCADE;
+ALTER TABLE `booking` ADD CONSTRAINT `booking_reservableId_fkey` FOREIGN KEY (`reservableId`) REFERENCES `reservable`(`id`) ON DELETE RESTRICT ON UPDATE CASCADE;

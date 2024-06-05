@@ -21,11 +21,11 @@ userRouter.post(
   userController.updateUser
 )
 
-userRouter.get("/picture/:userId", userController.getUserPicture)
-
 userRouter.get(
   "/:userId",
   authMiddleware.verifyOrThrow,
   validator(userValidator.getUserValidation),
   userController.getUser
 )
+
+userRouter.get("/:userId/logo", userController.getUserLogo)

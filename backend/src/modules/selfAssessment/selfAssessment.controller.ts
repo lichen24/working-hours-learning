@@ -1,9 +1,9 @@
-import { Request, Response } from "express"
 import { z } from "zod"
+import { Request, Response } from "express"
 
-import userService from "../users/user.service"
-import { selfAssessmentService } from "./selfAssessment.service"
 import { createSelfAssessment } from "./selfAssessment.validator"
+import { selfAssessmentService } from "./selfAssessment.service"
+import userService from "../users/user.service"
 
 const getSelfAssessmentById = async (req: Request, res: Response) => {
   try {
@@ -110,9 +110,8 @@ const calculateUsersGradesAverageOnCourseByCourseId = async (
     }
 
     // use userId's included in selfAssessments to find the corresponding user's data
-    const usersData = await userService.getUsersSimple({
-      id: { in: selfAssessments.map(({ userId }) => userId) },
-    })
+    const usersIds = selfAssessments.map(({ userId }) => userId)
+    const usersData = await userService.getSimple(usersIds)
 
     // collect student names into an object that can be indexed with userId
     let studentNames: { [key: string]: string } = {}

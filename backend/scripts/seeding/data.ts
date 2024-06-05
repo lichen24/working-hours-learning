@@ -1,11 +1,11 @@
 import { faker } from "@faker-js/faker"
 import {
-  Course,
   Privilege,
   Project,
+  ProjectScope,
   ProjectStatus,
-  ProjectType,
   User,
+  Course,
 } from "@prisma/client"
 import bcrypt from "bcrypt"
 import { randomInt } from "crypto"
@@ -102,10 +102,13 @@ export const hardcodedProjects: CreateProjectSeed[] = [
     id: uuid(),
     name: faker.science.chemicalElement().name,
     description: faker.lorem.paragraph(),
-    type: ProjectType.INTERNAL,
-    status: ProjectStatus.UPCOMING,
+    scope: ProjectScope.INTERNAL,
+    projectManagerId: null,
+    projectOwnerId: hardcodedSampleUsers[4].id,
+    status: ProjectStatus.OPEN,
     startDate: new Date("2023-11-21"),
-    endDate: new Date("2024-11-21"),
+    endDate: new Date("2023-11-21"),
+    logoId: null,
     projectPhase: randomInt(0, 3),
     languages: [
       {

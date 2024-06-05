@@ -22,21 +22,17 @@ const createBooking = async (req: Request, res: Response) => {
 }
 
 const deleteBooking = async (req: Request, res: Response) => {
-  const { bookingId } = req.params as z.infer<
-    typeof bookingValidator.deleteBookingValidator
-  >["params"]
-
-  const booking = await bookingService.getById(bookingId)
-  if (!booking) {
-    throw new RequestError(StatusCodes.NOT_FOUND, "Booking not found")
-  }
-
   if (
-    booking.userId != req.user!.userId &&
+    req.query.userId &&
+    req.query.userId != req.user!.userId &&
     !permissionMap[Privilege.ADMIN].includes(req.user!.privilege)
   ) {
     throw new RequestError(StatusCodes.UNAUTHORIZED, "Unauthorized")
   }
+
+  const { bookingId } = req.params as z.infer<
+    typeof bookingValidator.deleteBookingValidator
+  >["params"]
 
   await bookingService.remove(bookingId)
   res.sendStatus(StatusCodes.OK)
@@ -44,11 +40,6 @@ const deleteBooking = async (req: Request, res: Response) => {
 
 const getBooking = async (req: Request, res: Response) => {
   const booking = await bookingService.getById(req.params.reservationId)
-
-  if (!booking) {
-    throw new RequestError(StatusCodes.NOT_FOUND, "Booking not found")
-  }
-
   res.json(booking)
 }
 
@@ -56,7 +47,6 @@ const getBookingsByReservableId = async (req: Request, res: Response) => {
   const bookings = await bookingService.getAllByReservableId(
     req.params.reservableId
   )
-
   res.json(bookings)
 }
 

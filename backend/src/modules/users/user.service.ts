@@ -9,7 +9,6 @@ import client from "../../db/prisma"
 import { emailUtils } from "../../utils/email"
 import env from "../../utils/env"
 import { RequestError } from "../../utils/errors"
-import { userUtils } from "./user.utils"
 import { userValidator } from "./user.validator"
 
 export const USER_PROFILE_IMAGES = path.join(
@@ -106,7 +105,7 @@ const getPrivilege = async (unique: Prisma.UserWhereUniqueInput) => {
 
 /**
  *  This user object should not be returned to the client.
- *  ! Only for backend usage!
+ *  Only for backend usage.
  *
  * @param {Prisma.UserWhereUniqueInput} unique - The unique identifier of the user
  */
@@ -117,49 +116,87 @@ const get = async (unique: Prisma.UserWhereUniqueInput) => {
 }
 
 /**
+ * Lightweight version of the user data.
+ * Can be returned to the client
+ * @param {Prisma.UserWhereUniqueInput} unique - The unique identifier(s) of the user
+ */
+const getSimple = async (unique: Prisma.UserWhereUniqueInput | string[]) => {
+  const select: Prisma.UserSelect = {
+    id: true,
+    firstName: true,
+    lastName: true,
+    email: true,
+    bio: true,
+    privilege: true,
+    lastLogin: true,
+  }
+
+  if (Array.isArray(unique)) {
+    // FIXME: only searching through user id's for now
+    return await client.user.findMany({
+      where: { id: { in: unique } },
+      select,
+    })
+  }
+
+  return await client.user.findUnique({
+    where: unique,
+    select,
+  })
+}
+
+/**
  * Full profile of the user.
  * Can be returned to the client
  * @param {Prisma.UserWhereUniqueInput} unique - The unique identifier of the user
  */
-const getUser = async (unique: Prisma.UserWhereUniqueInput) => {
+const getUserProfile = async (unique: Prisma.UserWhereUniqueInput) => {
   return await client.user.findUnique({
     where: unique,
-    select: userUtils.userSelectInput,
-  })
-}
-
-/**
- * Can be returned to the client
- * @param {Prisma.UserWhereInput} whereInput - The unique identifier of the user
- */
-const getUsers = async (whereInput: Prisma.UserWhereInput) => {
-  return await client.user.findMany({
-    where: whereInput,
-    select: userUtils.userSelectInput,
-  })
-}
-
-/**
- * Smaller profile return.
- * Can be returned to the client
- * @param {Prisma.UserWhereUniqueInput} unique - The unique identifier of the user
- */
-const getUserSimple = async (unique: Prisma.UserWhereUniqueInput) => {
-  return await client.user.findUnique({
-    where: unique,
-    select: userUtils.userSimpleSelectInput,
-  })
-}
-
-/**
- * Smaller profile return.
- * Can be returned to the client
- * @param {Prisma.UserWhereUniqueInput} unique - The unique identifier of the user
- */
-const getUsersSimple = async (whereInput: Prisma.UserWhereInput) => {
-  return await client.user.findMany({
-    where: whereInput,
-    select: userUtils.userSimpleSelectInput,
+    select: {
+      firstName: true,
+      lastName: true,
+      bio: true,
+      email: true,
+      privilege: true,
+      lastLogin: true,
+      roles: {
+        select: {
+          role: {
+            select: {
+              name: true,
+            },
+          },
+          isInterested: true,
+        },
+      },
+      skills: {
+        select: {
+          skill: {
+            select: {
+              name: true,
+            },
+          },
+          isDesired: true,
+        },
+      },
+      studentProfile: {
+        select: {
+          hasGraduated: true,
+          enrollmentYear: true,
+          studyTrack: {
+            select: {
+              name: true,
+            },
+          },
+          competenceTrack: {
+            select: {
+              name: true,
+            },
+          },
+        },
+      },
+    },
   })
 }
 
@@ -192,11 +229,9 @@ const userService = {
   update,
   remove,
   get,
+  getSimple,
   getAll,
-  getUser,
-  getUsers,
-  getUserSimple,
-  getUsersSimple,
+  getUserProfile,
   getUserLogo,
   isCommonPassword,
   getPrivilege,
