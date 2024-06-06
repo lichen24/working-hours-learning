@@ -21,6 +21,7 @@ const addCourse = async (data: Prisma.CourseCreateInput) => {
       name: data.name,
       isActive: data.isActive,
       isInternship: data.isInternship,
+      requiredHours: data.requiredHours,
     },
   })
 }
