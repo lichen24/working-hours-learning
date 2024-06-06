@@ -42,6 +42,11 @@ const createProject = async (req: Request, res: Response) => {
 
   await projectService.createProject({
     ...projectCreateData,
+    projectPhases: {
+      create: {
+        startDate: new Date(),
+      },
+    },
     languages: {
       createMany: {
         data: languages.map((langCode) => ({
@@ -54,8 +59,21 @@ const createProject = async (req: Request, res: Response) => {
   res.sendStatus(StatusCodes.OK)
 }
 
+const startNewPhase = async (req: Request, res: Response) => {
+  const { startDate } = req.body as z.infer<
+    typeof projectValidator.startNewPhaseValidator
+  >["body"]
+  const projectId = req.params.projectId
+
+  await projectService.startNewPhase(projectId, startDate)
+
+  res.sendStatus(StatusCodes.OK)
+}
+
 export const projectController = {
   getAllProjects,
   getProjectById,
   createProject,
+
+  startNewPhase,
 }

@@ -21,7 +21,7 @@ userRouter.post(
   userController.updateUser
 )
 
-userRouter.get("/picture/:userId", userController.getUserPicture)
+userRouter.get("/image/:userId", userController.getUserProfileImage)
 
 userRouter.get(
   "/:userId",

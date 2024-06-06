@@ -35,8 +35,19 @@ const createProjectValidator = z.object({
   }),
 })
 
+const startNewPhaseValidator = z.object({
+  body: z.object({
+    startDate: z.string().datetime(),
+  }),
+  params: z.object({
+    projectId: z.string().uuid(),
+  }),
+})
+
 export const projectValidator = {
   getProjectByIdValidator,
   getAllProjectsValidator,
   createProjectValidator,
+
+  startNewPhaseValidator,
 }

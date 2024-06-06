@@ -6,7 +6,9 @@ import path from "path"
 import { z } from "zod"
 import env from "../../utils/env"
 import { RequestError } from "../../utils/errors"
+import { courseService } from "../course/course.service"
 import userService, { USER_PROFILE_IMAGES } from "./user.service"
+import { userUtils } from "./user.utils"
 import { userValidator } from "./user.validator"
 
 const createUser = async (req: Request, res: Response) => {
@@ -46,14 +48,20 @@ const getUser = async (req: Request, res: Response) => {
     id: userId,
   })
 
+  const coursesOnStudent = await courseService.getCoursesByUserId(userId)
+  const course = coursesOnStudent.find(
+    (courseOnStudent) =>
+      courseOnStudent.course.isActive && courseOnStudent.course.isInternship
+  )
+
   if (!user) {
     throw new RequestError(StatusCodes.NOT_FOUND, "User not found")
   }
 
-  res.json(user)
+  res.json(userUtils.userResponseMap(user, !!course))
 }
 
-const getUserPicture = async (
+const getUserProfileImage = async (
   req: Request<{ userId: string }>,
   res: Response
 ) => {
@@ -95,6 +103,6 @@ export const userController = {
   createUser,
   updateUser,
   getUser,
-  getUserPicture,
+  getUserProfileImage,
   confirmUserEmail,
 }

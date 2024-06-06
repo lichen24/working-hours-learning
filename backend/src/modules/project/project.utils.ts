@@ -1,4 +1,5 @@
 import { Prisma } from "@prisma/client"
+import { languageMap } from "../../db/languages"
 
 type PrismaProjectPayload = Prisma.ProjectGetPayload<{
   select: typeof projectSelectInput
@@ -29,7 +30,7 @@ const projectSelectInput = Prisma.validator<Prisma.ProjectSelect>()({
   },
   startDate: true,
   endDate: true,
-  projectPhase: true,
+  projectPhases: true,
   openPositionsOnProject: {
     select: {
       count: true,
@@ -49,6 +50,8 @@ const projectResponseMap = (project: PrismaProjectPayload) => {
     id: project.id,
     name: project.name,
     description: project.description,
+
+    languages: project.languages.map((lang) => languageMap[lang.code]),
 
     // Members
     projectMembers: project.projectMembers.map((member) => ({
@@ -73,7 +76,7 @@ const projectResponseMap = (project: PrismaProjectPayload) => {
     // Dates
     startDate: project.startDate,
     endDate: project.endDate,
-    projectPhase: project.projectPhase,
+    projectPhases: project.projectPhases,
   }
 }
 
