@@ -45,11 +45,11 @@ async function main() {
         data: competenceTrack,
       })
       console.log(
-        `Created comptetence track with name "${competenceTrack.name}"`
+        `Created competence track with name "${competenceTrack.name}"`
       )
     } catch (err) {
       console.error(
-        `Failed to create comptetence track with name "${competenceTrack.name}"`
+        `Failed to create competence track with name "${competenceTrack.name}"`
       )
     }
   }
