@@ -168,10 +168,9 @@ const schema = {
   managerId: z.string().optional(),
   ownerId: z.string(),
   status: z.enum(["OPEN", "ONGOING", "COMPLETED"]),
-  start: z.string(),
-  end: z.string(),
+  startDate: z.string().datetime(),
+  endDate: z.string().datetime(),
   languages: z.string().min(2).max(2).array(), // [en , fi]
-  logo: z.any(), //Multipart form file
 }
 ```
 
