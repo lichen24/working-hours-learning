@@ -1,9 +1,9 @@
 -- CreateTable
 CREATE TABLE `project_open_positions` (
     `id` VARCHAR(191) NOT NULL,
+    `count` TINYINT NOT NULL,
     `projectId` VARCHAR(191) NOT NULL,
     `roleId` VARCHAR(191) NOT NULL,
-    `count` TINYINT NOT NULL,
 
     UNIQUE INDEX `project_open_positions_projectId_roleId_key`(`projectId`, `roleId`),
     PRIMARY KEY (`id`)
@@ -12,17 +12,15 @@ CREATE TABLE `project_open_positions` (
 -- CreateTable
 CREATE TABLE `projects_applications` (
     `id` VARCHAR(191) NOT NULL,
-    `projectId` VARCHAR(191) NOT NULL,
-    `applicantId` VARCHAR(191) NOT NULL,
-    `roleId` VARCHAR(191) NOT NULL,
-    `skillId` VARCHAR(191) NOT NULL,
-    `courseId` VARCHAR(191) NOT NULL,
     `priority` TINYINT NOT NULL,
     `body` VARCHAR(191) NOT NULL,
-    `appliedAt` DATETIME(3) NOT NULL DEFAULT CURRENT_TIMESTAMP(3),
     `status` ENUM('OPEN', 'REJECTED', 'ACCEPTED') NOT NULL DEFAULT 'OPEN',
+    `appliedAt` DATETIME(3) NOT NULL DEFAULT CURRENT_TIMESTAMP(3),
+    `applicantId` VARCHAR(191) NOT NULL,
+    `projectId` VARCHAR(191) NOT NULL,
+    `roleId` VARCHAR(191) NOT NULL,
 
-    UNIQUE INDEX `projects_applications_priority_courseId_applicantId_key`(`priority`, `courseId`, `applicantId`),
+    UNIQUE INDEX `projects_applications_priority_applicantId_key`(`priority`, `applicantId`),
     UNIQUE INDEX `projects_applications_applicantId_roleId_projectId_key`(`applicantId`, `roleId`, `projectId`),
     PRIMARY KEY (`id`)
 ) DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
@@ -324,19 +322,13 @@ ALTER TABLE `project_open_positions` ADD CONSTRAINT `project_open_positions_proj
 ALTER TABLE `project_open_positions` ADD CONSTRAINT `project_open_positions_roleId_fkey` FOREIGN KEY (`roleId`) REFERENCES `roles`(`id`) ON DELETE RESTRICT ON UPDATE CASCADE;
 
 -- AddForeignKey
-ALTER TABLE `projects_applications` ADD CONSTRAINT `projects_applications_projectId_fkey` FOREIGN KEY (`projectId`) REFERENCES `projects`(`id`) ON DELETE RESTRICT ON UPDATE CASCADE;
-
--- AddForeignKey
 ALTER TABLE `projects_applications` ADD CONSTRAINT `projects_applications_applicantId_fkey` FOREIGN KEY (`applicantId`) REFERENCES `users`(`id`) ON DELETE RESTRICT ON UPDATE CASCADE;
 
 -- AddForeignKey
+ALTER TABLE `projects_applications` ADD CONSTRAINT `projects_applications_projectId_fkey` FOREIGN KEY (`projectId`) REFERENCES `projects`(`id`) ON DELETE RESTRICT ON UPDATE CASCADE;
+
+-- AddForeignKey
 ALTER TABLE `projects_applications` ADD CONSTRAINT `projects_applications_roleId_fkey` FOREIGN KEY (`roleId`) REFERENCES `roles`(`id`) ON DELETE RESTRICT ON UPDATE CASCADE;
-
--- AddForeignKey
-ALTER TABLE `projects_applications` ADD CONSTRAINT `projects_applications_skillId_fkey` FOREIGN KEY (`skillId`) REFERENCES `skills`(`id`) ON DELETE RESTRICT ON UPDATE CASCADE;
-
--- AddForeignKey
-ALTER TABLE `projects_applications` ADD CONSTRAINT `projects_applications_courseId_fkey` FOREIGN KEY (`courseId`) REFERENCES `courses`(`id`) ON DELETE RESTRICT ON UPDATE CASCADE;
 
 -- AddForeignKey
 ALTER TABLE `course_students` ADD CONSTRAINT `course_students_courseId_fkey` FOREIGN KEY (`courseId`) REFERENCES `courses`(`id`) ON DELETE RESTRICT ON UPDATE CASCADE;

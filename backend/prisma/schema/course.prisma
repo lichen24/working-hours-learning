@@ -5,12 +5,11 @@ model Course {
     isInternship  Boolean
     priorityIndex Int     @unique @default(autoincrement())
 
-    coursesOnStudent      CoursesOnStudent[]
-    applicationsOnProject ApplicationsOnProject[]
-    peerAssessments       PeerAssessment[]
-    selfAssessments       SelfAssessment[]
-    projectWeeks          ProjectWeek[]
-    playBookEntrys        PlayBookEntry[]
+    coursesOnStudent CoursesOnStudent[]
+    peerAssessments  PeerAssessment[]
+    selfAssessments  SelfAssessment[]
+    projectWeeks     ProjectWeek[]
+    playBookEntrys   PlayBookEntry[]
 
     @@map("courses")
 }

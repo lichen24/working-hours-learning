@@ -3,6 +3,7 @@ import { Request, Response } from "express"
 import { StatusCodes } from "http-status-codes"
 import { z } from "zod"
 import { RequestError } from "../../utils/errors"
+import { courseService } from "../course/course.service"
 import userService from "../users/user.service"
 import { applicationService } from "./application.service"
 import { applicationValidator } from "./application.validator"
@@ -37,20 +38,15 @@ async function getApplication(req: Request, res: Response) {
 
 async function createApplication(req: Request, res: Response) {
   const {
-    projectId,
-    courseId,
-    roleId,
-    skillId,
+    openPositionId,
     priority,
     body: applicationContent,
   } = req.body as z.infer<
     typeof applicationValidator.createApplicationValidation
   >["body"]
 
-  const positionsOpen = await applicationService.getProjectPositionsOpenCount(
-    projectId,
-    roleId
-  )
+  const positionsOpen =
+    await applicationService.getProjectPositionsOpenCount(openPositionId)
 
   if (positionsOpen === 0) {
     throw new RequestError(
@@ -59,9 +55,8 @@ async function createApplication(req: Request, res: Response) {
     )
   }
 
-  const isUserInActiveCourse = await applicationService.isUserInActiveCourse(
-    req.user!.userId,
-    courseId
+  const isUserInActiveCourse = await courseService.isUserInActiveCourse(
+    req.user!.userId
   )
 
   if (!isUserInActiveCourse) {
@@ -71,12 +66,17 @@ async function createApplication(req: Request, res: Response) {
     )
   }
 
+  const openPositionOnProject =
+    await applicationService.getOpenPositionById(openPositionId)
+
+  if (!openPositionOnProject) {
+    throw new RequestError(StatusCodes.NOT_FOUND, "Open position not found.")
+  }
+
   await applicationService.createApplication({
-    projectId,
+    projectId: openPositionOnProject.projectId,
     applicantId: req.user!.userId,
-    roleId,
-    skillId,
-    courseId,
+    roleId: openPositionOnProject.roleId,
     priority,
     body: applicationContent,
   })
