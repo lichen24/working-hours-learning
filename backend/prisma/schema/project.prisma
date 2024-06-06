@@ -13,7 +13,7 @@ model Project {
 
     skillsInProject SkillOnProject[]
 
-    projectMembers         PositionsOnUser[]
+    projectMembers         ProjectMemberPosition[]
     applications           ApplicationsOnProject[]
     languages              LanguagesOnProject[]
     openPositionsOnProject OpenPositionsOnProject[]
@@ -56,4 +56,21 @@ enum ProjectStatus {
     UPCOMING
     ONGOING
     COMPLETED
+}
+
+model ProjectMemberPosition {
+    user   User   @relation(fields: [userId], references: [id])
+    userId String
+
+    project   Project @relation(fields: [projectId], references: [id])
+    projectId String
+
+    role   Role   @relation("positions", fields: [roleId], references: [id])
+    roleId String
+
+    joinedAt DateTime  @default(now())
+    leftAt   DateTime?
+
+    @@id([userId, roleId])
+    @@map("users_positions")
 }
