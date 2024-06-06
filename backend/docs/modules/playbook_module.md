@@ -72,6 +72,7 @@ enum Semester {
     accepted: boolean
 }
 ```
+
 **Requirements:**
 
 - Must be logged in
