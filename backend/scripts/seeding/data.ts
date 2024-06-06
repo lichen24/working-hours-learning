@@ -185,6 +185,7 @@ export const hardcodedCourse: CreateCourseSeed[] = [
     isActive: true,
     isInternship: true,
     priorityIndex: 1,
+    requiredHours: 270,
   },
 ]
 
