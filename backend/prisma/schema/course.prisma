@@ -4,6 +4,7 @@ model Course {
     isActive      Boolean
     isInternship  Boolean
     priorityIndex Int     @unique @default(autoincrement())
+    requiredHours Int
 
     coursesOnStudent      CoursesOnStudent[]
     applicationsOnProject ApplicationsOnProject[]

@@ -20,6 +20,7 @@ model Project {
     peerAssessments        PeerAssessment[]
     selfAssessments        SelfAssessment[]
     projectWorks           ProjectWork[]
+    projectWeeks           ProjectWeek[]
 
     @@map("projects")
 }
