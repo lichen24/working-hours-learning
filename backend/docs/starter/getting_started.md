@@ -35,6 +35,7 @@ Style guide docs can be found [here](https://git.dc.turkuamk.fi/cataclysm/pg2.0-
 - Jest
 - Prisma
 - Bcrypt
+- Git
 
 ### Quickstart
 
