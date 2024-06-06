@@ -34,9 +34,22 @@ const getCoursesByUserId = async (userId: string) => {
   })
 }
 
+/**
+ * Function to check if a user is enrolled in an active course
+ */
+async function isUserInActiveCourse(userId: string): Promise<boolean> {
+  const result = await client.coursesOnStudent.findFirst({
+    where: { studentId: userId, course: { isActive: true } },
+  })
+
+  return !!result
+}
+
 export const courseService = {
   getAll,
   getById,
   getCoursesByUserId,
   addCourse,
+
+  isUserInActiveCourse,
 }

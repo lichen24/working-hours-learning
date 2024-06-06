@@ -6,12 +6,11 @@ model Course {
     priorityIndex Int     @unique @default(autoincrement())
     requiredHours Int
 
-    coursesOnStudent      CoursesOnStudent[]
-    applicationsOnProject ApplicationsOnProject[]
-    peerAssessments       PeerAssessment[]
-    selfAssessments       SelfAssessment[]
-    projectWeeks          ProjectWeek[]
-    playBookEntrys        PlayBookEntry[]
+    coursesOnStudent CoursesOnStudent[]
+    peerAssessments  PeerAssessment[]
+    selfAssessments  SelfAssessment[]
+    projectWeeks     ProjectWeek[]
+    playBookEntrys   PlayBookEntry[]
 
     @@map("courses")
 }
