@@ -13,32 +13,58 @@
 - 500 Internal Server Error
 - 200 OK
 
-**Example Response:**
+**Body Response:**
 
-- Response will always return an array, **expect** when an error occurs
+- Response will always return an array (if no errors occur)
 
-```json
-[
-  {
-    "id": "bcc2f8c8-9f6a-4adf-ae07-a5ef7fda888a",
-    "name": "Mendelevium",
-    "description": "Amet laboriosam substantia cotidie. Amo deleo vere aveho tergum spiritus aurum. ",
-    "logoUrl": "http://localhost:3001/api/v1/project/logo/bcc2f8c8-9f6a-4adf-ae07-a5ef7fda888a",
-    "projectManager": null,
-    "projectOwner": {
-      "id": "ee24a689-02a5-4ea6-8a12-814835b95adf",
-      "firstName": "Candy",
-      "lastName": "ADMIN",
-      "email": "admin@turkuamk.fi"
-    },
-    "projectMembers": [],
-    "openPositionsOnProject": [],
-    "skillsInProject": [],
-    "startDate": "2023-11-21T00:00:00.000Z",
-    "endDate": "2023-11-21T00:00:00.000Z",
-    "projectPhase": 2
-  }
-]
+```typescript
+// Response will be an array of projects
+const body: Project[]
+
+interface Project {
+  // Basic information
+  id: string
+  name: string
+  description: string
+  isUnderNDA: boolean
+  languages: string[] // Languages in readable format
+
+  // Members
+  projectMembers: ProjectMember[]
+
+  // Opens positions and skills
+  openPositionsOnProject: OpenPositionsOnProject[]
+  skillsInProject: string[]
+
+  // Dates
+  startDate: string // ISO date in string format
+  endDate: string // ISO date in string format
+  projectPhases: ProjectPhase[]
+}
+
+interface ProjectMember {
+  id: string
+  firstName: string
+  lastName: string
+  email: string
+  // TODO: add status (inactive, active, etc.)
+  role: Role
+}
+
+interface OpenPositionOnProject {
+  id: string
+  role: string
+  skills: string[]
+  count: number
+}
+
+interface ProjectPhase {
+  id: string
+
+  phase: number
+  startDate: string // ISO date in string format
+  endDate: string // ISO date in string format
+}
 ```
 
 ## Get Project by ID
@@ -49,35 +75,62 @@
 
 - `projectId`: The unique identifier of the project (UUID)
 
+**Response Body:**
+
+```typescript
+// Response will be a single project
+const body: Project
+
+interface Project {
+  // Basic information
+  id: string
+  name: string
+  description: string
+  isUnderNDA: boolean
+  languages: string[] // Languages in readable format
+
+  // Members
+  projectMembers: ProjectMember[]
+
+  // Opens positions and skills
+  openPositionsOnProject: OpenPositionsOnProject[]
+  skillsInProject: string[]
+
+  // Dates
+  startDate: string // ISO date in string format
+  endDate: string // ISO date in string format
+  projectPhases: ProjectPhase[]
+}
+
+interface ProjectMember {
+  id: string
+  firstName: string
+  lastName: string
+  email: string
+  // TODO: add status (inactive, active, etc.)
+  role: Role
+}
+
+interface OpenPositionOnProject {
+  id: string
+  role: string
+  skills: string[]
+  count: number
+}
+
+interface ProjectPhase {
+  id: string
+  phase: number
+  startDate: string // ISO date in string format
+  endDate: string // ISO date in string format
+}
+```
+
 **Response:**
 
 - 500 Internal Server Error
 - 404 Not Found
 - 200 OK
-
-**Example Response:**
-
-```json
-{
-  "id": "bcc2f8c8-9f6a-4adf-ae07-a5ef7fda888a",
-  "name": "Mendelevium",
-  "description": "Amet laboriosam substantia cotidie. Amo deleo vere aveho tergum spiritus aurum. ",
-  "logoUrl": "http://localhost:3001/api/v1/project/logo/bcc2f8c8-9f6a-4adf-ae07-a5ef7fda888a",
-  "projectManager": null,
-  "projectOwner": {
-    "id": "ee24a689-02a5-4ea6-8a12-814835b95adf",
-    "firstName": "Candy",
-    "lastName": "ADMIN",
-    "email": "admin@turkuamk.fi"
-  },
-  "projectMembers": [],
-  "openPositionsOnProject": [],
-  "skillsInProject": [],
-  "startDate": "2023-11-21T00:00:00.000Z",
-  "endDate": "2023-11-21T00:00:00.000Z",
-  "projectPhase": 2
-}
-```
 
 ## Add New Project
 
@@ -86,17 +139,39 @@
 **Body:**
 
 ```typescript
-{
-    name: z.string().min(2).max(40),
-    description: z.string().min(0).max(150),
-    scope: z.enum(["INTERNAL", "EXTERNAL"]),
-    managerId: z.string().optional(),
-    ownerId: z.string(),
-    status: z.enum(["OPEN", "ONGOING", "COMPLETED"]),
-    start: z.string(),
-    end: z.string(),
-    languages: z.string().min(2).max(2).array(), // [en , fi]
-    logo: z.any(), //Multipart form file
+interface ProjectCreate {
+    name: string
+    description: string
+    scope: ProjectScope
+    status: ProjectStatus
+    startDate: string // ISO date format
+    endDate: string // ISO date format
+    languages: string[] // Use the ISO two-letter standard https://www.loc.gov/standards/iso639-2/php/code_list.php
+}
+
+enum ProjectScope = {
+    INTERNAL = "INTERNAL",
+    EXTERNAL = "EXTERNAL",
+}
+
+enum ProjectStatus = {
+    UPCOMING = "UPCOMING",
+    ONGOING = "ONGOING",
+    COMPLETED = "COMPLETED",
+}
+
+// Zed Schema
+const schema = {
+  name: z.string().min(2).max(40),
+  description: z.string().min(0).max(150),
+  scope: z.enum(["INTERNAL", "EXTERNAL"]),
+  managerId: z.string().optional(),
+  ownerId: z.string(),
+  status: z.enum(["OPEN", "ONGOING", "COMPLETED"]),
+  start: z.string(),
+  end: z.string(),
+  languages: z.string().min(2).max(2).array(), // [en , fi]
+  logo: z.any(), //Multipart form file
 }
 ```
 
