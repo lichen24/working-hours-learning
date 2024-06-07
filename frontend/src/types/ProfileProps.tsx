@@ -27,14 +27,15 @@ export interface ProfileProps {
   lastName: string
   email: string
   discord?: string
+  // todo: linkedin
   class: string // TODO: Better name than class
   graduated: boolean
   available: boolean
-  visiableInStaffPage: boolean
-  aboutMe?: string
+  visiableInStaffPage: boolean // todo: delete
+  aboutMe?: string // todo: bio
   interestedRoles: string[]
   notInterestedRoles: string[]
-  skills: string[]
+  skills: string[] // todo
   skillsToLearn: string[]
   openApplications: OpenApplicationsProps[]
   currentProjects: CurrentProjectsProps[]
