@@ -162,18 +162,88 @@ const getInternship = async (unique: Prisma.CourseWhereUniqueInput) => {
   }
 }
 
-const getRemoteHoursCourse = async () => {}
+const getRemoteHoursCourse = async (
+  userId: string,
+  data: z.infer<typeof ProjectWorkValidator.getFullCourse>["body"]
+) => {
+  const Hours = await client.projectWork.findMany({
+    where: {
+      userId: userId,
+      courseId: data.courseId,
+      remoteWork: true,
+    },
+  })
+  return Hours
+}
 
-const getOnsiteHoursCourse = async () => {}
+const getOnsiteHoursCourse = async (
+  userId: string,
+  data: z.infer<typeof ProjectWorkValidator.getFullCourse>["body"]
+) => {
+  const Hours = await client.projectWork.findMany({
+    where: {
+      userId: userId,
+      courseId: data.courseId,
+      remoteWork: false,
+    },
+  })
+  return Hours
+}
 
-const getRemoteHoursProject = async () => {}
+const getRemoteHoursProject = async (
+  userId: string,
+  data: z.infer<typeof ProjectWorkValidator.getFullProject>["body"]
+) => {
+  const Hours = await client.projectWork.findMany({
+    where: {
+      userId: userId,
+      courseId: data.projectId,
+      remoteWork: false,
+    },
+  })
+  return Hours
+}
 
-const getOnsiteHoursProject = async () => {}
+const getOnsiteHoursProject = async (
+  userId: string,
+  data: z.infer<typeof ProjectWorkValidator.getFullProject>["body"]
+) => {
+  const Hours = await client.projectWork.findMany({
+    where: {
+      userId: userId,
+      projectId: data.projectId,
+      remoteWork: true,
+    },
+  })
+  return Hours
+}
 
-const getRemoteHoursWeek = async () => {}
-
-const getOnsiteHoursWeek = async () => {}
-
+const getRemoteHoursWeek = async (
+  userId: string,
+  data: z.infer<typeof ProjectWorkValidator.projectWorkWeekGet>["body"]
+) => {
+  const Hours = await client.projectWork.findMany({
+    where: {
+      userId: userId,
+      weekId: data.weekId,
+      remoteWork: true,
+    },
+  })
+  return Hours
+}
+const getOnsiteHoursWeek = async (
+  userId: string,
+  data: z.infer<typeof ProjectWorkValidator.projectWorkWeekGet>["body"]
+) => {
+  const Hours = await client.projectWork.findMany({
+    where: {
+      userId: userId,
+      weekId: data.weekId,
+      remoteWork: false,
+    },
+  })
+  return Hours
+}
 const projectWorkService = {
   create,
   get,
