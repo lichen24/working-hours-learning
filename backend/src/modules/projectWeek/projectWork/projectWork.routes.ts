@@ -58,3 +58,20 @@ projectWorkRouter.delete(
     projectWorkController.ProjectWorkRemove(res, req)
   }
 )
+
+projectWorkRouter.get(
+  "course/:id/",
+  authMiddleware.verifyOrThrow,
+  validator(ProjectWorkValidator.getFullCourse),
+  (res, req) => {
+    projectWorkController.ProjectHoursFromFullCourse(res, req)
+  }
+)
+projectWorkRouter.get(
+  "course/:id/off",
+  authMiddleware.verifyOrThrow,
+  validator(ProjectWorkValidator.getFullCourse),
+  (res, req) => {
+    projectWorkController.ProjectHoursFullCourseRemote(res, req)
+  }
+)
