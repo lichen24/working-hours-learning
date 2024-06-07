@@ -20,9 +20,9 @@ const createNewPlaybookEntry = async (req: Request, res: Response) => {
   const studentsCourses = await playbookService.getStudentsCourses(userId)
   const reversedStudentsCourses = studentsCourses.slice().reverse()
 
-  const isIntern = reversedStudentsCourses.some((course) => course.isInternship)
+  const isIntern = reversedStudentsCourses.some((course) => course.course.isInternship)
   const courseId = isIntern
-    ? reversedStudentsCourses.find((course) => course.isInternship)?.courseId
+    ? reversedStudentsCourses.find((course) => course.course.isInternship)?.courseId
     : reversedStudentsCourses.length > 0
       ? reversedStudentsCourses[0].courseId
       : ""

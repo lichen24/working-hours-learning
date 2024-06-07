@@ -172,40 +172,16 @@ const fetchUserId = async (req: Request, res: Response) => {
  * Function to get student's courses and process them
  * 
  * @param studentId - Student's ID
- * @returns - An array of objects which have student's courses information, ID, name and if it is an internship
+ * @returns
  */
 const getStudentsCourses = async (studentId: string) => {
-  const studentsCourses = await client.coursesOnStudent.findMany({
+  const courses = await client.coursesOnStudent.findMany({
     where: {
-      studentId,
+      studentId: studentId,
     },
+    include: { course: true },
   })
-
-  const processedStudentsCourses = await Promise.all(
-    studentsCourses.map(async (course) => {
-      const courseDetails = await client.course.findUnique({
-        where: {
-          id: course.courseId,
-        },
-      })
-      if (!courseDetails) {
-        throw new RequestError(
-          StatusCodes.NOT_FOUND,
-          "Course details not found!"
-        )
-      }
-      return {
-        courseId: course.courseId,
-        courseName: courseDetails.name,
-        isInternship: courseDetails.name.toLowerCase() === "internship",
-      }
-    })
-  )
-
-  const validStudentsCourses = processedStudentsCourses.filter(
-    (course) => course !== null
-  )
-  return validStudentsCourses
+  return courses
 }
 
 /**
