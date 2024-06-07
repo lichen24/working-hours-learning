@@ -25,8 +25,4 @@ If you do not follow this guide, your commits will not be accepted.
 
 * This guide should help keep the codebase structure clear and your code quality high.
 
-## API docs
-
-Docs regarding our [**API**](https://git.dc.turkuamk.fi/cataclysm/pg2.0-backend/-/tree/mathias/docs/modules?ref_type=heads).
-
 ### Good luck!

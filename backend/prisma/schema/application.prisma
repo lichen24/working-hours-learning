@@ -1,10 +1,12 @@
 model OpenPositionsOnProject {
-    id        String  @id @default(uuid())
+    id    String @id @default(uuid())
+    count Int    @db.TinyInt
+
     projectId String
-    project   Project @relation(fields: [projectId], references: [id])
     roleId    String
-    role      Role    @relation(fields: [roleId], references: [id])
-    count     Int     @db.TinyInt
+
+    project Project @relation(fields: [projectId], references: [id])
+    role    Role    @relation(fields: [roleId], references: [id])
 
     @@unique([projectId, roleId])
     @@map("project_open_positions")
@@ -17,30 +19,22 @@ enum ApplicationStatus {
 }
 
 model ApplicationsOnProject {
-    id String @id @default(uuid())
+    id       String            @id @default(uuid())
+    priority Int               @db.TinyInt
+    body     String
+    status   ApplicationStatus @default(OPEN)
 
-    project   Project @relation(fields: [projectId], references: [id])
-    projectId String
-
-    applicant   User   @relation(fields: [applicantId], references: [id])
-    applicantId String
-
-    role   Role   @relation(fields: [roleId], references: [id])
-    roleId String
-
-    skill   Skill  @relation(fields: [skillId], references: [id])
-    skillId String
-
-    course   Course @relation(fields: [courseId], references: [id])
-    courseId String
-
-    priority  Int      @db.TinyInt
-    body      String
     appliedAt DateTime @default(now())
 
-    status ApplicationStatus @default(OPEN)
+    applicantId String
+    projectId   String
+    roleId      String
 
-    @@unique([priority, courseId, applicantId])
+    applicant User    @relation(fields: [applicantId], references: [id])
+    project   Project @relation(fields: [projectId], references: [id])
+    role      Role    @relation(fields: [roleId], references: [id])
+
+    @@unique([priority, applicantId])
     @@unique([applicantId, roleId, projectId])
     @@map("projects_applications")
 }

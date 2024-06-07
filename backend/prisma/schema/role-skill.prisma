@@ -3,9 +3,8 @@ model Skill {
     name          String          @db.VarChar(50)
     rolesOnSkills RolesOnSkills[]
 
-    applications ApplicationsOnProject[]
-    users        SkillsOnUser[]
-    projects     SkillOnProject[]
+    users    SkillsOnUser[]
+    projects SkillOnProject[]
 
     @@map("skills")
 }
@@ -14,12 +13,12 @@ model Role {
     id   String @id @default(uuid())
     name String @db.VarChar(50)
 
-    users                  RolesOnUser[]            @relation("roles")
-    positions              PositionsOnUser[]        @relation("positions")
-    applications           ApplicationsOnProject[]
-    openPositionsOnProject OpenPositionsOnProject[]
-    projectWork            ProjectWork[]
-    rolesOnSkills          RolesOnSkills[]
+    users                   RolesOnUser[]            @relation("roles")
+    projectMembersPositions ProjectMemberPosition[]  @relation("positions")
+    applications            ApplicationsOnProject[]
+    openPositionsOnProject  OpenPositionsOnProject[]
+    projectWork             ProjectWork[]
+    rolesOnSkills           RolesOnSkills[]
 
     @@map("roles")
 }
@@ -64,19 +63,4 @@ model RolesOnUser {
 
     @@id([userId, roleId])
     @@map("users_roles")
-}
-
-model PositionsOnUser {
-    user      User    @relation(fields: [userId], references: [id])
-    userId    String
-    project   Project @relation(fields: [projectId], references: [id])
-    projectId String
-    role      Role    @relation("positions", fields: [roleId], references: [id])
-    roleId    String
-
-    joinedAt DateTime  @default(now())
-    leftAt   DateTime?
-
-    @@id([userId, roleId])
-    @@map("users_positions")
 }

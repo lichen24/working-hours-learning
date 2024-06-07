@@ -11,6 +11,7 @@ const createCourseValidator = z.object({
     name: z.string({ message: "Course name cannot be empty" }),
     isActive: z.boolean(),
     isInternship: z.boolean(),
+    requiredHours: z.number(),
   }),
 })
 

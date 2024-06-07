@@ -35,7 +35,9 @@ enum Semester {
     AUTUMN
 }
 ```
+
 **Requirements**
+
 - Current logged-in user must be admin or super admin
 
 ## Get playbook by ID
@@ -67,6 +69,7 @@ enum Semester {
   }
 ]
 ```
+
 ## Get playbook by student's ID
 
 **Endpoint:** `GET /student/:studentId`
@@ -147,7 +150,6 @@ enum Semester {
 - 201 Created
 - 200 OK
 
-
 ## Delete playbook by ID
 
 **Endpoint:** `DELETE /:id`
@@ -157,6 +159,7 @@ enum Semester {
 - `id`: The unique identifier of the playbook
 
 **Response:**
+
 - 500 Internal Server Error
 - 404 Not Found
 - 200 OK

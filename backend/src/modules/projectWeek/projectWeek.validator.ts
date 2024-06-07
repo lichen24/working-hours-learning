@@ -7,12 +7,14 @@ const userId = z.string()
 const weekId = z.string()
 const sent = z.boolean()
 const accepted = z.boolean()
+const projectId = z.string()
 
 // @param createProjectWeek is oviusly create the db entry needs user, course and project to exist
 const createProjectWeek = z.object({
   body: z.object({
     isIntern,
     courseId,
+    projectId,
   }),
   params: z.object({
     userId: z.string().uuid().optional(),
@@ -32,6 +34,7 @@ const updateProjectWeek = z.object({
     adminsComment,
     accepted,
     weekId,
+    projectId,
   }),
   params: z.object({
     userId: z.string().uuid().optional(),
@@ -61,6 +64,15 @@ const getFullCourse = z.object({
   }),
   body: z.object({
     courseId,
+  }),
+})
+
+const getFullProject = z.object({
+  params: z.object({
+    userId: z.string().uuid().optional(),
+  }),
+  body: z.object({
+    projectId,
   }),
 })
 

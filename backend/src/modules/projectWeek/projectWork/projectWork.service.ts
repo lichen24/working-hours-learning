@@ -4,6 +4,7 @@ import { z } from "zod"
 import { Prisma } from "@prisma/client"
 import { RequestError } from "../../../utils/errors"
 import { StatusCodes } from "http-status-codes"
+import { STATUS_CODES } from "node:http"
 
 //Service for creating projectwork
 const create = async (
@@ -150,6 +151,17 @@ const getRole = async (unique: Prisma.RoleWhereUniqueInput) => {
   }
 }
 
+const getInternship = async (unique: Prisma.CourseWhereUniqueInput) => {
+  const Internship = await client.course.findUnique({
+    where: unique,
+  })
+  if (!Internship) {
+    throw new RequestError(StatusCodes.NOT_FOUND, "NonExistant")
+  } else {
+    return Internship.isInternship
+  }
+}
+
 const projectWorkService = {
   create,
   get,
@@ -163,6 +175,7 @@ const projectWorkService = {
   getCourseAllHours,
   deleteProjectWork,
   getRole,
+  getInternship,
 }
 
 export default projectWorkService

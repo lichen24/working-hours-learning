@@ -3,10 +3,7 @@ import { userValidator } from "../users/user.validator"
 
 const createApplicationValidation = z.object({
   body: z.object({
-    projectId: z.string().uuid(),
-    roleId: z.string().uuid(),
-    skillId: z.string().uuid(),
-    courseId: z.string().uuid(),
+    openPositionId: z.string().uuid(),
     priority: z
       .number()
       .min(0, '"priority" must be greater than or equal to 0')

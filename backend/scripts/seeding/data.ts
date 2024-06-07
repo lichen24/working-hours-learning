@@ -10,15 +10,12 @@ import {
 } from "@prisma/client"
 import bcrypt from "bcrypt"
 import { v4 as uuid } from "uuid"
-import languages from "../../src/db/languages.json"
-
-export type LangCode = keyof typeof languages
 
 const PASSWORD = bcrypt.hashSync("password", 10)
 
 export type CreateUserSeed = User
 export type CreateProjectSeed = Project & {
-  languages: { id: string; code: LangCode }[]
+  languages: { id: string; code: string }[]
   projectPhases: Prisma.ProjectPhaseCreateWithoutProjectInput[]
 }
 export type CreateCourseSeed = Course
@@ -188,6 +185,7 @@ export const hardcodedCourse: CreateCourseSeed[] = [
     isActive: true,
     isInternship: true,
     priorityIndex: 1,
+    requiredHours: 270,
   },
 ]
 
