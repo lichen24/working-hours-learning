@@ -118,6 +118,17 @@ const deleteWeek = async (unique: Prisma.ProjectWeekWhereUniqueInput) => {
   return getWeek
 }
 
+const getProject = async (unique: Prisma.ProjectWhereUniqueInput) => {
+  const project = await client.project.findUnique({
+    where: unique,
+  })
+  if (!project) {
+    throw new RequestError(StatusCodes.NOT_FOUND, "Foreignkey error")
+  } else {
+    return project
+  }
+}
+
 const projectWeekService = {
   create,
   get,
@@ -128,6 +139,7 @@ const projectWeekService = {
   getCourse,
   getCourseAllWork,
   deleteWeek,
+  getProject,
 }
 
 //Function to get current week seems to work, note considers january 1 to be in first week always and startign from there its not perfect
