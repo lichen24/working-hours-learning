@@ -111,19 +111,19 @@ const getCourseAllHours = async (
   userId: string,
   data: z.infer<typeof ProjectWorkValidator.getFullCourse>["body"]
 ) => {
-  const course = await client.projectWork.findMany({
+  const courseHours = await client.projectWork.findMany({
     where: {
       userId: userId,
       courseId: data.courseId,
     },
   })
-  if (!course) {
+  if (!courseHours) {
     throw new RequestError(
       StatusCodes.BAD_REQUEST,
       "No work done under user or wrong course"
     )
   } else {
-    return course
+    return courseHours
   }
 }
 //Delete work done for project

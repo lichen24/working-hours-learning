@@ -5,6 +5,7 @@ import { ProjectWorkValidator } from "./projectWork.validator"
 import { RequestError } from "../../../utils/errors"
 import { StatusCodes } from "http-status-codes"
 import { FetchUser } from "../projectWeek.controller"
+import { courseService } from "../../course/course.service"
 
 //Creates new projectWork entry
 const createNewProjectWork = async (req: Request, res: Response) => {
@@ -91,6 +92,7 @@ const ProjectHoursFromFullCourse = async (req: Request, res: Response) => {
   >["body"]
   var total = 0
   await projectWorkService.getCourse({ id: body.courseId })
+  const getCourse = await courseService.getRequiredHours({ id: body.courseId })
   const getWeeks = await projectWorkService.getCourseAllHours(userId, body)
   var map = getWeeks.map((element) => {
     var hours = calculateDuration(element.startTime, element.endTime)
@@ -98,7 +100,7 @@ const ProjectHoursFromFullCourse = async (req: Request, res: Response) => {
     return hours
   })
   console.log(map, total)
-  res.json({ getWeeks, "Hours: ": map, "Total: ": total })
+  res.json({ getWeeks, "Hours: ": map, "Total: ": total, getCourse })
 }
 //Remove work done
 const ProjectWorkRemove = async (req: Request, res: Response) => {

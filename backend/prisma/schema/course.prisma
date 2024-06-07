@@ -1,11 +1,10 @@
 model Course {
-    id            String  @id @default(uuid())
-    name          String  @unique
-    isActive      Boolean
-    isInternship  Boolean
-    priorityIndex Int     @unique @default(autoincrement())
-    requiredHours Int
-
+    id               String             @id @default(uuid())
+    name             String             @unique
+    isActive         Boolean
+    isInternship     Boolean
+    priorityIndex    Int                @unique @default(autoincrement())
+    requiredHours    Int
     coursesOnStudent CoursesOnStudent[]
     peerAssessments  PeerAssessment[]
     selfAssessments  SelfAssessment[]
