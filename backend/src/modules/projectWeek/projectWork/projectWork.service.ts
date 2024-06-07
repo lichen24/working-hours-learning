@@ -134,7 +134,7 @@ const deleteProjectWork = async (
     where: unique,
   })
   if (!remove) {
-    throw new RequestError(StatusCodes.NOT_FOUND, "NonExistant")
+    throw new RequestError(StatusCodes.NOT_FOUND, "Foreignkey error")
   } else {
     return remove
   }
@@ -145,7 +145,7 @@ const getRole = async (unique: Prisma.RoleWhereUniqueInput) => {
     where: unique,
   })
   if (!Role) {
-    throw new RequestError(StatusCodes.NOT_FOUND, "NonExistant")
+    throw new RequestError(StatusCodes.NOT_FOUND, "Foreignkey error")
   } else {
     return Role
   }
@@ -156,7 +156,7 @@ const getInternship = async (unique: Prisma.CourseWhereUniqueInput) => {
     where: unique,
   })
   if (!Internship) {
-    throw new RequestError(StatusCodes.NOT_FOUND, "NonExistant")
+    throw new RequestError(StatusCodes.NOT_FOUND, "Foreignkey error")
   } else {
     return Internship.isInternship
   }
