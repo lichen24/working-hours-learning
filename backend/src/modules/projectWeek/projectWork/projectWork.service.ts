@@ -162,6 +162,18 @@ const getInternship = async (unique: Prisma.CourseWhereUniqueInput) => {
   }
 }
 
+const getRemoteHoursCourse = async () => {}
+
+const getOnsiteHoursCourse = async () => {}
+
+const getRemoteHoursProject = async () => {}
+
+const getOnsiteHoursProject = async () => {}
+
+const getRemoteHoursWeek = async () => {}
+
+const getOnsiteHoursWeek = async () => {}
+
 const projectWorkService = {
   create,
   get,
@@ -176,6 +188,12 @@ const projectWorkService = {
   deleteProjectWork,
   getRole,
   getInternship,
+  getRemoteHoursCourse,
+  getOnsiteHoursProject,
+  getOnsiteHoursWeek,
+  getRemoteHoursProject,
+  getRemoteHoursWeek,
+  getOnsiteHoursCourse,
 }
 
 export default projectWorkService
