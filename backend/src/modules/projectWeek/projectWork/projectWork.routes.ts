@@ -75,3 +75,12 @@ projectWorkRouter.get(
     projectWorkController.ProjectHoursFullCourseRemote(res, req)
   }
 )
+
+projectWorkRouter.get(
+  "course/:id/on",
+  authMiddleware.verifyOrThrow,
+  validator(ProjectWorkValidator.getFullCourse),
+  (res, req) => {
+    projectWorkController.ProjectHoursFullCourseSite(res, req)
+  }
+)

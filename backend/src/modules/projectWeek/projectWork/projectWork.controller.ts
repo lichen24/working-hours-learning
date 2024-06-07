@@ -119,7 +119,6 @@ const ProjectHoursFullCourseRemote = async (req: Request, res: Response) => {
     typeof ProjectWorkValidator.getFullCourse
   >["body"]
   var total = 0
-  const getCourse = await courseService.getRequiredHours({ id: body.courseId })
   const getWeeks = await projectWorkService.getRemoteHoursCourse(userId, body)
   var map = getWeeks.map((element) => {
     var hours = calculateDuration(element.startTime, element.endTime)
@@ -131,7 +130,27 @@ const ProjectHoursFullCourseRemote = async (req: Request, res: Response) => {
     getWeeks,
     "Remote-hours: ": map,
     "Total-remote: ": total,
-    getCourse,
+  })
+}
+
+//Get all work done for course ONSITE
+const ProjectHoursFullCourseSite = async (req: Request, res: Response) => {
+  const userId = await FetchUser(req, res)
+  const body = req.body as z.infer<
+    typeof ProjectWorkValidator.getFullCourse
+  >["body"]
+  var total = 0
+  const getWeeks = await projectWorkService.getOnsiteHoursCourse(userId, body)
+  var map = getWeeks.map((element) => {
+    var hours = calculateDuration(element.startTime, element.endTime)
+    total += hours
+    return hours
+  })
+  console.log(map, total)
+  res.json({
+    getWeeks,
+    "Remote-hours: ": map,
+    "Total-remote: ": total,
   })
 }
 
@@ -144,6 +163,7 @@ export const projectWorkController = {
   ProjectHoursFromFullCourse,
   ProjectWorkRemove,
   ProjectHoursFullCourseRemote,
+  ProjectHoursFullCourseSite,
 }
 
 //m( _ _ )m
