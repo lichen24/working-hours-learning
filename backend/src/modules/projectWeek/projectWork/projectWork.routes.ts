@@ -7,7 +7,7 @@ import { authMiddleware } from "../../../middleware/auth"
 export const projectWorkRouter = express.Router()
 
 projectWorkRouter.post(
-  "/projectWork/:id",
+  "/:id",
   authMiddleware.verifyOrThrow,
   validator(ProjectWorkValidator.createProjectWork),
   (res, req) => {
@@ -16,7 +16,7 @@ projectWorkRouter.post(
 )
 
 projectWorkRouter.put(
-  "/projectWork/:id",
+  "/:id",
   validator(ProjectWorkValidator.updateProjectWork),
   (res, req) => {
     projectWorkController.sentExistingProjectWork(res, req)
@@ -24,7 +24,7 @@ projectWorkRouter.put(
 )
 
 projectWorkRouter.get(
-  "/projectWork/:id",
+  "/:id",
   authMiddleware.verifyAndContinue,
   validator(ProjectWorkValidator.projectworkgetById),
   (res, req) => {
@@ -33,7 +33,7 @@ projectWorkRouter.get(
 )
 
 projectWorkRouter.get(
-  "/projectWork/week/:id",
+  "/week/:id",
   authMiddleware.verifyOrThrow,
   validator(ProjectWorkValidator.projectWorkWeekGet),
   (res, req) => {
@@ -42,7 +42,7 @@ projectWorkRouter.get(
 )
 
 projectWorkRouter.get(
-  "/projectWork/course/:id",
+  "/:id",
   authMiddleware.verifyOrThrow,
   validator(ProjectWorkValidator.getFullCourse),
   (res, req) => {
@@ -51,10 +51,36 @@ projectWorkRouter.get(
 )
 
 projectWorkRouter.delete(
-  "/projectWork/:id",
+  "/:id",
   authMiddleware.verifyOrThrow,
   validator(ProjectWorkValidator.projectworkgetById),
   (res, req) => {
     projectWorkController.ProjectWorkRemove(res, req)
+  }
+)
+
+projectWorkRouter.get(
+  "course/:id/",
+  authMiddleware.verifyOrThrow,
+  validator(ProjectWorkValidator.getFullCourse),
+  (res, req) => {
+    projectWorkController.ProjectHoursFromFullCourse(res, req)
+  }
+)
+projectWorkRouter.get(
+  "course/:id/off",
+  authMiddleware.verifyOrThrow,
+  validator(ProjectWorkValidator.getFullCourse),
+  (res, req) => {
+    projectWorkController.ProjectHoursFullCourseRemote(res, req)
+  }
+)
+
+projectWorkRouter.get(
+  "course/:id/on",
+  authMiddleware.verifyOrThrow,
+  validator(ProjectWorkValidator.getFullCourse),
+  (res, req) => {
+    projectWorkController.ProjectHoursFullCourseSite(res, req)
   }
 )

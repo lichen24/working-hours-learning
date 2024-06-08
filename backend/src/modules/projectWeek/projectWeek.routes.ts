@@ -17,7 +17,7 @@ projectWeekRouter.get(
 )
 
 projectWeekRouter.delete(
-  "/projectWeek/:id",
+  "/:id",
   authMiddleware.verifyOrThrow,
   validator(projectWeekValidator.deleteProjectWeek),
   (res, req) => {
@@ -26,7 +26,7 @@ projectWeekRouter.delete(
 )
 
 projectWeekRouter.post(
-  "/projectWeek/:id",
+  "/:id",
   authMiddleware.verifyOrThrow,
   validator(projectWeekValidator.createProjectWeek),
   (res, req) => {
@@ -35,7 +35,7 @@ projectWeekRouter.post(
 )
 
 projectWeekRouter.put(
-  "/projectWeek/:id",
+  "/:id",
   authMiddleware.verifyOrThrow,
   permissionMiddleware.isAdmin,
   validator(projectWeekValidator.updateProjectWeek),
@@ -45,7 +45,7 @@ projectWeekRouter.put(
 )
 
 projectWeekRouter.put(
-  "/projectWeek/sent/:id/",
+  "/sent/:id/",
   authMiddleware.verifyOrThrow,
   validator(projectWeekValidator.sentProjectWeek),
 
@@ -55,7 +55,7 @@ projectWeekRouter.put(
 )
 
 projectWeekRouter.delete(
-  "/projectWeek/:id",
+  "/:id",
   authMiddleware.verifyOrThrow,
   validator(projectWeekValidator.deleteProjectWeek),
   (res, req) => {

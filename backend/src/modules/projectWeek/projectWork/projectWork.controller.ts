@@ -5,6 +5,7 @@ import { ProjectWorkValidator } from "./projectWork.validator"
 import { RequestError } from "../../../utils/errors"
 import { StatusCodes } from "http-status-codes"
 import { FetchUser } from "../projectWeek.controller"
+import { courseService } from "../../course/course.service"
 
 //Creates new projectWork entry
 const createNewProjectWork = async (req: Request, res: Response) => {
@@ -30,6 +31,16 @@ const createNewProjectWork = async (req: Request, res: Response) => {
     res.json({ created: newWork })
   }
 }
+
+//Remove work done
+const ProjectWorkRemove = async (req: Request, res: Response) => {
+  const body = req.body as z.infer<
+    typeof ProjectWorkValidator.projectworkgetById
+  >["body"]
+  const remove = await projectWorkService.deleteProjectWork(body)
+  res.json({ Removed: remove })
+}
+
 //SentsProjectWork
 const sentExistingProjectWork = async (req: Request, res: Response) => {
   const body = req.body as z.infer<
@@ -90,7 +101,7 @@ const ProjectHoursFromFullCourse = async (req: Request, res: Response) => {
     typeof ProjectWorkValidator.getFullCourse
   >["body"]
   var total = 0
-  await projectWorkService.getCourse({ id: body.courseId })
+  const getCourse = await courseService.getRequiredHours({ id: body.courseId })
   const getWeeks = await projectWorkService.getCourseAllHours(userId, body)
   var map = getWeeks.map((element) => {
     var hours = calculateDuration(element.startTime, element.endTime)
@@ -98,15 +109,49 @@ const ProjectHoursFromFullCourse = async (req: Request, res: Response) => {
     return hours
   })
   console.log(map, total)
-  res.json({ getWeeks, "Hours: ": map, "Total: ": total })
+  res.json({ getWeeks, "Hours: ": map, "Total: ": total, getCourse })
 }
-//Remove work done
-const ProjectWorkRemove = async (req: Request, res: Response) => {
+
+//Get all work done for course REMOTE
+const ProjectHoursFullCourseRemote = async (req: Request, res: Response) => {
+  const userId = await FetchUser(req, res)
   const body = req.body as z.infer<
-    typeof ProjectWorkValidator.projectworkgetById
+    typeof ProjectWorkValidator.getFullCourse
   >["body"]
-  const remove = await projectWorkService.deleteProjectWork(body)
-  res.json({ Removed: remove })
+  var total = 0
+  const getWeeks = await projectWorkService.getRemoteHoursCourse(userId, body)
+  var map = getWeeks.map((element) => {
+    var hours = calculateDuration(element.startTime, element.endTime)
+    total += hours
+    return hours
+  })
+  console.log(map, total)
+  res.json({
+    getWeeks,
+    "Remote-hours: ": map,
+    "Total-remote: ": total,
+  })
+}
+
+//Get all work done for course ONSITE
+const ProjectHoursFullCourseSite = async (req: Request, res: Response) => {
+  const userId = await FetchUser(req, res)
+  const body = req.body as z.infer<
+    typeof ProjectWorkValidator.getFullCourse
+  >["body"]
+  var total = 0
+  const getWeeks = await projectWorkService.getOnsiteHoursCourse(userId, body)
+  var map = getWeeks.map((element) => {
+    var hours = calculateDuration(element.startTime, element.endTime)
+    total += hours
+    return hours
+  })
+  console.log(map, total)
+  res.json({
+    getWeeks,
+    "Remote-hours: ": map,
+    "Total-remote: ": total,
+  })
 }
 
 export const projectWorkController = {
@@ -117,6 +162,8 @@ export const projectWorkController = {
   getWeeksProjectWork,
   ProjectHoursFromFullCourse,
   ProjectWorkRemove,
+  ProjectHoursFullCourseRemote,
+  ProjectHoursFullCourseSite,
 }
 
 //m( _ _ )m

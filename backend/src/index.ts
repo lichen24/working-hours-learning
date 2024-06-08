@@ -35,8 +35,8 @@ app.use(requestLogger)
 const apiRouter = express.Router()
 
 // Routes go here
-apiRouter.use(projectWeekRouter)
-apiRouter.use(projectWorkRouter)
+apiRouter.use("/week", projectWeekRouter)
+apiRouter.use("/work", projectWorkRouter)
 apiRouter.use("/course", courseRouter)
 apiRouter.use("/playbook", playbookRouter)
 apiRouter.use("/auth", authRouter)

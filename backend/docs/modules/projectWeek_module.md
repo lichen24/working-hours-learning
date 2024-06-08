@@ -45,6 +45,7 @@ Description: Week number is automaticly given by the api.
 {
   isIntern: boolean
   courseId: string
+  projectId: string
 }
 ```
 
