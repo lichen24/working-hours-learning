@@ -3,8 +3,9 @@ model Skill {
     name          String          @db.VarChar(50)
     rolesOnSkills RolesOnSkills[]
 
-    users    SkillsOnUser[]
-    projects SkillOnProject[]
+    users                  SkillsOnUser[]
+    projects               SkillOnProject[]
+    OpenPositionsOnProject OpenPositionsOnProject[]
 
     @@map("skills")
 }
