@@ -1,6 +1,7 @@
 import { Request, Response } from "express"
 import { z } from "zod"
 
+import { StatusCodes } from "http-status-codes"
 import { competenceTrackSevice } from "./competenceTrack.service"
 import { competenceTrackValidator } from "./competenceTrack.validator"
 
@@ -15,7 +16,7 @@ const createNewCompetenceTrack = async (req: Request, res: Response) => {
   >["body"]
 
   await competenceTrackSevice.create(body)
-  res.status(201).send("Successfully created new competence track")
+  res.sendStatus(StatusCodes.CREATED)
 }
 
 export const competenceTrackController = {
