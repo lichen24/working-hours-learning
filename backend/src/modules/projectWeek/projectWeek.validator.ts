@@ -1,12 +1,12 @@
 import { z } from "zod"
 
 const adminsComment = z.string()
-const courseId = z.string()
-const userId = z.string()
-const weekId = z.string()
+const courseId = z.string() // need to be verified to avoid crash from db
+const userId = z.string() // need to be verified to avoid crash from db
+const weekId = z.string() // need to be verified to avoid crash from db
 const sent = z.boolean()
 const accepted = z.boolean()
-const projectId = z.string()
+const projectId = z.string() // need to be verified to avoid crash from db
 
 // @param createProjectWeek is oviusly create the db entry needs user, course and project to exist
 const createProjectWeek = z.object({
