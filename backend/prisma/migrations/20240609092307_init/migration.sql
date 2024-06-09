@@ -6,7 +6,7 @@ CREATE TABLE `project_open_positions` (
     `roleId` VARCHAR(191) NOT NULL,
     `skillId` VARCHAR(191) NOT NULL,
 
-    UNIQUE INDEX `project_open_positions_projectId_roleId_key`(`projectId`, `roleId`),
+    UNIQUE INDEX `project_open_positions_projectId_roleId_skillId_key`(`projectId`, `roleId`, `skillId`),
     PRIMARY KEY (`id`)
 ) DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
 

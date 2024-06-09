@@ -8,7 +8,7 @@ import { permissionMiddleware } from "../../middleware/permission"
 export const projectWeekRouter = express.Router()
 
 projectWeekRouter.get(
-  "/projectWeek/:id",
+  "/:id",
   authMiddleware.verifyOrThrow,
   validator(projectWeekValidator.getWeekUser),
   (res, req) => {

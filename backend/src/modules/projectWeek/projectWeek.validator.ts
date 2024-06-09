@@ -1,6 +1,5 @@
 import { z } from "zod"
 
-const isIntern = z.boolean()
 const adminsComment = z.string()
 const courseId = z.string()
 const userId = z.string()
@@ -12,7 +11,6 @@ const projectId = z.string()
 // @param createProjectWeek is oviusly create the db entry needs user, course and project to exist
 const createProjectWeek = z.object({
   body: z.object({
-    isIntern,
     courseId,
     projectId,
   }),
