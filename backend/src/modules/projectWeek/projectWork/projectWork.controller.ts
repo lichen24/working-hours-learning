@@ -41,8 +41,8 @@ const ProjectWorkRemove = async (req: Request, res: Response) => {
   res.json({ Removed: remove })
 }
 
-//SentsProjectWork
-const sentExistingProjectWork = async (req: Request, res: Response) => {
+//UpdateWork
+const updateWork = async (req: Request, res: Response) => {
   const body = req.body as z.infer<
     typeof ProjectWorkValidator.updateProjectWork
   >["body"]
@@ -156,7 +156,7 @@ const ProjectHoursFullCourseSite = async (req: Request, res: Response) => {
 
 export const projectWorkController = {
   createNewProjectWork,
-  sentExistingProjectWork,
+  updateWork,
   verifySentProjectWork,
   getProjectWork,
   getWeeksProjectWork,
