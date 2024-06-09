@@ -89,10 +89,10 @@ const getWeeksProjectWork = async (req: Request, res: Response) => {
   var map = getWeek.map((element) => {
     var hours = calculateDuration(element.startTime, element.endTime)
     total += hours
-    return hours
+    return hours.toFixed(3)
   })
-  console.log(map, total)
-  res.json({ getWeek, "Hours: ": map, "Total: ": total })
+  console.log(map, total.toFixed)
+  res.json({ getWeek, "Hours: ": map, "Total: ": total.toFixed(3) })
 }
 //Get all work done for course
 const ProjectHoursFromFullCourse = async (req: Request, res: Response) => {
@@ -106,10 +106,10 @@ const ProjectHoursFromFullCourse = async (req: Request, res: Response) => {
   var map = getWeeks.map((element) => {
     var hours = calculateDuration(element.startTime, element.endTime)
     total += hours
-    return hours
+    return hours.toFixed(3)
   })
-  console.log(map, total)
-  res.json({ getWeeks, "Hours: ": map, "Total: ": total, getCourse })
+  console.log(map, total.toFixed(3))
+  res.json({ getWeeks, "Hours: ": map, "Total: ": total.toFixed(3), getCourse })
 }
 
 //Get all work done for course REMOTE
@@ -123,13 +123,13 @@ const ProjectHoursFullCourseRemote = async (req: Request, res: Response) => {
   var map = getWeeks.map((element) => {
     var hours = calculateDuration(element.startTime, element.endTime)
     total += hours
-    return hours
+    return hours.toFixed(3)
   })
-  console.log(map, total)
+  console.log(map, total.toFixed(3))
   res.json({
     getWeeks,
     "Remote-hours: ": map,
-    "Total-remote: ": total,
+    "Total-remote: ": total.toFixed(3),
   })
 }
 
@@ -144,13 +144,13 @@ const ProjectHoursFullCourseSite = async (req: Request, res: Response) => {
   var map = getWeeks.map((element) => {
     var hours = calculateDuration(element.startTime, element.endTime)
     total += hours
-    return hours
+    return hours.toFixed(3)
   })
   console.log(map, total)
   res.json({
     getWeeks,
     "Remote-hours: ": map,
-    "Total-remote: ": total,
+    "Total-remote: ": total.toFixed(3),
   })
 }
 
