@@ -49,21 +49,8 @@ const SentWeek = async (req: Request, res: Response) => {
   const projectWeekBody = req.body as z.infer<
     typeof projectWeekValidator.sentProjectWeek
   >["body"]
-  const projectWorkBody = req.body as z.infer<
-    typeof ProjectWorkValidator.updateProjectWork
-  >["body"]
   const updateWeek = await projectWeekService.sent(projectWeekBody)
-  const updateWork = await projectWorkService.update(
-    req.params.id,
-    projectWorkBody
-  )
-  console.log(
-    "(👉ﾟヮﾟ)👉 Succsesfully updated these fields: " + updateWeek + updateWork
-  )
-  res
-    .status(200)
-    .send("Succesfully sent work for review (✿◡‿◡)")
-    .sendStatus(StatusCodes.OK)
+  res.status(StatusCodes.OK).json(updateWeek)
 }
 
 const getUserWeeks = async (req: Request, res: Response) => {

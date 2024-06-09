@@ -8,9 +8,7 @@ const remoteWork = z.boolean()
 const workDescription = z.string()
 const startTime = z.string().datetime()
 const endTime = z.string().datetime()
-const sent = z.boolean().default(false)
 const roleId = z.string()
-const accepted = z.boolean()
 const adminsComment = z.string()
 const id = z.string()
 //Date must be in format 0000-00-00T00:00:00.000Z
@@ -44,19 +42,17 @@ const createProjectWork = z.object({
 
 const updateProjectWork = z.object({
   body: z.object({
-    sent,
     startTime,
     endTime,
     roleId,
     workDescription,
     remoteWork,
+    weekId,
   }),
 })
 
 const verifyProjectWork = z.object({
   body: z.object({
-    sent,
-    accepted,
     adminsComment,
   }),
 })

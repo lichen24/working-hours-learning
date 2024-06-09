@@ -46,7 +46,7 @@ const sentExistingProjectWork = async (req: Request, res: Response) => {
   const body = req.body as z.infer<
     typeof ProjectWorkValidator.updateProjectWork
   >["body"]
-  const data = await projectWorkService.update(req.params.id, body)
+  const data = await projectWorkService.update(body)
   console.log(data)
   res.status(200).json(data).sendStatus(StatusCodes.OK)
 }

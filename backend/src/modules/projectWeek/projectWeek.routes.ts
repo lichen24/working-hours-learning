@@ -34,6 +34,7 @@ projectWeekRouter.post(
   }
 )
 
+//Must be admin
 projectWeekRouter.put(
   "/:id",
   authMiddleware.verifyOrThrow,
