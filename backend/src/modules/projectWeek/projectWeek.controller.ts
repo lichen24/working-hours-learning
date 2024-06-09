@@ -67,12 +67,12 @@ const SentWeek = async (req: Request, res: Response) => {
 }
 
 const getUserWeeks = async (req: Request, res: Response) => {
-  const week = await projectWeekService.getUser(req.params.id)
+  const userId = await FetchUser(req, res)
+  const week = await projectWeekService.getUser(userId)
   if (!week) {
     throw new RequestError(StatusCodes.BAD_REQUEST, "Issue with non existing")
   } else {
-    res.json(week)
-    return
+    return res.json(week)
   }
 }
 

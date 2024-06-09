@@ -57,9 +57,9 @@ const sent = async (
   return weekSent
 }
 
-const getUser = async (userId: string) => {
+const getUser = async (id: string) => {
   const weekUser = await client.projectWeek.findMany({
-    where: { userId: userId },
+    where: { userId: id },
   })
   if (!weekUser) {
     throw new RequestError(StatusCodes.NOT_FOUND, "Weeks not found")
