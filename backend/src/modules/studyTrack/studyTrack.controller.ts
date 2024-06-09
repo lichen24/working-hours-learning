@@ -1,28 +1,22 @@
-import { z } from "zod"
 import { Request, Response } from "express"
+import { z } from "zod"
 
+import { StatusCodes } from "http-status-codes"
 import { studyTrackSevice } from "./studyTrack.service"
-import { createStudyTrack } from "./studyTrack.validator"
+import { studyTrackValidator } from "./studyTrack.validator"
 
-const getStudyTracks = async (res: Response) => {
+const getStudyTracks = async (req: Request, res: Response) => {
   const response = await studyTrackSevice.getAll()
-
-  if (!response.length) {
-    return res.status(404).send("No study track records were found.")
-  }
-
   res.json(response)
 }
 
 const createNewStudyTrack = async (req: Request, res: Response) => {
-  try {
-    const body = req.body as z.infer<typeof createStudyTrack>["body"]
+  const body = req.body as z.infer<
+    typeof studyTrackValidator.createStudyTrack
+  >["body"]
 
-    await studyTrackSevice.create(body)
-    res.status(201).send("Successfully created new study track")
-  } catch {
-    res.status(500).send("Oops! Something went wrong.")
-  }
+  await studyTrackSevice.create(body)
+  res.sendStatus(StatusCodes.CREATED)
 }
 
 export const studyTrackController = {
