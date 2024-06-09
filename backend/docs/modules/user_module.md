@@ -184,7 +184,7 @@ const schema = {
 - bio
     - Max 500 characters
 
-**Response:**
+**Responses:**
 
 - 500 Internal Server Error
 - 400 Bad Request
