@@ -125,6 +125,26 @@ const getCourseAllHours = async (
     return courseHours
   }
 }
+
+const getProjectAllHours = async (
+  userId: string,
+  data: z.infer<typeof ProjectWorkValidator.getFullProject>["body"]
+) => {
+  const projectHours = await client.projectWork.findMany({
+    where: {
+      userId: userId,
+      courseId: data.projectId,
+    },
+  })
+  if (!projectHours) {
+    throw new RequestError(
+      StatusCodes.BAD_REQUEST,
+      "No work done under user or wrong project"
+    )
+  } else {
+    return projectHours
+  }
+}
 //Delete work done for project
 const deleteProjectWork = async (
   unique: Prisma.ProjectWorkWhereUniqueInput
@@ -255,6 +275,7 @@ const projectWorkService = {
   getWeek,
   getCourseAllHours,
   deleteProjectWork,
+  getProjectAllHours,
   getRole,
   getInternship,
   getRemoteHoursCourse,
