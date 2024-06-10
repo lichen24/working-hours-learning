@@ -7,80 +7,62 @@ import { authMiddleware } from "../../../middleware/auth"
 export const projectWorkRouter = express.Router()
 
 projectWorkRouter.post(
-  "/:id",
+  "/",
   authMiddleware.verifyOrThrow,
   validator(ProjectWorkValidator.createProjectWork),
-  (res, req) => {
-    projectWorkController.createNewProjectWork(res, req)
-  }
+  projectWorkController.createNewProjectWork
 )
 
 projectWorkRouter.put(
-  "/:id",
+  "/",
   validator(ProjectWorkValidator.updateProjectWork),
-  (res, req) => {
-    projectWorkController.updateWork(res, req)
-  }
+  projectWorkController.updateWork
 )
 
 projectWorkRouter.get(
-  "/:id",
+  "/",
   authMiddleware.verifyAndContinue,
   validator(ProjectWorkValidator.projectworkgetById),
-  (res, req) => {
-    projectWorkController.getProjectWork(res, req)
-  }
+  projectWorkController.getProjectWork
 )
 
 projectWorkRouter.get(
-  "/week/:id",
+  "/week/",
   authMiddleware.verifyOrThrow,
   validator(ProjectWorkValidator.projectWorkWeekGet),
-  (res, req) => {
-    projectWorkController.getWeeksProjectWork(res, req)
-  }
+  projectWorkController.getWeeksProjectWork
 )
 
 projectWorkRouter.get(
-  "/:id",
+  "/",
   authMiddleware.verifyOrThrow,
   validator(ProjectWorkValidator.getFullCourse),
-  (res, req) => {
-    projectWorkController.ProjectHoursFromFullCourse(res, req)
-  }
+  projectWorkController.ProjectHoursFromFullCourse
 )
 
 projectWorkRouter.delete(
-  "/:id",
+  "/",
   authMiddleware.verifyOrThrow,
   validator(ProjectWorkValidator.projectworkgetById),
-  (res, req) => {
-    projectWorkController.ProjectWorkRemove(res, req)
-  }
+  projectWorkController.ProjectWorkRemove
 )
 
 projectWorkRouter.get(
-  "course/:id/",
+  "/course/",
   authMiddleware.verifyOrThrow,
   validator(ProjectWorkValidator.getFullCourse),
-  (res, req) => {
-    projectWorkController.ProjectHoursFromFullCourse(res, req)
-  }
+  projectWorkController.ProjectHoursFromFullCourse
 )
 projectWorkRouter.get(
-  "course/:id/off",
+  "/course/off",
   authMiddleware.verifyOrThrow,
   validator(ProjectWorkValidator.getFullCourse),
-  (res, req) => {
-    projectWorkController.ProjectHoursFullCourseRemote(res, req)
-  }
+  projectWorkController.ProjectHoursFullCourseRemote
 )
 
 projectWorkRouter.get(
-  "course/:id/on",
+  "/course/on",
   authMiddleware.verifyOrThrow,
   validator(ProjectWorkValidator.getFullCourse),
-  (res, req) => {
-    projectWorkController.ProjectHoursFullCourseSite(res, req)
-  }
+  projectWorkController.ProjectHoursFullCourseSite
 )

@@ -104,8 +104,9 @@ const getCourse = async (unique: Prisma.CourseWhereUniqueInput) => {
   })
   if (!course) {
     throw new RequestError(StatusCodes.NOT_FOUND, "Foreignkey error")
+  } else {
+    return course
   }
-  return course
 }
 
 const deleteWeek = async (unique: Prisma.ProjectWeekWhereUniqueInput) => {

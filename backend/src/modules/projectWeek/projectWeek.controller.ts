@@ -25,9 +25,23 @@ const createNewProjectWeek = async (req: Request, res: Response) => {
     typeof projectWeekValidator.createProjectWeek
   >["body"]
   const userId = await FetchUser(req, res)
-  await projectWorkService.getCourse({ id: body.courseId })
+  const project = await projectWeekService.getCourse({ id: body.courseId })
+  const course = await projectWeekService.getProject({ id: body.projectId })
   const week = await projectWeekService.create(body, userId)
+
   if (!week) {
+    throw new RequestError(
+      StatusCodes.BAD_REQUEST,
+      "Issue with non existing user, project or course (╬▔皿▔)╯"
+    )
+  }
+  if (!course) {
+    throw new RequestError(
+      StatusCodes.BAD_REQUEST,
+      "Issue with non existing user, project or course (╬▔皿▔)╯"
+    )
+  }
+  if (!project) {
     throw new RequestError(
       StatusCodes.BAD_REQUEST,
       "Issue with non existing user, project or course (╬▔皿▔)╯"
