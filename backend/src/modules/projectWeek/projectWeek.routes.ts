@@ -37,7 +37,7 @@ projectWeekRouter.put(
   projectWeekController.updateExistingProjectWeek
 )
 
-//Sents week for admin review
+//Sends week for admin review
 projectWeekRouter.put(
   "/sent/",
   authMiddleware.verifyOrThrow,

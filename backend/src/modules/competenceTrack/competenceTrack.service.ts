@@ -14,7 +14,7 @@ const create = async (
   })
 }
 
-export const competenceTrackSevice = {
+export const competenceTrackService = {
   getAll,
   create,
 }

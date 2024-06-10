@@ -14,7 +14,7 @@ const create = async (
   })
 }
 
-export const studyTrackSevice = {
+export const studyTrackService = {
   getAll,
   create,
 }
