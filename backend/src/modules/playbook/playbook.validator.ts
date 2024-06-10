@@ -11,20 +11,20 @@ const createPlaybook = z.object({
 
 const getPlaybookById = z.object({
   params: z.object({
-    id: z.string()
-  })
+    id: z.string(),
+  }),
 })
 
 const getPlaybookByStudentId = z.object({
   params: z.object({
-    studentId: z.string()
-  })
+    studentId: z.string(),
+  }),
 })
 
 const getPlaybookByCourseId = z.object({
   params: z.object({
-    courseId: z.string()
-  })
+    courseId: z.string(),
+  }),
 })
 
 export const playbookValidator = {

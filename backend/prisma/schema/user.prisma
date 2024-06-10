@@ -1,81 +1,81 @@
 model User {
-    // Basic info
-    id        String @id @default(uuid())
-    firstName String
-    lastName  String
-    email     String @unique @db.VarChar(50)
-    password  String
+  // Basic info
+  id        String @id @default(uuid())
+  firstName String
+  lastName  String
+  email     String @unique @db.VarChar(50)
+  password  String
 
-    // Email confirmation
-    isEmailConfirmed       Boolean @default(false)
-    emailConfirmationToken String?
+  // Email confirmation
+  isEmailConfirmed       Boolean @default(false)
+  emailConfirmationToken String?
 
-    // Socials
-    discordUsername String?
-    linkedInLink    String?
+  // Socials
+  discordUsername String?
+  linkedInLink    String?
 
-    // Misc
-    bio         String?   @db.VarChar(500)
-    isAvailable Boolean   @default(false)
-    privilege   Privilege @default(STUDENT)
-    lastLogin   DateTime  @default(now())
+  // Misc
+  bio         String?   @db.VarChar(500)
+  isAvailable Boolean   @default(false)
+  privilege   Privilege @default(STUDENT)
+  lastLogin   DateTime  @default(now())
 
-    // Student profile
-    studentProfile StudentProfile? @relation()
+  // Student profile
+  studentProfile StudentProfile? @relation()
 
-    // Relations
-    skills           SkillsOnUser[]
-    roles            RolesOnUser[]
-    positions        ProjectMemberPosition[]
-    applications     ApplicationsOnProject[]
-    coursesOnStudent CoursesOnStudent[]
-    assesser         PeerAssessment[]        @relation("assesser")
-    assessed         PeerAssessment[]        @relation("assessed")
-    selfAssessments  SelfAssessment[]
-    projectWeeks     ProjectWeek[]
-    playBookEntrys   PlayBookEntry[]
-    booking          Booking[]
+  // Relations
+  skills           SkillsOnUser[]
+  roles            RolesOnUser[]
+  positions        ProjectMemberPosition[]
+  applications     ApplicationsOnProject[]
+  coursesOnStudent CoursesOnStudent[]
+  assesser         PeerAssessment[]        @relation("assesser")
+  assessed         PeerAssessment[]        @relation("assessed")
+  selfAssessments  SelfAssessment[]
+  projectWeeks     ProjectWeek[]
+  playBookEntrys   PlayBookEntry[]
+  booking          Booking[]
 
-    @@map("users")
+  @@map("users")
 }
 
 model StudentProfile {
-    id   String @id @default(uuid())
-    user User   @relation(fields: [id], references: [id])
+  id   String @id @default(uuid())
+  user User   @relation(fields: [id], references: [id])
 
-    hasGraduated   Boolean @default(false)
-    enrollmentYear Int     @db.Year
+  hasGraduated   Boolean @default(false)
+  enrollmentYear Int     @db.Year
 
-    studyTrackId String
-    studyTrack   StudyTrack @relation(fields: [studyTrackId], references: [id])
+  studyTrackId String
+  studyTrack   StudyTrack @relation(fields: [studyTrackId], references: [id])
 
-    competenceTrack   CompetenceTrack @relation(fields: [competenceTrackId], references: [id])
-    competenceTrackId String
+  competenceTrack   CompetenceTrack @relation(fields: [competenceTrackId], references: [id])
+  competenceTrackId String
 
-    @@map("student_profiles")
+  @@map("student_profiles")
 }
 
 model StudyTrack {
-    id             String           @id @default(uuid())
-    name           String           @unique
-    studentProfile StudentProfile[]
+  id             String           @id @default(uuid())
+  name           String           @unique
+  studentProfile StudentProfile[]
 
-    @@map("study_tracks")
+  @@map("study_tracks")
 }
 
 model CompetenceTrack {
-    id             String           @id @default(uuid())
-    name           String           @unique
-    studentProfile StudentProfile[]
+  id             String           @id @default(uuid())
+  name           String           @unique
+  studentProfile StudentProfile[]
 
-    @@map("competence_tracks")
+  @@map("competence_tracks")
 }
 
 enum Privilege {
-    ADMIN
-    STUDENT
-    SOME
-    QA
-    PM
-    TEACHER
+  ADMIN
+  STUDENT
+  SOME
+  QA
+  PM
+  TEACHER
 }

@@ -62,19 +62,19 @@
 
 ```typescript
 interface Reservable {
-  id: string,
-  name: string,
-  location: string,
-  type: ReservableType,
-  isEnabled: boolean,
+  id: string
+  name: string
+  location: string
+  type: ReservableType
+  isEnabled: boolean
   createdAt: Date
   updatedAt: Date
 }
 
 enum ReservableType {
-    Computer = "Computer",
-    Item = "Item",
-    MeetingSpace = "MeetingSpace",
+  Computer = "Computer",
+  Item = "Item",
+  MeetingSpace = "MeetingSpace",
 }
 ```
 
@@ -116,11 +116,9 @@ enum ReservableType {
 
 **Endpoint:** `PUT /:reservableId`
 
-
 **Path Parameters:**
 
 - `reservableId`: The unique identifier of a reservable (UUID)
-
 
 **Body:**
 
@@ -147,7 +145,6 @@ enum ReservableType {
 
 - 500 Internal Server Error
 - 200 OK
-
 
 ## Delete Reservable
 

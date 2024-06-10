@@ -64,7 +64,7 @@ async function getProjectPositionsOpenCount(
   const positionUsed = await client.projectMemberPosition.count({
     where: {
       projectId: openPositionsOnProject.projectId,
-      roleId: openPositionsOnProject.roleId,
+      roles: { some: { roleId: openPositionsOnProject.roleId } },
     },
   })
 

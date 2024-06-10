@@ -46,7 +46,6 @@ const createApplicationValidation = z.object({
 - 400 Bad Request
 - 403 Forbidden
 
-
 ## Get Application
 
 **Endpoint:** `GET /:applicationId`

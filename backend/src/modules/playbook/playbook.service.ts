@@ -8,7 +8,7 @@ import { Prisma, Semester } from "@prisma/client"
 
 /**
  * Function to create new playbook entries
- * 
+ *
  * @param input - Is playbook filled
  * @param studentId - Student's ID
  * @param courseId - Course's ID
@@ -21,7 +21,6 @@ const create = async (
   courseId: string,
   isIntern: boolean
 ) => {
-
   if (!courseId) {
     throw new RequestError(
       StatusCodes.NOT_FOUND,
@@ -33,9 +32,9 @@ const create = async (
   const semester = getSemesterFromMonth(currentMonth)
 
   const existingPlaybook = await client.playBookEntry.findMany({
-    where: { 
+    where: {
       studentId: studentId,
-      semester: semester
+      semester: semester,
     },
   })
 
@@ -68,8 +67,8 @@ const create = async (
 
 /**
  * Function for getting all playbooks
- * 
- * @param req 
+ *
+ * @param req
  * @returns all playbook entries
  */
 const getAll = async () => {
@@ -88,7 +87,7 @@ const getAll = async () => {
 const getById = async (unique: Prisma.PlayBookEntryWhereUniqueInput["id"]) => {
   const playbook = await client.playBookEntry.findUnique({
     where: {
-      id: unique
+      id: unique,
     },
   })
   if (!playbook) {
@@ -102,14 +101,14 @@ const getById = async (unique: Prisma.PlayBookEntryWhereUniqueInput["id"]) => {
 
 /**
  * Function to fetch playbook entry with student's ID
- * 
- * @param unique 
+ *
+ * @param unique
  * @returns playbook entries for the specific student
  */
 const getByStudentId = async (
   unique: Prisma.PlayBookEntryWhereUniqueInput["studentId"]
 ) => {
-  const playbook =  await client.playBookEntry.findMany({
+  const playbook = await client.playBookEntry.findMany({
     where: { studentId: unique },
   })
   if (playbook.length === 0) {
@@ -120,15 +119,15 @@ const getByStudentId = async (
 
 /**
  * Function to fetch playbook entry with course's ID
- * 
- * @param unique 
+ *
+ * @param unique
  * @returns playbook entries for the specific course
  */
 const getByCourseId = async (
   unique: Prisma.PlayBookEntryWhereUniqueInput["courseId"]
 ) => {
   const playbook = await client.playBookEntry.findMany({
-    where: {courseId: unique }
+    where: { courseId: unique },
   })
   if (playbook.length === unique) {
     throw new RequestError(StatusCodes.NOT_FOUND, "Playbook entry not found")
@@ -156,8 +155,8 @@ const deleteById = async (id: string) => {
 
 /**
  * Function used to fetch the ID of currently logged-in user
- * @param req 
- * @param res 
+ * @param req
+ * @param res
  * @returns user's ID
  */
 const fetchUserId = async (req: Request, res: Response) => {
@@ -170,7 +169,7 @@ const fetchUserId = async (req: Request, res: Response) => {
 
 /**
  * Function to get student's courses and process them
- * 
+ *
  * @param studentId - Student's ID
  * @returns - An array of objects which have student's courses information, ID, name and if it is an internship
  */
@@ -210,7 +209,7 @@ const getStudentsCourses = async (studentId: string) => {
 
 /**
  * Function that determines the current semester based on provided month
- * 
+ *
  * @param month - The numeric value of current month (January = 1, February = 2 etc.)
  * @returns - The current semester: SPRING for january to April, SUMMER for May to August and AUTUMN for September to December
  */

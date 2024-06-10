@@ -108,7 +108,7 @@ studentProfileRouter.post(
 
 ### **Service**
 
-In `service` the most important imports are tables and client from `prisma` and `validator` from the related path. 
+In `service` the most important imports are tables and client from `prisma` and `validator` from the related path.
 
 Here you will create the functions that fetch data from or modify existing data in the database. Such functions can be getting existing data by using certain identifiers, like IDs, or creating new data in an existing table.
 
@@ -175,7 +175,7 @@ export const profileValidator = {
 
 ### Name of module
 
-`/api/v1/module_name`  
+`/api/v1/module_name`
 
 Example: `/api/v1/user`
 
@@ -183,7 +183,7 @@ Example: `/api/v1/user`
 
 **Endpoint:** `TYPE /route`  
 Write the endpoint route.  
-    Example: `GET /:userId`
+ Example: `GET /:userId`
 
 **Path parameters:**
 
@@ -196,9 +196,9 @@ List query parameters if there are any.
 **Response:**
 
 List possible responses.  
-Examples:  
+Examples:
 
-- 200 OK  
+- 200 OK
 - 500 Internal Server Error
 
 **JSON response examples:**

@@ -142,7 +142,6 @@ interface Booking {
 - 404 Not Found
 - 200 OK
 
-
 ## Create a new booking
 
 **Endpoint:** `GET /:reservableId`
@@ -165,7 +164,6 @@ body: z.object({
 
 - 500 Internal Server Error
 - 200 OK
-
 
 ## Delete a booking
 

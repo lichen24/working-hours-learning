@@ -42,35 +42,35 @@ If you need to fetch any user data please check out [the user module](../docs/mo
 
 ```typescript
 interface User {
-    // Basic information
-    id: string,
-    firstName: string,
-    lastName: string,
-    email: string
+  // Basic information
+  id: string
+  firstName: string
+  lastName: string
+  email: string
 
-    // Profile
-    profilePicture: string,
+  // Profile
+  profilePicture: string
 
-    // Misc
-    privilege: Privilege
-    lastLogin: string // ISO date string
+  // Misc
+  privilege: Privilege
+  lastLogin: string // ISO date string
 
-    // Student profile
-    studentProfile: StudentProfile | null
+  // Student profile
+  studentProfile: StudentProfile | null
 }
 
 interface StudentProfile {
-    hasGraduated: boolean
-    enrollmentYear: number
-    studyTrack: string
-    competenceTrack: string
+  hasGraduated: boolean
+  enrollmentYear: number
+  studyTrack: string
+  competenceTrack: string
 }
 
 interface StudentProfile {
-    hasGraduated: boolean
-    enrollmentYear: number
-    studyTrack: string
-    competenceTrack: string
+  hasGraduated: boolean
+  enrollmentYear: number
+  studyTrack: string
+  competenceTrack: string
 }
 
 enum Privilege {
