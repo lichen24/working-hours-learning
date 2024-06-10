@@ -10,77 +10,59 @@ projectWorkRouter.post(
   "/",
   authMiddleware.verifyOrThrow,
   validator(ProjectWorkValidator.createProjectWork),
-  (res, req) => {
-    projectWorkController.createNewProjectWork(res, req)
-  }
+  projectWorkController.createNewProjectWork
 )
 
 projectWorkRouter.put(
   "/",
   validator(ProjectWorkValidator.updateProjectWork),
-  (res, req) => {
-    projectWorkController.updateWork(res, req)
-  }
+  projectWorkController.updateWork
 )
 
 projectWorkRouter.get(
   "/",
   authMiddleware.verifyAndContinue,
   validator(ProjectWorkValidator.projectworkgetById),
-  (res, req) => {
-    projectWorkController.getProjectWork(res, req)
-  }
+  projectWorkController.getProjectWork
 )
 
 projectWorkRouter.get(
   "/week/",
   authMiddleware.verifyOrThrow,
   validator(ProjectWorkValidator.projectWorkWeekGet),
-  (res, req) => {
-    projectWorkController.getWeeksProjectWork(res, req)
-  }
+  projectWorkController.getWeeksProjectWork
 )
 
 projectWorkRouter.get(
   "/",
   authMiddleware.verifyOrThrow,
   validator(ProjectWorkValidator.getFullCourse),
-  (res, req) => {
-    projectWorkController.ProjectHoursFromFullCourse(res, req)
-  }
+  projectWorkController.ProjectHoursFromFullCourse
 )
 
 projectWorkRouter.delete(
   "/",
   authMiddleware.verifyOrThrow,
   validator(ProjectWorkValidator.projectworkgetById),
-  (res, req) => {
-    projectWorkController.ProjectWorkRemove(res, req)
-  }
+  projectWorkController.ProjectWorkRemove
 )
 
 projectWorkRouter.get(
   "/course/",
   authMiddleware.verifyOrThrow,
   validator(ProjectWorkValidator.getFullCourse),
-  (res, req) => {
-    projectWorkController.ProjectHoursFromFullCourse(res, req)
-  }
+  projectWorkController.ProjectHoursFromFullCourse
 )
 projectWorkRouter.get(
   "/course/off",
   authMiddleware.verifyOrThrow,
   validator(ProjectWorkValidator.getFullCourse),
-  (res, req) => {
-    projectWorkController.ProjectHoursFullCourseRemote(res, req)
-  }
+  projectWorkController.ProjectHoursFullCourseRemote
 )
 
 projectWorkRouter.get(
   "/course/on",
   authMiddleware.verifyOrThrow,
   validator(ProjectWorkValidator.getFullCourse),
-  (res, req) => {
-    projectWorkController.ProjectHoursFullCourseSite(res, req)
-  }
+  projectWorkController.ProjectHoursFullCourseSite
 )

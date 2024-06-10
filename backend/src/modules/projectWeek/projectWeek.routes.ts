@@ -11,27 +11,21 @@ projectWeekRouter.get(
   "/",
   authMiddleware.verifyOrThrow,
   validator(projectWeekValidator.getWeekUser),
-  (res, req) => {
-    projectWeekController.getUserWeeks(res, req)
-  }
+  projectWeekController.getUserWeeks
 )
 
 projectWeekRouter.delete(
   "/",
   authMiddleware.verifyOrThrow,
   validator(projectWeekValidator.deleteProjectWeek),
-  (res, req) => {
-    projectWeekController.deleteWeek(res, req)
-  }
+  projectWeekController.deleteWeek
 )
 
 projectWeekRouter.post(
   "/",
   authMiddleware.verifyOrThrow,
   validator(projectWeekValidator.createProjectWeek),
-  (res, req) => {
-    projectWeekController.createNewProjectWeek(res, req)
-  }
+  projectWeekController.createNewProjectWeek
 )
 
 //Must be admin
@@ -40,9 +34,7 @@ projectWeekRouter.put(
   authMiddleware.verifyOrThrow,
   permissionMiddleware.isAdmin,
   validator(projectWeekValidator.updateProjectWeek),
-  (res, req) => {
-    projectWeekController.updateExistingProjectWeek(res, req)
-  }
+  projectWeekController.updateExistingProjectWeek
 )
 
 //Sents week for admin review
@@ -50,17 +42,12 @@ projectWeekRouter.put(
   "/sent/",
   authMiddleware.verifyOrThrow,
   validator(projectWeekValidator.sentProjectWeek),
-
-  (res, req) => {
-    projectWeekController.SentWeek(res, req)
-  }
+  projectWeekController.SentWeek
 )
 
 projectWeekRouter.delete(
   "/",
   authMiddleware.verifyOrThrow,
   validator(projectWeekValidator.deleteProjectWeek),
-  (res, req) => {
-    projectWeekController.deleteWeek(res, req)
-  }
+  projectWeekController.deleteWeek
 )
