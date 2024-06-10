@@ -7,7 +7,7 @@ import { authMiddleware } from "../../../middleware/auth"
 export const projectWorkRouter = express.Router()
 
 projectWorkRouter.post(
-  "/:id",
+  "/",
   authMiddleware.verifyOrThrow,
   validator(ProjectWorkValidator.createProjectWork),
   (res, req) => {
@@ -16,7 +16,7 @@ projectWorkRouter.post(
 )
 
 projectWorkRouter.put(
-  "/:id",
+  "/",
   validator(ProjectWorkValidator.updateProjectWork),
   (res, req) => {
     projectWorkController.updateWork(res, req)
@@ -24,7 +24,7 @@ projectWorkRouter.put(
 )
 
 projectWorkRouter.get(
-  "/:id",
+  "/",
   authMiddleware.verifyAndContinue,
   validator(ProjectWorkValidator.projectworkgetById),
   (res, req) => {
@@ -33,7 +33,7 @@ projectWorkRouter.get(
 )
 
 projectWorkRouter.get(
-  "/week/:id",
+  "/week/",
   authMiddleware.verifyOrThrow,
   validator(ProjectWorkValidator.projectWorkWeekGet),
   (res, req) => {
@@ -42,7 +42,7 @@ projectWorkRouter.get(
 )
 
 projectWorkRouter.get(
-  "/:id",
+  "/",
   authMiddleware.verifyOrThrow,
   validator(ProjectWorkValidator.getFullCourse),
   (res, req) => {
@@ -51,7 +51,7 @@ projectWorkRouter.get(
 )
 
 projectWorkRouter.delete(
-  "/:id",
+  "/",
   authMiddleware.verifyOrThrow,
   validator(ProjectWorkValidator.projectworkgetById),
   (res, req) => {
@@ -60,7 +60,7 @@ projectWorkRouter.delete(
 )
 
 projectWorkRouter.get(
-  "course/:id/",
+  "/course/",
   authMiddleware.verifyOrThrow,
   validator(ProjectWorkValidator.getFullCourse),
   (res, req) => {
@@ -68,7 +68,7 @@ projectWorkRouter.get(
   }
 )
 projectWorkRouter.get(
-  "course/:id/off",
+  "/course/off",
   authMiddleware.verifyOrThrow,
   validator(ProjectWorkValidator.getFullCourse),
   (res, req) => {
@@ -77,7 +77,7 @@ projectWorkRouter.get(
 )
 
 projectWorkRouter.get(
-  "course/:id/on",
+  "/course/on",
   authMiddleware.verifyOrThrow,
   validator(ProjectWorkValidator.getFullCourse),
   (res, req) => {

@@ -8,7 +8,7 @@ import { permissionMiddleware } from "../../middleware/permission"
 export const projectWeekRouter = express.Router()
 
 projectWeekRouter.get(
-  "/:id",
+  "/",
   authMiddleware.verifyOrThrow,
   validator(projectWeekValidator.getWeekUser),
   (res, req) => {
@@ -17,7 +17,7 @@ projectWeekRouter.get(
 )
 
 projectWeekRouter.delete(
-  "/:id",
+  "/",
   authMiddleware.verifyOrThrow,
   validator(projectWeekValidator.deleteProjectWeek),
   (res, req) => {
@@ -26,7 +26,7 @@ projectWeekRouter.delete(
 )
 
 projectWeekRouter.post(
-  "/:id",
+  "/",
   authMiddleware.verifyOrThrow,
   validator(projectWeekValidator.createProjectWeek),
   (res, req) => {
@@ -36,7 +36,7 @@ projectWeekRouter.post(
 
 //Must be admin
 projectWeekRouter.put(
-  "/:id",
+  "/",
   authMiddleware.verifyOrThrow,
   permissionMiddleware.isAdmin,
   validator(projectWeekValidator.updateProjectWeek),
@@ -47,7 +47,7 @@ projectWeekRouter.put(
 
 //Sents week for admin review
 projectWeekRouter.put(
-  "/sent/:id/",
+  "/sent/",
   authMiddleware.verifyOrThrow,
   validator(projectWeekValidator.sentProjectWeek),
 
@@ -57,7 +57,7 @@ projectWeekRouter.put(
 )
 
 projectWeekRouter.delete(
-  "/:id",
+  "/",
   authMiddleware.verifyOrThrow,
   validator(projectWeekValidator.deleteProjectWeek),
   (res, req) => {
