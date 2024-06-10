@@ -170,19 +170,21 @@ const schema = {
 ```
 
 **Body Requirements:**
+
 - firstName:
-    Min 2 characthers, max 50 characters
+
+    Min 2 characters, max 50 characters
 - lastName:
-    Min 2 characthers, max 50 characters
-- email: 
-    - Is an email
-- password: 
-    - Min length is 8
-    - Max length is 40
+    Min 2 characters, max 50 characters
+- email:
+  - Is an email
+- password:
+  - Min length is 8
+  - Max length is 40
     - The password must contain at least one uppercase and one lowercase letter
     - The password must contain one digit, and one symbol
 - bio
-    - Max 500 characters
+  - Max 500 characters
 
 **Responses:**
 

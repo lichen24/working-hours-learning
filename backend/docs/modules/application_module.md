@@ -16,7 +16,7 @@ Description: Creates a new application for a project.
 **Body:**
 
 ```typescript
-// The body inteface
+// The body interface
 const body: ApplicationCreate
 
 interface ApplicationCreate {

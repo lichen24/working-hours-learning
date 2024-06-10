@@ -225,6 +225,6 @@ Submodules should be mentioned here if there are any. There should also be a lin
 
 Here are a few different examples how the module docs have been created:
 
-- [Peer assessment](https://git.dc.turkuamk.fi/cataclysm/pg2.0-backend/-/blob/dev/docs/modules/peer_assessment_module.md?ref_type=heads)
-- [User](https://git.dc.turkuamk.fi/cataclysm/pg2.0-backend/-/blob/dev/docs/modules/user_module.md?ref_type=heads)
-- [Project](https://git.dc.turkuamk.fi/cataclysm/pg2.0-backend/-/blob/dev/docs/modules/project_module.md?ref_type=heads)
+- [Peer assessment](../../docs/modules/peer_assessment_module.md)
+- [User](../../docs/modules/user_module.md)
+- [Project](../../docs/modules/project_module.md)

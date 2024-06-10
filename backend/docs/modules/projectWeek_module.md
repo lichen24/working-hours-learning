@@ -28,7 +28,7 @@
 
 **EndPoint** `POST /:userId`
 
-Description: Week number is automaticly given by the api.
+Description: Week number is automatically given by the api.
 
 **Path Parameters:**
 
@@ -74,7 +74,7 @@ Description: Week number is automaticly given by the api.
 }
 ```
 
-## Update weeks Sents all work done that week
+## Update weeks sends all work done that week
 
 **EndPoint** `PUT /:userId/sent`
 
@@ -105,7 +105,7 @@ Description need handling to also remove works under
 
 **Path Parameters:**
 
-- `userId`: The unique identifier of the user (UUID) - Making sure that its user or adming removing
+- `userId`: The unique identifier of the user (UUID) - Making sure that its user or admin removing
 
 **Responses:**
 

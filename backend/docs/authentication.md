@@ -28,8 +28,8 @@
 
 ## Heartbeat
 
-The "heartbeat" can be used to verify the user token, and fetch the userId if nessecery.  
-If you need to fetch any user data please check out [the user module](./user_module.md) documentation.
+The "heartbeat" can be used to verify the user token, and fetch the userId if necessary.  
+If you need to fetch any user data please check out [the user module](../docs/modules/user_module.md) documentation.
 
 **Endpoint:** `GET /`
 
