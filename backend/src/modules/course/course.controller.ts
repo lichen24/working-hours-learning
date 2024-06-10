@@ -9,10 +9,7 @@ const listCoursesRoute = async (req: Request, res: Response) => {
   res.json(courses)
 }
 
-const getCourseByIdRoute = async (
-  req: Request<{ courseId: string }>,
-  res: Response
-) => {
+const getCourseByIdRoute = async (req: Request, res: Response) => {
   const { courseId } = req.params as z.infer<
     typeof courseValidator.getCourseValidator
   >["params"]

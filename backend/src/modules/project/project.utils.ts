@@ -14,6 +14,8 @@ const projectSelectInput = Prisma.validator<Prisma.ProjectSelect>()({
   type: true,
   projectMembers: {
     select: {
+      joinedAt: true,
+      leftAt: true,
       user: {
         select: {
           id: true,
@@ -63,8 +65,13 @@ const projectResponseMap = (project: PrismaProjectPayload) => {
       firstName: member.user.firstName,
       lastName: member.user.lastName,
       email: member.user.email,
-      // TODO: add status (inactive, active, etc.)
       role: member.role.name,
+
+      status: member.leftAt
+        ? ProjectMemberStatus.INACTIVE
+        : ProjectMemberStatus.ACTIVE,
+      joinedAt: member.joinedAt,
+      leftAt: member.leftAt,
     })),
 
     isUnderNDA: project.isUnderNDA,
@@ -89,4 +96,9 @@ const projectResponseMap = (project: PrismaProjectPayload) => {
 export const projectUtils = {
   projectSelectInput,
   projectResponseMap,
+}
+
+export enum ProjectMemberStatus {
+  ACTIVE = "ACTIVE",
+  INACTIVE = "INACTIVE",
 }

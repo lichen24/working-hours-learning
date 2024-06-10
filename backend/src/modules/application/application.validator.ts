@@ -1,5 +1,4 @@
 import { z } from "zod"
-import { userValidator } from "../users/user.validator"
 
 const createApplicationValidation = z.object({
   body: z.object({
@@ -16,12 +15,7 @@ const createApplicationValidation = z.object({
 
 const getApplicationValidation = z.object({
   query: z.object({
-    projectId: z.string().optional(),
-    roleId: z.string().optional(),
-    applicantId: z.string().optional(),
-    courseId: z.string().optional(),
-    enrollmentYear: userValidator.enrollmentYearValidator.optional(),
-    status: z.enum(["REJECTED", "OPEN", "ACCEPTED"], {}).optional(),
+    applicationId: z.string().uuid(),
   }),
 })
 

@@ -47,8 +47,11 @@ interface ProjectMember {
   firstName: string
   lastName: string
   email: string
-  // TODO: add status (inactive, active, etc.)
   role: Role
+
+  status: ProjectMemberStatus
+  joinedAt: string // ISO date in string format
+  leftAt: string // ISO date in string format
 }
 
 interface OpenPositionOnProject {
@@ -64,6 +67,11 @@ interface ProjectPhase {
   phase: number
   startDate: string // ISO date in string format
   endDate: string // ISO date in string format
+}
+
+enum ProjectMemberStatus {
+  ACTIVE = "ACTIVE",
+  INACTIVE = "INACTIVE",
 }
 ```
 
@@ -107,8 +115,11 @@ interface ProjectMember {
   firstName: string
   lastName: string
   email: string
-  // TODO: add status (inactive, active, etc.)
   role: Role
+
+  status: ProjectMemberStatus
+  joinedAt: string // ISO date in string format
+  leftAt: string // ISO date in string format
 }
 
 interface OpenPositionOnProject {
@@ -123,6 +134,11 @@ interface ProjectPhase {
   phase: number
   startDate: string // ISO date in string format
   endDate: string // ISO date in string format
+}
+
+enum ProjectMemberStatus {
+  ACTIVE = "ACTIVE",
+  INACTIVE = "INACTIVE",
 }
 ```
 

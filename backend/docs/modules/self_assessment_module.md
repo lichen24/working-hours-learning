@@ -183,7 +183,7 @@
 
 - `id`: The unique identifier of the course (UUID)
 
-**Response:**
+**Responses:**
 
 - 500 Internal Server Error
 - 404 Not Found
