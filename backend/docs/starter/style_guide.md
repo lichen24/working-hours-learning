@@ -92,6 +92,8 @@ export const updateProjectValidator = z.object({
 - Code Reviews: Code reviews will be conducted when the dev branch and main branch get merged by an owner.
 - Commit Messages: Use meaningful and descriptive commit messages.
 
+You can find a more detailed commit guide [here](https://git.dc.turkuamk.fi/cataclysm/pg2.0-backend/-/blob/dev/docs/starter/conventional_git_commits.md?ref_type=heads)
+
 ```text
 feat: add user authentication
 fix: correct validation logic for user input
@@ -132,6 +134,7 @@ model User {
 ### Migrations
 
 - Keep migration files organized and provide meaningful names for each migration.
+- Always have the number of the migration first, e.g. 01, 02, 03. This helps keep track of the migrations.
 
 ### Database Configuration
 

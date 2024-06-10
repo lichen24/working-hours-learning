@@ -40,7 +40,7 @@ Make commits every time a part of your route works. If you make a big commit it 
   - `test`: You have added missing tests or corrected existing ones
   - `build`: You commit affects build components, like build tool, dependencies, project version, etc
   - `ops`: Your commit affects operational components, like infrastructure, backup, recovery, etc
-  - `chore`: Miscellaneous commits, like modifying `.gitignore`
+  - `chore`, `misc`: Miscellaneous commits, like modifying `.gitignore`
 
 ## Scopes
 
@@ -91,12 +91,12 @@ https://www.conventionalcommits.org/en/v1.0.0/
 ### Examples
 
 Bad examples:  
-![Bad example 1](./img/bad_1.png)  
-![Bad example 2](./img/bad_2.png)
+![Bad example 1](../img/bad_1.png)  
+![Bad example 2](../img/bad_2.png)
 
 Good examples:  
-![Good example 1](./img/good_1.png)  
-![Good example 2](./img/good_2.png)
+![Good example 1](../img/good_1.png)  
+![Good example 2](../img/good_2.png)
 
 - ```
   feat: add email notifications on new direct messages
