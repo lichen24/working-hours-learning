@@ -10,9 +10,9 @@ export const StaffCard = ({ staff }: { staff: StaffProps }) => {
 
     useEffect(() => {
         const loadImage = async () => {
-            if (staff.img) {
+            if (staff.profilePicture) {
                 try {
-                    const img = await import(`${staff.img}`);
+                    const img = await import(`${staff.profilePicture}`);
                     setImageUrl(img.default);
                 } catch (error) {
                     setImageUrl(defaultAvatar);
@@ -23,13 +23,13 @@ export const StaffCard = ({ staff }: { staff: StaffProps }) => {
         };
 
         loadImage();
-    }, [staff.img]);
+    }, [staff.profilePicture]);
 
     return (
-        <Flex w = '215px' h='350px' marginLeft='15px' marginBottom='15px' borderRadius={'0px'} direction='column' textAlign='center'>
+        <Flex w = '180px' h='300px' marginLeft='15px' marginBottom='15px' borderRadius={'0px'} direction='column' textAlign='center'>
             <Image 
                 src={imageUrl} 
-                h='215' 
+                h='180' 
                 borderRadius='100%' 
                 objectFit='cover' 
                 objectPosition='0 0'

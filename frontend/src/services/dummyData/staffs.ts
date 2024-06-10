@@ -1,15 +1,15 @@
 export const staffsData = [
     {
         id: '1',
-        img: '../../../assets/staffAvatar1.png',
-        firstName: 'Jacob',
-        lastName: 'Andrew',
+        profilePicture: '../../../assets/staffAvatar1.png',
+        firstName: 'Victoria',
+        lastName: 'Kutch',
         email: 'email@turkuamk.fi',
         role: 'theFIRMA Teachers'
     },
     {
         id: '2',
-        img: '../../../assets/staffAvatar2.png',
+        profilePicture: '../../../assets/staffAvatar2.png',
         firstName: 'Jacob',
         lastName: 'Andrew',
         email: 'email@edu.turkuamk.fi',
@@ -17,7 +17,7 @@ export const staffsData = [
     },
     {
         id: '3',
-        img: '../../../assets/staffAvatar3.png',
+        profilePicture: '../../../assets/staffAvatar3.png',
         firstName: 'Jacob',
         lastName: 'Andrew',
         email: 'email@edu.turkuamk.fi',
@@ -25,7 +25,7 @@ export const staffsData = [
     },
     {
         id: '4',
-        img: '../../../assets/staffAvatar4.png',
+        profilePicture: '../../../assets/staffAvatar4.png',
         firstName: 'Jacob',
         lastName: 'Andrew',
         email: 'email@edu.turkuamk.fi',
@@ -33,7 +33,7 @@ export const staffsData = [
     },
     {
         id: '5',
-        img: '../../../assets/staffAvatar5.png',
+        profilePicture: '../../../assets/staffAvatar5.png',
         firstName: 'Jacob',
         lastName: 'Andrew',
         email: 'email@edu.turkuamk.fi',
@@ -41,7 +41,7 @@ export const staffsData = [
     },
     {
         id: '6',
-        img: '../../../assets/staffAvatar6.png',
+        profilePicture: '../../../assets/staffAvatar6.png',
         firstName: 'Jacob',
         lastName: 'Andrew',
         email: 'email@edu.turkuamk.fi',
@@ -49,7 +49,7 @@ export const staffsData = [
     },
     {
         id: '7',
-        img: '../../../assets/staffAvatar7.png',
+        profilePicture: '../../../assets/staffAvatar7.png',
         firstName: 'Jacob',
         lastName: 'Andrew',
         email: 'email@edu.turkuamk.fi',
@@ -57,7 +57,7 @@ export const staffsData = [
     },
     {
         id: '8',
-        img: '../../../assets/staffAvatar8.png',
+        profilePicture: '../../../assets/staffAvatar8.png',
         firstName: 'Jacob',
         lastName: 'Andrew',
         email: 'email@edu.turkuamk.fi',
@@ -65,7 +65,7 @@ export const staffsData = [
     },
     {
         id: '9',
-        img: '../../../assets/staffAvatar9.png',
+        profilePicture: '../../../assets/staffAvatar9.png',
         firstName: 'Jacob',
         lastName: 'Andrew',
         email: 'email@edu.turkuamk.fi',
@@ -73,7 +73,7 @@ export const staffsData = [
     },
     {
         id: '10',
-        img: '../../../assets/staffAvatar10.png',
+        profilePicture: '../../../assets/staffAvatar10.png',
         firstName: 'Jacob',
         lastName: 'Andrew',
         email: 'email@edu.turkuamk.fi',
@@ -81,7 +81,7 @@ export const staffsData = [
     },
     {
         id: '11',
-        img: '../../../assets/staffAvatar6.png',
+        profilePicture: '../../../assets/staffAvatar6.png',
         firstName: 'Jacob',
         lastName: 'Andrew',
         email: 'email@edu.turkuamk.fi',
@@ -89,7 +89,7 @@ export const staffsData = [
     },
     {
         id: '12',
-        img: '../../../assets/staffAvatar7.png',
+        profilePicture: '../../../assets/staffAvatar7.png',
         firstName: 'Jacob',
         lastName: 'Andrew',
         email: 'email@edu.turkuamk.fi',
@@ -97,7 +97,7 @@ export const staffsData = [
     },
     {
         id: '13',
-        img: '../../../assets/staffAvatar3.png',
+        profilePicture: '../../../assets/staffAvatar3.png',
         firstName: 'Jacob',
         lastName: 'Andrew',
         email: 'email@edu.turkuamk.fi',
@@ -105,7 +105,7 @@ export const staffsData = [
     },
     {
         id: '14',
-        img: '../../../assets/staffAvatar9.png',
+        profilePicture: '../../../assets/staffAvatar9.png',
         firstName: 'Jacob',
         lastName: 'Andrew',
         email: 'email@edu.turkuamk.fi',

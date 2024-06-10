@@ -71,7 +71,7 @@ export default function Staff(){
         top="-100px"
       >
         <Heading>
-        Staff Members
+          Staff Members
         </Heading>
         <Text 
           color={"firma.shade"}

@@ -14,17 +14,22 @@ export const StaffContainer = (
     {staff}:{staff: StaffProps[]}
 ) => {
     const [fontSize, setFontSize] = useState(16);
+    const [paddingLeft, setPaddingLeft] = useState(50);
 
     useEffect(() => {
         const handleResize = () => {
         const width = window.innerWidth; 
+        let newPadding = 50
         let newFontSize = 16
         if (width < 768){
             newFontSize = 9
+            newPadding = 15
         } else {
             newFontSize = 16
+            newPadding = 50
         }
         setFontSize(newFontSize);
+        setPaddingLeft(newPadding);
         };
 
         window.addEventListener('resize', handleResize);
@@ -55,7 +60,7 @@ export const StaffContainer = (
                 <TabIndicator mt='-1.5px' height='1px' bg='firma.main' borderRadius='1px' />
                 <TabPanels color='black'>
                     {categories.map((category, index) => (
-                        <TabPanel key={index} paddingLeft='5px'>
+                        <TabPanel key={index} paddingLeft={`${paddingLeft}px`} paddingTop={'20px'}>
                             <Flex flexWrap='wrap'>
                                 {staff
                                     .filter((member) => member.role === category)
