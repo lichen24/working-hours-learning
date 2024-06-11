@@ -6,60 +6,90 @@ import { authMiddleware } from "../../../middleware/auth"
 
 export const projectWorkRouter = express.Router()
 
+//Create work
 projectWorkRouter.post(
   "/",
   authMiddleware.verifyOrThrow,
   validator(ProjectWorkValidator.createProjectWork),
   projectWorkController.createNewProjectWork
 )
-
+//Update work
 projectWorkRouter.put(
   "/",
   validator(ProjectWorkValidator.updateProjectWork),
   projectWorkController.updateWork
 )
-
+//Get singular work
 projectWorkRouter.get(
   "/",
   authMiddleware.verifyAndContinue,
   validator(ProjectWorkValidator.projectworkgetById),
   projectWorkController.getProjectWork
 )
-
+//Get weeks work
 projectWorkRouter.get(
   "/week/",
   authMiddleware.verifyOrThrow,
   validator(ProjectWorkValidator.projectWorkWeekGet),
   projectWorkController.getWeeksProjectWork
 )
-
+//Get week onsite
 projectWorkRouter.get(
-  "/",
+  "/week/on",
   authMiddleware.verifyOrThrow,
-  validator(ProjectWorkValidator.getFullCourse),
-  projectWorkController.ProjectHoursFromFullCourse
+  validator(ProjectWorkValidator.projectWorkWeekGet),
+  projectWorkController.getWeeksProjectWorkOnsite
 )
-
+//Get project work offsite
+projectWorkRouter.get(
+  "/week/off",
+  authMiddleware.verifyOrThrow,
+  validator(ProjectWorkValidator.projectWorkWeekGet),
+  projectWorkController.getWeeksProjectWorkRemote
+)
+//Delete work
 projectWorkRouter.delete(
   "/",
   authMiddleware.verifyOrThrow,
   validator(ProjectWorkValidator.projectworkgetById),
   projectWorkController.ProjectWorkRemove
 )
-
+//Get courses work
 projectWorkRouter.get(
   "/course/",
   authMiddleware.verifyOrThrow,
   validator(ProjectWorkValidator.getFullCourse),
   projectWorkController.ProjectHoursFromFullCourse
 )
+//Get courses work off site
 projectWorkRouter.get(
   "/course/off",
   authMiddleware.verifyOrThrow,
   validator(ProjectWorkValidator.getFullCourse),
   projectWorkController.ProjectHoursFullCourseRemote
 )
-
+//Get courses work on site
+projectWorkRouter.get(
+  "/course/on",
+  authMiddleware.verifyOrThrow,
+  validator(ProjectWorkValidator.getFullCourse),
+  projectWorkController.ProjectHoursFullCourseSite
+)
+//Get project work
+projectWorkRouter.get(
+  "/project/",
+  authMiddleware.verifyOrThrow,
+  validator(ProjectWorkValidator.getFullProject),
+  projectWorkController.ProjectHoursFromFullProject
+)
+//Get project work off site
+projectWorkRouter.get(
+  "/project/off",
+  authMiddleware.verifyOrThrow,
+  validator(ProjectWorkValidator.getFullProject),
+  projectWorkController.ProjectHoursFullProjectRemote
+)
+//Get project work on site
 projectWorkRouter.get(
   "/course/on",
   authMiddleware.verifyOrThrow,
