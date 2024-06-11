@@ -1,5 +1,5 @@
 export interface OpenApplicationsProps {
-  id: string // Project id
+  id: string
   applicationId: string // TODO
   projectName: string
   role: string
@@ -21,22 +21,54 @@ export interface ProjectHistoryProps {
   endDate: string
 }
 
+export interface RolesOnUser {
+  id: string
+  name: string
+  isInterested: boolean
+}
+
+export interface SkillsOnUser {
+  id: string
+  name: string
+  wantToLearn: boolean
+}
+
+interface StudentProfile {
+  hasGraduated: boolean
+  enrollmentYear: number
+  studyTrack: string
+  competenceTrack: string
+}
+
+enum Privilege {
+  ADMIN = "ADMIN",
+  STUDENT = "STUDENT",
+  SOME = "SOME",
+  QA = "QA",
+  PM = "PM",
+  SUPER_ADMIN = "SUPER_ADMIN",
+}
+
 export interface ProfileProps {
+  // Basic information
   id: string
   firstName: string
   lastName: string
   email: string
-  discord?: string
-  class: string // TODO: Better name than class
-  graduated: boolean
-  available: boolean
-  visiableInStaffPage: boolean
-  aboutMe?: string
-  interestedRoles: string[]
-  notInterestedRoles: string[]
-  skills: string[]
-  skillsToLearn: string[]
-  openApplications: OpenApplicationsProps[]
-  currentProjects: CurrentProjectsProps[]
-  projectHistory: ProjectHistoryProps[]
+
+  // Profile
+  bio: string | null
+  profileImage: string
+
+  // Misc
+  privilege: Privilege
+  lastLogin: string // ISO date string
+  isAvailable: boolean
+
+  // Roles and skills
+  roles: RolesOnUser[]
+  skills: SkillsOnUser[]
+
+  // Student profile
+  studentProfile: StudentProfile | null
 }
