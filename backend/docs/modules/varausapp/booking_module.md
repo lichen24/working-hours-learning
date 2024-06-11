@@ -4,7 +4,7 @@
 
 ## List all bookings
 
-**Endpoint:** `GET /all`
+**Endpoint:** `GET /all?type={ReservableType}`
 
 **Description:** Retrieves a list of all bookings (computers, items, meeting spaces).
 
@@ -13,9 +13,30 @@
 - 500 Internal Server Error
 - 200 OK
 
-**Example Response:**
+**Response Body:**
 
-- Response will always return an array, **expect** when an error occurs
+```typescript
+// Response will be an array
+const body: Booking[]
+
+interface Booking {
+  id: string
+  date: Date
+  startTime: number
+  endTime: number
+  reservableId: string
+  userId: string
+  user: {
+    id: string
+    firstName: string
+    lastName: string
+    email: string
+  }
+  reservable: Reservable
+}
+```
+
+**Example Response:**
 
 ```json
 [
@@ -66,6 +87,22 @@ interface Booking {
   }
   reservable: Reservable
 }
+
+interface Reservable {
+  id: string
+  name: string
+  location: string
+  type: ReservableType
+  isEnabled: boolean
+  createdAt: Date
+  updatedAt: Date
+}
+
+enum ReservableType {
+  Computer = "Computer",
+  Item = "Item",
+  MeetingSpace = "MeetingSpace",
+}
 ```
 
 **Response:**
@@ -99,6 +136,22 @@ interface Booking {
     email: string
   }
   reservable: Reservable
+}
+
+interface Reservable {
+  id: string
+  name: string
+  location: string
+  type: ReservableType
+  isEnabled: boolean
+  createdAt: Date
+  updatedAt: Date
+}
+
+enum ReservableType {
+  Computer = "Computer",
+  Item = "Item",
+  MeetingSpace = "MeetingSpace",
 }
 ```
 
@@ -134,6 +187,22 @@ interface Booking {
   }
   reservable: Reservable
 }
+
+interface Reservable {
+  id: string
+  name: string
+  location: string
+  type: ReservableType
+  isEnabled: boolean
+  createdAt: Date
+  updatedAt: Date
+}
+
+enum ReservableType {
+  Computer = "Computer",
+  Item = "Item",
+  MeetingSpace = "MeetingSpace",
+}
 ```
 
 **Response:**
@@ -150,10 +219,17 @@ interface Booking {
 
 - `reservableId`: The unique identifier of a reservable (UUID)
 
-**Body (zod validator):**
+**Body:**
 
 ```typescript
-body: z.object({
+interface BookingCreate {
+  date: string
+  startTime: number
+  endTime: number
+}
+
+// Zod schema
+const body = z.object({
   date: z.string().datetime(),
   startTime: z.number().min(0).max(23),
   endTime: z.number().min(0).max(23),
