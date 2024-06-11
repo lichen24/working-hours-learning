@@ -14,6 +14,8 @@ import { Prisma, Semester } from "@prisma/client"
  * @param courseId - Course's ID
  * @param isIntern - Is the student an intern
  * @returns created playbook entry object
+ * 
+ * Need to figure out a better way to do the data
  */
 const create = async (
   input: z.infer<typeof playbookValidator.createPlaybook>["body"],
@@ -68,7 +70,6 @@ const create = async (
 /**
  * Function for getting all playbooks
  *
- * @param req
  * @returns all playbook entries
  */
 const getAll = async () => {
@@ -102,7 +103,6 @@ const getById = async (unique: Prisma.PlayBookEntryWhereUniqueInput["id"]) => {
 /**
  * Function to fetch playbook entry with student's ID
  *
- * @param unique
  * @returns playbook entries for the specific student
  */
 const getByStudentId = async (
@@ -120,7 +120,6 @@ const getByStudentId = async (
 /**
  * Function to fetch playbook entry with course's ID
  *
- * @param unique
  * @returns playbook entries for the specific course
  */
 const getByCourseId = async (
@@ -155,8 +154,7 @@ const deleteById = async (id: string) => {
 
 /**
  * Function used to fetch the ID of currently logged-in user
- * @param req
- * @param res
+ * 
  * @returns user's ID
  */
 const fetchUserId = async (req: Request, res: Response) => {
@@ -171,7 +169,7 @@ const fetchUserId = async (req: Request, res: Response) => {
  * Function to get student's courses and process them
  *
  * @param studentId - Student's ID
- * @returns
+ * @returns student's courses
  */
 const getStudentsCourses = async (studentId: string) => {
   const courses = await client.coursesOnStudent.findMany({

@@ -148,7 +148,6 @@ enum Semester {
 - 400 Bad Request
   - Playbook hasn't been filled(accepted)
 - 201 Created
-- 200 OK
 
 ## Delete playbook by ID
 

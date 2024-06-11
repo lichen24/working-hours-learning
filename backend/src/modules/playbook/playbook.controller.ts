@@ -10,8 +10,8 @@ import { RequestError } from "../../utils/errors"
  *
  * Extracts the request body, fetches user's ID, fetches user's courses
  * and checks if the student is an intern by checking if they are on any internship course
- * @param req
- * @param res
+ * 
+ * Needs refactoring
  */
 const createNewPlaybookEntry = async (req: Request, res: Response) => {
   const body = req.body as z.infer<
@@ -46,9 +46,6 @@ const createNewPlaybookEntry = async (req: Request, res: Response) => {
 
 /**
  * Function that lists all playbooks
- *
- * @param req
- * @param res
  */
 const listPlaybooks = async (req: Request, res: Response) => {
   const data = await playbookService.getAll()
@@ -60,7 +57,6 @@ const listPlaybooks = async (req: Request, res: Response) => {
  * Function that lists a single playbook by its ID
  *
  * @param req - Contains playbook's ID in the URL params
- * @param res
  */
 const listOnePlaybookById = async (req: Request, res: Response) => {
   const { id } = req.params
@@ -73,7 +69,6 @@ const listOnePlaybookById = async (req: Request, res: Response) => {
  * Function to fetch playbooks by student's ID
  *
  * @param req - Contains student's ID in the URL params
- * @param res
  */
 const listPlayBookByStudentId = async (req: Request, res: Response) => {
   const { studentId } = req.params
@@ -82,6 +77,9 @@ const listPlayBookByStudentId = async (req: Request, res: Response) => {
   res.status(StatusCodes.OK).json(playbookEntry)
 }
 
+/**
+ * Function to fetch playbooks by course's ID
+ */
 const listPlayBooksByCourseId = async (req: Request, res: Response) => {
   const { courseId } = req.params
   const playbookEntry = await playbookService.getByCourseId(courseId)
@@ -93,7 +91,6 @@ const listPlayBooksByCourseId = async (req: Request, res: Response) => {
  * Function that deletes a playbook by its ID
  *
  * @param req - Contains playbook's ID in URL params
- * @param res
  */
 const deletePlaybookById = async (req: Request, res: Response) => {
   const { id } = req.params
