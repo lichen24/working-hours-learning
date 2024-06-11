@@ -1,38 +1,48 @@
-// All of the data fetching
+import axios from "axios"
 
-// /projects
-// get all projects and data
-import { projectsData } from "./dummyData/projects"
+import { ProjectProps } from "../types/ProjectProps"
+import { ProfileProps } from "../types/ProfileProps"
+
+// TODO: use .env variables in place of hardcoded URL's
+
 export const fetchProjects = async () => {
-  console.log("Fetching projects")
+  const response: ProjectProps[] = await axios(
+    "http://localhost:3001/api/v1/project"
+  )
+    .then(({ data }) => {
+      return data
+    })
+    .catch(() => {
+      throw new Error("Failed to fetch projects.")
+    })
 
-  return projectsData
+  return response
 }
 
-// /profiles/$profileId
-import { profileData } from "./dummyData/profiles"
-export const fetchProfile = async (id: string) => {
-  console.log("Fetching profile by ID...", id)
-  const profile = profileData.find((profile) => profile.id === id)
-
-  if (profile === undefined) {
-    throw new Error("Profile not found")
-  }
-
-  console.log("Profile found:", profile)
-  return profile
-}
-
-// /projects/$projectId
-// TODO: delete
 export const fetchProjectById = async (id: string) => {
-  console.log("Fetching project by ID...", id)
-  const project = projectsData.find((project) => project.id === id)
+  const response: ProjectProps = await axios(
+    `http://localhost:3001/api/v1/project/${id}`
+  )
+    .then(({ data }) => {
+      return data
+    })
+    .catch(() => {
+      throw new Error(`Failed to fetch project by id: ${id}`)
+    })
 
-  if (project === undefined) {
-    throw new Error("Project not found")
-  }
+  return response
+}
 
-  console.log("Project found:", project)
-  return project
+export const fetchProfile = async (id: string) => {
+  const response: ProfileProps = await axios(
+    `http://localhost:3001/api/v1/user/${id}`
+  )
+    .then(({ data }) => {
+      return data
+    })
+    .catch(() => {
+      throw new Error(`Failed to fetch user by id: ${id}`)
+    })
+
+  return response
 }
