@@ -24,7 +24,7 @@ const projectSelectInput = Prisma.validator<Prisma.ProjectSelect>()({
           email: true,
         },
       },
-      role: { select: { name: true } },
+      roles: { select: { role: { select: { name: true } } } },
     },
   },
   skillsInProject: {
@@ -65,7 +65,9 @@ const projectResponseMap = (project: PrismaProjectPayload) => {
       firstName: member.user.firstName,
       lastName: member.user.lastName,
       email: member.user.email,
-      role: member.role.name,
+      roles: member.roles.map(
+        (rolelsOneProjectMember) => rolelsOneProjectMember.role.name
+      ),
 
       status: member.leftAt
         ? ProjectMemberStatus.INACTIVE

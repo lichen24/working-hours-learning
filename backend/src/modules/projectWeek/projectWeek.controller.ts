@@ -4,6 +4,8 @@ import { z } from "zod"
 import { projectWeekValidator } from "./projectWeek.validator"
 import { RequestError } from "../../utils/errors"
 import { StatusCodes } from "http-status-codes"
+
+// Remove unused imports?
 import projectWorkService from "./projectWork/projectWork.service"
 import { ProjectWorkValidator } from "./projectWork/projectWork.validator"
 import { projectWorkController } from "./projectWork/projectWork.controller"
@@ -25,9 +27,23 @@ const createNewProjectWeek = async (req: Request, res: Response) => {
     typeof projectWeekValidator.createProjectWeek
   >["body"]
   const userId = await FetchUser(req, res)
-  await projectWorkService.getCourse({ id: body.courseId })
+  const project = await projectWeekService.getCourse({ id: body.courseId })
+  const course = await projectWeekService.getProject({ id: body.projectId })
   const week = await projectWeekService.create(body, userId)
+
   if (!week) {
+    throw new RequestError(
+      StatusCodes.BAD_REQUEST,
+      "Issue with non existing user, project or course (╬▔皿▔)╯"
+    )
+  }
+  if (!course) {
+    throw new RequestError(
+      StatusCodes.BAD_REQUEST,
+      "Issue with non existing user, project or course (╬▔皿▔)╯"
+    )
+  }
+  if (!project) {
     throw new RequestError(
       StatusCodes.BAD_REQUEST,
       "Issue with non existing user, project or course (╬▔皿▔)╯"
@@ -44,7 +60,7 @@ const updateExistingProjectWeek = async (req: Request, res: Response) => {
   await projectWeekService.update(body)
   res.status(200).send("Week status updated (´･ω･`)?")
 }
-//Sents week for review
+//Sends week for review
 const SentWeek = async (req: Request, res: Response) => {
   const projectWeekBody = req.body as z.infer<
     typeof projectWeekValidator.sentProjectWeek

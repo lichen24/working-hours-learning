@@ -2,7 +2,7 @@
 
 ## Creating a module doc
 
-Guide to creating a proper module documentation can be found [here](https://git.dc.turkuamk.fi/cataclysm/pg2.0-backend/-/blob/dev/docs/modules/creating_modules.md?ref_type=heads)
+Guide to creating a proper module documentation can be found [here](../../docs/modules/creating_modules.md)
 
 ## API docs
 
@@ -10,32 +10,32 @@ The links below will take you to the related module documentation where you will
 
 ### Project Gate API docs
 
-* [Application](https://git.dc.turkuamk.fi/cataclysm/pg2.0-backend/-/blob/dev/docs/modules/application_module.md?ref_type=heads)
+* [Application](../../docs/modules/application_module.md)
 
-* [Course](https://git.dc.turkuamk.fi/cataclysm/pg2.0-backend/-/blob/dev/docs/modules/course_module.md?ref_type=heads)
+* [Course](../../docs/modules/course_module.md)
 
-* [Peer assessment](https://git.dc.turkuamk.fi/cataclysm/pg2.0-backend/-/blob/dev/docs/modules/peer_assessment_module.md?ref_type=heads)
+* [Peer assessment](../../docs/modules/peer_assessment_module.md)
 
-* [Playbook](https://git.dc.turkuamk.fi/cataclysm/pg2.0-backend/-/blob/dev/docs/modules/playbook_module.md?ref_type=heads)
+* [Playbook](../../docs/modules/playbook_module.md)
 
-* [Project week](https://git.dc.turkuamk.fi/cataclysm/pg2.0-backend/-/blob/dev/docs/modules/projectWeek_module.md?ref_type=heads)
+* [Project week](../../docs/modules/projectWeek_module.md)
 
-* [Project work](https://git.dc.turkuamk.fi/cataclysm/pg2.0-backend/-/blob/dev/docs/modules/projectWork_module.md?ref_type=heads)
+* [Project work](../../docs/modules/projectWork_module.md)
 
-* [Project](https://git.dc.turkuamk.fi/cataclysm/pg2.0-backend/-/blob/dev/docs/modules/project_module.md?ref_type=heads)
+* [Project](../../docs/modules/project_module.md)
 
-* [Self assessment](https://git.dc.turkuamk.fi/cataclysm/pg2.0-backend/-/blob/dev/docs/modules/self_assessment_module.md?ref_type=heads)
+* [Self assessment](../../docs/modules/self_assessment_module.md)
 
-* [Skill](https://git.dc.turkuamk.fi/cataclysm/pg2.0-backend/-/blob/dev/docs/modules/skill_module.md?ref_type=heads)
+* [Skill](../../docs/modules/skill_module.md)
 
-* [Profile submodule](https://git.dc.turkuamk.fi/cataclysm/pg2.0-backend/-/blob/dev/docs/modules/student_profile_submodule.md?ref_type=heads)
+* [Profile submodule](../../docs/modules/student_profile_submodule.md)
 
-* [Study track](https://git.dc.turkuamk.fi/cataclysm/pg2.0-backend/-/blob/dev/docs/modules/study_track_module.md?ref_type=heads)
+* [Study track](../../docs/modules/study_track_module.md)
 
-* [User](https://git.dc.turkuamk.fi/cataclysm/pg2.0-backend/-/blob/dev/docs/modules/user_module.md?ref_type=heads)
+* [User](../../docs/modules/user_module.md)
 
 ### VarausApp API docs
 
-* [Booking](https://git.dc.turkuamk.fi/cataclysm/pg2.0-backend/-/blob/dev/docs/modules/varausapp/booking_module.md?ref_type=heads)
+* [Booking](../../docs/modules/varausapp/booking_module.md)
 
-* [Reservable](https://git.dc.turkuamk.fi/cataclysm/pg2.0-backend/-/blob/dev/docs/modules/varausapp/reservable_module.md?ref_type=heads)
+* [Reservable](../../docs/modules/varausapp/reservable_module.md)

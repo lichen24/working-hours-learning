@@ -1,21 +1,20 @@
 import { z } from "zod"
 import client from "../../db/prisma"
-
-import { createStudyTrack } from "./studyTrack.validator"
+import { studyTrackValidator } from "./studyTrack.validator"
 
 const getAll = async () => {
   return await client.studyTrack.findMany()
 }
 
-const create = async (input: z.infer<typeof createStudyTrack>["body"]) => {
+const create = async (
+  input: z.infer<typeof studyTrackValidator.createStudyTrack>["body"]
+) => {
   return await client.studyTrack.create({
-    data: {
-      ...input,
-    },
+    data: input,
   })
 }
 
-export const studyTrackSevice = {
+export const studyTrackService = {
   getAll,
   create,
 }

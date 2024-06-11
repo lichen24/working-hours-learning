@@ -6,6 +6,7 @@ import { RequestError } from "../../../utils/errors"
 import { StatusCodes } from "http-status-codes"
 import { FetchUser } from "../projectWeek.controller"
 import { courseService } from "../../course/course.service"
+import { projectService } from "../../project/project.service"
 
 //Creates new projectWork entry
 const createNewProjectWork = async (req: Request, res: Response) => {
@@ -77,23 +78,7 @@ const getProjectWork = async (req: Request, res: Response) => {
     "Hours done: ": hours,
   })
 }
-//Get all work done in week
-const getWeeksProjectWork = async (req: Request, res: Response) => {
-  const userId = await FetchUser(req, res)
-  const body = req.body as z.infer<
-    typeof ProjectWorkValidator.projectWorkWeekGet
-  >["body"]
-  await projectWorkService.getWeek({ weekId: body.weekId })
-  const getWeek = await projectWorkService.getUsersWeek(userId, body)
-  var total = 0
-  var map = getWeek.map((element) => {
-    var hours = calculateDuration(element.startTime, element.endTime)
-    total += hours
-    return hours.toFixed(3)
-  })
-  console.log(map, total.toFixed)
-  res.json({ getWeek, "Hours: ": map, "Total: ": total.toFixed(3) })
-}
+
 //Get all work done for course
 const ProjectHoursFromFullCourse = async (req: Request, res: Response) => {
   const userId = await FetchUser(req, res)
@@ -154,6 +139,122 @@ const ProjectHoursFullCourseSite = async (req: Request, res: Response) => {
   })
 }
 
+//Get all work done in week
+const getWeeksProjectWork = async (req: Request, res: Response) => {
+  const userId = await FetchUser(req, res)
+  const body = req.body as z.infer<
+    typeof ProjectWorkValidator.projectWorkWeekGet
+  >["body"]
+  await projectWorkService.getWeek({ weekId: body.weekId })
+  const getWeek = await projectWorkService.getUsersWeek(userId, body)
+  var total = 0
+  var map = getWeek.map((element) => {
+    var hours = calculateDuration(element.startTime, element.endTime)
+    total += hours
+    return hours.toFixed(3)
+  })
+  console.log(map, total.toFixed)
+  res.json({ getWeek, "Hours: ": map, "Total: ": total.toFixed(3) })
+}
+
+const getWeeksProjectWorkOnsite = async (req: Request, res: Response) => {
+  const userId = await FetchUser(req, res)
+  const body = req.body as z.infer<
+    typeof ProjectWorkValidator.projectWorkWeekGet
+  >["body"]
+  await projectWorkService.getWeek({ weekId: body.weekId })
+  const getWeek = await projectWorkService.getOnsiteHoursWeek(userId, body)
+  var total = 0
+  var map = getWeek.map((element) => {
+    var hours = calculateDuration(element.startTime, element.endTime)
+    total += hours
+    return hours.toFixed(3)
+  })
+  console.log(map, total.toFixed)
+  res.json({ getWeek, "Hours: ": map, "Total: ": total.toFixed(3) })
+}
+
+const getWeeksProjectWorkRemote = async (req: Request, res: Response) => {
+  const userId = await FetchUser(req, res)
+  const body = req.body as z.infer<
+    typeof ProjectWorkValidator.projectWorkWeekGet
+  >["body"]
+  await projectWorkService.getWeek({ weekId: body.weekId })
+  const getWeek = await projectWorkService.getRemoteHoursWeek(userId, body)
+  var total = 0
+  var map = getWeek.map((element) => {
+    var hours = calculateDuration(element.startTime, element.endTime)
+    total += hours
+    return hours.toFixed(3)
+  })
+  console.log(map, total.toFixed)
+  res.json({ getWeek, "Hours: ": map, "Total: ": total.toFixed(3) })
+}
+//Get all work done for project
+const ProjectHoursFromFullProject = async (req: Request, res: Response) => {
+  const userId = await FetchUser(req, res)
+  const body = req.body as z.infer<
+    typeof ProjectWorkValidator.getFullProject
+  >["body"]
+  var total = 0
+  const getProject = await projectService.getProjectById({ id: body.projectId })
+  const getWeeks = await projectWorkService.getProjectAllHours(userId, body)
+  var map = getWeeks.map((element) => {
+    var hours = calculateDuration(element.startTime, element.endTime)
+    total += hours
+    return hours.toFixed(3)
+  })
+  console.log(map, total.toFixed(3))
+  res.json({
+    getWeeks,
+    "Hours: ": map,
+    "Total: ": total.toFixed(3),
+    getProject,
+  })
+}
+
+//Get all work done for course REMOTE
+const ProjectHoursFullProjectRemote = async (req: Request, res: Response) => {
+  const userId = await FetchUser(req, res)
+  const body = req.body as z.infer<
+    typeof ProjectWorkValidator.getFullProject
+  >["body"]
+  var total = 0
+  const getWeeks = await projectWorkService.getRemoteHoursProject(userId, body)
+  var map = getWeeks.map((element) => {
+    var hours = calculateDuration(element.startTime, element.endTime)
+    total += hours
+    return hours.toFixed(3)
+  })
+  console.log(map, total.toFixed(3))
+  res.json({
+    getWeeks,
+    "Remote-hours: ": map,
+    "Total-remote: ": total.toFixed(3),
+  })
+}
+
+//Get all work done for course ONSITE
+const ProjectHoursFullProjectSite = async (req: Request, res: Response) => {
+  const userId = await FetchUser(req, res)
+  const body = req.body as z.infer<
+    typeof ProjectWorkValidator.getFullProject
+  >["body"]
+  var total = 0
+  const getWeeks = await projectWorkService.getOnsiteHoursProject(userId, body)
+  var map = getWeeks.map((element) => {
+    var hours = calculateDuration(element.startTime, element.endTime)
+    total += hours
+    return hours.toFixed(3)
+  })
+  console.log(map, total)
+  res.json({
+    getWeeks,
+    "Remote-hours: ": map,
+    "Total-remote: ": total.toFixed(3),
+  })
+}
+
 export const projectWorkController = {
   createNewProjectWork,
   updateWork,
@@ -164,6 +265,11 @@ export const projectWorkController = {
   ProjectWorkRemove,
   ProjectHoursFullCourseRemote,
   ProjectHoursFullCourseSite,
+  ProjectHoursFullProjectRemote,
+  ProjectHoursFullProjectSite,
+  getWeeksProjectWorkOnsite,
+  getWeeksProjectWorkRemote,
+  ProjectHoursFromFullProject,
 }
 
 //m( _ _ )m

@@ -1,10 +1,10 @@
 import express from "express"
 import validator from "../../middleware/validator"
 
-import { createSelfAssessment } from "./selfAssessment.validator"
-import { selfAssessmentController } from "./selfAssessment.controller"
 import { authMiddleware } from "../../middleware/auth"
 import { permissionMiddleware } from "../../middleware/permission"
+import { selfAssessmentController } from "./selfAssessment.controller"
+import { selfAssessmentValidator } from "./selfAssessment.validator"
 
 export const selfAssessmentRouter = express.Router()
 
@@ -12,59 +12,46 @@ selfAssessmentRouter.get(
   "/",
   authMiddleware.verifyOrThrow,
   permissionMiddleware.isTeacher,
-  (_, res) => {
-    selfAssessmentController.getAllSelfAssessments(res)
-  }
+  selfAssessmentController.getAllSelfAssessments
 )
 
 selfAssessmentRouter.get(
   "/:id",
   authMiddleware.verifyOrThrow,
   permissionMiddleware.isTeacher,
-  (req, res) => {
-    selfAssessmentController.getSelfAssessmentById(req, res)
-  }
+  selfAssessmentController.getSelfAssessmentById
 )
 
 selfAssessmentRouter.get(
   "/user/:id",
   authMiddleware.verifyOrThrow,
   permissionMiddleware.isTeacher,
-  (req, res) => {
-    selfAssessmentController.getSelfAssessmentsByUserId(req, res)
-  }
+  selfAssessmentController.getSelfAssessmentsByUserId
 )
 
 selfAssessmentRouter.get(
   "/course/:id",
   authMiddleware.verifyOrThrow,
   permissionMiddleware.isTeacher,
-  (req, res) => {
-    selfAssessmentController.getSelfAssessmentsByCourseId(req, res)
-  }
+  selfAssessmentController.getSelfAssessmentsByCourseId
 )
 
 selfAssessmentRouter.get(
   "/course/:id/grades-average",
   authMiddleware.verifyOrThrow,
   permissionMiddleware.isTeacher,
-  (req, res) => {
-    selfAssessmentController.calculateUsersGradesAverageOnCourseByCourseId(
-      req,
-      res
-    )
-  }
+  selfAssessmentController.calculateUsersGradesAverageOnCourseByCourseId
 )
 
 selfAssessmentRouter.get(
   "/project/:id",
   authMiddleware.verifyOrThrow,
   permissionMiddleware.isTeacher,
-  (req, res) => {
-    selfAssessmentController.getSelfAssessmentsByProjectId(req, res)
-  }
+  selfAssessmentController.getSelfAssessmentsByProjectId
 )
 
-selfAssessmentRouter.post("/", validator(createSelfAssessment), (req, res) => {
-  selfAssessmentController.createNewSelfAssessment(req, res)
-})
+selfAssessmentRouter.post(
+  "/",
+  validator(selfAssessmentValidator.createSelfAssessment),
+  selfAssessmentController.createNewSelfAssessment
+)

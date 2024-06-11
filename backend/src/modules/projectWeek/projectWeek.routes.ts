@@ -1,66 +1,44 @@
 import express from "express"
-import validator from "../../middleware/validator"
-import { projectWeekValidator } from "./projectWeek.validator"
-import { projectWeekController } from "./projectWeek.controller"
 import { authMiddleware } from "../../middleware/auth"
 import { permissionMiddleware } from "../../middleware/permission"
+import validator from "../../middleware/validator"
+import { projectWeekController } from "./projectWeek.controller"
+import { projectWeekValidator } from "./projectWeek.validator"
 
 export const projectWeekRouter = express.Router()
-
+//Get project week
 projectWeekRouter.get(
-  "/:id",
+  "/",
   authMiddleware.verifyOrThrow,
   validator(projectWeekValidator.getWeekUser),
-  (res, req) => {
-    projectWeekController.getUserWeeks(res, req)
-  }
+  projectWeekController.getUserWeeks
 )
-
+//Delete project week
 projectWeekRouter.delete(
-  "/:id",
+  "/",
   authMiddleware.verifyOrThrow,
   validator(projectWeekValidator.deleteProjectWeek),
-  (res, req) => {
-    projectWeekController.deleteWeek(res, req)
-  }
+  projectWeekController.deleteWeek
 )
-
+//Create project week
 projectWeekRouter.post(
-  "/:id",
+  "/",
   authMiddleware.verifyOrThrow,
   validator(projectWeekValidator.createProjectWeek),
-  (res, req) => {
-    projectWeekController.createNewProjectWeek(res, req)
-  }
+  projectWeekController.createNewProjectWeek
 )
-
-//Must be admin
+//Must be admin -> Verifies project week
 projectWeekRouter.put(
-  "/:id",
+  "/",
   authMiddleware.verifyOrThrow,
   permissionMiddleware.isAdmin,
   validator(projectWeekValidator.updateProjectWeek),
-  (res, req) => {
-    projectWeekController.updateExistingProjectWeek(res, req)
-  }
+  projectWeekController.updateExistingProjectWeek
 )
-
-//Sents week for admin review
+//Sends week for admin review
 projectWeekRouter.put(
-  "/sent/:id/",
+  "/sent/",
   authMiddleware.verifyOrThrow,
   validator(projectWeekValidator.sentProjectWeek),
-
-  (res, req) => {
-    projectWeekController.SentWeek(res, req)
-  }
-)
-
-projectWeekRouter.delete(
-  "/:id",
-  authMiddleware.verifyOrThrow,
-  validator(projectWeekValidator.deleteProjectWeek),
-  (res, req) => {
-    projectWeekController.deleteWeek(res, req)
-  }
+  projectWeekController.SentWeek
 )

@@ -138,7 +138,7 @@ enum Semester {
 
 ```typescript
 {
-    accepted: boolean
+  accepted: boolean
 }
 ```
 
