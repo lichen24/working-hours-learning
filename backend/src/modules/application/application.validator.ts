@@ -14,7 +14,7 @@ const createApplicationValidation = z.object({
 })
 
 const getApplicationValidation = z.object({
-  query: z.object({
+  params: z.object({
     applicationId: z.string().uuid(),
   }),
 })
