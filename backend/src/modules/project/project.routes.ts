@@ -7,7 +7,7 @@ import { projectValidator } from "./project.validator"
 
 export const projectRouter = express.Router()
 
-// Craete a new project
+// Create a new project
 projectRouter.post(
   "/",
   authMiddleware.verifyOrThrow,
