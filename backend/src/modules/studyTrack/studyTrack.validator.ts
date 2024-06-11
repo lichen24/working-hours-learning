@@ -1,7 +1,11 @@
 import { z } from "zod"
 
-export const createStudyTrack = z.object({
+const createStudyTrack = z.object({
   body: z.object({
     name: z.string(),
   }),
 })
+
+export const studyTrackValidator = {
+  createStudyTrack,
+}

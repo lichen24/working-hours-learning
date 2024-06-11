@@ -4,8 +4,9 @@ CREATE TABLE `project_open_positions` (
     `count` TINYINT NOT NULL,
     `projectId` VARCHAR(191) NOT NULL,
     `roleId` VARCHAR(191) NOT NULL,
+    `skillId` VARCHAR(191) NOT NULL,
 
-    UNIQUE INDEX `project_open_positions_projectId_roleId_key`(`projectId`, `roleId`),
+    UNIQUE INDEX `project_open_positions_projectId_roleId_skillId_key`(`projectId`, `roleId`, `skillId`),
     PRIMARY KEY (`id`)
 ) DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
 
@@ -319,6 +320,9 @@ ALTER TABLE `project_open_positions` ADD CONSTRAINT `project_open_positions_proj
 
 -- AddForeignKey
 ALTER TABLE `project_open_positions` ADD CONSTRAINT `project_open_positions_roleId_fkey` FOREIGN KEY (`roleId`) REFERENCES `roles`(`id`) ON DELETE RESTRICT ON UPDATE CASCADE;
+
+-- AddForeignKey
+ALTER TABLE `project_open_positions` ADD CONSTRAINT `project_open_positions_skillId_fkey` FOREIGN KEY (`skillId`) REFERENCES `skills`(`id`) ON DELETE RESTRICT ON UPDATE CASCADE;
 
 -- AddForeignKey
 ALTER TABLE `projects_applications` ADD CONSTRAINT `projects_applications_applicantId_fkey` FOREIGN KEY (`applicantId`) REFERENCES `users`(`id`) ON DELETE RESTRICT ON UPDATE CASCADE;

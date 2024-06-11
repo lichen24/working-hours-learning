@@ -40,7 +40,7 @@ Make commits every time a part of your route works. If you make a big commit it 
   - `test`: You have added missing tests or corrected existing ones
   - `build`: You commit affects build components, like build tool, dependencies, project version, etc
   - `ops`: Your commit affects operational components, like infrastructure, backup, recovery, etc
-  - `chore`: Miscellaneous commits, like modifying `.gitignore`
+  - `chore`, `misc`: Miscellaneous commits, like modifying `.gitignore`
 
 ## Scopes
 
@@ -83,27 +83,29 @@ Breaking changes should be indicated by an `!` before the `:` in the subject lin
 ## References
 
 This is easier to read:  
-https://gist.github.com/qoomon/5dfcdf8eec66a051ecd85625518cfd13#scopes
+<https://gist.github.com/qoomon/5dfcdf8eec66a051ecd85625518cfd13#scopes>
 
 This site contains more information about conventional commits:  
-https://www.conventionalcommits.org/en/v1.0.0/
+<https://www.conventionalcommits.org/en/v1.0.0/>
 
 ### Examples
 
 Bad examples:  
-![Bad example 1](./img/bad_1.png)  
-![Bad example 2](./img/bad_2.png)
+![Bad example 1](../img/bad_1.png)  
+![Bad example 2](../img/bad_2.png)
 
 Good examples:  
-![Good example 1](./img/good_1.png)  
-![Good example 2](./img/good_2.png)
+![Good example 1](../img/good_1.png)  
+![Good example 2](../img/good_2.png)
 
 - ```
   feat: add email notifications on new direct messages
   ```
+
 - ```
   feat(profile): add the amazing button
   ```
+
 - ```
   feat!: remove ticket list endpoint
 
@@ -113,9 +115,11 @@ Good examples:
 - ```
   fix(api): handle empty message in request body
   ```
+
 - ```
   fix(api): fix wrong calculation of request body checksum
   ```
+
 - ```
   fix: add missing parameter to service call
 
@@ -125,15 +129,19 @@ Good examples:
 - ```
   perf: decrease memory footprint for determine unique visitors by using HyperLogLog
   ```
+
 - ```
   build: update dependencies
   ```
+
 - ```
   build(release): `bump version to 1.0.0
   ```
+
 - ```
   refactor: implement fibonacci number calculation as recursion
   ```
+
 - ```
   style: remove empty line
   ```

@@ -2,7 +2,6 @@ import { Prisma } from "@prisma/client"
 import { StatusCodes } from "http-status-codes"
 import client from "../../db/prisma"
 import { RequestError } from "../../utils/errors"
-import { applicationUtils } from "./application.utils"
 
 async function createApplication(
   createInput: Prisma.ApplicationsOnProjectUncheckedCreateInput
@@ -12,33 +11,33 @@ async function createApplication(
   })
 }
 
-interface IApplicationFilter {
-  projectId?: string
-  roleId?: string
-  applicantId?: string
-  courseId?: string
-  enrollmentYear?: number
-}
-
-// Function to find applications based on a filter
-async function findApplicationByFilter(filter: IApplicationFilter) {
-  const result = await client.applicationsOnProject.findMany({
-    orderBy: {
-      priority: "asc",
-    },
-    where: {
-      ...filter,
+const getApplicationById = async (applicationId: string) => {
+  return await client.applicationsOnProject.findUnique({
+    where: { id: applicationId },
+    include: {
       applicant: {
-        studentProfile: {
-          enrollmentYear: filter.enrollmentYear,
+        select: {
+          id: true,
+          firstName: true,
+          lastName: true,
+          email: true,
+          studentProfile: true,
+        },
+      },
+      project: {
+        select: {
+          id: true,
+          name: true,
+        },
+      },
+      role: {
+        select: {
+          id: true,
+          name: true,
         },
       },
     },
-    include: applicationUtils.applicationIncludeInput,
   })
-
-  // Map the result to a simplified format
-  return result.map(applicationUtils.applicationOnProjectResponseMap)
 }
 
 /**
@@ -65,7 +64,7 @@ async function getProjectPositionsOpenCount(
   const positionUsed = await client.projectMemberPosition.count({
     where: {
       projectId: openPositionsOnProject.projectId,
-      roleId: openPositionsOnProject.roleId,
+      roles: { some: { roleId: openPositionsOnProject.roleId } },
     },
   })
 
@@ -84,7 +83,7 @@ const getOpenPositionById = async (openPositionId: string) => {
 
 export const applicationService = {
   createApplication,
-  findApplicationByFilter,
+  getApplicationById,
   getProjectPositionsOpenCount,
   getOpenPositionById,
 }

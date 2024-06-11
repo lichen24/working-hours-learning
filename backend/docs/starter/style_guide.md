@@ -48,9 +48,11 @@ import { getUserById } from "./services/userService" // Internal
 
 ### Testing
 
-* Route Testing: Create .rest files for route testing.
-* Documentation: Write documentation for routes after they are completed.
-Example .rest File
+- Route Testing: Create .rest files for route testing.
+- Documentation: Write documentation for routes after they are completed.
+
+Example .rest File:
+
 ```https
 # Get User By ID
 GET http://localhost:3001/api/v1/user/:userid
@@ -59,7 +61,9 @@ Cookie: auth-token=TOKEN_HERE
 ```
 
 ## API Design and RESTful Principles
-* RESTful Routes: Follow RESTful principles for designing routes. Use appropriate HTTP methods and status codes.
+
+- RESTful Routes: Follow RESTful principles for designing routes. Use appropriate HTTP methods and status codes.
+
 ```https
 GET /users/:id       // Get a user by ID
 POST /users          // Create a new user
@@ -91,6 +95,8 @@ export const updateProjectValidator = z.object({
 - Use GitLab for version control
 - Code Reviews: Code reviews will be conducted when the dev branch and main branch get merged by an owner.
 - Commit Messages: Use meaningful and descriptive commit messages.
+
+You can find a more detailed commit guide [here](../../docs/starter/conventional_git_commits.md)
 
 ```text
 feat: add user authentication
@@ -132,6 +138,7 @@ model User {
 ### Migrations
 
 - Keep migration files organized and provide meaningful names for each migration.
+- Always have the number of the migration first, e.g. 01, 02, 03. This helps keep track of the migrations.
 
 ### Database Configuration
 

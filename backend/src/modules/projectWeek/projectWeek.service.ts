@@ -57,9 +57,9 @@ const sent = async (
   return weekSent
 }
 
-const getUser = async (userId: string) => {
+const getUser = async (id: string) => {
   const weekUser = await client.projectWeek.findMany({
-    where: { userId: userId },
+    where: { userId: id },
   })
   if (!weekUser) {
     throw new RequestError(StatusCodes.NOT_FOUND, "Weeks not found")
@@ -104,8 +104,9 @@ const getCourse = async (unique: Prisma.CourseWhereUniqueInput) => {
   })
   if (!course) {
     throw new RequestError(StatusCodes.NOT_FOUND, "Foreignkey error")
+  } else {
+    return course
   }
-  return course
 }
 
 const deleteWeek = async (unique: Prisma.ProjectWeekWhereUniqueInput) => {
@@ -118,6 +119,17 @@ const deleteWeek = async (unique: Prisma.ProjectWeekWhereUniqueInput) => {
   return getWeek
 }
 
+const getProject = async (unique: Prisma.ProjectWhereUniqueInput) => {
+  const project = await client.project.findUnique({
+    where: unique,
+  })
+  if (!project) {
+    throw new RequestError(StatusCodes.NOT_FOUND, "Foreignkey error")
+  } else {
+    return project
+  }
+}
+
 const projectWeekService = {
   create,
   get,
@@ -128,9 +140,10 @@ const projectWeekService = {
   getCourse,
   getCourseAllWork,
   deleteWeek,
+  getProject,
 }
 
-//Function to get current week seems to work, note considers january 1 to be in first week always and startign from there its not perfect
+//Function to get current week seems to work, note considers january 1 to be in first week always and starting from there its not perfect
 function getCurrentWeekNumber(): number {
   const now = new Date()
   const start = new Date(now.getFullYear(), 0, 1)

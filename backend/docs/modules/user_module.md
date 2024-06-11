@@ -146,7 +146,7 @@ interface UserUpdate {
 }
 
 // Zed Schema
-const schema = {   
+const schema = {
     firstName: z.string().min(2).max(50),
     lastName: z.string().min(2).max(50),
     email: z.string().email(),
@@ -170,21 +170,22 @@ const schema = {
 ```
 
 **Body Requirements:**
-- firstName:
-    Min 2 characthers, max 50 characters
-- lastName:
-    Min 2 characthers, max 50 characters
-- email: 
-    - Is an email
-- password: 
-    - Min length is 8
-    - Max length is 40
-    - The password must contain at least one uppercase and one lowercase letter
-    - The password must contain one digit, and one symbol
-- bio
-    - Max 500 characters
 
-**Response:**
+- firstName:
+  Min 2 characthers, max 50 characters
+- lastName:
+  Min 2 characthers, max 50 characters
+- email:
+  - Is an email
+- password:
+  - Min length is 8
+  - Max length is 40
+  - The password must contain at least one uppercase and one lowercase letter
+  - The password must contain one digit, and one symbol
+- bio
+  - Max 500 characters
+
+**Responses:**
 
 - 500 Internal Server Error
 - 400 Bad Request

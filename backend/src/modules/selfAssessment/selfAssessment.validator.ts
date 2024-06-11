@@ -1,10 +1,11 @@
 import { z } from "zod"
 
-export const createSelfAssessment = z.object({
+const createSelfAssessment = z.object({
   body: z.object({
     userId: z.string(),
     courseId: z.string(),
     projectId: z.string(),
+
     aboutText: z.string(),
     mainTaskText: z.string(),
     outcomeText: z.string(),
@@ -23,3 +24,7 @@ export const createSelfAssessment = z.object({
     freeWord: z.string().nullish(),
   }),
 })
+
+export const selfAssessmentValidator = {
+  createSelfAssessment,
+}

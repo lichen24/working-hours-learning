@@ -1,4 +1,4 @@
-# User Module
+# Student Profile Module (this module needs some reworking)
 
 `/api/v1/user`
 

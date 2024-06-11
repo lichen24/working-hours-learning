@@ -42,7 +42,7 @@ Description: Retrieves a list of all available courses.
 
 Description: Creates a new course with the specified name.
 
-**Response:**
+**Responses:**
 
 - 500 Internal Server Error
 - 201 Created

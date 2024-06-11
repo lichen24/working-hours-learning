@@ -75,7 +75,7 @@ This middleware just logs every request in this format
 
 ## Unknown endpoint
 
-This middleware just default non-valid routes to 404 with an error message of "unkown endpoint"
+This middleware just default non-valid routes to 404 with an error message of "unknown endpoint"
 
 ## Multipart Form
 
@@ -94,7 +94,7 @@ const newImageBuffer = await sharp(imageBuffer)
 ## Permission
 
 This middleware will check the token for the current user to see if they have permission
-If it fails it will give error tellin no authentication
+If it fails it will give error telling no authentication
 
 **Example:**
 
@@ -104,11 +104,9 @@ projectWeekRouter.post(
   authMiddleware.verifyOrThrow,
   permissionMiddleware.isAdmin,
   validator(createProjectWeek),
-  (res, req) => {
-    projectWeekController.createNewProjectWeek(res, req)
-  }
+    projectWeekController.createNewProjectWeek
 )
-//permissions that are awaible admin and superadmin can get access to these all except admin cannot access superadmin specific routes
+//permissions that are available admin and superadmin can get access to these all except admin cannot access superadmin specific routes
 export const permissionMiddleware = {
   isSome,
   isQA,

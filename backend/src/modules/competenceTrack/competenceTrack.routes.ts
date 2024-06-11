@@ -3,10 +3,9 @@ import { competenceTrackController } from "./competenceTrack.controller"
 
 export const competenceTrackRouter = express.Router()
 
-competenceTrackRouter.get("/", (_, res) => {
-  competenceTrackController.getCompetenceTracks(res)
-})
+competenceTrackRouter.get("/", competenceTrackController.getCompetenceTracks)
 
-competenceTrackRouter.post("/", (req, res) => {
-  competenceTrackController.createNewCompetenceTrack(req, res)
-})
+competenceTrackRouter.post(
+  "/",
+  competenceTrackController.createNewCompetenceTrack
+)

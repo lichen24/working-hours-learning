@@ -17,9 +17,31 @@
 - 500 Internal Server Error
 - 200 OK
 
-**Example Response:**
+**Body Response:**
 
-- Response will always return an array, **expect** when an error occurs
+```typescript
+// Response will be an array
+const body: Reservable[]
+
+export interface Reservable {
+    id: string
+    name: string
+    location: string
+    isEnabled: boolean
+    type: ReservableType
+
+    createdAt: string // ISO date as string
+    updatedAt: string // ISO date as string
+}
+
+export enum ReservableType {
+  Computer = "Computer"
+  Item = "Item"
+  MeetingSpace = "MeetingSpace"
+}
+```
+
+**Example Response:**
 
 ```json
 [
@@ -62,19 +84,19 @@
 
 ```typescript
 interface Reservable {
-  id: string,
-  name: string,
-  location: string,
-  type: ReservableType,
-  isEnabled: boolean,
+  id: string
+  name: string
+  location: string
+  type: ReservableType
+  isEnabled: boolean
   createdAt: Date
   updatedAt: Date
 }
 
 enum ReservableType {
-    Computer = "Computer",
-    Item = "Item",
-    MeetingSpace = "MeetingSpace",
+  Computer = "Computer",
+  Item = "Item",
+  MeetingSpace = "MeetingSpace",
 }
 ```
 
@@ -85,21 +107,21 @@ enum ReservableType {
 **Body:**
 
 ```typescript
-{
-    name: z.string().min(1).max(20),
-    location: z.string().min(1).max(30),
-    type: z.enum([
-      ReservableType.Computer,
-      ReservableType.MeetingSpace,
-      ReservableType.Item,
-    ]),
-    isEnabled: z.boolean().optional(),
-}
+const body = z.object({
+  name: z.string().min(1).max(20),
+  location: z.string().min(1).max(30),
+  type: z.enum([
+    ReservableType.Computer,
+    ReservableType.MeetingSpace,
+    ReservableType.Item,
+  ]),
+  isEnabled: z.boolean().optional(),
+})
 
 enum ReservableType {
-    Computer = "Computer",
-    Item = "Item",
-    MeetingSpace = "MeetingSpace",
+  Computer = "Computer",
+  Item = "Item",
+  MeetingSpace = "MeetingSpace",
 }
 ```
 
@@ -116,38 +138,45 @@ enum ReservableType {
 
 **Endpoint:** `PUT /:reservableId`
 
-
 **Path Parameters:**
 
 - `reservableId`: The unique identifier of a reservable (UUID)
 
-
 **Body:**
 
 ```typescript
-{
-    name: z.string().min(1).max(20).optional(),
-    location: z.string().min(1).max(30).optional(),
-    type: z.enum([
-      ReservableType.Computer,
-      ReservableType.MeetingSpace,
-      ReservableType.Item,
-    ]).optional(),
-    isEnabled: z.boolean().optional(),
+interface ReservableUpdate {
+  name: string
+  location: string
+  type: ReservableType
+  isEnabled: boolean
 }
 
 enum ReservableType {
-    Computer = "Computer",
-    Item = "Item",
-    MeetingSpace = "MeetingSpace",
+  Computer = "Computer",
+  Item = "Item",
+  MeetingSpace = "MeetingSpace",
 }
+
+// Zod schema
+const updateSchema = z.object({
+  name: z.string().min(1).max(20).optional(),
+  location: z.string().min(1).max(30).optional(),
+  type: z
+    .enum([
+      ReservableType.Computer,
+      ReservableType.MeetingSpace,
+      ReservableType.Item,
+    ])
+    .optional(),
+  isEnabled: z.boolean().optional(),
+})
 ```
 
 **Response:**
 
 - 500 Internal Server Error
 - 200 OK
-
 
 ## Delete Reservable
 

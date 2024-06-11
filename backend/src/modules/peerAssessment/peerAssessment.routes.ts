@@ -12,50 +12,39 @@ peerAssessmentRouter.get(
   "/",
   authMiddleware.verifyOrThrow,
   permissionMiddleware.isTeacher,
-  (_, res) => {
-    peerAssessmentController.getAllPeerAssessments(res)
-  }
+  peerAssessmentController.getAllPeerAssessments
 )
 
 peerAssessmentRouter.get(
   "/:id",
   authMiddleware.verifyOrThrow,
   permissionMiddleware.isTeacher,
-  (req, res) => {
-    peerAssessmentController.getPeerAssessmentById(req, res)
-  }
+  peerAssessmentController.getPeerAssessmentById
 )
 
 peerAssessmentRouter.get(
   "/assesser/:id",
   authMiddleware.verifyOrThrow,
   permissionMiddleware.isTeacher,
-  (req, res) => {
-    peerAssessmentController.getPeerAssessmentsByAssesserId(req, res)
-  }
+  peerAssessmentController.getPeerAssessmentsByAssesserId
 )
 
 peerAssessmentRouter.get(
   "/assessed/:id",
   authMiddleware.verifyOrThrow,
   permissionMiddleware.isTeacher,
-  (req, res) => {
-    peerAssessmentController.getPeerAssessmentsByAssessedId(req, res)
-  }
+  peerAssessmentController.getPeerAssessmentsByAssessedId
 )
 
 peerAssessmentRouter.get(
   "/course/:id/grades-average",
   authMiddleware.verifyOrThrow,
   permissionMiddleware.isTeacher,
-  (req, res) => {
-    peerAssessmentController.calculateUsersGradesAverageOnCourseByCourseId(
-      req,
-      res
-    )
-  }
+  peerAssessmentController.calculateUsersGradesAverageOnCourseByCourseId
 )
 
-peerAssessmentRouter.post("/", validator(createPeerAssessment), (req, res) => {
-  peerAssessmentController.createNewPeerAssessment(req, res)
-})
+peerAssessmentRouter.post(
+  "/",
+  validator(createPeerAssessment),
+  peerAssessmentController.createNewPeerAssessment
+)

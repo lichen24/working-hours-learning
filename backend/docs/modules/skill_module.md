@@ -12,7 +12,7 @@ Retrieves a list of all skills filtered by track type (study, competence, or all
 
 - `trackTypes`: The type of track to filter the skills by. Possible values are `study`, `competence`, or `all`.
 
-**Response:**
+**Responses:**
 
 - 200 OK
 - 500 Internal Server Error

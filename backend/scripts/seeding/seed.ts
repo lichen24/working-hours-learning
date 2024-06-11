@@ -3,6 +3,7 @@ import {
   generateFakeStudents,
   hardcodedCompetenceTracks,
   hardcodedCourse,
+  hardcodedOpenPositions,
   hardcodedProjects,
   hardcodedRoles,
   hardcodedSampleUsers,
@@ -69,6 +70,7 @@ async function main() {
     try {
       await client.skill.create({
         data: {
+          id: skill.id,
           name: skill.name,
           rolesOnSkills: {
             createMany: { data: skill.roles.map((roleId) => ({ roleId })) },
@@ -137,6 +139,19 @@ async function main() {
       console.log(`Created course with name "${course.name}"`)
     } catch (err) {
       console.error(`Failed to create course with name "${course.name}"`)
+    }
+  }
+  for (const openPosition of [...hardcodedOpenPositions]) {
+    try {
+      await client.openPositionsOnProject.create({
+        data: openPosition,
+      })
+      console.log(`Created open positions on "${openPosition.projectId}"`)
+    } catch (err) {
+      console.log(err)
+      console.error(
+        `Failed to create open positions on "${openPosition.projectId}"`
+      )
     }
   }
 }

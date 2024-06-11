@@ -23,11 +23,10 @@ const create = async (
 }
 
 const update = async (
-  weekId: string,
   data: z.infer<typeof ProjectWorkValidator.updateProjectWork>["body"]
 ) => {
   const workUpdate = await client.projectWork.updateMany({
-    where: { weekId: weekId },
+    where: { weekId: data.weekId },
     data,
   })
   if (!workUpdate) {
@@ -71,7 +70,7 @@ const getUsersWeek = async (
     where: { weekId: input.weekId, userId: userId },
   })
   if (!week) {
-    throw new RequestError(StatusCodes.NOT_FOUND, "Non existant user or week")
+    throw new RequestError(StatusCodes.NOT_FOUND, "Non-existent user or week")
   } else {
     return week
   }
@@ -82,7 +81,7 @@ const getCourse = async (unique: Prisma.CourseWhereUniqueInput) => {
     where: unique,
   })
   if (!course) {
-    throw new RequestError(StatusCodes.NOT_FOUND, "Foreignkey error")
+    throw new RequestError(StatusCodes.NOT_FOUND, "Foreign key error")
   }
   return course
 }
@@ -92,7 +91,7 @@ const getProject = async (unique: Prisma.ProjectWhereUniqueInput) => {
     where: unique,
   })
   if (!project) {
-    throw new RequestError(StatusCodes.NOT_FOUND, "Foreignkey error")
+    throw new RequestError(StatusCodes.NOT_FOUND, "Foreign key error")
   }
   return project
 }
@@ -102,7 +101,7 @@ const getWeek = async (unique: Prisma.ProjectWeekWhereUniqueInput) => {
     where: unique,
   })
   if (!project) {
-    throw new RequestError(StatusCodes.NOT_FOUND, "Foreignkey error")
+    throw new RequestError(StatusCodes.NOT_FOUND, "Foreign key error")
   }
   return project
 }
@@ -111,19 +110,39 @@ const getCourseAllHours = async (
   userId: string,
   data: z.infer<typeof ProjectWorkValidator.getFullCourse>["body"]
 ) => {
-  const course = await client.projectWork.findMany({
+  const courseHours = await client.projectWork.findMany({
     where: {
       userId: userId,
       courseId: data.courseId,
     },
   })
-  if (!course) {
+  if (!courseHours) {
     throw new RequestError(
       StatusCodes.BAD_REQUEST,
       "No work done under user or wrong course"
     )
   } else {
-    return course
+    return courseHours
+  }
+}
+
+const getProjectAllHours = async (
+  userId: string,
+  data: z.infer<typeof ProjectWorkValidator.getFullProject>["body"]
+) => {
+  const projectHours = await client.projectWork.findMany({
+    where: {
+      userId: userId,
+      courseId: data.projectId,
+    },
+  })
+  if (!projectHours) {
+    throw new RequestError(
+      StatusCodes.BAD_REQUEST,
+      "No work done under user or wrong project"
+    )
+  } else {
+    return projectHours
   }
 }
 //Delete work done for project
@@ -134,7 +153,7 @@ const deleteProjectWork = async (
     where: unique,
   })
   if (!remove) {
-    throw new RequestError(StatusCodes.NOT_FOUND, "NonExistant")
+    throw new RequestError(StatusCodes.NOT_FOUND, "Foreign key error")
   } else {
     return remove
   }
@@ -145,7 +164,7 @@ const getRole = async (unique: Prisma.RoleWhereUniqueInput) => {
     where: unique,
   })
   if (!Role) {
-    throw new RequestError(StatusCodes.NOT_FOUND, "NonExistant")
+    throw new RequestError(StatusCodes.NOT_FOUND, "Foreign key error")
   } else {
     return Role
   }
@@ -156,12 +175,94 @@ const getInternship = async (unique: Prisma.CourseWhereUniqueInput) => {
     where: unique,
   })
   if (!Internship) {
-    throw new RequestError(StatusCodes.NOT_FOUND, "NonExistant")
+    throw new RequestError(StatusCodes.NOT_FOUND, "Foreign key error")
   } else {
     return Internship.isInternship
   }
 }
 
+const getRemoteHoursCourse = async (
+  userId: string,
+  data: z.infer<typeof ProjectWorkValidator.getFullCourse>["body"]
+) => {
+  const Hours = await client.projectWork.findMany({
+    where: {
+      userId: userId,
+      courseId: data.courseId,
+      remoteWork: true,
+    },
+  })
+  return Hours
+}
+
+const getOnsiteHoursCourse = async (
+  userId: string,
+  data: z.infer<typeof ProjectWorkValidator.getFullCourse>["body"]
+) => {
+  const Hours = await client.projectWork.findMany({
+    where: {
+      userId: userId,
+      courseId: data.courseId,
+      remoteWork: false,
+    },
+  })
+  return Hours
+}
+
+const getRemoteHoursProject = async (
+  userId: string,
+  data: z.infer<typeof ProjectWorkValidator.getFullProject>["body"]
+) => {
+  const Hours = await client.projectWork.findMany({
+    where: {
+      userId: userId,
+      courseId: data.projectId,
+      remoteWork: false,
+    },
+  })
+  return Hours
+}
+
+const getOnsiteHoursProject = async (
+  userId: string,
+  data: z.infer<typeof ProjectWorkValidator.getFullProject>["body"]
+) => {
+  const Hours = await client.projectWork.findMany({
+    where: {
+      userId: userId,
+      projectId: data.projectId,
+      remoteWork: true,
+    },
+  })
+  return Hours
+}
+
+const getRemoteHoursWeek = async (
+  userId: string,
+  data: z.infer<typeof ProjectWorkValidator.projectWorkWeekGet>["body"]
+) => {
+  const Hours = await client.projectWork.findMany({
+    where: {
+      userId: userId,
+      weekId: data.weekId,
+      remoteWork: true,
+    },
+  })
+  return Hours
+}
+const getOnsiteHoursWeek = async (
+  userId: string,
+  data: z.infer<typeof ProjectWorkValidator.projectWorkWeekGet>["body"]
+) => {
+  const Hours = await client.projectWork.findMany({
+    where: {
+      userId: userId,
+      weekId: data.weekId,
+      remoteWork: false,
+    },
+  })
+  return Hours
+}
 const projectWorkService = {
   create,
   get,
@@ -174,8 +275,15 @@ const projectWorkService = {
   getWeek,
   getCourseAllHours,
   deleteProjectWork,
+  getProjectAllHours,
   getRole,
   getInternship,
+  getRemoteHoursCourse,
+  getOnsiteHoursProject,
+  getOnsiteHoursWeek,
+  getRemoteHoursProject,
+  getRemoteHoursWeek,
+  getOnsiteHoursCourse,
 }
 
 export default projectWorkService

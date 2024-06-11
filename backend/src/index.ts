@@ -26,7 +26,7 @@ app.use(cookieParser())
 app.use(
   cors({
     credentials: true,
-    origin: "http://localhost:3000",
+    origin: ["http://localhost:3000", "http://localhost:5173"],
   })
 )
 app.use(express.json())
@@ -35,18 +35,17 @@ app.use(requestLogger)
 const apiRouter = express.Router()
 
 // Routes go here
-apiRouter.use(projectWeekRouter)
-apiRouter.use(projectWorkRouter)
+apiRouter.use("/project-week", projectWeekRouter)
+apiRouter.use("/project-work", projectWorkRouter)
 apiRouter.use("/course", courseRouter)
 apiRouter.use("/playbook", playbookRouter)
 apiRouter.use("/auth", authRouter)
 apiRouter.use("/user", userRouter)
 apiRouter.use("/project", projectRouter)
 apiRouter.use("/application", applicationRouter)
-apiRouter.use("/skill", skillRouter)
+apiRouter.use("/skills", skillRouter)
 apiRouter.use("/study-tracks", studyTrackRouter)
 apiRouter.use("/competence-tracks", competenceTrackRouter)
-apiRouter.use("/course", courseRouter)
 
 apiRouter.use("/varausapp", varausAppRouter)
 

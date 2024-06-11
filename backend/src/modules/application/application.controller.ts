@@ -25,13 +25,9 @@ async function getApplication(req: Request, res: Response) {
     )
   }
 
-  const results = await applicationService.findApplicationByFilter({
-    projectId: query.projectId,
-    roleId: query.roleId,
-    applicantId: query.applicantId,
-    courseId: query.courseId,
-    enrollmentYear: query.enrollmentYear,
-  })
+  const results = await applicationService.getApplicationById(
+    query.applicationId
+  )
 
   res.json(results)
 }

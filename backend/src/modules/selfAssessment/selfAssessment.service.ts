@@ -1,20 +1,15 @@
-import { z } from "zod"
 import { Prisma } from "@prisma/client"
 import client from "../../db/prisma"
 
-import { createSelfAssessment } from "./selfAssessment.validator"
-
-const create = async (input: z.infer<typeof createSelfAssessment>["body"]) => {
+const create = async (input: Prisma.SelfAssessmentUncheckedCreateInput) => {
   return await client.selfAssessment.create({
-    data: {
-      ...input,
-    },
+    data: input,
   })
 }
 
-const get = async (unique: Prisma.SelfAssessmentWhereUniqueInput["id"]) => {
+const get = async (unique: Prisma.SelfAssessmentWhereUniqueInput) => {
   return await client.selfAssessment.findUnique({
-    where: { id: unique },
+    where: unique,
   })
 }
 
@@ -22,27 +17,21 @@ const getAll = async () => {
   return await client.selfAssessment.findMany()
 }
 
-const getByUserId = async (
-  unique: Prisma.SelfAssessmentWhereUniqueInput["userId"]
-) => {
+const getByUserId = async (userId: string) => {
   return await client.selfAssessment.findMany({
-    where: { userId: unique },
+    where: { userId },
   })
 }
 
-const getByCourseId = async (
-  unique: Prisma.SelfAssessmentWhereUniqueInput["courseId"]
-) => {
+const getByCourseId = async (courseId: string) => {
   return await client.selfAssessment.findMany({
-    where: { courseId: unique },
+    where: { courseId },
   })
 }
 
-const getByProjectId = async (
-  unique: Prisma.SelfAssessmentWhereUniqueInput["projectId"]
-) => {
+const getByProjectId = async (projectId: string) => {
   return await client.selfAssessment.findMany({
-    where: { projectId: unique },
+    where: { projectId },
   })
 }
 

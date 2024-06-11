@@ -123,7 +123,7 @@ enum roles {
 
 ## Delete project work
 
-**Endpoint:** `Delete /:id `
+**Endpoint:** `Delete /:id`
 
 **Path Parameters:**
 
