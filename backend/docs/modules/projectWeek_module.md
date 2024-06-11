@@ -1,10 +1,10 @@
 # Project Week
 
-`/api/v1/projectweek`
+`/api/v1/project-week`
 
-## Get weeks
+## Get project week
 
-**EndPoint** `GET /:userId`
+**EndPoint** `GET /`
 
 **Path Parameters:**
 
@@ -24,11 +24,11 @@
 }
 ```
 
-## Create week
+## Delete week
 
-**EndPoint** `POST /:userId`
+**EndPoint** `DELETE /`
 
-Description: Week number is automatically given by the api.
+Description: Week deleted by week number.
 
 **Path Parameters:**
 
@@ -43,15 +43,36 @@ Description: Week number is automatically given by the api.
 
 ```typescript
 {
-  isIntern: boolean
-  courseId: string
+  weekId: string
+}
+```
+
+## Create Week
+
+**EndPoint** `POST /`
+
+**Path Parameters:**
+
+- `userId`: The unique identifier of the user (UUID)
+
+**Responses:**
+
+- 400 Bad Request
+- 404 Not Found
+- 200 OK
+
+**Body:**
+
+```typescript
+{
+  courseId: string,
   projectId: string
 }
 ```
 
 ## Update weeks Admin To verify
 
-**EndPoint** `PUT /:userId`
+**EndPoint** `PUT /`
 
 **Path Parameters:**
 
@@ -76,7 +97,7 @@ Description: Week number is automatically given by the api.
 
 ## Update weeks sends all work done that week
 
-**EndPoint** `PUT /:userId/sent`
+**EndPoint** `PUT /sent`
 
 **Path Parameters:**
 
@@ -93,30 +114,6 @@ Description: Week number is automatically given by the api.
 ```typescript
 {
   sent: boolean
-  weekId: string //unique identifier
-}
-```
-
-## Delete week
-
-Description need handling to also remove works under
-
-**EndPoint** `DELETE /:userId`
-
-**Path Parameters:**
-
-- `userId`: The unique identifier of the user (UUID) - Making sure that its user or admin removing
-
-**Responses:**
-
-- 400 Bad Request
-- 404 Not Found
-- 200 OK
-
-**Body:**
-
-```typescript
-{
   weekId: string //unique identifier
 }
 ```

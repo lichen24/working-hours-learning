@@ -7,22 +7,27 @@ import { userValidator } from "./user.validator"
 
 export const userRouter = express.Router()
 
+// Student Profile routes
 userRouter.use("/student-profile", studentProfileRouter)
 
+// Create a new user aka. register
 userRouter.post(
   "/",
   validator(userValidator.createUserValidation),
   userController.createUser
 )
 
+// Update user
 userRouter.post(
   "/update",
   validator(userValidator.updateUserValidation),
   userController.updateUser
 )
 
+// Profile Image route
 userRouter.get("/image/:userId", userController.getUserProfileImage)
 
+// Get user by id
 userRouter.get(
   "/:userId",
   authMiddleware.verifyOrThrow,

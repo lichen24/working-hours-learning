@@ -1,20 +1,15 @@
-import { z } from "zod"
 import { Prisma } from "@prisma/client"
 import client from "../../db/prisma"
 
-import { createPeerAssessment } from "./peerAssessment.validator"
-
-const create = async (input: z.infer<typeof createPeerAssessment>["body"]) => {
+const create = async (input: Prisma.PeerAssessmentUncheckedCreateInput) => {
   return await client.peerAssessment.create({
-    data: {
-      ...input,
-    },
+    data: input,
   })
 }
 
-const get = async (unique: Prisma.PeerAssessmentWhereUniqueInput["id"]) => {
+const get = async (unique: Prisma.PeerAssessmentWhereUniqueInput) => {
   return await client.peerAssessment.findUnique({
-    where: { id: unique },
+    where: unique,
   })
 }
 
@@ -22,27 +17,21 @@ const getAll = async () => {
   return await client.peerAssessment.findMany()
 }
 
-const getByAssesserId = async (
-  unique: Prisma.PeerAssessmentWhereUniqueInput["assesserId"]
-) => {
+const getByAssesserId = async (assesserId: string) => {
   return await client.peerAssessment.findMany({
-    where: { assesserId: unique },
+    where: { assesserId },
   })
 }
 
-const getByAssessedId = async (
-  unique: Prisma.PeerAssessmentWhereUniqueInput["assessedId"]
-) => {
+const getByAssessedId = async (assessedId: string) => {
   return await client.peerAssessment.findMany({
-    where: { assessedId: unique },
+    where: { assessedId },
   })
 }
 
-const getByCourseId = async (
-  unique: Prisma.PeerAssessmentWhereUniqueInput["courseId"]
-) => {
+const getByCourseId = async (courseId: string) => {
   return await client.peerAssessment.findMany({
-    where: { courseId: unique },
+    where: { courseId },
   })
 }
 

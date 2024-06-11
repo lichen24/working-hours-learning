@@ -9,9 +9,9 @@ import { applicationService } from "./application.service"
 import { applicationValidator } from "./application.validator"
 
 async function getApplication(req: Request, res: Response) {
-  const query = req.query as z.infer<
+  const query = req.params as z.infer<
     typeof applicationValidator.getApplicationValidation
-  >["query"]
+  >["params"]
   const user = await userService.get({ id: req.user!.userId })
 
   if (!user) {

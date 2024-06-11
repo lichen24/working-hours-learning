@@ -1,10 +1,10 @@
 # ProjectWork Module
 
-`/api/v1/projectWork`
+`/api/v1/project-work`
 
 ## Create project work
 
-**Endpoint:** `POST /:id`
+**Endpoint:** `POST /`
 
 **Response:**
 
@@ -22,24 +22,13 @@
     workDescription: string,
     startTime: Date,
     endTime: Date,
-    role: enum,
+    roleId: string
 }
 ```
 
-```typescript
-enum roles {
-    DEVELOPER: "DEVELOPER";
-    STAFF: "STAFF";
-    QA: "QA";
-    SOME: "SOME";
-    PROJECTMANAGER: "PROJECTMANAGER";
-    DESIGNER: "DESIGNER";
-}
-```
+## Update work
 
-## Sent projectwork for review or update
-
-**Endpoint:** `PUT /:id`
+**Endpoint:** `PUT /`
 
 **Response:**
 
@@ -53,29 +42,18 @@ enum roles {
 **Body:**
 
 ```typescript
-    sent: string,
+    sent: boolean,
     startTime: date,
     endTime: date,
-    role: enum,
+    roleId: string,
     workDescription: string,
     remoteWork: boolean,
 
 ```
 
-```typescript
-enum roles {
-    DEVELOPER: "DEVELOPER";
-    STAFF: "STAFF";
-    QA: "QA";
-    SOME: "SOME";
-    PROJECTMANAGER: "PROJECTMANAGER";
-    DESIGNER: "DESIGNER";
-}
-```
-
 ## Get project work
 
-**Endpoint:** `GET /:id`
+**Endpoint:** `GET /`
 
 **Path Parameters:**
 
@@ -85,13 +63,13 @@ enum roles {
 
 ```typescript
 {
-  id: String
+  id: string
 }
 ```
 
 ## Get project work for week
 
-**Endpoint:** `GET /week/:id`
+**Endpoint:** `GET /week/`
 
 **Path Parameters:**
 
@@ -107,7 +85,7 @@ enum roles {
 
 ## Get project work for course
 
-**Endpoint:** `GET /course/:id`
+**Endpoint:** `GET /course/`
 
 **Path Parameters:**
 
@@ -117,13 +95,29 @@ enum roles {
 
 ```typescript
 {
-  courseId: String
+  courseId: string
+}
+```
+
+## Get project work for project
+
+**Endpoint:** `GET /project/`
+
+**Path Parameters:**
+
+- `userId`: The unique identifier of the user (UUID)
+
+**Body:**
+
+```typescript
+{
+  project: string
 }
 ```
 
 ## Delete project work
 
-**Endpoint:** `Delete /:id`
+**Endpoint:** `Delete /`
 
 **Path Parameters:**
 
@@ -134,5 +128,55 @@ enum roles {
 ```typescript
 {
   id: string
+}
+```
+
+## Get week onsite or offsite
+
+**Endpoint:** On-site: `GET /week/on` Off-site: `GET /week/off`
+
+**Path Parameters:**
+
+- `userId`: The unique identifier of the user (UUID)
+
+**Body:**
+
+```typescript
+{
+  weekId: string
+}
+```
+
+## Get project onsite or offsite
+
+**Endpoint:** On-site: `GET /project/on`
+Off-site: `GET /project/off`
+
+**Path Parameters:**
+
+- `userId`: The unique identifier of the user (UUID)
+
+**Body:**
+
+```typescript
+{
+  project: string
+}
+```
+
+## Get course onsite or offsite
+
+**Endpoint:** On-site: `GET /course/on`
+Off-site: `GET /course/off`
+
+**Path Parameters:**
+
+- `userId`: The unique identifier of the user (UUID)
+
+**Body:**
+
+```typescript
+{
+  course: string
 }
 ```
