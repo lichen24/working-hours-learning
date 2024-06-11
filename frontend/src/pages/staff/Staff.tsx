@@ -1,5 +1,5 @@
 import { Heading } from "@chakra-ui/react"
-import PageContainer from "../../components/PageContainer"
+import { PageContainer } from "../../components/PageContainer"
 
 function Staff() {
   return (

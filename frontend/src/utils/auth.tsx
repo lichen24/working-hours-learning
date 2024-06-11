@@ -6,15 +6,12 @@ routes/__root: beforeLoad checks if user is authenticated
 if not, redirects to /login
 */
 
-export function isAuthenticated() {
-  return localStorage.getItem("isAuthenticated") === "true"
-}
+export const isAuthenticated = () =>
+  localStorage.getItem("isAuthenticated") === "true"
 
-export async function signIn() {
-  localStorage.setItem("isAuthenticated", "true")
-}
+export const signIn = () => localStorage.setItem("isAuthenticated", "true")
 
-export async function signOut() {
+export const signOut = () => {
   localStorage.removeItem("isAuthenticated")
   window.location.reload()
 }

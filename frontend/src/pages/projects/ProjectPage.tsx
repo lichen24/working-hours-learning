@@ -1,14 +1,15 @@
 import { useEffect } from "react"
-import PageContainer from "../../components/PageContainer"
 import { Divider, Flex, Spacer, Text } from "@chakra-ui/react"
-import { Tag } from "../../components/Tag"
-import { CreateTable } from "./components/CreateTable"
 import { Link } from "@tanstack/react-router"
 import { CalendarIcon, ChevronRightIcon } from "@chakra-ui/icons"
 
+import { PageContainer } from "../../components/PageContainer"
+import { Tag } from "../../components/Tag"
+import { CreateTable } from "./components/CreateTable"
+import { firstLetterToCapital } from "../../utils/firstLetterToCapital"
 import { Route } from "../../routes/projects/$projectId"
 
-export default function ProjectPage() {
+export const ProjectPage = () => {
   /*
   When you click on a project, you will be redirected to the ProjectPage
   /projects/$projectId
@@ -31,9 +32,8 @@ export default function ProjectPage() {
           Projects
         </Link>
         <ChevronRightIcon boxSize={4} />
-        <Text pl={"10px"}>{project.projectName}</Text>
+        <Text pl={"10px"}>{project.name}</Text>
       </Flex>
-
       <Flex
         border={"1px solid #E9ECEF"}
         w={"80%"}
@@ -50,49 +50,50 @@ export default function ProjectPage() {
           pb={0}
         >
           <Text fontSize={"36px"} fontWeight={700} p={"10px"}>
-            {project.projectName}
+            {project.name}
           </Text>
-
-          <Tag text={project.projectStatus} gategory={"projectStatus"} />
+          <Tag
+            text={firstLetterToCapital(project.status)}
+            category={"projectStatus"}
+          />
         </Flex>
-
         {/* product owner, project manager, dates */}
         <Flex align={"center"} w={"100%"} wrap={"wrap"} p={"20px"} pt={0}>
           <Flex shrink={0}>
             <Text color={"firma.shade"} pr={2}>
               Product Owner:
             </Text>
-            {/* TODO: */}
-            <Text pr={4}>
+            {/* FIXME: add product owner once it's made */}
+            {/* <Text pr={4}>
               {typeof project.productOwner === "object"
                 ? `${project.productOwner.firstName} ${project.productOwner.lastName}`
                 : "-"}
-            </Text>
+            </Text> */}
           </Flex>
           <Flex shrink={0}>
             <Text color={"firma.shade"} pr={2}>
               Project manager:
             </Text>
-            {project.projectMembers?.length ?? 0 > 0 ? (
-              project.projectMembers?.map((member) => {
-                if (
-                  member.role === "Project Manager" &&
-                  member.status === "Active"
-                ) {
-                  return (
-                    <Text key={member.id} pr={4}>
-                      {member.firstName} {member.lastName}
-                    </Text>
-                  )
+            {project.projectMembers.length ? (
+              project.projectMembers.map(
+                ({ userId, role, status, firstName, lastName }) => {
+                  if (
+                    role.toLowerCase() === "project manager" &&
+                    status.toLowerCase() === "active"
+                  ) {
+                    return (
+                      <Text key={userId} pr={4}>
+                        {firstName} {lastName}
+                      </Text>
+                    )
+                  }
                 }
-              })
+              )
             ) : (
               <Text>-</Text>
             )}
           </Flex>
-
           <Spacer />
-
           <Flex align={"center"} wrap={"wrap"} py={1}>
             {project.startDate && (
               <>
@@ -100,81 +101,80 @@ export default function ProjectPage() {
                 <Text color={"firma.shade"} px={2}>
                   Start:
                 </Text>
-                <Text pr={4}>{project.startDate}</Text>
+                <Text
+                  pr={4}
+                >{`${new Date(project.startDate).toDateString()}`}</Text>
               </>
             )}
-
             {project.endDate && (
               <>
                 <CalendarIcon color={"firma.shade"} />
                 <Text color={"firma.shade"} px={2}>
                   End:
                 </Text>
-                <Text pr={4}>{project.endDate}</Text>
+                <Text
+                  pr={4}
+                >{`${new Date(project.endDate).toDateString()}`}</Text>
               </>
             )}
-
-            {project.deadline && (
+            {/* FIXME: */}
+            {/* {project.endDate && (
               <>
                 <Flex shrink={0} align={"center"}>
                   <CalendarIcon color={"#EA3C3C"} />
                   <Text color={"#EA3C3C"} px={2}>
-                    Deadline: {project.deadline}
+                    Deadline: {`${new Date(project.endDate).toDateString()}`}
                   </Text>
                 </Flex>
               </>
-            )}
+            )} */}
           </Flex>
         </Flex>
-
         <Divider />
-
         {/* From description to project status  */}
         <Flex direction={"column"} w={"full"} p={"20px"}>
           <Text color={"firma.shade"} py={"5px"}>
             DESCRIPTION
           </Text>
           <Text fontWeight={500}>
-            {project.description || "Coming soon..."}
+            {project.description ?? "Coming soon..."}
           </Text>
-
           <Text color={"firma.shade"} pt={"10px"} py={"5px"} mt={"20px"}>
             LANGUAGE
           </Text>
           <Text fontWeight={500}>
-            {project.languages.length > 0
-              ? project.languages
+            {project.languages.length
+              ? project.languages.join(", ")
               : "Not yet specified"}
           </Text>
-
           <Text color={"firma.shade"} pt={"10px"} py={"5px"} mt={"20px"}>
             TECHNOLOGIES
           </Text>
           <Flex wrap={"wrap"} left={"-10px"} position={"relative"}>
-            {project.technologies.length > 0 ? (
-              project.technologies.map((technology) => (
+            {project.skillsInProject.length ? (
+              project.skillsInProject.map((technology) => (
                 <Tag key={technology} text={technology} />
               ))
             ) : (
               <Text ml={"10px"}>Not yet selected</Text>
             )}
           </Flex>
-
           <Text color={"firma.shade"} pt={"10px"} py={"5px"} mt={"20px"}>
             PROJECT TYPE
           </Text>
           <Flex wrap={"wrap"} left={"-10px"} position={"relative"}>
-            <Tag text={project.projectType ?? ""} />
+            <Tag text={project.type ?? ""} />
           </Flex>
-
           <Divider pt={"30px"} />
-
           {/* Tables */}
           <CreateTable
             data={project.projectMembers}
-            topic={"PROJECT MEMBERS"}
+            topicTitle={"PROJECT MEMBERS"}
           />
-          <CreateTable data={project.openPositions} topic={"OPEN POSITIONS"} />
+          <CreateTable
+            data={project.openPositionsOnProject}
+            topicTitle={"OPEN POSITIONS"}
+          />
         </Flex>
       </Flex>
     </PageContainer>

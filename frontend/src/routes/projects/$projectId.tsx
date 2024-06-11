@@ -1,5 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router"
-import ProjectPage from "../../pages/projects/ProjectPage"
+
+import { ProjectPage } from "../../pages/projects/ProjectPage"
 import { fetchProjectById } from "../../services/apiServices"
 
 export const Route = createFileRoute("/projects/$projectId")({

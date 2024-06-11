@@ -1,4 +1,4 @@
-const styles = {
+export const styles = {
   global: {
     body: {
       bg: "firma.whiteBg",
@@ -7,5 +7,3 @@ const styles = {
     },
   },
 }
-
-export default styles

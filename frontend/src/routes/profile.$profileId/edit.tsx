@@ -1,4 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router"
+
 import EditProfile from "../../pages/profile/EditProfile"
 import { fetchProfile } from "../../services/apiServices"
 

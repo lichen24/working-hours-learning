@@ -1,8 +1,9 @@
 import { Flex, Button } from "@chakra-ui/react"
 import { useRouter } from "@tanstack/react-router"
+
 import { signIn } from "../../utils/auth"
 
-export default function Login() {
+export const Login = () => {
   const router = useRouter()
 
   return (

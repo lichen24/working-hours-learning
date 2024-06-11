@@ -1,12 +1,8 @@
 import { Heading } from "@chakra-ui/react"
-import PageContainer from "../../components/PageContainer"
+import { PageContainer } from "../../components/PageContainer"
 
-function Events() {
-  return (
-    <PageContainer>
-      <Heading>Events</Heading>
-    </PageContainer>
-  )
-}
-
-export default Events
+export const Events = () => (
+  <PageContainer>
+    <Heading>Events</Heading>
+  </PageContainer>
+)

@@ -1,4 +1,4 @@
-const colors = {
+export const colors = {
   primary: {
     main: "#6473ff",
     50: "#EFEEFF",
@@ -49,5 +49,3 @@ const colors = {
     whiteBg: "#f5f5f5",
   },
 }
-
-export default colors

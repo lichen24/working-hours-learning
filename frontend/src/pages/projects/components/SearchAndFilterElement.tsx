@@ -7,6 +7,7 @@ import {
   Spacer,
   Hide,
 } from "@chakra-ui/react"
+
 import { SearchBar } from "./SearchBar"
 import { Filter } from "./Filter"
 import { SortingValueElement } from "./SortingValueElement"
@@ -25,21 +26,21 @@ interface SearchAndFilterElementProps {
   setNameSearchValue: (value: string) => void
 }
 
-export const SearchAndFilterElement: React.FC<SearchAndFilterElementProps> = ({
+export const SearchAndFilterElement = ({
   // TODO: Filter menu closes on select
-  // TODO: Make them go nicely on two rows on smaller screens
+  // TODO: Make items go nicely on two rows on smaller screens
 
   sortingValues,
   setSortingValues,
   setNameSearchValue,
-}) => {
-  const VerticalDivider: React.FC = () => (
+}: SearchAndFilterElementProps) => {
+  const VerticalDivider = () => (
     <Center>
       <Divider orientation="vertical" h="35px" pr="4px" mt="10px" pb="10px" />
     </Center>
   )
 
-  const ProjectStatus: React.FC = () => (
+  const ProjectStatus = () => (
     <Filter
       icon={<Icon />}
       label={"Project Status"}
@@ -53,7 +54,7 @@ export const SearchAndFilterElement: React.FC<SearchAndFilterElementProps> = ({
     />
   )
 
-  const ProjectType: React.FC = () => (
+  const ProjectType = () => (
     <Filter
       icon={<Icon />}
       label={"Project Type"}
@@ -67,7 +68,7 @@ export const SearchAndFilterElement: React.FC<SearchAndFilterElementProps> = ({
     />
   )
 
-  const Roles: React.FC = () => (
+  const Roles = () => (
     <Filter
       icon={<Icon />}
       label={"Roles"}
@@ -80,7 +81,7 @@ export const SearchAndFilterElement: React.FC<SearchAndFilterElementProps> = ({
     />
   )
 
-  const Technology: React.FC = () => (
+  const Technology = () => (
     <Filter
       icon={<Icon />}
       label={"Technologies"}
@@ -104,7 +105,6 @@ export const SearchAndFilterElement: React.FC<SearchAndFilterElementProps> = ({
       <Heading color="white" mt="20px" mb="20px">
         Projects
       </Heading>
-
       <Flex
         bg="white"
         borderRadius="40px"
@@ -119,10 +119,8 @@ export const SearchAndFilterElement: React.FC<SearchAndFilterElementProps> = ({
           setSortingValues={setSortingValues}
           setNameSearchValue={setNameSearchValue}
         />
-
         <Divider pt="10px" />
         <Spacer pt="10px" />
-
         <Flex
           direction="row"
           w={"100%"}
@@ -132,25 +130,19 @@ export const SearchAndFilterElement: React.FC<SearchAndFilterElementProps> = ({
         >
           <Flex direction="row" flexGrow={1} justifyContent={"space-between"}>
             <ProjectStatus />
-
             <VerticalDivider />
-
             <ProjectType />
             <Hide breakpoint="(max-width: 950px)">
               <VerticalDivider />
             </Hide>
           </Flex>
-
           <Flex direction="row" flexGrow={1} justifyContent={"space-between"}>
             <Roles />
-
             <VerticalDivider />
-
             <Technology />
           </Flex>
         </Flex>
       </Flex>
-
       <SortingValueElement
         sortingValues={sortingValues}
         setSortingValues={setSortingValues}

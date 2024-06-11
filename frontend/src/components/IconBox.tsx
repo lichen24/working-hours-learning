@@ -1,11 +1,6 @@
-import { ReactNode } from "react"
 import { Box } from "@chakra-ui/react"
 
-interface IconBoxProps {
-  icon: ReactNode
-}
-
-export const IconBox: React.FC<IconBoxProps> = ({ icon }) => {
+export const IconBox = ({ icon }: { icon: React.ReactNode }) => {
   // Used for example in the SearchBar filters
 
   return (

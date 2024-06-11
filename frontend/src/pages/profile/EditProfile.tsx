@@ -1,4 +1,3 @@
-import PageContainer from "../../components/PageContainer"
 import { useEffect, useState } from "react"
 import {
   Heading,
@@ -10,16 +9,17 @@ import {
 } from "@chakra-ui/react"
 import { ChevronRightIcon, EditIcon } from "@chakra-ui/icons"
 import { Link } from "@tanstack/react-router"
+
+import { PageContainer } from "../../components/PageContainer"
 import defaultProfileBg from "../../assets/defaultProfileBg.png"
 import profileAvatar from "../../assets/profileAvatar.png"
 import { Information } from "./components/Information"
-
 import { Route } from "../../routes/profile.$profileId/edit"
 
 export default function Profile() {
   const profile = Route.useLoaderData()
 
-  const name = profile.firstName + " " + profile.lastName
+  const name = `${profile.firstName} ${profile.lastName}`
 
   const [profileData, setProfileData] = useState(profile)
 
@@ -64,7 +64,7 @@ export default function Profile() {
       <Flex align={"center"} w={"80%"} mt={"20px"}>
         <Link
           to={"/profile/$profileId"}
-          params={{ profileId: String(profile.id) }}
+          params={{ profileId: profile.id }}
           style={{ paddingRight: "10px", color: "#8385A4" }}
         >
           Profile
@@ -72,7 +72,6 @@ export default function Profile() {
         <ChevronRightIcon boxSize={4} />
         <Text pl={"10px"}>Edit Profile</Text>
       </Flex>
-
       <Flex
         w={{ sm: "100%", md: "80%" }}
         border={"1px solid #E9ECEF"}
@@ -117,7 +116,6 @@ export default function Profile() {
               variant={"white"}
             />
           </Flex>
-
           <Flex direction={"column"} ml={"20px"} h={"90px"} w={"full"}>
             {/* Make sure the white text is visible */}
             <Flex>
@@ -140,10 +138,7 @@ export default function Profile() {
         >
           <Information profile={profile} />
           <Flex justifyContent={"center"} gap={"10px"} mb={"10px"}>
-            <Link
-              to={"/profile/$profileId"}
-              params={{ profileId: String(profile.id) }}
-            >
+            <Link to={"/profile/$profileId"} params={{ profileId: profile.id }}>
               <Button type={"reset"} variant={"white"} w={"100px"}>
                 Cancel
               </Button>

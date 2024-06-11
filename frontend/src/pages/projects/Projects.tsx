@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react"
-import PageContainer from "../../components/PageContainer"
+import { PageContainer } from "../../components/PageContainer"
 import { HeroImage } from "../../components/HeroImage"
 import projectsPageHero from "../../assets/projectsPageHero.png"
 import { SearchAndFilterElement } from "./components/SearchAndFilterElement"
@@ -11,7 +11,7 @@ import { ProjectProps } from "../../types/ProjectProps.tsx"
 
 import { Route } from "../../routes/projects/index"
 
-export default function Projects() {
+export const Projects = () => {
   // All projects from the DB
   // routes/projects/index.tsx
   const projects = Route.useLoaderData()
@@ -26,25 +26,23 @@ export default function Projects() {
 
   // Filter the projects
   useEffect(() => {
-    const projctsToShow = searchAlgorithm3000(
+    const projectsToShow = searchAlgorithm3000(
       nameSearchValue,
       projects,
       sortingValues,
       setMemberName
     )
-    setProjectsThoseAreShown(projctsToShow)
+    setProjectsThoseAreShown(projectsToShow)
   }, [nameSearchValue, projects, sortingValues, setMemberName])
 
   return (
     <PageContainer>
       <HeroImage img={projectsPageHero} />
-
       <SearchAndFilterElement
         sortingValues={sortingValues}
         setSortingValues={setSortingValues}
         setNameSearchValue={setNameSearchValue}
       />
-
       <Flex
         direction={"column"}
         textAlign={"left"}
@@ -58,7 +56,6 @@ export default function Projects() {
           <Text color={"firma.shade"}>
             You can find all of theFIRMA projects here.
           </Text>
-
           {/* projectsThoseAreShown / projects */}
           {(sortingValues.length !== 0 || nameSearchValue !== "") && (
             <Text color={"firma.shade"}>
@@ -66,11 +63,10 @@ export default function Projects() {
             </Text>
           )}
         </Flex>
-
         {projectsThoseAreShown?.map((project) => (
           <Link
             key={project.id}
-            to={`/projects/$projectId`}
+            to={"/projects/$projectId"}
             params={{ projectId: project.id }}
           >
             <ProjectContainer project={project} memberName={memberName} />

@@ -1,6 +1,7 @@
 import { useState, useEffect } from "react"
 import { Box, Center, Button, Container, useToast } from "@chakra-ui/react"
-import ResponsiveTable from "./ResponsiveTable"
+
+import { ResponsiveTable } from "./ResponsiveTable"
 import {
   firmaPractices,
   hourTracking,
@@ -9,17 +10,14 @@ import {
   finalSection,
 } from "./PlaybookData"
 
-interface PlaybookTermsProps {
-  status: string
-}
-
-const PlaybookTerms: React.FC<PlaybookTermsProps> = ({ status }) => {
+export const PlaybookTerms = ({ status }: { status: string }) => {
   const [checkedRows, setCheckedRows] = useState<{ [key: string]: boolean }>({})
   const [submitted, setSubmitted] = useState(false)
   const toast = useToast()
 
   // DEBUG CHECK ALL - REMOVE IN PRODUCTION
   const [keySequence, setKeySequence] = useState<string[]>([])
+
   useEffect(() => {
     const handleKeyDown = (event: React.KeyboardEvent) => {
       const key = event.key
@@ -36,6 +34,7 @@ const PlaybookTerms: React.FC<PlaybookTermsProps> = ({ status }) => {
       window.removeEventListener("keydown", handleKeyDown)
     }
   }, [keySequence])
+
   const checkAll = () => {
     const allRows = [
       ...firmaPractices.rows,
@@ -76,6 +75,7 @@ const PlaybookTerms: React.FC<PlaybookTermsProps> = ({ status }) => {
       ...(status === "intern" ? workPlacement.rows : []),
       ...finalSection(status).rows,
     ]
+
     const allChecked = allRows.every((row) => checkedRows[row.number])
 
     if (!allChecked) {
@@ -86,15 +86,16 @@ const PlaybookTerms: React.FC<PlaybookTermsProps> = ({ status }) => {
         duration: 3000,
         isClosable: true,
       })
-    } else {
-      toast({
-        title: "Success",
-        description: "Form submitted successfully.",
-        status: "success",
-        duration: 3000,
-        isClosable: true,
-      })
+      return
     }
+
+    toast({
+      title: "Success",
+      description: "Form submitted successfully.",
+      status: "success",
+      duration: 3000,
+      isClosable: true,
+    })
   }
 
   return (
@@ -121,7 +122,7 @@ const PlaybookTerms: React.FC<PlaybookTermsProps> = ({ status }) => {
           handleCheckboxChange={handleCheckboxChange}
           submitted={submitted}
         />
-        {status === "intern" && (
+        {status.toLowerCase() === "intern" && (
           <ResponsiveTable
             heading={workPlacement.heading}
             rows={workPlacement.rows}
@@ -146,5 +147,3 @@ const PlaybookTerms: React.FC<PlaybookTermsProps> = ({ status }) => {
     </Box>
   )
 }
-
-export default PlaybookTerms

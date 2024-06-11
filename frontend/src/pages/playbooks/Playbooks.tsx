@@ -1,9 +1,11 @@
 import { useState } from "react"
 import { Container, Heading, Text, Divider } from "@chakra-ui/react"
-import PlaybookTerms from "./components/PlaybookTerms"
-import StatusSelection from "./components/StatusSelection"
 
-const Playbooks: React.FC = () => {
+import { PlaybookTerms } from "./components/PlaybookTerms"
+import { StatusSelection } from "./components/StatusSelection"
+import { firstLetterToCapital } from "../../utils/firstLetterToCapital"
+
+export const Playbooks = () => {
   const [status, setStatus] = useState<string | null>(null)
 
   const handleStatusSelect = (selectedStatus: string) => {
@@ -25,9 +27,8 @@ const Playbooks: React.FC = () => {
             mb={8}
             textAlign="right"
           >
-            Status: {status.charAt(0).toUpperCase() + status.slice(1)}
+            Status: {firstLetterToCapital(status)}
           </Heading>
-
           <Text fontSize={["md", "lg"]} color="firma.shade" mb={4}>
             INSTRUCTIONS
           </Text>
@@ -36,12 +37,9 @@ const Playbooks: React.FC = () => {
             and click on submit.
           </Text>
           <Divider borderColor="firma.shade" mb={6} />
-
           <PlaybookTerms status={status} />
         </Container>
       )}
     </Container>
   )
 }
-
-export default Playbooks

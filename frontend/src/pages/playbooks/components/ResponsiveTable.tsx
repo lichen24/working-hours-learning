@@ -1,4 +1,3 @@
-import React from "react"
 import {
   Table,
   TableContainer,
@@ -26,13 +25,13 @@ interface ResponsiveTableProps {
   submitted: boolean
 }
 
-const ResponsiveTable: React.FC<ResponsiveTableProps> = ({
+export const ResponsiveTable = ({
   heading,
   rows,
   checkedRows,
   handleCheckboxChange,
   submitted,
-}) => {
+}: ResponsiveTableProps) => {
   return (
     <Box mb={6}>
       <Heading size="md" color="firma.shade" p="20px">
@@ -75,13 +74,11 @@ const ResponsiveTable: React.FC<ResponsiveTableProps> = ({
             </Tr>
           </Thead>
           <Tbody>
-            {rows.map((row, index) => (
+            {rows.map(({ number, description }, index) => (
               <Tr
                 key={index}
                 bg={
-                  submitted && !checkedRows[row.number]
-                    ? "red.50"
-                    : "transparent"
+                  submitted && !checkedRows[number] ? "red.50" : "transparent"
                 }
               >
                 <Td
@@ -90,31 +87,27 @@ const ResponsiveTable: React.FC<ResponsiveTableProps> = ({
                   whiteSpace="normal"
                   textAlign="center"
                   color={
-                    submitted && !checkedRows[row.number]
-                      ? "red.500"
-                      : "inherit"
+                    submitted && !checkedRows[number] ? "red.500" : "inherit"
                   }
                 >
-                  {row.number}
+                  {number}
                 </Td>
                 <Td
                   border="1px"
                   borderColor="gray.300"
                   whiteSpace="normal"
                   color={
-                    submitted && !checkedRows[row.number]
-                      ? "red.500"
-                      : "inherit"
+                    submitted && !checkedRows[number] ? "red.500" : "inherit"
                   }
-                  dangerouslySetInnerHTML={{ __html: row.description }}
+                  dangerouslySetInnerHTML={{ __html: description }}
                 />
                 <Td border="1px" borderColor="gray.300" textAlign="center">
                   <Checkbox
                     // colorScheme="firma.main"
                     // Doesn't show Firma color, instead showing white???
-                    isChecked={checkedRows[row.number]}
+                    isChecked={checkedRows[number]}
                     onChange={(e) =>
-                      handleCheckboxChange(row.number, e.target.checked)
+                      handleCheckboxChange(number, e.target.checked)
                     }
                   />
                 </Td>
@@ -126,5 +119,3 @@ const ResponsiveTable: React.FC<ResponsiveTableProps> = ({
     </Box>
   )
 }
-
-export default ResponsiveTable

@@ -1,4 +1,5 @@
 import { Box, Text, Flex, Spacer, Divider, Center } from "@chakra-ui/react"
+
 import { Tag } from "../../../components/Tag"
 import { ProjectProps, ProjectMembersProps } from "../../../types/ProjectProps"
 
@@ -9,31 +10,38 @@ export const ProjectContainer = ({
   project: ProjectProps
   memberName: string
 }) => {
-  const GetProjectManager: React.FC = () => {
+  const ProjectManager = () => {
     // This will check if there are any projectMembers in the project
     // If there is a project manager
     // Otherwise it will return the first participant name
 
-    const numberOfParticipants = project.projectMembers?.length ?? 0
-    if (numberOfParticipants === 0) {
-      return <Text color={"firma.shade"}>No project members</Text>
+    const numberOfParticipants = project.projectMembers.length
+
+    if (!numberOfParticipants) {
+      return (
+        <Text margin={"10px"} color={"firma.shade"}>
+          No project members
+        </Text>
+      )
     }
 
     const projectManager: ProjectMembersProps | undefined =
-      project.projectMembers?.find(
-        (participant: ProjectMembersProps) =>
-          participant.role === "Project Manager"
+      project.projectMembers.find(
+        ({ role }) => role.toLowerCase() === "project manager"
       )
 
     let member = null
 
     // Normally show PM, but if member name search match -> show memberName
-    if (memberName !== "") {
-      member = project.projectMembers?.find((member: ProjectMembersProps) => {
-        const name = member.firstName + " " + member.lastName
-        return name.toLowerCase().startsWith(memberName)
-      })
+    if (memberName) {
+      member = project.projectMembers.find(
+        ({ firstName, lastName }: ProjectMembersProps) => {
+          const name = `${firstName} ${lastName}`
+          return name.toLowerCase().startsWith(memberName)
+        }
+      )
     }
+
     if (member) {
       return (
         <Flex align={"baseline"} wrap={"wrap"}>
@@ -42,47 +50,44 @@ export const ProjectContainer = ({
           </Text>
           <Tag text={member.role} />
           <Tag
-            text={`+${project.projectMembers?.length ?? 0 - 1}`}
-            gategory={"projectMembersNumber"}
+            text={`+${project.projectMembers.length}`}
+            category={"projectMembersNumber"}
           />
         </Flex>
       )
     } else if (projectManager) {
+      const { firstName, lastName, role } = projectManager
+
       return (
         <Flex align={"baseline"} wrap={"wrap"}>
           <Text color={"firma.shade"} m={"10px"}>
-            {projectManager.firstName} {projectManager.lastName}
+            {firstName} {lastName}
           </Text>
-
-          <Tag text={projectManager.role} />
-
+          <Tag text={role} />
           {numberOfParticipants > 1 && (
             <Tag
               text={`+${numberOfParticipants - 1}`}
-              gategory={"projectMembersNumber"}
-            />
-          )}
-        </Flex>
-      )
-    } else {
-      return (
-        <Flex align={"baseline"} wrap={"wrap"}>
-          <Text color={"firma.shade"} m={"10px"}>
-            {project.projectMembers?.[0].firstName +
-              " " +
-              project.projectMembers?.[0].lastName}
-          </Text>
-
-          <Tag text={project.projectMembers?.[0].role} />
-          {numberOfParticipants > 1 && (
-            <Tag
-              text={`+${numberOfParticipants - 1}`}
-              gategory={"projectMembersNumber"}
+              category={"projectMembersNumber"}
             />
           )}
         </Flex>
       )
     }
+
+    return (
+      <Flex align={"baseline"} wrap={"wrap"}>
+        <Text color={"firma.shade"} m={"10px"}>
+          {`${project.projectMembers[0].firstName} ${project.projectMembers[0].lastName}`}
+        </Text>
+        <Tag text={project.projectMembers[0].role} />
+        {numberOfParticipants > 1 && (
+          <Tag
+            text={`+${numberOfParticipants - 1}`}
+            category={"projectMembersNumber"}
+          />
+        )}
+      </Flex>
+    )
   }
 
   return (
@@ -105,17 +110,15 @@ export const ProjectContainer = ({
           m={"10px"}
           flexShrink={0}
         >
-          {project.projectName}
+          {project.name}
         </Text>
-
-        <Tag text={project.projectType} gategory={"projectType"} />
+        <Tag text={project.type} category={"projectType"} />
         <Spacer />
-        <Tag text={project.projectStatus} gategory={"projectStatus"} />
-        {project.positions === "Open positions" && (
-          <Tag text={project.positions} gategory={"positions"} />
+        <Tag text={project.status} category={"projectStatus"} />
+        {project.openPositionsOnProject.some(({ count }) => count > 0) && (
+          <Tag text="Open positions" category={"positions"} />
         )}
       </Flex>
-
       {/* Description */}
       <Text
         fontSize={"16px"}
@@ -128,7 +131,6 @@ export const ProjectContainer = ({
       >
         {project.description}
       </Text>
-
       {/* Languages, projectMembers, and technologies */}
       <Flex direction={"column"} wrap={"wrap"}>
         <Flex>
@@ -137,31 +139,29 @@ export const ProjectContainer = ({
               Language
             </Text>
             <Text color={"firma.shade"} m={"10px"}>
-              {project.languages?.length === 0 && "No language specified"}
-              {project.languages?.join(", ")}
+              {project.languages.length
+                ? project.languages.join(", ")
+                : "No language specified"}
             </Text>
           </Flex>
-
           <Center>
             <Divider orientation={"vertical"} h={"50%"} />
           </Center>
-
           <Flex direction={"column"} ml={"40px"}>
             <Text fontWeight={600} m={"10px"} mb={0}>
               Participants
             </Text>
-
-            <GetProjectManager />
+            <ProjectManager />
           </Flex>
         </Flex>
-
         <Flex direction={"column"}>
           <Text fontWeight={600} m={"10px"} mb={0}>
             Technologies
           </Text>
           <Text color={"firma.shade"} m={"10px"}>
-            {project.technologies?.length === 0 && "No technologies"}
-            {project.technologies?.join("・")}
+            {project.skillsInProject.length
+              ? project.skillsInProject.join("・")
+              : "No technologies"}
           </Text>
         </Flex>
       </Flex>

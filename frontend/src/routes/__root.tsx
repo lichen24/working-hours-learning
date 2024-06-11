@@ -1,9 +1,10 @@
 import { createRootRoute, Outlet, redirect } from "@tanstack/react-router"
-import Navbar from "../components/navbar/Navbar"
-import Footer from "../components/Footer"
 import { TanStackRouterDevtools } from "@tanstack/router-devtools"
-import PageContainer from "../components/PageContainer"
 import { Flex, Heading } from "@chakra-ui/react"
+
+import { Navbar } from "../components/navbar/Navbar"
+import { Footer } from "../components/Footer"
+import { PageContainer } from "../components/PageContainer"
 import { isAuthenticated } from "../utils/auth"
 
 export const Route = createRootRoute({
