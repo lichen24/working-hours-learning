@@ -1,6 +1,6 @@
 import { z } from "zod"
 
-export const createPeerAssessment = z.object({
+const createPeerAssessment = z.object({
   body: z.object({
     assesserId: z.string(),
     assessedId: z.string(),
@@ -18,3 +18,7 @@ export const createPeerAssessment = z.object({
     workAgainGrade: z.number(),
   }),
 })
+
+export const peerAssessmentValidator = {
+  createPeerAssessment,
+}

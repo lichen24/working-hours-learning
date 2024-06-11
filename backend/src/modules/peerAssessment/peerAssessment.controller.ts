@@ -3,7 +3,7 @@ import { z } from "zod"
 
 import userService from "../users/user.service"
 import { peerAssessmentService } from "./peerAssessment.service"
-import { createPeerAssessment } from "./peerAssessment.validator"
+import { peerAssessmentValidator } from "./peerAssessment.validator"
 
 const getPeerAssessmentById = async (req: Request, res: Response) => {
   const response = await peerAssessmentService.get(req.params.id)
@@ -28,7 +28,9 @@ const getAllPeerAssessments = async (res: Response) => {
 }
 
 const createNewPeerAssessment = async (req: Request, res: Response) => {
-  const body = req.body as z.infer<typeof createPeerAssessment>["body"]
+  const body = req.body as z.infer<
+    typeof peerAssessmentValidator.createPeerAssessment
+  >["body"]
 
   if (body.assessedId == body.assesserId) {
     res.status(400).send("You cannot create peer assessments for yourself.")
