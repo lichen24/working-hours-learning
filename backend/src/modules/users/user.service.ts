@@ -170,7 +170,7 @@ const isCommonPassword = async (password: string) => {
 }
 
 /**
- * Retruns the user object with the profile icon id
+ * Returns the user object with the profile icon id
  */
 const getUserLogo = async (unique: Prisma.UserWhereUniqueInput) => {
   const user = await client.user.findUnique({

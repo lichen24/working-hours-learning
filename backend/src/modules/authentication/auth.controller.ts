@@ -24,7 +24,10 @@ const loginRoute = async (req: Request, res: Response) => {
     .sendStatus(StatusCodes.OK)
 }
 
-//What does heartbeatroute mean maybe add it here also?
+/**
+ * Route to check if the user is authenticated.
+ * And to return some basic information about the user.
+ */
 const heartbeatRoute = async (req: Request, res: Response) => {
   const user = await userService.getUserSimple({ id: req.user!.userId })
 

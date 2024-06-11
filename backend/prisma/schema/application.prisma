@@ -1,42 +1,42 @@
 model OpenPositionsOnProject {
-    id    String @id @default(uuid())
-    count Int    @db.TinyInt
+  id    String @id @default(uuid())
+  count Int    @db.TinyInt
 
-    projectId String
-    roleId    String
-    skillId   String
+  projectId String
+  roleId    String
+  skillId   String
 
-    project Project @relation(fields: [projectId], references: [id])
-    role    Role    @relation(fields: [roleId], references: [id])
-    skill   Skill   @relation(fields: [skillId], references: [id])
+  project Project @relation(fields: [projectId], references: [id])
+  role    Role    @relation(fields: [roleId], references: [id])
+  skill   Skill   @relation(fields: [skillId], references: [id])
 
-    @@unique([projectId, roleId, skillId])
-    @@map("project_open_positions")
+  @@unique([projectId, roleId, skillId])
+  @@map("project_open_positions")
 }
 
 enum ApplicationStatus {
-    OPEN
-    REJECTED
-    ACCEPTED
+  OPEN
+  REJECTED
+  ACCEPTED
 }
 
 model ApplicationsOnProject {
-    id       String            @id @default(uuid())
-    priority Int               @db.TinyInt
-    body     String
-    status   ApplicationStatus @default(OPEN)
+  id       String            @id @default(uuid())
+  priority Int               @db.TinyInt
+  body     String
+  status   ApplicationStatus @default(OPEN)
 
-    appliedAt DateTime @default(now())
+  appliedAt DateTime @default(now())
 
-    applicantId String
-    projectId   String
-    roleId      String
+  applicantId String
+  projectId   String
+  roleId      String
 
-    applicant User    @relation(fields: [applicantId], references: [id])
-    project   Project @relation(fields: [projectId], references: [id])
-    role      Role    @relation(fields: [roleId], references: [id])
+  applicant User    @relation(fields: [applicantId], references: [id])
+  project   Project @relation(fields: [projectId], references: [id])
+  role      Role    @relation(fields: [roleId], references: [id])
 
-    @@unique([priority, applicantId])
-    @@unique([applicantId, roleId, projectId])
-    @@map("projects_applications")
+  @@unique([priority, applicantId])
+  @@unique([applicantId, roleId, projectId])
+  @@map("projects_applications")
 }

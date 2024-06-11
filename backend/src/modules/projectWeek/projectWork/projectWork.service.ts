@@ -70,7 +70,7 @@ const getUsersWeek = async (
     where: { weekId: input.weekId, userId: userId },
   })
   if (!week) {
-    throw new RequestError(StatusCodes.NOT_FOUND, "Non existant user or week")
+    throw new RequestError(StatusCodes.NOT_FOUND, "Non-existent user or week")
   } else {
     return week
   }
@@ -81,7 +81,7 @@ const getCourse = async (unique: Prisma.CourseWhereUniqueInput) => {
     where: unique,
   })
   if (!course) {
-    throw new RequestError(StatusCodes.NOT_FOUND, "Foreignkey error")
+    throw new RequestError(StatusCodes.NOT_FOUND, "Foreign key error")
   }
   return course
 }
@@ -91,7 +91,7 @@ const getProject = async (unique: Prisma.ProjectWhereUniqueInput) => {
     where: unique,
   })
   if (!project) {
-    throw new RequestError(StatusCodes.NOT_FOUND, "Foreignkey error")
+    throw new RequestError(StatusCodes.NOT_FOUND, "Foreign key error")
   }
   return project
 }
@@ -101,7 +101,7 @@ const getWeek = async (unique: Prisma.ProjectWeekWhereUniqueInput) => {
     where: unique,
   })
   if (!project) {
-    throw new RequestError(StatusCodes.NOT_FOUND, "Foreignkey error")
+    throw new RequestError(StatusCodes.NOT_FOUND, "Foreign key error")
   }
   return project
 }
@@ -153,7 +153,7 @@ const deleteProjectWork = async (
     where: unique,
   })
   if (!remove) {
-    throw new RequestError(StatusCodes.NOT_FOUND, "Foreignkey error")
+    throw new RequestError(StatusCodes.NOT_FOUND, "Foreign key error")
   } else {
     return remove
   }
@@ -164,7 +164,7 @@ const getRole = async (unique: Prisma.RoleWhereUniqueInput) => {
     where: unique,
   })
   if (!Role) {
-    throw new RequestError(StatusCodes.NOT_FOUND, "Foreignkey error")
+    throw new RequestError(StatusCodes.NOT_FOUND, "Foreign key error")
   } else {
     return Role
   }
@@ -175,7 +175,7 @@ const getInternship = async (unique: Prisma.CourseWhereUniqueInput) => {
     where: unique,
   })
   if (!Internship) {
-    throw new RequestError(StatusCodes.NOT_FOUND, "Foreignkey error")
+    throw new RequestError(StatusCodes.NOT_FOUND, "Foreign key error")
   } else {
     return Internship.isInternship
   }

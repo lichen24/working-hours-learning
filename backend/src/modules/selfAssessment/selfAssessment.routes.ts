@@ -1,10 +1,10 @@
 import express from "express"
 import validator from "../../middleware/validator"
 
-import { createSelfAssessment } from "./selfAssessment.validator"
-import { selfAssessmentController } from "./selfAssessment.controller"
 import { authMiddleware } from "../../middleware/auth"
 import { permissionMiddleware } from "../../middleware/permission"
+import { selfAssessmentController } from "./selfAssessment.controller"
+import { selfAssessmentValidator } from "./selfAssessment.validator"
 
 export const selfAssessmentRouter = express.Router()
 
@@ -52,6 +52,6 @@ selfAssessmentRouter.get(
 
 selfAssessmentRouter.post(
   "/",
-  validator(createSelfAssessment),
+  validator(selfAssessmentValidator.createSelfAssessment),
   selfAssessmentController.createNewSelfAssessment
 )

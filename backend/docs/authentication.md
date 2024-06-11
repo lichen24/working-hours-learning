@@ -28,8 +28,8 @@
 
 ## Heartbeat
 
-The "heartbeat" can be used to verify the user token, and fetch the userId if nessecery.  
-If you need to fetch any user data please check out [the user module](./user_module.md) documentation.
+The "heartbeat" can be used to verify the user token, and fetch the userId if necessary.  
+If you need to fetch any user data please check out [the user module](../docs/modules/user_module.md) documentation.
 
 **Endpoint:** `GET /`
 
@@ -42,35 +42,35 @@ If you need to fetch any user data please check out [the user module](./user_mod
 
 ```typescript
 interface User {
-    // Basic information
-    id: string,
-    firstName: string,
-    lastName: string,
-    email: string
+  // Basic information
+  id: string
+  firstName: string
+  lastName: string
+  email: string
 
-    // Profile
-    profilePicture: string,
+  // Profile
+  profilePicture: string
 
-    // Misc
-    privilege: Privilege
-    lastLogin: string // ISO date string
+  // Misc
+  privilege: Privilege
+  lastLogin: string // ISO date string
 
-    // Student profile
-    studentProfile: StudentProfile | null
+  // Student profile
+  studentProfile: StudentProfile | null
 }
 
 interface StudentProfile {
-    hasGraduated: boolean
-    enrollmentYear: number
-    studyTrack: string
-    competenceTrack: string
+  hasGraduated: boolean
+  enrollmentYear: number
+  studyTrack: string
+  competenceTrack: string
 }
 
 interface StudentProfile {
-    hasGraduated: boolean
-    enrollmentYear: number
-    studyTrack: string
-    competenceTrack: string
+  hasGraduated: boolean
+  enrollmentYear: number
+  studyTrack: string
+  competenceTrack: string
 }
 
 enum Privilege {

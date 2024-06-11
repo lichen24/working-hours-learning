@@ -83,10 +83,10 @@ Breaking changes should be indicated by an `!` before the `:` in the subject lin
 ## References
 
 This is easier to read:  
-https://gist.github.com/qoomon/5dfcdf8eec66a051ecd85625518cfd13#scopes
+<https://gist.github.com/qoomon/5dfcdf8eec66a051ecd85625518cfd13#scopes>
 
 This site contains more information about conventional commits:  
-https://www.conventionalcommits.org/en/v1.0.0/
+<https://www.conventionalcommits.org/en/v1.0.0/>
 
 ### Examples
 
@@ -101,9 +101,11 @@ Good examples:
 - ```
   feat: add email notifications on new direct messages
   ```
+
 - ```
   feat(profile): add the amazing button
   ```
+
 - ```
   feat!: remove ticket list endpoint
 
@@ -113,9 +115,11 @@ Good examples:
 - ```
   fix(api): handle empty message in request body
   ```
+
 - ```
   fix(api): fix wrong calculation of request body checksum
   ```
+
 - ```
   fix: add missing parameter to service call
 
@@ -125,15 +129,19 @@ Good examples:
 - ```
   perf: decrease memory footprint for determine unique visitors by using HyperLogLog
   ```
+
 - ```
   build: update dependencies
   ```
+
 - ```
   build(release): `bump version to 1.0.0
   ```
+
 - ```
   refactor: implement fibonacci number calculation as recursion
   ```
+
 - ```
   style: remove empty line
   ```

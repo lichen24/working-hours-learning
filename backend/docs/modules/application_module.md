@@ -16,7 +16,7 @@ Description: Creates a new application for a project.
 **Body:**
 
 ```typescript
-// The body inteface
+// The body interface
 const body: ApplicationCreate
 
 interface ApplicationCreate {
@@ -45,7 +45,6 @@ const createApplicationValidation = z.object({
 - 201 Created
 - 400 Bad Request
 - 403 Forbidden
-
 
 ## Get Application
 

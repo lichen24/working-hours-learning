@@ -8,7 +8,7 @@ const sent = z.boolean()
 const accepted = z.boolean()
 const projectId = z.string() // need to be verified to avoid crash from db
 
-// @param createProjectWeek is oviusly create the db entry needs user, course and project to exist
+// @param createProjectWeek is obviously create the db entry needs user, course and project to exist
 const createProjectWeek = z.object({
   body: z.object({
     courseId,
@@ -25,7 +25,7 @@ const deleteProjectWeek = z.object({
   }),
 })
 
-// @param updateProjectWeek is planned to be only used by admind to verify week and cancel sent for example
+// @param updateProjectWeek is planned to be only used by admin to verify week and cancel sent for example
 const updateProjectWeek = z.object({
   body: z.object({
     sent,
