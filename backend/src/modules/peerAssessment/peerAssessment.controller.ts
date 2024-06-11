@@ -1,16 +1,17 @@
 import { Request, Response } from "express"
 import { z } from "zod"
 
+import { StatusCodes } from "http-status-codes"
 import userService from "../users/user.service"
 import { peerAssessmentService } from "./peerAssessment.service"
 import { peerAssessmentValidator } from "./peerAssessment.validator"
 
 const getPeerAssessmentById = async (req: Request, res: Response) => {
-  const response = await peerAssessmentService.get(req.params.id)
+  const response = await peerAssessmentService.get({ id: req.params.id })
 
   if (!response) {
     return res
-      .status(404)
+      .status(StatusCodes.NOT_FOUND)
       .send("The requested peer assessment could not be found.")
   }
 
@@ -21,7 +22,9 @@ const getAllPeerAssessments = async (res: Response) => {
   const response = await peerAssessmentService.getAll()
 
   if (!response.length) {
-    return res.status(404).send("No peer assessment records were found.")
+    return res
+      .status(StatusCodes.NOT_FOUND)
+      .send("No peer assessment records were found.")
   }
 
   res.json(response)
@@ -33,11 +36,15 @@ const createNewPeerAssessment = async (req: Request, res: Response) => {
   >["body"]
 
   if (body.assessedId == body.assesserId) {
-    res.status(400).send("You cannot create peer assessments for yourself.")
+    res
+      .status(StatusCodes.NOT_FOUND)
+      .send("You cannot create peer assessments for yourself.")
   }
 
   await peerAssessmentService.create(body)
-  res.status(201).send("Successfully created new peer assessment.")
+  res
+    .status(StatusCodes.CREATED)
+    .send("Successfully created new peer assessment.")
 }
 
 const getPeerAssessmentsByAssesserId = async (req: Request, res: Response) => {
@@ -45,7 +52,7 @@ const getPeerAssessmentsByAssesserId = async (req: Request, res: Response) => {
 
   if (!response.length) {
     return res
-      .status(404)
+      .status(StatusCodes.NOT_FOUND)
       .send("No peer assessments were found for the requested assesser.")
   }
 
@@ -57,7 +64,7 @@ const getPeerAssessmentsByAssessedId = async (req: Request, res: Response) => {
 
   if (!response.length) {
     return res
-      .status(404)
+      .status(StatusCodes.NOT_FOUND)
       .send("No peer assessments were found for the requested assessed.")
   }
 
@@ -74,7 +81,7 @@ const calculateUsersGradesAverageOnCourseByCourseId = async (
 
   if (!peerAssessments.length) {
     return res
-      .status(404)
+      .status(StatusCodes.NOT_FOUND)
       .send("No peer assessments were found for the requested course.")
   }
 

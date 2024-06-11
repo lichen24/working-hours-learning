@@ -7,9 +7,9 @@ const create = async (input: Prisma.PeerAssessmentUncheckedCreateInput) => {
   })
 }
 
-const get = async (unique: Prisma.PeerAssessmentWhereUniqueInput["id"]) => {
+const get = async (unique: Prisma.PeerAssessmentWhereUniqueInput) => {
   return await client.peerAssessment.findUnique({
-    where: { id: unique },
+    where: unique,
   })
 }
 
