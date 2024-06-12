@@ -14,7 +14,7 @@
 
 - 400 Bad Request
 - 404 Not Found
-- 201 Created
+- 200 Ok
 
 **Example:**
 
@@ -68,7 +68,7 @@ Description: Week deleted by week number.
 
 - 400 Bad Request
 - 404 Not Found
-- 200 OK
+- 201 Created
 
 **Body:**
 
