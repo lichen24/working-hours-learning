@@ -9,7 +9,8 @@
 **Response:**
 
 - 201 Created
-- 400 Error
+- 409 Conflict
+- 500 Internal Server Error
 
 **Body:**
 
@@ -53,7 +54,8 @@
 **Response:**
 
 - 200 OK
-- 402 Error
+- 404 NOT_FOUND
+- 500 Internal Server Error
 
 **Path Parameters:**
 
@@ -97,7 +99,8 @@
 **Response:**
 
 - 200 OK
-- 402 Error
+- 404 NOT_FOUND
+- 500 Internal Server Error
 
 **Path Parameters:**
 
@@ -118,7 +121,8 @@
 **Response:**
 
 - 200 OK
-- 402 Error
+- 404 NOT_FOUND
+- 500 Internal Server Error
 
 **Path Parameters:**
 
@@ -215,7 +219,8 @@
 **Response:**
 
 - 200 OK
-- 402 Error
+- 404 NOT_FOUND
+- 500 Internal Server Error
 
 **Path Parameters:**
 
@@ -238,7 +243,8 @@
 **Response:**
 
 - 200 OK
-- 402 Error
+- 404 NOT_FOUND
+- 500 Internal Server Error
 
 **Path Parameters:**
 
@@ -261,11 +267,12 @@
 **Response:**
 
 - 200 OK
-- 402 Error
+- 404 NOT_FOUND
+- 500 Internal Server Error
 
 **Path Parameters:**
 
-- `userId`: The unique identifier of t
+- `userId`: The unique identifier
 
 **Body:**
 
@@ -284,7 +291,8 @@
 **Response:**
 
 - 200 OK
-- 402 Error
+- 404 NOT_FOUND
+- 500 Internal Server Error
 
 **Path Parameters:**
 
@@ -308,7 +316,8 @@ Off-site: `GET /project/off`
 **Response:**
 
 - 200 OK
-- 402 Error
+- 404 NOT_FOUND
+- 500 Internal Server Error
 
 **Path Parameters:**
 
@@ -332,7 +341,8 @@ Off-site: `GET /course/off`
 **Response:**
 
 - 200 OK
-- 402 Error
+- 404 NOT_FOUND
+- 500 Internal Server Error
 
 **Path Parameters:**
 
