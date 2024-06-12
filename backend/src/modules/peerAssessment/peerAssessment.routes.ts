@@ -1,7 +1,7 @@
 import express from "express"
 import validator from "../../middleware/validator"
 
-import { createPeerAssessment } from "./peerAssessment.validator"
+import { peerAssessmentValidator } from "./peerAssessment.validator"
 import { peerAssessmentController } from "./peerAssessment.controller"
 import { authMiddleware } from "../../middleware/auth"
 import { permissionMiddleware } from "../../middleware/permission"
@@ -45,6 +45,6 @@ peerAssessmentRouter.get(
 
 peerAssessmentRouter.post(
   "/",
-  validator(createPeerAssessment),
+  validator(peerAssessmentValidator.createPeerAssessment),
   peerAssessmentController.createNewPeerAssessment
 )

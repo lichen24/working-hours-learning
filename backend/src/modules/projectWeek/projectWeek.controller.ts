@@ -49,7 +49,7 @@ const createNewProjectWeek = async (req: Request, res: Response) => {
       "Issue with non existing user, project or course (╬▔皿▔)╯"
     )
   } else {
-    return res.send(week)
+    return res.status(201).send(week)
   }
 }
 
@@ -84,7 +84,7 @@ const deleteWeek = async (req: Request, res: Response) => {
   if (!week) {
     throw new RequestError(StatusCodes.BAD_REQUEST, "Issue with non existing")
   } else {
-    res.sendStatus(StatusCodes.ACCEPTED).send("Removed")
+    res.sendStatus(StatusCodes.OK).send("Removed")
   }
 }
 
