@@ -113,10 +113,10 @@ CREATE TABLE `projects` (
 -- CreateTable
 CREATE TABLE `project_languages` (
     `id` VARCHAR(191) NOT NULL,
+    `lang` VARCHAR(2) NOT NULL,
     `projectId` VARCHAR(191) NOT NULL,
-    `code` VARCHAR(2) NOT NULL,
 
-    UNIQUE INDEX `project_languages_projectId_code_key`(`projectId`, `code`),
+    UNIQUE INDEX `project_languages_projectId_key`(`projectId`),
     PRIMARY KEY (`id`)
 ) DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
 
@@ -133,13 +133,21 @@ CREATE TABLE `project_phases` (
 
 -- CreateTable
 CREATE TABLE `users_positions` (
+    `id` VARCHAR(191) NOT NULL,
     `userId` VARCHAR(191) NOT NULL,
     `projectId` VARCHAR(191) NOT NULL,
-    `roleId` VARCHAR(191) NOT NULL,
     `joinedAt` DATETIME(3) NOT NULL DEFAULT CURRENT_TIMESTAMP(3),
     `leftAt` DATETIME(3) NULL,
 
-    PRIMARY KEY (`userId`, `roleId`)
+    PRIMARY KEY (`id`)
+) DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+
+-- CreateTable
+CREATE TABLE `projectMember_roles` (
+    `projectMemberId` VARCHAR(191) NOT NULL,
+    `roleId` VARCHAR(191) NOT NULL,
+
+    PRIMARY KEY (`projectMemberId`, `roleId`)
 ) DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
 
 -- CreateTable
@@ -373,7 +381,10 @@ ALTER TABLE `users_positions` ADD CONSTRAINT `users_positions_userId_fkey` FOREI
 ALTER TABLE `users_positions` ADD CONSTRAINT `users_positions_projectId_fkey` FOREIGN KEY (`projectId`) REFERENCES `projects`(`id`) ON DELETE RESTRICT ON UPDATE CASCADE;
 
 -- AddForeignKey
-ALTER TABLE `users_positions` ADD CONSTRAINT `users_positions_roleId_fkey` FOREIGN KEY (`roleId`) REFERENCES `roles`(`id`) ON DELETE RESTRICT ON UPDATE CASCADE;
+ALTER TABLE `projectMember_roles` ADD CONSTRAINT `projectMember_roles_projectMemberId_fkey` FOREIGN KEY (`projectMemberId`) REFERENCES `users_positions`(`id`) ON DELETE RESTRICT ON UPDATE CASCADE;
+
+-- AddForeignKey
+ALTER TABLE `projectMember_roles` ADD CONSTRAINT `projectMember_roles_roleId_fkey` FOREIGN KEY (`roleId`) REFERENCES `roles`(`id`) ON DELETE RESTRICT ON UPDATE CASCADE;
 
 -- AddForeignKey
 ALTER TABLE `skills_roles` ADD CONSTRAINT `skills_roles_skillId_fkey` FOREIGN KEY (`skillId`) REFERENCES `skills`(`id`) ON DELETE RESTRICT ON UPDATE CASCADE;

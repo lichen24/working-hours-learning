@@ -4,12 +4,12 @@ import { z } from "zod"
 import { courseService } from "./course.service"
 import { courseValidator } from "./course.validator"
 
-const listCoursesRoute = async (req: Request, res: Response) => {
+const getAllCourses = async (req: Request, res: Response) => {
   const courses = await courseService.getAll()
   res.json(courses)
 }
 
-const getCourseByIdRoute = async (req: Request, res: Response) => {
+const getCourseById = async (req: Request, res: Response) => {
   const { courseId } = req.params as z.infer<
     typeof courseValidator.getCourseValidator
   >["params"]
@@ -18,7 +18,7 @@ const getCourseByIdRoute = async (req: Request, res: Response) => {
   res.json(course)
 }
 
-const addCourseRoute = async (req: Request, res: Response) => {
+const addCourse = async (req: Request, res: Response) => {
   const body = req.body as z.infer<
     typeof courseValidator.createCourseValidator
   >["body"]
@@ -28,7 +28,7 @@ const addCourseRoute = async (req: Request, res: Response) => {
 }
 
 export const courseController = {
-  listCoursesRoute,
-  getCourseByIdRoute,
-  addCourseRoute,
+  getAllCourses,
+  getCourseById,
+  addCourse,
 }

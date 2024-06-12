@@ -1,11 +1,12 @@
-import { applicationController } from "./application.controller"
 import express from "express"
-import validator from "../../middleware/validator"
-import { applicationValidator } from "./application.validator"
 import { authMiddleware } from "../../middleware/auth"
+import validator from "../../middleware/validator"
+import { applicationController } from "./application.controller"
+import { applicationValidator } from "./application.validator"
 
 export const applicationRouter = express.Router()
 
+// Create a new application for a project
 applicationRouter.post(
   "/",
   authMiddleware.verifyOrThrow,
@@ -13,8 +14,9 @@ applicationRouter.post(
   applicationController.createApplication
 )
 
+// Get project application by id
 applicationRouter.get(
-  "/",
+  "/:applicationId",
   authMiddleware.verifyOrThrow,
   validator(applicationValidator.getApplicationValidation),
   applicationController.getApplication

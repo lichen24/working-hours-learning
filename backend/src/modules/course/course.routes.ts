@@ -5,16 +5,19 @@ import { courseValidator } from "./course.validator"
 
 export const courseRouter = express.Router()
 
-courseRouter.get("/", courseController.listCoursesRoute)
+// Get all courese
+courseRouter.get("/", courseController.getAllCourses)
 
+// Get course by id
 courseRouter.get(
   "/:courseId",
   validator(courseValidator.getCourseValidator),
-  courseController.getCourseByIdRoute
+  courseController.getCourseById
 )
 
+// Create a new course
 courseRouter.post(
   "/",
   validator(courseValidator.createCourseValidator),
-  courseController.addCourseRoute
+  courseController.addCourse
 )

@@ -8,6 +8,7 @@ export const studentProfileRouter = express.Router()
 // Get users student profile
 studentProfileRouter.get(
   "/:userId",
+  validator(studentProfileValidator.getStudentProfileByUserIdValidator),
   studentProfileController.getStudentProfileByUserId
 )
 
