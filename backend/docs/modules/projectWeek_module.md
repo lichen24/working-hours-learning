@@ -2,7 +2,7 @@
 
 `/api/v1/project-week`
 
-## Get project week
+## Get project weeks under user
 
 **EndPoint** `GET /`
 
@@ -16,11 +16,20 @@
 - 404 Not Found
 - 200 OK
 
-**Body:**
+**Example:**
 
-```typescript
+```json
 {
-  weekId: string //weekId is this tables unique
+  "weekId": "95214502-14f9-4f4b-a8b4-65927f7edaf5",
+  "userId": "42e1eaf8-bc68-4fd9-ad8f-a7ef6e07c4fa",
+  "projectId": "089c5eed-6c03-49bc-9d01-40c17abb9e36",
+  "courseId": "1",
+  "week": 24,
+  "createdAt": "2024-06-12T08:25:44.200Z",
+  "updatedAt": "2024-06-12T08:25:44.200Z",
+  "adminsComment": null,
+  "accepted": false,
+  "sent": false
 }
 ```
 

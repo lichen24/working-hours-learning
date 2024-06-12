@@ -5,11 +5,6 @@ import { projectWeekValidator } from "./projectWeek.validator"
 import { RequestError } from "../../utils/errors"
 import { StatusCodes } from "http-status-codes"
 
-// Remove unused imports?
-import projectWorkService from "./projectWork/projectWork.service"
-import { ProjectWorkValidator } from "./projectWork/projectWork.validator"
-import { projectWorkController } from "./projectWork/projectWork.controller"
-
 //FetchUser
 export const FetchUser = async (req: Request, res: Response) => {
   const userId = req.user!.userId
