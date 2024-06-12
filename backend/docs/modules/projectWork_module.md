@@ -94,6 +94,11 @@
 
 **Endpoint:** `GET /`
 
+**Response:**
+
+- 200 OK
+- 402 Error
+
 **Path Parameters:**
 
 - `userId`: The unique identifier of the user (UUID)
@@ -109,6 +114,11 @@
 ## Get project work for week
 
 **Endpoint:** `GET /week/`
+
+**Response:**
+
+- 200 OK
+- 402 Error
 
 **Path Parameters:**
 
@@ -202,6 +212,11 @@
 
 **Endpoint:** `GET /course/`
 
+**Response:**
+
+- 200 OK
+- 402 Error
+
 **Path Parameters:**
 
 - `userId`: The unique identifier of the user (UUID)
@@ -219,6 +234,11 @@
 ## Get project work for project
 
 **Endpoint:** `GET /project/`
+
+**Response:**
+
+- 200 OK
+- 402 Error
 
 **Path Parameters:**
 
@@ -238,6 +258,11 @@
 
 **Endpoint:** `Delete /`
 
+**Response:**
+
+- 200 OK
+- 402 Error
+
 **Path Parameters:**
 
 - `userId`: The unique identifier of t
@@ -255,6 +280,11 @@
 ## Get week onsite or offsite
 
 **Endpoint:** On-site: `GET /week/on` Off-site: `GET /week/off`
+
+**Response:**
+
+- 200 OK
+- 402 Error
 
 **Path Parameters:**
 
@@ -275,6 +305,11 @@
 **Endpoint:** On-site: `GET /project/on`
 Off-site: `GET /project/off`
 
+**Response:**
+
+- 200 OK
+- 402 Error
+
 **Path Parameters:**
 
 - `userId`: The unique identifier of the user (UUID)
@@ -293,6 +328,11 @@ Off-site: `GET /project/off`
 
 **Endpoint:** On-site: `GET /course/on`
 Off-site: `GET /course/off`
+
+**Response:**
+
+- 200 OK
+- 402 Error
 
 **Path Parameters:**
 
