@@ -1,0 +1,16 @@
+model Language {
+    lang String @id @db.VarChar(2)
+    name String @db.VarChar(50)
+
+    languagesOnProject LanguagesOnProject[]
+}
+
+model LanguagesOnProject {
+    lang      String
+    projectId String
+
+    language Language @relation(fields: [lang], references: [lang])
+    project  Project  @relation(fields: [projectId], references: [id])
+
+    @@id([lang, projectId])
+}

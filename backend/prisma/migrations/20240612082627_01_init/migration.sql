@@ -96,6 +96,22 @@ CREATE TABLE `course_students` (
 ) DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
 
 -- CreateTable
+CREATE TABLE `Language` (
+    `lang` VARCHAR(2) NOT NULL,
+    `name` VARCHAR(50) NOT NULL,
+
+    PRIMARY KEY (`lang`)
+) DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+
+-- CreateTable
+CREATE TABLE `LanguagesOnProject` (
+    `lang` VARCHAR(191) NOT NULL,
+    `projectId` VARCHAR(191) NOT NULL,
+
+    PRIMARY KEY (`lang`, `projectId`)
+) DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+
+-- CreateTable
 CREATE TABLE `projects` (
     `id` VARCHAR(191) NOT NULL,
     `name` VARCHAR(50) NOT NULL,
@@ -107,16 +123,6 @@ CREATE TABLE `projects` (
     `endDate` DATE NULL,
 
     UNIQUE INDEX `projects_name_key`(`name`),
-    PRIMARY KEY (`id`)
-) DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
-
--- CreateTable
-CREATE TABLE `project_languages` (
-    `id` VARCHAR(191) NOT NULL,
-    `lang` VARCHAR(2) NOT NULL,
-    `projectId` VARCHAR(191) NOT NULL,
-
-    UNIQUE INDEX `project_languages_projectId_key`(`projectId`),
     PRIMARY KEY (`id`)
 ) DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
 
@@ -369,7 +375,10 @@ ALTER TABLE `course_students` ADD CONSTRAINT `course_students_courseId_fkey` FOR
 ALTER TABLE `course_students` ADD CONSTRAINT `course_students_studentId_fkey` FOREIGN KEY (`studentId`) REFERENCES `users`(`id`) ON DELETE RESTRICT ON UPDATE CASCADE;
 
 -- AddForeignKey
-ALTER TABLE `project_languages` ADD CONSTRAINT `project_languages_projectId_fkey` FOREIGN KEY (`projectId`) REFERENCES `projects`(`id`) ON DELETE RESTRICT ON UPDATE CASCADE;
+ALTER TABLE `LanguagesOnProject` ADD CONSTRAINT `LanguagesOnProject_lang_fkey` FOREIGN KEY (`lang`) REFERENCES `Language`(`lang`) ON DELETE RESTRICT ON UPDATE CASCADE;
+
+-- AddForeignKey
+ALTER TABLE `LanguagesOnProject` ADD CONSTRAINT `LanguagesOnProject_projectId_fkey` FOREIGN KEY (`projectId`) REFERENCES `projects`(`id`) ON DELETE RESTRICT ON UPDATE CASCADE;
 
 -- AddForeignKey
 ALTER TABLE `project_phases` ADD CONSTRAINT `project_phases_projectId_fkey` FOREIGN KEY (`projectId`) REFERENCES `projects`(`id`) ON DELETE RESTRICT ON UPDATE CASCADE;
