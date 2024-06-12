@@ -1,16 +1,17 @@
+import { languageMap } from "../../src/db/languages"
 import client from "../../src/db/prisma"
 import {
   generateFakeStudents,
   hardcodedCompetenceTracks,
   hardcodedCourse,
+  hardcodedMemberRoles,
   hardcodedOpenPositions,
+  hardcodedProjectPositions,
   hardcodedProjects,
   hardcodedRoles,
   hardcodedSampleUsers,
   hardcodedSkills,
   hardcodedStudyTracks,
-  hardcodedProjectPositions,
-  hardcodedMemberRoles,
 } from "./data"
 import { generateReservables } from "./varausapp-data"
 
@@ -28,6 +29,21 @@ async function main() {
   }
 
   //-----------------------//
+  for (const key in languageMap) {
+    try {
+      await client.language.create({
+        data: {
+          lang: key,
+          name: languageMap[key],
+        },
+      })
+      console.log(`Created language with name "${languageMap[key]}"`)
+    } catch (err) {
+      console.error(
+        `Failed to create study track with name "${languageMap[key]}"`
+      )
+    }
+  }
 
   for (const studyTrack of hardcodedStudyTracks) {
     try {
@@ -121,9 +137,7 @@ async function main() {
             },
           },
           languages: {
-            createMany: {
-              data: languages,
-            },
+            create: languages.map((language) => ({ lang: language })),
           },
         },
       })

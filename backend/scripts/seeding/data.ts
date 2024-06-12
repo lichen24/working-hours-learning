@@ -1,15 +1,15 @@
 import { faker } from "@faker-js/faker"
 import {
   Course,
+  OpenPositionsOnProject,
   Prisma,
   Privilege,
   Project,
+  ProjectMemberPosition,
   ProjectStatus,
   ProjectType,
-  User,
-  OpenPositionsOnProject,
-  ProjectMemberPosition,
   RolesOnProjectMembers,
+  User,
 } from "@prisma/client"
 import bcrypt from "bcrypt"
 import { v4 as uuid } from "uuid"
@@ -21,7 +21,7 @@ export type CreateOpenPositionSeed = OpenPositionsOnProject
 export type CreateMemberPositionSeed = ProjectMemberPosition
 export type CreateProjectRolesSeed = RolesOnProjectMembers
 export type CreateProjectSeed = Project & {
-  languages: { id: string; code: string }[]
+  languages: string[]
   projectPhases: Prisma.ProjectPhaseCreateWithoutProjectInput[]
 }
 export type CreateCourseSeed = Course
@@ -131,16 +131,7 @@ export const hardcodedProjects: CreateProjectSeed[] = [
     projectPhases: [
       { id: "phaseOne", phase: 1, startDate: new Date("2023-11-21") },
     ],
-    languages: [
-      {
-        id: uuid(),
-        code: "fi",
-      },
-      {
-        id: uuid(),
-        code: "en",
-      },
-    ],
+    languages: ["fi", "en"],
     isUnderNDA: false,
   },
   {
@@ -154,16 +145,7 @@ export const hardcodedProjects: CreateProjectSeed[] = [
     projectPhases: [
       { id: "phaseFour", phase: 4, startDate: new Date("2024-01-21") },
     ],
-    languages: [
-      {
-        id: uuid(),
-        code: "fi",
-      },
-      {
-        id: uuid(),
-        code: "en",
-      },
-    ],
+    languages: ["fi", "en"],
     isUnderNDA: true,
   },
   {
@@ -177,12 +159,7 @@ export const hardcodedProjects: CreateProjectSeed[] = [
     projectPhases: [
       { id: "phaseThree", phase: 2, startDate: new Date("2023-12-30") },
     ],
-    languages: [
-      {
-        id: uuid(),
-        code: "en",
-      },
-    ],
+    languages: ["en"],
     isUnderNDA: false,
   },
   {
@@ -196,12 +173,7 @@ export const hardcodedProjects: CreateProjectSeed[] = [
     projectPhases: [
       { id: "phaseTwo", phase: 2, startDate: new Date("2023-12-30") },
     ],
-    languages: [
-      {
-        id: uuid(),
-        code: "fi",
-      },
-    ],
+    languages: ["fi"],
     isUnderNDA: false,
   },
 ]
