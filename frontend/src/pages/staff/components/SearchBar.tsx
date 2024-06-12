@@ -1,4 +1,4 @@
-import React, { useRef, useState } from "react"
+import React, { useRef } from "react"
 import { Input, Button, IconButton, Flex, Text } from "@chakra-ui/react"
 import { SearchIcon, RepeatIcon } from "@chakra-ui/icons"
 import { IconBox } from "../../../components/IconBox"
@@ -18,7 +18,6 @@ export const SearchBar: React.FC<SearchBarProps> = ({
 }) => {
   // TODO: Test and think if submit and reset button is not needed
   const inputRef = useRef<HTMLInputElement>(null)
-  const [debounceTimeout, setDebounceTimeout] = useState<number | null>(null);
   // 'Search' button clicked
   const handleSubmit = (event: React.FormEvent<HTMLDivElement>) => {
     event.preventDefault()

@@ -43,9 +43,9 @@ export const StaffCard = ({ staff }: { staff: StaffProfile }) => {
                 objectPosition='0 0'
                 ></Image>
             <Text marginTop='10px'>{staff.lastName} {staff.firstName}</Text>
-            <Text fontSize='14px' fontWeight='300'>{staff.email}</Text>
-            <Text fontSize='14px' fontWeight='300'>{staff.discord}</Text>
-            <Text fontSize='14px' fontWeight='300'>{staff.linkedIn}</Text>
+            <Text fontSize='14px' color='firma.shade'>{staff.email}</Text>
+            <Text fontSize='14px' color='firma.shade'>{staff.discord}</Text>
+            <Text fontSize='14px' color='firma.shade'>{staff.linkedIn}</Text>
         </Flex>
     );
 };
