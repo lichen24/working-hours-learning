@@ -42,12 +42,12 @@ const createProjectWork = z.object({
 
 const updateProjectWork = z.object({
   body: z.object({
-    startTime,
-    endTime,
-    roleId,
-    workDescription,
-    remoteWork,
-    weekId,
+    startTime: startTime.optional(),
+    endTime: endTime.optional(),
+    roleId: roleId.optional(),
+    workDescription: workDescription.optional(),
+    remoteWork: remoteWork.optional(),
+    id,
   }),
 })
 
