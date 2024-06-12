@@ -90,8 +90,8 @@ const ProjectHoursFromFullCourse = async (req: Request, res: Response) => {
   const getWeeks = await projectWorkService.getCourseAllHours(userId, body)
   var map = getWeeks.map((element) => {
     var hours = calculateDuration(element.startTime, element.endTime)
-    total += hours
-    return hours.toFixed(3)
+    //total += hours
+    return hours
   })
   console.log(map, total.toFixed(3))
   res.json({ getWeeks, "Hours: ": map, "Total: ": total.toFixed(3), getCourse })
@@ -107,8 +107,8 @@ const ProjectHoursFullCourseRemote = async (req: Request, res: Response) => {
   const getWeeks = await projectWorkService.getRemoteHoursCourse(userId, body)
   var map = getWeeks.map((element) => {
     var hours = calculateDuration(element.startTime, element.endTime)
-    total += hours
-    return hours.toFixed(3)
+    //total += hours
+    return hours
   })
   console.log(map, total.toFixed(3))
   res.json({
@@ -128,8 +128,8 @@ const ProjectHoursFullCourseSite = async (req: Request, res: Response) => {
   const getWeeks = await projectWorkService.getOnsiteHoursCourse(userId, body)
   var map = getWeeks.map((element) => {
     var hours = calculateDuration(element.startTime, element.endTime)
-    total += hours
-    return hours.toFixed(3)
+    //total += hours
+    return hours
   })
   console.log(map, total)
   res.json({
@@ -145,16 +145,24 @@ const getWeeksProjectWork = async (req: Request, res: Response) => {
   const body = req.body as z.infer<
     typeof ProjectWorkValidator.projectWorkWeekGet
   >["body"]
-  await projectWorkService.getWeek({ weekId: body.weekId })
-  const getWeek = await projectWorkService.getUsersWeek(userId, body)
-  var total = 0
-  var map = getWeek.map((element) => {
+  var h = 0
+  var m = 0
+  var s = 0
+  var time = { h, m, s }
+  const getWeeks = await projectWorkService.getUsersWeek(userId, body)
+  var map = getWeeks.map((element) => {
     var hours = calculateDuration(element.startTime, element.endTime)
-    total += hours
-    return hours.toFixed(3)
+    time.h += hours.h
+    time.m += hours.m
+    time.s += hours.s
+    return hours.h + ":" + hours.m + ":" + hours.s
   })
-  console.log(map, total.toFixed)
-  res.json({ getWeek, "Hours: ": map, "Total: ": total.toFixed(3) })
+  console.log(map, time)
+  res.json({
+    getWeeks,
+    "Hours: ": map,
+    "Total-hours: ": time.h + ":" + time.m + ":" + time.s,
+  })
 }
 
 const getWeeksProjectWorkOnsite = async (req: Request, res: Response) => {
@@ -163,32 +171,49 @@ const getWeeksProjectWorkOnsite = async (req: Request, res: Response) => {
     typeof ProjectWorkValidator.projectWorkWeekGet
   >["body"]
   await projectWorkService.getWeek({ weekId: body.weekId })
-  const getWeek = await projectWorkService.getOnsiteHoursWeek(userId, body)
-  var total = 0
-  var map = getWeek.map((element) => {
+  var h = 0
+  var m = 0
+  var s = 0
+  var time = { h, m, s }
+  const getWeeks = await projectWorkService.getOnsiteHoursWeek(userId, body)
+  var map = getWeeks.map((element) => {
     var hours = calculateDuration(element.startTime, element.endTime)
-    total += hours
-    return hours.toFixed(3)
+    time.h += hours.h
+    time.m += hours.m
+    time.s += hours.s
+    return hours.h + ":" + hours.m + ":" + hours.s
   })
-  console.log(map, total.toFixed)
-  res.json({ getWeek, "Hours: ": map, "Total: ": total.toFixed(3) })
+  console.log(map, time)
+  res.json({
+    getWeeks,
+    "Hours On-site: ": map,
+    "Total-hours: ": time.h + ":" + time.m + ":" + time.s,
+  })
 }
-
 const getWeeksProjectWorkRemote = async (req: Request, res: Response) => {
   const userId = await FetchUser(req, res)
   const body = req.body as z.infer<
     typeof ProjectWorkValidator.projectWorkWeekGet
   >["body"]
   await projectWorkService.getWeek({ weekId: body.weekId })
-  const getWeek = await projectWorkService.getRemoteHoursWeek(userId, body)
-  var total = 0
-  var map = getWeek.map((element) => {
+  var h = 0
+  var m = 0
+  var s = 0
+  var time = { h, m, s }
+  const getWeeks = await projectWorkService.getOnsiteHoursWeek(userId, body)
+  var map = getWeeks.map((element) => {
     var hours = calculateDuration(element.startTime, element.endTime)
-    total += hours
-    return hours.toFixed(3)
+    time.h += hours.h
+    time.m += hours.m
+    time.s += hours.s
+    return hours.h + ":" + hours.m + ":" + hours.s
   })
-  console.log(map, total.toFixed)
-  res.json({ getWeek, "Hours: ": map, "Total: ": total.toFixed(3) })
+  console.log(map, time)
+  res.json({
+    getWeeks,
+    "Hours off-site: ": map,
+    "Total-hours: ": time.h + ":" + time.m + ":" + time.s,
+  })
 }
 //Get all work done for project
 const ProjectHoursFromFullProject = async (req: Request, res: Response) => {
@@ -196,20 +221,23 @@ const ProjectHoursFromFullProject = async (req: Request, res: Response) => {
   const body = req.body as z.infer<
     typeof ProjectWorkValidator.getFullProject
   >["body"]
-  var total = 0
-  const getProject = await projectService.getProjectById({ id: body.projectId })
+  var h = 0
+  var m = 0
+  var s = 0
+  var time = { h, m, s }
   const getWeeks = await projectWorkService.getProjectAllHours(userId, body)
   var map = getWeeks.map((element) => {
     var hours = calculateDuration(element.startTime, element.endTime)
-    total += hours
-    return hours.toFixed(3)
+    time.h += hours.h
+    time.m += hours.m
+    time.s += hours.s
+    return hours.h + ":" + hours.m + ":" + hours.s
   })
-  console.log(map, total.toFixed(3))
+  console.log(map, time)
   res.json({
     getWeeks,
     "Hours: ": map,
-    "Total: ": total.toFixed(3),
-    getProject,
+    "Total-hours: ": time.h + ":" + time.m + ":" + time.s,
   })
 }
 
@@ -219,18 +247,23 @@ const ProjectHoursFullProjectRemote = async (req: Request, res: Response) => {
   const body = req.body as z.infer<
     typeof ProjectWorkValidator.getFullProject
   >["body"]
-  var total = 0
+  var h = 0
+  var m = 0
+  var s = 0
+  var time = { h, m, s }
   const getWeeks = await projectWorkService.getRemoteHoursProject(userId, body)
   var map = getWeeks.map((element) => {
     var hours = calculateDuration(element.startTime, element.endTime)
-    total += hours
-    return hours.toFixed(3)
+    time.h += hours.h
+    time.m += hours.m
+    time.s += hours.s
+    return hours.h + ":" + hours.m + ":" + hours.s
   })
-  console.log(map, total.toFixed(3))
+  console.log(map, time)
   res.json({
     getWeeks,
-    "Remote-hours: ": map,
-    "Total-remote: ": total.toFixed(3),
+    "Remove-Hours: ": map,
+    "Total-hours: ": time.h + ":" + time.m + ":" + time.s,
   })
 }
 
@@ -240,18 +273,23 @@ const ProjectHoursFullProjectSite = async (req: Request, res: Response) => {
   const body = req.body as z.infer<
     typeof ProjectWorkValidator.getFullProject
   >["body"]
-  var total = 0
+  var h = 0
+  var m = 0
+  var s = 0
+  var time = { h, m, s }
   const getWeeks = await projectWorkService.getOnsiteHoursProject(userId, body)
   var map = getWeeks.map((element) => {
     var hours = calculateDuration(element.startTime, element.endTime)
-    total += hours
-    return hours.toFixed(3)
+    time.h += hours.h
+    time.m += hours.m
+    time.s += hours.s
+    return hours.h + ":" + hours.m + ":" + hours.s
   })
-  console.log(map, total)
+  console.log(map, time)
   res.json({
     getWeeks,
-    "Remote-hours: ": map,
-    "Total-remote: ": total.toFixed(3),
+    "Onsite-hours: ": map,
+    "Total-hours: ": time.h + ":" + time.m + ":" + time.s,
   })
 }
 
@@ -272,24 +310,27 @@ export const projectWorkController = {
   ProjectHoursFromFullProject,
 }
 
-//m( _ _ )m
+//figure out way to do this smarter it just seems too large and has too many conversions that arent even used
 function calculateDuration(startTime: Date, endTime: Date) {
   // Convert ISO datetime strings to Date objects
   let startDate = new Date(startTime)
   let endDate = new Date(endTime)
-
-  // Calculate the difference in milliseconds
   let durationMillis = endDate.getTime() - startDate.getTime()
 
-  // Convert milliseconds to seconds
-  let durationSeconds = durationMillis / 1000
+  var hours = durationMillis / (1000 * 60 * 60)
+  var absoluteHours = Math.floor(hours)
+  var h = absoluteHours > 9 ? absoluteHours : 0 + absoluteHours
 
-  // Convert seconds to minutes
-  let durationMinutes = durationSeconds / 60
+  //Get remainder from hours and convert to minutes
+  var minutes = (hours - absoluteHours) * 60
+  var absoluteMinutes = Math.floor(minutes)
+  var m = absoluteMinutes > 9 ? absoluteMinutes : 0 + absoluteMinutes
 
-  // Convert minutes to hours
-  let durationHours = durationMinutes / 60
-
-  // Return the duration in hours
-  return durationHours
+  //Get remainder from minutes and convert to seconds
+  var seconds = (minutes - absoluteMinutes) * 60
+  var absoluteSeconds = Math.floor(seconds)
+  var s = absoluteSeconds > 9 ? absoluteSeconds : 0 + absoluteSeconds
+  var values = { h, m, s }
+  return values
+  //return h + ":" + m + ":" + s
 }
