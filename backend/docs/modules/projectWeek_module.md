@@ -14,7 +14,7 @@
 
 - 400 Bad Request
 - 404 Not Found
-- 200 OK
+- 201 Created
 
 **Example:**
 

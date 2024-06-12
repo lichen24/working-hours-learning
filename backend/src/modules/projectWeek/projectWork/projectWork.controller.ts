@@ -29,7 +29,7 @@ const createNewProjectWork = async (req: Request, res: Response) => {
       "Issue with non existing user, project or course or even missing project week (╬▔皿▔)╯"
     )
   } else {
-    res.json({ created: newWork })
+    res.status(201).json({ created: newWork })
   }
 }
 
@@ -39,7 +39,7 @@ const ProjectWorkRemove = async (req: Request, res: Response) => {
     typeof ProjectWorkValidator.projectworkgetById
   >["body"]
   const remove = await projectWorkService.deleteProjectWork(body)
-  res.json({ Removed: remove })
+  res.json({ Removed: remove }).sendStatus(StatusCodes.OK)
 }
 
 //UpdateWork
