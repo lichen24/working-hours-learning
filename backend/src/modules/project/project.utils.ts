@@ -12,6 +12,7 @@ const projectSelectInput = Prisma.validator<Prisma.ProjectSelect>()({
   languages: true,
   isUnderNDA: true,
   type: true,
+  status: true,
   projectMembers: {
     select: {
       joinedAt: true,
@@ -35,7 +36,6 @@ const projectSelectInput = Prisma.validator<Prisma.ProjectSelect>()({
   projectPhases: true,
   openPositionsOnProject: {
     select: {
-      id: true,
       count: true,
       role: {
         select: {
@@ -56,8 +56,10 @@ const projectResponseMap = (project: PrismaProjectPayload) => {
     id: project.id,
     name: project.name,
     description: project.description,
+    type: project.type,
+    status: project.status,
 
-    languages: project.languages.map((lang) => languageMap[lang.code]),
+    languages: project.languages.map(({ code }) => languageMap[code]),
 
     // Members
     projectMembers: project.projectMembers.map((member) => ({
@@ -65,9 +67,7 @@ const projectResponseMap = (project: PrismaProjectPayload) => {
       firstName: member.user.firstName,
       lastName: member.user.lastName,
       email: member.user.email,
-      roles: member.roles.map(
-        (rolelsOneProjectMember) => rolelsOneProjectMember.role.name
-      ),
+      roles: member.roles.map(({ role }) => role.name),
 
       status: member.leftAt
         ? ProjectMemberStatus.INACTIVE
@@ -79,14 +79,15 @@ const projectResponseMap = (project: PrismaProjectPayload) => {
     isUnderNDA: project.isUnderNDA,
 
     // Opens positions and skills
-    openPositionsOnProject: project.openPositionsOnProject.map((position) => ({
-      id: true,
-      role: position.role.name,
-      skills: position.role.rolesOnSkills.map((skill) => skill.skill.name),
-      count: position.count,
-    })),
+    openPositionsOnProject: project.openPositionsOnProject.map(
+      ({ count, role }) => ({
+        role: role.name,
+        skills: role.rolesOnSkills.map(({ skill }) => skill.name),
+        count: count,
+      })
+    ),
 
-    skillsInProject: project.skillsInProject.map((skill) => skill.skill.name),
+    skillsInProject: project.skillsInProject.map(({ skill }) => skill.name),
 
     // Dates
     startDate: project.startDate,

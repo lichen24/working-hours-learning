@@ -50,7 +50,7 @@ const createProject = async (req: Request, res: Response) => {
     languages: {
       createMany: {
         data: languages.map((langCode) => ({
-          code: langCode,
+          lang: langCode,
         })),
       },
     },

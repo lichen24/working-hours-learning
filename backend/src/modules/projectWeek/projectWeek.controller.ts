@@ -5,11 +5,6 @@ import { projectWeekValidator } from "./projectWeek.validator"
 import { RequestError } from "../../utils/errors"
 import { StatusCodes } from "http-status-codes"
 
-// Remove unused imports?
-import projectWorkService from "./projectWork/projectWork.service"
-import { ProjectWorkValidator } from "./projectWork/projectWork.validator"
-import { projectWorkController } from "./projectWork/projectWork.controller"
-
 //FetchUser
 export const FetchUser = async (req: Request, res: Response) => {
   const userId = req.user!.userId
@@ -49,7 +44,7 @@ const createNewProjectWeek = async (req: Request, res: Response) => {
       "Issue with non existing user, project or course (╬▔皿▔)╯"
     )
   } else {
-    return res.send(week)
+    return res.status(201).send(week)
   }
 }
 
@@ -84,7 +79,7 @@ const deleteWeek = async (req: Request, res: Response) => {
   if (!week) {
     throw new RequestError(StatusCodes.BAD_REQUEST, "Issue with non existing")
   } else {
-    res.sendStatus(StatusCodes.ACCEPTED).send("Removed")
+    res.sendStatus(StatusCodes.OK).send("Removed")
   }
 }
 

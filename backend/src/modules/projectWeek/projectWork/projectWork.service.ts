@@ -18,15 +18,15 @@ const create = async (
     },
   })
   if (!week) {
-    throw new RequestError(StatusCodes.BAD_REQUEST, "Bad query")
+    throw new RequestError(StatusCodes.CONFLICT, "Exists or bad query")
   } else return week
 }
 
 const update = async (
   data: z.infer<typeof ProjectWorkValidator.updateProjectWork>["body"]
 ) => {
-  const workUpdate = await client.projectWork.updateMany({
-    where: { weekId: data.weekId },
+  const workUpdate = await client.projectWork.update({
+    where: { id: data.id },
     data,
   })
   if (!workUpdate) {
@@ -118,7 +118,7 @@ const getCourseAllHours = async (
   })
   if (!courseHours) {
     throw new RequestError(
-      StatusCodes.BAD_REQUEST,
+      StatusCodes.NOT_FOUND,
       "No work done under user or wrong course"
     )
   } else {
@@ -138,7 +138,7 @@ const getProjectAllHours = async (
   })
   if (!projectHours) {
     throw new RequestError(
-      StatusCodes.BAD_REQUEST,
+      StatusCodes.NOT_FOUND,
       "No work done under user or wrong project"
     )
   } else {
