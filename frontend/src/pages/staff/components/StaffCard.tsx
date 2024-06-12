@@ -29,7 +29,8 @@ export const StaffCard = ({ staff }: { staff: StaffProfile }) => {
         <Flex 
             w = '180px' 
             h='300px' 
-            marginLeft='15px' 
+            marginLeft='15px'
+            marginRight='15px' 
             marginBottom='15px' 
             borderRadius={'0px'} 
             direction='column' 
@@ -42,9 +43,9 @@ export const StaffCard = ({ staff }: { staff: StaffProfile }) => {
                 objectPosition='0 0'
                 ></Image>
             <Text marginTop='10px'>{staff.lastName} {staff.firstName}</Text>
-            <Text fontSize='14px'>{staff.email}</Text>
-            <Text fontSize='14px'>{staff.discord}</Text>
-            <Text fontSize='14px'>{staff.linkedIn}</Text>
+            <Text fontSize='14px' fontWeight='300'>{staff.email}</Text>
+            <Text fontSize='14px' fontWeight='300'>{staff.discord}</Text>
+            <Text fontSize='14px' fontWeight='300'>{staff.linkedIn}</Text>
         </Flex>
     );
 };

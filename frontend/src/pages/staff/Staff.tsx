@@ -23,9 +23,28 @@ export default function Staff(){
   const [staffShowing, setStaffShowing] = useState<StaffProfileWithRole>(staff);
 
   useEffect(() => {
-    setStaffShowing(staff);
-  }), [staff]
-  
+    const filterStaffByName = (name: string, staff: StaffProfileWithRole): StaffProfileWithRole => {
+      const lowerCaseName = name.toLowerCase();
+      const filteredStaff: StaffProfileWithRole = {
+        teachers: staff.teachers.filter(staffMember => `${staffMember.firstName} ${staffMember.lastName}`.toLowerCase().includes(lowerCaseName)
+        ),
+        projectManager: staff.projectManager.filter(staffMember => `${staffMember.firstName} ${staffMember.lastName}`.toLowerCase().includes(lowerCaseName)
+        ),
+        developers: staff.developers.filter(staffMember => `${staffMember.firstName} ${staffMember.lastName}`.toLowerCase().includes(lowerCaseName)
+        ),
+        designers: staff.designers.filter(staffMember => `${staffMember.firstName} ${staffMember.lastName}`.toLowerCase().includes(lowerCaseName)
+        ),
+        mentors: staff.mentors.filter(staffMember => `${staffMember.firstName} ${staffMember.lastName}`.toLowerCase().includes(lowerCaseName)
+        ),
+        qa: [],
+        some: []
+      };
+      return filteredStaff;
+    };
+
+    setStaffShowing(filterStaffByName(nameSearchValue, staff));
+  }, [nameSearchValue, staff]);
+
   return (
     <PageContainer>
       <HeroImage img={projectsPageHero}></HeroImage>
