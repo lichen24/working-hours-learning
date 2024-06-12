@@ -1,4 +1,4 @@
-import React, { useRef } from "react"
+import React, { useRef, useState } from "react"
 import { Input, Button, IconButton, Flex, Text } from "@chakra-ui/react"
 import { SearchIcon, RepeatIcon } from "@chakra-ui/icons"
 import { IconBox } from "../../../components/IconBox"
@@ -18,7 +18,7 @@ export const SearchBar: React.FC<SearchBarProps> = ({
 }) => {
   // TODO: Test and think if submit and reset button is not needed
   const inputRef = useRef<HTMLInputElement>(null)
-
+  const [debounceTimeout, setDebounceTimeout] = useState<number | null>(null);
   // 'Search' button clicked
   const handleSubmit = (event: React.FormEvent<HTMLDivElement>) => {
     event.preventDefault()
@@ -28,6 +28,20 @@ export const SearchBar: React.FC<SearchBarProps> = ({
       inputRef.current.blur() // Make input unfocussed on submit
     }
   }
+  //Updating the result after each letter input
+  const handleInputChange = (event: React.ChangeEvent<HTMLInputElement>) => {
+    const value = event.target.value;
+
+    if (debounceTimeout) {
+      clearTimeout(debounceTimeout);
+    }
+
+    const newTimeout = window.setTimeout(() => {
+      setNameSearchValue(value);
+    }, 100);
+
+    setDebounceTimeout(newTimeout);
+  };
 
   // The clear all button - left side of 'Search' button
   const clearAllValues = () => {
@@ -77,6 +91,7 @@ export const SearchBar: React.FC<SearchBarProps> = ({
           fontWeight={"500"}
           placeholder={"Search..."}
           _placeholder={{ color: "#2B2E48" }}
+          onChange={handleInputChange}
         />
       </Flex>
 
