@@ -7,11 +7,11 @@ import {
     TabPanel,
     TabIndicator,} from "@chakra-ui/react"
 import { useState, useEffect } from 'react';
-import { StaffProps } from "../../../types/StaffProps";
+import { StaffProfileWithRole } from "../../../types/StaffProps";
 import { StaffCard } from "./StaffCard";
 
 export const StaffContainer = (
-    {staff}:{staff: StaffProps[]}
+    {staff}:{staff: StaffProfileWithRole}
 ) => {
     const [fontSize, setFontSize] = useState(16);
     const [paddingLeft, setPaddingLeft] = useState(50);
@@ -37,7 +37,13 @@ export const StaffContainer = (
         return () => window.removeEventListener('resize', handleResize);
     }, []);
 
-    const categories = ["theFIRMA Teachers", "Project Managers", "Developers", "Designers", "Mentors"];
+    const categories = [
+        { label: "theFIRMA Teachers", role: "teachers" },
+        { label: "Project Managers", role: "projectManager" },
+        { label: "Developers", role: "developers" },
+        { label: "Designers", role: "designers" },
+        { label: "Mentors", role: "mentors" }
+    ];
 
     return(
         <Flex 
@@ -51,24 +57,22 @@ export const StaffContainer = (
         borderColor={'#CCCCCC'}>
             <Tabs position='relative' variant='unstyled'>
                 <TabList mt='10px' borderBottom='1px' borderColor='#CCCCCC'>
-                    {categories.map((category) => ( 
-                        <Tab key={category} fontSize={`${fontSize}px`} _selected={{ color: 'firma.main' }}>
-                            {category}
+                    {categories.map(({ label }) => ( 
+                        <Tab key={label} fontSize={`${fontSize}px`} _selected={{ color: 'firma.main' }}>
+                            {label}
                         </Tab>
                     ))}
                 </TabList>
                 <TabIndicator mt='-1.5px' height='1px' bg='firma.main' borderRadius='1px' />
                 <TabPanels color='black'>
-                    {categories.map((category, index) => (
+                    {categories.map(({role}, index) => (
                         <TabPanel key={index} paddingLeft={`${paddingLeft}px`} paddingTop={'20px'}>
                             <Flex flexWrap='wrap'>
-                                {staff
-                                    .filter((member) => member.role === category)
-                                    .map((filteredStaff) => (
-                                        <StaffCard key={filteredStaff.id} staff={filteredStaff} />
-                                    ))
-                                }
+                                {staff[role as keyof StaffProfileWithRole].map((filteredStaff) => (
+                                    <StaffCard key={filteredStaff.id} staff={filteredStaff} />
+                                ))}
                             </Flex>
+
                         </TabPanel>
                     ))}
                 </TabPanels>

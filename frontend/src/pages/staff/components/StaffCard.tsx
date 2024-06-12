@@ -1,11 +1,11 @@
 import { Text, Flex, Image} from '@chakra-ui/react';
 import { useEffect, useState } from 'react';
-import { StaffProps } from '../../../types/StaffProps';
+import { StaffProfile } from '../../../types/StaffProps';
 import defaultAvatar from '../../../assets/staffAvatar1.png';
 
 
 
-export const StaffCard = ({ staff }: { staff: StaffProps }) => {
+export const StaffCard = ({ staff }: { staff: StaffProfile }) => {
     const [imageUrl, setImageUrl] = useState<string>(defaultAvatar);
 
     useEffect(() => {
@@ -26,7 +26,14 @@ export const StaffCard = ({ staff }: { staff: StaffProps }) => {
     }, [staff.profilePicture]);
 
     return (
-        <Flex w = '180px' h='300px' marginLeft='15px' marginBottom='15px' borderRadius={'0px'} direction='column' textAlign='center'>
+        <Flex 
+            w = '180px' 
+            h='300px' 
+            marginLeft='15px' 
+            marginBottom='15px' 
+            borderRadius={'0px'} 
+            direction='column' 
+            textAlign='center'>
             <Image 
                 src={imageUrl} 
                 h='180' 
@@ -36,6 +43,8 @@ export const StaffCard = ({ staff }: { staff: StaffProps }) => {
                 ></Image>
             <Text marginTop='10px'>{staff.lastName} {staff.firstName}</Text>
             <Text fontSize='14px'>{staff.email}</Text>
+            <Text fontSize='14px'>{staff.discord}</Text>
+            <Text fontSize='14px'>{staff.linkedIn}</Text>
         </Flex>
     );
 };

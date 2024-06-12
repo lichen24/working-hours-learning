@@ -10,24 +10,22 @@ import { SearchBar } from "./components/SearchBar"
 import { StaffContainer } from "./components/StaffContainer"
 import { useEffect, useState } from "react"
 import { Route } from "../../routes/staff.lazy"
-import { StaffProps } from "../../types/StaffProps"
+import { StaffProfileWithRole } from "../../types/StaffProps"
 
 
 
 
 
 export default function Staff(){
-  const staff = Route.useLoaderData<StaffProps[]>()
+  const staff = Route.useLoaderData<StaffProfileWithRole>()
   const [sortingValues, setSortingValues] = useState<string[]>([]);
   const [nameSearchValue, setNameSearchValue] = useState<string>("");
-  const [staffShowing, setStaffShowing] = useState<
-  StaffProps[]
->([])
+  const [staffShowing, setStaffShowing] = useState<StaffProfileWithRole>(staff);
 
   useEffect(() => {
-    const staffToShow = staff;
-    setStaffShowing(staffToShow);
+    setStaffShowing(staff);
   }), [staff]
+  
   return (
     <PageContainer>
       <HeroImage img={projectsPageHero}></HeroImage>

@@ -17,7 +17,7 @@ export interface StaffProfile {
     profilePicture: string
   }
   
-  export interface StaffProfileWithRole {
+export interface StaffProfileWithRole {
     teachers: StaffProfile[]
     projectManager: StaffProfile[]
     designers: StaffProfile[]
