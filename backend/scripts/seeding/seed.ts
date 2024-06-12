@@ -39,9 +39,7 @@ async function main() {
       })
       console.log(`Created language with name "${languageMap[key]}"`)
     } catch (err) {
-      console.error(
-        `Failed to create study track with name "${languageMap[key]}"`
-      )
+      console.error(`Failed to create language with name "${languageMap[key]}"`)
     }
   }
 
