@@ -127,18 +127,6 @@ CREATE TABLE `projects` (
 ) DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
 
 -- CreateTable
-<<<<<<<< HEAD:prisma/migrations/20240611075430_01_init/migration.sql
-CREATE TABLE `project_languages` (
-    `id` VARCHAR(191) NOT NULL,
-    `projectId` VARCHAR(191) NOT NULL,
-    `code` VARCHAR(2) NOT NULL,
-
-    PRIMARY KEY (`id`)
-) DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
-
--- CreateTable
-========
->>>>>>>> 2cff96dce956835cbb3f9060259accc4655fa025:prisma/migrations/20240612082627_01_init/migration.sql
 CREATE TABLE `project_phases` (
     `id` VARCHAR(191) NOT NULL,
     `phase` INTEGER NOT NULL DEFAULT 0,
