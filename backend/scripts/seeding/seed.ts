@@ -9,6 +9,8 @@ import {
   hardcodedSampleUsers,
   hardcodedSkills,
   hardcodedStudyTracks,
+  hardcodedProjectPositions,
+  hardcodedMemberRoles,
 } from "./data"
 import { generateReservables } from "./varausapp-data"
 
@@ -127,10 +129,12 @@ async function main() {
       })
       console.log(`Created project with name "${project.name}"`)
     } catch (err) {
+      console.log(project)
       console.log(err)
       console.error(`Failed to create project with name "${project.name}"`)
     }
   }
+
   for (const course of hardcodedCourse) {
     try {
       await client.course.create({
@@ -152,6 +156,37 @@ async function main() {
       console.error(
         `Failed to create open positions on "${openPosition.projectId}"`
       )
+    }
+  }
+
+  for (const memberPosition of [...hardcodedProjectPositions]) {
+    const randomMember = randomItem(fakeUsers)
+    try {
+      await client.projectMemberPosition.create({
+        data: {
+          ...memberPosition,
+          userId: randomMember.id,
+        },
+      })
+      console.log(`Created position on project for "${randomMember.email}"`)
+    } catch (err) {
+      console.log(err)
+      console.error(
+        `Failed to create position on project for "${randomMember.email}"`
+      )
+    }
+  }
+
+  for (const memberRole of [...hardcodedMemberRoles]) {
+    try {
+      await client.rolesOnProjectMembers.create({
+        data: memberRole,
+      })
+      console.log("Created role on project")
+    } catch (err) {
+      console.log(memberRole)
+      console.log(err)
+      console.error(`Failed to create role on project`)
     }
   }
 }

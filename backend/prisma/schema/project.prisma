@@ -1,88 +1,87 @@
 model Project {
-  id          String        @id @default(uuid())
-  name        String        @unique @db.VarChar(50)
-  description String
-  type        ProjectType   @default(INTERNAL)
-  status      ProjectStatus
-  isUnderNDA  Boolean
+    id          String        @id @default(uuid())
+    name        String        @unique @db.VarChar(50)
+    description String        @db.VarChar(500)
+    type        ProjectType   @default(INTERNAL)
+    status      ProjectStatus
+    isUnderNDA  Boolean
 
-  // Dates and phases
-  startDate     DateTime       @db.Date
-  endDate       DateTime?      @db.Date
-  projectPhases ProjectPhase[]
+    // Dates and phases
+    startDate     DateTime       @db.Date
+    endDate       DateTime?      @db.Date
+    projectPhases ProjectPhase[]
 
-  skillsInProject SkillOnProject[]
+    skillsInProject SkillOnProject[]
 
-  projectMembers         ProjectMemberPosition[]
-  applications           ApplicationsOnProject[]
-  languages              LanguagesOnProject[]
-  openPositionsOnProject OpenPositionsOnProject[]
-  peerAssessments        PeerAssessment[]
-  selfAssessments        SelfAssessment[]
-  projectWorks           ProjectWork[]
-  projectWeeks           ProjectWeek[]
+    projectMembers         ProjectMemberPosition[]
+    applications           ApplicationsOnProject[]
+    languages              LanguagesOnProject[]
+    openPositionsOnProject OpenPositionsOnProject[]
+    peerAssessments        PeerAssessment[]
+    selfAssessments        SelfAssessment[]
+    projectWorks           ProjectWork[]
+    projectWeeks           ProjectWeek[]
 
-  @@map("projects")
+    @@map("projects")
 }
 
 model LanguagesOnProject {
-  id        String  @id @default(uuid())
-  projectId String
-  project   Project @relation(fields: [projectId], references: [id])
-  code      String  @db.VarChar(2)
+    id        String  @id @default(uuid())
+    projectId String
+    project   Project @relation(fields: [projectId], references: [id])
+    code      String  @db.VarChar(2)
 
-  @@unique([projectId, code])
-  @@map("project_languages")
+    @@map("project_languages")
 }
 
 model ProjectPhase {
-  id String @id @default(uuid())
+    id String @id @default(uuid())
 
-  phase     Int       @default(0)
-  startDate DateTime  @db.Date
-  endDate   DateTime? @db.Date
+    phase     Int       @default(0)
+    startDate DateTime  @db.Date
+    endDate   DateTime? @db.Date
 
-  projectId String
-  project   Project @relation(fields: [projectId], references: [id])
+    projectId String
+    project   Project @relation(fields: [projectId], references: [id])
 
-  @@map("project_phases")
+    @@map("project_phases")
 }
 
 enum ProjectType {
-  INTERNAL
-  EXTERNAL
+    INTERNAL
+    EXTERNAL
 }
 
 enum ProjectStatus {
-  UPCOMING
-  ONGOING
-  COMPLETED
+    UPCOMING
+    ONGOING
+    COMPLETED
 }
 
 model ProjectMemberPosition {
-  id String @id @default(uuid())
+    id String @id @default(uuid())
 
-  user   User   @relation(fields: [userId], references: [id])
-  userId String
+    user   User   @relation(fields: [userId], references: [id])
+    userId String
 
-  project   Project @relation(fields: [projectId], references: [id])
-  projectId String
+    project   Project @relation(fields: [projectId], references: [id])
+    projectId String
 
-  roles RolesOnProjectMembers[]
+    roles RolesOnProjectMembers[]
 
-  joinedAt DateTime  @default(now())
-  leftAt   DateTime?
+    joinedAt DateTime  @default(now())
+    leftAt   DateTime?
 
-  @@map("users_positions")
+    @@map("users_positions")
 }
 
 model RolesOnProjectMembers {
-  projectMember   ProjectMemberPosition @relation(fields: [projectMemberId], references: [id])
-  projectMemberId String
+    projectMember   ProjectMemberPosition @relation(fields: [projectMemberId], references: [id])
+    projectMemberId String
 
-  role   Role   @relation(fields: [roleId], references: [id])
-  roleId String
+    role   Role   @relation(fields: [roleId], references: [id])
+    roleId String
 
-  @@id([projectMemberId, roleId])
-  @@map("projectMember_roles")
+    @@id([projectMemberId, roleId])
+    @@map("projectMember_roles")
 }

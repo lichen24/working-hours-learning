@@ -8,6 +8,8 @@ import {
   ProjectType,
   User,
   OpenPositionsOnProject,
+  ProjectMemberPosition,
+  RolesOnProjectMembers,
 } from "@prisma/client"
 import bcrypt from "bcrypt"
 import { v4 as uuid } from "uuid"
@@ -16,6 +18,8 @@ const PASSWORD = bcrypt.hashSync("password", 10)
 
 export type CreateUserSeed = User
 export type CreateOpenPositionSeed = OpenPositionsOnProject
+export type CreateMemberPositionSeed = ProjectMemberPosition
+export type CreateProjectRolesSeed = RolesOnProjectMembers
 export type CreateProjectSeed = Project & {
   languages: { id: string; code: string }[]
   projectPhases: Prisma.ProjectPhaseCreateWithoutProjectInput[]
@@ -117,7 +121,7 @@ export const hardcodedSampleUsers: CreateUserSeed[] = [
 
 export const hardcodedProjects: CreateProjectSeed[] = [
   {
-    id: uuid(),
+    id: "ProjectOne",
     name: faker.science.chemicalElement().name,
     description: faker.lorem.paragraph(),
     type: ProjectType.INTERNAL,
@@ -125,7 +129,7 @@ export const hardcodedProjects: CreateProjectSeed[] = [
     startDate: new Date("2023-11-21"),
     endDate: new Date("2024-11-21"),
     projectPhases: [
-      { id: uuid(), phase: 1, startDate: new Date("2023-11-21") },
+      { id: "phaseOne", phase: 1, startDate: new Date("2023-11-21") },
     ],
     languages: [
       {
@@ -140,7 +144,7 @@ export const hardcodedProjects: CreateProjectSeed[] = [
     isUnderNDA: false,
   },
   {
-    id: uuid(),
+    id: "ProjectTwo",
     name: faker.science.chemicalElement().name,
     description: faker.lorem.paragraph(),
     type: ProjectType.EXTERNAL,
@@ -148,7 +152,7 @@ export const hardcodedProjects: CreateProjectSeed[] = [
     startDate: new Date("2023-01-21"),
     endDate: new Date("2024-11-21"),
     projectPhases: [
-      { id: uuid(), phase: 4, startDate: new Date("2024-01-21") },
+      { id: "phaseFour", phase: 4, startDate: new Date("2024-01-21") },
     ],
     languages: [
       {
@@ -160,18 +164,18 @@ export const hardcodedProjects: CreateProjectSeed[] = [
         code: "en",
       },
     ],
-    isUnderNDA: false,
+    isUnderNDA: true,
   },
   {
-    id: uuid(),
+    id: "ProjectThree",
     name: faker.science.chemicalElement().name,
     description: faker.lorem.paragraph(),
     type: ProjectType.EXTERNAL,
     status: ProjectStatus.UPCOMING,
     startDate: new Date("2023-11-21"),
-    endDate: new Date("2024-11-21"),
+    endDate: null,
     projectPhases: [
-      { id: uuid(), phase: 2, startDate: new Date("2023-12-30") },
+      { id: "phaseThree", phase: 2, startDate: new Date("2023-12-30") },
     ],
     languages: [
       {
@@ -182,7 +186,7 @@ export const hardcodedProjects: CreateProjectSeed[] = [
     isUnderNDA: false,
   },
   {
-    id: uuid(),
+    id: "ProjectFour",
     name: faker.science.chemicalElement().name,
     description: faker.lorem.paragraph(),
     type: ProjectType.INTERNAL,
@@ -190,12 +194,12 @@ export const hardcodedProjects: CreateProjectSeed[] = [
     startDate: new Date("2023-11-21"),
     endDate: new Date("2024-11-21"),
     projectPhases: [
-      { id: uuid(), phase: 2, startDate: new Date("2023-12-30") },
+      { id: "phaseTwo", phase: 2, startDate: new Date("2023-12-30") },
     ],
     languages: [
       {
         id: uuid(),
-        code: "en",
+        code: "fi",
       },
     ],
     isUnderNDA: false,
@@ -203,40 +207,47 @@ export const hardcodedProjects: CreateProjectSeed[] = [
 ]
 
 export const hardcodedStudyTracks = [
-  { id: uuid(), name: "PTIVIS" },
-  { id: uuid(), name: "PTIETS" },
-  { id: uuid(), name: "TIKOS" },
+  { id: "ptivis", name: "PTIVIS" },
+  { id: "ptiets", name: "PTIETS" },
+  { id: "tikos", name: "TIKOS" },
+  { id: "pinfos", name: "PINFOS" },
+  { id: "pinfok", name: "PINFOK" },
 ]
 
 export const hardcodedCompetenceTracks = [
-  { id: uuid(), name: "SEPM" },
-  { id: uuid(), name: "GAIT" },
+  { id: "sepm", name: "SEPM" },
+  { id: "gait", name: "GAIT" },
+  { id: "deai", name: "DEAI" },
+  { id: "embo", name: "EMBO" },
+  { id: "ehea", name: "EHEA" },
+  { id: "dncs", name: "DNCS" },
+  { id: "swis", name: "SWIS" },
 ]
 
 export const hardcodedRoles = [
-  { id: uuid(), name: "Project Manager" },
-  { id: uuid(), name: "Frontend Developer" },
-  { id: uuid(), name: "Backend Developer" },
-  { id: uuid(), name: "UI/UX Designer" },
+  { id: "manager", name: "Project Manager" },
+  { id: "frontend", name: "Frontend Developer" },
+  { id: "backend", name: "Backend Developer" },
+  { id: "designer", name: "UI/UX Designer" },
 ]
 
 export const hardcodedSkills = [
-  { id: uuid(), name: "Leadership", roles: [hardcodedRoles[0].id] },
-  { id: uuid(), name: "React.js", roles: [hardcodedRoles[1].id] },
-  { id: uuid(), name: "Node.js", roles: [hardcodedRoles[2].id] },
-  { id: uuid(), name: "Java", roles: [hardcodedRoles[2].id] },
+  { id: "leadership", name: "Leadership", roles: [hardcodedRoles[0].id] },
+  { id: "react", name: "React.js", roles: [hardcodedRoles[1].id] },
+  { id: "node", name: "Node.js", roles: [hardcodedRoles[2].id] },
+  { id: "java", name: "Java", roles: [hardcodedRoles[2].id] },
   {
-    id: uuid(),
+    id: "javascript",
     name: "JavaScript",
     roles: [hardcodedRoles[1].id, hardcodedRoles[2].id],
   },
   {
-    id: uuid(),
+    id: "typescript",
     name: "Typescript",
     roles: [hardcodedRoles[1].id, hardcodedRoles[2].id],
   },
   {
-    id: uuid(),
+    id: "figma",
     name: "Figma",
     roles: [hardcodedRoles[3].id],
   },
@@ -244,56 +255,56 @@ export const hardcodedSkills = [
 
 export const hardcodedOpenPositions: CreateOpenPositionSeed[] = [
   {
-    id: uuid(),
+    id: "projOne open manager",
     count: 2,
     projectId: hardcodedProjects[0].id,
     roleId: hardcodedRoles[0].id,
     skillId: hardcodedSkills[0].id,
   },
   {
-    id: uuid(),
+    id: "projOne open front",
     count: 4,
     projectId: hardcodedProjects[0].id,
     roleId: hardcodedRoles[1].id,
     skillId: hardcodedSkills[1].id,
   },
   {
-    id: uuid(),
+    id: "projOne open back",
     count: 3,
     projectId: hardcodedProjects[0].id,
     roleId: hardcodedRoles[2].id,
     skillId: hardcodedSkills[2].id,
   },
   {
-    id: uuid(),
+    id: "projOne open design",
     count: 1,
     projectId: hardcodedProjects[0].id,
     roleId: hardcodedRoles[3].id,
     skillId: hardcodedSkills[6].id,
   },
   {
-    id: uuid(),
+    id: "projTwo open manager",
     count: 1,
     projectId: hardcodedProjects[1].id,
     roleId: hardcodedRoles[0].id,
     skillId: hardcodedSkills[0].id,
   },
   {
-    id: uuid(),
+    id: "projTwo open front",
     count: 4,
     projectId: hardcodedProjects[1].id,
     roleId: hardcodedRoles[1].id,
     skillId: hardcodedSkills[1].id,
   },
   {
-    id: uuid(),
+    id: "projThree open back",
     count: 3,
     projectId: hardcodedProjects[2].id,
     roleId: hardcodedRoles[2].id,
     skillId: hardcodedSkills[2].id,
   },
   {
-    id: uuid(),
+    id: "projThree open design",
     count: 1,
     projectId: hardcodedProjects[2].id,
     roleId: hardcodedRoles[3].id,
@@ -303,7 +314,7 @@ export const hardcodedOpenPositions: CreateOpenPositionSeed[] = [
 
 export const hardcodedCourse: CreateCourseSeed[] = [
   {
-    id: uuid(),
+    id: "intern",
     name: "Internship",
     isActive: true,
     isInternship: true,
@@ -311,7 +322,7 @@ export const hardcodedCourse: CreateCourseSeed[] = [
     requiredHours: 270,
   },
   {
-    id: uuid(),
+    id: "advanced",
     name: "Advanced ICT Projects",
     isActive: true,
     isInternship: false,
@@ -319,7 +330,7 @@ export const hardcodedCourse: CreateCourseSeed[] = [
     requiredHours: 130,
   },
   {
-    id: uuid(),
+    id: "ICT",
     name: "ICT Projects",
     isActive: true,
     isInternship: false,
@@ -327,7 +338,7 @@ export const hardcodedCourse: CreateCourseSeed[] = [
     requiredHours: 110,
   },
   {
-    id: uuid(),
+    id: "intro",
     name: "Introduction to ICT Projects",
     isActive: false,
     isInternship: false,
@@ -335,7 +346,7 @@ export const hardcodedCourse: CreateCourseSeed[] = [
     requiredHours: 83,
   },
   {
-    id: uuid(),
+    id: "free hours",
     name: "Free Hours",
     isActive: false,
     isInternship: false,
@@ -343,6 +354,129 @@ export const hardcodedCourse: CreateCourseSeed[] = [
     requiredHours: 0,
   },
 ]
+
+export const hardcodedProjectPositions: CreateMemberPositionSeed[] = [
+  {
+    id: "projOne manager",
+    userId: uuid(),
+    projectId: hardcodedProjects[0].id,
+    joinedAt: new Date("2023-11-30"),
+    leftAt: new Date("2024-06-01"),
+  },
+  {
+    id: "projOne front",
+    userId: uuid(),
+    projectId: hardcodedProjects[0].id,
+    joinedAt: new Date("2023-12-30"),
+    leftAt: null,
+  },
+  {
+    id: "projOne back",
+    userId: uuid(),
+    projectId: hardcodedProjects[0].id,
+    joinedAt: new Date("2023-11-22"),
+    leftAt: null,
+  },
+  {
+    id: "projOne design",
+    userId: uuid(),
+    projectId: hardcodedProjects[0].id,
+    joinedAt: new Date("2023-12-30"),
+    leftAt: new Date("2024-04-02"),
+  },
+  {
+    id: "projTwo manager",
+    userId: uuid(),
+    projectId: hardcodedProjects[1].id,
+    joinedAt: new Date("2023-11-30"),
+    leftAt: null,
+  },
+  {
+    id: "projTwo front",
+    userId: uuid(),
+    projectId: hardcodedProjects[1].id,
+    joinedAt: new Date("2023-12-30"),
+    leftAt: new Date("2024-04-02"),
+  },
+  {
+    id: "projTwo back",
+    userId: uuid(),
+    projectId: hardcodedProjects[1].id,
+    joinedAt: new Date("2023-12-30"),
+    leftAt: new Date("2024-04-02"),
+  },
+  {
+    id: "projTwo design",
+    userId: uuid(),
+    projectId: hardcodedProjects[1].id,
+    joinedAt: new Date("2023-11-25"),
+    leftAt: null,
+  },
+  {
+    id: "projThree manager",
+    userId: uuid(),
+    projectId: hardcodedProjects[2].id,
+    joinedAt: new Date("2023-11-30"),
+    leftAt: null,
+  },
+  {
+    id: "projThree front",
+    userId: uuid(),
+    projectId: hardcodedProjects[2].id,
+    joinedAt: new Date("2023-12-30"),
+    leftAt: new Date("2024-04-02"),
+  },
+  {
+    id: "projThree back",
+    userId: uuid(),
+    projectId: hardcodedProjects[2].id,
+    joinedAt: new Date("2023-12-30"),
+    leftAt: new Date("2024-04-02"),
+  },
+  {
+    id: "projThree design",
+    userId: uuid(),
+    projectId: hardcodedProjects[2].id,
+    joinedAt: new Date("2023-12-30"),
+    leftAt: new Date("2024-04-02"),
+  },
+  {
+    id: "projFour manager",
+    userId: uuid(),
+    projectId: hardcodedProjects[3].id,
+    joinedAt: new Date("2023-11-30"),
+    leftAt: null,
+  },
+  {
+    id: "projFour front",
+    userId: uuid(),
+    projectId: hardcodedProjects[3].id,
+    joinedAt: new Date("2023-12-30"),
+    leftAt: new Date("2024-04-02"),
+  },
+  {
+    id: "projFour back",
+    userId: uuid(),
+    projectId: hardcodedProjects[3].id,
+    joinedAt: new Date("2023-12-30"),
+    leftAt: new Date("2024-04-02"),
+  },
+  {
+    id: "projFour design",
+    userId: uuid(),
+    projectId: hardcodedProjects[3].id,
+    joinedAt: new Date("2023-11-30"),
+    leftAt: null,
+  },
+]
+
+export const hardcodedMemberRoles: CreateProjectRolesSeed[] = []
+hardcodedProjectPositions.forEach((_, index) => {
+  hardcodedMemberRoles.push({
+    projectMemberId: hardcodedProjectPositions[index].id,
+    roleId: hardcodedRoles[index % hardcodedRoles.length].id,
+  })
+})
 
 export function generateFakeStudents(amount: number): CreateUserSeed[] {
   return Array.from({ length: amount }).map(() => {
