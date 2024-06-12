@@ -31,16 +31,7 @@ export const SearchBar: React.FC<SearchBarProps> = ({
   //Updating the result after each letter input
   const handleInputChange = (event: React.ChangeEvent<HTMLInputElement>) => {
     const value = event.target.value;
-
-    if (debounceTimeout) {
-      clearTimeout(debounceTimeout);
-    }
-
-    const newTimeout = window.setTimeout(() => {
-      setNameSearchValue(value);
-    }, 100);
-
-    setDebounceTimeout(newTimeout);
+    setNameSearchValue(value);
   };
 
   // The clear all button - left side of 'Search' button

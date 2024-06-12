@@ -23,27 +23,44 @@ export default function Staff(){
   const [staffShowing, setStaffShowing] = useState<StaffProfileWithRole>(staff);
 
   useEffect(() => {
-    const filterStaffByName = (name: string, staff: StaffProfileWithRole): StaffProfileWithRole => {
-      const lowerCaseName = name.toLowerCase();
-      const filteredStaff: StaffProfileWithRole = {
-        teachers: staff.teachers.filter(staffMember => `${staffMember.firstName} ${staffMember.lastName}`.toLowerCase().includes(lowerCaseName)
-        ),
-        projectManager: staff.projectManager.filter(staffMember => `${staffMember.firstName} ${staffMember.lastName}`.toLowerCase().includes(lowerCaseName)
-        ),
-        developers: staff.developers.filter(staffMember => `${staffMember.firstName} ${staffMember.lastName}`.toLowerCase().includes(lowerCaseName)
-        ),
-        designers: staff.designers.filter(staffMember => `${staffMember.firstName} ${staffMember.lastName}`.toLowerCase().includes(lowerCaseName)
-        ),
-        mentors: staff.mentors.filter(staffMember => `${staffMember.firstName} ${staffMember.lastName}`.toLowerCase().includes(lowerCaseName)
-        ),
-        qa: [],
-        some: []
-      };
-      return filteredStaff;
+    const filteredStaff: StaffProfileWithRole = {
+      teachers: staff.teachers.filter(
+        (s) => s.firstName.toLowerCase().includes(nameSearchValue.toLowerCase()) ||
+          s.lastName.toLowerCase().includes(nameSearchValue.toLowerCase())
+      ),
+      projectManager: staff.projectManager.filter(
+        (s) => s.firstName.toLowerCase().includes(nameSearchValue.toLowerCase()) ||
+          s.lastName.toLowerCase().includes(nameSearchValue.toLowerCase())
+      ),
+      developers: staff.developers.filter(
+        (s) => s.firstName.toLowerCase().includes(nameSearchValue.toLowerCase()) ||
+          s.lastName.toLowerCase().includes(nameSearchValue.toLowerCase())
+      ),
+      designers: staff.designers.filter(
+        (s) => s.firstName.toLowerCase().includes(nameSearchValue.toLowerCase()) ||
+          s.lastName.toLowerCase().includes(nameSearchValue.toLowerCase())
+      ),
+      mentors: staff.mentors.filter(
+        (s) => s.firstName.toLowerCase().includes(nameSearchValue.toLowerCase()) ||
+          s.lastName.toLowerCase().includes(nameSearchValue.toLowerCase())
+      ),
+      qa: [],
+      some: []
     };
-
-    setStaffShowing(filterStaffByName(nameSearchValue, staff));
+    setStaffShowing(filteredStaff);
   }, [nameSearchValue, staff]);
+
+  const getStaffCount = (staff: StaffProfileWithRole) => {
+    return (
+      staff.teachers.length +
+      staff.projectManager.length +
+      staff.developers.length +
+      staff.designers.length +
+      staff.mentors.length
+    );
+  };
+
+  const staffCount = getStaffCount(staffShowing);
 
   return (
     <PageContainer>
@@ -98,6 +115,20 @@ export default function Staff(){
         >
           Here are all the wonderful staff in our organization
         </Text>
+        {nameSearchValue && (
+          <>
+            <Text mt="10px" fontSize="16px" fontWeight="bold">
+              {staffCount} staff found:
+            </Text>
+            <Text 
+              color={"firma.shade"}
+              fontSize={"14px"}
+              lineHeight={"24px"}
+              fontWeight={"500"}>
+              {staffShowing.teachers.length} Teachers, {staffShowing.projectManager.length} Project Managers, {staffShowing.developers.length} Developers, {staffShowing.designers.length} Designers, {staffShowing.mentors.length} Mentors
+            </Text>
+          </>
+        )}
       </Flex>
       <StaffContainer staff={staffShowing} />
     </PageContainer>
