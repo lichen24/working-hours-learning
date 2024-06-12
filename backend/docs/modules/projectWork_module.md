@@ -62,13 +62,32 @@
 **Body:**
 
 ```typescript
-    sent: boolean,
-    startTime: date,
-    endTime: date,
-    roleId: string,
-    workDescription: string,
-    remoteWork: boolean,
+{
+    startTime: date, //optional
+    endTime: date, //optional
+    roleId: string, //optional
+    workDescription: string, //optional
+    remoteWork: boolean, //optional
+    id: string
+}
+```
 
+**Example:**
+
+```json
+{
+  "id": "34cc077f-569b-49f8-b883-fd8b44fdd915",
+  "projectId": "089c5eed-6c03-49bc-9d01-40c17abb9e36",
+  "weekId": "95214502-14f9-4f4b-a8b4-65927f7edaf5",
+  "courseId": "1",
+  "userId": "42e1eaf8-bc68-4fd9-ad8f-a7ef6e07c4fa",
+  "remoteWork": false,
+  "roleId": "010af796-e197-4424-aae1-7ab427fc867a",
+  "workDescription": "Nukuin",
+  "startTime": "2022-01-12T00:00:00.000Z",
+  "endTime": "2022-01-12T08:00:00.000Z",
+  "adminsComment": null
+}
 ```
 
 ## Get project work
