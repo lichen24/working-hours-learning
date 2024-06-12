@@ -8,6 +8,7 @@ import { selfAssessmentValidator } from "./selfAssessment.validator"
 
 export const selfAssessmentRouter = express.Router()
 
+// get all self assessments
 selfAssessmentRouter.get(
   "/",
   authMiddleware.verifyOrThrow,
@@ -15,6 +16,7 @@ selfAssessmentRouter.get(
   selfAssessmentController.getAllSelfAssessments
 )
 
+// get self assessment by id
 selfAssessmentRouter.get(
   "/:id",
   authMiddleware.verifyOrThrow,
@@ -22,6 +24,7 @@ selfAssessmentRouter.get(
   selfAssessmentController.getSelfAssessmentById
 )
 
+// get all self assessments of a specific user
 selfAssessmentRouter.get(
   "/user/:id",
   authMiddleware.verifyOrThrow,
@@ -29,6 +32,7 @@ selfAssessmentRouter.get(
   selfAssessmentController.getSelfAssessmentsByUserId
 )
 
+// get all self assessments for a specific course
 selfAssessmentRouter.get(
   "/course/:id",
   authMiddleware.verifyOrThrow,
@@ -36,6 +40,7 @@ selfAssessmentRouter.get(
   selfAssessmentController.getSelfAssessmentsByCourseId
 )
 
+// get the average self assessment grades of a specific course
 selfAssessmentRouter.get(
   "/course/:id/grades-average",
   authMiddleware.verifyOrThrow,
@@ -43,6 +48,7 @@ selfAssessmentRouter.get(
   selfAssessmentController.calculateUsersGradesAverageOnCourseByCourseId
 )
 
+// get self assessment by project id
 selfAssessmentRouter.get(
   "/project/:id",
   authMiddleware.verifyOrThrow,
@@ -50,6 +56,7 @@ selfAssessmentRouter.get(
   selfAssessmentController.getSelfAssessmentsByProjectId
 )
 
+// create a new project assessment
 selfAssessmentRouter.post(
   "/",
   validator(selfAssessmentValidator.createSelfAssessment),
