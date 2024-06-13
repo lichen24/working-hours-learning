@@ -44,7 +44,7 @@ export const StaffContainer = (
         <Flex 
         mt="20px"
         mb="20px"
-        w={{ sm: "90%", md: "85%" }}
+        w={{ sm: "80%", md: "80%" }}
         position="relative"
         direction="column"
         top = '-7em'
