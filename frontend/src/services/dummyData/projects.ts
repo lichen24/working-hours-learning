@@ -75,6 +75,7 @@ export const projectsData = [
       },
     ],
   },
+  // -----------------
   {
     id: "2",
     projectName: "Project Gate 3.0",
@@ -83,18 +84,22 @@ export const projectsData = [
     projectStatus: "Upcoming",
     positions: "Open positions",
     projectType: "External",
-    languages: [],
-    // New field
-    productOwner: "Matti Meikäläinen",
-    participants: [],
-    technologies: [],
-    // New field
-    dates: {
-      startDate: "2021-01-01",
-      endDate: "",
-      deadline: "",
-    },
-    // New field
+    languages: ["English"],
+    isUnderNDA: true,
+    productOwner: { id: "2", firstName: "Matti", lastName: "Meikäläinen" },
+    projectMembers: [],
+    technologies: [
+      "React",
+      "Figma",
+      "TypeScript",
+      "Node.js",
+      "MariaDB",
+      "MySQL",
+    ],
+    startDate: "2021-01-01",
+    endDate: "2021-12-31",
+    deadline: "2021-12-31",
+    projectPhase: 1,
     openPositions: [
       {
         position: "Frontend Developer",
@@ -113,6 +118,7 @@ export const projectsData = [
       },
     ],
   },
+  // -----------------
   {
     id: "3",
     projectName: "Project Gate 1.0",
@@ -121,48 +127,56 @@ export const projectsData = [
     projectStatus: "Finished",
     positions: "No open positions",
     projectType: "Internal",
-    languages: ["English", "Finnish"],
-    // New field
-    productOwner: "Matti Meikäläinen",
-    participants: [
+    languages: ["Finnish"],
+    isUnderNDA: false,
+    productOwner: { id: "3", firstName: "Matti", lastName: "Meikäläinen" },
+    projectMembers: [
       {
-        id: "5",
-        name: "Jouni Kelonen",
+        id: "1",
+        firstName: "Hannu",
+        lastName: "Hanhi",
         role: "Project Manager",
-        status: "Former",
-        assesed: "yes",
+        status: "Active",
+        assesed: false,
       },
       {
-        id: "6",
-        name: "Tauno Ilmonen",
+        id: "2",
+        firstName: "Liisa",
+        lastName: "Kakkonen",
         role: "Frontend Developer",
-        status: "Former",
-        assesed: "yes",
+        status: "Active",
+        assesed: false,
       },
       {
-        id: "7",
-        name: "Taina-Kaisa Kukkonen",
+        id: "3",
+        firstName: "Liisa",
+        lastName: "Kolmonen",
         role: "Backend Developer",
-        status: "Former",
-        // Link to view the assesment ???
-        assesed: "yes",
+        status: "Active",
+        assesed: true,
       },
       {
-        id: "8",
-        name: "Maija-Liisa Lohkonen",
+        id: "4",
+        firstName: "Maija",
+        lastName: "Nelonen",
         role: "UX Designer",
         status: "Former",
-        assesed: "yes",
+        assesed: true,
+      },
+      {
+        id: "5",
+        firstName: "Maija",
+        lastName: "Nelonen",
+        role: "UX Designer",
+        status: "Former",
+        assesed: true,
       },
     ],
     technologies: ["Python"],
-    // New field
-    dates: {
-      startDate: "2021-01-01",
-      endDate: "2021-12-31",
-      deadline: "2021-12-31",
-    },
-    // New field
+    startDate: "2021-01-01",
+    endDate: "2021-12-31",
+    deadline: "2021-12-31",
+    projectPhase: 3,
     openPositions: [],
   },
 ]
