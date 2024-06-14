@@ -15,6 +15,7 @@ import {
   hardcodedProjectApplications,
   hardcodedUserRoles,
   hardcodedUserSkills,
+  hardcodedSelfAssessments,
 } from "./data"
 import { generateReservables } from "./varausapp-data"
 import { ApplicationStatus } from "@prisma/client"
@@ -293,6 +294,40 @@ async function main() {
     }
   }
   
+  // Store created users
+  const createdUsers = new Map<string, any>();
+  const selfAssessmentsWithValidUserIds = hardcodedSelfAssessments.map(assessment => {
+    const randomUser = randomItem(fakeUsers);
+    return { ...assessment, userId: randomUser.id };
+  });
+
+  try {
+    for (const assessment of selfAssessmentsWithValidUserIds) {
+      const { userId, courseId, projectId, ...assessmentData } = assessment;      
+      const user = await client.user.findUnique({ where: { id: userId } });
+      const course = await client.course.findUnique({ where: { id: courseId } });
+      const project = await client.project.findUnique({ where: { id: projectId } });
+
+      if (!user || !course || !project) {
+        console.error(`One or more entities not found for assessment ${assessment.id}`);
+        console.log(`User found: ${!!user}, Course found: ${!!course}, Project found: ${!!project}`);
+        continue;
+      }
+
+      const createdAssessment = await client.selfAssessment.create({
+        data: {
+          userId: user.id,
+          courseId: course.id,
+          projectId: project.id,
+          ...assessmentData,
+        },
+      });
+
+      console.log(`Created self assessment with id "${createdAssessment.id}"`);
+    }
+  } catch (error) {
+    console.error('Error seeding self assessments:', error);
+  } 
 }
 
 main()
