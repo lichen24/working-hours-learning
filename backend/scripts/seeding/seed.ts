@@ -13,6 +13,7 @@ import {
   hardcodedSkills,
   hardcodedStudyTracks,
   hardcodedUserRoles,
+  hardcodedUserSkills,
 } from "./data"
 import { generateReservables } from "./varausapp-data"
 
@@ -218,6 +219,33 @@ async function main() {
       console.error(`Failed to create user role with name "${userRole.userId}"`)
     }
   }
+
+  for (const userSkill of hardcodedUserSkills) {
+    const user = randomItem(fakeUsers);
+    try {
+      // Check if the skillId exists in the Skill table before attempting to create SkillsOnUser
+      const existingSkill = await client.skill.findUnique({
+        where: { id: userSkill.skillId },
+      });
+  
+      if (!existingSkill) {
+        console.error(`Skill with id ${userSkill.skillId} does not exist.`);
+        continue; // Skip creating SkillsOnUser for this userSkill
+      }
+  
+      await client.skillsOnUser.create({
+        data: {
+          userId: user.id,
+          skillId: userSkill.skillId,
+          wantToLearn: userSkill.wantToLearn,
+        },
+      });
+      console.log(`Created user skill with skillId "${userSkill.skillId}" for user "${user.id}"`);
+    } catch (err) {
+      console.error(`Failed to create user skill with skillId "${userSkill.skillId}" for user "${user.id}"`, err);
+    }
+  }
+  
 
 }
 

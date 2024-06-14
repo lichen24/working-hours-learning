@@ -457,6 +457,13 @@ export const hardcodedUserRoles = [
   { userId: uuid(), roleId: hardcodedRoles[3].id, isInterested: false },
 ];
 
+export const hardcodedUserSkills = [
+  { userId: uuid(), skillId: hardcodedSkills[0].id, wantToLearn: true },
+  { userId: uuid(), skillId: hardcodedSkills[1].id, wantToLearn: false },
+  { userId: uuid(), skillId: hardcodedSkills[2].id, wantToLearn: true },
+  { userId: uuid(), skillId: hardcodedSkills[3].id, wantToLearn: false },
+];
+
 export function generateFakeStudents(amount: number): CreateUserSeed[] {
   return Array.from({ length: amount }).map(() => {
     const randomFirstName = faker.person.firstName()
