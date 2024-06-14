@@ -1,3 +1,4 @@
+import { randomInt } from "crypto"
 import { languageMap } from "../../src/db/languages"
 import client from "../../src/db/prisma"
 import {
@@ -12,8 +13,10 @@ import {
   hardcodedSampleUsers,
   hardcodedSkills,
   hardcodedStudyTracks,
+  hardcodedProjectApplications,
 } from "./data"
 import { generateReservables } from "./varausapp-data"
+import { ApplicationStatus } from "@prisma/client"
 
 async function main() {
   //  Varausapp seed data   //
@@ -141,7 +144,6 @@ async function main() {
       })
       console.log(`Created project with name "${project.name}"`)
     } catch (err) {
-      console.log(project)
       console.log(err)
       console.error(`Failed to create project with name "${project.name}"`)
     }
@@ -155,6 +157,22 @@ async function main() {
       console.log(`Created course with name "${course.name}"`)
     } catch (err) {
       console.error(`Failed to create course with name "${course.name}"`)
+    }
+  }
+  for (let i = 0; i < 20; i++) {
+    const user = fakeUsers[i]
+    const course = hardcodedCourse[i % 5]
+    try {
+      await client.coursesOnStudent.create({
+        data: {
+          courseId: course.id,
+          studentId: user.id,
+        },
+      })
+      console.log(`Created "${user.email}" on "${course.id}"`)
+    } catch (err) {
+      console.log(err)
+      console.log(`Failed to create student on "${course.id}"`)
     }
   }
   for (const openPosition of [...hardcodedOpenPositions]) {
@@ -196,9 +214,39 @@ async function main() {
       })
       console.log("Created role on project")
     } catch (err) {
-      console.log(memberRole)
       console.log(err)
       console.error(`Failed to create role on project`)
+    }
+  }
+
+  const statusTypes = [
+    ApplicationStatus.OPEN,
+    ApplicationStatus.ACCEPTED,
+    ApplicationStatus.REJECTED,
+  ]
+  for (let i = 0; i < 12; i++) {
+    const user = fakeUsers[i]
+    const project = hardcodedProjects[i % 3]
+    const role = hardcodedRoles[i % 4]
+    const application = hardcodedProjectApplications[i % 3]
+    const applicationId = "Application" + i
+    const status = randomItem(statusTypes)
+
+    try {
+      await client.applicationsOnProject.create({
+        data: {
+          ...application,
+          id: applicationId,
+          status: status,
+          applicantId: user.id,
+          projectId: project.id,
+          roleId: role.id,
+        },
+      })
+      console.log(`Created application on "${project.id}"`)
+    } catch (err) {
+      console.log(err)
+      console.log(`Failed to create application on "${project.id}"`)
     }
   }
 }

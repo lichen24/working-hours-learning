@@ -59,7 +59,7 @@ const projectResponseMap = (project: PrismaProjectPayload) => {
     type: project.type,
     status: project.status,
 
-    languages: project.languages.map(({ code }) => languageMap[code]),
+    languages: project.languages.map(({ lang }) => languageMap[lang]),
 
     // Members
     projectMembers: project.projectMembers.map((member) => ({
