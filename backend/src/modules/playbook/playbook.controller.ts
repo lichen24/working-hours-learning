@@ -25,7 +25,7 @@ const createNewPlaybookEntry = async (req: Request, res: Response) => {
     courseId: courseData.courseId,
     isIntern: courseData.isIntern,
     studentId: userId,
-    semester: semester
+    semester: semester,
   }
 
   await playbookService.create(dataWithCourseId)

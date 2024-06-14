@@ -4,41 +4,38 @@ import { RequestError } from "../../utils/errors"
 import { Request, Response } from "express"
 import { Prisma, Semester } from "@prisma/client"
 
-
 /**
  * Function to create a new playbook entry
- * 
+ *
  * @param data - id, semester, isIntern, accepted, courseId, studentId and createdAt
  * @returns created playbook entry object
  */
 const create = async (data: Prisma.PlayBookEntryUncheckedCreateInput) => {
+  const existingPlaybook = await client.playBookEntry.findMany({
+    where: {
+      studentId: data.studentId,
+      semester: data.semester,
+    },
+  })
 
-    const existingPlaybook = await client.playBookEntry.findMany({
-      where: {
-        studentId: data.studentId,
-        semester: data.semester,
-      },
-    })
+  if (existingPlaybook.length > 0) {
+    throw new RequestError(
+      StatusCodes.CONFLICT,
+      "This student has already returned playbook in this semester!"
+    )
+  }
 
-    if (existingPlaybook.length > 0) {
-      throw new RequestError(
-        StatusCodes.CONFLICT,
-        "This student has already returned playbook in this semester!"
-      )
-    }
+  if (!data.accepted) {
+    throw new RequestError(
+      StatusCodes.BAD_REQUEST,
+      "Playbook hasn't been filled!(Accepted)"
+    )
+  }
 
-    if (!data.accepted) {
-      throw new RequestError(
-        StatusCodes.BAD_REQUEST,
-        "Playbook hasn't been filled!(Accepted)"
-      )
-    }
-
-    return await client.playBookEntry.create({
-      data
-    })
+  return await client.playBookEntry.create({
+    data,
+  })
 }
-
 
 /**
  * Function for getting all playbooks
@@ -55,6 +52,7 @@ const getAll = async () => {
 
 /**
  * Function to fetch playbook by its ID
+ *
  * @param id - playbook's ID
  * @returns a playbook
  */
@@ -109,6 +107,7 @@ const getByCourseId = async (
 
 /**
  * Used to delete playbooks by their ID
+ *
  * @param id - Playbook's ID
  */
 const deleteById = async (id: string) => {
@@ -127,7 +126,7 @@ const deleteById = async (id: string) => {
 
 /**
  * Function used to fetch the ID of currently logged-in user
- * 
+ *
  * @returns user's ID
  */
 const fetchUserId = async (req: Request, res: Response) => {
@@ -155,33 +154,33 @@ const getStudentsCourses = async (studentId: string) => {
 }
 
 const getCourseInfoForStudent = async (req: Request, res: Response) => {
-    const userId = await playbookService.fetchUserId(req, res)
+  const userId = await playbookService.fetchUserId(req, res)
 
-    const studentsCourses = await playbookService.getStudentsCourses(userId)
-    const reversedStudentsCourses = studentsCourses.slice().reverse()
+  const studentsCourses = await playbookService.getStudentsCourses(userId)
+  const reversedStudentsCourses = studentsCourses.slice().reverse()
 
-    const isIntern = reversedStudentsCourses.some(
+  const isIntern = reversedStudentsCourses.some(
+    (course) => course.course.isInternship
+  )
+
+  let courseId
+  if (isIntern) {
+    const internshipCourse = reversedStudentsCourses.find(
       (course) => course.course.isInternship
     )
 
-    let courseId
-    if (isIntern) {
-      const internshipCourse = reversedStudentsCourses.find(
-        (course) => course.course.isInternship
-      )
-
-      if (!internshipCourse) {
-        throw new RequestError(StatusCodes.NOT_FOUND, "Undefined")
-      }
-      courseId = internshipCourse.courseId
-    } else {
-      if (reversedStudentsCourses.length > 0) {
-        courseId = reversedStudentsCourses[0].courseId
-      } else {
-        throw new RequestError(StatusCodes.NOT_FOUND, "Course not found")
-      }
+    if (!internshipCourse) {
+      throw new RequestError(StatusCodes.NOT_FOUND, "Undefined")
     }
-    return { courseId, isIntern }
+    courseId = internshipCourse.courseId
+  } else {
+    if (reversedStudentsCourses.length > 0) {
+      courseId = reversedStudentsCourses[0].courseId
+    } else {
+      throw new RequestError(StatusCodes.NOT_FOUND, "Course not found")
+    }
+  }
+  return { courseId, isIntern }
 }
 /**
  * Function that determines the current semester based on provided month
@@ -200,7 +199,6 @@ const getSemesterFromMonth = (): Semester => {
     return "AUTUMN"
   }
 }
-
 
 export const playbookService = {
   create,
