@@ -1,15 +1,17 @@
 import { faker } from "@faker-js/faker"
 import {
   Course,
-  OpenPositionsOnProject,
   Prisma,
   Privilege,
   Project,
+  User,
   ProjectMemberPosition,
   ProjectStatus,
   ProjectType,
   RolesOnProjectMembers,
-  User,
+  OpenPositionsOnProject,
+  ApplicationsOnProject,
+  ApplicationStatus,
 } from "@prisma/client"
 import bcrypt from "bcrypt"
 import { v4 as uuid } from "uuid"
@@ -20,6 +22,7 @@ export type CreateUserSeed = User
 export type CreateOpenPositionSeed = OpenPositionsOnProject
 export type CreateMemberPositionSeed = ProjectMemberPosition
 export type CreateProjectRolesSeed = RolesOnProjectMembers
+export type CreateProjectApplicationSeed = ApplicationsOnProject
 export type CreateProjectSeed = Project & {
   languages: string[]
   projectPhases: Prisma.ProjectPhaseCreateWithoutProjectInput[]
@@ -439,6 +442,39 @@ export const hardcodedProjectPositions: CreateMemberPositionSeed[] = [
     projectId: hardcodedProjects[3].id,
     joinedAt: new Date("2023-11-30"),
     leftAt: null,
+  },
+]
+
+export const hardcodedProjectApplications: CreateProjectApplicationSeed[] = [
+  {
+    id: "",
+    priority: 1,
+    status: ApplicationStatus.OPEN,
+    body: faker.lorem.sentences(2),
+    appliedAt: new Date("2023-11-20"),
+    applicantId: uuid(),
+    projectId: "",
+    roleId: "",
+  },
+  {
+    id: "",
+    priority: 2,
+    body: faker.lorem.sentences(2),
+    status: ApplicationStatus.ACCEPTED,
+    appliedAt: new Date("2023-10-29"),
+    applicantId: uuid(),
+    projectId: "",
+    roleId: "",
+  },
+  {
+    id: "",
+    priority: 3,
+    body: faker.lorem.sentences(2),
+    status: ApplicationStatus.REJECTED,
+    appliedAt: new Date("2023-12-01"),
+    applicantId: uuid(),
+    projectId: "",
+    roleId: "",
   },
 ]
 
