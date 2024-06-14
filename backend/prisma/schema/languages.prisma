@@ -3,6 +3,8 @@ model Language {
     name String @db.VarChar(50)
 
     languagesOnProject LanguagesOnProject[]
+
+    @@map("languages")
 }
 
 model LanguagesOnProject {
