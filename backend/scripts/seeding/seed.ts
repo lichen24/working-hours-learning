@@ -1,4 +1,3 @@
-import { randomInt } from "crypto"
 import { languageMap } from "../../src/db/languages"
 import client from "../../src/db/prisma"
 import {
@@ -16,6 +15,10 @@ import {
   hardcodedProjectApplications,
   hardcodedUserRoles,
   hardcodedUserSkills,
+  hardcodedPlayBookEntries,
+  hardcodedProjectSkills,
+  hardcodedProjectWeeks,
+  hardcodedProjectWorks,
 } from "./data"
 import { generateReservables } from "./varausapp-data"
 import { ApplicationStatus } from "@prisma/client"
@@ -268,30 +271,124 @@ async function main() {
   }
 
   for (const userSkill of hardcodedUserSkills) {
-    const user = randomItem(fakeUsers);
+    const user = randomItem(fakeUsers)
     try {
       const existingSkill = await client.skill.findUnique({
         where: { id: userSkill.skillId },
-      });
-  
+      })
+
       if (!existingSkill) {
-        console.error(`Skill with id ${userSkill.skillId} does not exist.`);
-        continue;
+        console.error(`Skill with id ${userSkill.skillId} does not exist.`)
+        continue
       }
-  
+
       await client.skillsOnUser.create({
         data: {
           userId: user.id,
           skillId: userSkill.skillId,
           wantToLearn: userSkill.wantToLearn,
         },
-      });
-      console.log(`Created user skill with skillId "${userSkill.skillId}" for user "${user.id}"`);
+      })
+      console.log(
+        `Created user skill with skillId "${userSkill.skillId}" for user "${user.id}"`
+      )
     } catch (err) {
-      console.error(`Failed to create user skill with skillId "${userSkill.skillId}" for user "${user.id}"`, err);
+      console.error(
+        `Failed to create user skill with skillId "${userSkill.skillId}" for user "${user.id}"`,
+        err
+      )
     }
   }
-  
+
+  for (const playbookEntry of [...hardcodedPlayBookEntries]) {
+    const user = randomItem(fakeUsers)
+    let length = 0
+    if (playbookEntry.internshipLength !== 0) {
+      length = randomItem([7, 14])
+    }
+
+    try {
+      await client.playBookEntry.create({
+        data: {
+          ...playbookEntry,
+          internshipLength: length,
+          studentId: user.id,
+        },
+      })
+      console.log(`Created playbook entry on "${playbookEntry.courseId}"`)
+    } catch (err) {
+      console.log(err)
+      console.log(
+        `Failed to create playbook entry on "${playbookEntry.courseId}}"`
+      )
+    }
+  }
+  for (const projectSkills of [...hardcodedProjectSkills]) {
+    try {
+      await client.skillOnProject.create({
+        data: projectSkills,
+      })
+      console.log(
+        `Created "${projectSkills.skillId}" on ${projectSkills.projectId}`
+      )
+    } catch (err) {
+      console.log(err)
+      console.log(
+        `Failed to create "${projectSkills.skillId}" on "${projectSkills.projectId}"`
+      )
+    }
+  }
+  for (let i = 0; i < 15; i++) {
+    const user = fakeUsers[i % 5]
+    const project = hardcodedProjects[i % 4]
+    const course = hardcodedCourse[i % 5]
+    const entryNumberId = "Entry" + i
+    const projectWeek = hardcodedProjectWeeks[0]
+    const randomAcceptStatus = randomItem([true, false])
+    const randomStatus = randomItem([true, false])
+    const randomWeekNr = randomItem([40, 50, 51, 43, 35, 2])
+
+    const projectWork = hardcodedProjectWorks[0]
+    const workId = "Work" + i
+    const randomRole = randomItem(hardcodedRoles)
+
+    try {
+      await client.projectWeek.create({
+        data: {
+          ...projectWeek,
+          weekId: entryNumberId,
+          userId: user.id,
+          projectId: project.id,
+          courseId: course.id,
+          accepted: randomAcceptStatus,
+          sent: randomStatus,
+          week: randomWeekNr,
+        },
+      })
+      console.log(`Created project week "${entryNumberId}"`)
+    } catch (err) {
+      console.log(err)
+      console.log(`Failed to create project week "${entryNumberId}"`)
+    }
+    try {
+      await client.projectWork.create({
+        data: {
+          ...projectWork,
+          id: workId,
+          projectId: project.id,
+          userId: user.id,
+          courseId: course.id,
+          weekId: entryNumberId,
+          remoteWork: randomStatus,
+          roleId: randomRole.id,
+        },
+      })
+      console.log(`Created project work on "${entryNumberId}`)
+    } catch (err) {
+      console.log(err)
+      console.log(`Failed to create project work on "${entryNumberId}"`)
+    }
+  }
 }
 
 main()
