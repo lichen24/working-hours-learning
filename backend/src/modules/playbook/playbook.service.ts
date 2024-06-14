@@ -33,7 +33,6 @@ const create = async (data: Prisma.PlayBookEntryUncheckedCreateInput) => {
   }
 
   if(data.internshipLength != 7 && data.internshipLength != 14) {
-    console.log(data.internshipLength, "KATSO TÄHÄN KATSO TÄHÄN")
     throw new RequestError(StatusCodes.BAD_REQUEST, "Internship's length must be 7 or 14 weeks.")
   }
 
