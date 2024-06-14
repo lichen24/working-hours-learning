@@ -44,15 +44,16 @@ enum Semester {
 }
 
 model PlayBookEntry {
-  id        String   @id @default(uuid())
-  semester  Semester
-  isIntern  Boolean
-  accepted  Boolean  @default(false)
-  course    Course   @relation(fields: [courseId], references: [id])
-  courseId  String
-  student   User     @relation(fields: [studentId], references: [id])
-  studentId String
-  createdAt DateTime @default(now())
+  id               String   @id @default(uuid())
+  semester         Semester
+  isIntern         Boolean
+  accepted         Boolean  @default(false)
+  course           Course   @relation(fields: [courseId], references: [id])
+  courseId         String
+  student          User     @relation(fields: [studentId], references: [id])
+  studentId        String
+  internshipLength Int
+  createdAt        DateTime @default(now())
 
   @@map("playbook_entries")
 }

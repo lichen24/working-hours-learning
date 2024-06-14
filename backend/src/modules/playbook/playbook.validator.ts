@@ -2,10 +2,12 @@ import { z } from "zod"
 
 //This is a boolean for checking if the playbook is accepted (filled completely)
 const accepted = z.boolean()
+const internshipLength = z.number()
 
 const createPlaybook = z.object({
   body: z.object({
     accepted,
+    internshipLength,
   }),
 })
 
@@ -27,9 +29,16 @@ const getPlaybookByCourseId = z.object({
   }),
 })
 
+const deletePlaybookById = z.object({
+  params: z.object({
+    id: z.string(),
+  }),
+})
+
 export const playbookValidator = {
   createPlaybook,
   getPlaybookById,
   getPlaybookByCourseId,
   getPlaybookByStudentId,
+  deletePlaybookById,
 }

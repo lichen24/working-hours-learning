@@ -1,4 +1,3 @@
-import { randomInt } from "crypto"
 import { languageMap } from "../../src/db/languages"
 import client from "../../src/db/prisma"
 import {
@@ -16,7 +15,6 @@ import {
   hardcodedProjectApplications,
   hardcodedUserRoles,
   hardcodedUserSkills,
-  hardcodedSelfAssessments,
 } from "./data"
 import { generateReservables } from "./varausapp-data"
 import { ApplicationStatus } from "@prisma/client"
@@ -269,64 +267,32 @@ async function main() {
   }
 
   for (const userSkill of hardcodedUserSkills) {
-    const user = randomItem(fakeUsers);
+    const user = randomItem(fakeUsers)
     try {
       const existingSkill = await client.skill.findUnique({
         where: { id: userSkill.skillId },
-      });
-  
+      })
+
       if (!existingSkill) {
-        console.error(`Skill with id ${userSkill.skillId} does not exist.`);
-        continue;
+        console.error(`Skill with id ${userSkill.skillId} does not exist.`)
+        continue
       }
-  
+
       await client.skillsOnUser.create({
         data: {
           userId: user.id,
           skillId: userSkill.skillId,
           wantToLearn: userSkill.wantToLearn,
         },
-      });
-      console.log(`Created user skill with skillId "${userSkill.skillId}" for user "${user.id}"`);
+      })
+      console.log(
+        `Created user skill with skillId "${userSkill.skillId}" for user "${user.id}"`
+      )
     } catch (err) {
       console.error(`Failed to create user skill with skillId "${userSkill.skillId}" for user "${user.id}"`, err);
     }
   }
-
-  // Store created users
-  const createdUsers = new Map<string, any>();
-  const selfAssessmentsWithValidUserIds = hardcodedSelfAssessments.map(assessment => {
-    const randomUser = randomItem(fakeUsers);
-    return { ...assessment, userId: randomUser.id };
-  });
-
-  try {
-    for (const assessment of selfAssessmentsWithValidUserIds) {
-      const { userId, courseId, projectId, ...assessmentData } = assessment;      
-      const user = await client.user.findUnique({ where: { id: userId } });
-      const course = await client.course.findUnique({ where: { id: courseId } });
-      const project = await client.project.findUnique({ where: { id: projectId } });
-
-      if (!user || !course || !project) {
-        console.error(`One or more entities not found for assessment ${assessment.id}`);
-        console.log(`User found: ${!!user}, Course found: ${!!course}, Project found: ${!!project}`);
-        continue;
-      }
-
-      const createdAssessment = await client.selfAssessment.create({
-        data: {
-          userId: user.id,
-          courseId: course.id,
-          projectId: project.id,
-          ...assessmentData,
-        },
-      });
-
-      console.log(`Created self assessment with id "${createdAssessment.id}"`);
-    }
-  } catch (error) {
-    console.error('Error seeding self assessments:', error);
-  } 
+  
 }
 
 main()

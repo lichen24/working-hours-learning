@@ -12,6 +12,11 @@ import {
   OpenPositionsOnProject,
   ApplicationsOnProject,
   ApplicationStatus,
+  PlayBookEntry,
+  ProjectWork,
+  ProjectWeek,
+  Semester,
+  SkillOnProject,
 } from "@prisma/client"
 import bcrypt from "bcrypt"
 import { v4 as uuid } from "uuid"
@@ -23,6 +28,8 @@ export type CreateOpenPositionSeed = OpenPositionsOnProject
 export type CreateMemberPositionSeed = ProjectMemberPosition
 export type CreateProjectRolesSeed = RolesOnProjectMembers
 export type CreateProjectApplicationSeed = ApplicationsOnProject
+export type CreateProjectWorkSeed = ProjectWork
+export type CreateProjectWeekSeed = ProjectWeek
 export type CreateProjectSeed = Project & {
   languages: string[]
   projectPhases: Prisma.ProjectPhaseCreateWithoutProjectInput[]
@@ -478,6 +485,135 @@ export const hardcodedProjectApplications: CreateProjectApplicationSeed[] = [
   },
 ]
 
+export const hardcodedPlayBookEntries = [
+  {
+    id: uuid(),
+    semester: Semester.AUTUMN,
+    isIntern: true,
+    accepted: false,
+    internshipLength: 7,
+    courseId: hardcodedCourse[0].id,
+    studentId: uuid(),
+    createdAt: new Date("2023-12-01"),
+  },
+  {
+    id: uuid(),
+    semester: Semester.SPRING,
+    isIntern: false,
+    accepted: false,
+    internshipLength: 0,
+    courseId: hardcodedCourse[1].id,
+    studentId: uuid(),
+    createdAt: new Date("2024-02-20"),
+  },
+  {
+    id: uuid(),
+    semester: Semester.SUMMER,
+    isIntern: true,
+    accepted: false,
+    internshipLength: 14,
+    courseId: hardcodedCourse[2].id,
+    studentId: uuid(),
+    createdAt: new Date("2024-01-10"),
+  },
+  {
+    id: uuid(),
+    semester: Semester.AUTUMN,
+    isIntern: false,
+    accepted: true,
+    internshipLength: 0,
+    courseId: hardcodedCourse[0].id,
+    studentId: uuid(),
+    createdAt: new Date("2023-12-01"),
+  },
+  {
+    id: uuid(),
+    semester: Semester.SPRING,
+    isIntern: true,
+    accepted: true,
+    internshipLength: 7,
+    courseId: hardcodedCourse[1].id,
+    studentId: uuid(),
+    createdAt: new Date("2024-02-20"),
+  },
+  {
+    id: uuid(),
+    semester: Semester.SUMMER,
+    isIntern: false,
+    accepted: true,
+    internshipLength: 0,
+    courseId: hardcodedCourse[2].id,
+    studentId: uuid(),
+    createdAt: new Date("2024-01-10"),
+  },
+]
+
+export const hardcodedProjectSkills = [
+  {
+    projectId: hardcodedProjects[0].id,
+    skillId: hardcodedSkills[0].id,
+  },
+  {
+    projectId: hardcodedProjects[0].id,
+    skillId: hardcodedSkills[1].id,
+  },
+  {
+    projectId: hardcodedProjects[1].id,
+    skillId: hardcodedSkills[3].id,
+  },
+  {
+    projectId: hardcodedProjects[1].id,
+    skillId: hardcodedSkills[4].id,
+  },
+  {
+    projectId: hardcodedProjects[2].id,
+    skillId: hardcodedSkills[2].id,
+  },
+  {
+    projectId: hardcodedProjects[2].id,
+    skillId: hardcodedSkills[5].id,
+  },
+  {
+    projectId: hardcodedProjects[3].id,
+    skillId: hardcodedSkills[4].id,
+  },
+  {
+    projectId: hardcodedProjects[3].id,
+    skillId: hardcodedSkills[6].id,
+  },
+]
+
+export const hardcodedProjectWeeks: CreateProjectWeekSeed[] = [
+  {
+    weekId: uuid(),
+    userId: uuid(),
+    projectId: hardcodedProjects[0].id,
+    courseId: hardcodedCourse[0].id,
+    week: 50,
+    createdAt: new Date("2024-01-20"),
+    updatedAt: new Date("2024-01-21"),
+    adminsComment: "",
+    accepted: false,
+    sent: false,
+  },
+]
+
+export const hardcodedProjectWorks: CreateProjectWorkSeed[] = [
+  {
+    id: uuid(),
+    projectId: hardcodedProjects[0].id,
+    weekId: "",
+    courseId: hardcodedCourse[0].id,
+    userId: uuid(),
+    remoteWork: false,
+    roleId: hardcodedRoles[0].id,
+    workDescription: "I have worked",
+    startTime: new Date("2024-01-20 08:00:00"),
+    endTime: new Date("2024-01-20 16:00:00"),
+    adminsComment: "",
+  },
+]
+
 export const hardcodedMemberRoles: CreateProjectRolesSeed[] = []
 hardcodedProjectPositions.forEach((_, index) => {
   hardcodedMemberRoles.push({
@@ -491,14 +627,14 @@ export const hardcodedUserRoles = [
   { userId: uuid(), roleId: hardcodedRoles[1].id, isInterested: false },
   { userId: uuid(), roleId: hardcodedRoles[2].id, isInterested: true },
   { userId: uuid(), roleId: hardcodedRoles[3].id, isInterested: false },
-];
+]
 
 export const hardcodedUserSkills = [
   { userId: uuid(), skillId: hardcodedSkills[0].id, wantToLearn: true },
   { userId: uuid(), skillId: hardcodedSkills[1].id, wantToLearn: false },
   { userId: uuid(), skillId: hardcodedSkills[2].id, wantToLearn: true },
   { userId: uuid(), skillId: hardcodedSkills[3].id, wantToLearn: false },
-];
+]
 
 export const hardcodedSelfAssessments = [
   {
