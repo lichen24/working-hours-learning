@@ -32,6 +32,11 @@ const create = async (data: Prisma.PlayBookEntryUncheckedCreateInput) => {
     )
   }
 
+  if(data.internshipLength != 7 && data.internshipLength != 14) {
+    console.log(data.internshipLength, "KATSO TÄHÄN KATSO TÄHÄN")
+    throw new RequestError(StatusCodes.BAD_REQUEST, "Internship's length must be 7 or 14 weeks.")
+  }
+
   return await client.playBookEntry.create({
     data,
   })
@@ -182,6 +187,7 @@ const getCourseInfoForStudent = async (req: Request, res: Response) => {
   }
   return { courseId, isIntern }
 }
+
 /**
  * Function that determines the current semester based on provided month
  *

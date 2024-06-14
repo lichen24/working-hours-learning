@@ -324,6 +324,7 @@ CREATE TABLE `playbook_entries` (
     `accepted` BOOLEAN NOT NULL DEFAULT false,
     `courseId` VARCHAR(191) NOT NULL,
     `studentId` VARCHAR(191) NOT NULL,
+    `internshipLength` INTEGER NOT NULL,
     `createdAt` DATETIME(3) NOT NULL DEFAULT CURRENT_TIMESTAMP(3),
 
     PRIMARY KEY (`id`)
