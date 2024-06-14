@@ -52,7 +52,7 @@ model PlayBookEntry {
   courseId         String
   student          User     @relation(fields: [studentId], references: [id])
   studentId        String
-  internshipLength Int
+  internshipLength Int?
   createdAt        DateTime @default(now())
 
   @@map("playbook_entries")

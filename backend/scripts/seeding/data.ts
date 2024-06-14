@@ -636,6 +636,53 @@ export const hardcodedUserSkills = [
   { userId: uuid(), skillId: hardcodedSkills[3].id, wantToLearn: false },
 ]
 
+export const hardcodedSelfAssessments = [
+  {
+    id: uuid(),
+    userId: hardcodedUserRoles[0].userId,
+    courseId: hardcodedCourse[0].id,
+    projectId: hardcodedProjects[0].id,
+    aboutText: "I am a motivated and detail-oriented team player.",
+    mainTaskText: "My main tasks included research and data analysis.",
+    outcomeText: "The outcome was a comprehensive report that contributed to the project's success.",
+    goalsText: "My goals were to enhance my research skills and contribute meaningfully to the project.",
+    goalOneGrade: 4,
+    elaborateOneText: "I conducted thorough research and analysis, providing valuable insights.",
+    goalTwoGrade: 3,
+    elaborateTwoText: "I could improve my time management to allocate more time for critical tasks.",
+    goalThreeGrade: 5,
+    elaborateThreeText: "I successfully collaborated with team members to achieve project milestones.",
+    activityGrade: 4,
+    timeGrade: 3,
+    presenceGrade: 5,
+    overallGrade: 4,
+    overallText: "Overall, I am pleased with my contributions, but there is room for improvement in time management.",
+    freeWord: "I am eager to continue learning and contributing to future projects."
+  },
+  {
+    id: uuid(),
+    userId: hardcodedUserRoles[1].userId,
+    courseId: hardcodedCourse[1].id,
+    projectId: hardcodedProjects[1].id,
+    aboutText: "I am a proactive team player with strong communication skills.",
+    mainTaskText: "I led the development of the project's frontend components.",
+    outcomeText: "We successfully delivered a user-friendly interface that met all requirements.",
+    goalsText: "My goal was to enhance my leadership skills and deliver a high-quality frontend solution.",
+    goalOneGrade: 5,
+    elaborateOneText: "I effectively coordinated with backend developers and designers to ensure seamless integration.",
+    goalTwoGrade: 4,
+    elaborateTwoText: "Improving my time management could have allowed me to implement additional features.",
+    goalThreeGrade: 5,
+    elaborateThreeText: "I received positive feedback from team members for my collaborative approach.",
+    activityGrade: 5,
+    timeGrade: 4,
+    presenceGrade: 5,
+    overallGrade: 5,
+    overallText: "I am proud of my achievements and look forward to leading more projects in the future.",
+    freeWord: "It was a rewarding experience, and I am eager to contribute to upcoming challenges."
+  }
+];
+
 export function generateFakeStudents(amount: number): CreateUserSeed[] {
   return Array.from({ length: amount }).map(() => {
     const randomFirstName = faker.person.firstName()
