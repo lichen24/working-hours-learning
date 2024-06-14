@@ -1,71 +1,44 @@
 import { StatusCodes } from "http-status-codes"
 import client from "../../db/prisma"
 import { RequestError } from "../../utils/errors"
-import { playbookValidator } from "./playbook.validator"
-import { z } from "zod"
 import { Request, Response } from "express"
 import { Prisma, Semester } from "@prisma/client"
 
+
 /**
- * Function to create new playbook entries
- *
- * @param input - Is playbook filled
- * @param studentId - Student's ID
- * @param courseId - Course's ID
- * @param isIntern - Is the student an intern
- * @returns created playbook entry object
+ * Function to create a new playbook entry
  * 
- * Need to figure out a better way to do the data
+ * @param data - id, semester, isIntern, accepted, courseId, studentId and createdAt
+ * @returns created playbook entry object
  */
-const create = async (
-  input: z.infer<typeof playbookValidator.createPlaybook>["body"],
-  studentId: string,
-  courseId: string,
-  isIntern: boolean
-) => {
-  if (!courseId) {
-    throw new RequestError(
-      StatusCodes.NOT_FOUND,
-      "This student isn't on any courses!"
-    )
-  }
-  const currentMonth = new Date().getMonth() + 1
+const create = async (data: Prisma.PlayBookEntryUncheckedCreateInput) => {
 
-  const semester = getSemesterFromMonth(currentMonth)
+    const existingPlaybook = await client.playBookEntry.findMany({
+      where: {
+        studentId: data.studentId,
+        semester: data.semester,
+      },
+    })
 
-  const existingPlaybook = await client.playBookEntry.findMany({
-    where: {
-      studentId: studentId,
-      semester: semester,
-    },
-  })
+    if (existingPlaybook.length > 0) {
+      throw new RequestError(
+        StatusCodes.CONFLICT,
+        "This student has already returned playbook in this semester!"
+      )
+    }
 
-  if (existingPlaybook.length > 0) {
-    throw new RequestError(
-      StatusCodes.CONFLICT,
-      "This student has already returned playbook in this semester!"
-    )
-  }
+    if (!data.accepted) {
+      throw new RequestError(
+        StatusCodes.BAD_REQUEST,
+        "Playbook hasn't been filled!(Accepted)"
+      )
+    }
 
-  const playbookData = {
-    ...input,
-    studentId: studentId,
-    semester,
-    isIntern: isIntern,
-    courseId: courseId,
-  }
-
-  if (!playbookData.accepted) {
-    throw new RequestError(
-      StatusCodes.BAD_REQUEST,
-      "Playbook hasn't been filled!(Accepted)"
-    )
-  }
-
-  return await client.playBookEntry.create({
-    data: playbookData,
-  })
+    return await client.playBookEntry.create({
+      data
+    })
 }
+
 
 /**
  * Function for getting all playbooks
@@ -181,23 +154,55 @@ const getStudentsCourses = async (studentId: string) => {
   return courses
 }
 
+const getCourseInfoForStudent = async (req: Request, res: Response) => {
+    const userId = await playbookService.fetchUserId(req, res)
+
+    const studentsCourses = await playbookService.getStudentsCourses(userId)
+    const reversedStudentsCourses = studentsCourses.slice().reverse()
+
+    const isIntern = reversedStudentsCourses.some(
+      (course) => course.course.isInternship
+    )
+
+    let courseId
+    if (isIntern) {
+      const internshipCourse = reversedStudentsCourses.find(
+        (course) => course.course.isInternship
+      )
+
+      if (!internshipCourse) {
+        throw new RequestError(StatusCodes.NOT_FOUND, "Undefined")
+      }
+      courseId = internshipCourse.courseId
+    } else {
+      if (reversedStudentsCourses.length > 0) {
+        courseId = reversedStudentsCourses[0].courseId
+      } else {
+        throw new RequestError(StatusCodes.NOT_FOUND, "Course not found")
+      }
+    }
+    return { courseId, isIntern }
+}
 /**
  * Function that determines the current semester based on provided month
  *
- * @param month - The numeric value of current month (January = 1, February = 2 etc.)
  * @returns - The current semester: SPRING for january to April, SUMMER for May to August and AUTUMN for September to December
  */
-const getSemesterFromMonth = (month: number): Semester => {
-  if (month >= 1 && month <= 4) {
+
+const getSemesterFromMonth = (): Semester => {
+  const currentMonth = new Date().getMonth() + 1
+
+  if (currentMonth >= 1 && currentMonth <= 4) {
     return "SPRING"
-  } else if (month >= 5 && month <= 8) {
+  } else if (currentMonth >= 5 && currentMonth <= 8) {
     return "SUMMER"
   } else {
     return "AUTUMN"
   }
 }
 
-const playbookService = {
+
+export const playbookService = {
   create,
   getAll,
   getById,
@@ -206,6 +211,6 @@ const playbookService = {
   getStudentsCourses,
   getByStudentId,
   getByCourseId,
+  getSemesterFromMonth,
+  getCourseInfoForStudent,
 }
-
-export default playbookService

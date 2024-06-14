@@ -1,10 +1,9 @@
 import { Request, Response } from "express"
 import { z } from "zod"
-import playbookService from "./playbook.service"
+import { playbookService } from "./playbook.service"
 import { playbookValidator } from "./playbook.validator"
 import { StatusCodes } from "http-status-codes"
 import { RequestError } from "../../utils/errors"
-import { ReservableType } from "@prisma/client"
 
 /**
  * Function that creates a new playbook entry for student
@@ -17,41 +16,20 @@ const createNewPlaybookEntry = async (req: Request, res: Response) => {
   const body = req.body as z.infer<
     typeof playbookValidator.createPlaybook
   >["body"]
+
   const userId = await playbookService.fetchUserId(req, res)
-
-  const studentsCourses = await playbookService.getStudentsCourses(userId)
-  const reversedStudentsCourses = studentsCourses.slice().reverse()
-
-  const isIntern = reversedStudentsCourses.some(
-    (course) => course.course.isInternship
-  )
-
-  let courseId
-  if (isIntern) {
-    const internshipCourse = reversedStudentsCourses.find(
-      (course) => course.course.isInternship
-    )
-
-    if (!internshipCourse) {
-      throw new RequestError(StatusCodes.NOT_FOUND, "Undefined")
-    }
-    courseId = internshipCourse.courseId
-  } else {
-    if (reversedStudentsCourses.length > 0) {
-      courseId = reversedStudentsCourses[0].courseId
-    } else {
-      throw new RequestError(StatusCodes.NOT_FOUND, "Course not found")
-    }
-  }
+  const courseData = await playbookService.getCourseInfoForStudent(req, res)
+  const semester = playbookService.getSemesterFromMonth()
 
   const dataWithCourseId = {
     ...body,
-    courseId: courseId,
-    isIntern: isIntern,
+    courseId: courseData.courseId,
+    isIntern: courseData.isIntern,
     studentId: userId,
+    semester: semester
   }
 
-  await playbookService.create(dataWithCourseId, userId, courseId, isIntern)
+  await playbookService.create(dataWithCourseId)
   res.sendStatus(StatusCodes.CREATED)
 }
 
