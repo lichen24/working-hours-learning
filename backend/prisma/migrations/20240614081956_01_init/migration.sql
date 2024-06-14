@@ -96,7 +96,22 @@ CREATE TABLE `course_students` (
 ) DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
 
 -- CreateTable
-CREATE TABLE `Language` (
+CREATE TABLE `events` (
+    `id` VARCHAR(191) NOT NULL,
+    `title` VARCHAR(191) NOT NULL,
+    `description` VARCHAR(191) NOT NULL,
+    `type` ENUM('BREAD_AND_GAMES', 'TECH_CLUB', 'GUEST_LECTURE') NOT NULL,
+    `location` VARCHAR(191) NOT NULL,
+    `startDate` DATETIME(3) NOT NULL,
+    `endDate` DATETIME(3) NULL,
+    `createdAt` DATETIME(3) NOT NULL DEFAULT CURRENT_TIMESTAMP(3),
+    `updatedAt` DATETIME(3) NOT NULL,
+
+    PRIMARY KEY (`id`)
+) DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+
+-- CreateTable
+CREATE TABLE `languages` (
     `lang` VARCHAR(2) NOT NULL,
     `name` VARCHAR(50) NOT NULL,
 
@@ -375,7 +390,7 @@ ALTER TABLE `course_students` ADD CONSTRAINT `course_students_courseId_fkey` FOR
 ALTER TABLE `course_students` ADD CONSTRAINT `course_students_studentId_fkey` FOREIGN KEY (`studentId`) REFERENCES `users`(`id`) ON DELETE RESTRICT ON UPDATE CASCADE;
 
 -- AddForeignKey
-ALTER TABLE `LanguagesOnProject` ADD CONSTRAINT `LanguagesOnProject_lang_fkey` FOREIGN KEY (`lang`) REFERENCES `Language`(`lang`) ON DELETE RESTRICT ON UPDATE CASCADE;
+ALTER TABLE `LanguagesOnProject` ADD CONSTRAINT `LanguagesOnProject_lang_fkey` FOREIGN KEY (`lang`) REFERENCES `languages`(`lang`) ON DELETE RESTRICT ON UPDATE CASCADE;
 
 -- AddForeignKey
 ALTER TABLE `LanguagesOnProject` ADD CONSTRAINT `LanguagesOnProject_projectId_fkey` FOREIGN KEY (`projectId`) REFERENCES `projects`(`id`) ON DELETE RESTRICT ON UPDATE CASCADE;
