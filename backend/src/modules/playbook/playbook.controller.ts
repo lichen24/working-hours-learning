@@ -3,7 +3,6 @@ import { z } from "zod"
 import { playbookService } from "./playbook.service"
 import { playbookValidator } from "./playbook.validator"
 import { StatusCodes } from "http-status-codes"
-import { RequestError } from "../../utils/errors"
 
 /**
  * Function that creates a new playbook entry for student
