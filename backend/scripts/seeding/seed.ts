@@ -20,6 +20,7 @@ import {
   hardcodedProjectWeeks,
   hardcodedProjectWorks,
   hardcodedSelfAssessments,
+  hardcodedPeerAssessments,
 } from "./data"
 import { generateReservables } from "./varausapp-data"
 import { ApplicationStatus } from "@prisma/client"
@@ -430,7 +431,45 @@ async function main() {
   } catch (error) {
     console.error("Error seeding self assessments:", error)
   }
+
+  const peerAssessmentsWithValidUserIds = hardcodedPeerAssessments.map(assessment => {
+    const assessorId = randomItem(fakeUsers).id;
+    const assessedId = randomItem(fakeUsers).id;
+    const courseId = "intern";
+    const projectId = "ProjectOne";
+    return { ...assessment, assessorId, assessedId, courseId, projectId, negativeText: '' };
+  });
+  
+  try {
+    for (const assessment of peerAssessmentsWithValidUserIds) {
+      const { assessorId, assessedId, courseId, projectId, ...assessmentData } = assessment;  
+      const createdPeerAssessment = await client.peerAssessment.create({
+        data: {
+          assesserId: assessorId,
+          assessedId: assessedId,
+          courseId: courseId,
+          projectId: projectId,
+          activeGrade: 0,
+          attendanceGrade: 0,
+          performanceGrade: 0,
+          technicalGrade: 0,
+          softSkillsGrade: 0,
+          describeGrade: 0,
+          positiveText: assessment.positiveText,
+          negativeText: assessment.negativeText,
+          workAgainGrade: 0,
+          freeWord: assessment.freeWord,
+        },
+      });
+  
+      console.log(`Created peer assessment with id "${createdPeerAssessment.id}"`);
+    }
+  } catch (error) {
+    console.error('Error seeding peer assessments:', error);
+  }
+  
 }
+
 
 main()
   .catch((e) => {

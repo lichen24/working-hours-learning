@@ -683,6 +683,56 @@ export const hardcodedSelfAssessments = [
   }
 ];
 
+export const hardcodedPeerAssessments = [
+  {
+    id: uuid(),
+    assessorId: hardcodedUserRoles[0].userId,
+    assessedId: hardcodedUserRoles[1].userId,
+    courseId: hardcodedCourse[0].id,
+    projectId: hardcodedProjects[0].id,
+    positiveText: "This peer is highly motivated and contributes effectively to the team.",
+    mainTaskText: "Their main tasks included coding and code reviews.",
+    outcomeText: "Their work led to an overall increase in code quality.",
+    goalsText: "To further develop their skills in project management.",
+    goalOneGrade: 4,
+    elaborateOneText: "Demonstrated good understanding of project requirements.",
+    goalTwoGrade: 3,
+    elaborateTwoText: "Needs to improve time management skills.",
+    goalThreeGrade: 5,
+    elaborateThreeText: "Collaborates very well with other team members.",
+    activityGrade: 4,
+    timeGrade: 3,
+    presenceGrade: 5,
+    overallGrade: 4,
+    overallText: "Overall, they are a valuable team member.",
+    freeWord: "Looking forward to working with them again."
+  },
+  {
+    id: uuid(),
+    assessorId: hardcodedUserRoles[1].userId,
+    assessedId: hardcodedUserRoles[2].userId,
+    courseId: hardcodedCourse[1].id,
+    projectId: hardcodedProjects[1].id,
+    positiveText: "This peer shows great leadership potential.",
+    mainTaskText: "Their main tasks included leading meetings and managing timelines.",
+    outcomeText: "Their leadership ensured the project stayed on schedule.",
+    goalsText: "To develop deeper technical skills.",
+    goalOneGrade: 5,
+    elaborateOneText: "Managed the team effectively.",
+    goalTwoGrade: 4,
+    elaborateTwoText: "Could benefit from deeper technical knowledge.",
+    goalThreeGrade: 5,
+    elaborateThreeText: "Received positive feedback from all team members.",
+    activityGrade: 5,
+    timeGrade: 4,
+    presenceGrade: 5,
+    overallGrade: 5,
+    overallText: "They are an excellent leader and team member.",
+    freeWord: "A pleasure to work with."
+  }
+];
+
+
 export function generateFakeStudents(amount: number): CreateUserSeed[] {
   return Array.from({ length: amount }).map(() => {
     const randomFirstName = faker.person.firstName()
