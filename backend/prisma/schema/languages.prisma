@@ -3,6 +3,8 @@ model Language {
     name String @db.VarChar(50)
 
     languagesOnProject LanguagesOnProject[]
+
+    @@map("languages")
 }
 
 model LanguagesOnProject {
@@ -13,4 +15,5 @@ model LanguagesOnProject {
     project  Project  @relation(fields: [projectId], references: [id])
 
     @@id([lang, projectId])
+    @@map("languages_on_projects")
 }
