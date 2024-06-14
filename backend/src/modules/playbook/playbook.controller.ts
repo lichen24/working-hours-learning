@@ -87,7 +87,9 @@ const listPlayBooksByCourseId = async (req: Request, res: Response) => {
  * @param req - Contains playbook's ID in URL params
  */
 const deletePlaybookById = async (req: Request, res: Response) => {
-  const { id } = req.params
+  const { id } = req.params as z.infer<
+    typeof playbookValidator.deletePlaybookById
+  >["params"]
   await playbookService.deleteById(id)
   res.sendStatus(StatusCodes.OK)
 }
