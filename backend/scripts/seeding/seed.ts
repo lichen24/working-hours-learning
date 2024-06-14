@@ -12,6 +12,7 @@ import {
   hardcodedSampleUsers,
   hardcodedSkills,
   hardcodedStudyTracks,
+  hardcodedUserRoles,
 } from "./data"
 import { generateReservables } from "./varausapp-data"
 
@@ -201,6 +202,23 @@ async function main() {
       console.error(`Failed to create role on project`)
     }
   }
+
+  for (const userRole of [...hardcodedUserRoles]) {
+    const user = randomItem(fakeUsers)
+    try {
+      await client.rolesOnUser.create({
+        data: {
+          userId: user.id,
+          roleId: userRole.roleId,
+          isInterested: userRole.isInterested,
+        },
+      })
+      console.log(`Created user role with name "${userRole.userId}"`)
+    } catch (err) {
+      console.error(`Failed to create user role with name "${userRole.userId}"`)
+    }
+  }
+
 }
 
 main()

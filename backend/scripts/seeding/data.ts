@@ -450,6 +450,13 @@ hardcodedProjectPositions.forEach((_, index) => {
   })
 })
 
+export const hardcodedUserRoles = [
+  { userId: uuid(), roleId: hardcodedRoles[0].id, isInterested: true },
+  { userId: uuid(), roleId: hardcodedRoles[1].id, isInterested: false },
+  { userId: uuid(), roleId: hardcodedRoles[2].id, isInterested: true },
+  { userId: uuid(), roleId: hardcodedRoles[3].id, isInterested: false },
+];
+
 export function generateFakeStudents(amount: number): CreateUserSeed[] {
   return Array.from({ length: amount }).map(() => {
     const randomFirstName = faker.person.firstName()
