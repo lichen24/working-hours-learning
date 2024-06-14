@@ -31,9 +31,13 @@ const create = async (data: Prisma.PlayBookEntryUncheckedCreateInput) => {
       "Playbook hasn't been filled!(Accepted)"
     )
   }
-
-  if(data.internshipLength != 7 && data.internshipLength != 14) {
-    throw new RequestError(StatusCodes.BAD_REQUEST, "Internship's length must be 7 or 14 weeks.")
+  if (data.isIntern) {
+    if (data.internshipLength != 7 && data.internshipLength != 14) {
+      throw new RequestError(
+        StatusCodes.BAD_REQUEST,
+        "Internship's length must be 7 or 14 weeks."
+      )
+    }
   }
 
   return await client.playBookEntry.create({
