@@ -14,7 +14,8 @@
 
 - 400 Bad Request
 - 404 Not Found
-- 201 Created
+- 200 Ok
+- 500 Internal Server Error
 
 **Example:**
 
@@ -47,6 +48,7 @@ Description: Week deleted by week number.
 - 400 Bad Request
 - 404 Not Found
 - 200 OK
+- 500 Internal Server Error
 
 **Body:**
 
@@ -67,8 +69,9 @@ Description: Week deleted by week number.
 **Responses:**
 
 - 400 Bad Request
-- 404 Not Found
-- 200 OK
+- 409 Conflict
+- 201 Created
+- 500 Internal Server Error
 
 **Body:**
 
@@ -92,6 +95,7 @@ Description: Week deleted by week number.
 - 400 Bad Request
 - 404 Not Found
 - 200 OK
+- 500 Internal Server Error
 
 **Body:**
 
@@ -117,6 +121,7 @@ Description: Week deleted by week number.
 - 400 Bad Request
 - 404 Not Found
 - 200 OK
+- 500 Internal Server Error
 
 **Body:**
 
