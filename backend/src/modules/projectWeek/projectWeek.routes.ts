@@ -6,6 +6,7 @@ import { projectWeekController } from "./projectWeek.controller"
 import { projectWeekValidator } from "./projectWeek.validator"
 
 export const projectWeekRouter = express.Router()
+
 //Get project week
 projectWeekRouter.get(
   "/",
@@ -13,6 +14,7 @@ projectWeekRouter.get(
   validator(projectWeekValidator.getWeekUser),
   projectWeekController.getUserWeeks
 )
+
 //Delete project week
 projectWeekRouter.delete(
   "/:weekId",
@@ -20,6 +22,7 @@ projectWeekRouter.delete(
   validator(projectWeekValidator.deleteProjectWeek),
   projectWeekController.deleteWeek
 )
+
 //Create project week
 projectWeekRouter.post(
   "/",
@@ -27,6 +30,7 @@ projectWeekRouter.post(
   validator(projectWeekValidator.createProjectWeek),
   projectWeekController.createNewProjectWeek
 )
+
 //Must be admin -> Verifies project week
 projectWeekRouter.put(
   "/",
@@ -35,6 +39,7 @@ projectWeekRouter.put(
   validator(projectWeekValidator.updateProjectWeek),
   projectWeekController.updateExistingProjectWeek
 )
+
 //Sends week for admin review
 projectWeekRouter.put(
   "/sent/",

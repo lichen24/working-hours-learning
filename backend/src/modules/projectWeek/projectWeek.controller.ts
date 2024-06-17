@@ -86,7 +86,7 @@ const getUserWeeks = async (req: Request, res: Response) => {
 
 /**
  * Function to delete project week
- * 
+ *
  * responds with OK (200)
  */
 const deleteWeek = async (req: Request, res: Response) => {
