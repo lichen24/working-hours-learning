@@ -1,0 +1,218 @@
+# Seeding
+
+## General
+
+### The seed should be refactored if there is some extra time
+
+The seed fills the database with random hardcoded data. You can find the related files [here](../scripts/seeding/). This only exists purely for debugging. It should be removed before deployment.
+
+- The [data file](../scripts/seeding/data.ts) contains hardcoded data that is used to fill the database. 
+- The [seed file](../scripts/seeding/seed.ts) does the work of sending the data to the database.
+
+Commands for seeding are `npm run seed:up` and `npm run seed:down`.
+
+- `Seed:up` runs the script and fills the database
+- `Seed:down` does the reverse, it empties the database
+
+## Data file
+
+This needs to be created before moving on to the seed file. The data in this file is needed before you use it in the seed file.  
+Some exceptions exist.
+
+### Data imports
+
+- We use the `faker` library to fill some parts of tables with random data, such as `faker.lorem` and `faker.person`.
+
+- `Lorem` is the classic Lorem Ipsum, we use it to fill longer text fields. It takes parameters like `paragraph`, `sentence` and `word`.
+
+- Some data will need to have types imported from the database. This is done by adding the table name to the list of `"@prisma/client"`. TypeScript will let you know when it's needed by causing a certain error. To fix this error, create `export type Create_blank_Seed` at the top of the file. Change `_blank_` to fit the name of the table.
+
+- `Bcrypt` is used to hash the password. Two important params for `hashSync` are the password to be hashed and the number of times it is hashed.
+
+- `Uuid` is used to create unique IDs. This creates a long `string` of mixed letters and numbers. All but users will have their IDs hardcoded to make debugging easier. Not using `uuid` will cause the validators to break when Frontend tries to use them. So we should temporarily disable the ID part of validators where necessary for Frontend.
+
+### Data code
+
+Before starting here make sure you check how the table in the database looks like. The structure in the `data file` will follow the `prisma` table. The `key` should be named the same and `value` should be the same type as in the table.
+
+As mentioned above, some data will need to use the typing from `prisma`. The import and use will look something like this:
+
+```typescript
+export type CreateUserSeed = User
+
+export const hardcodedSampleUsers: CreateUserSeed[] = [
+  {
+    Your data goes here
+    id: uuid(),
+    etc.
+  },
+]
+```
+
+Most data can be coded like this:
+
+```typescript
+// Has to be exported and hardcoded is followed by the name of what is being hardcoded
+export const hardcodedStudyTracks = [
+  // id and name create the relations to the database
+  { id: "ptivis", name: "PTIVIS" },
+  { id: "ptiets", name: "PTIETS" },
+  { id: "tikos", name: "TIKOS" },
+  { id: "pinfos", name: "PINFOS" },
+  { id: "pinfok", name: "PINFOK" },
+]
+```
+
+This data structure is simple and there is no need to get the types with `prisma`. Below is a more complicated `data seed`.
+
+```typescript
+/*
+Data structure from the database:
+id: string(uuid())
+priority: int
+status: enum {ApplicationStatus}
+body: string
+appliedAt: DateTime
+applicantId: string, related to userId
+projectId: string, related to projectId
+roleId: string, related to roleId
+*/
+// Follows the same naming convention
+export const hardcodedProjectApplications: CreateProjectApplicationSeed[] = [
+    {
+    // id is an empty string as it is being created in the seed file
+    id: "",                  
+    priority: 1,
+    // Due to status being enum in the database, this is how we access it. Values are OPEN, ACCEPTED and REJECTED
+    status: ApplicationStatus.OPEN,
+    // body is filled with two lorem ipsum sentences
+    body: faker.lorem.sentences(2),
+    // appliedAt date is set at 20 november 2023
+    appliedAt: new Date("2023-11-20"),
+    // applicantId relates the application to a user by ID
+    applicantId: uuid(),
+    // projectId and roleId are left empty. They could also be uuid(). As long as the type is right, it doesn't matter.
+    projectId: "",
+    roleId: "",
+  },
+]
+```
+
+`projectId` and `roleId` are filled in a loop in the seed to get somewhat random data. In case you would want to  Now we have set the base data that will be used in the seed file.
+
+## Seed file
+
+This file loops over the hardcoded data in the `data file`. In the case some
+
+### Seed imports
+
+- `languageMap` imports a list of languages from the file named languages that contains pretty much every language in use. We only use two from there, English and Finnish. 
+
+- `client` is needed to access prisma for filling the tables with data.
+
+- Next imports are the hardcoded data structures from the `data file`. These are needed to limit the repetitiveness of code and to have pre-existing data ready to be used.
+
+- `generateReservables` is related to VarausApp. It creates the data for that.
+
+- `ApplicationStatus` imports the enum that contains application statuses ({OPEN, REJECTED, ACCEPTED}) from `prisma`
+
+### Seed code
+
+The `main` function contains all the code that fills the database with data. Do not enter `client.$disconnect()` into the main function as it is being handled when the main function is called.
+
+```typescript
+async function main() {
+    // All code goes in here
+}
+
+main()
+  .catch((e) => {
+    console.error(e)
+    process.exit(1)
+  })
+  .finally(async () => {
+    await client.$disconnect()
+  })
+
+function randomItem<T>(items: T[]) {
+  return items[Math.floor(Math.random() * items.length)]
+}
+```
+
+Currently there are two ways the data is being created inside the main function, both involve `for loops`. One is used when the hardcoded data is pretty much fully set in the `data file`. The other when you want the data to be more randomized.
+
+For more randomized data you can use something like this:
+
+```typescript
+  // Enum imported from the database and taken into use here
+  const statusTypes = [
+    ApplicationStatus.OPEN,
+    ApplicationStatus.ACCEPTED,
+    ApplicationStatus.REJECTED,
+  ]
+  // This will create 12 different applications on projects.
+  for (let i = 0; i < 12; i++) {
+    // Indexing is used here to keep the applications unique
+    const user = fakeUsers[i]
+    const project = hardcodedProjects[i % 3]
+    const role = hardcodedRoles[i % 4]
+    const application = hardcodedProjectApplications[i % 3]
+    // Creates an ID for applications based on the index number
+    const applicationId = "Application" + i
+    // Selects a random status type from ApplicationStatus
+    const status = randomItem(statusTypes)
+
+    try {
+      // This is important! It finds the related table from prisma and creates the table & data with specified values.
+      await client.applicationsOnProject.create({
+        data: {
+          // Unpacks the hardcodedProjectApplications data
+          ...application,
+          // Rewrites the existing data with new data
+          id: applicationId,
+          status: status,
+          applicantId: user.id,
+          projectId: project.id,
+          roleId: role.id,
+        },
+      })
+      // These logs are important to know if creation was successful or not.
+      console.log(`Created application on "${project.id}"`)
+    } catch (err) {
+      console.log(err)
+      console.log(`Failed to create application on "${project.id}"`)
+    }
+  }
+```
+
+When most of the data is set in the `data file`, this is more suitable.
+
+```typescript
+  // Uses function in data file to create 40 random students.
+  const fakeUsers = generateFakeStudents(40)
+  // Loops through sample users and freshly created fake users and assigns them into user constant.
+  for (const user of [...hardcodedSampleUsers, ...fakeUsers]) {
+    // These two pick a random item from the specified hardcoded data
+    const randomStudyTrack = randomItem(hardcodedStudyTracks)
+    const randomCompetenceTrack = randomItem(hardcodedCompetenceTracks)
+
+    try {
+      await client.user.create({
+        data: {
+          ...user,
+          studentProfile: {
+            create: {
+              competenceTrackId: randomCompetenceTrack.id,
+              studyTrackId: randomStudyTrack.id,
+              // You can also assign hard data here
+              enrollmentYear: 2023,
+            },
+          },
+        },
+      })
+      console.log(`Created user with email "${user.email}"`)
+    } catch (err) {
+      console.error(`Failed to create user with email "${user.email}"`)
+    }
+  }
+```
