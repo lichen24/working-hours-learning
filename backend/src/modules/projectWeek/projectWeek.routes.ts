@@ -7,6 +7,14 @@ import { projectWeekValidator } from "./projectWeek.validator"
 
 export const projectWeekRouter = express.Router()
 
+/**
+ * TODO:
+ * Check comments
+ * Check routes
+ * Use ID as params
+ * Is somenthing missing?
+ */
+
 //Get project week
 projectWeekRouter.get(
   "/",
