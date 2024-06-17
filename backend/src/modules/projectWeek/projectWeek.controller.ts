@@ -1,5 +1,5 @@
 import { Request, Response } from "express"
-import projectWeekService from "./projectWeek.service"
+import { projectWeekService } from "./projectWeek.service"
 import { z } from "zod"
 import { projectWeekValidator } from "./projectWeek.validator"
 import { RequestError } from "../../utils/errors"
@@ -19,7 +19,7 @@ const createNewProjectWeek = async (req: Request, res: Response) => {
   const dataWithUserId = {
     ...body,
     userId: userId,
-    week: week
+    week: week,
   }
 
   await projectWeekService.create(dataWithUserId)
@@ -33,15 +33,15 @@ const updateExistingProjectWeek = async (req: Request, res: Response) => {
 
   const { weekId } = body
 
-  if(!weekId) {
+  if (!weekId) {
     throw new RequestError(StatusCodes.BAD_REQUEST, "Week ID needed!")
   }
 
-  if(!body.projectId){
+  if (!body.projectId) {
     throw new RequestError(StatusCodes.BAD_REQUEST, "Project ID needed!")
   }
 
-  await projectWeekService.update(body, {weekId})
+  await projectWeekService.update(body, { weekId })
   res.sendStatus(StatusCodes.OK)
 }
 

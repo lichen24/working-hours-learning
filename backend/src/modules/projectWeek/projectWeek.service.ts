@@ -152,19 +152,6 @@ const fetchUserId = async (req: Request, res: Response) => {
   return userId
 }
 
-const projectWeekService = {
-  create,
-  get,
-  update,
-  sent,
-  getUser,
-  getCurrentWeek,
-  getCourseAllWork,
-  deleteWeek,
-  getCurrentWeekNumber,
-  fetchUserId,
-}
-
 //Function to get current week seems to work, note considers january 1 to be in first week always and starting from there its not perfect
 function getCurrentWeekNumber(): number {
   const now = new Date()
@@ -178,4 +165,15 @@ function getCurrentWeekNumber(): number {
 //gives into api console whats the current week is
 console.log(`Current week number is: ${getCurrentWeekNumber()}`)
 
-export default projectWeekService
+export const projectWeekService = {
+  create,
+  get,
+  update,
+  sent,
+  getUser,
+  getCurrentWeek,
+  getCourseAllWork,
+  deleteWeek,
+  getCurrentWeekNumber,
+  fetchUserId,
+}
