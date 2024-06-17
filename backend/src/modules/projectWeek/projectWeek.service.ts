@@ -21,6 +21,7 @@ const create = async (data: Prisma.ProjectWeekUncheckedCreateInput) => {
 }
 
 //Function for getting unique week
+//Is this called anywhere??????????????????? Route needed?
 const get = async (unique: Prisma.ProjectWeekWhereUniqueInput) => {
   return await client.projectWeek.findUnique({
     where: unique,
@@ -51,7 +52,8 @@ const update = async (
   })
 }
 
-//sent existing week and all projects under it
+//sent existing week and all projects under it ??????????????????? <--- needs clearing
+//TODO: refactor
 const sent = async (
   data: z.infer<typeof projectWeekValidator.sentProjectWeek>["body"]
 ) => {
@@ -65,6 +67,7 @@ const sent = async (
   return weekSent
 }
 
+//TODO:refactor
 const getUser = async (id: string) => {
   const weekUser = await client.projectWeek.findMany({
     where: { userId: id },
@@ -75,6 +78,7 @@ const getUser = async (id: string) => {
   return weekUser
 }
 
+//TODO: refactor
 const getCurrentWeek = async (userId: string) => {
   const week = getCurrentWeekNumber()
   const weekUser = await client.projectWeek.findMany({
@@ -87,6 +91,8 @@ const getCurrentWeek = async (userId: string) => {
 }
 
 //Gets all work done but not hours calculated
+//This isn't used anywhere?? Is this necessary???
+//TODO: refactor
 const getCourseAllWork = async (
   userId: string,
   data: z.infer<typeof projectWeekValidator.getFullCourse>["body"]
@@ -107,6 +113,11 @@ const getCourseAllWork = async (
   }
 }
 
+/**
+ * Function to delete project week by it's ID
+ *
+ * @param unique - Week's ID
+ */
 const deleteByWeekId = async (
   unique: Prisma.ProjectWeekWhereUniqueInput["weekId"]
 ) => {
@@ -123,6 +134,12 @@ const deleteByWeekId = async (
   })
 }
 
+/**
+ * Function to get course's information, checks if the course exists
+ *
+ * @param unique - Course's ID
+ * @returns course object
+ */
 const getCourse = async (unique: Prisma.CourseWhereUniqueInput) => {
   const course = await client.course.findUnique({
     where: unique,
@@ -138,6 +155,12 @@ const getCourse = async (unique: Prisma.CourseWhereUniqueInput) => {
   return course
 }
 
+/**
+ * Function to get Project's information and checking if it exists
+ *
+ * @param unique - project's ID
+ * @returns
+ */
 const getProject = async (unique: Prisma.ProjectWhereUniqueInput) => {
   const project = await client.project.findUnique({
     where: unique,
@@ -154,6 +177,7 @@ const getProject = async (unique: Prisma.ProjectWhereUniqueInput) => {
 }
 
 //Function to get current week seems to work, note considers january 1 to be in first week always and starting from there its not perfect
+//TODO: refactor + better commentation
 function getCurrentWeekNumber(): number {
   const now = new Date()
   const start = new Date(now.getFullYear(), 0, 1)
