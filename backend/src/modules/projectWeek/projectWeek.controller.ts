@@ -1,4 +1,4 @@
-import { NextFunction, Request, Response } from "express"
+import { Request, Response } from "express"
 import projectWeekService from "./projectWeek.service"
 import { z } from "zod"
 import { projectWeekValidator } from "./projectWeek.validator"
@@ -21,40 +21,39 @@ const createNewProjectWeek = async (req: Request, res: Response) => {
   const body = req.body as z.infer<
     typeof projectWeekValidator.createProjectWeek
   >["body"]
-  const userId = await FetchUser(req, res)
-  const project = await projectWeekService.getCourse({ id: body.courseId })
-  const course = await projectWeekService.getProject({ id: body.projectId })
-  const week = await projectWeekService.create(body, userId)
 
-  if (!week) {
-    throw new RequestError(
-      StatusCodes.BAD_REQUEST,
-      "Issue with non existing user, project or course (╬▔皿▔)╯"
-    )
+  const userId = await FetchUser(req, res)
+
+  const week = projectWeekService.getCurrentWeekNumber()
+  const dataWithUserId = {
+    ...body,
+    userId: userId,
+    week: week
   }
-  if (!course) {
-    throw new RequestError(
-      StatusCodes.BAD_REQUEST,
-      "Issue with non existing user, project or course (╬▔皿▔)╯"
-    )
-  }
-  if (!project) {
-    throw new RequestError(
-      StatusCodes.BAD_REQUEST,
-      "Issue with non existing user, project or course (╬▔皿▔)╯"
-    )
-  } else {
-    return res.status(201).send(week)
-  }
+
+  await projectWeekService.create(dataWithUserId)
+  res.sendStatus(StatusCodes.CREATED)
 }
 
 const updateExistingProjectWeek = async (req: Request, res: Response) => {
   const body = req.body as z.infer<
     typeof projectWeekValidator.updateProjectWeek
   >["body"]
-  await projectWeekService.update(body)
-  res.status(200).send("Week status updated (´･ω･`)?")
+
+  const { weekId } = body
+
+  if(!weekId) {
+    throw new RequestError(StatusCodes.BAD_REQUEST, "Week ID needed!")
+  }
+
+  if(!body.projectId){
+    throw new RequestError(StatusCodes.BAD_REQUEST, "Project ID needed!")
+  }
+
+  await projectWeekService.update(body, {weekId})
+  res.sendStatus(StatusCodes.OK)
 }
+
 //Sends week for review
 const SentWeek = async (req: Request, res: Response) => {
   const projectWeekBody = req.body as z.infer<

@@ -5,42 +5,51 @@ import { Prisma } from "@prisma/client"
 import { RequestError } from "../../utils/errors"
 import { StatusCodes } from "http-status-codes"
 
-//creates week
-const create = async (
-  input: z.infer<typeof projectWeekValidator.createProjectWeek>["body"],
-  id: string
-) => {
-  const week = getCurrentWeekNumber()
-  const createWeek = await client.projectWeek.create({
-    data: {
-      ...input,
-      week,
-      userId: id,
-    },
+/**
+ * Function to create a new week entry
+ *
+ * @param data - All data for a week entry
+ * @returns created week entry object
+ */
+const create = async (data: Prisma.ProjectWeekUncheckedCreateInput) => {
+
+  await getProject({id: data.projectId})
+  await getCourse({id: data.courseId})
+
+  return await client.projectWeek.create({
+    data,
   })
-  if (!createWeek) {
-    throw new RequestError(StatusCodes.CONFLICT, "Allready exists")
-  }
-  return createWeek
 }
-//gets existing week by weekId
+
+//Function for getting unique week
 const get = async (unique: Prisma.ProjectWeekWhereUniqueInput) => {
   return await client.projectWeek.findUnique({
     where: unique,
   })
 }
-//Update existing week only admin
+
+/**
+ *
+ * @param data - All necessary data for the Project week entry
+ * @param where - Week's ID
+ * @returns - updated project Week entry object
+ */
 const update = async (
-  data: z.infer<typeof projectWeekValidator.updateProjectWeek>["body"]
+  data: Prisma.ProjectWeekUpdateInput,
+  where: Prisma.ProjectWeekWhereUniqueInput
 ) => {
-  const weekUpdate = await client.projectWeek.update({
-    where: { weekId: data.weekId },
+  const existingWeekEntry = await client.projectWeek.findUnique({
+    where,
+  })
+
+  if (!existingWeekEntry) {
+    throw new RequestError(StatusCodes.NOT_FOUND, "Week entry not found!")
+  }
+
+  return await client.projectWeek.update({
+    where,
     data,
   })
-  if (!weekUpdate) {
-    throw new RequestError(StatusCodes.NOT_FOUND, "Week not found")
-  }
-  return weekUpdate
 }
 
 //sent existing week and all projects under it
@@ -77,6 +86,7 @@ const getCurrentWeek = async (userId: string) => {
   }
   return weekUser
 }
+
 //Gets all work done but not hours calculated
 const getCourseAllWork = async (
   userId: string,
@@ -98,36 +108,39 @@ const getCourseAllWork = async (
   }
 }
 
-const getCourse = async (unique: Prisma.CourseWhereUniqueInput) => {
-  const course = await client.course.findUnique({
-    where: unique,
-  })
-  if (!course) {
-    throw new RequestError(StatusCodes.NOT_FOUND, "Foreignkey error")
-  } else {
-    return course
-  }
-}
-
 const deleteWeek = async (unique: Prisma.ProjectWeekWhereUniqueInput) => {
   const getWeek = await client.projectWeek.findUnique({
     where: unique,
   })
   if (!getWeek) {
-    throw new RequestError(StatusCodes.NOT_FOUND, "wrong id")
+    throw new RequestError(StatusCodes.NOT_FOUND, "Week with that ID not found!")
   }
   return getWeek
 }
+
+const getCourse = async (unique: Prisma.CourseWhereUniqueInput) => {
+  const course = await client.course.findUnique({
+    where: unique,
+  })
+
+  if (!course) {
+    throw new RequestError(StatusCodes.NOT_FOUND, "Course with that ID not found!")
+  }
+
+  return course
+}
+
 
 const getProject = async (unique: Prisma.ProjectWhereUniqueInput) => {
   const project = await client.project.findUnique({
     where: unique,
   })
+
   if (!project) {
-    throw new RequestError(StatusCodes.NOT_FOUND, "Foreignkey error")
-  } else {
-    return project
+    throw new RequestError(StatusCodes.NOT_FOUND, "Project with that ID not found!")
   }
+
+    return project
 }
 
 const projectWeekService = {
@@ -137,10 +150,9 @@ const projectWeekService = {
   sent,
   getUser,
   getCurrentWeek,
-  getCourse,
   getCourseAllWork,
   deleteWeek,
-  getProject,
+  getCurrentWeekNumber,
 }
 
 //Function to get current week seems to work, note considers january 1 to be in first week always and starting from there its not perfect
