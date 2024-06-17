@@ -108,7 +108,7 @@ const getByCourseId = async (
   const playbook = await client.playBookEntry.findMany({
     where: { courseId: unique },
   })
-  if (playbook.length === unique) {
+  if (playbook.length === 0) {
     throw new RequestError(StatusCodes.NOT_FOUND, "Playbook entry not found")
   }
   return playbook
