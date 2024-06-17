@@ -31,6 +31,7 @@ const create = async (data: Prisma.PlayBookEntryUncheckedCreateInput) => {
       "Playbook hasn't been filled!(Accepted)"
     )
   }
+
   if (data.isIntern) {
     if (data.internshipLength != 7 && data.internshipLength != 14) {
       throw new RequestError(
@@ -161,6 +162,11 @@ const getStudentsCourses = async (studentId: string) => {
   return courses
 }
 
+/**
+ * Functio to get student's course information
+ *
+ * @returns course's ID and if the course is an internship
+ */
 const getCourseInfoForStudent = async (req: Request, res: Response) => {
   const userId = await playbookService.fetchUserId(req, res)
 

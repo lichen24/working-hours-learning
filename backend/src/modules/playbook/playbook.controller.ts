@@ -7,9 +7,7 @@ import { StatusCodes } from "http-status-codes"
 /**
  * Function that creates a new playbook entry for student
  *
- * Extracts the request body, fetches user's ID, fetches user's courses
- * and checks if the student is an intern by checking if they are on any internship course
- *
+ * Extracts the request body, fetches user's ID, fetches user's course and internship info
  */
 const createNewPlaybookEntry = async (req: Request, res: Response) => {
   const body = req.body as z.infer<
