@@ -1,0 +1,42 @@
+/* 
+   Available Language IDs:
+   - en
+   - fi
+*/
+
+---
+
+## Get All Languages on Projects
+GET http://localhost:3001/api/v1/languagesonprojects
+Content-Type: application/json
+
+/* Retrieves all languages assigned to projects. */
+
+---
+
+## Get Languages on Project by ID
+GET http://localhost:3001/api/v1/languagesonprojects/ProjectOne
+Content-Type: application/json
+
+/* Retrieves languages assigned to the project with ID "ProjectOne". */
+
+---
+
+## Assign Language to Project
+POST http://localhost:3001/api/v1/languagesonprojects
+Content-Type: application/json
+
+{
+  "lang": "sv",
+  "projectId": "ProjectThree"
+}
+
+/* Assigns language "sv" to the project with ID "ProjectThree". */
+
+---
+
+## Remove Language from Project
+DELETE http://localhost:3001/api/v1/languagesonprojects/ProjectFour/en
+Content-Type: application/json
+
+/* Removes language "en" from the project with ID "ProjectFour". */

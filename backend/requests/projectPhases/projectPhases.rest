@@ -1,0 +1,60 @@
+/* 
+   Available Project IDs:
+   - ProjectOne
+   - ProjectTwo
+   - ProjectThree
+   - ProjectFour
+*/
+
+---
+
+## Get All Project Phases
+GET http://localhost:3001/api/v1/projectphases
+Content-Type: application/json
+
+/* Retrieves all project phases. */
+
+---
+
+## Get Project Phase by ID
+GET http://localhost:3001/api/v1/projectphases/phaseFour
+Content-Type: application/json
+
+/* Retrieves details of the project phase with ID "phaseFour". */
+
+---
+
+## Create Project Phase
+POST http://localhost:3001/api/v1/projectphases
+Content-Type: application/json
+
+{
+  "id": "new_phase_id",
+  "phase": 3,
+  "startDate": "2024-03-15",
+  "projectId": "ProjectOne"
+}
+
+/* Creates a new project phase with specified phase number, start date, and project ID.
+   Available Project IDs: ProjectOne, ProjectTwo, ProjectThree, ProjectFour
+*/
+
+---
+
+## Update Project Phase
+PUT http://localhost:3001/api/v1/projectphases/phaseFour
+Content-Type: application/json
+
+{
+  "endDate": "2024-02-28"
+}
+
+/* Updates the end date of the project phase with ID "phaseFour". */
+
+---
+
+## Delete Project Phase
+DELETE http://localhost:3001/api/v1/projectphases/phaseFour
+Content-Type: application/json
+
+/* Deletes the project phase with ID "phaseFour". */

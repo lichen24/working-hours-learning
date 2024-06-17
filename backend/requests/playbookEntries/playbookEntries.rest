@@ -1,0 +1,67 @@
+/* 
+   Available Semester Values:
+   - AUTUMN
+   - SPRING
+   - SUMMER
+
+   Available Course IDs:
+   - intro
+   - advanced
+   - ICT
+   - intern
+*/
+
+---
+
+## Get All Playbook Entries
+GET http://localhost:3001/api/v1/playbookentries
+Content-Type: application/json
+
+/* Retrieves all playbook entries. */
+
+---
+
+## Get Playbook Entry by ID
+GET http://localhost:3001/api/v1/playbookentries/internAutumn
+Content-Type: application/json
+
+/* Retrieves details of the playbook entry with ID "internAutumn". */
+
+---
+
+## Create Playbook Entry
+POST http://localhost:3001/api/v1/playbookentries
+Content-Type: application/json
+
+{
+  "id": "studentWinter",
+  "semester": "WINTER",
+  "isIntern": 0,
+  "accepted": 1,
+  "courseId": "intro",
+  "studentId": "08a81759-0321-4dea-a868-42311447caed",
+  "internshipLength": 0,
+  "createdAt": "2024-05-15 00:00:00,000"
+}
+
+/* Creates a new playbook entry with the specified details. */
+
+---
+
+## Update Playbook Entry
+PUT http://localhost:3001/api/v1/playbookentries/studentSpring
+Content-Type: application/json
+
+{
+  "accepted": 0
+}
+
+/* Updates the playbook entry with ID "studentSpring" to change the accepted status. */
+
+---
+
+## Delete Playbook Entry
+DELETE http://localhost:3001/api/v1/playbookentries/studentSummer
+Content-Type: application/json
+
+/* Deletes the playbook entry with ID "studentSummer". */

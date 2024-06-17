@@ -1,0 +1,58 @@
+/* 
+   Available IDs for roleId:
+   - backend
+   - designer
+   - frontend
+   - manager
+*/
+
+---
+
+## Get All Project Member Roles
+GET http://localhost:3001/api/v1/projectmemberroles
+Content-Type: application/json
+
+/* Retrieves all project member roles. */
+
+---
+
+## Get Project Member Role by ID
+GET http://localhost:3001/api/v1/projectmemberroles/projFour_back
+Content-Type: application/json
+
+/* Retrieves details of the project member role with ID "projFour_back". */
+
+---
+
+## Create Project Member Role
+POST http://localhost:3001/api/v1/projectmemberroles
+Content-Type: application/json
+
+{
+  "projectMemberId": "new_project_member_id",
+  "roleId": "role_id"
+}
+
+/* Creates a new association between a project member and a role.
+   Available IDs for roleId: backend, designer, frontend, manager
+*/
+
+---
+
+## Update Project Member Role
+PUT http://localhost:3001/api/v1/projectmemberroles/projFour_back
+Content-Type: application/json
+
+{
+  "roleId": "frontend"
+}
+
+/* Updates the role of the project member with ID "projFour_back". */
+
+---
+
+## Delete Project Member Role
+DELETE http://localhost:3001/api/v1/projectmemberroles/projFour_back
+Content-Type: application/json
+
+/* Deletes the association between the project member and role with ID "projFour_back". */

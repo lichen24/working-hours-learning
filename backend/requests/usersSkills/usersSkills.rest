@@ -1,0 +1,57 @@
+/*
+   Available Skills:
+   - leadership
+   - react
+   - java
+   - node
+*/
+
+---
+
+## Get All User Skills
+GET http://localhost:3001/api/v1/user-skills
+Content-Type: application/json
+
+/* Retrieves all user skills in the system. */
+
+---
+
+## Get User Skills by User ID
+GET http://localhost:3001/api/v1/user-skills/27c63ec6-ec81-4800-ab0f-500f361e5bab
+Content-Type: application/json
+
+/* Retrieves details of user skills for the user with ID '27c63ec6-ec81-4800-ab0f-500f361e5bab'. */
+
+---
+
+## Add User Skill
+POST http://localhost:3001/api/v1/user-skills
+Content-Type: application/json
+
+{
+  "userId": "12345678-abcd-1234-efgh-abcdef123456",
+  "skillId": "python",
+  "wantToLearn": 1
+}
+
+/* Adds a new user skill for the specified user with the skillId and wantToLearn status (0 or 1). */
+
+---
+
+## Update User Skill
+PUT http://localhost:3001/api/v1/user-skills/7884b835-db36-4d6d-91b3-92ba43bd0735/java
+Content-Type: application/json
+
+{
+  "wantToLearn": 1
+}
+
+/* Updates the 'wantToLearn' status of the user skill with skillId 'java' for the user with ID '7884b835-db36-4d6d-91b3-92ba43bd0735'. */
+
+---
+
+## Delete User Skill
+DELETE http://localhost:3001/api/v1/user-skills/6c6f17b6-6699-447e-8f72-e6815d4991ca/react
+Content-Type: application/json
+
+/* Deletes the user skill with skillId 'react' for the user with ID '6c6f17b6-6699-447e-8f72-e6815d4991ca'. */

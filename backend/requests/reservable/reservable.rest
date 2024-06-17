@@ -1,0 +1,62 @@
+/*
+   Available Types:
+   - Computer
+   - MeetingSpace
+   - Item
+*/
+
+---
+
+## Get All Reservable Items
+GET http://localhost:3001/api/v1/reservables
+Content-Type: application/json
+
+/* Retrieves all reservable items. */
+
+---
+
+## Get Reservable Item by ID
+GET http://localhost:3001/api/v1/reservables/048f6c28-1dc5-489f-a474-f62ab520ee22
+Content-Type: application/json
+
+/* Retrieves details of the reservable item with ID 048f6c28-1dc5-489f-a474-f62ab520ee22. */
+
+---
+
+## Add Reservable Item
+POST http://localhost:3001/api/v1/reservables
+Content-Type: application/json
+
+{
+  "id": "NewReservableItem",
+  "name": "New Item",
+  "location": "New Location",
+  "type": "Item",
+  "isEnabled": 1,
+  "createdAt": "2024-06-17 07:31:01,758",
+  "updatedAt": "2024-06-17 07:31:01,758"
+}
+
+/* Adds a new reservable item. */
+
+---
+
+## Update Reservable Item
+PUT http://localhost:3001/api/v1/reservables/2013c480-8fdc-433d-b25b-15d89caaa43b
+Content-Type: application/json
+
+{
+  "name": "Updated Computer 24",
+  "isEnabled": 0,
+  "updatedAt": "2024-06-18 10:00:00,000"
+}
+
+/* Updates the reservable item with ID 2013c480-8fdc-433d-b25b-15d89caaa43b. */
+
+---
+
+## Delete Reservable Item
+DELETE http://localhost:3001/api/v1/reservables/13b11cee-8c44-4175-a188-508d25b5f2d5
+Content-Type: application/json
+
+/* Deletes the reservable item with ID 13b11cee-8c44-4175-a188-508d25b5f2d5. */

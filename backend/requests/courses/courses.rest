@@ -1,0 +1,61 @@
+/* 
+   Available Course IDs:
+   - advanced
+   - free hours
+   - ICT
+   - intern
+   - intro
+*/
+
+---
+
+## Get All Courses
+GET http://localhost:3001/api/v1/courses
+Content-Type: application/json
+
+/* Retrieves all courses. */
+
+---
+
+## Get Course by ID
+GET http://localhost:3001/api/v1/courses/advanced
+Content-Type: application/json
+
+/* Retrieves details of the course with ID "advanced". */
+
+---
+
+## Create Course
+POST http://localhost:3001/api/v1/courses
+Content-Type: application/json
+
+{
+  "id": "newcourseid",
+  "name": "New Course Name",
+  "isActive": 1,
+  "isInternship": 0,
+  "priorityIndex": 5,
+  "requiredHours": 150
+}
+
+/* Creates a new course with the specified details. */
+
+---
+
+## Update Course
+PUT http://localhost:3001/api/v1/courses/advanced
+Content-Type: application/json
+
+{
+  "requiredHours": 140
+}
+
+/* Updates the course with ID "advanced" by modifying the required hours. */
+
+---
+
+## Delete Course
+DELETE http://localhost:3001/api/v1/courses/newcourseid
+Content-Type: application/json
+
+/* Deletes the course with ID "newcourseid". */

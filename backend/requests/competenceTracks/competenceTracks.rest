@@ -1,0 +1,55 @@
+/*
+   Available IDs:
+   - deai
+   - dncs
+   - ehea
+   - embo
+   - gait
+   - sepm
+   - swis
+*/
+
+---
+
+## Get All Competence Tracks
+GET http://localhost:3001/api/v1/competence-tracks
+Content-Type: application/json
+
+/* Retrieves all competence tracks. */
+
+---
+
+## Get Competence Track by ID
+GET http://localhost:3001/api/v1/competence-tracks/deai
+Content-Type: application/json
+
+/* Retrieves details of the competence track with ID "deai". */
+
+---
+
+## Create Competence Track
+POST http://localhost:3001/api/v1/competence-tracks
+Content-Type: application/json
+
+{
+  "id": "newid",
+  "name": "New Competence Track Name"
+}
+
+---
+
+## Update Competence Track
+PUT http://localhost:3001/api/v1/competence-tracks/deai
+Content-Type: application/json
+
+{
+  "name": "Updated DEAI"
+}
+
+---
+
+## Delete Competence Track
+DELETE http://localhost:3001/api/v1/competence-tracks/deai
+Content-Type: application/json
+
+/* Deletes the competence track with ID "deai". */
