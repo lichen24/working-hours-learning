@@ -1,10 +1,9 @@
-import client from "../../../db/prisma"
+import client from "../../db/prisma"
 import { ProjectWorkValidator } from "./projectWork.validator"
 import { z } from "zod"
 import { Prisma } from "@prisma/client"
-import { RequestError } from "../../../utils/errors"
+import { RequestError } from "../../utils/errors"
 import { StatusCodes } from "http-status-codes"
-import { STATUS_CODES } from "node:http"
 
 //Service for creating projectwork
 const create = async (

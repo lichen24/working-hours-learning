@@ -1,12 +1,11 @@
-import { NextFunction, Request, Response } from "express"
+import { Request, Response } from "express"
 import { z } from "zod"
 import projectWorkService from "./projectWork.service"
 import { ProjectWorkValidator } from "./projectWork.validator"
-import { RequestError } from "../../../utils/errors"
+import { RequestError } from "../../utils/errors"
 import { StatusCodes } from "http-status-codes"
-import { FetchUser } from "../projectWeek.controller"
-import { courseService } from "../../course/course.service"
-import { projectService } from "../../project/project.service"
+import { FetchUser } from "../projectWeek/projectWeek.controller"
+import { courseService } from "../course/course.service"
 
 //Creates new projectWork entry
 const createNewProjectWork = async (req: Request, res: Response) => {
