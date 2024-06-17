@@ -15,7 +15,7 @@ projectWeekRouter.get(
 )
 //Delete project week
 projectWeekRouter.delete(
-  "/",
+  "/:weekId",
   authMiddleware.verifyOrThrow,
   validator(projectWeekValidator.deleteProjectWeek),
   projectWeekController.deleteWeek

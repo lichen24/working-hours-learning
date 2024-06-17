@@ -7,7 +7,7 @@ import { StatusCodes } from "http-status-codes"
 
 /**
  * Function to create a new project week
- * 
+ *
  * responds with CREATED (201)
  */
 const createNewProjectWeek = async (req: Request, res: Response) => {
@@ -30,7 +30,7 @@ const createNewProjectWeek = async (req: Request, res: Response) => {
 
 /**
  * Function to update existing project week
- * 
+ *
  * Checks if week and project ID is given
  * Responds with OK (200)
  */
@@ -55,33 +55,41 @@ const updateExistingProjectWeek = async (req: Request, res: Response) => {
 
 /**
  * This function is apparently for sending a week
- * 
+ *
  * currently I'm not able to add more work under the same course in different projects??
  */
 const SentWeek = async (req: Request, res: Response) => {
   const projectWeekBody = req.body as z.infer<
     typeof projectWeekValidator.sentProjectWeek
   >["body"]
+
   const updateWeek = await projectWeekService.sent(projectWeekBody)
   res.status(StatusCodes.OK).json(updateWeek)
 }
 
+/**
+ * Function to get user project weeks
+ *
+ * responds with OK (200)
+ */
 const getUserWeeks = async (req: Request, res: Response) => {
   const userId = req.user!.userId
   const week = await projectWeekService.getUser(userId)
-  if(week.length === 0) {
+
+  if (week.length === 0) {
     throw new RequestError(StatusCodes.NOT_FOUND, "Project weeks not found!")
   }
-  res.json(week)
+
+  res.status(StatusCodes.OK).json(week)
 }
 
 const deleteWeek = async (req: Request, res: Response) => {
-  const week = await projectWeekService.deleteWeek(req.body.weekId)
-  if (!week) {
-    throw new RequestError(StatusCodes.BAD_REQUEST, "Issue with non existing")
-  } else {
-    res.sendStatus(StatusCodes.OK).send("Removed")
-  }
+  const { weekId } = req.params as z.infer<
+    typeof projectWeekValidator.deleteProjectWeek
+  >["params"]
+  
+  await projectWeekService.deleteByWeekId(weekId)
+  res.sendStatus(StatusCodes.OK)
 }
 
 export const projectWeekController = {

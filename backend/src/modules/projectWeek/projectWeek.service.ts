@@ -12,9 +12,8 @@ import { StatusCodes } from "http-status-codes"
  * @returns created week entry object
  */
 const create = async (data: Prisma.ProjectWeekUncheckedCreateInput) => {
-
-  await getProject({id: data.projectId})
-  await getCourse({id: data.courseId})
+  await getProject({ id: data.projectId })
+  await getCourse({ id: data.courseId })
 
   return await client.projectWeek.create({
     data,
@@ -108,14 +107,20 @@ const getCourseAllWork = async (
   }
 }
 
-const deleteWeek = async (unique: Prisma.ProjectWeekWhereUniqueInput) => {
-  const getWeek = await client.projectWeek.findUnique({
-    where: unique,
+const deleteByWeekId = async (
+  unique: Prisma.ProjectWeekWhereUniqueInput["weekId"]
+) => {
+  const projectWeek = await client.projectWeek.findMany({
+    where: { weekId: unique },
   })
-  if (!getWeek) {
-    throw new RequestError(StatusCodes.NOT_FOUND, "Week with that ID not found!")
+
+  if (!projectWeek.length) {
+    throw new RequestError(StatusCodes.NOT_FOUND, "Project week not found!")
   }
-  return getWeek
+
+  await client.projectWeek.delete({
+    where: { weekId: unique },
+  })
 }
 
 const getCourse = async (unique: Prisma.CourseWhereUniqueInput) => {
@@ -124,7 +129,10 @@ const getCourse = async (unique: Prisma.CourseWhereUniqueInput) => {
   })
 
   if (!course) {
-    throw new RequestError(StatusCodes.NOT_FOUND, "Course with that ID not found!")
+    throw new RequestError(
+      StatusCodes.NOT_FOUND,
+      "Course with that ID not found!"
+    )
   }
 
   return course
@@ -136,10 +144,13 @@ const getProject = async (unique: Prisma.ProjectWhereUniqueInput) => {
   })
 
   if (!project) {
-    throw new RequestError(StatusCodes.NOT_FOUND, "Project with that ID not found!")
+    throw new RequestError(
+      StatusCodes.NOT_FOUND,
+      "Project with that ID not found!"
+    )
   }
 
-    return project
+  return project
 }
 
 //Function to get current week seems to work, note considers january 1 to be in first week always and starting from there its not perfect
@@ -163,6 +174,6 @@ export const projectWeekService = {
   getUser,
   getCurrentWeek,
   getCourseAllWork,
-  deleteWeek,
+  deleteByWeekId,
   getCurrentWeekNumber,
 }

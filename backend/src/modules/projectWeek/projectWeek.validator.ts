@@ -20,7 +20,7 @@ const createProjectWeek = z.object({
 })
 
 const deleteProjectWeek = z.object({
-  body: z.object({
+  params: z.object({
     weekId,
   }),
 })
