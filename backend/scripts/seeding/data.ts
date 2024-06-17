@@ -12,11 +12,11 @@ import {
   OpenPositionsOnProject,
   ApplicationsOnProject,
   ApplicationStatus,
-  PlayBookEntry,
   ProjectWork,
   ProjectWeek,
   Semester,
-  SkillOnProject,
+  PeerAssessment,
+  SelfAssessment,
 } from "@prisma/client"
 import bcrypt from "bcrypt"
 import { v4 as uuid } from "uuid"
@@ -28,6 +28,8 @@ export type CreateOpenPositionSeed = OpenPositionsOnProject
 export type CreateMemberPositionSeed = ProjectMemberPosition
 export type CreateProjectRolesSeed = RolesOnProjectMembers
 export type CreateProjectApplicationSeed = ApplicationsOnProject
+export type CreatePeerAssessmentSeed = PeerAssessment
+export type CreateSelfAssessmentSeed = SelfAssessment
 export type CreateProjectWorkSeed = ProjectWork
 export type CreateProjectWeekSeed = ProjectWeek
 export type CreateProjectSeed = Project & {
@@ -487,7 +489,7 @@ export const hardcodedProjectApplications: CreateProjectApplicationSeed[] = [
 
 export const hardcodedPlayBookEntries = [
   {
-    id: uuid(),
+    id: "internAutumn",
     semester: Semester.AUTUMN,
     isIntern: true,
     accepted: false,
@@ -497,7 +499,7 @@ export const hardcodedPlayBookEntries = [
     createdAt: new Date("2023-12-01"),
   },
   {
-    id: uuid(),
+    id: "internSpring",
     semester: Semester.SPRING,
     isIntern: true,
     accepted: true,
@@ -507,7 +509,7 @@ export const hardcodedPlayBookEntries = [
     createdAt: new Date("2024-02-20"),
   },
   {
-    id: uuid(),
+    id: "internSummer",
     semester: Semester.SUMMER,
     isIntern: true,
     accepted: false,
@@ -517,7 +519,7 @@ export const hardcodedPlayBookEntries = [
     createdAt: new Date("2024-01-10"),
   },
   {
-    id: uuid(),
+    id: "studentSpring",
     semester: Semester.SPRING,
     isIntern: false,
     accepted: false,
@@ -527,7 +529,7 @@ export const hardcodedPlayBookEntries = [
     createdAt: new Date("2024-02-20"),
   },
   {
-    id: uuid(),
+    id: "studentAutumn",
     semester: Semester.AUTUMN,
     isIntern: false,
     accepted: true,
@@ -537,7 +539,7 @@ export const hardcodedPlayBookEntries = [
     createdAt: new Date("2023-12-01"),
   },
   {
-    id: uuid(),
+    id: "studentSummer",
     semester: Semester.SUMMER,
     isIntern: false,
     accepted: true,
@@ -636,52 +638,104 @@ export const hardcodedUserSkills = [
   { userId: uuid(), skillId: hardcodedSkills[3].id, wantToLearn: false },
 ]
 
-export const hardcodedSelfAssessments = [
+export const hardcodedSelfAssessments: CreateSelfAssessmentSeed[] = [
   {
-    id: uuid(),
+    id: "selfassessmentOne",
     userId: hardcodedUserRoles[0].userId,
     courseId: hardcodedCourse[0].id,
     projectId: hardcodedProjects[0].id,
     aboutText: "I am a motivated and detail-oriented team player.",
     mainTaskText: "My main tasks included research and data analysis.",
-    outcomeText: "The outcome was a comprehensive report that contributed to the project's success.",
-    goalsText: "My goals were to enhance my research skills and contribute meaningfully to the project.",
+    outcomeText:
+      "The outcome was a comprehensive report that contributed to the project's success.",
+    goalsText:
+      "My goals were to enhance my research skills and contribute meaningfully to the project.",
     goalOneGrade: 4,
-    elaborateOneText: "I conducted thorough research and analysis, providing valuable insights.",
+    elaborateOneText:
+      "I conducted thorough research and analysis, providing valuable insights.",
     goalTwoGrade: 3,
-    elaborateTwoText: "I could improve my time management to allocate more time for critical tasks.",
+    elaborateTwoText:
+      "I could improve my time management to allocate more time for critical tasks.",
     goalThreeGrade: 5,
-    elaborateThreeText: "I successfully collaborated with team members to achieve project milestones.",
+    elaborateThreeText:
+      "I successfully collaborated with team members to achieve project milestones.",
     activityGrade: 4,
     timeGrade: 3,
     presenceGrade: 5,
     overallGrade: 4,
-    overallText: "Overall, I am pleased with my contributions, but there is room for improvement in time management.",
-    freeWord: "I am eager to continue learning and contributing to future projects."
+    overallText:
+      "Overall, I am pleased with my contributions, but there is room for improvement in time management.",
+    freeWord:
+      "I am eager to continue learning and contributing to future projects.",
   },
   {
-    id: uuid(),
+    id: "selfassessmentTwo",
     userId: hardcodedUserRoles[1].userId,
     courseId: hardcodedCourse[1].id,
     projectId: hardcodedProjects[1].id,
     aboutText: "I am a proactive team player with strong communication skills.",
     mainTaskText: "I led the development of the project's frontend components.",
-    outcomeText: "We successfully delivered a user-friendly interface that met all requirements.",
-    goalsText: "My goal was to enhance my leadership skills and deliver a high-quality frontend solution.",
+    outcomeText:
+      "We successfully delivered a user-friendly interface that met all requirements.",
+    goalsText:
+      "My goal was to enhance my leadership skills and deliver a high-quality frontend solution.",
     goalOneGrade: 5,
-    elaborateOneText: "I effectively coordinated with backend developers and designers to ensure seamless integration.",
+    elaborateOneText:
+      "I effectively coordinated with backend developers and designers to ensure seamless integration.",
     goalTwoGrade: 4,
-    elaborateTwoText: "Improving my time management could have allowed me to implement additional features.",
+    elaborateTwoText:
+      "Improving my time management could have allowed me to implement additional features.",
     goalThreeGrade: 5,
-    elaborateThreeText: "I received positive feedback from team members for my collaborative approach.",
+    elaborateThreeText:
+      "I received positive feedback from team members for my collaborative approach.",
     activityGrade: 5,
     timeGrade: 4,
     presenceGrade: 5,
     overallGrade: 5,
-    overallText: "I am proud of my achievements and look forward to leading more projects in the future.",
-    freeWord: "It was a rewarding experience, and I am eager to contribute to upcoming challenges."
-  }
-];
+    overallText:
+      "I am proud of my achievements and look forward to leading more projects in the future.",
+    freeWord:
+      "It was a rewarding experience, and I am eager to contribute to upcoming challenges.",
+  },
+]
+
+export const hardcodedPeerAssessments: CreatePeerAssessmentSeed[] = [
+  {
+    id: "peerassessmentOne",
+    assesserId: hardcodedUserRoles[0].userId,
+    assessedId: hardcodedUserRoles[1].userId,
+    courseId: hardcodedCourse[3].id,
+    projectId: hardcodedProjects[0].id,
+    activeGrade: 2,
+    attendanceGrade: 5,
+    performanceGrade: 5,
+    technicalGrade: 3,
+    softSkillsGrade: 1,
+    describeGrade: 4,
+    positiveText:
+      "This peer is highly motivated and contributes effectively to the team.",
+    negativeText: "Bad text",
+    workAgainGrade: 0,
+    freeWord: "",
+  },
+  {
+    id: "peerassessmentTwo",
+    assesserId: hardcodedUserRoles[1].userId,
+    assessedId: hardcodedUserRoles[2].userId,
+    courseId: hardcodedCourse[1].id,
+    projectId: hardcodedProjects[1].id,
+    activeGrade: 2,
+    attendanceGrade: 1,
+    performanceGrade: 4,
+    technicalGrade: 3,
+    softSkillsGrade: 2,
+    describeGrade: 0,
+    positiveText: "This peer shows great leadership potential.",
+    negativeText: "Bad text",
+    workAgainGrade: 3,
+    freeWord: "A pleasure to work with.",
+  },
+]
 
 export function generateFakeStudents(amount: number): CreateUserSeed[] {
   return Array.from({ length: amount }).map(() => {

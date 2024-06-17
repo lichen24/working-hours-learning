@@ -1,0 +1,71 @@
+/*
+   Available Positions:
+   - projFour back
+   - projFour design
+   - projFour front
+   - projFour manager
+   - projOne back
+   - projOne design
+   - projOne front
+   - projOne manager
+   - projThree back
+   - projThree design
+   - projThree front
+   - projThree manager
+   - projTwo back
+   - projTwo design
+   - projTwo front
+   - projTwo manager
+*/
+
+---
+
+## Get All User Positions
+GET http://localhost:3001/api/v1/user-positions
+Content-Type: application/json
+
+/* Retrieves all user positions in the system. */
+
+---
+
+## Get User Position by ID
+GET http://localhost:3001/api/v1/user-positions/projFour-back
+Content-Type: application/json
+
+/* Retrieves details of the user position with ID 'projFour-back'. */
+
+---
+
+## Add User Position
+POST http://localhost:3001/api/v1/user-positions
+Content-Type: application/json
+
+{
+  "id": "newposition",
+  "userId": "12345678-abcd-1234-efgh-abcdef123456",
+  "projectId": "NewProject",
+  "joinedAt": "2024-01-01 00:00:00,000",
+  "leftAt": null
+}
+
+/* Adds a new user position with the specified details. Use \N or null for 'leftAt' if position is ongoing. */
+
+---
+
+## Update User Position
+PUT http://localhost:3001/api/v1/user-positions/projFour-back
+Content-Type: application/json
+
+{
+  "leftAt": "2024-04-30 00:00:00,000"
+}
+
+/* Updates the 'leftAt' date of the user position with ID 'projFour-back'. */
+
+---
+
+## Delete User Position
+DELETE http://localhost:3001/api/v1/user-positions/projOne-manager
+Content-Type: application/json
+
+/* Deletes the user position with ID 'projOne-manager'. */

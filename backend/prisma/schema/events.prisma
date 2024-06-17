@@ -1,0 +1,23 @@
+model Event {
+    id String @id @default(uuid())
+
+    title       String
+    description String
+    type        EventType
+
+    location  String
+    startDate DateTime
+    endDate   DateTime?
+
+    createdAt DateTime @default(now())
+    updatedAt DateTime @updatedAt
+
+    @@map("events")
+}
+
+enum EventType {
+    BREAD_AND_GAMES
+    TECH_CLUB
+    GUEST_LECTURE
+    WORKSHOP
+}

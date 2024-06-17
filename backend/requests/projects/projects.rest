@@ -1,0 +1,65 @@
+/* 
+   Available Project IDs:
+   - ProjectFour
+   - ProjectOne
+   - ProjectThree
+   - ProjectTwo
+*/
+
+---
+
+## Get All Projects
+GET http://localhost:3001/api/v1/projects
+Content-Type: application/json
+
+/* Retrieves all projects. */
+
+---
+
+## Get Project by ID
+GET http://localhost:3001/api/v1/projects/ProjectOne
+Content-Type: application/json
+
+/* Retrieves details of ProjectOne. */
+
+---
+
+## Create Project
+POST http://localhost:3001/api/v1/projects
+Content-Type: application/json
+
+{
+  "id": "NewProject",
+  "name": "New Project Name",
+  "description": "Description of the new project.",
+  "type": "INTERNAL",
+  "status": "ONGOING",
+  "isUnderNDA": 0,
+  "startDate": "2024-01-01",
+  "endDate": "2024-12-31"
+}
+
+/* Creates a new project with specified details.
+   Available Project Types: INTERNAL, EXTERNAL
+   Available Project Statuses: UPCOMING, ONGOING, COMPLETED
+*/
+
+---
+
+## Update Project
+PUT http://localhost:3001/api/v1/projects/ProjectOne
+Content-Type: application/json
+
+{
+  "endDate": "2024-12-31"
+}
+
+/* Updates the end date of ProjectOne. */
+
+---
+
+## Delete Project
+DELETE http://localhost:3001/api/v1/projects/ProjectOne
+Content-Type: application/json
+
+/* Deletes ProjectOne. */

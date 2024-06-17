@@ -1,0 +1,59 @@
+/*
+   Available Skills:
+   - Figma
+   - Java
+   - JavaScript
+   - Leadership
+   - Node.js
+   - React.js
+   - TypeScript
+*/
+
+---
+
+## Get All Skills
+GET http://localhost:3001/api/v1/skills
+Content-Type: application/json
+
+/* Retrieves all skills available in the system. */
+
+---
+
+## Get Skill by ID
+GET http://localhost:3001/api/v1/skills/java
+Content-Type: application/json
+
+/* Retrieves details of the skill with ID 'java'. */
+
+---
+
+## Add Skill
+POST http://localhost:3001/api/v1/skills
+Content-Type: application/json
+
+{
+  "id": "new-skill-id",
+  "name": "New Skill"
+}
+
+/* Adds a new skill with the specified attributes. Replace placeholders with actual data. */
+
+---
+
+## Update Skill
+PUT http://localhost:3001/api/v1/skills/java
+Content-Type: application/json
+
+{
+  "name": "Updated Java Skill"
+}
+
+/* Updates the name of the skill with ID 'java' to 'Updated Java Skill'. */
+
+---
+
+## Delete Skill
+DELETE http://localhost:3001/api/v1/skills/java
+Content-Type: application/json
+
+/* Deletes the skill with ID 'java'. */

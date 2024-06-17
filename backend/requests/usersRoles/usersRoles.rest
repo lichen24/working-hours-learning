@@ -1,0 +1,57 @@
+/*
+   Available Roles:
+   - designer
+   - frontend
+   - manager
+   - backend
+*/
+
+---
+
+## Get All User Roles
+GET http://localhost:3001/api/v1/user-roles
+Content-Type: application/json
+
+/* Retrieves all user roles in the system. */
+
+---
+
+## Get User Role by User ID
+GET http://localhost:3001/api/v1/user-roles/2908c2af-ea84-4c91-ace1-af3a78456dcf
+Content-Type: application/json
+
+/* Retrieves details of user roles for the user with ID '2908c2af-ea84-4c91-ace1-af3a78456dcf'. */
+
+---
+
+## Add User Role
+POST http://localhost:3001/api/v1/user-roles
+Content-Type: application/json
+
+{
+  "userId": "12345678-abcd-1234-efgh-abcdef123456",
+  "roleId": "manager",
+  "isInterested": 1
+}
+
+/* Adds a new user role for the specified user with the roleId and isInterested status (0 or 1). */
+
+---
+
+## Update User Role
+PUT http://localhost:3001/api/v1/user-roles/2908c2af-ea84-4c91-ace1-af3a78456dcf/designer
+Content-Type: application/json
+
+{
+  "isInterested": 1
+}
+
+/* Updates the 'isInterested' status of the user role with roleId 'designer' for the user with ID '2908c2af-ea84-4c91-ace1-af3a78456dcf'. */
+
+---
+
+## Delete User Role
+DELETE http://localhost:3001/api/v1/user-roles/5a8d7974-d305-48df-8201-ea6144d1b84c/frontend
+Content-Type: application/json
+
+/* Deletes the user role with roleId 'frontend' for the user with ID '5a8d7974-d305-48df-8201-ea6144d1b84c'. */

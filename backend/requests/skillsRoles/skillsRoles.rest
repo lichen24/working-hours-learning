@@ -1,0 +1,73 @@
+/*
+   Available Skills:
+   - Figma
+   - Java
+   - JavaScript
+   - Leadership
+   - Node.js
+   - React.js
+   - TypeScript
+
+   Available Roles:
+   - Backend Developer
+   - Designer
+   - Frontend Developer
+   - Project Manager
+*/
+
+---
+
+## Get All Skill-Role Associations
+GET http://localhost:3001/api/v1/skillsroles
+Content-Type: application/json
+
+/* Retrieves all associations between skills and roles available in the system. */
+
+---
+
+## Get Roles by Skill ID
+GET http://localhost:3001/api/v1/skillsroles/java
+Content-Type: application/json
+
+/* Retrieves all roles associated with the skill 'java'. */
+
+---
+
+## Get Skills by Role ID
+GET http://localhost:3001/api/v1/skillsroles/backend
+Content-Type: application/json
+
+/* Retrieves all skills associated with the role 'backend'. */
+
+---
+
+## Add Skill-Role Association
+POST http://localhost:3001/api/v1/skillsroles
+Content-Type: application/json
+
+{
+  "skillId": "figma",
+  "roleId": "designer"
+}
+
+/* Associates the skill 'figma' with the role 'designer'. Replace placeholders with actual data. */
+
+---
+
+## Update Skill-Role Association
+PUT http://localhost:3001/api/v1/skillsroles/java/backend
+Content-Type: application/json
+
+{
+  "roleId": "backend developer"
+}
+
+/* Updates the role associated with the skill 'java' to 'backend developer'. */
+
+---
+
+## Delete Skill-Role Association
+DELETE http://localhost:3001/api/v1/skillsroles/java/backend
+Content-Type: application/json
+
+/* Deletes the association between the skill 'java' and the role 'backend'. */

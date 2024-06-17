@@ -1,0 +1,74 @@
+/* 
+   Available Fields:
+   - id
+   - priority
+   - body
+   - status
+   - appliedAt
+   - applicantId
+   - projectId
+   - roleId
+
+   Available IDs for roleId:
+   - manager
+   - frontend
+   - backend
+   - designer
+*/
+
+---
+
+## Get All Project Applications
+GET http://localhost:3001/api/v1/projectapplications
+Content-Type: application/json
+
+/* Retrieves all project applications. */
+
+---
+
+## Get Project Application by ID
+GET http://localhost:3001/api/v1/projectapplications/Application0
+Content-Type: application/json
+
+/* Retrieves details of the project application with ID "Application0". */
+
+---
+
+## Create Project Application
+POST http://localhost:3001/api/v1/projectapplications
+Content-Type: application/json
+
+{
+  "id": "new_application_id",
+  "priority": 1,
+  "body": "Your application body text here...",
+  "status": "OPEN",
+  "appliedAt": "2024-06-18 12:00:00,000",
+  "applicantId": "applicant_id",
+  "projectId": "project_id",
+  "roleId": "role_id"
+}
+
+/* Creates a new project application with the specified details.
+   Available IDs for roleId: manager, frontend, backend, designer
+*/
+
+---
+
+## Update Project Application
+PUT http://localhost:3001/api/v1/projectapplications/Application0
+Content-Type: application/json
+
+{
+  "status": "ACCEPTED"
+}
+
+/* Updates the project application with ID "Application0" to change the status. */
+
+---
+
+## Delete Project Application
+DELETE http://localhost:3001/api/v1/projectapplications/Application0
+Content-Type: application/json
+
+/* Deletes the project application with ID "Application0". */
