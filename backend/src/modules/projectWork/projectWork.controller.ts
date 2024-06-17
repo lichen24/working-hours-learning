@@ -6,6 +6,14 @@ import { RequestError } from "../../utils/errors"
 import { StatusCodes } from "http-status-codes"
 import { courseService } from "../course/course.service"
 
+/**
+ * TODO:
+ * Comments
+ * Refactor everything
+ * Fix Error handling
+ * use ID as params in routes when GET instead of body
+  */
+
 //Creates new projectWork entry
 const createNewProjectWork = async (req: Request, res: Response) => {
   const body = req.body as z.infer<

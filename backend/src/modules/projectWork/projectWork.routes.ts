@@ -6,6 +6,12 @@ import { authMiddleware } from "../../middleware/auth"
 
 export const projectWorkRouter = express.Router()
 
+/**
+ * TODO:
+ * Check all routes that they work, possible errors
+ * use ID as params in routes when GET instead of body
+ */
+
 //Create work
 projectWorkRouter.post(
   "/",

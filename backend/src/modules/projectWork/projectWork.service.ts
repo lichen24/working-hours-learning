@@ -5,6 +5,14 @@ import { Prisma } from "@prisma/client"
 import { RequestError } from "../../utils/errors"
 import { StatusCodes } from "http-status-codes"
 
+/**
+ * TODO:
+ * Refactor everything
+ * Commenting
+ * Fix error handling
+ * use ID as params in routes when GET instead of body
+ */
+
 //Service for creating projectwork
 const create = async (
   input: z.infer<typeof ProjectWorkValidator.createProjectWork>["body"],

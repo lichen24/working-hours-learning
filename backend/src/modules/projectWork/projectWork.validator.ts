@@ -1,5 +1,14 @@
 import { z } from "zod"
 
+/**
+ * TODO:
+ * Commenting
+ * Review everything
+ * Fix possible problems
+ */
+
+
+
 const weekId = z.string() // need to be verified to avoid crash from db
 const courseId = z.string() // need to be verified to avoid crash from db
 const projectId = z.string() // need to be verified to avoid crash from db
