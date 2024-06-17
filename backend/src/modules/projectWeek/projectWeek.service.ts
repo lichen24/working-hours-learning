@@ -4,7 +4,6 @@ import { z } from "zod"
 import { Prisma } from "@prisma/client"
 import { RequestError } from "../../utils/errors"
 import { StatusCodes } from "http-status-codes"
-import { Request, Response } from "express"
 
 /**
  * Function to create a new week entry
@@ -131,7 +130,6 @@ const getCourse = async (unique: Prisma.CourseWhereUniqueInput) => {
   return course
 }
 
-
 const getProject = async (unique: Prisma.ProjectWhereUniqueInput) => {
   const project = await client.project.findUnique({
     where: unique,
@@ -142,14 +140,6 @@ const getProject = async (unique: Prisma.ProjectWhereUniqueInput) => {
   }
 
     return project
-}
-
-const fetchUserId = async (req: Request, res: Response) => {
-  const userId = req.user!.userId
-  if (!userId) {
-    throw new RequestError(StatusCodes.NOT_FOUND, "UserID not found!")
-  }
-  return userId
 }
 
 //Function to get current week seems to work, note considers january 1 to be in first week always and starting from there its not perfect
@@ -175,5 +165,4 @@ export const projectWeekService = {
   getCourseAllWork,
   deleteWeek,
   getCurrentWeekNumber,
-  fetchUserId,
 }

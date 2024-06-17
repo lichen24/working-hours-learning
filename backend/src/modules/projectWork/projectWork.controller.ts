@@ -5,14 +5,13 @@ import { ProjectWorkValidator } from "./projectWork.validator"
 import { RequestError } from "../../utils/errors"
 import { StatusCodes } from "http-status-codes"
 import { courseService } from "../course/course.service"
-import { projectWeekService } from "../projectWeek/projectWeek.service"
 
 //Creates new projectWork entry
 const createNewProjectWork = async (req: Request, res: Response) => {
   const body = req.body as z.infer<
     typeof ProjectWorkValidator.createProjectWork
   >["body"]
-  const userId = await projectWeekService.fetchUserId(req, res)
+  const userId = req.user!.userId
 
   await projectWorkService.getProject({ id: body.projectId })
 
@@ -80,7 +79,7 @@ const getProjectWork = async (req: Request, res: Response) => {
 
 //Get all work done for course
 const ProjectHoursFromFullCourse = async (req: Request, res: Response) => {
-  const userId = await projectWeekService.fetchUserId(req, res)
+  const userId = req.user!.userId
   const body = req.body as z.infer<
     typeof ProjectWorkValidator.getFullCourse
   >["body"]
@@ -98,7 +97,7 @@ const ProjectHoursFromFullCourse = async (req: Request, res: Response) => {
 
 //Get all work done for course REMOTE
 const ProjectHoursFullCourseRemote = async (req: Request, res: Response) => {
-  const userId = await projectWeekService.fetchUserId(req, res)
+  const userId = req.user!.userId
   const body = req.body as z.infer<
     typeof ProjectWorkValidator.getFullCourse
   >["body"]
@@ -119,7 +118,7 @@ const ProjectHoursFullCourseRemote = async (req: Request, res: Response) => {
 
 //Get all work done for course ONSITE
 const ProjectHoursFullCourseSite = async (req: Request, res: Response) => {
-  const userId = await projectWeekService.fetchUserId(req, res)
+  const userId = req.user!.userId
   const body = req.body as z.infer<
     typeof ProjectWorkValidator.getFullCourse
   >["body"]
@@ -140,7 +139,7 @@ const ProjectHoursFullCourseSite = async (req: Request, res: Response) => {
 
 //Get all work done in week
 const getWeeksProjectWork = async (req: Request, res: Response) => {
-  const userId = await projectWeekService.fetchUserId(req, res)
+  const userId = req.user!.userId
   const body = req.body as z.infer<
     typeof ProjectWorkValidator.projectWorkWeekGet
   >["body"]
@@ -165,7 +164,7 @@ const getWeeksProjectWork = async (req: Request, res: Response) => {
 }
 
 const getWeeksProjectWorkOnsite = async (req: Request, res: Response) => {
-  const userId = await projectWeekService.fetchUserId(req, res)
+  const userId = req.user!.userId
   const body = req.body as z.infer<
     typeof ProjectWorkValidator.projectWorkWeekGet
   >["body"]
@@ -190,7 +189,7 @@ const getWeeksProjectWorkOnsite = async (req: Request, res: Response) => {
   })
 }
 const getWeeksProjectWorkRemote = async (req: Request, res: Response) => {
-  const userId = await projectWeekService.fetchUserId(req, res)
+  const userId = req.user!.userId
   const body = req.body as z.infer<
     typeof ProjectWorkValidator.projectWorkWeekGet
   >["body"]
@@ -216,7 +215,7 @@ const getWeeksProjectWorkRemote = async (req: Request, res: Response) => {
 }
 //Get all work done for project
 const ProjectHoursFromFullProject = async (req: Request, res: Response) => {
-  const userId = await projectWeekService.fetchUserId(req, res)
+  const userId = req.user!.userId
   const body = req.body as z.infer<
     typeof ProjectWorkValidator.getFullProject
   >["body"]
@@ -242,7 +241,7 @@ const ProjectHoursFromFullProject = async (req: Request, res: Response) => {
 
 //Get all work done for course REMOTE
 const ProjectHoursFullProjectRemote = async (req: Request, res: Response) => {
-  const userId = await projectWeekService.fetchUserId(req, res)
+  const userId = req.user!.userId
   const body = req.body as z.infer<
     typeof ProjectWorkValidator.getFullProject
   >["body"]
@@ -268,7 +267,7 @@ const ProjectHoursFullProjectRemote = async (req: Request, res: Response) => {
 
 //Get all work done for course ONSITE
 const ProjectHoursFullProjectSite = async (req: Request, res: Response) => {
-  const userId = await projectWeekService.fetchUserId(req, res)
+  const userId = req.user!.userId
   const body = req.body as z.infer<
     typeof ProjectWorkValidator.getFullProject
   >["body"]

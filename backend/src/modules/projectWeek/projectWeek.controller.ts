@@ -13,7 +13,7 @@ const createNewProjectWeek = async (req: Request, res: Response) => {
     typeof projectWeekValidator.createProjectWeek
   >["body"]
 
-  const userId = await projectWeekService.fetchUserId(req, res)
+  const userId = req.user!.userId
 
   const week = projectWeekService.getCurrentWeekNumber()
   const dataWithUserId = {
@@ -55,7 +55,7 @@ const SentWeek = async (req: Request, res: Response) => {
 }
 
 const getUserWeeks = async (req: Request, res: Response) => {
-  const userId = await projectWeekService.fetchUserId(req, res)
+  const userId = req.user!.userId
   const week = await projectWeekService.getUser(userId)
   if (!week) {
     throw new RequestError(StatusCodes.BAD_REQUEST, "Issue with non existing")

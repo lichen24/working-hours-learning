@@ -14,7 +14,7 @@ const createNewPlaybookEntry = async (req: Request, res: Response) => {
     typeof playbookValidator.createPlaybook
   >["body"]
 
-  const userId = await playbookService.fetchUserId(req, res)
+  const userId = req.user!.userId
   const courseData = await playbookService.getCourseInfoForStudent(req, res)
   const semester = playbookService.getSemesterFromMonth()
 
@@ -35,7 +35,6 @@ const createNewPlaybookEntry = async (req: Request, res: Response) => {
  */
 const listPlaybooks = async (req: Request, res: Response) => {
   const data = await playbookService.getAll()
-  playbookService.fetchUserId(req, res)
   res.status(StatusCodes.OK).json(data)
 }
 

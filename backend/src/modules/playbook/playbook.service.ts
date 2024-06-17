@@ -134,19 +134,6 @@ const deleteById = async (id: string) => {
 }
 
 /**
- * Function used to fetch the ID of currently logged-in user
- *
- * @returns user's ID
- */
-const fetchUserId = async (req: Request, res: Response) => {
-  const userId = req.user!.userId
-  if (!userId) {
-    throw new RequestError(StatusCodes.NOT_FOUND, "UserID not found!")
-  }
-  return userId
-}
-
-/**
  * Function to get student's courses and process them
  *
  * @param studentId - Student's ID
@@ -168,7 +155,7 @@ const getStudentsCourses = async (studentId: string) => {
  * @returns course's ID and if the course is an internship
  */
 const getCourseInfoForStudent = async (req: Request, res: Response) => {
-  const userId = await playbookService.fetchUserId(req, res)
+  const userId = req.user!.userId
 
   const studentsCourses = await playbookService.getStudentsCourses(userId)
   const reversedStudentsCourses = studentsCourses.slice().reverse()
@@ -220,7 +207,6 @@ export const playbookService = {
   getAll,
   getById,
   deleteById,
-  fetchUserId,
   getStudentsCourses,
   getByStudentId,
   getByCourseId,
