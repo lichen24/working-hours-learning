@@ -390,7 +390,7 @@ async function main() {
       console.log(`Failed to create project work on "${entryNumberId}"`)
     }
   }
-  // Store created users
+
   const selfAssessmentsWithValidUserIds = hardcodedSelfAssessments.map(
     (assessment) => {
       const randomUser = randomItem(fakeUsers)
@@ -419,10 +419,10 @@ async function main() {
 
       const createdAssessment = await client.selfAssessment.create({
         data: {
+          ...assessmentData,
           userId: user.id,
           courseId: course.id,
           projectId: project.id,
-          ...assessmentData,
         },
       })
 
@@ -432,44 +432,26 @@ async function main() {
     console.error("Error seeding self assessments:", error)
   }
 
-  const peerAssessmentsWithValidUserIds = hardcodedPeerAssessments.map(assessment => {
-    const assessorId = randomItem(fakeUsers).id;
-    const assessedId = randomItem(fakeUsers).id;
-    const courseId = "intern";
-    const projectId = "ProjectOne";
-    return { ...assessment, assessorId, assessedId, courseId, projectId, negativeText: '' };
-  });
-  
-  try {
-    for (const assessment of peerAssessmentsWithValidUserIds) {
-      const { assessorId, assessedId, courseId, projectId, ...assessmentData } = assessment;  
+  for (const assessment of [...hardcodedPeerAssessments]) {
+    const assesserId = randomItem(fakeUsers)
+    const assessedId = randomItem(fakeUsers)
+    try {
       const createdPeerAssessment = await client.peerAssessment.create({
         data: {
-          assesserId: assessorId,
-          assessedId: assessedId,
-          courseId: courseId,
-          projectId: projectId,
-          activeGrade: 0,
-          attendanceGrade: 0,
-          performanceGrade: 0,
-          technicalGrade: 0,
-          softSkillsGrade: 0,
-          describeGrade: 0,
-          positiveText: assessment.positiveText,
-          negativeText: assessment.negativeText,
-          workAgainGrade: 0,
-          freeWord: assessment.freeWord,
+          ...assessment,
+          assesserId: assesserId.id,
+          assessedId: assessedId.id,
         },
-      });
-  
-      console.log(`Created peer assessment with id "${createdPeerAssessment.id}"`);
-    }
-  } catch (error) {
-    console.error('Error seeding peer assessments:', error);
-  }
-  
-}
+      })
 
+      console.log(
+        `Created peer assessment with id "${createdPeerAssessment.id}"`
+      )
+    } catch (error) {
+      console.error("Error seeding peer assessments:", error)
+    }
+  }
+}
 
 main()
   .catch((e) => {
