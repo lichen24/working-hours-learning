@@ -6,6 +6,17 @@ import { RequestError } from "../../utils/errors"
 import { StatusCodes } from "http-status-codes"
 
 /**
+ * TODO:
+ * get: function refactoring + maybe delete? It is not used anywhere or completing the route
+ * Update: change so weekId comes from params
+ * sent: Better naming, comment and refactor
+ * getUser: Better naming, comments and refactor
+ * getCurrentWeek: refactor
+ * getCourseAllWork: Refactor + it is not used anywhere????? + naming
+ * getCurrentWeekNumber: Possibly refactor
+ */
+
+/**
  * Function to create a new week entry
  *
  * @param data - All data for a week entry
@@ -21,7 +32,6 @@ const create = async (data: Prisma.ProjectWeekUncheckedCreateInput) => {
 }
 
 //Function for getting unique week
-//Is this called anywhere??????????????????? Route needed?
 const get = async (unique: Prisma.ProjectWeekWhereUniqueInput) => {
   return await client.projectWeek.findUnique({
     where: unique,
@@ -33,6 +43,7 @@ const get = async (unique: Prisma.ProjectWeekWhereUniqueInput) => {
  * @param data - All necessary data for the Project week entry
  * @param where - Week's ID
  * @returns - updated project Week entry object
+ *
  */
 const update = async (
   data: Prisma.ProjectWeekUpdateInput,
@@ -52,8 +63,7 @@ const update = async (
   })
 }
 
-//sent existing week and all projects under it ??????????????????? <--- needs clearing
-//TODO: refactor
+//sent existing week and all projects under it
 const sent = async (
   data: z.infer<typeof projectWeekValidator.sentProjectWeek>["body"]
 ) => {
@@ -67,7 +77,6 @@ const sent = async (
   return weekSent
 }
 
-//TODO:refactor
 const getUser = async (id: string) => {
   const weekUser = await client.projectWeek.findMany({
     where: { userId: id },
@@ -78,7 +87,6 @@ const getUser = async (id: string) => {
   return weekUser
 }
 
-//TODO: refactor
 const getCurrentWeek = async (userId: string) => {
   const week = getCurrentWeekNumber()
   const weekUser = await client.projectWeek.findMany({
@@ -91,8 +99,6 @@ const getCurrentWeek = async (userId: string) => {
 }
 
 //Gets all work done but not hours calculated
-//This isn't used anywhere?? Is this necessary???
-//TODO: refactor
 const getCourseAllWork = async (
   userId: string,
   data: z.infer<typeof projectWeekValidator.getFullCourse>["body"]
@@ -177,7 +183,6 @@ const getProject = async (unique: Prisma.ProjectWhereUniqueInput) => {
 }
 
 //Function to get current week seems to work, note considers january 1 to be in first week always and starting from there its not perfect
-//TODO: refactor + better commentation
 function getCurrentWeekNumber(): number {
   const now = new Date()
   const start = new Date(now.getFullYear(), 0, 1)

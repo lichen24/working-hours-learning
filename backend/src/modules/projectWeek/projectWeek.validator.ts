@@ -1,5 +1,12 @@
 import { z } from "zod"
 
+/**
+ * TODO:
+ * Better comments
+ * Check params and body
+ * Update everything according to routes
+ */
+
 const adminsComment = z.string()
 const courseId = z.string() // need to be verified to avoid crash from db
 const userId = z.string() // need to be verified to avoid crash from db
