@@ -5,15 +5,6 @@ import { projectWeekValidator } from "./projectWeek.validator"
 import { RequestError } from "../../utils/errors"
 import { StatusCodes } from "http-status-codes"
 
-//FetchUser
-export const FetchUser = async (req: Request, res: Response) => {
-  const userId = req.user!.userId
-  if (!userId) {
-    throw new RequestError(StatusCodes.NOT_FOUND, "USER NOT FOUND")
-  }
-  return userId
-}
-
 //Creates new project week, also check that theres no existing week by same id
 
 //try catch me could not get foreign key error handling to work otherwise
@@ -22,7 +13,7 @@ const createNewProjectWeek = async (req: Request, res: Response) => {
     typeof projectWeekValidator.createProjectWeek
   >["body"]
 
-  const userId = await FetchUser(req, res)
+  const userId = await projectWeekService.fetchUserId(req, res)
 
   const week = projectWeekService.getCurrentWeekNumber()
   const dataWithUserId = {
@@ -64,7 +55,7 @@ const SentWeek = async (req: Request, res: Response) => {
 }
 
 const getUserWeeks = async (req: Request, res: Response) => {
-  const userId = await FetchUser(req, res)
+  const userId = await projectWeekService.fetchUserId(req, res)
   const week = await projectWeekService.getUser(userId)
   if (!week) {
     throw new RequestError(StatusCodes.BAD_REQUEST, "Issue with non existing")
