@@ -6,7 +6,9 @@ import errorHandler from "./middleware/errorHandler"
 import requestLogger from "./middleware/requestLogger"
 import { applicationRouter } from "./modules/application/application.routes"
 import { authRouter } from "./modules/authentication/auth.routes"
+import { competenceTrackRouter } from "./modules/competenceTrack/competenceTrack.routes"
 import { courseRouter } from "./modules/course/course.routes"
+import { notificationRouter } from "./modules/notifications/notification.routes"
 import { peerAssessmentRouter } from "./modules/peerAssessment/peerAssessment.routes"
 import { playbookRouter } from "./modules/playbook/playbook.routes"
 import { projectRouter } from "./modules/project/project.routes"
@@ -17,7 +19,6 @@ import { skillRouter } from "./modules/skill/skill.routes"
 import { studyTrackRouter } from "./modules/studyTrack/studyTrack.routes"
 import { userRouter } from "./modules/users/user.routes"
 import { varausAppRouter } from "./modules/varausapp/varausapp.routes"
-import { competenceTrackRouter } from "./modules/competenceTrack/competenceTrack.routes"
 
 dotenv.config()
 const app = express()
@@ -46,6 +47,7 @@ apiRouter.use("/application", applicationRouter)
 apiRouter.use("/skills", skillRouter)
 apiRouter.use("/study-tracks", studyTrackRouter)
 apiRouter.use("/competence-tracks", competenceTrackRouter)
+apiRouter.use("/notifications", notificationRouter)
 
 apiRouter.use("/varausapp", varausAppRouter)
 
