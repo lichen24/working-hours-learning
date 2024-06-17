@@ -12,8 +12,18 @@ import {
   hardcodedSampleUsers,
   hardcodedSkills,
   hardcodedStudyTracks,
+  hardcodedProjectApplications,
+  hardcodedUserRoles,
+  hardcodedUserSkills,
+  hardcodedPlayBookEntries,
+  hardcodedProjectSkills,
+  hardcodedProjectWeeks,
+  hardcodedProjectWorks,
+  hardcodedSelfAssessments,
+  hardcodedPeerAssessments,
 } from "./data"
 import { generateReservables } from "./varausapp-data"
+import { ApplicationStatus } from "@prisma/client"
 
 async function main() {
   //  Varausapp seed data   //
@@ -141,7 +151,6 @@ async function main() {
       })
       console.log(`Created project with name "${project.name}"`)
     } catch (err) {
-      console.log(project)
       console.log(err)
       console.error(`Failed to create project with name "${project.name}"`)
     }
@@ -155,6 +164,22 @@ async function main() {
       console.log(`Created course with name "${course.name}"`)
     } catch (err) {
       console.error(`Failed to create course with name "${course.name}"`)
+    }
+  }
+  for (let i = 0; i < 20; i++) {
+    const user = fakeUsers[i]
+    const course = hardcodedCourse[i % 5]
+    try {
+      await client.coursesOnStudent.create({
+        data: {
+          courseId: course.id,
+          studentId: user.id,
+        },
+      })
+      console.log(`Created "${user.email}" on "${course.id}"`)
+    } catch (err) {
+      console.log(err)
+      console.log(`Failed to create student on "${course.id}"`)
     }
   }
   for (const openPosition of [...hardcodedOpenPositions]) {
@@ -196,9 +221,234 @@ async function main() {
       })
       console.log("Created role on project")
     } catch (err) {
-      console.log(memberRole)
       console.log(err)
       console.error(`Failed to create role on project`)
+    }
+  }
+  const statusTypes = [
+    ApplicationStatus.OPEN,
+    ApplicationStatus.ACCEPTED,
+    ApplicationStatus.REJECTED,
+  ]
+  for (let i = 0; i < 12; i++) {
+    const user = fakeUsers[i]
+    const project = hardcodedProjects[i % 3]
+    const role = hardcodedRoles[i % 4]
+    const application = hardcodedProjectApplications[i % 3]
+    const applicationId = "Application" + i
+    const status = randomItem(statusTypes)
+
+    try {
+      await client.applicationsOnProject.create({
+        data: {
+          ...application,
+          id: applicationId,
+          status: status,
+          applicantId: user.id,
+          projectId: project.id,
+          roleId: role.id,
+        },
+      })
+      console.log(`Created application on "${project.id}"`)
+    } catch (err) {
+      console.log(err)
+      console.log(`Failed to create application on "${project.id}"`)
+    }
+  }
+
+  for (const userRole of [...hardcodedUserRoles]) {
+    const user = randomItem(fakeUsers)
+    try {
+      await client.rolesOnUser.create({
+        data: {
+          userId: user.id,
+          roleId: userRole.roleId,
+          isInterested: userRole.isInterested,
+        },
+      })
+      console.log(`Created user role with name "${userRole.userId}"`)
+    } catch (err) {
+      console.error(`Failed to create user role with name "${userRole.userId}"`)
+    }
+  }
+
+  for (const userSkill of hardcodedUserSkills) {
+    const user = randomItem(fakeUsers)
+    try {
+      const existingSkill = await client.skill.findUnique({
+        where: { id: userSkill.skillId },
+      })
+
+      if (!existingSkill) {
+        console.error(`Skill with id ${userSkill.skillId} does not exist.`)
+        continue
+      }
+
+      await client.skillsOnUser.create({
+        data: {
+          userId: user.id,
+          skillId: userSkill.skillId,
+          wantToLearn: userSkill.wantToLearn,
+        },
+      })
+      console.log(
+        `Created user skill with skillId "${userSkill.skillId}" for user "${user.id}"`
+      )
+    } catch (err) {
+      console.error(
+        `Failed to create user skill with skillId "${userSkill.skillId}" for user "${user.id}"`,
+        err
+      )
+    }
+  }
+  for (const playbookEntry of [...hardcodedPlayBookEntries]) {
+    const user = randomItem(fakeUsers)
+    let length = 0
+    if (playbookEntry.internshipLength !== 0) {
+      length = randomItem([7, 14])
+    }
+
+    try {
+      await client.playBookEntry.create({
+        data: {
+          ...playbookEntry,
+          internshipLength: length,
+          studentId: user.id,
+        },
+      })
+      console.log(`Created playbook entry on "${playbookEntry.courseId}"`)
+    } catch (err) {
+      console.log(err)
+      console.log(
+        `Failed to create playbook entry on "${playbookEntry.courseId}}"`
+      )
+    }
+  }
+  for (const projectSkills of [...hardcodedProjectSkills]) {
+    try {
+      await client.skillOnProject.create({
+        data: projectSkills,
+      })
+      console.log(
+        `Created "${projectSkills.skillId}" on ${projectSkills.projectId}`
+      )
+    } catch (err) {
+      console.log(err)
+      console.log(
+        `Failed to create "${projectSkills.skillId}" on "${projectSkills.projectId}"`
+      )
+    }
+  }
+  for (let i = 0; i < 15; i++) {
+    const user = fakeUsers[i % 5]
+    const project = hardcodedProjects[i % 4]
+    const course = hardcodedCourse[i % 5]
+    const entryNumberId = "Entry" + i
+    const projectWeek = hardcodedProjectWeeks[0]
+    const randomAcceptStatus = randomItem([true, false])
+    const randomStatus = randomItem([true, false])
+    const randomWeekNr = randomItem([40, 50, 51, 43, 35, 2])
+
+    const projectWork = hardcodedProjectWorks[0]
+    const workId = "Work" + i
+    const randomRole = randomItem(hardcodedRoles)
+
+    try {
+      await client.projectWeek.create({
+        data: {
+          ...projectWeek,
+          weekId: entryNumberId,
+          userId: user.id,
+          projectId: project.id,
+          courseId: course.id,
+          accepted: randomAcceptStatus,
+          sent: randomStatus,
+          week: randomWeekNr,
+        },
+      })
+      console.log(`Created project week "${entryNumberId}"`)
+    } catch (err) {
+      console.log(err)
+      console.log(`Failed to create project week "${entryNumberId}"`)
+    }
+    try {
+      await client.projectWork.create({
+        data: {
+          ...projectWork,
+          id: workId,
+          projectId: project.id,
+          userId: user.id,
+          courseId: course.id,
+          weekId: entryNumberId,
+          remoteWork: randomStatus,
+          roleId: randomRole.id,
+        },
+      })
+      console.log(`Created project work on "${entryNumberId}`)
+    } catch (err) {
+      console.log(err)
+      console.log(`Failed to create project work on "${entryNumberId}"`)
+    }
+  }
+
+  const selfAssessmentsWithValidUserIds = hardcodedSelfAssessments.map(
+    (assessment) => {
+      const randomUser = randomItem(fakeUsers)
+      return { ...assessment, userId: randomUser.id }
+    }
+  )
+
+  try {
+    for (const assessment of selfAssessmentsWithValidUserIds) {
+      const { userId, courseId, projectId, ...assessmentData } = assessment
+      const user = await client.user.findUnique({ where: { id: userId } })
+      const course = await client.course.findUnique({ where: { id: courseId } })
+      const project = await client.project.findUnique({
+        where: { id: projectId },
+      })
+
+      if (!user || !course || !project) {
+        console.error(
+          `One or more entities not found for assessment ${assessment.id}`
+        )
+        console.log(
+          `User found: ${!!user}, Course found: ${!!course}, Project found: ${!!project}`
+        )
+        continue
+      }
+
+      const createdAssessment = await client.selfAssessment.create({
+        data: {
+          ...assessmentData,
+          userId: user.id,
+          courseId: course.id,
+          projectId: project.id,
+        },
+      })
+
+      console.log(`Created self assessment with id "${createdAssessment.id}"`)
+    }
+  } catch (error) {
+    console.error("Error seeding self assessments:", error)
+  }
+
+  for (const assessment of [...hardcodedPeerAssessments]) {
+    const assesserId = randomItem(fakeUsers)
+    const assessedId = randomItem(fakeUsers)
+    try {
+      const createdPeerAssessment = await client.peerAssessment.create({
+        data: {
+          ...assessment,
+          assesserId: assesserId.id,
+          assessedId: assessedId.id,
+        },
+      })
+
+      console.log(
+        `Created peer assessment with id "${createdPeerAssessment.id}"`
+      )
+    } catch (error) {
+      console.error("Error seeding peer assessments:", error)
     }
   }
 }

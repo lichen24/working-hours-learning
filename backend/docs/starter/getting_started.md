@@ -37,7 +37,7 @@ Style guide docs can be found [here](style_guide.md)
 - Bcrypt
 - Git
 
-### Quickstart
+### Quick start
 
 ⚠️ **Note**: This project requires Node.js 20.9.0 to run
 
@@ -67,8 +67,10 @@ $ npm run prettier # Run prettier formatting
 ```bash
 npx prisma migrate # Migrate changes made to the database
 npx prisma generate # Generate Prisma client, should run after each change in the database
-npm run seed # Seed the database with pre-generated data
+npm run seed:up/seed:down # Seed/de-seed the database with pre-generated data
 ```
+
+More about [seeding](../seeding.md)
 
 ### Technical Details
 
@@ -76,10 +78,3 @@ This project uses **RS256 Json Web Tokens** for user authtentication.
 For database operations [Prisma](https://www.prisma.io/) along with **MariaDb/MySQL** is used.
 Unit tests are run with [Jest](https://jestjs.io/). RESTful API is made with [Express](https://expressjs.com/).
 The API uses [Zod](https://zod.dev/) for validation and typings for a nicer developer experience.
-
-### Security Details - WHAT TO KNOW FOR FILLING AND FILL ME
-
-Whitelist is needed for file formats that are to be saved in database, example for image files and document files.
-Make sure you cant just take admin cookie
-Maybe store token also in back end for login and for session for extra security ????
-OWASP TOP 10 CHECK

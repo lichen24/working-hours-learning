@@ -35,6 +35,7 @@ model User {
   projectWeeks     ProjectWeek[]
   playBookEntrys   PlayBookEntry[]
   booking          Booking[]
+  notification     Notification[]
 
   @@map("users")
 }
