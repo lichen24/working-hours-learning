@@ -5,9 +5,11 @@ import { projectWeekValidator } from "./projectWeek.validator"
 import { RequestError } from "../../utils/errors"
 import { StatusCodes } from "http-status-codes"
 
-//Creates new project week, also check that theres no existing week by same id
-
-//try catch me could not get foreign key error handling to work otherwise
+/**
+ * Function to create a new project week
+ * 
+ * responds with CREATED (201)
+ */
 const createNewProjectWeek = async (req: Request, res: Response) => {
   const body = req.body as z.infer<
     typeof projectWeekValidator.createProjectWeek
@@ -26,6 +28,12 @@ const createNewProjectWeek = async (req: Request, res: Response) => {
   res.sendStatus(StatusCodes.CREATED)
 }
 
+/**
+ * Function to update existing project week
+ * 
+ * Checks if week and project ID is given
+ * Responds with OK (200)
+ */
 const updateExistingProjectWeek = async (req: Request, res: Response) => {
   const body = req.body as z.infer<
     typeof projectWeekValidator.updateProjectWeek
@@ -45,7 +53,11 @@ const updateExistingProjectWeek = async (req: Request, res: Response) => {
   res.sendStatus(StatusCodes.OK)
 }
 
-//Sends week for review
+/**
+ * This function is apparently for sending a week
+ * 
+ * currently I'm not able to add more work under the same course in different projects??
+ */
 const SentWeek = async (req: Request, res: Response) => {
   const projectWeekBody = req.body as z.infer<
     typeof projectWeekValidator.sentProjectWeek
@@ -57,11 +69,10 @@ const SentWeek = async (req: Request, res: Response) => {
 const getUserWeeks = async (req: Request, res: Response) => {
   const userId = req.user!.userId
   const week = await projectWeekService.getUser(userId)
-  if (!week) {
-    throw new RequestError(StatusCodes.BAD_REQUEST, "Issue with non existing")
-  } else {
-    return res.json(week)
+  if(week.length === 0) {
+    throw new RequestError(StatusCodes.NOT_FOUND, "Project weeks not found!")
   }
+  res.json(week)
 }
 
 const deleteWeek = async (req: Request, res: Response) => {
