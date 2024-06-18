@@ -76,15 +76,14 @@ const sendProjectWeek = async (req: Request, res: Response) => {
  *
  * responds with OK (200)
  */
-const getUserWeeks = async (req: Request, res: Response) => {
-  const userId = req.user!.userId
-  const week = await projectWeekService.getUser(userId)
+const listWeeksByUserId = async (req: Request, res: Response) => {
+  const { userId } = req.params as z.infer<
+    typeof projectWeekValidator.getWeeksByUserId
+  >["params"]
 
-  if (week.length === 0) {
-    throw new RequestError(StatusCodes.NOT_FOUND, "Project weeks not found!")
-  }
+  const projectWeek = await projectWeekService.getWeeksByUserId(userId)
 
-  res.status(StatusCodes.OK).json(week)
+  res.status(StatusCodes.OK).json(projectWeek)
 }
 
 /**
@@ -105,6 +104,6 @@ export const projectWeekController = {
   createNewProjectWeek,
   updateExistingProjectWeek,
   sendProjectWeek,
-  getUserWeeks,
+  listWeeksByUserId,
   deleteWeek,
 }

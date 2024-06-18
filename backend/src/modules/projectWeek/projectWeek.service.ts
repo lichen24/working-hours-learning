@@ -6,7 +6,7 @@ import { RequestError } from "../../utils/errors"
 import { StatusCodes } from "http-status-codes"
 
 /**
- * TODO: get: Is this needed? It isn't used anywhere. Route needs completion?
+ * TODO: get: Is this needed? It isn't used anywhere. Route needs completion? DO LATER
  * TODO: sent: Better naming, comment and refactor
  * TODO: getUser: Better naming, comments and refactor
  * TODO: getCurrentWeek: refactor
@@ -68,6 +68,7 @@ const update = async (
 }
 
 /**
+ * Function to send project week
  *
  * @param data - boolean field sent, body should include true
  * @param where - Week ID which comes from URL params
@@ -98,14 +99,20 @@ const sendWeek = async (
   })
 }
 
-const getUser = async (id: string) => {
-  const weekUser = await client.projectWeek.findMany({
-    where: { userId: id },
+/**
+ * Function to get project weeks by user's ID
+ * 
+ * @param unique - user's ID
+ * @returns - an array of project week objects
+ */
+const getWeeksByUserId = async (unique: Prisma.ProjectWeekWhereUniqueInput["userId"]) => {
+  const projectWeek = await client.projectWeek.findMany({
+    where: { userId: unique },
   })
-  if (!weekUser) {
-    throw new RequestError(StatusCodes.NOT_FOUND, "Weeks not found")
+  if (projectWeek.length === 0){
+    throw new RequestError(StatusCodes.NOT_FOUND, "Weeks not found for this user!")
   }
-  return weekUser
+  return projectWeek
 }
 
 const getCurrentWeek = async (userId: string) => {
@@ -221,7 +228,7 @@ export const projectWeekService = {
   get,
   update,
   sendWeek,
-  getUser,
+  getWeeksByUserId,
   getCurrentWeek,
   getCourseAllWork,
   deleteByWeekId,

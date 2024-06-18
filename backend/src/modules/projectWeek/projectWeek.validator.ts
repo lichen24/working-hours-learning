@@ -58,9 +58,9 @@ const sentProjectWeek = z.object({
   }),
 })
 
-const getWeekUser = z.object({
+const getWeeksByUserId = z.object({
   params: z.object({
-    userId: z.string().uuid().optional(),
+    userId: z.string(),
   }),
 })
 
@@ -86,7 +86,7 @@ export const projectWeekValidator = {
   createProjectWeek,
   updateProjectWeek,
   sentProjectWeek,
-  getWeekUser,
+  getWeeksByUserId,
   getFullCourse,
   deleteProjectWeek,
 }

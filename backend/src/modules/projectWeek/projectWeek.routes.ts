@@ -16,10 +16,10 @@ export const projectWeekRouter = express.Router()
 
 //Get project week
 projectWeekRouter.get(
-  "/",
+  "/:userId",
   authMiddleware.verifyOrThrow,
-  validator(projectWeekValidator.getWeekUser),
-  projectWeekController.getUserWeeks
+  validator(projectWeekValidator.getWeeksByUserId),
+  projectWeekController.listWeeksByUserId
 )
 
 //Delete project week
