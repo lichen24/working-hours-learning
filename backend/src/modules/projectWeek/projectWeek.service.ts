@@ -63,7 +63,7 @@ const update = async (
 
 /**
  * Function to send project week
- *
+ * ? Should sent automatically be set to true when routed to this instead of body?
  * @param data - boolean field sent, body should include true
  * @param where - Week ID which comes from URL params
  * @returns - updated project week object

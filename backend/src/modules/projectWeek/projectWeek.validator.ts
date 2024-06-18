@@ -4,6 +4,7 @@ import { z } from "zod"
  * TODO: Better comments
  * TODO: Check params and body
  * TODO: Update everything according to routes
+ * ? why does everything have userId optional in params
  */
 
 const adminsComment = z.string()
