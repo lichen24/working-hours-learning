@@ -45,7 +45,10 @@ const updateProjectWeek = z.object({
   }),
 })
 
-// sent sends the current week and all projectwork under it
+/**
+ * Validator for sending the week
+ * takes sent from body and weekId from URL params
+ */
 const sentProjectWeek = z.object({
   body: z.object({
     sent,

@@ -68,7 +68,12 @@ const update = async (
   })
 }
 
-//sent existing week and all projects under it
+/**
+ * 
+ * @param data - boolean field sent, body should include true
+ * @param where - Week ID which comes from URL params
+ * @returns - updated project week object
+ */
 const sent = async (
   data: Prisma.ProjectWeekUpdateInput,
   where: Prisma.ProjectWeekWhereUniqueInput
