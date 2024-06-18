@@ -9,6 +9,14 @@
    - advanced
    - ICT
    - intern
+
+   Available IDs:
+   - internAutumn	
+   - internSpring
+   - internSummer
+   - studentAutumn
+   - studentSpring
+   - studentSummer
 */
 
 ---

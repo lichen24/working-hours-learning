@@ -6,6 +6,10 @@
    Available Project IDs:
    - ProjectOne
    - ProjectTwo
+
+   Available IDs:
+   - peerassessmentOne
+   - peerassessmentTwo
 */
 
 ---
@@ -31,7 +35,7 @@ POST http://localhost:3001/api/v1/peerassessments
 Content-Type: application/json
 
 {
-  "id": "peerassessmentThree",
+  "id": "peerassessmentOne",
   "assesserId": "2908c2af-ea84-4c91-ace1-af3a78456dcf",
   "assessedId": "53222e2d-a6b5-4564-abc7-d3cb4e93d506",
   "courseId": "advanced",

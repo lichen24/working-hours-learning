@@ -1,13 +1,6 @@
 /* 
-   Available Fields:
-   - id
-   - checksum
-   - finished_at
-   - migration_name
-   - logs
-   - rolled_back_at
-   - started_at
-   - applied_steps_count
+   Available IDs:
+   - fd3aa59b-1013-4632-acfd-bcc05353e536
 */
 
 ---
