@@ -29,8 +29,8 @@ export const StaffCard = ({ staff }: { staff: StaffProfile }) => {
         <Flex 
             w = '180px' 
             h='300px' 
-            marginLeft='15px'
-            marginRight='15px' 
+            marginLeft='16px'
+            marginRight='16px' 
             marginBottom='15px' 
             borderRadius={'0px'} 
             direction='column' 
