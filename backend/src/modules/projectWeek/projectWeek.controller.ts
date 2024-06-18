@@ -86,6 +86,14 @@ const listWeeksByUserId = async (req: Request, res: Response) => {
   res.status(StatusCodes.OK).json(projectWeek)
 }
 
+const listCurrentWeek = async (req: Request, res: Response) => {
+  const userId = req.user!.userId
+
+  const currentWeek = await projectWeekService.getCurrentWeek(userId)
+
+  res.status(StatusCodes.OK).json(currentWeek)
+}
+
 /**
  * Function to delete project week
  *
@@ -106,4 +114,5 @@ export const projectWeekController = {
   sendProjectWeek,
   listWeeksByUserId,
   deleteWeek,
+  listCurrentWeek,
 }

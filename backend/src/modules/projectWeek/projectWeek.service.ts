@@ -7,8 +7,6 @@ import { StatusCodes } from "http-status-codes"
 
 /**
  * TODO: get: Is this needed? It isn't used anywhere. Route needs completion? DO LATER
- * TODO: sent: Better naming, comment and refactor
- * TODO: getUser: Better naming, comments and refactor
  * TODO: getCurrentWeek: refactor
  * TODO: getCourseAllWork: Refactor + it is not used anywhere????? + naming
  * TODO: getCurrentWeekNumber: Possibly refactor
@@ -101,29 +99,43 @@ const sendWeek = async (
 
 /**
  * Function to get project weeks by user's ID
- * 
+ *
  * @param unique - user's ID
  * @returns - an array of project week objects
  */
-const getWeeksByUserId = async (unique: Prisma.ProjectWeekWhereUniqueInput["userId"]) => {
+const getWeeksByUserId = async (
+  unique: Prisma.ProjectWeekWhereUniqueInput["userId"]
+) => {
   const projectWeek = await client.projectWeek.findMany({
     where: { userId: unique },
   })
-  if (projectWeek.length === 0){
-    throw new RequestError(StatusCodes.NOT_FOUND, "Weeks not found for this user!")
+  if (projectWeek.length === 0) {
+    throw new RequestError(
+      StatusCodes.NOT_FOUND,
+      "Weeks not found for this user!"
+    )
   }
   return projectWeek
 }
 
+/**
+ * Function to get current project week by currently logged in user
+ * 
+ * @param userId - User's ID
+ * @returns Array of project week objects from current week
+ */
 const getCurrentWeek = async (userId: string) => {
   const week = getCurrentWeekNumber()
-  const weekUser = await client.projectWeek.findMany({
+
+  const currentWeek = await client.projectWeek.findMany({
     where: { userId: userId, week },
   })
-  if (!weekUser) {
-    throw new RequestError(StatusCodes.NOT_FOUND, "Weeks not found")
+
+  if (currentWeek.length === 0) {
+    throw new RequestError(StatusCodes.NOT_FOUND, "Week not found")
   }
-  return weekUser
+
+  return currentWeek
 }
 
 //Gets all work done but not hours calculated

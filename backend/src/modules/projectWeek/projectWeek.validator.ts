@@ -58,6 +58,10 @@ const sentProjectWeek = z.object({
   }),
 })
 
+/**
+ * Validator for getting the week by user's ID
+ * User ID in URL params
+ */
 const getWeeksByUserId = z.object({
   params: z.object({
     userId: z.string(),

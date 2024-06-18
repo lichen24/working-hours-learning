@@ -14,7 +14,7 @@ export const projectWeekRouter = express.Router()
  * TODO: Is somenthing missing?
  */
 
-//Get project week
+//Get project week by user ID
 projectWeekRouter.get(
   "/:userId",
   authMiddleware.verifyOrThrow,
@@ -22,7 +22,13 @@ projectWeekRouter.get(
   projectWeekController.listWeeksByUserId
 )
 
-//Delete project week
+projectWeekRouter.get(
+  "/",
+  authMiddleware.verifyOrThrow,
+  projectWeekController.listCurrentWeek
+)
+
+//Delete project week by week ID
 projectWeekRouter.delete(
   "/:weekId",
   authMiddleware.verifyOrThrow,
@@ -38,7 +44,7 @@ projectWeekRouter.post(
   projectWeekController.createNewProjectWeek
 )
 
-//Must be admin -> Verifies project week
+//Update project week as Admin
 projectWeekRouter.put(
   "/",
   authMiddleware.verifyOrThrow,
@@ -47,7 +53,7 @@ projectWeekRouter.put(
   projectWeekController.updateExistingProjectWeek
 )
 
-//Sends week for admin review
+//Send week for admin review
 projectWeekRouter.put(
   "/sent/:weekId",
   authMiddleware.verifyOrThrow,
