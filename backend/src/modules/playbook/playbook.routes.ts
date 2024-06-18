@@ -7,6 +7,10 @@ import { permissionMiddleware } from "../../middleware/permission"
 
 export const playbookRouter = express.Router()
 
+/**
+ * TODO: add route for PUT, admins might need to set internship completion time
+ */
+
 //Route for creating a new playbook entry from POST requests
 playbookRouter.post(
   "/",
