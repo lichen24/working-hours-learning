@@ -69,7 +69,7 @@ const update = async (
 }
 
 /**
- * 
+ *
  * @param data - boolean field sent, body should include true
  * @param where - Week ID which comes from URL params
  * @returns - updated project week object
@@ -79,13 +79,19 @@ const sent = async (
   where: Prisma.ProjectWeekWhereUniqueInput
 ) => {
   const existingWeekEntry = await client.projectWeek.findUnique({
-    where
+    where,
   })
 
-  if(!existingWeekEntry) {
+  if (!existingWeekEntry) {
     throw new RequestError(StatusCodes.NOT_FOUND, "Week entry not found!")
   }
 
+  if (!data.sent) {
+    throw new RequestError(
+      StatusCodes.BAD_REQUEST,
+      "Sent must be changed to true!"
+    )
+  }
   return await client.projectWeek.update({
     where,
     data,
