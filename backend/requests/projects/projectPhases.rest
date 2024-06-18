@@ -4,6 +4,11 @@
    - ProjectTwo
    - ProjectThree
    - ProjectFour
+   Available Phase IDs:
+   - phaseOne
+   - phaseTwo
+   - phaseThree
+   - phaseFour
 */
 
 ---

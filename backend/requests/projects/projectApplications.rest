@@ -1,19 +1,22 @@
 /* 
-   Available Fields:
-   - id
-   - priority
-   - body
-   - status
-   - appliedAt
-   - applicantId
-   - projectId
-   - roleId
-
    Available IDs for roleId:
    - manager
    - frontend
    - backend
    - designer
+   Available Application IDs:
+   - Application0
+   - Application1
+   - Application2
+   - Application3
+   - Application4
+   - Application5
+   - Application6
+   - Application7
+   - Application8
+   - Application9
+   - Application10
+   - Application11
 */
 
 ---
@@ -49,9 +52,7 @@ Content-Type: application/json
   "roleId": "role_id"
 }
 
-/* Creates a new project application with the specified details.
-   Available IDs for roleId: manager, frontend, backend, designer
-*/
+/* Creates a new project application with the specified details. */
 
 ---
 
