@@ -32,6 +32,7 @@ const create = async (data: Prisma.PlayBookEntryUncheckedCreateInput) => {
     )
   }
 
+  //Need to add so it can also be 0 if the worktime is custom and then updated later by admin
   if (data.isIntern) {
     if (data.internshipLength != 7 && data.internshipLength != 14) {
       throw new RequestError(
