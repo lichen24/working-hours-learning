@@ -7,8 +7,7 @@ import { projectWeekValidator } from "./projectWeek.validator"
 
 /**
  * TODO: get: Is this needed? It isn't used anywhere. Route needs completion? DO LATER
- * TODO: getCourseAllWork: Refactor + it is not used anywhere????? + naming
- * TODO: getCurrentWeekNumber: Possibly refactor
+ * TODO: refactor + refactoring the route + is it needed?
  */
 
 /**
@@ -135,11 +134,13 @@ const getCurrentWeek = async (userId: string) => {
   return currentWeek
 }
 
-//Gets all project weeks for a certain course for currently logged in
-//does not have calculated hours in the data
-// ? Where is this needed?
-// ? What to do without the calculated hours?
-// !Completed the route so it works but it needs refactoring
+/** 
+ * Gets all project weeks for a certain course for currently logged in
+ * does not have calculated hours in the data
+ * ? Where is this needed?
+ * ? What to do without the calculated hours?
+ * ! Completed the route so it works but it needs refactoring
+ */
 const getAllWorkInCourse = async (
   userId: string,
   data: z.infer<typeof projectWeekValidator.getFullCourse>["body"]
@@ -206,7 +207,7 @@ const getCourse = async (unique: Prisma.CourseWhereUniqueInput) => {
  * Function to get Project's information and checking if it exists
  *
  * @param unique - project's ID
- * @returns
+ * @returns project object
  */
 const getProject = async (unique: Prisma.ProjectWhereUniqueInput) => {
   const project = await client.project.findUnique({
@@ -235,8 +236,8 @@ const getCurrentWeekNumber = (): number  =>{
   //Gets 1st of january from current year
   const januaryFirst = new Date(currentDate.getFullYear(), 0, 1)
 
-  //Calculate how many days till the next monday
   let daysUntilnextMonday: number
+  //Calculate how many days till the next monday
   //If january 1st is monday, set the next monday to be now
   //Otherwise calculate how many days left till next monday
   if (januaryFirst.getDay() === 1) {
