@@ -63,7 +63,9 @@ const SentWeek = async (req: Request, res: Response) => {
   const body = req.body as z.infer<
     typeof projectWeekValidator.sentProjectWeek
   >["body"]
-  const { weekId } = req.params as z.infer< typeof projectWeekValidator.sentProjectWeek>["params"]
+  const { weekId } = req.params as z.infer<
+    typeof projectWeekValidator.sentProjectWeek
+  >["params"]
 
   const updateWeek = await projectWeekService.sent(body, { weekId })
   res.status(StatusCodes.OK).json(updateWeek)
