@@ -8,32 +8,33 @@ export interface ProjectMembersProps {
   id: string
   firstName: string
   lastName: string
-  role: string
+  role: string // todo: []
   status: string
   assesed: boolean
 }
 
 interface OpenPositionProps {
+  // todo: id
   position: string
   amount: number
-  skills?: string[]
+  skills: string[]
 }
 
 export interface ProjectProps {
   id: string
-  projectName: string
+  projectName: string // todo: name
   description?: string
-  projectStatus: string
+  projectType: string // todo: type
+  projectStatus: string // todo: status, VALUES: completed, ongoing, upcoming
   positions: string
-  projectType: string
-  languages?: string[]
+  languages: string[]
   isUnderNDA: boolean
-  productOwner?: ProductOwnerProps
-  projectMembers?: ProjectMembersProps[]
-  technologies?: string[]
-  startDate?: string
+  productOwner: ProductOwnerProps // todo: goes under porjectMembers
+  projectMembers: ProjectMembersProps[]
+  technologies: string[]
+  startDate: string
   endDate?: string
-  deadline?: string
+  deadline?: string // todo: applicationDeadline
   projectPhase: number
-  openPositions?: OpenPositionProps[]
+  openPositions: OpenPositionProps[]
 }
