@@ -6,8 +6,7 @@ import { RequestError } from "../../utils/errors"
 import { StatusCodes } from "http-status-codes"
 
 /**
- * TODO: get: function refactoring + maybe delete? It is not used anywhere or completing the route
- * TODO: Update: change so weekId comes from params
+ * TODO: get: Is this needed? It isn't used anywhere. Route needs completion?
  * TODO: sent: Better naming, comment and refactor
  * TODO: getUser: Better naming, comments and refactor
  * TODO: getCurrentWeek: refactor
@@ -74,7 +73,7 @@ const update = async (
  * @param where - Week ID which comes from URL params
  * @returns - updated project week object
  */
-const sent = async (
+const sendWeek = async (
   data: Prisma.ProjectWeekUpdateInput,
   where: Prisma.ProjectWeekWhereUniqueInput
 ) => {
@@ -92,7 +91,7 @@ const sent = async (
       "Sent must be changed to true!"
     )
   }
-  
+
   return await client.projectWeek.update({
     where,
     data,
@@ -221,7 +220,7 @@ export const projectWeekService = {
   create,
   get,
   update,
-  sent,
+  sendWeek,
   getUser,
   getCurrentWeek,
   getCourseAllWork,

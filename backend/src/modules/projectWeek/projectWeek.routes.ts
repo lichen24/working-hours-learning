@@ -52,5 +52,5 @@ projectWeekRouter.put(
   "/sent/:weekId",
   authMiddleware.verifyOrThrow,
   validator(projectWeekValidator.sentProjectWeek),
-  projectWeekController.SentWeek
+  projectWeekController.sendProjectWeek
 )

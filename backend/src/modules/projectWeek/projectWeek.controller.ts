@@ -59,7 +59,7 @@ const updateExistingProjectWeek = async (req: Request, res: Response) => {
  * currently I'm not able to add more work under the same course in different projects?? (this is a problem in project work)
  * Might need refactoring
  */
-const SentWeek = async (req: Request, res: Response) => {
+const sendProjectWeek = async (req: Request, res: Response) => {
   const body = req.body as z.infer<
     typeof projectWeekValidator.sentProjectWeek
   >["body"]
@@ -67,7 +67,7 @@ const SentWeek = async (req: Request, res: Response) => {
     typeof projectWeekValidator.sentProjectWeek
   >["params"]
 
-  const updateWeek = await projectWeekService.sent(body, { weekId })
+  const updateWeek = await projectWeekService.sendWeek(body, { weekId })
   res.status(StatusCodes.OK).json(updateWeek)
 }
 
@@ -104,7 +104,7 @@ const deleteWeek = async (req: Request, res: Response) => {
 export const projectWeekController = {
   createNewProjectWeek,
   updateExistingProjectWeek,
-  SentWeek,
+  sendProjectWeek,
   getUserWeeks,
   deleteWeek,
 }
