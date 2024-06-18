@@ -4,6 +4,7 @@ import { permissionMiddleware } from "../../middleware/permission"
 import validator from "../../middleware/validator"
 import { projectWeekController } from "./projectWeek.controller"
 import { projectWeekValidator } from "./projectWeek.validator"
+import { projectWeekService } from "./projectWeek.service"
 
 export const projectWeekRouter = express.Router()
 
@@ -26,6 +27,13 @@ projectWeekRouter.get(
   "/",
   authMiddleware.verifyOrThrow,
   projectWeekController.listCurrentWeek
+)
+
+projectWeekRouter.get(
+  "/course/asd",
+  authMiddleware.verifyOrThrow,
+  validator(projectWeekValidator.getFullCourse),
+  projectWeekController.listCourseWork
 )
 
 //Delete project week by week ID

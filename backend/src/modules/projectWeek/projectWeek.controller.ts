@@ -33,6 +33,7 @@ const createNewProjectWeek = async (req: Request, res: Response) => {
  *
  * Checks if week and project ID is given
  * Responds with OK (200)
+ * !Needs to take weekId from params instead of body
  */
 const updateExistingProjectWeek = async (req: Request, res: Response) => {
   const body = req.body as z.infer<
@@ -54,10 +55,11 @@ const updateExistingProjectWeek = async (req: Request, res: Response) => {
 }
 
 /**
- * This function is apparently for sending a week
- *
- * currently I'm not able to add more work under the same course in different projects?? (this is a problem in project work)
- * Might need refactoring
+ * Function for sending a project week
+ * 
+ * week ID from URL params
+ * sent boolean from body
+ * Responds with OK(200)
  */
 const sendProjectWeek = async (req: Request, res: Response) => {
   const body = req.body as z.infer<
@@ -95,6 +97,17 @@ const listCurrentWeek = async (req: Request, res: Response) => {
 }
 
 /**
+ * Badly made test function since there was a service for this
+ * !needs refactoring
+ */
+const listCourseWork = async (req: Request, res: Response) => {
+  const userId = req.user!.userId
+  const body = req.body as z.infer<typeof projectWeekValidator.getFullCourse>["body"]
+  const courseWork = await projectWeekService.getAllWorkInCourse(userId, body)
+
+  res.status(StatusCodes.OK).json(courseWork)
+}
+/**
  * Function to delete project week
  *
  * responds with OK (200)
@@ -115,4 +128,5 @@ export const projectWeekController = {
   listWeeksByUserId,
   deleteWeek,
   listCurrentWeek,
+  listCourseWork,
 }
