@@ -1,10 +1,9 @@
 import { z } from "zod"
 
 /**
- * TODO:
- * Commenting
- * Review everything
- * Fix possible problems
+ * TODO: Commenting
+ * TODO: Review everything
+ * TODO: Fix possible problems
  */
 
 

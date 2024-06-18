@@ -6,11 +6,10 @@ import { RequestError } from "../../utils/errors"
 import { StatusCodes } from "http-status-codes"
 
 /**
- * TODO:
- * Refactor everything
- * Commenting
- * Fix error handling
- * use ID as params in routes when GET instead of body
+ * TODO: Refactor everything
+ * TODO: Commenting
+ * TODO: Fix error handling
+ * TODO: use ID as params in routes when GET instead of body
  */
 
 //Service for creating projectwork
