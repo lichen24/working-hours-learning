@@ -22,6 +22,7 @@ export default function Staff(){
   const [nameSearchValue, setNameSearchValue] = useState<string>("");
   const [staffShowing, setStaffShowing] = useState<StaffProfileWithRole>(staff);
 
+  //Using to search staff by name
   useEffect(() => {
     const filteredStaff: StaffProfileWithRole = {
       teachers: staff.teachers.filter(
@@ -113,7 +114,7 @@ export default function Staff(){
           lineHeight={"24px"}
           fontWeight={"500"}
         >
-          Here are all the wonderful staff in our organization
+          Here are all the wonderful staff in theFIRMA
         </Text>
         {nameSearchValue && (
           <>
