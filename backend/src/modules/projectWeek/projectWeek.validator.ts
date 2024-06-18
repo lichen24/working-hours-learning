@@ -1,10 +1,9 @@
 import { z } from "zod"
 
 /**
- * TODO:
- * Better comments
- * Check params and body
- * Update everything according to routes
+ * TODO: Better comments
+ * TODO: Check params and body
+ * TODO: Update everything according to routes
  */
 
 const adminsComment = z.string()
@@ -50,10 +49,9 @@ const updateProjectWeek = z.object({
 const sentProjectWeek = z.object({
   body: z.object({
     sent,
-    weekId,
   }),
   params: z.object({
-    userId: z.string().uuid().optional(),
+    weekId,
   }),
 })
 

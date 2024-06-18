@@ -8,11 +8,10 @@ import { projectWeekValidator } from "./projectWeek.validator"
 export const projectWeekRouter = express.Router()
 
 /**
- * TODO:
- * Check comments
- * Check routes
- * Use ID as params
- * Is somenthing missing?
+ * TODO: Check comments
+ * TODO: Check routes
+ * TODO: Use ID as params
+ * TODO: Is somenthing missing?
  */
 
 //Get project week
@@ -50,7 +49,7 @@ projectWeekRouter.put(
 
 //Sends week for admin review
 projectWeekRouter.put(
-  "/sent/",
+  "/sent/:weekId",
   authMiddleware.verifyOrThrow,
   validator(projectWeekValidator.sentProjectWeek),
   projectWeekController.SentWeek

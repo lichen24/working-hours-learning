@@ -6,14 +6,13 @@ import { RequestError } from "../../utils/errors"
 import { StatusCodes } from "http-status-codes"
 
 /**
- * TODO:
- * get: function refactoring + maybe delete? It is not used anywhere or completing the route
- * Update: change so weekId comes from params
- * sent: Better naming, comment and refactor
- * getUser: Better naming, comments and refactor
- * getCurrentWeek: refactor
- * getCourseAllWork: Refactor + it is not used anywhere????? + naming
- * getCurrentWeekNumber: Possibly refactor
+ * TODO: get: function refactoring + maybe delete? It is not used anywhere or completing the route
+ * TODO: Update: change so weekId comes from params
+ * TODO: sent: Better naming, comment and refactor
+ * TODO: getUser: Better naming, comments and refactor
+ * TODO: getCurrentWeek: refactor
+ * TODO: getCourseAllWork: Refactor + it is not used anywhere????? + naming
+ * TODO: getCurrentWeekNumber: Possibly refactor
  */
 
 /**
@@ -31,7 +30,13 @@ const create = async (data: Prisma.ProjectWeekUncheckedCreateInput) => {
   })
 }
 
-//Function for getting unique week
+/**
+ * Function to get a unique project week
+ * ? This isn't used anywhere, is this necessary?
+ * ? Route needs to be completed?
+ *
+ * @returns
+ */
 const get = async (unique: Prisma.ProjectWeekWhereUniqueInput) => {
   return await client.projectWeek.findUnique({
     where: unique,
@@ -65,16 +70,21 @@ const update = async (
 
 //sent existing week and all projects under it
 const sent = async (
-  data: z.infer<typeof projectWeekValidator.sentProjectWeek>["body"]
+  data: Prisma.ProjectWeekUpdateInput,
+  where: Prisma.ProjectWeekWhereUniqueInput
 ) => {
-  const weekSent = await client.projectWeek.update({
-    where: { weekId: data.weekId },
+  const existingWeekEntry = await client.projectWeek.findUnique({
+    where
+  })
+
+  if(!existingWeekEntry) {
+    throw new RequestError(StatusCodes.NOT_FOUND, "Week entry not found!")
+  }
+
+  return await client.projectWeek.update({
+    where,
     data,
   })
-  if (!weekSent) {
-    throw new RequestError(StatusCodes.NOT_FOUND, "Week not found")
-  }
-  return weekSent
 }
 
 const getUser = async (id: string) => {
