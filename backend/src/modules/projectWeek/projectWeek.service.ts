@@ -1,13 +1,12 @@
 import client from "../../db/prisma"
-import { projectWeekValidator } from "./projectWeek.validator"
 import { z } from "zod"
 import { Prisma } from "@prisma/client"
 import { RequestError } from "../../utils/errors"
 import { StatusCodes } from "http-status-codes"
+import { projectWeekValidator } from "./projectWeek.validator"
 
 /**
  * TODO: get: Is this needed? It isn't used anywhere. Route needs completion? DO LATER
- * TODO: getCurrentWeek: refactor
  * TODO: getCourseAllWork: Refactor + it is not used anywhere????? + naming
  * TODO: getCurrentWeekNumber: Possibly refactor
  */
@@ -31,8 +30,6 @@ const create = async (data: Prisma.ProjectWeekUncheckedCreateInput) => {
  * Function to get a unique project week
  * ? This isn't used anywhere, is this necessary?
  * ? Route needs to be completed?
- *
- * @returns
  */
 const get = async (unique: Prisma.ProjectWeekWhereUniqueInput) => {
   return await client.projectWeek.findUnique({
@@ -41,11 +38,11 @@ const get = async (unique: Prisma.ProjectWeekWhereUniqueInput) => {
 }
 
 /**
+ * Function to update a project week
  *
  * @param data - All necessary data for the Project week entry
  * @param where - Week's ID
  * @returns - updated project Week entry object
- *
  */
 const update = async (
   data: Prisma.ProjectWeekUpdateInput,
@@ -120,7 +117,7 @@ const getWeeksByUserId = async (
 
 /**
  * Function to get current project week by currently logged in user
- * 
+ *
  * @param userId - User's ID
  * @returns Array of project week objects from current week
  */
@@ -138,8 +135,12 @@ const getCurrentWeek = async (userId: string) => {
   return currentWeek
 }
 
-//Gets all work done but not hours calculated
-const getCourseAllWork = async (
+//Gets all project weeks for a certain course for currently logged in
+//does not have calculated hours in the data
+// ? Where is this needed?
+// ? What to do without the calculated hours?
+// !Completed the route so it works but it needs refactoring
+const getAllWorkInCourse = async (
   userId: string,
   data: z.infer<typeof projectWeekValidator.getFullCourse>["body"]
 ) => {
@@ -222,14 +223,52 @@ const getProject = async (unique: Prisma.ProjectWhereUniqueInput) => {
   return project
 }
 
-//Function to get current week seems to work, note considers january 1 to be in first week always and starting from there its not perfect
-function getCurrentWeekNumber(): number {
-  const now = new Date()
-  const start = new Date(now.getFullYear(), 0, 1)
-  const diff = now.getTime() - start.getTime()
-  const oneDay = 1000 * 60 * 60 * 24
-  const dayOfYear = Math.floor(diff / oneDay)
-  return Math.ceil((dayOfYear + start.getDay() + 1) / 7)
+/**
+ * This function is used to get the current week's number
+ * ? Library to do this?
+ *
+ * @returns - current week's numerical value
+ */
+const getCurrentWeekNumber = (): number  =>{
+  //Gets current date
+  const currentDate = new Date()
+  //Gets 1st of january from current year
+  const januaryFirst = new Date(currentDate.getFullYear(), 0, 1)
+
+  //Calculate how many days till the next monday
+  let daysUntilnextMonday: number
+  //If january 1st is monday, set the next monday to be now
+  //Otherwise calculate how many days left till next monday
+  if (januaryFirst.getDay() === 1) {
+    daysUntilnextMonday = 0
+  } else {
+    daysUntilnextMonday = 7 - (januaryFirst.getDay() % 7)
+  }
+  //Calculates the date of next monday
+  const nextMonday = new Date(
+    currentDate.getFullYear(),
+    0,
+    januaryFirst.getDate() + daysUntilnextMonday
+  )
+
+  let weekNumber: number
+
+  //If current date is before than the next monday set week number to 52
+  //For example, if january 1st is on friday and not at the beginning of the week
+  if (currentDate < nextMonday) {
+    weekNumber = 52
+  }
+  //If current date is after next monday calculate the week number
+  if (currentDate > nextMonday) {
+    weekNumber = Math.ceil(
+      (currentDate.getTime() - nextMonday.getTime()) / (24 * 3600 * 1000) / 7
+    )
+  } else {
+    //If the current date is the next monday (Jan 1st is on monday) it is the first week
+    weekNumber = 1
+  }
+
+  return weekNumber
 }
 
 //gives into api console whats the current week is
@@ -242,7 +281,7 @@ export const projectWeekService = {
   sendWeek,
   getWeeksByUserId,
   getCurrentWeek,
-  getCourseAllWork,
+  getAllWorkInCourse,
   deleteByWeekId,
   getCurrentWeekNumber,
 }
