@@ -11,3 +11,5 @@ competenceTrackRouter.post(
   "/",
   competenceTrackController.createNewCompetenceTrack
 )
+
+// TODO: Add PUT, DELETE and GET BY ID

@@ -17,6 +17,7 @@ import {
   Semester,
   PeerAssessment,
   SelfAssessment,
+  EventType,
 } from "@prisma/client"
 import bcrypt from "bcrypt"
 import { v4 as uuid } from "uuid"
@@ -37,6 +38,24 @@ export type CreateProjectSeed = Project & {
   projectPhases: Prisma.ProjectPhaseCreateWithoutProjectInput[]
 }
 export type CreateCourseSeed = Course
+export type CreateEventSeed = {
+  id: string;
+  title: string;
+  description: string;
+  type: EventType;
+  location: string;
+  startDate: Date;
+  endDate: Date | null;
+}
+export type CreateNotificationSeed = {
+  id: string;
+  title: string;
+  content: string;
+  isRead: boolean;
+  userId?: string;
+  createdAt: Date;
+  updatedAt: Date;
+}
 
 export const hardcodedSampleUsers: CreateUserSeed[] = [
   {
@@ -734,6 +753,64 @@ export const hardcodedPeerAssessments: CreatePeerAssessmentSeed[] = [
     negativeText: "Bad text",
     workAgainGrade: 3,
     freeWord: "A pleasure to work with.",
+  },
+]
+
+export const hardcodedEvents: CreateEventSeed[] = [
+  {
+    id: "1",
+    title: "Annual Bread and Games Event",
+    description: "Join us for a day of fun and games!",
+    type: EventType.BREAD_AND_GAMES,
+    location: "City Park",
+    startDate: new Date('2024-07-01'),
+    endDate: new Date('2024-07-01'),
+  },
+  {
+    id: "2",
+    title: "Tech Club Hackathon",
+    description: "A weekend of coding and innovation.",
+    type: EventType.TECH_CLUB,
+    location: "Tech Hub",
+    startDate: new Date('2024-08-15'),
+    endDate: new Date('2024-08-17'),
+  },
+  {
+    id: "3",
+    title: "Guest Lecture: Modern Technologies",
+    description: "Learn about the latest advancements in technology.",
+    type: EventType.GUEST_LECTURE,
+    location: "University Auditorium",
+    startDate: new Date('2024-09-10'),
+    endDate: new Date('2024-09-10'),
+  },
+  {
+    id: "4",
+    title: "Workshop: Introduction to Web Development",
+    description: "Hands-on learning experience on building websites.",
+    type: EventType.WORKSHOP,
+    location: "Co-working Space",
+    startDate: new Date('2024-10-05'),
+    endDate: new Date('2024-10-06'),
+  },
+]
+
+export const hardcodedNotifications: CreateNotificationSeed[] = [
+  {
+    id: "1",
+    title: "New Notification 1",
+    content: "This is the content of notification 1.",
+    isRead: false,
+    createdAt: new Date(),
+    updatedAt: new Date(),
+  },
+  {
+    id: "2",
+    title: "New Notification 2",
+    content: "This is the content of notification 2.",
+    isRead: false,
+    createdAt: new Date(),
+    updatedAt: new Date(),
   },
 ]
 
