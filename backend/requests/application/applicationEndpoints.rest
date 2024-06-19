@@ -16,9 +16,9 @@ GET http://localhost:3001/api/v1/applications
 Content-Type: application/json
 
 {
-    "projectId": "123e4567-e89b-12d3-a456-426614174000",
+    "projectId": "123e4567-e89b-12d3-a456-426614174000",    // These should should be hardcoded IDs
     "roleId": "123e4567-e89b-12d3-a456-426614174001",
-    "applicantId": "123e4567-e89b-12d3-a456-426614174004",
+    "applicantId": "123e4567-e89b-12d3-a456-426614174004", // UserIDs are the only UUIDs in use atm, needs to be updated when database data is changed
     "courseId": "123e4567-e89b-12d3-a456-426614174003",
     "enrollmentYear": 2023,
     "status": "OPEN"
