@@ -34,10 +34,10 @@ const create = async (data: Prisma.PlayBookEntryUncheckedCreateInput) => {
 
   //Need to add so it can also be 0 if the worktime is custom and then updated later by admin
   if (data.isIntern) {
-    if (data.internshipLength != 7 && data.internshipLength != 14) {
+    if (![0, 7, 14].includes(data.internshipLength as number)) {
       throw new RequestError(
         StatusCodes.BAD_REQUEST,
-        "Internship's length must be 7 or 14 weeks."
+        "Internship's length must be 0, 7 or 14 weeks."
       )
     }
   }
