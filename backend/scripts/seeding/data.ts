@@ -47,6 +47,15 @@ export type CreateEventSeed = {
   startDate: Date;
   endDate: Date | null;
 }
+export type CreateNotificationSeed = {
+  id: string;
+  title: string;
+  content: string;
+  isRead: boolean;
+  userId?: string;
+  createdAt: Date;
+  updatedAt: Date;
+}
 
 export const hardcodedSampleUsers: CreateUserSeed[] = [
   {
@@ -783,6 +792,25 @@ export const hardcodedEvents: CreateEventSeed[] = [
     location: "Co-working Space",
     startDate: new Date('2024-10-05'),
     endDate: new Date('2024-10-06'),
+  },
+]
+
+export const hardcodedNotifications: CreateNotificationSeed[] = [
+  {
+    id: "1",
+    title: "New Notification 1",
+    content: "This is the content of notification 1.",
+    isRead: false,
+    createdAt: new Date(),
+    updatedAt: new Date(),
+  },
+  {
+    id: "2",
+    title: "New Notification 2",
+    content: "This is the content of notification 2.",
+    isRead: false,
+    createdAt: new Date(),
+    updatedAt: new Date(),
   },
 ]
 

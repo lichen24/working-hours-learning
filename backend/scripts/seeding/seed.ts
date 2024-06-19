@@ -22,6 +22,7 @@ import {
   hardcodedSelfAssessments,
   hardcodedPeerAssessments,
   hardcodedEvents,
+  hardcodedNotifications,
 } from "./data"
 import { generateReservables } from "./varausapp-data"
 import { ApplicationStatus } from "@prisma/client"
@@ -455,7 +456,20 @@ async function main() {
   }
 }
 
-client.$connect()
+  (async () => {
+    for (const notification of hardcodedNotifications) {
+      try {
+        await client.notification.create({
+          data: notification,
+        });
+        console.log(`Created notification with title "${notification.title}"`);
+      } catch (err) {
+        console.error(`Failed to create notification with title "${notification.title}":`, err);
+      }
+    }
+  })();
+
+  client.$connect()
   .then(async () => {
     for (const event of hardcodedEvents) {
       try {
