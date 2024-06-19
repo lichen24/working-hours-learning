@@ -51,14 +51,14 @@ const getUserValidation = z.object({
     type: z.enum(["FULL", "SIMPLE"]).default("FULL"),
   }),
   params: z.object({
-    userId: z.string().uuid().optional(),
+    userId: z.string().optional(),
   }),
 })
 
 const confirmUserEmailValidation = z.object({
   query: z.object({
     token: z.string(),
-    userId: z.string().uuid(),
+    userId: z.string(),
   }),
 })
 
