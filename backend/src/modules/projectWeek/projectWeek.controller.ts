@@ -56,7 +56,7 @@ const updateExistingProjectWeek = async (req: Request, res: Response) => {
 
 /**
  * Function for sending a project week
- * 
+ *
  * week ID from URL params
  * sent boolean from body
  * Responds with OK(200)
@@ -102,7 +102,9 @@ const listCurrentWeek = async (req: Request, res: Response) => {
  */
 const listCourseWork = async (req: Request, res: Response) => {
   const userId = req.user!.userId
-  const body = req.body as z.infer<typeof projectWeekValidator.getFullCourse>["body"]
+  const body = req.body as z.infer<
+    typeof projectWeekValidator.getFullCourse
+  >["body"]
   const courseWork = await projectWeekService.getAllWorkInCourse(userId, body)
 
   res.status(StatusCodes.OK).json(courseWork)
