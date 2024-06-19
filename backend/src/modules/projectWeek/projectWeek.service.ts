@@ -134,7 +134,7 @@ const getCurrentWeek = async (userId: string) => {
   return currentWeek
 }
 
-/** 
+/**
  * Gets all project weeks for a certain course for currently logged in
  * does not have calculated hours in the data
  * ? Where is this needed?
@@ -230,7 +230,7 @@ const getProject = async (unique: Prisma.ProjectWhereUniqueInput) => {
  *
  * @returns - current week's numerical value
  */
-const getCurrentWeekNumber = (): number  =>{
+const getCurrentWeekNumber = (): number => {
   //Gets current date
   const currentDate = new Date()
   //Gets 1st of january from current year
