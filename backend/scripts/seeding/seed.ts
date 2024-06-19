@@ -21,6 +21,7 @@ import {
   hardcodedProjectWorks,
   hardcodedSelfAssessments,
   hardcodedPeerAssessments,
+  hardcodedEvents,
 } from "./data"
 import { generateReservables } from "./varausapp-data"
 import { ApplicationStatus } from "@prisma/client"
@@ -182,6 +183,7 @@ async function main() {
       console.log(`Failed to create student on "${course.id}"`)
     }
   }
+
   for (const openPosition of [...hardcodedOpenPositions]) {
     try {
       await client.openPositionsOnProject.create({
@@ -452,6 +454,23 @@ async function main() {
     }
   }
 }
+
+client.$connect()
+  .then(async () => {
+    for (const event of hardcodedEvents) {
+      try {
+        await client.event.create({
+          data: event,
+        });
+        console.log(`Created event with title "${event.title}"`);
+      } catch (err) {
+        console.error(`Failed to create event with title "${event.title}":`, err);
+      }
+    }
+  })
+  .catch(err => {
+    console.error('Error during seeding:', err);
+  })
 
 main()
   .catch((e) => {
