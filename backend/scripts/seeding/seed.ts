@@ -135,6 +135,7 @@ async function main() {
     }
   }
 
+  const user = [...hardcodedSampleUsers, ...fakeUsers]
   for (const project of [...hardcodedProjects]) {
     const { languages, projectPhases, ...data } = project
     try {
@@ -168,17 +169,16 @@ async function main() {
       console.error(`Failed to create course with name "${course.name}"`)
     }
   }
-  for (let i = 0; i < 20; i++) {
-    const user = fakeUsers[i]
+  for (let i = 0; i < user.length; i++) {
     const course = hardcodedCourse[i % 5]
     try {
       await client.coursesOnStudent.create({
         data: {
           courseId: course.id,
-          studentId: user.id,
+          studentId: user[i].id,
         },
       })
-      console.log(`Created "${user.email}" on "${course.id}"`)
+      console.log(`Created "${user[i].email}" on "${course.id}"`)
     } catch (err) {
       console.log(err)
       console.log(`Failed to create student on "${course.id}"`)
@@ -200,7 +200,7 @@ async function main() {
   }
 
   for (const memberPosition of [...hardcodedProjectPositions]) {
-    const randomMember = randomItem(fakeUsers)
+    const randomMember = randomItem(user)
     try {
       await client.projectMemberPosition.create({
         data: {
@@ -234,7 +234,7 @@ async function main() {
     ApplicationStatus.REJECTED,
   ]
   for (let i = 0; i < 12; i++) {
-    const user = fakeUsers[i]
+    const randomUser = user[i]
     const project = hardcodedProjects[i % 3]
     const role = hardcodedRoles[i % 4]
     const application = hardcodedProjectApplications[i % 3]
@@ -247,7 +247,7 @@ async function main() {
           ...application,
           id: applicationId,
           status: status,
-          applicantId: user.id,
+          applicantId: randomUser.id,
           projectId: project.id,
           roleId: role.id,
         },
@@ -260,11 +260,11 @@ async function main() {
   }
 
   for (const userRole of [...hardcodedUserRoles]) {
-    const user = randomItem(fakeUsers)
+    const randomUser = randomItem(user)
     try {
       await client.rolesOnUser.create({
         data: {
-          userId: user.id,
+          userId: randomUser.id,
           roleId: userRole.roleId,
           isInterested: userRole.isInterested,
         },
@@ -276,7 +276,7 @@ async function main() {
   }
 
   for (const userSkill of hardcodedUserSkills) {
-    const user = randomItem(fakeUsers)
+    const randomUser = randomItem(user)
     try {
       const existingSkill = await client.skill.findUnique({
         where: { id: userSkill.skillId },
@@ -289,23 +289,23 @@ async function main() {
 
       await client.skillsOnUser.create({
         data: {
-          userId: user.id,
+          userId: randomUser.id,
           skillId: userSkill.skillId,
           wantToLearn: userSkill.wantToLearn,
         },
       })
       console.log(
-        `Created user skill with skillId "${userSkill.skillId}" for user "${user.id}"`
+        `Created user skill with skillId "${userSkill.skillId}" for user "${randomUser.id}"`
       )
     } catch (err) {
       console.error(
-        `Failed to create user skill with skillId "${userSkill.skillId}" for user "${user.id}"`,
+        `Failed to create user skill with skillId "${userSkill.skillId}" for user "${randomUser.id}"`,
         err
       )
     }
   }
   for (const playbookEntry of [...hardcodedPlayBookEntries]) {
-    const user = randomItem(fakeUsers)
+    const randomUser = randomItem(user)
     let length = 0
     if (playbookEntry.internshipLength !== 0) {
       length = randomItem([7, 14])
@@ -316,7 +316,7 @@ async function main() {
         data: {
           ...playbookEntry,
           internshipLength: length,
-          studentId: user.id,
+          studentId: randomUser.id,
         },
       })
       console.log(`Created playbook entry on "${playbookEntry.courseId}"`)
@@ -343,7 +343,7 @@ async function main() {
     }
   }
   for (let i = 0; i < 15; i++) {
-    const user = fakeUsers[i % 5]
+    const randomUser = user[i % 5]
     const project = hardcodedProjects[i % 4]
     const course = hardcodedCourse[i % 5]
     const entryNumberId = "Entry" + i
@@ -361,7 +361,7 @@ async function main() {
         data: {
           ...projectWeek,
           weekId: entryNumberId,
-          userId: user.id,
+          userId: randomUser.id,
           projectId: project.id,
           courseId: course.id,
           accepted: randomAcceptStatus,
@@ -380,7 +380,7 @@ async function main() {
           ...projectWork,
           id: workId,
           projectId: project.id,
-          userId: user.id,
+          userId: randomUser.id,
           courseId: course.id,
           weekId: entryNumberId,
           remoteWork: randomStatus,
@@ -436,8 +436,8 @@ async function main() {
   }
 
   for (const assessment of [...hardcodedPeerAssessments]) {
-    const assesserId = randomItem(fakeUsers)
-    const assessedId = randomItem(fakeUsers)
+    const assesserId = randomItem(user)
+    const assessedId = randomItem(user)
     try {
       const createdPeerAssessment = await client.peerAssessment.create({
         data: {

@@ -3,6 +3,8 @@ import validator from "../../middleware/validator"
 
 import { authMiddleware } from "../../middleware/auth"
 import { permissionMiddleware } from "../../middleware/permission"
+import { peerAssessmentController } from "./peerAssessment.controller"
+import { peerAssessmentValidator } from "./peerAssessment.validator"
 
 export const peerAssessmentRouter = express.Router()
 
