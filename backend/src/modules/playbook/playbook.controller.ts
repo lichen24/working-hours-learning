@@ -8,6 +8,7 @@ import { StatusCodes } from "http-status-codes"
  * Function that creates a new playbook entry for student
  *
  * Extracts the request body, fetches user's ID, fetches user's course and internship info
+ * Responds with CREATED(201)
  */
 const createNewPlaybookEntry = async (req: Request, res: Response) => {
   const body = req.body as z.infer<
@@ -31,7 +32,28 @@ const createNewPlaybookEntry = async (req: Request, res: Response) => {
 }
 
 /**
+ * Function to update playbook by student's ID
+ * Updates the internship length value
+ *
+ * @param req - Contains student's ID in the URL params
+ * Responds with OK(200)
+ */
+const updatePlaybookByStudentId = async (req: Request, res: Response) => {
+  const { studentId } = req.params as z.infer<
+    typeof playbookValidator.putPlaybookByStudentId
+  >["params"]
+  const body = req.body as z.infer<
+    typeof playbookValidator.putPlaybookByStudentId
+  >["body"]
+
+  await playbookService.update(body, studentId)
+
+  res.sendStatus(StatusCodes.OK)
+}
+
+/**
  * Function that lists all playbooks
+ * Responds with OK(200)
  */
 const listPlaybooks = async (req: Request, res: Response) => {
   const data = await playbookService.getAll()
@@ -42,6 +64,7 @@ const listPlaybooks = async (req: Request, res: Response) => {
  * Function that lists a single playbook by its ID
  *
  * @param req - Contains playbook's ID in the URL params
+ * Responds with OK(200)
  */
 const listOnePlaybookById = async (req: Request, res: Response) => {
   const { id } = req.params as z.infer<
@@ -56,6 +79,7 @@ const listOnePlaybookById = async (req: Request, res: Response) => {
  * Function to fetch playbooks by student's ID
  *
  * @param req - Contains student's ID in the URL params
+ * @returns array of playbook entry objects
  */
 const listPlayBookByStudentId = async (req: Request, res: Response) => {
   const { studentId } = req.params as z.infer<
@@ -68,6 +92,7 @@ const listPlayBookByStudentId = async (req: Request, res: Response) => {
 
 /**
  * Function to fetch playbooks by course's ID
+ * Responds with OK(200)
  */
 const listPlayBooksByCourseId = async (req: Request, res: Response) => {
   const { courseId } = req.params as z.infer<
@@ -82,6 +107,7 @@ const listPlayBooksByCourseId = async (req: Request, res: Response) => {
  * Function that deletes a playbook by its ID
  *
  * @param req - Contains playbook's ID in URL params
+ * Responds with OK(200)
  */
 const deletePlaybookById = async (req: Request, res: Response) => {
   const { id } = req.params as z.infer<
@@ -98,4 +124,5 @@ export const playbookController = {
   deletePlaybookById,
   listPlayBookByStudentId,
   listPlayBooksByCourseId,
+  updatePlaybookByStudentId,
 }

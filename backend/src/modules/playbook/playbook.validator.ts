@@ -11,6 +11,15 @@ const createPlaybook = z.object({
   }),
 })
 
+const putPlaybookByStudentId = z.object({
+  body: z.object({
+    internshipLength: z.number(),
+  }),
+  params: z.object({
+    studentId: z.string(),
+  }),
+})
+
 const getPlaybookById = z.object({
   params: z.object({
     id: z.string(),
@@ -41,4 +50,5 @@ export const playbookValidator = {
   getPlaybookByCourseId,
   getPlaybookByStudentId,
   deletePlaybookById,
+  putPlaybookByStudentId,
 }
