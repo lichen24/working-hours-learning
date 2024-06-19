@@ -21,9 +21,6 @@ const createProjectWeek = z.object({
     courseId,
     projectId,
   }),
-  params: z.object({
-    userId: z.string().uuid().optional(),
-  }),
 })
 
 const deleteProjectWeek = z.object({
@@ -40,9 +37,6 @@ const updateProjectWeek = z.object({
     accepted,
     weekId,
     projectId,
-  }),
-  params: z.object({
-    userId: z.string().uuid().optional(),
   }),
 })
 
@@ -70,18 +64,12 @@ const getWeeksByUserId = z.object({
 })
 
 const getFullCourse = z.object({
-  params: z.object({
-    userId: z.string().uuid().optional(),
-  }),
   body: z.object({
     courseId,
   }),
 })
 
 const getFullProject = z.object({
-  params: z.object({
-    userId: z.string().uuid().optional(),
-  }),
   body: z.object({
     projectId,
   }),
