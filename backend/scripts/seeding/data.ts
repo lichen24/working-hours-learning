@@ -39,27 +39,27 @@ export type CreateProjectSeed = Project & {
 }
 export type CreateCourseSeed = Course
 export type CreateEventSeed = {
-  id: string;
-  title: string;
-  description: string;
-  type: EventType;
-  location: string;
-  startDate: Date;
-  endDate: Date | null;
+  id: string
+  title: string
+  description: string
+  type: EventType
+  location: string
+  startDate: Date
+  endDate: Date | null
 }
 export type CreateNotificationSeed = {
-  id: string;
-  title: string;
-  content: string;
-  isRead: boolean;
-  userId?: string;
-  createdAt: Date;
-  updatedAt: Date;
+  id: string
+  title: string
+  content: string
+  isRead: boolean
+  userId?: string
+  createdAt: Date
+  updatedAt: Date
 }
 
 export const hardcodedSampleUsers: CreateUserSeed[] = [
   {
-    id: uuid(),
+    id: "student",
     firstName: "Joe",
     lastName: "STUDENT",
     bio: faker.lorem.paragraph(),
@@ -74,7 +74,7 @@ export const hardcodedSampleUsers: CreateUserSeed[] = [
     linkedInLink: "https://www.linkedin.com/",
   },
   {
-    id: uuid(),
+    id: "projectManager",
     bio: faker.lorem.paragraph(),
     firstName: "Smith",
     lastName: "PM",
@@ -89,7 +89,7 @@ export const hardcodedSampleUsers: CreateUserSeed[] = [
     linkedInLink: "https://www.linkedin.com/",
   },
   {
-    id: uuid(),
+    id: "qa",
     bio: faker.lorem.paragraph(),
     firstName: "Jane",
     lastName: "QA",
@@ -104,7 +104,7 @@ export const hardcodedSampleUsers: CreateUserSeed[] = [
     linkedInLink: "https://www.linkedin.com/",
   },
   {
-    id: uuid(),
+    id: "some",
     bio: faker.lorem.paragraph(),
     firstName: "Michell",
     lastName: "SOME",
@@ -119,7 +119,7 @@ export const hardcodedSampleUsers: CreateUserSeed[] = [
     linkedInLink: "https://www.linkedin.com/",
   },
   {
-    id: uuid(),
+    id: "admin",
     bio: faker.lorem.paragraph(),
     firstName: "Candy",
     lastName: "ADMIN",
@@ -134,7 +134,7 @@ export const hardcodedSampleUsers: CreateUserSeed[] = [
     linkedInLink: "https://www.linkedin.com/",
   },
   {
-    id: uuid(),
+    id: "superAdmin",
     bio: faker.lorem.paragraph(),
     firstName: "Bill",
     lastName: "SUPER ADMIN",
@@ -763,8 +763,8 @@ export const hardcodedEvents: CreateEventSeed[] = [
     description: "Join us for a day of fun and games!",
     type: EventType.BREAD_AND_GAMES,
     location: "City Park",
-    startDate: new Date('2024-07-01'),
-    endDate: new Date('2024-07-01'),
+    startDate: new Date("2024-07-01"),
+    endDate: new Date("2024-07-01"),
   },
   {
     id: "2",
@@ -772,8 +772,8 @@ export const hardcodedEvents: CreateEventSeed[] = [
     description: "A weekend of coding and innovation.",
     type: EventType.TECH_CLUB,
     location: "Tech Hub",
-    startDate: new Date('2024-08-15'),
-    endDate: new Date('2024-08-17'),
+    startDate: new Date("2024-08-15"),
+    endDate: new Date("2024-08-17"),
   },
   {
     id: "3",
@@ -781,8 +781,8 @@ export const hardcodedEvents: CreateEventSeed[] = [
     description: "Learn about the latest advancements in technology.",
     type: EventType.GUEST_LECTURE,
     location: "University Auditorium",
-    startDate: new Date('2024-09-10'),
-    endDate: new Date('2024-09-10'),
+    startDate: new Date("2024-09-10"),
+    endDate: new Date("2024-09-10"),
   },
   {
     id: "4",
@@ -790,8 +790,8 @@ export const hardcodedEvents: CreateEventSeed[] = [
     description: "Hands-on learning experience on building websites.",
     type: EventType.WORKSHOP,
     location: "Co-working Space",
-    startDate: new Date('2024-10-05'),
-    endDate: new Date('2024-10-06'),
+    startDate: new Date("2024-10-05"),
+    endDate: new Date("2024-10-06"),
   },
 ]
 
