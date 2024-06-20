@@ -823,7 +823,7 @@ export function generateFakeStudents(amount: number): CreateUserSeed[] {
 
     return {
       id: uuid(),
-      bio: "",
+      bio: faker.lorem.sentences(2),
       firstName: randomFirstName,
       lastName: randomLastName,
       email,
@@ -832,8 +832,8 @@ export function generateFakeStudents(amount: number): CreateUserSeed[] {
       privilege: "STUDENT",
       lastLogin: new Date(),
       emailConfirmationToken: null,
-      discordUsername: null,
-      linkedInLink: null,
+      discordUsername: "discord",
+      linkedInLink: "www.linkedin.com",
       isAvailable: true,
     }
   })
