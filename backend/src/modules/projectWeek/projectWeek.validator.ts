@@ -1,13 +1,14 @@
 import { z } from "zod"
 
 /**
- * TODO: Better comments
- * TODO: Check params and body
  * TODO: Update everything according to routes
- * ? why does everything have userId optional in params
  */
 
-// @param createProjectWeek is obviously create the db entry needs user, course and project to exist
+
+/**
+ * Validator for creating a project week
+ * Course ID and project ID in body
+ */
 const createProjectWeek = z.object({
   body: z.object({
     courseId: z.string(),
@@ -15,13 +16,20 @@ const createProjectWeek = z.object({
   }),
 })
 
+/**
+ * Validator for deleting a project week
+ * Week's ID in URL params
+ */ 
 const deleteProjectWeek = z.object({
   params: z.object({
     weekId: z.string(),
   }),
 })
 
-// @param updateProjectWeek is planned to be only used by admin to verify week and cancel sent for example
+/**
+ * Validator for updating a project week
+ * Body includes sent, admin's comment, accepted, week's ID and project's ID
+ */
 const updateProjectWeek = z.object({
   body: z.object({
     sent: z.boolean(),
@@ -34,7 +42,7 @@ const updateProjectWeek = z.object({
 
 /**
  * Validator for sending the week
- * takes sent from body and weekId from URL params
+ * sent from body and weekId from URL params
  */
 const sentProjectWeek = z.object({
   body: z.object({
@@ -55,12 +63,18 @@ const getWeeksByUserId = z.object({
   }),
 })
 
+/**
+ * Validator for getting project weeks by course's ID
+ * Course's ID in URL params
+ */
 const getByCourseId = z.object({
   params: z.object({
     courseId: z.string(),
   }),
 })
 
+//! Not used anywhere? Figure this out
+//? maybe meant to be used with GET by project's ID?
 const getFullProject = z.object({
   body: z.object({
     projectId: z.string(),

@@ -7,7 +7,6 @@ import { projectWeekValidator } from "./projectWeek.validator"
 
 /**
  * TODO: get: Is this needed? It isn't used anywhere. Route needs completion? DO LATER
- * TODO: refactor + refactoring the route + is it needed?
  */
 
 /**
@@ -64,6 +63,7 @@ const update = async (
 
 /**
  * Function to send project week
+ * 
  * ? Should sent automatically be set to true when routed to this instead of body?
  * @param data - boolean field sent, body should include true
  * @param where - Week ID which comes from URL params
