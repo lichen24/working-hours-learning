@@ -660,7 +660,7 @@ export const hardcodedUserSkills = [
 export const hardcodedSelfAssessments: CreateSelfAssessmentSeed[] = [
   {
     id: "selfassessmentOne",
-    userId: hardcodedUserRoles[0].userId,
+    userId: uuid(),
     courseId: hardcodedCourse[0].id,
     projectId: hardcodedProjects[0].id,
     aboutText: "I am a motivated and detail-oriented team player.",
@@ -689,7 +689,7 @@ export const hardcodedSelfAssessments: CreateSelfAssessmentSeed[] = [
   },
   {
     id: "selfassessmentTwo",
-    userId: hardcodedUserRoles[1].userId,
+    userId: uuid(),
     courseId: hardcodedCourse[1].id,
     projectId: hardcodedProjects[1].id,
     aboutText: "I am a proactive team player with strong communication skills.",
@@ -721,8 +721,8 @@ export const hardcodedSelfAssessments: CreateSelfAssessmentSeed[] = [
 export const hardcodedPeerAssessments: CreatePeerAssessmentSeed[] = [
   {
     id: "peerassessmentOne",
-    assesserId: hardcodedUserRoles[0].userId,
-    assessedId: hardcodedUserRoles[1].userId,
+    assesserId: uuid(),
+    assessedId: uuid(),
     courseId: hardcodedCourse[3].id,
     projectId: hardcodedProjects[0].id,
     activeGrade: 2,
@@ -739,8 +739,8 @@ export const hardcodedPeerAssessments: CreatePeerAssessmentSeed[] = [
   },
   {
     id: "peerassessmentTwo",
-    assesserId: hardcodedUserRoles[1].userId,
-    assessedId: hardcodedUserRoles[2].userId,
+    assesserId: uuid(),
+    assessedId: uuid(),
     courseId: hardcodedCourse[1].id,
     projectId: hardcodedProjects[1].id,
     activeGrade: 2,
@@ -758,7 +758,7 @@ export const hardcodedPeerAssessments: CreatePeerAssessmentSeed[] = [
 
 export const hardcodedEvents: CreateEventSeed[] = [
   {
-    id: "1",
+    id: "breadGames",
     title: "Annual Bread and Games Event",
     description: "Join us for a day of fun and games!",
     type: EventType.BREAD_AND_GAMES,
@@ -767,7 +767,7 @@ export const hardcodedEvents: CreateEventSeed[] = [
     endDate: new Date("2024-07-01"),
   },
   {
-    id: "2",
+    id: "techClub",
     title: "Tech Club Hackathon",
     description: "A weekend of coding and innovation.",
     type: EventType.TECH_CLUB,
@@ -776,7 +776,7 @@ export const hardcodedEvents: CreateEventSeed[] = [
     endDate: new Date("2024-08-17"),
   },
   {
-    id: "3",
+    id: "guestLecture",
     title: "Guest Lecture: Modern Technologies",
     description: "Learn about the latest advancements in technology.",
     type: EventType.GUEST_LECTURE,
@@ -785,7 +785,7 @@ export const hardcodedEvents: CreateEventSeed[] = [
     endDate: new Date("2024-09-10"),
   },
   {
-    id: "4",
+    id: "workshop",
     title: "Workshop: Introduction to Web Development",
     description: "Hands-on learning experience on building websites.",
     type: EventType.WORKSHOP,
@@ -797,7 +797,7 @@ export const hardcodedEvents: CreateEventSeed[] = [
 
 export const hardcodedNotifications: CreateNotificationSeed[] = [
   {
-    id: "1",
+    id: "unreadNotification",
     title: "New Notification 1",
     content: "This is the content of notification 1.",
     isRead: false,
@@ -805,10 +805,11 @@ export const hardcodedNotifications: CreateNotificationSeed[] = [
     updatedAt: new Date(),
   },
   {
-    id: "2",
+    id: "readNotification",
     title: "New Notification 2",
     content: "This is the content of notification 2.",
-    isRead: false,
+    userId: "student",
+    isRead: true,
     createdAt: new Date(),
     updatedAt: new Date(),
   },
