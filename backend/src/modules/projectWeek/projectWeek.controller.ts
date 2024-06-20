@@ -7,6 +7,8 @@ import { StatusCodes } from "http-status-codes"
 /**
  * Function to create a new project week
  *
+ * ? This is a single work week is this done per project or per week? either way need to add checks for those
+ * ? Are the hours supposed to be seen in the work week?
  * responds with CREATED (201)
  */
 const createNewProjectWeek = async (req: Request, res: Response) => {

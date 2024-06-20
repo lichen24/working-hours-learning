@@ -11,7 +11,7 @@ export const projectWorkRouter = express.Router()
  * TODO: use ID as params in routes when GET instead of body
  */
 
-//Create work
+//Create project work
 projectWorkRouter.post(
   "/",
   authMiddleware.verifyOrThrow,
