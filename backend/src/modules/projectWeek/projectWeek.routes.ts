@@ -12,7 +12,7 @@ export const projectWeekRouter = express.Router()
  * TODO: Check comments
  * TODO: Check routes
  * TODO: Use ID as params
- * TODO: Is somenthing missing?
+ * TODO: Is something missing?
  */
 
 //Get project week by user ID
@@ -23,12 +23,14 @@ projectWeekRouter.get(
   projectWeekController.listWeeksByUserId
 )
 
+//Get current work week
 projectWeekRouter.get(
   "/",
   authMiddleware.verifyOrThrow,
   projectWeekController.listCurrentWeek
 )
 
+// Temporary route
 projectWeekRouter.get(
   "/course/asd",
   authMiddleware.verifyOrThrow,

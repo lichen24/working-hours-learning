@@ -41,7 +41,7 @@ const createNewProjectWork = async (req: Request, res: Response) => {
 //Remove work done
 const ProjectWorkRemove = async (req: Request, res: Response) => {
   const body = req.body as z.infer<
-    typeof ProjectWorkValidator.projectworkgetById
+    typeof ProjectWorkValidator.projectWorkGetById
   >["body"]
   const remove = await projectWorkService.deleteProjectWork(body)
   res.json({ Removed: remove }).sendStatus(StatusCodes.OK)
@@ -69,7 +69,7 @@ const verifySentProjectWork = async (req: Request, res: Response) => {
 //Get one single work done
 const getProjectWork = async (req: Request, res: Response) => {
   const body = req.body as z.infer<
-    typeof ProjectWorkValidator.projectworkgetById
+    typeof ProjectWorkValidator.projectWorkGetById
   >["body"]
   const data = await projectWorkService.get({ id: body.id })
   //Dates are in iso format so DATEANDTIME together
@@ -315,7 +315,7 @@ export const projectWorkController = {
   ProjectHoursFromFullProject,
 }
 
-//figure out way to do this smarter it just seems too large and has too many conversions that arent even used
+//figure out way to do this smarter it just seems too large and has too many conversions that aren't even used
 function calculateDuration(startTime: Date, endTime: Date) {
   // Convert ISO datetime strings to Date objects
   let startDate = new Date(startTime)

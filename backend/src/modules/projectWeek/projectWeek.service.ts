@@ -151,6 +151,7 @@ const getAllWorkInCourse = async (
       courseId: data.courseId,
     },
   })
+
   if (!course) {
     throw new RequestError(
       StatusCodes.BAD_REQUEST,
@@ -236,20 +237,20 @@ const getCurrentWeekNumber = (): number => {
   //Gets 1st of january from current year
   const januaryFirst = new Date(currentDate.getFullYear(), 0, 1)
 
-  let daysUntilnextMonday: number
+  let daysUntilNextMonday: number
   //Calculate how many days till the next monday
   //If january 1st is monday, set the next monday to be now
   //Otherwise calculate how many days left till next monday
   if (januaryFirst.getDay() === 1) {
-    daysUntilnextMonday = 0
+    daysUntilNextMonday = 0
   } else {
-    daysUntilnextMonday = 7 - (januaryFirst.getDay() % 7)
+    daysUntilNextMonday = 7 - (januaryFirst.getDay() % 7)
   }
   //Calculates the date of next monday
   const nextMonday = new Date(
     currentDate.getFullYear(),
     0,
-    januaryFirst.getDate() + daysUntilnextMonday
+    januaryFirst.getDate() + daysUntilNextMonday
   )
 
   let weekNumber: number

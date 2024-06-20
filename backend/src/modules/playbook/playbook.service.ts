@@ -32,7 +32,6 @@ const create = async (data: Prisma.PlayBookEntryUncheckedCreateInput) => {
     )
   }
 
-  //Need to add so it can also be 0 if the worktime is custom and then updated later by admin
   if (data.isIntern) {
     if (![0, 7, 14].includes(data.internshipLength as number)) {
       throw new RequestError(
@@ -195,7 +194,7 @@ const getStudentsCourses = async (studentId: string) => {
 }
 
 /**
- * Functio to get student's course information
+ * Function to get student's course information
  *
  * @returns course's ID and if the course is an internship
  */

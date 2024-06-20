@@ -28,7 +28,7 @@ projectWorkRouter.put(
 projectWorkRouter.get(
   "/",
   authMiddleware.verifyAndContinue,
-  validator(ProjectWorkValidator.projectworkgetById),
+  validator(ProjectWorkValidator.projectWorkGetById),
   projectWorkController.getProjectWork
 )
 //Get weeks work
@@ -56,7 +56,7 @@ projectWorkRouter.get(
 projectWorkRouter.delete(
   "/",
   authMiddleware.verifyOrThrow,
-  validator(ProjectWorkValidator.projectworkgetById),
+  validator(ProjectWorkValidator.projectWorkGetById),
   projectWorkController.ProjectWorkRemove
 )
 //Get courses work

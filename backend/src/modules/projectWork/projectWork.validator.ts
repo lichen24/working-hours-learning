@@ -65,7 +65,7 @@ const verifyProjectWork = z.object({
   }),
 })
 
-const projectworkgetById = z.object({
+const projectWorkGetById = z.object({
   body: z.object({
     id,
   }),
@@ -105,7 +105,7 @@ export const ProjectWorkValidator = {
   createProjectWork,
   updateProjectWork,
   verifyProjectWork,
-  projectworkgetById,
+  projectWorkGetById,
   projectWorkWeekGet,
   getFullCourse,
   getFullProject,
