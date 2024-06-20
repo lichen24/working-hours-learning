@@ -65,6 +65,7 @@ const sendProjectWeek = async (req: Request, res: Response) => {
   const body = req.body as z.infer<
     typeof projectWeekValidator.sentProjectWeek
   >["body"]
+
   const { weekId } = req.params as z.infer<
     typeof projectWeekValidator.sentProjectWeek
   >["params"]
@@ -99,18 +100,22 @@ const listCurrentWeek = async (req: Request, res: Response) => {
 /**
  * Function to list all project weeks for currently logged user by course's ID
  * Get's course's ID from URL params
- * 
+ *
  * responds with OK(200) and a json which includes array of project week objects
  */
 const listCourseWork = async (req: Request, res: Response) => {
-  const { courseId } = req.params as z.infer<typeof projectWeekValidator.getByCourseId>["params"]
-  const userId = req.user!.userId
+  const { courseId } = req.params as z.infer<
+    typeof projectWeekValidator.getByCourseId
+  >["params"]
 
-  const data = {courseId, userId}
+  const userId = req.user!.userId
+  const data = { courseId, userId }
+
   const courseProjectWeeks = await projectWeekService.getAllWeeksInCourse(data)
 
   res.status(StatusCodes.OK).json(courseProjectWeeks)
 }
+
 /**
  * Function to delete project week
  *
