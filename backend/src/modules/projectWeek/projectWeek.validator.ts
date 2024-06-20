@@ -4,7 +4,6 @@ import { z } from "zod"
  * TODO: Update everything according to routes
  */
 
-
 /**
  * Validator for creating a project week
  * Course ID and project ID in body
@@ -19,7 +18,7 @@ const createProjectWeek = z.object({
 /**
  * Validator for deleting a project week
  * Week's ID in URL params
- */ 
+ */
 const deleteProjectWeek = z.object({
   params: z.object({
     weekId: z.string(),
@@ -28,15 +27,17 @@ const deleteProjectWeek = z.object({
 
 /**
  * Validator for updating a project week
- * Body includes sent, admin's comment, accepted, week's ID and project's ID
+ * Body includes sent, admin's comment, accepted and project's ID
  */
 const updateProjectWeek = z.object({
   body: z.object({
     sent: z.boolean(),
     adminsComment: z.string(),
     accepted: z.boolean(),
-    weekId: z.string(),
     projectId: z.string(),
+  }),
+  params: z.object({
+    weekId: z.string(),
   }),
 })
 

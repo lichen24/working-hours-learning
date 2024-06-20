@@ -40,7 +40,9 @@ const updateExistingProjectWeek = async (req: Request, res: Response) => {
     typeof projectWeekValidator.updateProjectWeek
   >["body"]
 
-  const { weekId } = body
+  const { weekId } = req.params as z.infer<
+    typeof projectWeekValidator.updateProjectWeek
+  >["params"]
 
   if (!weekId) {
     throw new RequestError(StatusCodes.BAD_REQUEST, "Week ID needed!")
