@@ -139,7 +139,7 @@ const getCurrentWeek = async (userId: string) => {
  * Function to get all project weeks in a course
  *
  * @param unique - object which includes ID of the logged in user and the course's ID from params
- * @returns
+ * @returns - an array of project week objects
  */
 const getAllWeeksInCourse = async (input: Prisma.ProjectWeekWhereInput) => {
   const projectWeeks = await client.projectWeek.findMany({
