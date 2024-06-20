@@ -33,7 +33,6 @@ const createNewProjectWeek = async (req: Request, res: Response) => {
  *
  * Checks if week and project ID is given
  * Responds with OK (200)
- * !Needs to take weekId from params instead of body
  */
 const updateExistingProjectWeek = async (req: Request, res: Response) => {
   const body = req.body as z.infer<
@@ -43,14 +42,6 @@ const updateExistingProjectWeek = async (req: Request, res: Response) => {
   const { weekId } = req.params as z.infer<
     typeof projectWeekValidator.updateProjectWeek
   >["params"]
-
-  if (!weekId) {
-    throw new RequestError(StatusCodes.BAD_REQUEST, "Week ID needed!")
-  }
-
-  if (!body.projectId) {
-    throw new RequestError(StatusCodes.BAD_REQUEST, "Project ID needed!")
-  }
 
   await projectWeekService.update(body, { weekId })
   res.sendStatus(StatusCodes.OK)
