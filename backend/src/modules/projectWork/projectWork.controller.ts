@@ -11,7 +11,7 @@ import { courseService } from "../course/course.service"
  * TODO: Refactor everything
  * TODO: Fix Error handling
  * TODO: use ID as params in routes when GET instead of body
-  */
+ */
 
 //Creates new projectWork entry
 const createNewProjectWork = async (req: Request, res: Response) => {
