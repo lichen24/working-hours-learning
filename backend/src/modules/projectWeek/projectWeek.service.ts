@@ -1,9 +1,7 @@
 import client from "../../db/prisma"
-import { z } from "zod"
 import { Prisma } from "@prisma/client"
 import { RequestError } from "../../utils/errors"
 import { StatusCodes } from "http-status-codes"
-import { projectWeekValidator } from "./projectWeek.validator"
 
 /**
  * TODO: get: Is this needed? It isn't used anywhere. Route needs completion? DO LATER
