@@ -343,7 +343,7 @@ async function main() {
     }
   }
   for (let i = 0; i < 15; i++) {
-    const randomUser = user[i % 5]
+    const randomUser = user[i % 12]
     const project = hardcodedProjects[i % 4]
     const course = hardcodedCourse[i % 5]
     const entryNumberId = "Entry" + i
@@ -394,97 +394,75 @@ async function main() {
     }
   }
 
-  const selfAssessmentsWithValidUserIds = hardcodedSelfAssessments.map(
-    (assessment) => {
-      const randomUser = randomItem(fakeUsers)
-      return { ...assessment, userId: randomUser.id }
-    }
-  )
-
-  try {
-    for (const assessment of selfAssessmentsWithValidUserIds) {
-      const { userId, courseId, projectId, ...assessmentData } = assessment
-      const user = await client.user.findUnique({ where: { id: userId } })
-      const course = await client.course.findUnique({ where: { id: courseId } })
-      const project = await client.project.findUnique({
-        where: { id: projectId },
-      })
-
-      if (!user || !course || !project) {
-        console.error(
-          `One or more entities not found for assessment ${assessment.id}`
-        )
-        console.log(
-          `User found: ${!!user}, Course found: ${!!course}, Project found: ${!!project}`
-        )
-        continue
-      }
-
-      const createdAssessment = await client.selfAssessment.create({
+  for (const selfAssessment of [...hardcodedSelfAssessments]) {
+    const randomUser = randomItem(user)
+    const course = randomItem(hardcodedCourse)
+    const project = randomItem(hardcodedProjects)
+    try {
+      await client.selfAssessment.create({
         data: {
-          ...assessmentData,
-          userId: user.id,
+          ...selfAssessment,
+          userId: randomUser.id,
           courseId: course.id,
           projectId: project.id,
         },
       })
 
-      console.log(`Created self assessment with id "${createdAssessment.id}"`)
+      console.log(`Created self assessment with id "${selfAssessment.id}"`)
+    } catch (err) {
+      console.log(err)
+      console.error(
+        `Error seeding self assessments with id "${selfAssessment.id}"`
+      )
     }
-  } catch (error) {
-    console.error("Error seeding self assessments:", error)
   }
 
-  for (const assessment of [...hardcodedPeerAssessments]) {
+  for (const peerAssessment of [...hardcodedPeerAssessments]) {
     const assesserId = randomItem(user)
     const assessedId = randomItem(user)
     try {
-      const createdPeerAssessment = await client.peerAssessment.create({
+      await client.peerAssessment.create({
         data: {
-          ...assessment,
+          ...peerAssessment,
           assesserId: assesserId.id,
           assessedId: assessedId.id,
         },
       })
 
-      console.log(
-        `Created peer assessment with id "${createdPeerAssessment.id}"`
-      )
+      console.log(`Created peer assessment with id "${peerAssessment.id}"`)
     } catch (error) {
-      console.error("Error seeding peer assessments:", error)
+      console.error(
+        `Error seeding peer assessments with id "${peerAssessment.id}"`
+      )
+    }
+  }
+
+  for (const notification of hardcodedNotifications) {
+    try {
+      await client.notification.create({
+        data: notification,
+      })
+      console.log(`Created notification with title "${notification.title}"`)
+    } catch (err) {
+      console.log(err)
+      console.error(
+        `Failed to create notification with title "${notification.title}"`
+      )
+    }
+  }
+
+  for (const event of hardcodedEvents) {
+    try {
+      await client.event.create({
+        data: event,
+      })
+      console.log(`Created event with title "${event.title}"`)
+    } catch (err) {
+      console.log(err)
+      console.error(`Failed to create event with title "${event.title}"`)
     }
   }
 }
-
-  (async () => {
-    for (const notification of hardcodedNotifications) {
-      try {
-        await client.notification.create({
-          data: notification,
-        });
-        console.log(`Created notification with title "${notification.title}"`);
-      } catch (err) {
-        console.error(`Failed to create notification with title "${notification.title}":`, err);
-      }
-    }
-  })();
-
-  client.$connect()
-  .then(async () => {
-    for (const event of hardcodedEvents) {
-      try {
-        await client.event.create({
-          data: event,
-        });
-        console.log(`Created event with title "${event.title}"`);
-      } catch (err) {
-        console.error(`Failed to create event with title "${event.title}":`, err);
-      }
-    }
-  })
-  .catch(err => {
-    console.error('Error during seeding:', err);
-  })
 
 main()
   .catch((e) => {
