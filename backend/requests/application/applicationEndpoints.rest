@@ -1,33 +1,29 @@
 ### Create New Application
-POST http://localhost:3001/api/v1/applications
+
+# These endpoints allow you to create new applications for projects and retrieve all existing applications.
+
+# When creating a new application, make sure to provide the necessary information such as project ID, role ID, 
+# skill ID, course ID, priority, and a brief description of why you are interested in the position.
+ 
+# The "Get All Applications" endpoint returns a list of applications based on specific criteria like project ID, 
+# role ID, applicant ID, course ID, enrollment year, and status.
+
+POST http://localhost:3001/api/v1/application
 Content-Type: application/json
 
 {
-    "projectId": "123e4567-e89b-12d3-a456-426614174000",
-    "roleId": "123e4567-e89b-12d3-a456-426614174001",
-    "skillId": "123e4567-e89b-12d3-a456-426614174002",
-    "courseId": "123e4567-e89b-12d3-a456-426614174003",
+    "openPositionId": "projOne open manager",
+    "id": "new_application",
+    "projectId": "projectOne",
+    "roleId": "manager",
+    "skillId": "leadership",
+    "courseId": "advanced",
     "priority": 1,
-    "body": "I am interested in this position because..."
+    "body": "I am interested in this position because...",
+    "status": "OPEN",
+    "applicantId": "projectManager"
 }
 
 ### Get All Applications
-GET http://localhost:3001/api/v1/applications
+GET http://localhost:3001/api/v1/application/Application0
 Content-Type: application/json
-
-{
-    "projectId": "123e4567-e89b-12d3-a456-426614174000",    // These should should be hardcoded IDs
-    "roleId": "123e4567-e89b-12d3-a456-426614174001",
-    "applicantId": "123e4567-e89b-12d3-a456-426614174004", // UserIDs are the only UUIDs in use atm, needs to be updated when database data is changed
-    "courseId": "123e4567-e89b-12d3-a456-426614174003",
-    "enrollmentYear": 2023,
-    "status": "OPEN"
-}
-
-/* These endpoints allow you to create new applications for projects and retrieve all existing applications.
-
-When creating a new application, make sure to provide the necessary information such as project ID, role ID, 
-skill ID, course ID, priority, and a brief description of why you are interested in the position.
- 
-The "Get All Applications" endpoint returns a list of applications based on specific criteria like project ID, 
-role ID, applicant ID, course ID, enrollment year, and status. */

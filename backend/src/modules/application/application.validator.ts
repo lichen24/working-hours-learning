@@ -2,7 +2,7 @@ import { z } from "zod"
 
 const createApplicationValidation = z.object({
   body: z.object({
-    openPositionId: z.string().uuid(),
+    openPositionId: z.string(),
     priority: z
       .number()
       .min(0, '"priority" must be greater than or equal to 0')
@@ -15,7 +15,7 @@ const createApplicationValidation = z.object({
 
 const getApplicationValidation = z.object({
   params: z.object({
-    applicationId: z.string().uuid(),
+    applicationId: z.string(),
   }),
 })
 
