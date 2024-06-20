@@ -4,7 +4,6 @@ import { permissionMiddleware } from "../../middleware/permission"
 import validator from "../../middleware/validator"
 import { projectWeekController } from "./projectWeek.controller"
 import { projectWeekValidator } from "./projectWeek.validator"
-import { projectWeekService } from "./projectWeek.service"
 
 export const projectWeekRouter = express.Router()
 
@@ -15,7 +14,7 @@ export const projectWeekRouter = express.Router()
  * TODO: Is something missing?
  */
 
-//Get project week by user ID
+//Get project week by user's ID
 projectWeekRouter.get(
   "/user/:userId",
   authMiddleware.verifyOrThrow,
@@ -30,7 +29,7 @@ projectWeekRouter.get(
   projectWeekController.listCurrentWeek
 )
 
-// Temporary route
+//Get project weeks by course's ID
 projectWeekRouter.get(
   "/course/:courseId",
   authMiddleware.verifyOrThrow,
@@ -38,7 +37,7 @@ projectWeekRouter.get(
   projectWeekController.listCourseWork
 )
 
-//Delete project week by week ID
+//Delete project week by week's ID
 projectWeekRouter.delete(
   "/week/:weekId",
   authMiddleware.verifyOrThrow,
