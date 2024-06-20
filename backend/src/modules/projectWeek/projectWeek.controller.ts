@@ -2,7 +2,6 @@ import { Request, Response } from "express"
 import { projectWeekService } from "./projectWeek.service"
 import { z } from "zod"
 import { projectWeekValidator } from "./projectWeek.validator"
-import { RequestError } from "../../utils/errors"
 import { StatusCodes } from "http-status-codes"
 
 /**
