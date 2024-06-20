@@ -30,7 +30,7 @@ const createNewProjectWeek = async (req: Request, res: Response) => {
 /**
  * Function to update existing project week
  *
- * Checks if week and project ID is given
+ * Gets week's ID from URL params
  * Responds with OK (200)
  */
 const updateExistingProjectWeek = async (req: Request, res: Response) => {
@@ -49,7 +49,7 @@ const updateExistingProjectWeek = async (req: Request, res: Response) => {
 /**
  * Function for sending a project week
  *
- * week ID from URL params
+ * Gets week's ID from URL params
  * sent boolean from body
  * Responds with OK(200)
  */
@@ -67,7 +67,7 @@ const sendProjectWeek = async (req: Request, res: Response) => {
 }
 
 /**
- * Function to get user project weeks
+ * Function to get user's project weeks
  *
  * responds with OK (200)
  */
