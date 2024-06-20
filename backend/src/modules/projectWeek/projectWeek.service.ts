@@ -121,11 +121,11 @@ const getWeeksByUserId = async (
  * @param userId - User's ID
  * @returns Array of project week objects from current week
  */
-const getCurrentWeek = async (userId: string) => {
+const getCurrentWeek = async (unique: Prisma.ProjectWeekWhereUniqueInput["userId"]) => {
   const week = getCurrentWeekNumber()
 
   const currentWeek = await client.projectWeek.findMany({
-    where: { userId: userId, week },
+    where: { userId: unique, week },
   })
 
   if (currentWeek.length === 0) {
