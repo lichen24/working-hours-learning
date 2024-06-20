@@ -13,19 +13,12 @@ import { StatusCodes } from "http-status-codes"
  */
 
 //Service for creating project work
-const create = async (
-  input: z.infer<typeof ProjectWorkValidator.createProjectWork>["body"],
-  id: string
-) => {
-  const week = await client.projectWork.create({
-    data: {
-      ...input,
-      userId: id,
-    },
-  })
-  if (!week) {
-    throw new RequestError(StatusCodes.CONFLICT, "Exists or bad query")
-  } else return week
+const create = async (data: Prisma.ProjectWorkUncheckedCreateInput) => {
+  console.log(data)
+  /*
+  const projectWorkEntry = await client.projectWork.create({data})
+  
+  return projectWorkEntry */
 }
 
 const update = async (

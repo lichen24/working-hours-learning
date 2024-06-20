@@ -18,24 +18,13 @@ const createNewProjectWork = async (req: Request, res: Response) => {
   const body = req.body as z.infer<
     typeof ProjectWorkValidator.createProjectWork
   >["body"]
+
   const userId = req.user!.userId
 
-  await projectWorkService.getProject({ id: body.projectId })
+  const data = { ...body, userId }
+  const projectWork = await projectWorkService.create(data)
 
-  await projectWorkService.getCourse({ id: body.courseId })
-
-  await projectWorkService.getWeek({ weekId: body.weekId })
-
-  const newWork = await projectWorkService.create(body, userId)
-
-  if (!newWork) {
-    throw new RequestError(
-      StatusCodes.BAD_REQUEST,
-      "Issue with non existing user, project or course or even missing project week (╬▔皿▔)╯"
-    )
-  } else {
-    res.status(201).json({ created: newWork })
-  }
+  res.status(201).json(projectWork)
 }
 
 //Remove work done
