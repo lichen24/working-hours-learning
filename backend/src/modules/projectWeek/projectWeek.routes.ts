@@ -17,7 +17,7 @@ export const projectWeekRouter = express.Router()
 
 //Get project week by user ID
 projectWeekRouter.get(
-  "/:userId",
+  "/user/:userId",
   authMiddleware.verifyOrThrow,
   validator(projectWeekValidator.getWeeksByUserId),
   projectWeekController.listWeeksByUserId
@@ -32,15 +32,15 @@ projectWeekRouter.get(
 
 // Temporary route
 projectWeekRouter.get(
-  "/course/asd",
+  "/course/:courseId",
   authMiddleware.verifyOrThrow,
-  validator(projectWeekValidator.getFullCourse),
+  validator(projectWeekValidator.getByCourseId),
   projectWeekController.listCourseWork
 )
 
 //Delete project week by week ID
 projectWeekRouter.delete(
-  "/:weekId",
+  "/week/:weekId",
   authMiddleware.verifyOrThrow,
   validator(projectWeekValidator.deleteProjectWeek),
   projectWeekController.deleteWeek
@@ -65,7 +65,7 @@ projectWeekRouter.put(
 
 //Sending the week (sent turns to true)
 projectWeekRouter.put(
-  "/sent/:weekId",
+  "/week/:weekId",
   authMiddleware.verifyOrThrow,
   validator(projectWeekValidator.sentProjectWeek),
   projectWeekController.sendProjectWeek

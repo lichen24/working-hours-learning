@@ -7,36 +7,28 @@ import { z } from "zod"
  * ? why does everything have userId optional in params
  */
 
-const adminsComment = z.string()
-const courseId = z.string() // need to be verified to avoid crash from db
-const userId = z.string() // need to be verified to avoid crash from db
-const weekId = z.string() // need to be verified to avoid crash from db
-const sent = z.boolean()
-const accepted = z.boolean()
-const projectId = z.string() // need to be verified to avoid crash from db
-
 // @param createProjectWeek is obviously create the db entry needs user, course and project to exist
 const createProjectWeek = z.object({
   body: z.object({
-    courseId,
-    projectId,
+    courseId: z.string(),
+    projectId: z.string(),
   }),
 })
 
 const deleteProjectWeek = z.object({
   params: z.object({
-    weekId,
+    weekId: z.string(),
   }),
 })
 
 // @param updateProjectWeek is planned to be only used by admin to verify week and cancel sent for example
 const updateProjectWeek = z.object({
   body: z.object({
-    sent,
-    adminsComment,
-    accepted,
-    weekId,
-    projectId,
+    sent: z.boolean(),
+    adminsComment: z.string(),
+    accepted: z.boolean(),
+    weekId: z.string(),
+    projectId: z.string(),
   }),
 })
 
@@ -46,10 +38,10 @@ const updateProjectWeek = z.object({
  */
 const sentProjectWeek = z.object({
   body: z.object({
-    sent,
+    sent: z.boolean(),
   }),
   params: z.object({
-    weekId,
+    weekId: z.string(),
   }),
 })
 
@@ -63,15 +55,15 @@ const getWeeksByUserId = z.object({
   }),
 })
 
-const getFullCourse = z.object({
-  body: z.object({
-    courseId,
+const getByCourseId = z.object({
+  params: z.object({
+    courseId: z.string(),
   }),
 })
 
 const getFullProject = z.object({
   body: z.object({
-    projectId,
+    projectId: z.string(),
   }),
 })
 
@@ -80,6 +72,6 @@ export const projectWeekValidator = {
   updateProjectWeek,
   sentProjectWeek,
   getWeeksByUserId,
-  getFullCourse,
+  getByCourseId,
   deleteProjectWeek,
 }

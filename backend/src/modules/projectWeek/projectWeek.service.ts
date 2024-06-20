@@ -29,6 +29,7 @@ const create = async (data: Prisma.ProjectWeekUncheckedCreateInput) => {
  * Function to get a unique project week
  * ? This isn't used anywhere, is this necessary?
  * ? Route needs to be completed?
+ * ? What is this supposed to be?
  */
 const get = async (unique: Prisma.ProjectWeekWhereUniqueInput) => {
   return await client.projectWeek.findUnique({
@@ -135,31 +136,24 @@ const getCurrentWeek = async (userId: string) => {
 }
 
 /**
- * Gets all project weeks for a certain course for currently logged in
- * does not have calculated hours in the data
- * ? Where is this needed?
- * ? What to do without the calculated hours?
- * ! Completed the route so it works but it needs refactoring
+ * Function to get all project weeks in a course
+ *
+ * @param unique - object which includes ID of the logged in user and the course's ID from params
+ * @returns
  */
-const getAllWorkInCourse = async (
-  userId: string,
-  data: z.infer<typeof projectWeekValidator.getFullCourse>["body"]
-) => {
-  const course = await client.projectWeek.findMany({
-    where: {
-      userId: userId,
-      courseId: data.courseId,
-    },
+const getAllWeeksInCourse = async (input: Prisma.ProjectWeekWhereInput) => {
+  const projectWeeks = await client.projectWeek.findMany({
+    where: { courseId: input.courseId, userId: input.userId },
   })
 
-  if (!course) {
+  if (projectWeeks.length === 0) {
     throw new RequestError(
-      StatusCodes.BAD_REQUEST,
-      "No work done under user or wrong course"
+      StatusCodes.NOT_FOUND,
+      "No work weeks found under this course!"
     )
-  } else {
-    return course
   }
+
+  return projectWeeks
 }
 
 /**
@@ -283,7 +277,7 @@ export const projectWeekService = {
   sendWeek,
   getWeeksByUserId,
   getCurrentWeek,
-  getAllWorkInCourse,
+  getAllWeeksInCourse,
   deleteByWeekId,
   getCurrentWeekNumber,
 }

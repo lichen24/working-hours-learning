@@ -98,14 +98,15 @@ const listCurrentWeek = async (req: Request, res: Response) => {
 
 /**
  * Badly made test function since there was a service for this
+ * * This is supposed to get currently logged user's all weeks by course
  * !needs refactoring
  */
 const listCourseWork = async (req: Request, res: Response) => {
+  const { courseId } = req.params as z.infer<typeof projectWeekValidator.getByCourseId>["params"]
   const userId = req.user!.userId
-  const body = req.body as z.infer<
-    typeof projectWeekValidator.getFullCourse
-  >["body"]
-  const courseWork = await projectWeekService.getAllWorkInCourse(userId, body)
+
+  const data = {courseId, userId}
+  const courseWork = await projectWeekService.getAllWeeksInCourse(data)
 
   res.status(StatusCodes.OK).json(courseWork)
 }
