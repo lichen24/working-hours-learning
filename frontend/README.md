@@ -1,123 +1,145 @@
 # Project Gate 2.0 🤯
 
-This is the frontend for the Project Gate 2.0 project.
+Welcome to the frontend for the Project Gate 2.0 project!
 
 ## Technologies used
 
-- React v18
-- TypeScript
-- ESLint and Prettier
-- ChakraUI
-- TanStack Router
+- <a href="https://legacy.reactjs.org/">React v18</a>
+- <a href="https://www.typescriptlang.org/docs/">TypeScript</a>
+- <a href="https://eslint.org">ESLint</a>
+- <a href="https://prettier.io/">Prettier</a>
+- <a href="https://v2.chakra-ui.com/">ChakraUI</a>
+- <a href="https://tanstack.com/router/latest">TanStack Router</a>
 
 ## Getting Started 🚀
 
-### 1. Get to know what the technologies are and how to use them.
+To get started with the project, follow these steps:
 
-### 2. Read this README file well.
+1. Familiarize yourself with the technologies used and how to use them.
 
-### 3. Set up your coding environment:
+2. Read this README file thoroughly.
 
-    git clone git@git.dc.turkuamk.fi:cataclysm/pg2.0-frontend.git
+3. Set up your coding environment by cloning the repository and installing dependencies:
 
-    # If that doesn't work, try this:
-    git clone https://git.dc.turkuamk.fi/cataclysm/pg2.0-frontend.git
+```bash
+git clone git@git.dc.turkuamk.fi:cataclysm/pg2.0-frontend.git
 
-    cd pg2.0-frontend
+# If that doesn't work, try this:
+git clone https://git.dc.turkuamk.fi/cataclysm/pg2.0-frontend.git
 
-    npm install
+cd pg2.0-frontend
 
-### 4. Running the React app on your machine:
+npm install
+```
 
-    npm run dev
+4. Run the React app on your machine:
 
-### (Running ESLint:)
+```bash
+npm run dev
+```
 
-    npm run lint
+### Running ESLint
 
-### (Running Prettier:)
+To run ESLint, you have two options:
 
-    npm run prettier
+> Highly recommended:
+>
+> 1. Install the ESLint extension on VS Code and follow the recommended settings.
 
-## Our Coding Rules 👩‍🏫
+2.  Run the following command:
+
+```bash
+npm run lint
+```
+
+### Running Prettier
+
+To run Prettier, you have two options:
+
+> Highly recommended:
+>
+> 1. Install the Prettier extension on VS Code and configure it to format the code on save. [Here is a guide on how to do it](https://www.freecodecamp.org/news/how-to-use-prettier-in-visual-studio-code/).
+
+2.  Run the following command:
+
+```bash
+npm run prettier
+```
+
+## Our Coding Rules
 
 ### Git
 
 - Do not code in the main or dev branch!
+
 - Make sure you have your own branch and code in there:
 
-  ```
-  git checkout -b dev-yourName
+```bash
+git checkout -b dev-yourName
 
-  git push -u origin dev-yourName
-  ```
+git push -u origin dev-yourName
+```
 
 - Branches:
-  - main
-    - It is protected. Only the git owner(s) can merge there. The code in main should always be an error-free code.
-  - dev
-    - Everyone can merge there
-  - Every developer has their own branch
+
+  - main: It is protected. Only the git owner(s) can merge there. The code in main should always be error-free.
+
+  - dev: Everyone can merge there.
+  - Every developer has their own branch.
 
 ### General
 
-- camelCase variable naming.
-- No semicolons.
-- Try to avoid files longer than 150 lines.
-- Use ChakraUI components. For example:
+- Use camelCase for variable naming.
 
-  ```
-  import { Button } from "@chakra-ui/react"
+- No semicolons;
 
-  <Button>Hello Mom</Button>
+- Try to keep files shorter than 200 lines.
 
-  # And not like this:
-  <button>Hello Mom</button>
-  ```
+- Utilize <a href="https://v2.chakra-ui.com/docs/components">ChakraUI components.</a> For example:
 
-- Do not create .css files. Instead, add your CSS code inside the React code.
+```jsx
+import { Button } from "@chakra-ui/react"
 
-- Test page: you can see the firma colors and buttons. (baseurl)/test
+return (
+  <Flex h="100vh" w="full">
+    <Button>Make Mommy Proud!</Button>
+  </Flex>
+)
+
+// And not like this:
+return (
+  <div height="100vh" width="100%">
+    <button>Make Mommy Sad :(</button>
+  </div>
+)
+```
+
+- No not create separate .css files. Instead, add your CSS code inside the React components.
+
+- Test page: You can see the firma colors and buttons at `(baseurl)/test`.
 
 ## Folder Structure
 
-- src
+- `/src`
 
-  - assets
+  - `/assets` Contains all images and fonts.
 
-    - all of the images and fonts
+  - `/components` Global components that can be used in multiple pages. Includes navbar and footer.
 
-  - components (folder)
+  - `/pages` Each page (route in navbar) has its own folder here. Inside that folder, you'll find a `pageName.tsx` file and a `/components` folder. Split your code into smaller components for better readability.
 
-    - Global components that can be used in multiple pages.
-    - Includes navbar and footer.
+  - `/routes` Read [docs/routing.md](/docs/routing.md) for more information.
 
-  - pages (folder)
+  - `/theme` Custom ChakraUI theme. Styles for components like Button can be found here.
+  - `/services` All API calls should be made here. Consider moving the use of dummyData to this folder as well.
 
-    - Every page (route in navbar) has its own folder here. Inside that folder is a pageName.tsx file and a components folder. You should slice the code into smaller components for more readable code.
+  - `/config` Contains project-specific configurations, such as technologies and project roles.
 
-  - routes
-    - see docs/routing.md for more info
-  - theme (folder)
-    - This is our custom ChakraUI theme. We will style the Button, for example, in here.
-  - services (folder)
+  - `/utils` Utility functions, such as user authentication.
 
-    - All API calls should be done here. Also, the use of dummyData should be moved here at some point.
+  - `/types` Commonly used and lengthy props can be defined here to simplify the code.
 
-  - config
+  - `main.tsx`
+  - `index.css` (should be avoided)
 
-    - For example the technologies and project roles are listed in here. So they can be modified easily.
-
-  - utils
-
-    - Utility functions (apuohjelmafunktiot) For example, user authentication.
-
-  - types
-
-    - Add commonly used and long props here to simplify the code.
-
-  - main.tsx
-  - index.css (should be avoided to be used)
-  - routeTree.gen.ts
-
-## Please make sure this file is up-to-date :)
+## Please ensure this file is up-to-date 😎 🎸 🤘
