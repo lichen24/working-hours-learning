@@ -27,6 +27,9 @@ This is the frontend for the Project Gate 2.0 project.
 
     npm install
 
+    # Create a .env file with data from example.env
+    cp example.env .env
+
 ### 4. Running the React app on your machine:
 
     npm run dev
