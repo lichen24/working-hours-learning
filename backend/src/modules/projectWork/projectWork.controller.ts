@@ -70,12 +70,11 @@ const updateProjectWork = async (req: Request, res: Response) => {
  *
  * @param startTime - Starting time in Date form example: 2024-06-24T20:00:00.000Z
  * @param endTime - Ending time in Date form example: 2024-06-24T22:00:00.000Z
- * @returns - Duration of work between start and end times in minutes
+ * @returns - Duration of work between start and end time in minutes
  */
 const workDurationCalc = async (startTime: Date, endTime: Date) => {
-  const workDuration = (endTime.getTime() - startTime.getTime()) / (1000 * 60)
-
-  return workDuration
+  // getTime() function returns milliseconds so 1000 * 60 means converting to seconds and then minutes
+  return (endTime.getTime() - startTime.getTime()) / (1000 * 60)
 }
 
 /**
@@ -116,7 +115,7 @@ const approveProjectWork = async (req: Request, res: Response) => {
 /**
  * Function to get project work by ID
  * Takes ID from URL as parameters
- * 
+ *
  * Responds with OK(200) and worked hours in hours and minutes as an object in JSON
  */
 const getProjectWork = async (req: Request, res: Response) => {
@@ -132,7 +131,7 @@ const getProjectWork = async (req: Request, res: Response) => {
 
 /**
  * Function to calculate hours and minutes from work duration (which is only in minutes)
- * 
+ *
  * @param workDuration - Duration of work in a single project work entry as minutes
  * @returns - An object which has done work in hours and minutes
  */
