@@ -1,5 +1,5 @@
 import client from "../../db/prisma"
-import { ProjectWorkValidator } from "./projectWork.validator"
+import { projectWorkValidator } from "./projectWork.validator"
 import { z } from "zod"
 import { Prisma } from "@prisma/client"
 import { RequestError } from "../../utils/errors"
@@ -20,15 +20,13 @@ import { StatusCodes } from "http-status-codes"
  *
  * ! Need to add error handling
  * ? Is the relation to work week project needed
- * ? Does project week even need project? 
+ * ? Does project week even need project?
  * ? is it meant to be a single week where all work goes under? then automation for it?
  */
 const create = async (data: Prisma.ProjectWorkUncheckedCreateInput) => {
   console.log(data)
 
-  const projectWorkEntry = await client.projectWork.create({ data })
-
-  return projectWorkEntry
+  return await client.projectWork.create({ data })
 }
 
 /**
@@ -79,25 +77,39 @@ const deleteProjectWorkEntry = async (
 }
 
 /**
- * ! Is used to update a single project work entry with admin's comment
- * TODO: Complete route
- * TODO: Add/fix error handling
- * TODO: Remove zod from service
- * TODO: Better naming
- * TODO: Comment
+ * Function for admin to approve project work entry
+ * Checks if the entry is denied that there has to be a comment
+ * 
+ * @param data - Admin's comment and accepted
+ * @param unique  - Project work's ID from URL
+ * @returns - Updated project work object
  */
-const verify = async (
-  unique: Prisma.ProjectWorkWhereUniqueInput["id"],
-  data: z.infer<typeof ProjectWorkValidator.verifyProjectWork>["body"]
+const updateProjectWorkAdmin = async (
+  data: Prisma.ProjectWorkUpdateInput,
+  unique: Prisma.ProjectWorkWhereUniqueInput
 ) => {
-  const workUpdate = await client.projectWork.update({
-    where: { id: unique },
+  const existingWorkEntry = client.projectWork.findUnique({
+    where: unique,
+  })
+
+  if (!existingWorkEntry) {
+    throw new RequestError(
+      StatusCodes.NOT_FOUND,
+      "Project work entry not found with that ID!"
+    )
+  }
+
+  if (!data.accepted && !data.adminsComment) {
+    throw new RequestError(
+      StatusCodes.BAD_REQUEST,
+      "Denied work entries need a comment!"
+    )
+  }
+
+  return await client.projectWork.update({
+    where: unique,
     data,
   })
-  if (!workUpdate) {
-    throw new RequestError(StatusCodes.NOT_FOUND, "work not found")
-  }
-  return workUpdate
 }
 
 /**
@@ -137,7 +149,7 @@ const getall = async (weekId: string) => {
  */
 const getCourseAllHours = async (
   userId: string,
-  data: z.infer<typeof ProjectWorkValidator.getFullCourse>["body"]
+  data: z.infer<typeof projectWorkValidator.getFullCourse>["body"]
 ) => {
   const courseHours = await client.projectWork.findMany({
     where: {
@@ -158,7 +170,7 @@ const getCourseAllHours = async (
 //Gets users week
 const getUsersWeek = async (
   userId: string,
-  input: z.infer<typeof ProjectWorkValidator.projectWorkWeekGet>["body"]
+  input: z.infer<typeof projectWorkValidator.projectWorkWeekGet>["body"]
 ) => {
   const week = await client.projectWork.findMany({
     where: { weekId: input.weekId, userId: userId },
@@ -202,7 +214,7 @@ const getWeek = async (unique: Prisma.ProjectWeekWhereUniqueInput) => {
 
 const getProjectAllHours = async (
   userId: string,
-  data: z.infer<typeof ProjectWorkValidator.getFullProject>["body"]
+  data: z.infer<typeof projectWorkValidator.getFullProject>["body"]
 ) => {
   const projectHours = await client.projectWork.findMany({
     where: {
@@ -244,7 +256,7 @@ const getInternship = async (unique: Prisma.CourseWhereUniqueInput) => {
 
 const getRemoteHoursCourse = async (
   userId: string,
-  data: z.infer<typeof ProjectWorkValidator.getFullCourse>["body"]
+  data: z.infer<typeof projectWorkValidator.getFullCourse>["body"]
 ) => {
   const Hours = await client.projectWork.findMany({
     where: {
@@ -258,7 +270,7 @@ const getRemoteHoursCourse = async (
 
 const getOnsiteHoursCourse = async (
   userId: string,
-  data: z.infer<typeof ProjectWorkValidator.getFullCourse>["body"]
+  data: z.infer<typeof projectWorkValidator.getFullCourse>["body"]
 ) => {
   const Hours = await client.projectWork.findMany({
     where: {
@@ -272,7 +284,7 @@ const getOnsiteHoursCourse = async (
 
 const getRemoteHoursProject = async (
   userId: string,
-  data: z.infer<typeof ProjectWorkValidator.getFullProject>["body"]
+  data: z.infer<typeof projectWorkValidator.getFullProject>["body"]
 ) => {
   const Hours = await client.projectWork.findMany({
     where: {
@@ -286,7 +298,7 @@ const getRemoteHoursProject = async (
 
 const getOnsiteHoursProject = async (
   userId: string,
-  data: z.infer<typeof ProjectWorkValidator.getFullProject>["body"]
+  data: z.infer<typeof projectWorkValidator.getFullProject>["body"]
 ) => {
   const Hours = await client.projectWork.findMany({
     where: {
@@ -300,7 +312,7 @@ const getOnsiteHoursProject = async (
 
 const getRemoteHoursWeek = async (
   userId: string,
-  data: z.infer<typeof ProjectWorkValidator.projectWorkWeekGet>["body"]
+  data: z.infer<typeof projectWorkValidator.projectWorkWeekGet>["body"]
 ) => {
   const Hours = await client.projectWork.findMany({
     where: {
@@ -313,7 +325,7 @@ const getRemoteHoursWeek = async (
 }
 const getOnsiteHoursWeek = async (
   userId: string,
-  data: z.infer<typeof ProjectWorkValidator.projectWorkWeekGet>["body"]
+  data: z.infer<typeof projectWorkValidator.projectWorkWeekGet>["body"]
 ) => {
   const Hours = await client.projectWork.findMany({
     where: {
@@ -329,7 +341,7 @@ const projectWorkService = {
   get,
   update,
   getall,
-  verify,
+  updateProjectWorkAdmin,
   getUsersWeek,
   getProject,
   getCourse,

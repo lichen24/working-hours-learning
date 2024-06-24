@@ -40,20 +40,25 @@ const updateProjectWork = z.object({
   }),
 })
 
-/**
- * Validator for deleting project work entry
- */
-const deleteProjectWork = z.object({
+const updateProjectWorkAdmin = z.object({
+  body: z.object({
+    adminsComment: z.string().optional(),
+    accepted: z.boolean()
+  }),
   params: z.object({
     id: z.string()
   })
 })
 
-const verifyProjectWork = z.object({
-  body: z.object({
-    adminsComment: z.string(),
-  }),
+/**
+ * Validator for deleting project work entry
+ */
+const getProjectWorkById = z.object({
+  params: z.object({
+    id: z.string()
+  })
 })
+
 
 const projectWorkGetById = z.object({
   body: z.object({
@@ -79,11 +84,11 @@ const getFullProject = z.object({
   }),
 })
 
-export const ProjectWorkValidator = {
+export const projectWorkValidator = {
   createProjectWork,
   updateProjectWork,
-  deleteProjectWork,
-  verifyProjectWork,
+  updateProjectWorkAdmin,
+  getProjectWorkById,
   projectWorkGetById,
   projectWorkWeekGet,
   getFullCourse,

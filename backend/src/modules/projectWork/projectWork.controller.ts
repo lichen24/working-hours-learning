@@ -1,7 +1,7 @@
 import { Request, Response } from "express"
 import { z } from "zod"
 import projectWorkService from "./projectWork.service"
-import { ProjectWorkValidator } from "./projectWork.validator"
+import { projectWorkValidator } from "./projectWork.validator"
 import { StatusCodes } from "http-status-codes"
 import { courseService } from "../course/course.service"
 
@@ -23,7 +23,7 @@ import { courseService } from "../course/course.service"
  */
 const createNewProjectWork = async (req: Request, res: Response) => {
   const body = req.body as z.infer<
-    typeof ProjectWorkValidator.createProjectWork
+    typeof projectWorkValidator.createProjectWork
   >["body"]
 
   const startTime = new Date(body.startTime)
@@ -47,11 +47,11 @@ const createNewProjectWork = async (req: Request, res: Response) => {
  */
 const updateProjectWork = async (req: Request, res: Response) => {
   const body = req.body as z.infer<
-    typeof ProjectWorkValidator.updateProjectWork
+    typeof projectWorkValidator.updateProjectWork
   >["body"]
 
   const { id } = req.params as z.infer<
-    typeof ProjectWorkValidator.updateProjectWork
+    typeof projectWorkValidator.updateProjectWork
   >["params"]
 
   const startTime = new Date(body.startTime)
@@ -67,7 +67,7 @@ const updateProjectWork = async (req: Request, res: Response) => {
 
 /**
  * Function to calculate work duration in minutes
- * 
+ *
  * @param startTime - Starting time in Date form example: 2024-06-24T20:00:00.000Z
  * @param endTime - Ending time in Date form example: 2024-06-24T22:00:00.000Z
  * @returns - Duration of work between start and end times in minutes
@@ -81,33 +81,36 @@ const workDurationCalc = async (startTime: Date, endTime: Date) => {
 /**
  * Function to delete project work entry
  * Gets ID from URL params
- * 
+ *
  * Responds with OK(200)
  */
 const deleteProjectWork = async (req: Request, res: Response) => {
   const { id } = req.params as z.infer<
-    typeof ProjectWorkValidator.deleteProjectWork
+    typeof projectWorkValidator.getProjectWorkById
   >["params"]
 
-  await projectWorkService.deleteProjectWorkEntry({id})
+  await projectWorkService.deleteProjectWorkEntry({ id })
   res.sendStatus(StatusCodes.OK)
 }
 
 /**
- * ! Doesn't have a route
- * * Apparently is the update function to add admin's comment
- * TODO: Complete route
- * TODO: Make params validation to ID
- * TODO: Comments
- * TODO: refactor
+ * Function to approve project work entry as admin
+ * Takes project work's ID from URL as params
+ *
+ * Responds with OK(200)
  */
-const verifySentProjectWork = async (req: Request, res: Response) => {
+const approveProjectWork = async (req: Request, res: Response) => {
   const body = req.body as z.infer<
-    typeof ProjectWorkValidator.verifyProjectWork
+    typeof projectWorkValidator.updateProjectWorkAdmin
   >["body"]
-  const data = await projectWorkService.verify(req.params.id, body)
-  console.log(data)
-  res.status(200).json(data).sendStatus(StatusCodes.OK)
+
+  const { id } = req.params as z.infer<
+    typeof projectWorkValidator.updateProjectWorkAdmin
+  >["params"]
+
+  await projectWorkService.updateProjectWorkAdmin(body, { id })
+
+  res.sendStatus(StatusCodes.OK)
 }
 
 /**
@@ -121,7 +124,7 @@ const verifySentProjectWork = async (req: Request, res: Response) => {
  */
 const getProjectWork = async (req: Request, res: Response) => {
   const body = req.body as z.infer<
-    typeof ProjectWorkValidator.projectWorkGetById
+    typeof projectWorkValidator.projectWorkGetById
   >["body"]
   const data = await projectWorkService.get({ id: body.id })
   //Dates are in iso format so DATEANDTIME together
@@ -147,7 +150,7 @@ const getProjectWork = async (req: Request, res: Response) => {
 const ProjectHoursFromFullCourse = async (req: Request, res: Response) => {
   const userId = req.user!.userId
   const body = req.body as z.infer<
-    typeof ProjectWorkValidator.getFullCourse
+    typeof projectWorkValidator.getFullCourse
   >["body"]
   var total = 0
   const getCourse = await courseService.getRequiredHours({ id: body.courseId })
@@ -165,7 +168,7 @@ const ProjectHoursFromFullCourse = async (req: Request, res: Response) => {
 const ProjectHoursFullCourseRemote = async (req: Request, res: Response) => {
   const userId = req.user!.userId
   const body = req.body as z.infer<
-    typeof ProjectWorkValidator.getFullCourse
+    typeof projectWorkValidator.getFullCourse
   >["body"]
   var total = 0
   const getWeeks = await projectWorkService.getRemoteHoursCourse(userId, body)
@@ -186,7 +189,7 @@ const ProjectHoursFullCourseRemote = async (req: Request, res: Response) => {
 const ProjectHoursFullCourseSite = async (req: Request, res: Response) => {
   const userId = req.user!.userId
   const body = req.body as z.infer<
-    typeof ProjectWorkValidator.getFullCourse
+    typeof projectWorkValidator.getFullCourse
   >["body"]
   var total = 0
   const getWeeks = await projectWorkService.getOnsiteHoursCourse(userId, body)
@@ -207,7 +210,7 @@ const ProjectHoursFullCourseSite = async (req: Request, res: Response) => {
 const getWeeksProjectWork = async (req: Request, res: Response) => {
   const userId = req.user!.userId
   const body = req.body as z.infer<
-    typeof ProjectWorkValidator.projectWorkWeekGet
+    typeof projectWorkValidator.projectWorkWeekGet
   >["body"]
   var h = 0
   var m = 0
@@ -232,7 +235,7 @@ const getWeeksProjectWork = async (req: Request, res: Response) => {
 const getWeeksProjectWorkOnsite = async (req: Request, res: Response) => {
   const userId = req.user!.userId
   const body = req.body as z.infer<
-    typeof ProjectWorkValidator.projectWorkWeekGet
+    typeof projectWorkValidator.projectWorkWeekGet
   >["body"]
   await projectWorkService.getWeek({ weekId: body.weekId })
   var h = 0
@@ -257,7 +260,7 @@ const getWeeksProjectWorkOnsite = async (req: Request, res: Response) => {
 const getWeeksProjectWorkRemote = async (req: Request, res: Response) => {
   const userId = req.user!.userId
   const body = req.body as z.infer<
-    typeof ProjectWorkValidator.projectWorkWeekGet
+    typeof projectWorkValidator.projectWorkWeekGet
   >["body"]
   await projectWorkService.getWeek({ weekId: body.weekId })
   var h = 0
@@ -283,7 +286,7 @@ const getWeeksProjectWorkRemote = async (req: Request, res: Response) => {
 const ProjectHoursFromFullProject = async (req: Request, res: Response) => {
   const userId = req.user!.userId
   const body = req.body as z.infer<
-    typeof ProjectWorkValidator.getFullProject
+    typeof projectWorkValidator.getFullProject
   >["body"]
   var h = 0
   var m = 0
@@ -309,7 +312,7 @@ const ProjectHoursFromFullProject = async (req: Request, res: Response) => {
 const ProjectHoursFullProjectRemote = async (req: Request, res: Response) => {
   const userId = req.user!.userId
   const body = req.body as z.infer<
-    typeof ProjectWorkValidator.getFullProject
+    typeof projectWorkValidator.getFullProject
   >["body"]
   var h = 0
   var m = 0
@@ -335,7 +338,7 @@ const ProjectHoursFullProjectRemote = async (req: Request, res: Response) => {
 const ProjectHoursFullProjectSite = async (req: Request, res: Response) => {
   const userId = req.user!.userId
   const body = req.body as z.infer<
-    typeof ProjectWorkValidator.getFullProject
+    typeof projectWorkValidator.getFullProject
   >["body"]
   var h = 0
   var m = 0
@@ -360,7 +363,7 @@ const ProjectHoursFullProjectSite = async (req: Request, res: Response) => {
 export const projectWorkController = {
   createNewProjectWork,
   updateProjectWork,
-  verifySentProjectWork,
+  approveProjectWork,
   getProjectWork,
   getWeeksProjectWork,
   ProjectHoursFromFullCourse,

@@ -1,8 +1,9 @@
 import express from "express"
 import validator from "../../middleware/validator"
-import { ProjectWorkValidator } from "./projectWork.validator"
+import { projectWorkValidator } from "./projectWork.validator"
 import { projectWorkController } from "./projectWork.controller"
 import { authMiddleware } from "../../middleware/auth"
+import { permissionMiddleware } from "../../middleware/permission"
 
 export const projectWorkRouter = express.Router()
 
@@ -15,14 +16,14 @@ export const projectWorkRouter = express.Router()
 projectWorkRouter.post(
   "/",
   authMiddleware.verifyOrThrow,
-  validator(ProjectWorkValidator.createProjectWork),
+  validator(projectWorkValidator.createProjectWork),
   projectWorkController.createNewProjectWork
 )
 
 //Update project work
 projectWorkRouter.put(
   "/:id",
-  validator(ProjectWorkValidator.updateProjectWork),
+  validator(projectWorkValidator.updateProjectWork),
   projectWorkController.updateProjectWork
 )
 
@@ -30,15 +31,24 @@ projectWorkRouter.put(
 projectWorkRouter.delete(
   "/:id",
   authMiddleware.verifyOrThrow,
-  validator(ProjectWorkValidator.deleteProjectWork),
+  validator(projectWorkValidator.getProjectWorkById),
   projectWorkController.deleteProjectWork
+)
+
+//Approve project work as admin
+projectWorkRouter.put(
+  "/admin/:id",
+  authMiddleware.verifyOrThrow,
+  permissionMiddleware.isAdmin,
+  validator(projectWorkValidator.updateProjectWorkAdmin),
+  projectWorkController.approveProjectWork
 )
 
 //Get singular work
 projectWorkRouter.get(
   "/",
   authMiddleware.verifyAndContinue,
-  validator(ProjectWorkValidator.projectWorkGetById),
+  validator(projectWorkValidator.projectWorkGetById),
   projectWorkController.getProjectWork
 )
 
@@ -46,7 +56,7 @@ projectWorkRouter.get(
 projectWorkRouter.get(
   "/week/",
   authMiddleware.verifyOrThrow,
-  validator(ProjectWorkValidator.projectWorkWeekGet),
+  validator(projectWorkValidator.projectWorkWeekGet),
   projectWorkController.getWeeksProjectWork
 )
 
@@ -54,7 +64,7 @@ projectWorkRouter.get(
 projectWorkRouter.get(
   "/week/on",
   authMiddleware.verifyOrThrow,
-  validator(ProjectWorkValidator.projectWorkWeekGet),
+  validator(projectWorkValidator.projectWorkWeekGet),
   projectWorkController.getWeeksProjectWorkOnsite
 )
 
@@ -62,7 +72,7 @@ projectWorkRouter.get(
 projectWorkRouter.get(
   "/week/off",
   authMiddleware.verifyOrThrow,
-  validator(ProjectWorkValidator.projectWorkWeekGet),
+  validator(projectWorkValidator.projectWorkWeekGet),
   projectWorkController.getWeeksProjectWorkRemote
 )
 
@@ -70,7 +80,7 @@ projectWorkRouter.get(
 projectWorkRouter.get(
   "/course/",
   authMiddleware.verifyOrThrow,
-  validator(ProjectWorkValidator.getFullCourse),
+  validator(projectWorkValidator.getFullCourse),
   projectWorkController.ProjectHoursFromFullCourse
 )
 
@@ -78,7 +88,7 @@ projectWorkRouter.get(
 projectWorkRouter.get(
   "/course/off",
   authMiddleware.verifyOrThrow,
-  validator(ProjectWorkValidator.getFullCourse),
+  validator(projectWorkValidator.getFullCourse),
   projectWorkController.ProjectHoursFullCourseRemote
 )
 
@@ -86,7 +96,7 @@ projectWorkRouter.get(
 projectWorkRouter.get(
   "/course/on",
   authMiddleware.verifyOrThrow,
-  validator(ProjectWorkValidator.getFullCourse),
+  validator(projectWorkValidator.getFullCourse),
   projectWorkController.ProjectHoursFullCourseSite
 )
 
@@ -94,7 +104,7 @@ projectWorkRouter.get(
 projectWorkRouter.get(
   "/project/",
   authMiddleware.verifyOrThrow,
-  validator(ProjectWorkValidator.getFullProject),
+  validator(projectWorkValidator.getFullProject),
   projectWorkController.ProjectHoursFromFullProject
 )
 
@@ -102,7 +112,7 @@ projectWorkRouter.get(
 projectWorkRouter.get(
   "/project/off",
   authMiddleware.verifyOrThrow,
-  validator(ProjectWorkValidator.getFullProject),
+  validator(projectWorkValidator.getFullProject),
   projectWorkController.ProjectHoursFullProjectRemote
 )
 
@@ -110,6 +120,6 @@ projectWorkRouter.get(
 projectWorkRouter.get(
   "/course/on",
   authMiddleware.verifyOrThrow,
-  validator(ProjectWorkValidator.getFullCourse),
+  validator(projectWorkValidator.getFullCourse),
   projectWorkController.ProjectHoursFullCourseSite
 )
