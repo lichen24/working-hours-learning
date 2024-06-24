@@ -3,7 +3,7 @@ import { z } from "zod"
 
 const getProjectByIdValidator = z.object({
   params: z.object({
-    projectId: z.string().uuid(),
+    projectId: z.string(),
   }),
 })
 const getAllProjectsValidator = z.object({
