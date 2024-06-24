@@ -51,19 +51,12 @@ const updateProjectWorkAdmin = z.object({
 })
 
 /**
- * Validator for deleting project work entry
+ * Validator for getting project work entry by ID
  */
 const getProjectWorkById = z.object({
   params: z.object({
     id: z.string()
   })
-})
-
-
-const projectWorkGetById = z.object({
-  body: z.object({
-    id: z.string(),
-  }),
 })
 
 const projectWorkWeekGet = z.object({
@@ -89,7 +82,6 @@ export const projectWorkValidator = {
   updateProjectWork,
   updateProjectWorkAdmin,
   getProjectWorkById,
-  projectWorkGetById,
   projectWorkWeekGet,
   getFullCourse,
   getFullProject,

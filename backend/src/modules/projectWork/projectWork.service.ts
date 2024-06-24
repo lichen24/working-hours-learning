@@ -122,6 +122,11 @@ const get = async (unique: Prisma.ProjectWorkWhereUniqueInput) => {
   const work = await client.projectWork.findUnique({
     where: unique,
   })
+
+  if (!work) {
+    throw new RequestError(StatusCodes.NOT_FOUND, "Project work entry with that ID not found!")
+  }
+
   return work
 }
 

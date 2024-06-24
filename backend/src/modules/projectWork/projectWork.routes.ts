@@ -46,9 +46,9 @@ projectWorkRouter.put(
 
 //Get singular work
 projectWorkRouter.get(
-  "/",
+  "/:id",
   authMiddleware.verifyAndContinue,
-  validator(projectWorkValidator.projectWorkGetById),
+  validator(projectWorkValidator.getProjectWorkById),
   projectWorkController.getProjectWork
 )
 

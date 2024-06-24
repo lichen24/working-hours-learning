@@ -114,31 +114,29 @@ const approveProjectWork = async (req: Request, res: Response) => {
 }
 
 /**
- * ! Is used to get a single project work entry by ID
- * TODO: Refactor
- * TODO: Take ID from params instead of body
- * TODO: Stop using calculateDuration, instead make function that turn work duration from minutes to hours and minutes
- * TODO: Comments
- * TODO: Make response simpler
- * TODO: Naming
+ * Function to get project work by ID
+ * Takes ID from URL as parameters
+ * 
+ * Responds with OK(200) and worked hours in hours and minutes as an object in JSON
  */
 const getProjectWork = async (req: Request, res: Response) => {
-  const body = req.body as z.infer<
-    typeof projectWorkValidator.projectWorkGetById
-  >["body"]
-  const data = await projectWorkService.get({ id: body.id })
-  //Dates are in iso format so DATEANDTIME together
-  const start = data!.startTime
+  const { id } = req.params as z.infer<
+    typeof projectWorkValidator.getProjectWorkById
+  >["params"]
 
-  const end = data!.endTime
+  const projectWorkEntry = await projectWorkService.get({ id })
+  const workInHours = await workDurationInHours(projectWorkEntry.workDuration)
 
-  const hours = calculateDuration(start, end)
-  res.json({
-    "ProjectDone: ": data,
-    "Hours done: ": hours,
-  })
+  res.status(StatusCodes.OK).json(workInHours)
 }
 
+
+const workDurationInHours = async (workDuration: number) => {
+  const workHours = Math.floor(workDuration / 60)
+  const workMinutes = workDuration % 60
+
+  return { workHours, workMinutes }
+}
 /**
  * ! Point is to get all hours for a course by course's ID currently implemented for logged in user
  * TODO: Comments
