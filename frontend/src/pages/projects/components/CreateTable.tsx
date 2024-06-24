@@ -13,10 +13,7 @@ import {
 import { Link } from "@tanstack/react-router"
 
 import { Tag } from "../../../components/Tag"
-import {
-  OpenPositionProps,
-  ProjectMembersProps,
-} from "../../../types/ProjectProps"
+import { OpenPosition, ProjectMember } from "../../../types/Project"
 import { firstLetterToCapital } from "../../../utils/firstLetterToCapital"
 
 interface CreateTableProps {
@@ -24,14 +21,16 @@ interface CreateTableProps {
   topicTitle: string
 }
 
-const NoData = ({ topicTitle, text }: { topicTitle: string; text: string }) => (
-  <Flex direction={"column"}>
-    <Text color={"firma.shade"} py={"10px"}>
-      {topicTitle}
-    </Text>
-    <Text fontWeight={500}>{text}</Text>
-  </Flex>
-)
+const NoData = ({ topicTitle, text }: { topicTitle: string; text: string }) => {
+  return (
+    <Flex direction={"column"}>
+      <Text color={"firma.shade"} py={"10px"}>
+        {topicTitle}
+      </Text>
+      <Text fontWeight={500}>{text}</Text>
+    </Flex>
+  )
+}
 
 export const CreateTable = ({ data, topicTitle }: CreateTableProps) => {
   // tried to do a theme for tables but it didn't work...
@@ -40,8 +39,6 @@ export const CreateTable = ({ data, topicTitle }: CreateTableProps) => {
   // Make Assess button unclickable if the user is not a member
   // TODO: when user info is available
   const isMember = true
-
-  console.log("member or whatever", data)
 
   if (topicTitle.toLowerCase() === "project members") {
     if (!data.length) {
@@ -66,67 +63,58 @@ export const CreateTable = ({ data, topicTitle }: CreateTableProps) => {
               </Tr>
             </Thead>
             <Tbody>
-              {data.map(
-                ({
-                  userId,
-                  firstName,
-                  lastName,
-                  role,
-                  status,
-                  assessed,
-                }: ProjectMembersProps) => (
-                  <Tr key={userId} bg={"white"} border={border}>
-                    <Td _hover={{ color: "firma.main" }} h={"65px"}>
-                      <Link
-                        to={"/profile/$profileId"}
-                        params={{ profileId: userId }}
+              {(data as ProjectMember[]).map(
+                ({ userId, firstName, lastName, roles, status }) => {
+                  return (
+                    <Tr key={userId} bg={"white"} border={border}>
+                      <Td _hover={{ color: "firma.main" }} h={"65px"}>
+                        <Link
+                          to={"/profile/$profileId"}
+                          params={{ profileId: userId }}
+                        >
+                          {firstName} {lastName}
+                        </Link>
+                      </Td>
+                      <Td border={border}>
+                        <Flex wrap={"wrap"}>
+                          {roles.map((role) => {
+                            return <Tag key={role} text={role} />
+                          })}
+                        </Flex>
+                      </Td>
+                      <Td
+                        color={
+                          status.toLowerCase() === "active"
+                            ? "firma.green"
+                            : "firma.red"
+                        }
+                        border={border}
                       >
-                        {firstName} {lastName}
-                      </Link>
-                    </Td>
-                    <Td border={border}>{role}</Td>
-                    <Td
-                      color={
-                        status.toLowerCase() === "active"
-                          ? "firma.green"
-                          : "firma.red"
-                      }
-                      border={border}
-                    >
-                      {firstLetterToCapital(status)}
-                    </Td>
-                    {isMember ? (
-                      assessed ? (
-                        <Td color={"firma.green"}>Assessed</Td>
+                        {firstLetterToCapital(status)}
+                      </Td>
+                      {isMember ? (
+                        <Td>
+                          <Button>Assess</Button>
+                        </Td>
                       ) : (
                         <Td>
-                          {/* FIXME: add params once peer-assessment route is made */}
-                          <Link
-                          // to={"/peer-assessment/$Member.userId"}
-                          // params={{}}
+                          <Button
+                            bg={"#F8F9FA"}
+                            color={"firma.shade"}
+                            border={"1px solid white"}
+                            _hover={{
+                              bg: "#F8F9FA",
+                              color: "firma.shade",
+                              cursor: "default",
+                            }}
                           >
-                            <Button>Assess</Button>
-                          </Link>
+                            Assess
+                          </Button>
                         </Td>
-                      )
-                    ) : (
-                      <Td>
-                        <Button
-                          bg={"#F8F9FA"}
-                          color={"firma.shade"}
-                          border={"1px solid white"}
-                          _hover={{
-                            bg: "#F8F9FA",
-                            color: "firma.shade",
-                            cursor: "default",
-                          }}
-                        >
-                          Assess
-                        </Button>
-                      </Td>
-                    )}
-                  </Tr>
-                )
+                      )}
+                    </Tr>
+                  )
+                }
               )}
             </Tbody>
           </Table>
@@ -158,15 +146,15 @@ export const CreateTable = ({ data, topicTitle }: CreateTableProps) => {
               </Tr>
             </Thead>
             <Tbody>
-              {data.map(({ count, role, skills }: OpenPositionProps) => {
+              {(data as OpenPosition[]).map(({ count, role, skills }) => {
                 return (
                   <Tr key={role} bg={"white"}>
                     <Td>{role}</Td>
                     <Td border={border}>
                       <Flex wrap={"wrap"} left={"-10px"} position={"relative"}>
-                        {skills.map((skill: string) => (
-                          <Tag key={skill} text={skill} />
-                        ))}
+                        {skills.map((skill: string) => {
+                          return <Tag key={skill} text={skill} />
+                        })}
                       </Flex>
                     </Td>
                     <Td border={border} textAlign={"center"} fontWeight={600}>

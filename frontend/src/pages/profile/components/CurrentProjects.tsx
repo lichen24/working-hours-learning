@@ -12,12 +12,12 @@ import {
 import { Link } from "@tanstack/react-router"
 
 import { Tag } from "../../../components/Tag"
-import { CurrentProjectsProps } from "../../../types/ProfileProps"
+import { CurrentProject } from "../../../types/Profile"
 
 export const CurrentProjects = ({
   currentProjects,
 }: {
-  currentProjects: CurrentProjectsProps[]
+  currentProjects: CurrentProject[]
 }) => {
   const border = "1px solid #E9ECEF"
 
@@ -34,21 +34,26 @@ export const CurrentProjects = ({
             </Tr>
           </Thead>
           <Tbody>
-            {currentProjects.map(({ id, projectName, role, startDate }) => (
-              <Tr key={projectName} bg={"white"} border={border}>
-                <Td _hover={{ color: "firma.main" }}>
-                  <Link to={"/projects/$projectId"} params={{ projectId: id }}>
-                    {projectName}
-                  </Link>
-                </Td>
-                <Td border={border}>{role}</Td>
-                <Td w={"125px"}>
-                  <Flex wrap={"wrap"} align={"center"}>
-                    <Tag text={startDate} />
-                  </Flex>
-                </Td>
-              </Tr>
-            ))}
+            {currentProjects.map(({ id, projectName, role, startDate }) => {
+              return (
+                <Tr key={projectName} bg={"white"} border={border}>
+                  <Td _hover={{ color: "firma.main" }}>
+                    <Link
+                      to={"/projects/$projectId"}
+                      params={{ projectId: id }}
+                    >
+                      {projectName}
+                    </Link>
+                  </Td>
+                  <Td border={border}>{role}</Td>
+                  <Td w={"125px"}>
+                    <Flex wrap={"wrap"} align={"center"}>
+                      <Tag text={startDate} />
+                    </Flex>
+                  </Td>
+                </Tr>
+              )
+            })}
           </Tbody>
         </Table>
       </TableContainer>

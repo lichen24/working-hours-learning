@@ -3,14 +3,14 @@ import { Link } from "@tanstack/react-router"
 import { EditIcon } from "@chakra-ui/icons"
 
 import { Tag } from "../../../components/Tag"
-import { RolesOnUser } from "../../../types/ProfileProps"
-import { SkillsOnUser } from "../../../types/ProfileProps"
+import { RoleOnUser } from "../../../types/Profile"
+import { SkillOnUser } from "../../../types/Profile"
 
 interface BiographyProps {
   profileId: string
-  bio: string | null
-  roles: RolesOnUser[]
-  skills: SkillsOnUser[]
+  bio?: string
+  roles: RoleOnUser[]
+  skills: SkillOnUser[]
 }
 
 export const Biography = ({
@@ -45,8 +45,8 @@ export const Biography = ({
           <Text color={"firma.shade"}>NOT INTERESTED IN ROLES</Text>
           <Flex wrap={"wrap"} left={"-10px"} position={"relative"} mt={"10px"}>
             {roles.map(
-              ({ id, name, isInterested }) =>
-                !isInterested && <Tag key={id} text={name} />
+              ({ name, isInterested }) =>
+                !isInterested && <Tag key={name} text={name} />
             )}
           </Flex>
         </Flex>
@@ -56,9 +56,9 @@ export const Biography = ({
       </Text>
       <Flex wrap={"wrap"} left={"-10px"} position={"relative"} mt={"10px"}>
         <Flex wrap={"wrap"}>
-          {skills.map(({ id, name, wantToLearn }) => {
+          {skills.map(({ name, wantToLearn }) => {
             if (!wantToLearn) {
-              return <Tag key={id} text={name} />
+              return <Tag key={name} text={name} />
             }
           })}
         </Flex>
@@ -69,8 +69,8 @@ export const Biography = ({
       <Flex justifyContent={"space-between"} mt={"10px"}>
         <Flex wrap={"wrap"} left={"-10px"} position={"relative"}>
           {skills.map(
-            ({ id, name, wantToLearn }) =>
-              wantToLearn && <Tag key={id} text={name} />
+            ({ name, wantToLearn }) =>
+              wantToLearn && <Tag key={name} text={name} />
           )}
         </Flex>
         <Link to={"/profile/$profileId/edit"} params={{ profileId }}>

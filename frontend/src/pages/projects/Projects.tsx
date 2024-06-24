@@ -1,28 +1,24 @@
 import { useEffect, useState } from "react"
+import { Heading, Flex, Text } from "@chakra-ui/react"
+import { Link } from "@tanstack/react-router"
+
 import { PageContainer } from "../../components/PageContainer"
 import { HeroImage } from "../../components/HeroImage"
 import projectsPageHero from "../../assets/projectsPageHero.png"
 import { SearchAndFilterElement } from "./components/SearchAndFilterElement"
-import { Heading, Flex, Text } from "@chakra-ui/react"
 import { ProjectContainer } from "./components/ProjectContainer.tsx"
-import { Link } from "@tanstack/react-router"
 import { searchAlgorithm3000 } from "./components/searchAlgorithm3000.tsx"
-import { ProjectProps } from "../../types/ProjectProps.tsx"
-
-import { Route } from "../../routes/projects/index"
+import { Project } from "../../types/Project.ts"
+import { Route } from "../../routes/_auth/projects/index.tsx"
 
 export const Projects = () => {
-  // All projects from the DB
-  // routes/projects/index.tsx
   const projects = Route.useLoaderData()
 
   const [sortingValues, setSortingValues] = useState<string[]>([])
   const [nameSearchValue, setNameSearchValue] = useState<string>("")
   const [memberName, setMemberName] = useState<string>("")
   // Only these one are matching to the filtering values
-  const [projectsThoseAreShown, setProjectsThoseAreShown] = useState<
-    ProjectProps[]
-  >([])
+  const [projectsShown, setProjectShown] = useState<Project[]>([])
 
   // Filter the projects
   useEffect(() => {
@@ -32,7 +28,7 @@ export const Projects = () => {
       sortingValues,
       setMemberName
     )
-    setProjectsThoseAreShown(projectsToShow)
+    setProjectShown(projectsToShow)
   }, [nameSearchValue, projects, sortingValues, setMemberName])
 
   return (
@@ -57,21 +53,23 @@ export const Projects = () => {
             You can find all of theFIRMA projects here.
           </Text>
           {/* projectsThoseAreShown / projects */}
-          {(sortingValues.length !== 0 || nameSearchValue !== "") && (
+          {(sortingValues.length || nameSearchValue) && (
             <Text color={"firma.shade"}>
-              {projectsThoseAreShown.length} of {projects.length} Projects Shown
+              {projectsShown.length} of {projects.length} Projects Shown
             </Text>
           )}
         </Flex>
-        {projectsThoseAreShown?.map((project) => (
-          <Link
-            key={project.id}
-            to={"/projects/$projectId"}
-            params={{ projectId: project.id }}
-          >
-            <ProjectContainer project={project} memberName={memberName} />
-          </Link>
-        ))}
+        {projectsShown.map((project) => {
+          return (
+            <Link
+              key={project.id}
+              to={"/projects/$projectId"}
+              params={{ projectId: project.id }}
+            >
+              <ProjectContainer project={project} memberName={memberName} />
+            </Link>
+          )
+        })}
       </Flex>
     </PageContainer>
   )

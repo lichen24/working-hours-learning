@@ -7,19 +7,13 @@ import { PageContainer } from "../../components/PageContainer"
 import { Tag } from "../../components/Tag"
 import { CreateTable } from "./components/CreateTable"
 import { firstLetterToCapital } from "../../utils/firstLetterToCapital"
-import { Route } from "../../routes/projects/$projectId"
+import { Route } from "../../routes/_auth/projects/$projectId"
 
 export const ProjectPage = () => {
-  /*
-  When you click on a project, you will be redirected to the ProjectPage
-  /projects/$projectId
-  */
-
   const project = Route.useLoaderData()
 
   useEffect(() => {
     window.scrollTo(0, 0)
-    console.log(project)
   }, [])
 
   return (
@@ -53,7 +47,7 @@ export const ProjectPage = () => {
             {project.name}
           </Text>
           <Tag
-            text={firstLetterToCapital(project.status)}
+            text={firstLetterToCapital(project.status ?? "")}
             category={"projectStatus"}
           />
         </Flex>
@@ -76,9 +70,11 @@ export const ProjectPage = () => {
             </Text>
             {project.projectMembers.length ? (
               project.projectMembers.map(
-                ({ userId, role, status, firstName, lastName }) => {
+                ({ userId, roles, status, firstName, lastName }) => {
                   if (
-                    role.toLowerCase() === "project manager" &&
+                    roles.some(
+                      (role) => role.toLowerCase() === "project manager"
+                    ) &&
                     status.toLowerCase() === "active"
                   ) {
                     return (
@@ -117,7 +113,7 @@ export const ProjectPage = () => {
                 >{`${new Date(project.endDate).toDateString()}`}</Text>
               </>
             )}
-            {/* FIXME: */}
+            {/* FIXME: add deadline once it's been decided on */}
             {/* {project.endDate && (
               <>
                 <Flex shrink={0} align={"center"}>
@@ -144,7 +140,7 @@ export const ProjectPage = () => {
           </Text>
           <Text fontWeight={500}>
             {project.languages.length
-              ? project.languages.join(", ")
+              ? project.languages.map(({ name }) => name).join(", ")
               : "Not yet specified"}
           </Text>
           <Text color={"firma.shade"} pt={"10px"} py={"5px"} mt={"20px"}>
@@ -152,9 +148,9 @@ export const ProjectPage = () => {
           </Text>
           <Flex wrap={"wrap"} left={"-10px"} position={"relative"}>
             {project.skillsInProject.length ? (
-              project.skillsInProject.map((technology) => (
-                <Tag key={technology} text={technology} />
-              ))
+              project.skillsInProject.map((technology) => {
+                return <Tag key={technology} text={technology} />
+              })
             ) : (
               <Text ml={"10px"}>Not yet selected</Text>
             )}
