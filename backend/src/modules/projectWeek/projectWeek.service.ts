@@ -61,7 +61,7 @@ const update = async (
 
 /**
  * Function to send project week
- * 
+ *
  * ? Should sent automatically be set to true when routed to this instead of body?
  * @param data - boolean field sent, body should include true
  * @param where - Week ID which comes from URL params
@@ -119,7 +119,9 @@ const getWeeksByUserId = async (
  * @param userId - User's ID
  * @returns Array of project week objects from current week
  */
-const getCurrentWeek = async (unique: Prisma.ProjectWeekWhereUniqueInput["userId"]) => {
+const getCurrentWeek = async (
+  unique: Prisma.ProjectWeekWhereUniqueInput["userId"]
+) => {
   const week = getCurrentWeekNumber()
 
   const currentWeek = await client.projectWeek.findMany({
