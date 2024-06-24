@@ -1,4 +1,6 @@
-export interface OpenApplicationsProps {
+import { Privilege } from "./Auth"
+
+export interface OpenApplication {
   id: string
   applicationId: string // TODO
   projectName: string
@@ -6,14 +8,14 @@ export interface OpenApplicationsProps {
   appliedDate: string
 }
 
-export interface CurrentProjectsProps {
+export interface CurrentProject {
   id: string
   projectName: string
   role: string
   startDate: string
 }
 
-export interface ProjectHistoryProps {
+export interface ProjectHistory {
   id: string
   projectName: string
   role: string
@@ -21,13 +23,13 @@ export interface ProjectHistoryProps {
   endDate: string
 }
 
-export interface RolesOnUser {
+export interface RoleOnUser {
   id: string
   name: string
   isInterested: boolean
 }
 
-export interface SkillsOnUser {
+export interface SkillOnUser {
   id: string
   name: string
   wantToLearn: boolean
@@ -40,16 +42,7 @@ interface StudentProfile {
   competenceTrack: string
 }
 
-enum Privilege {
-  ADMIN = "ADMIN",
-  STUDENT = "STUDENT",
-  SOME = "SOME",
-  QA = "QA",
-  PM = "PM",
-  SUPER_ADMIN = "SUPER_ADMIN",
-}
-
-export interface ProfileProps {
+export interface Profile {
   // Basic information
   id: string
   firstName: string
@@ -66,8 +59,8 @@ export interface ProfileProps {
   isAvailable: boolean
 
   // Roles and skills
-  roles: RolesOnUser[]
-  skills: SkillsOnUser[]
+  roles: RoleOnUser[]
+  skills: SkillOnUser[]
 
   // Student profile
   studentProfile: StudentProfile | null
