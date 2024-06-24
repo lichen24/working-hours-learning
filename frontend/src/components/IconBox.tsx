@@ -1,8 +1,7 @@
 import { Box } from "@chakra-ui/react"
 
+// Used for example in the SearchBar filters
 export const IconBox = ({ icon }: { icon: React.ReactNode }) => {
-  // Used for example in the SearchBar filters
-
   return (
     <Box
       bg={"#F8F9FA"}

@@ -10,9 +10,9 @@ import {
   Heading,
 } from "@chakra-ui/react"
 
-import { ProfileProps } from "../../../types/ProfileProps"
+import { Profile } from "../../../types/Profile"
 
-export const Information = ({ profile }: { profile: ProfileProps }) => {
+export const Information = ({ profile }: { profile: Profile }) => {
   const InputElement = ({
     text,
     value,

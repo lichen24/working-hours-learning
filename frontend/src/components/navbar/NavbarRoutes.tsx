@@ -30,12 +30,14 @@ const createLinkElement = (to: string, label: string) => {
   )
 }
 
-export const NavbarRoutes = () => (
-  <>
-    {createLinkElement("/projects", "Projects")}
-    {createLinkElement("/workingHours", "Working Hours")}
-    {createLinkElement("/playbooks", "Playbooks")}
-    {createLinkElement("/events", "Social & Events")}
-    {createLinkElement("/staff", "Staff")}
-  </>
-)
+export const NavbarRoutes = () => {
+  return (
+    <>
+      {createLinkElement("/projects", "Projects")}
+      {createLinkElement("/workingHours", "Working Hours")}
+      {createLinkElement("/playbooks", "Playbooks")}
+      {createLinkElement("/events", "Social & Events")}
+      {createLinkElement("/staff", "Staff")}
+    </>
+  )
+}

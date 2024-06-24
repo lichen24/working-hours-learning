@@ -34,65 +34,75 @@ export const SearchAndFilterElement = ({
   setSortingValues,
   setNameSearchValue,
 }: SearchAndFilterElementProps) => {
-  const VerticalDivider = () => (
-    <Center>
-      <Divider orientation="vertical" h="35px" pr="4px" mt="10px" pb="10px" />
-    </Center>
-  )
+  const VerticalDivider = () => {
+    return (
+      <Center>
+        <Divider orientation="vertical" h="35px" pr="4px" mt="10px" pb="10px" />
+      </Center>
+    )
+  }
 
-  const ProjectStatus = () => (
-    <Filter
-      icon={<Icon />}
-      label={"Project Status"}
-      content={{
-        "Project Status": projectStatuses,
-        Positions: positions,
-      }}
-      closeOnSelect={false}
-      sortingValues={sortingValues}
-      setSortingValues={setSortingValues}
-    />
-  )
+  const ProjectStatus = () => {
+    return (
+      <Filter
+        icon={<Icon />}
+        label={"Project Status"}
+        content={{
+          "Project Status": projectStatuses,
+          Positions: positions,
+        }}
+        closeOnSelect={false}
+        sortingValues={sortingValues}
+        setSortingValues={setSortingValues}
+      />
+    )
+  }
 
-  const ProjectType = () => (
-    <Filter
-      icon={<Icon />}
-      label={"Project Type"}
-      content={{
-        "Project Type": projectTypes,
-        Language: languages,
-      }}
-      closeOnSelect={false}
-      sortingValues={sortingValues}
-      setSortingValues={setSortingValues}
-    />
-  )
+  const ProjectType = () => {
+    return (
+      <Filter
+        icon={<Icon />}
+        label={"Project Type"}
+        content={{
+          "Project Type": projectTypes,
+          Language: languages,
+        }}
+        closeOnSelect={false}
+        sortingValues={sortingValues}
+        setSortingValues={setSortingValues}
+      />
+    )
+  }
 
-  const Roles = () => (
-    <Filter
-      icon={<Icon />}
-      label={"Roles"}
-      content={{
-        "Roles In Open Positions": roles,
-      }}
-      closeOnSelect={false}
-      sortingValues={sortingValues}
-      setSortingValues={setSortingValues}
-    />
-  )
+  const Roles = () => {
+    return (
+      <Filter
+        icon={<Icon />}
+        label={"Roles"}
+        content={{
+          "Roles In Open Positions": roles,
+        }}
+        closeOnSelect={false}
+        sortingValues={sortingValues}
+        setSortingValues={setSortingValues}
+      />
+    )
+  }
 
-  const Technology = () => (
-    <Filter
-      icon={<Icon />}
-      label={"Technologies"}
-      content={{
-        Technologies: technologies,
-      }}
-      closeOnSelect={false}
-      sortingValues={sortingValues}
-      setSortingValues={setSortingValues}
-    />
-  )
+  const Technology = () => {
+    return (
+      <Filter
+        icon={<Icon />}
+        label={"Technologies"}
+        content={{
+          Technologies: technologies,
+        }}
+        closeOnSelect={false}
+        sortingValues={sortingValues}
+        setSortingValues={setSortingValues}
+      />
+    )
+  }
 
   return (
     <Flex

@@ -14,9 +14,9 @@ import { PageContainer } from "../../components/PageContainer"
 import defaultProfileBg from "../../assets/defaultProfileBg.png"
 import profileAvatar from "../../assets/profileAvatar.png"
 import { Information } from "./components/Information"
-import { Route } from "../../routes/profile.$profileId/edit"
+import { Route } from "../../routes/_auth/profile.$profileId/edit"
 
-export default function Profile() {
+export const EditProfile = () => {
   const profile = Route.useLoaderData()
 
   const name = `${profile.firstName} ${profile.lastName}`

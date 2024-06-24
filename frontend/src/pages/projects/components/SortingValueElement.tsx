@@ -30,16 +30,18 @@ export const SortingValueElement = ({
           Remove All
         </Button>
       )}
-      {sortingValues.map((value) => (
-        <Button
-          key={value}
-          variant={"gentleWhite"}
-          rightIcon={<SmallCloseIcon />}
-          onClick={() => removeValue(value)}
-        >
-          {value}
-        </Button>
-      ))}
+      {sortingValues.map((value) => {
+        return (
+          <Button
+            key={value}
+            variant={"gentleWhite"}
+            rightIcon={<SmallCloseIcon />}
+            onClick={() => removeValue(value)}
+          >
+            {value}
+          </Button>
+        )
+      })}
     </Flex>
   )
 }

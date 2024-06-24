@@ -6,11 +6,11 @@ import {
   roles,
   technologies,
 } from "../../../config/constants"
-import { ProjectProps } from "../../../types/ProjectProps"
+import { Project } from "../../../types/Project"
 
 export const searchAlgorithm3000 = (
   nameSearchValue: string,
-  projects: ProjectProps[],
+  projects: Project[],
   sortingValues: string[],
   setMemberName: (value: string) => void
 ) => {
@@ -67,7 +67,7 @@ export const searchAlgorithm3000 = (
 
       if (languages.includes(value)) {
         projectsToShow = projectsToShow.filter((project) =>
-          project.languages.includes(value)
+          project.languages.some(({ name }) => name === value)
         )
       }
 

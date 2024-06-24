@@ -1,13 +1,13 @@
 import { Box, Text, Flex, Spacer, Divider, Center } from "@chakra-ui/react"
 
 import { Tag } from "../../../components/Tag"
-import { ProjectProps, ProjectMembersProps } from "../../../types/ProjectProps"
+import { Project, ProjectMember } from "../../../types/Project"
 
 export const ProjectContainer = ({
   project,
   memberName,
 }: {
-  project: ProjectProps
+  project: Project
   memberName: string
 }) => {
   const ProjectManager = () => {
@@ -25,9 +25,11 @@ export const ProjectContainer = ({
       )
     }
 
-    const projectManager: ProjectMembersProps | undefined =
-      project.projectMembers.find(
-        ({ role }) => role.toLowerCase() === "project manager"
+    const projectManager: ProjectMember | undefined =
+      project.projectMembers.find(({ roles }) =>
+        roles.some((role) => {
+          role.toLowerCase() === "project manager"
+        })
       )
 
     let member = null
@@ -35,7 +37,7 @@ export const ProjectContainer = ({
     // Normally show PM, but if member name search match -> show memberName
     if (memberName) {
       member = project.projectMembers.find(
-        ({ firstName, lastName }: ProjectMembersProps) => {
+        ({ firstName, lastName }: ProjectMember) => {
           const name = `${firstName} ${lastName}`
           return name.toLowerCase().startsWith(memberName)
         }
@@ -48,7 +50,7 @@ export const ProjectContainer = ({
           <Text m={"10px"} fontWeight={700} borderBottom={"2px solid #6473FF"}>
             {member.firstName} {member.lastName}
           </Text>
-          <Tag text={member.role} />
+          {member.roles.map((role) => member.roles && <Tag text={role} />)}
           <Tag
             text={`+${project.projectMembers.length}`}
             category={"projectMembersNumber"}
@@ -56,14 +58,16 @@ export const ProjectContainer = ({
         </Flex>
       )
     } else if (projectManager) {
-      const { firstName, lastName, role } = projectManager
+      const { firstName, lastName, roles } = projectManager
 
       return (
         <Flex align={"baseline"} wrap={"wrap"}>
           <Text color={"firma.shade"} m={"10px"}>
             {firstName} {lastName}
           </Text>
-          <Tag text={role} />
+          {roles.map((role) => {
+            return <Tag key={role} text={role} />
+          })}
           {numberOfParticipants > 1 && (
             <Tag
               text={`+${numberOfParticipants - 1}`}
@@ -79,13 +83,18 @@ export const ProjectContainer = ({
         <Text color={"firma.shade"} m={"10px"}>
           {`${project.projectMembers[0].firstName} ${project.projectMembers[0].lastName}`}
         </Text>
-        <Tag text={project.projectMembers[0].role} />
         {numberOfParticipants > 1 && (
           <Tag
             text={`+${numberOfParticipants - 1}`}
             category={"projectMembersNumber"}
           />
         )}
+        {/* FIXME: decide what to do with this.
+                   currently only shows the role of the first 
+                   member in projectMembers */}
+        {/* {project.projectMembers[0].roles.map((role) => {
+          return <Tag key={role} text={role} />
+        })} */}
       </Flex>
     )
   }
@@ -140,7 +149,7 @@ export const ProjectContainer = ({
             </Text>
             <Text color={"firma.shade"} m={"10px"}>
               {project.languages.length
-                ? project.languages.join(", ")
+                ? project.languages.map(({ name }) => name).join(", ")
                 : "No language specified"}
             </Text>
           </Flex>

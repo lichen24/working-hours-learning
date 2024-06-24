@@ -42,8 +42,7 @@ export const Filter = ({
       return
     }
 
-    setSortingValues([...sortingValues, item])
-    console.log("sorting values: ", sortingValues)
+    setSortingValues(sortingValues.concat(item))
   }
 
   return (
@@ -59,11 +58,7 @@ export const Filter = ({
       >
         {label}
       </Text>
-      <Menu
-        closeOnSelect={closeOnSelect}
-        isLazy={true}
-        lazyBehavior="keepMounted"
-      >
+      <Menu closeOnSelect={closeOnSelect} isLazy lazyBehavior="keepMounted">
         <MenuButton
           as={Button}
           p={"15px"}
@@ -80,24 +75,28 @@ export const Filter = ({
           Select
         </MenuButton>
         <MenuList>
-          {Object.keys(content).map((subtitle) => (
-            <MenuOptionGroup
-              title={subtitle}
-              key={subtitle}
-              type="checkbox"
-              defaultValue={sortingValues}
-            >
-              {content[subtitle].map((item) => (
-                <MenuItemOption
-                  value={item}
-                  key={item}
-                  onClick={() => handleValueClicked(item)}
-                >
-                  {item}
-                </MenuItemOption>
-              ))}
-            </MenuOptionGroup>
-          ))}
+          {Object.keys(content).map((subtitle) => {
+            return (
+              <MenuOptionGroup
+                title={subtitle}
+                key={subtitle}
+                type="checkbox"
+                defaultValue={sortingValues}
+              >
+                {content[subtitle].map((item) => {
+                  return (
+                    <MenuItemOption
+                      value={item}
+                      key={item}
+                      onClick={() => handleValueClicked(item)}
+                    >
+                      {item}
+                    </MenuItemOption>
+                  )
+                })}
+              </MenuOptionGroup>
+            )
+          })}
         </MenuList>
       </Menu>
     </Flex>

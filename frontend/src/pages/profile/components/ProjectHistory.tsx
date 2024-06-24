@@ -12,12 +12,12 @@ import {
 import { Link } from "@tanstack/react-router"
 
 import { Tag } from "../../../components/Tag"
-import { ProjectHistoryProps } from "../../../types/ProfileProps"
+import { ProjectHistory as _ProjectHistory } from "../../../types/Profile"
 
 export const ProjectHistory = ({
   projectHistory,
 }: {
-  projectHistory: ProjectHistoryProps[]
+  projectHistory: _ProjectHistory[]
 }) => {
   const border = "1px solid #E9ECEF"
 
@@ -36,25 +36,27 @@ export const ProjectHistory = ({
           </Thead>
           <Tbody>
             {projectHistory.map(
-              ({ id, projectName, role, startDate, endDate }) => (
-                <Tr key={projectName} bg={"white"} border={border}>
-                  <Td _hover={{ color: "firma.main" }}>
-                    <Link
-                      to={"/projects/$projectId"}
-                      params={{ projectId: id }}
-                    >
-                      {projectName}
-                    </Link>
-                  </Td>
-                  <Td border={border}>{role}</Td>
-                  <Td w={"125px"}>
-                    <Tag text={startDate} />
-                  </Td>
-                  <Td w={"125px"} border={border}>
-                    <Tag text={endDate} />
-                  </Td>
-                </Tr>
-              )
+              ({ id, projectName, role, startDate, endDate }) => {
+                return (
+                  <Tr key={projectName} bg={"white"} border={border}>
+                    <Td _hover={{ color: "firma.main" }}>
+                      <Link
+                        to={"/projects/$projectId"}
+                        params={{ projectId: id }}
+                      >
+                        {projectName}
+                      </Link>
+                    </Td>
+                    <Td border={border}>{role}</Td>
+                    <Td w={"125px"}>
+                      <Tag text={startDate} />
+                    </Td>
+                    <Td w={"125px"} border={border}>
+                      <Tag text={endDate} />
+                    </Td>
+                  </Tr>
+                )
+              }
             )}
           </Tbody>
         </Table>

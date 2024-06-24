@@ -13,13 +13,13 @@ import {
 import { EditIcon, DeleteIcon } from "@chakra-ui/icons"
 import { Link } from "@tanstack/react-router"
 
-import { OpenApplicationsProps } from "../../../types/ProfileProps"
+import { OpenApplication } from "../../../types/Profile"
 import { Tag } from "../../../components/Tag"
 
 export const OpenApplications = ({
   openApplications,
 }: {
-  openApplications: OpenApplicationsProps[]
+  openApplications: OpenApplication[]
 }) => {
   const border = "1px solid #E9ECEF"
 
@@ -37,45 +37,50 @@ export const OpenApplications = ({
             </Tr>
           </Thead>
           <Tbody>
-            {openApplications.map(({ id, appliedDate, projectName, role }) => (
-              <Tr key={projectName} bg={"white"} border={border}>
-                <Td border={border} _hover={{ color: "firma.main" }}>
-                  <Link to={"/projects/$projectId"} params={{ projectId: id }}>
-                    {projectName}
-                  </Link>
-                </Td>
-                <Td border={border}>{role}</Td>
-                <Td w={"125px"}>
-                  <Tag text={appliedDate} />
-                </Td>
-                <Td border={border} w={"125px"}>
-                  <IconButton
-                    aria-label={"Modify Application"}
-                    icon={<EditIcon />}
-                    bg={"transparent"}
-                    border={"none"}
-                    color={"firma.green"}
-                    _hover={{
-                      bg: "firma.green",
-                      border: "none",
-                      color: "white",
-                    }}
-                  />
-                  <IconButton
-                    aria-label={"Delete Application"}
-                    icon={<DeleteIcon />}
-                    bg={"transparent"}
-                    border={"none"}
-                    color={"firma.red"}
-                    _hover={{
-                      bg: "firma.red",
-                      border: "none",
-                      color: "white",
-                    }}
-                  />
-                </Td>
-              </Tr>
-            ))}
+            {openApplications.map(({ id, appliedDate, projectName, role }) => {
+              return (
+                <Tr key={projectName} bg={"white"} border={border}>
+                  <Td border={border} _hover={{ color: "firma.main" }}>
+                    <Link
+                      to={"/projects/$projectId"}
+                      params={{ projectId: id }}
+                    >
+                      {projectName}
+                    </Link>
+                  </Td>
+                  <Td border={border}>{role}</Td>
+                  <Td w={"125px"}>
+                    <Tag text={appliedDate} />
+                  </Td>
+                  <Td border={border} w={"125px"}>
+                    <IconButton
+                      aria-label={"Modify Application"}
+                      icon={<EditIcon />}
+                      bg={"transparent"}
+                      border={"none"}
+                      color={"firma.green"}
+                      _hover={{
+                        bg: "firma.green",
+                        border: "none",
+                        color: "white",
+                      }}
+                    />
+                    <IconButton
+                      aria-label={"Delete Application"}
+                      icon={<DeleteIcon />}
+                      bg={"transparent"}
+                      border={"none"}
+                      color={"firma.red"}
+                      _hover={{
+                        bg: "firma.red",
+                        border: "none",
+                        color: "white",
+                      }}
+                    />
+                  </Td>
+                </Tr>
+              )
+            })}
           </Tbody>
         </Table>
       </TableContainer>
