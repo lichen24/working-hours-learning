@@ -32,6 +32,7 @@ model ProjectWork {
   workDescription String
   startTime       DateTime
   endTime         DateTime
+  workDuration    Int
   adminsComment   String?
 
   @@map("project_works")
