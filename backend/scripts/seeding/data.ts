@@ -360,20 +360,6 @@ export const hardcodedCourse: CreateCourseSeed[] = [
 
 export const hardcodedProjectPositions: CreateMemberPositionSeed[] = [
   {
-    id: "projOne manager",
-    userId: uuid(),
-    projectId: hardcodedProjects[0].id,
-    joinedAt: new Date("2023-11-30"),
-    leftAt: new Date("2024-06-01"),
-  },
-  {
-    id: "projOne front",
-    userId: uuid(),
-    projectId: hardcodedProjects[0].id,
-    joinedAt: new Date("2023-12-30"),
-    leftAt: null,
-  },
-  {
     id: "projOne back",
     userId: uuid(),
     projectId: hardcodedProjects[0].id,
@@ -470,6 +456,20 @@ export const hardcodedProjectPositions: CreateMemberPositionSeed[] = [
     projectId: hardcodedProjects[3].id,
     joinedAt: new Date("2023-11-30"),
     leftAt: null,
+  },
+  {
+    id: "projOne front",
+    userId: uuid(),
+    projectId: hardcodedProjects[0].id,
+    joinedAt: new Date("2023-12-30"),
+    leftAt: null,
+  },
+  {
+    id: "projOne manager",
+    userId: uuid(),
+    projectId: hardcodedProjects[0].id,
+    joinedAt: new Date("2023-11-30"),
+    leftAt: new Date("2024-06-01"),
   },
 ]
 
@@ -659,7 +659,7 @@ export const hardcodedUserSkills = [
 
 export const hardcodedSelfAssessments: CreateSelfAssessmentSeed[] = [
   {
-    id: "selfassessmentOne",
+    id: uuid(),
     userId: uuid(),
     courseId: hardcodedCourse[0].id,
     projectId: hardcodedProjects[0].id,
@@ -688,7 +688,7 @@ export const hardcodedSelfAssessments: CreateSelfAssessmentSeed[] = [
       "I am eager to continue learning and contributing to future projects.",
   },
   {
-    id: "selfassessmentTwo",
+    id: uuid(),
     userId: uuid(),
     courseId: hardcodedCourse[1].id,
     projectId: hardcodedProjects[1].id,
@@ -797,18 +797,35 @@ export const hardcodedEvents: CreateEventSeed[] = [
 
 export const hardcodedNotifications: CreateNotificationSeed[] = [
   {
-    id: "unreadNotification",
-    title: "New Notification 1",
+    id: uuid(),
+    title: "Notification 1",
     content: "This is the content of notification 1.",
     isRead: false,
     createdAt: new Date(),
     updatedAt: new Date(),
   },
   {
-    id: "readNotification",
-    title: "New Notification 2",
+    id: uuid(),
+    title: "Notification 2",
     content: "This is the content of notification 2.",
-    userId: "student",
+    isRead: false,
+    createdAt: new Date(),
+    updatedAt: new Date(),
+  },
+  {
+    id: uuid(),
+    title: "Notification 3",
+    content: "This is the content of notification 3.",
+    userId: uuid(),
+    isRead: true,
+    createdAt: new Date(),
+    updatedAt: new Date(),
+  },
+  {
+    id: uuid(),
+    title: "Notification 4",
+    content: "This is the content of notification 4.",
+    userId: uuid(),
     isRead: true,
     createdAt: new Date(),
     updatedAt: new Date(),

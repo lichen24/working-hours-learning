@@ -1,36 +1,32 @@
-/* 
-   Available Course IDs:
-   - intro
-   - advanced
+# /* 
+#    Available Course IDs:
+#    - intro
+#    - advanced
 
-   Available Project IDs:
-   - ProjectOne
-   - ProjectTwo
+#    Available Project IDs:
+#    - ProjectOne
+#    - ProjectTwo
 
-   Available IDs:
-   - peerassessmentOne
-   - peerassessmentTwo
-*/
+#    Available IDs:
+#    - peerassessmentOne
+#    - peerassessmentTwo
 
----
+
+# ---
 
 ## Get All Peer Assessments
-GET http://localhost:3001/api/v1/peerassessments
+GET http://localhost:3001/api/v1/peer-assessments
 Content-Type: application/json
 
-/* Retrieves all peer assessments. */
+# /* Retrieves all peer assessments. */
 
----
-
-## Get Peer Assessment by ID
+### Get Peer Assessment by ID
 GET http://localhost:3001/api/v1/peerassessments/peerassessmentOne
 Content-Type: application/json
 
-/* Retrieves details of the peer assessment with ID "peerassessmentOne". */
+# /* Retrieves details of the peer assessment with ID "peerassessmentOne". */
 
----
-
-## Create Peer Assessment
+### Create Peer Assessment
 POST http://localhost:3001/api/v1/peerassessments
 Content-Type: application/json
 
@@ -52,11 +48,9 @@ Content-Type: application/json
   "freeWord": "Always willing to go the extra mile."
 }
 
-/* Creates a new peer assessment with the specified details. */
+# /* Creates a new peer assessment with the specified details. */
 
----
-
-## Update Peer Assessment
+### Update Peer Assessment
 PUT http://localhost:3001/api/v1/peerassessments/peerassessmentTwo
 Content-Type: application/json
 
@@ -65,12 +59,10 @@ Content-Type: application/json
   "negativeText": "Could improve on meeting deadlines."
 }
 
-/* Updates the peer assessment with ID "peerassessmentTwo" with new soft skills grade and negative feedback. */
+# /* Updates the peer assessment with ID "peerassessmentTwo" with new soft skills grade and negative feedback. */
 
----
-
-## Delete Peer Assessment
+### Delete Peer Assessment
 DELETE http://localhost:3001/api/v1/peerassessments/peerassessmentOne
 Content-Type: application/json
 
-/* Deletes the peer assessment with ID "peerassessmentOne". */
+# /* Deletes the peer assessment with ID "peerassessmentOne". */

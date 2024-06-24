@@ -199,8 +199,9 @@ async function main() {
     }
   }
 
-  for (const memberPosition of [...hardcodedProjectPositions]) {
-    const randomMember = randomItem(user)
+  for (let i = 0; i < 16; i++) {
+    const memberPosition = hardcodedProjectPositions[i % 16]
+    const randomMember = user[i % 14]
     try {
       await client.projectMemberPosition.create({
         data: {
@@ -208,11 +209,13 @@ async function main() {
           userId: randomMember.id,
         },
       })
-      console.log(`Created position on project for "${randomMember.email}"`)
+      console.log(
+        `Created "${memberPosition.id}" on project for "${randomMember.email}"`
+      )
     } catch (err) {
       console.log(err)
       console.error(
-        `Failed to create position on project for "${randomMember.email}"`
+        `Failed to create "${memberPosition.id}" on project for "${randomMember.email}"`
       )
     }
   }
@@ -235,7 +238,7 @@ async function main() {
   ]
   for (let i = 0; i < 12; i++) {
     const randomUser = user[i]
-    const project = hardcodedProjects[i % 3]
+    const project = hardcodedProjects[i % 4]
     const role = hardcodedRoles[i % 4]
     const application = hardcodedProjectApplications[i % 3]
     const applicationId = "Application" + i
@@ -394,14 +397,17 @@ async function main() {
     }
   }
 
-  for (const selfAssessment of [...hardcodedSelfAssessments]) {
-    const randomUser = randomItem(user)
-    const course = randomItem(hardcodedCourse)
-    const project = randomItem(hardcodedProjects)
+  for (let i = 0; i < 15; i++) {
+    const randomUser = user[i]
+    const course = hardcodedCourse[i % 5]
+    const project = hardcodedProjects[i % 4]
+    const selfAssessment = hardcodedSelfAssessments[i % 2]
+    const assessmentId = "Self Assessment " + i
     try {
       await client.selfAssessment.create({
         data: {
           ...selfAssessment,
+          id: assessmentId,
           userId: randomUser.id,
           courseId: course.id,
           projectId: project.id,
@@ -437,10 +443,17 @@ async function main() {
     }
   }
 
-  for (const notification of hardcodedNotifications) {
+  for (let i = 0; i < 15; i++) {
+    const notification = hardcodedNotifications[i % 4]
+    const randomUser = user[i]
+    const noteId = "Notification " + i
     try {
       await client.notification.create({
-        data: notification,
+        data: {
+          ...notification,
+          id: noteId,
+          userId: randomUser.id,
+        },
       })
       console.log(`Created notification with title "${notification.title}"`)
     } catch (err) {
