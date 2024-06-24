@@ -8,6 +8,9 @@ import { z } from "zod"
 
 //Date must be in format 0000-00-00T00:00:00.000Z
 
+/**
+ * Validator for creating a project work entry
+ */
 const createProjectWork = z.object({
   body: z.object({
     weekId: z.string(),
@@ -21,6 +24,9 @@ const createProjectWork = z.object({
   }),
 })
 
+/**
+ * Validator for updating a project work entry
+ */
 const updateProjectWork = z.object({
   body: z.object({
     startTime: z.string().datetime(),
@@ -32,6 +38,15 @@ const updateProjectWork = z.object({
   params: z.object({
     id: z.string(),
   }),
+})
+
+/**
+ * Validator for deleting project work entry
+ */
+const deleteProjectWork = z.object({
+  params: z.object({
+    id: z.string()
+  })
 })
 
 const verifyProjectWork = z.object({
@@ -67,6 +82,7 @@ const getFullProject = z.object({
 export const ProjectWorkValidator = {
   createProjectWork,
   updateProjectWork,
+  deleteProjectWork,
   verifyProjectWork,
   projectWorkGetById,
   projectWorkWeekGet,

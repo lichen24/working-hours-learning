@@ -78,13 +78,19 @@ const workDurationCalc = async (startTime: Date, endTime: Date) => {
   return workDuration
 }
 
-//Remove work done
+/**
+ * Function to delete project work entry
+ * Gets ID from URL params
+ * 
+ * Responds with OK(200)
+ */
 const deleteProjectWork = async (req: Request, res: Response) => {
-  const body = req.body as z.infer<
-    typeof ProjectWorkValidator.projectWorkGetById
-  >["body"]
-  const remove = await projectWorkService.deleteProjectWorkEntry(body)
-  res.json({ Removed: remove }).sendStatus(StatusCodes.OK)
+  const { id } = req.params as z.infer<
+    typeof ProjectWorkValidator.deleteProjectWork
+  >["params"]
+
+  await projectWorkService.deleteProjectWorkEntry({id})
+  res.sendStatus(StatusCodes.OK)
 }
 
 //verifySingularProjectWork
@@ -96,6 +102,7 @@ const verifySentProjectWork = async (req: Request, res: Response) => {
   console.log(data)
   res.status(200).json(data).sendStatus(StatusCodes.OK)
 }
+
 //Get one single work done
 const getProjectWork = async (req: Request, res: Response) => {
   const body = req.body as z.infer<

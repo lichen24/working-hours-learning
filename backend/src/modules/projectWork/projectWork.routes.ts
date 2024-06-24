@@ -28,9 +28,9 @@ projectWorkRouter.put(
 
 //Delete project work
 projectWorkRouter.delete(
-  "/",
+  "/:id",
   authMiddleware.verifyOrThrow,
-  validator(ProjectWorkValidator.projectWorkGetById),
+  validator(ProjectWorkValidator.deleteProjectWork),
   projectWorkController.deleteProjectWork
 )
 

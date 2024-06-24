@@ -54,6 +54,28 @@ const update = async (
   })
 }
 
+/**
+ * Function to delete project work entry
+ * 
+ * @param unique - Project work's ID from URL params
+ * @returns 
+ */
+const deleteProjectWorkEntry = async (
+  unique: Prisma.ProjectWorkWhereUniqueInput
+) => {
+  const existingWorkEntry = await client.projectWork.findUnique({
+    where: unique,
+  })
+
+  if (!existingWorkEntry) {
+    throw new RequestError(StatusCodes.NOT_FOUND, "Work entry not found!")
+  }
+
+  return await client.projectWork.delete({
+    where: unique,
+  })
+}
+
 const verify = async (
   unique: Prisma.ProjectWorkWhereUniqueInput["id"],
   data: z.infer<typeof ProjectWorkValidator.verifyProjectWork>["body"]
@@ -162,19 +184,6 @@ const getProjectAllHours = async (
     )
   } else {
     return projectHours
-  }
-}
-//Delete work done for project
-const deleteProjectWorkEntry = async (
-  unique: Prisma.ProjectWorkWhereUniqueInput
-) => {
-  const remove = await client.projectWork.findUnique({
-    where: unique,
-  })
-  if (!remove) {
-    throw new RequestError(StatusCodes.NOT_FOUND, "Foreign key error")
-  } else {
-    return remove
   }
 }
 
