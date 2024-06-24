@@ -7,7 +7,6 @@ import { projectWeekValidator } from "./projectWeek.validator"
 
 /**
  * TODO: get: Is this needed? It isn't used anywhere. Route needs completion? DO LATER
- * TODO: refactor + refactoring the route + is it needed?
  */
 
 /**
@@ -29,6 +28,7 @@ const create = async (data: Prisma.ProjectWeekUncheckedCreateInput) => {
  * Function to get a unique project week
  * ? This isn't used anywhere, is this necessary?
  * ? Route needs to be completed?
+ * ? What is this supposed to be?
  */
 const get = async (unique: Prisma.ProjectWeekWhereUniqueInput) => {
   return await client.projectWeek.findUnique({
@@ -63,6 +63,7 @@ const update = async (
 
 /**
  * Function to send project week
+ * 
  * ? Should sent automatically be set to true when routed to this instead of body?
  * @param data - boolean field sent, body should include true
  * @param where - Week ID which comes from URL params
@@ -120,11 +121,11 @@ const getWeeksByUserId = async (
  * @param userId - User's ID
  * @returns Array of project week objects from current week
  */
-const getCurrentWeek = async (userId: string) => {
+const getCurrentWeek = async (unique: Prisma.ProjectWeekWhereUniqueInput["userId"]) => {
   const week = getCurrentWeekNumber()
 
   const currentWeek = await client.projectWeek.findMany({
-    where: { userId: userId, week },
+    where: { userId: unique, week },
   })
 
   if (currentWeek.length === 0) {
@@ -135,30 +136,24 @@ const getCurrentWeek = async (userId: string) => {
 }
 
 /**
- * Gets all project weeks for a certain course for currently logged in
- * does not have calculated hours in the data
- * ? Where is this needed?
- * ? What to do without the calculated hours?
- * ! Completed the route so it works but it needs refactoring
+ * Function to get all project weeks in a course
+ *
+ * @param unique - object which includes ID of the logged in user and the course's ID from params
+ * @returns - an array of project week objects
  */
-const getAllWorkInCourse = async (
-  userId: string,
-  data: z.infer<typeof projectWeekValidator.getFullCourse>["body"]
-) => {
-  const course = await client.projectWeek.findMany({
-    where: {
-      userId: userId,
-      courseId: data.courseId,
-    },
+const getAllWeeksInCourse = async (input: Prisma.ProjectWeekWhereInput) => {
+  const projectWeeks = await client.projectWeek.findMany({
+    where: { courseId: input.courseId, userId: input.userId },
   })
-  if (!course) {
+
+  if (projectWeeks.length === 0) {
     throw new RequestError(
-      StatusCodes.BAD_REQUEST,
-      "No work done under user or wrong course"
+      StatusCodes.NOT_FOUND,
+      "No work weeks found under this course!"
     )
-  } else {
-    return course
   }
+
+  return projectWeeks
 }
 
 /**
@@ -236,20 +231,20 @@ const getCurrentWeekNumber = (): number => {
   //Gets 1st of january from current year
   const januaryFirst = new Date(currentDate.getFullYear(), 0, 1)
 
-  let daysUntilnextMonday: number
+  let daysUntilNextMonday: number
   //Calculate how many days till the next monday
   //If january 1st is monday, set the next monday to be now
   //Otherwise calculate how many days left till next monday
   if (januaryFirst.getDay() === 1) {
-    daysUntilnextMonday = 0
+    daysUntilNextMonday = 0
   } else {
-    daysUntilnextMonday = 7 - (januaryFirst.getDay() % 7)
+    daysUntilNextMonday = 7 - (januaryFirst.getDay() % 7)
   }
   //Calculates the date of next monday
   const nextMonday = new Date(
     currentDate.getFullYear(),
     0,
-    januaryFirst.getDate() + daysUntilnextMonday
+    januaryFirst.getDate() + daysUntilNextMonday
   )
 
   let weekNumber: number
@@ -282,7 +277,7 @@ export const projectWeekService = {
   sendWeek,
   getWeeksByUserId,
   getCurrentWeek,
-  getAllWorkInCourse,
+  getAllWeeksInCourse,
   deleteByWeekId,
   getCurrentWeekNumber,
 }

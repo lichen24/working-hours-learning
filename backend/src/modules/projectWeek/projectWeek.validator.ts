@@ -1,55 +1,56 @@
 import { z } from "zod"
 
 /**
- * TODO: Better comments
- * TODO: Check params and body
  * TODO: Update everything according to routes
- * ? why does everything have userId optional in params
  */
 
-const adminsComment = z.string()
-const courseId = z.string() // need to be verified to avoid crash from db
-const userId = z.string() // need to be verified to avoid crash from db
-const weekId = z.string() // need to be verified to avoid crash from db
-const sent = z.boolean()
-const accepted = z.boolean()
-const projectId = z.string() // need to be verified to avoid crash from db
-
-// @param createProjectWeek is obviously create the db entry needs user, course and project to exist
+/**
+ * Validator for creating a project week
+ * Course ID and project ID in body
+ */
 const createProjectWeek = z.object({
   body: z.object({
-    courseId,
-    projectId,
+    courseId: z.string(),
+    projectId: z.string(),
   }),
 })
 
+/**
+ * Validator for deleting a project week
+ * Week's ID in URL params
+ */
 const deleteProjectWeek = z.object({
   params: z.object({
-    weekId,
+    weekId: z.string(),
   }),
 })
 
-// @param updateProjectWeek is planned to be only used by admin to verify week and cancel sent for example
+/**
+ * Validator for updating a project week
+ * Body includes sent, admin's comment, accepted and project's ID
+ */
 const updateProjectWeek = z.object({
   body: z.object({
-    sent,
-    adminsComment,
-    accepted,
-    weekId,
-    projectId,
+    sent: z.boolean(),
+    adminsComment: z.string(),
+    accepted: z.boolean(),
+    projectId: z.string(),
+  }),
+  params: z.object({
+    weekId: z.string(),
   }),
 })
 
 /**
  * Validator for sending the week
- * takes sent from body and weekId from URL params
+ * sent from body and weekId from URL params
  */
 const sentProjectWeek = z.object({
   body: z.object({
-    sent,
+    sent: z.boolean(),
   }),
   params: z.object({
-    weekId,
+    weekId: z.string(),
   }),
 })
 
@@ -63,15 +64,21 @@ const getWeeksByUserId = z.object({
   }),
 })
 
-const getFullCourse = z.object({
-  body: z.object({
-    courseId,
+/**
+ * Validator for getting project weeks by course's ID
+ * Course's ID in URL params
+ */
+const getByCourseId = z.object({
+  params: z.object({
+    courseId: z.string(),
   }),
 })
 
+//! Not used anywhere? Figure this out
+//? maybe meant to be used with GET by project's ID?
 const getFullProject = z.object({
   body: z.object({
-    projectId,
+    projectId: z.string(),
   }),
 })
 
@@ -80,6 +87,6 @@ export const projectWeekValidator = {
   updateProjectWeek,
   sentProjectWeek,
   getWeeksByUserId,
-  getFullCourse,
+  getByCourseId,
   deleteProjectWeek,
 }

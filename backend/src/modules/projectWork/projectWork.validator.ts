@@ -6,8 +6,6 @@ import { z } from "zod"
  * TODO: Fix possible problems
  */
 
-
-
 const weekId = z.string() // need to be verified to avoid crash from db
 const courseId = z.string() // need to be verified to avoid crash from db
 const projectId = z.string() // need to be verified to avoid crash from db
@@ -21,17 +19,6 @@ const adminsComment = z.string()
 const id = z.string()
 //Date must be in format 0000-00-00T00:00:00.000Z
 
-/*
-(alias) const Roles: {
-    DEVELOPER: "DEVELOPER";
-    STAFF: "STAFF";
-    QA: "QA";
-    SOME: "SOME";
-    PROJECTMANAGER: "PROJECTMANAGER";
-    DESIGNER: "DESIGNER";
-}
-import Roles
-*/
 const createProjectWork = z.object({
   body: z.object({
     weekId,
@@ -42,9 +29,6 @@ const createProjectWork = z.object({
     startTime,
     endTime,
     roleId,
-  }),
-  params: z.object({
-    userId: z.string().uuid().optional(),
   }),
 })
 
@@ -65,7 +49,7 @@ const verifyProjectWork = z.object({
   }),
 })
 
-const projectworkgetById = z.object({
+const projectWorkGetById = z.object({
   body: z.object({
     id,
   }),
@@ -105,7 +89,7 @@ export const ProjectWorkValidator = {
   createProjectWork,
   updateProjectWork,
   verifyProjectWork,
-  projectworkgetById,
+  projectWorkGetById,
   projectWorkWeekGet,
   getFullCourse,
   getFullProject,

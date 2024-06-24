@@ -4,41 +4,41 @@ import { permissionMiddleware } from "../../middleware/permission"
 import validator from "../../middleware/validator"
 import { projectWeekController } from "./projectWeek.controller"
 import { projectWeekValidator } from "./projectWeek.validator"
-import { projectWeekService } from "./projectWeek.service"
 
 export const projectWeekRouter = express.Router()
 
 /**
- * TODO: Check comments
  * TODO: Check routes
  * TODO: Use ID as params
- * TODO: Is somenthing missing?
+ * TODO: Is something missing?
  */
 
-//Get project week by user ID
+//Get project week by user's ID
 projectWeekRouter.get(
-  "/:userId",
+  "/user/:userId",
   authMiddleware.verifyOrThrow,
   validator(projectWeekValidator.getWeeksByUserId),
   projectWeekController.listWeeksByUserId
 )
 
+//Get current work week
 projectWeekRouter.get(
   "/",
   authMiddleware.verifyOrThrow,
   projectWeekController.listCurrentWeek
 )
 
+//Get project weeks by course's ID
 projectWeekRouter.get(
-  "/course/asd",
+  "/course/:courseId",
   authMiddleware.verifyOrThrow,
-  validator(projectWeekValidator.getFullCourse),
+  validator(projectWeekValidator.getByCourseId),
   projectWeekController.listCourseWork
 )
 
-//Delete project week by week ID
+//Delete project week by week's ID
 projectWeekRouter.delete(
-  "/:weekId",
+  "/week/:weekId",
   authMiddleware.verifyOrThrow,
   validator(projectWeekValidator.deleteProjectWeek),
   projectWeekController.deleteWeek
@@ -54,7 +54,7 @@ projectWeekRouter.post(
 
 //Update project week as Admin
 projectWeekRouter.put(
-  "/",
+  "/:weekId",
   authMiddleware.verifyOrThrow,
   permissionMiddleware.isAdmin,
   validator(projectWeekValidator.updateProjectWeek),
@@ -63,7 +63,7 @@ projectWeekRouter.put(
 
 //Sending the week (sent turns to true)
 projectWeekRouter.put(
-  "/sent/:weekId",
+  "/week/:weekId",
   authMiddleware.verifyOrThrow,
   validator(projectWeekValidator.sentProjectWeek),
   projectWeekController.sendProjectWeek

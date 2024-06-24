@@ -12,7 +12,7 @@ import { StatusCodes } from "http-status-codes"
  * TODO: use ID as params in routes when GET instead of body
  */
 
-//Service for creating projectwork
+//Service for creating project work
 const create = async (
   input: z.infer<typeof ProjectWorkValidator.createProjectWork>["body"],
   id: string
@@ -55,7 +55,7 @@ const verify = async (
   return workUpdate
 }
 
-//Service for getting existing projectWork
+//Service for getting existing project work
 const get = async (unique: Prisma.ProjectWorkWhereUniqueInput) => {
   const work = await client.projectWork.findUnique({
     where: unique,

@@ -2,12 +2,13 @@ import { Request, Response } from "express"
 import { projectWeekService } from "./projectWeek.service"
 import { z } from "zod"
 import { projectWeekValidator } from "./projectWeek.validator"
-import { RequestError } from "../../utils/errors"
 import { StatusCodes } from "http-status-codes"
 
 /**
  * Function to create a new project week
  *
+ * ? This is a single work week is this done per project or per week? either way need to add checks for those
+ * ? Are the hours supposed to be seen in the work week?
  * responds with CREATED (201)
  */
 const createNewProjectWeek = async (req: Request, res: Response) => {
@@ -31,24 +32,17 @@ const createNewProjectWeek = async (req: Request, res: Response) => {
 /**
  * Function to update existing project week
  *
- * Checks if week and project ID is given
+ * Gets week's ID from URL params
  * Responds with OK (200)
- * !Needs to take weekId from params instead of body
  */
 const updateExistingProjectWeek = async (req: Request, res: Response) => {
   const body = req.body as z.infer<
     typeof projectWeekValidator.updateProjectWeek
   >["body"]
 
-  const { weekId } = body
-
-  if (!weekId) {
-    throw new RequestError(StatusCodes.BAD_REQUEST, "Week ID needed!")
-  }
-
-  if (!body.projectId) {
-    throw new RequestError(StatusCodes.BAD_REQUEST, "Project ID needed!")
-  }
+  const { weekId } = req.params as z.infer<
+    typeof projectWeekValidator.updateProjectWeek
+  >["params"]
 
   await projectWeekService.update(body, { weekId })
   res.sendStatus(StatusCodes.OK)
@@ -57,7 +51,7 @@ const updateExistingProjectWeek = async (req: Request, res: Response) => {
 /**
  * Function for sending a project week
  *
- * week ID from URL params
+ * Gets week's ID from URL params
  * sent boolean from body
  * Responds with OK(200)
  */
@@ -65,6 +59,7 @@ const sendProjectWeek = async (req: Request, res: Response) => {
   const body = req.body as z.infer<
     typeof projectWeekValidator.sentProjectWeek
   >["body"]
+
   const { weekId } = req.params as z.infer<
     typeof projectWeekValidator.sentProjectWeek
   >["params"]
@@ -74,7 +69,7 @@ const sendProjectWeek = async (req: Request, res: Response) => {
 }
 
 /**
- * Function to get user project weeks
+ * Function to get user's project weeks
  *
  * responds with OK (200)
  */
@@ -97,18 +92,24 @@ const listCurrentWeek = async (req: Request, res: Response) => {
 }
 
 /**
- * Badly made test function since there was a service for this
- * !needs refactoring
+ * Function to list all project weeks for currently logged user by course's ID
+ * Get's course's ID from URL params
+ *
+ * responds with OK(200) and a json which includes array of project week objects
  */
 const listCourseWork = async (req: Request, res: Response) => {
-  const userId = req.user!.userId
-  const body = req.body as z.infer<
-    typeof projectWeekValidator.getFullCourse
-  >["body"]
-  const courseWork = await projectWeekService.getAllWorkInCourse(userId, body)
+  const { courseId } = req.params as z.infer<
+    typeof projectWeekValidator.getByCourseId
+  >["params"]
 
-  res.status(StatusCodes.OK).json(courseWork)
+  const userId = req.user!.userId
+  const data = { courseId, userId }
+
+  const courseProjectWeeks = await projectWeekService.getAllWeeksInCourse(data)
+
+  res.status(StatusCodes.OK).json(courseProjectWeeks)
 }
+
 /**
  * Function to delete project week
  *
