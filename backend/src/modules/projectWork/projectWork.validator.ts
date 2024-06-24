@@ -23,8 +23,8 @@ const createProjectWork = z.object({
 
 const updateProjectWork = z.object({
   body: z.object({
-    startTime: z.string().datetime().optional(),
-    endTime: z.string().datetime().optional(),
+    startTime: z.string().datetime(),
+    endTime: z.string().datetime(),
     roleId: z.string().optional(),
     workDescription: z.string().optional(),
     remoteWork: z.boolean().optional(),

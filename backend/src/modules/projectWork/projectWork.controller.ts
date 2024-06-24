@@ -29,7 +29,8 @@ const createNewProjectWork = async (req: Request, res: Response) => {
   const startTime = new Date(body.startTime)
   const endTime = new Date(body.endTime)
 
-  const workDuration = (endTime.getTime() - startTime.getTime()) / (1000 * 60)
+  const workDuration = await workDurationCalc(startTime, endTime)
+
   const userId = req.user!.userId
 
   const data = { ...body, userId, workDuration: workDuration }
@@ -41,7 +42,7 @@ const createNewProjectWork = async (req: Request, res: Response) => {
 /**
  * Function to update project work entry by ID
  * Takes ID from URL parameters
- * 
+ *
  * Responds with OK(200)
  */
 const updateProjectWork = async (req: Request, res: Response) => {
@@ -53,9 +54,28 @@ const updateProjectWork = async (req: Request, res: Response) => {
     typeof ProjectWorkValidator.updateProjectWork
   >["params"]
 
-  await projectWorkService.update(body, { id })
+  const startTime = new Date(body.startTime)
+  const endTime = new Date(body.endTime)
+
+  const workDuration = await workDurationCalc(startTime, endTime)
+
+  const data = { ...body, workDuration: workDuration }
+  await projectWorkService.update(data, { id })
 
   res.sendStatus(StatusCodes.OK)
+}
+
+/**
+ * Function to calculate work duration in minutes
+ * 
+ * @param startTime - Starting time in Date form example: 2024-06-24T20:00:00.000Z
+ * @param endTime - Ending time in Date form example: 2024-06-24T22:00:00.000Z
+ * @returns - Duration of work between start and end times in minutes
+ */
+const workDurationCalc = async (startTime: Date, endTime: Date) => {
+  const workDuration = (endTime.getTime() - startTime.getTime()) / (1000 * 60)
+
+  return workDuration
 }
 
 //Remove work done
