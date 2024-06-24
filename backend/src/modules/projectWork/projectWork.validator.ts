@@ -39,8 +39,10 @@ const updateProjectWork = z.object({
     roleId: roleId.optional(),
     workDescription: workDescription.optional(),
     remoteWork: remoteWork.optional(),
-    id,
   }),
+  params: z.object({
+    id: z.string()
+  })
 })
 
 const verifyProjectWork = z.object({

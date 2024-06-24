@@ -2,7 +2,6 @@ import { Request, Response } from "express"
 import { z } from "zod"
 import projectWorkService from "./projectWork.service"
 import { ProjectWorkValidator } from "./projectWork.validator"
-import { RequestError } from "../../utils/errors"
 import { StatusCodes } from "http-status-codes"
 import { courseService } from "../course/course.service"
 
@@ -13,37 +12,58 @@ import { courseService } from "../course/course.service"
  * TODO: use ID as params in routes when GET instead of body
  */
 
-//Creates new projectWork entry
+/**
+ * Function to create a new project work entry
+ *
+ * Calculates work duration in minutes according to start and end times
+ * Responds with CREATED(201)
+ *
+ * ! Need to add error handling etc + FOREIGN key things with project week weird
+ * ? Do we need project week to have project ID as FK?
+ */
 const createNewProjectWork = async (req: Request, res: Response) => {
   const body = req.body as z.infer<
     typeof ProjectWorkValidator.createProjectWork
   >["body"]
 
+  const startTime = new Date(body.startTime)
+  const endTime = new Date(body.endTime)
+
+  const workDuration = (endTime.getTime() - startTime.getTime()) / (1000 * 60)
   const userId = req.user!.userId
 
-  const data = { ...body, userId }
-  const projectWork = await projectWorkService.create(data)
+  const data = { ...body, userId, workDuration: workDuration }
+  await projectWorkService.create(data)
 
-  res.status(201).json(projectWork)
+  res.sendStatus(StatusCodes.CREATED)
 }
 
-//Remove work done
-const ProjectWorkRemove = async (req: Request, res: Response) => {
-  const body = req.body as z.infer<
-    typeof ProjectWorkValidator.projectWorkGetById
-  >["body"]
-  const remove = await projectWorkService.deleteProjectWork(body)
-  res.json({ Removed: remove }).sendStatus(StatusCodes.OK)
-}
-
-//UpdateWork
-const updateWork = async (req: Request, res: Response) => {
+/**
+ * Function to update project work entry by ID
+ *
+ * Responds with OK(200)
+ */
+const updateProjectWork = async (req: Request, res: Response) => {
   const body = req.body as z.infer<
     typeof ProjectWorkValidator.updateProjectWork
   >["body"]
-  const data = await projectWorkService.update(body)
-  console.log(data)
-  res.status(200).json(data).sendStatus(StatusCodes.OK)
+
+  const { id } = req.params as z.infer<
+    typeof ProjectWorkValidator.updateProjectWork
+  >["params"]
+
+  await projectWorkService.update(body, { id })
+
+  res.sendStatus(StatusCodes.OK)
+}
+
+//Remove work done
+const deleteProjectWork = async (req: Request, res: Response) => {
+  const body = req.body as z.infer<
+    typeof ProjectWorkValidator.projectWorkGetById
+  >["body"]
+  const remove = await projectWorkService.deleteProjectWorkEntry(body)
+  res.json({ Removed: remove }).sendStatus(StatusCodes.OK)
 }
 
 //verifySingularProjectWork
@@ -289,12 +309,12 @@ const ProjectHoursFullProjectSite = async (req: Request, res: Response) => {
 
 export const projectWorkController = {
   createNewProjectWork,
-  updateWork,
+  updateProjectWork,
   verifySentProjectWork,
   getProjectWork,
   getWeeksProjectWork,
   ProjectHoursFromFullCourse,
-  ProjectWorkRemove,
+  deleteProjectWork,
   ProjectHoursFullCourseRemote,
   ProjectHoursFullCourseSite,
   ProjectHoursFullProjectRemote,

@@ -9,29 +9,49 @@ import { StatusCodes } from "http-status-codes"
  * TODO: Refactor everything
  * TODO: Commenting
  * TODO: Fix error handling
- * TODO: use ID as params in routes when GET instead of body
+ * TODO: use ID as params in routes instead of body
  */
 
-//Service for creating project work
+/**
+ * Function to create project work entry
+ *
+ * @param data - All necessary data to create project work entry
+ * @returns - Created project work entry object
+ *
+ * ! Need to add error handling
+ * ? Is the relation to work week project needed?
+ */
 const create = async (data: Prisma.ProjectWorkUncheckedCreateInput) => {
   console.log(data)
-  /*
-  const projectWorkEntry = await client.projectWork.create({data})
-  
-  return projectWorkEntry */
+
+  const projectWorkEntry = await client.projectWork.create({ data })
+
+  return projectWorkEntry
 }
 
+/**
+ * Function to update existing project work entry
+ *
+ * @param data - Update data: Start and end time, description, role and is the work remote
+ * @param where - ID of the project work entry
+ * @returns - Updated project work object
+ */
 const update = async (
-  data: z.infer<typeof ProjectWorkValidator.updateProjectWork>["body"]
+  data: Prisma.ProjectWorkUpdateInput,
+  where: Prisma.ProjectWorkWhereUniqueInput
 ) => {
-  const workUpdate = await client.projectWork.update({
-    where: { id: data.id },
+  const existingWorkEntry = await client.projectWork.findUnique({
+    where,
+  })
+
+  if (!existingWorkEntry) {
+    throw new RequestError(StatusCodes.NOT_FOUND, "Work entry not found!")
+  }
+
+  return await client.projectWork.update({
+    where,
     data,
   })
-  if (!workUpdate) {
-    throw new RequestError(StatusCodes.NOT_FOUND, "works not found")
-  }
-  return workUpdate
 }
 
 const verify = async (
@@ -145,7 +165,7 @@ const getProjectAllHours = async (
   }
 }
 //Delete work done for project
-const deleteProjectWork = async (
+const deleteProjectWorkEntry = async (
   unique: Prisma.ProjectWorkWhereUniqueInput
 ) => {
   const remove = await client.projectWork.findUnique({
@@ -273,7 +293,7 @@ const projectWorkService = {
   getCourse,
   getWeek,
   getCourseAllHours,
-  deleteProjectWork,
+  deleteProjectWorkEntry,
   getProjectAllHours,
   getRole,
   getInternship,

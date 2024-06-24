@@ -8,7 +8,7 @@ export const projectWorkRouter = express.Router()
 
 /**
  * TODO: Check all routes that they work, possible errors
- * TODO: use ID as params in routes when GET instead of body
+ * TODO: use ID as params in routes instead of body
  */
 
 //Create project work
@@ -20,9 +20,9 @@ projectWorkRouter.post(
 )
 //Update work
 projectWorkRouter.put(
-  "/",
+  "/:id",
   validator(ProjectWorkValidator.updateProjectWork),
-  projectWorkController.updateWork
+  projectWorkController.updateProjectWork
 )
 //Get singular work
 projectWorkRouter.get(
@@ -57,7 +57,7 @@ projectWorkRouter.delete(
   "/",
   authMiddleware.verifyOrThrow,
   validator(ProjectWorkValidator.projectWorkGetById),
-  projectWorkController.ProjectWorkRemove
+  projectWorkController.deleteProjectWork
 )
 //Get courses work
 projectWorkRouter.get(
