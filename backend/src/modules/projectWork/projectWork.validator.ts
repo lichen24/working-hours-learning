@@ -65,8 +65,8 @@ const projectWorkWeekGet = z.object({
   }),
 })
 
-const getFullCourse = z.object({
-  body: z.object({
+const getWorkHoursInCourse = z.object({
+  params: z.object({
     courseId: z.string(),
   }),
 })
@@ -83,6 +83,6 @@ export const projectWorkValidator = {
   updateProjectWorkAdmin,
   getProjectWorkById,
   projectWorkWeekGet,
-  getFullCourse,
+  getWorkHoursInCourse,
   getFullProject,
 }

@@ -78,13 +78,14 @@ projectWorkRouter.get(
 
 //Get courses work
 projectWorkRouter.get(
-  "/course/",
+  "/course/:courseId",
   authMiddleware.verifyOrThrow,
-  validator(projectWorkValidator.getFullCourse),
-  projectWorkController.ProjectHoursFromFullCourse
+  validator(projectWorkValidator.getWorkHoursInCourse),
+  projectWorkController.getProjectWorkInCourse
 )
 
 //Get courses work off site
+/*
 projectWorkRouter.get(
   "/course/off",
   authMiddleware.verifyOrThrow,
@@ -99,7 +100,7 @@ projectWorkRouter.get(
   validator(projectWorkValidator.getFullCourse),
   projectWorkController.ProjectHoursFullCourseSite
 )
-
+*/
 //Get project work
 projectWorkRouter.get(
   "/project/",
@@ -117,9 +118,11 @@ projectWorkRouter.get(
 )
 
 //Get project work on site
+/*
 projectWorkRouter.get(
   "/course/on",
   authMiddleware.verifyOrThrow,
   validator(projectWorkValidator.getFullCourse),
   projectWorkController.ProjectHoursFullCourseSite
 )
+*/

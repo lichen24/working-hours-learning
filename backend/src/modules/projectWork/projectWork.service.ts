@@ -79,7 +79,7 @@ const deleteProjectWorkEntry = async (
 /**
  * Function for admin to approve project work entry
  * Checks if the entry is denied that there has to be a comment
- * 
+ *
  * @param data - Admin's comment and accepted
  * @param unique  - Project work's ID from URL
  * @returns - Updated project work object
@@ -124,7 +124,10 @@ const get = async (unique: Prisma.ProjectWorkWhereUniqueInput) => {
   })
 
   if (!work) {
-    throw new RequestError(StatusCodes.NOT_FOUND, "Project work entry with that ID not found!")
+    throw new RequestError(
+      StatusCodes.NOT_FOUND,
+      "Project work entry with that ID not found!"
+    )
   }
 
   return work
@@ -152,24 +155,19 @@ const getall = async (weekId: string) => {
  * TODO: Use Prisma types instead of zod
  * TODO: Fix error handling
  */
-const getCourseAllHours = async (
-  userId: string,
-  data: z.infer<typeof projectWorkValidator.getFullCourse>["body"]
-) => {
-  const courseHours = await client.projectWork.findMany({
-    where: {
-      userId: userId,
-      courseId: data.courseId,
-    },
+const getCourseAllHours = async (input: Prisma.ProjectWorkWhereInput) => {
+  const projectWorkEntries = await client.projectWork.findMany({
+    where: input,
   })
-  if (!courseHours) {
+
+  if (projectWorkEntries.length === 0) {
     throw new RequestError(
       StatusCodes.NOT_FOUND,
-      "No work done under user or wrong course"
+      "No project work entries found for this student on this course"
     )
-  } else {
-    return courseHours
   }
+
+  return projectWorkEntries
 }
 
 //Gets users week
@@ -258,7 +256,7 @@ const getInternship = async (unique: Prisma.CourseWhereUniqueInput) => {
     return Internship.isInternship
   }
 }
-
+/*
 const getRemoteHoursCourse = async (
   userId: string,
   data: z.infer<typeof projectWorkValidator.getFullCourse>["body"]
@@ -286,7 +284,7 @@ const getOnsiteHoursCourse = async (
   })
   return Hours
 }
-
+*/
 const getRemoteHoursProject = async (
   userId: string,
   data: z.infer<typeof projectWorkValidator.getFullProject>["body"]
@@ -356,12 +354,12 @@ const projectWorkService = {
   getProjectAllHours,
   getRole,
   getInternship,
-  getRemoteHoursCourse,
+  //getRemoteHoursCourse,
   getOnsiteHoursProject,
   getOnsiteHoursWeek,
   getRemoteHoursProject,
   getRemoteHoursWeek,
-  getOnsiteHoursCourse,
+  //getOnsiteHoursCourse,
 }
 
 export default projectWorkService

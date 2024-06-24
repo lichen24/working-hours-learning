@@ -124,7 +124,7 @@ const getProjectWork = async (req: Request, res: Response) => {
   >["params"]
 
   const projectWorkEntry = await projectWorkService.get({ id })
-  const workInHours = await workDurationInHours(projectWorkEntry.workDuration)
+  const workInHours = workDurationInHours(projectWorkEntry.workDuration)
 
   res.status(StatusCodes.OK).json(workInHours)
 }
@@ -135,7 +135,7 @@ const getProjectWork = async (req: Request, res: Response) => {
  * @param workDuration - Duration of work in a single project work entry as minutes
  * @returns - An object which has done work in hours and minutes
  */
-const workDurationInHours = async (workDuration: number) => {
+const workDurationInHours = (workDuration: number) => {
   const workHours = Math.floor(workDuration / 60)
   const workMinutes = workDuration % 60
 
@@ -150,23 +150,37 @@ const workDurationInHours = async (workDuration: number) => {
  * TODO: Make response simpler
  * TODO: Simply refactor
  */
-const ProjectHoursFromFullCourse = async (req: Request, res: Response) => {
+const getProjectWorkInCourse = async (req: Request, res: Response) => {
   const userId = req.user!.userId
-  const body = req.body as z.infer<
-    typeof projectWorkValidator.getFullCourse
-  >["body"]
-  var total = 0
-  const getCourse = await courseService.getRequiredHours({ id: body.courseId })
-  const getWeeks = await projectWorkService.getCourseAllHours(userId, body)
-  var map = getWeeks.map((element) => {
-    var hours = calculateDuration(element.startTime, element.endTime)
-    //total += hours
-    return hours
-  })
-  console.log(map, total.toFixed(3))
-  res.json({ getWeeks, "Hours: ": map, "Total: ": total.toFixed(3), getCourse })
+  const { courseId } = req.params as z.infer<
+    typeof projectWorkValidator.getWorkHoursInCourse
+  >["params"]
+
+  const data = { userId, courseId }
+  const projectWorkEntries = await projectWorkService.getCourseAllHours(data)
+
+  const workTime = combinedWorkHoursCalc(projectWorkEntries)
+
+  res.status(StatusCodes.OK).json(workTime)
 }
 
+const combinedWorkHoursCalc = (entries: Array<{ workDuration: number }>) => {
+  let totalHours = 0
+  let totalMinutes = 0
+
+  entries.map((entry) => {
+    const { workDuration } = entry
+    const { workHours, workMinutes } = workDurationInHours(workDuration)
+    totalHours += workHours
+    totalMinutes += workMinutes
+  })
+
+  totalHours += Math.floor(totalMinutes / 60)
+  totalMinutes = totalMinutes % 60
+
+  return { totalHours, totalMinutes }
+}
+/*
 //Get all work done for course REMOTE
 const ProjectHoursFullCourseRemote = async (req: Request, res: Response) => {
   const userId = req.user!.userId
@@ -208,7 +222,7 @@ const ProjectHoursFullCourseSite = async (req: Request, res: Response) => {
     "Total-remote: ": total.toFixed(3),
   })
 }
-
+*/
 //Get all work done in week
 const getWeeksProjectWork = async (req: Request, res: Response) => {
   const userId = req.user!.userId
@@ -369,10 +383,10 @@ export const projectWorkController = {
   approveProjectWork,
   getProjectWork,
   getWeeksProjectWork,
-  ProjectHoursFromFullCourse,
+  getProjectWorkInCourse,
   deleteProjectWork,
-  ProjectHoursFullCourseRemote,
-  ProjectHoursFullCourseSite,
+  //ProjectHoursFullCourseRemote,
+  //ProjectHoursFullCourseSite,
   ProjectHoursFullProjectRemote,
   ProjectHoursFullProjectSite,
   getWeeksProjectWorkOnsite,
