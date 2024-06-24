@@ -19,7 +19,9 @@ import { StatusCodes } from "http-status-codes"
  * @returns - Created project work entry object
  *
  * ! Need to add error handling
- * ? Is the relation to work week project needed?
+ * ? Is the relation to work week project needed
+ * ? Does project week even need project? 
+ * ? is it meant to be a single week where all work goes under? then automation for it?
  */
 const create = async (data: Prisma.ProjectWorkUncheckedCreateInput) => {
   console.log(data)
