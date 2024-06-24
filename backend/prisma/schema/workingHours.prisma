@@ -34,6 +34,8 @@ model ProjectWork {
   endTime         DateTime
   workDuration    Int
   adminsComment   String?
+  accepted        Boolean     @default(false)
+  sent            Boolean     @default(false)
 
   @@map("project_works")
 }
