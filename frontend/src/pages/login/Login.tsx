@@ -1,16 +1,17 @@
 import { Flex, Button } from "@chakra-ui/react"
 import { useRouter } from "@tanstack/react-router"
 
-import { signIn } from "../../utils/auth"
+import { useAuth } from "../../hooks/useAuth"
 
 export const Login = () => {
   const router = useRouter()
+  const { signIn } = useAuth()
 
   return (
     <Flex w={"full"} h={"100vh"} justifyContent={"center"} align={"center"}>
       <Button
         onClick={async () => {
-          signIn()
+          await signIn("some@edu.turkuamk.fi", "password")
           router.invalidate()
         }}
       >

@@ -6,8 +6,16 @@ import { routeTree } from "./routeTree.gen"
 
 import "./index.css"
 import theme from "./theme"
+import { AuthProvider } from "./contexts/auth"
+import { useAuth } from "./hooks/useAuth"
 
-const router = createRouter({ routeTree })
+const router = createRouter({
+  routeTree,
+  defaultPreload: "intent",
+  context: {
+    auth: undefined!, // This will be set after we wrap the app in an AuthProvider
+  },
+})
 
 // Register the router instance for type safety
 declare module "@tanstack/react-router" {
@@ -16,16 +24,21 @@ declare module "@tanstack/react-router" {
   }
 }
 
-// Render the app
+const InnerApp = () => {
+  const auth = useAuth()
+  return <RouterProvider router={router} context={{ auth }} />
+}
+
 const rootElement = document.getElementById("root")!
 if (!rootElement.innerHTML) {
   const root = ReactDOM.createRoot(rootElement)
-  // TODO: Remove StrictMode. It calls all useEffects twice to help catch bugs etc.
 
   root.render(
     <StrictMode>
       <ChakraBaseProvider theme={theme}>
-        <RouterProvider router={router} />
+        <AuthProvider>
+          <InnerApp />
+        </AuthProvider>
       </ChakraBaseProvider>
     </StrictMode>
   )

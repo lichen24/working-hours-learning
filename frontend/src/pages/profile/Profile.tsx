@@ -19,25 +19,24 @@ import { OpenApplications } from "./components/OpenApplications"
 import { CurrentProjects } from "./components/CurrentProjects"
 import defaultProfileBg from "../../assets/defaultProfileBg.png"
 import profileAvatar from "../../assets/profileAvatar.png"
-import { Route } from "../../routes/profile.$profileId/index"
+import { Route } from "../../routes/_auth/profile.$profileId"
 
-export default function Profile() {
-  // routes/profile.$profileId.tsx
+const IconText = ({ children }: React.PropsWithChildren) => {
+  return (
+    <Flex align={"center"} gap={2} flexShrink={0} mr={"20px"}>
+      {children}
+    </Flex>
+  )
+}
+
+export const Profile = () => {
   const profile = Route.useLoaderData()
-
-  console.log("profile", profile)
 
   const name = `${profile.firstName} ${profile.lastName}`
 
   useEffect(() => {
     window.scrollTo(0, 0)
   }, [])
-
-  const IconText = ({ children }: { children: React.ReactNode }) => (
-    <Flex align={"center"} gap={2} flexShrink={0} mr={"20px"}>
-      {children}
-    </Flex>
-  )
 
   return (
     <PageContainer>
@@ -161,21 +160,22 @@ export default function Profile() {
               <TabPanel>
                 <Biography
                   profileId={profile.id}
-                  bio={profile.bio}
+                  // TODO: placeholder for bio
+                  bio={profile.bio || "no bio :("}
                   roles={profile.roles}
                   skills={profile.skills}
                 />
               </TabPanel>
               <TabPanel>
-                {/* FIXME: */}
+                {/* FIXME: add */}
                 <CurrentProjects currentProjects={profile.currentProjects} />
               </TabPanel>
               <TabPanel>
-                {/* FIXME: */}
+                {/* FIXME: add */}
                 <ProjectHistory projectHistory={profile.projectHistory} />
               </TabPanel>
               <TabPanel>
-                {/* FIXME: */}
+                {/* FIXME: add */}
                 <OpenApplications openApplications={profile.openApplications} />
               </TabPanel>
             </TabPanels>

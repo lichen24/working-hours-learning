@@ -26,18 +26,14 @@ import {
   faBars,
   faUser,
 } from "@fortawesome/free-solid-svg-icons"
-import { Link } from "@tanstack/react-router"
+import { Link, useRouter } from "@tanstack/react-router"
 
 import { NavbarRoutes } from "./NavbarRoutes"
-import { signOut } from "../../utils/auth"
+import { useAuth } from "../../hooks/useAuth"
 
 export const Navbar = () => {
-  // For dev purposes
-  const user = {
-    id: 1,
-    firstname: "Debug",
-    lastname: "Joe",
-  }
+  const { user, signOut } = useAuth()
+  const router = useRouter()
 
   // Drawer attributes
   const menuDrawerBreakpointWidth: number = 1050
@@ -98,26 +94,32 @@ export const Navbar = () => {
                 <FontAwesomeIcon icon={faUser} size="lg" />
                 {/* sm screens - show user name inside of the menu to save space. */}
                 {isLargerThanMenuDrawerBreakpointWidth && (
-                  <Text>{`${user.firstname} ${user.lastname}`}</Text>
+                  <Text>{`${user?.firstName} ${user?.lastName}`}</Text>
                 )}
               </Flex>
             </MenuButton>
             <MenuList>
               {!isLargerThanMenuDrawerBreakpointWidth && (
                 <MenuGroup
-                  title={`${user.firstname} ${user.lastname}`}
+                  title={`${user?.firstName} ${user?.lastName}`}
                 ></MenuGroup>
               )}
-              {/* FIXME: replace this with current logged in user's profile id */}
-              <Link
-                to={"/profile/$profileId"}
-                params={{
-                  profileId: "044e1830-c03e-4a8f-af79-b255b59a3951",
+              {user?.id && (
+                <Link
+                  to={"/profile/$profileId"}
+                  params={{
+                    profileId: user.id,
+                  }}
+                >
+                  <MenuItem>My Profile</MenuItem>
+                </Link>
+              )}
+              <MenuItem
+                onClick={async () => {
+                  await signOut()
+                  router.invalidate()
                 }}
               >
-                <MenuItem>My Profile</MenuItem>
-              </Link>
-              <MenuItem onClick={signOut}>
                 Logout
                 <Spacer />
                 <FontAwesomeIcon icon={faSignOutAlt} />
