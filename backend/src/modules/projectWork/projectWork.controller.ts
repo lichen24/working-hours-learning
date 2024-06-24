@@ -40,7 +40,8 @@ const createNewProjectWork = async (req: Request, res: Response) => {
 
 /**
  * Function to update project work entry by ID
- *
+ * Takes ID from URL parameters
+ * 
  * Responds with OK(200)
  */
 const updateProjectWork = async (req: Request, res: Response) => {
