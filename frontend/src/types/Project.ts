@@ -1,29 +1,36 @@
-export interface ProjectMembersProps {
+export interface ProjectMember {
   userId: string
   firstName: string
   lastName: string
-  role: string
+  email: string
+  roles: string[]
   status: string
-  assessed: boolean
+  joinedAt: Date
+  leftAt: Date
 }
 
-export interface OpenPositionProps {
+export interface OpenPosition {
   role: string
-  count: number
   skills: string[]
+  count: number
 }
 
-export interface ProjectProps {
+type Language = {
+  lang: string
+  name: string
+}
+
+export interface Project {
   id: string
   name: string
   description: string
   type: string
   status: string
-  languages: string[]
-  projectMembers: ProjectMembersProps[]
+  languages: Language[]
+  projectMembers: ProjectMember[]
   isUnderNDA: boolean
   openPositions: "Open positions" | "No open positions"
-  openPositionsOnProject: OpenPositionProps[]
+  openPositionsOnProject: OpenPosition[]
   skillsInProject: string[]
   startDate: Date
   endDate: Date
