@@ -18,12 +18,22 @@ projectWorkRouter.post(
   validator(ProjectWorkValidator.createProjectWork),
   projectWorkController.createNewProjectWork
 )
-//Update work
+
+//Update project work
 projectWorkRouter.put(
   "/:id",
   validator(ProjectWorkValidator.updateProjectWork),
   projectWorkController.updateProjectWork
 )
+
+//Delete project work
+projectWorkRouter.delete(
+  "/",
+  authMiddleware.verifyOrThrow,
+  validator(ProjectWorkValidator.projectWorkGetById),
+  projectWorkController.deleteProjectWork
+)
+
 //Get singular work
 projectWorkRouter.get(
   "/",
@@ -31,6 +41,7 @@ projectWorkRouter.get(
   validator(ProjectWorkValidator.projectWorkGetById),
   projectWorkController.getProjectWork
 )
+
 //Get weeks work
 projectWorkRouter.get(
   "/week/",
@@ -38,6 +49,7 @@ projectWorkRouter.get(
   validator(ProjectWorkValidator.projectWorkWeekGet),
   projectWorkController.getWeeksProjectWork
 )
+
 //Get week onsite
 projectWorkRouter.get(
   "/week/on",
@@ -45,6 +57,7 @@ projectWorkRouter.get(
   validator(ProjectWorkValidator.projectWorkWeekGet),
   projectWorkController.getWeeksProjectWorkOnsite
 )
+
 //Get project work offsite
 projectWorkRouter.get(
   "/week/off",
@@ -52,13 +65,7 @@ projectWorkRouter.get(
   validator(ProjectWorkValidator.projectWorkWeekGet),
   projectWorkController.getWeeksProjectWorkRemote
 )
-//Delete work
-projectWorkRouter.delete(
-  "/",
-  authMiddleware.verifyOrThrow,
-  validator(ProjectWorkValidator.projectWorkGetById),
-  projectWorkController.deleteProjectWork
-)
+
 //Get courses work
 projectWorkRouter.get(
   "/course/",
@@ -66,6 +73,7 @@ projectWorkRouter.get(
   validator(ProjectWorkValidator.getFullCourse),
   projectWorkController.ProjectHoursFromFullCourse
 )
+
 //Get courses work off site
 projectWorkRouter.get(
   "/course/off",
@@ -73,6 +81,7 @@ projectWorkRouter.get(
   validator(ProjectWorkValidator.getFullCourse),
   projectWorkController.ProjectHoursFullCourseRemote
 )
+
 //Get courses work on site
 projectWorkRouter.get(
   "/course/on",
@@ -80,6 +89,7 @@ projectWorkRouter.get(
   validator(ProjectWorkValidator.getFullCourse),
   projectWorkController.ProjectHoursFullCourseSite
 )
+
 //Get project work
 projectWorkRouter.get(
   "/project/",
@@ -87,6 +97,7 @@ projectWorkRouter.get(
   validator(ProjectWorkValidator.getFullProject),
   projectWorkController.ProjectHoursFromFullProject
 )
+
 //Get project work off site
 projectWorkRouter.get(
   "/project/off",
@@ -94,6 +105,7 @@ projectWorkRouter.get(
   validator(ProjectWorkValidator.getFullProject),
   projectWorkController.ProjectHoursFullProjectRemote
 )
+
 //Get project work on site
 projectWorkRouter.get(
   "/course/on",
