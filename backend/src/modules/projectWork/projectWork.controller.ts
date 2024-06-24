@@ -93,7 +93,14 @@ const deleteProjectWork = async (req: Request, res: Response) => {
   res.sendStatus(StatusCodes.OK)
 }
 
-//verifySingularProjectWork
+/**
+ * ! Doesn't have a route
+ * * Apparently is the update function to add admin's comment
+ * TODO: Complete route
+ * TODO: Make params validation to ID
+ * TODO: Comments
+ * TODO: refactor
+ */
 const verifySentProjectWork = async (req: Request, res: Response) => {
   const body = req.body as z.infer<
     typeof ProjectWorkValidator.verifyProjectWork
@@ -103,7 +110,15 @@ const verifySentProjectWork = async (req: Request, res: Response) => {
   res.status(200).json(data).sendStatus(StatusCodes.OK)
 }
 
-//Get one single work done
+/**
+ * ! Is used to get a single project work entry by ID
+ * TODO: Refactor
+ * TODO: Take ID from params instead of body
+ * TODO: Stop using calculateDuration, instead make function that turn work duration from minutes to hours and minutes
+ * TODO: Comments
+ * TODO: Make response simpler
+ * TODO: Naming
+ */
 const getProjectWork = async (req: Request, res: Response) => {
   const body = req.body as z.infer<
     typeof ProjectWorkValidator.projectWorkGetById
@@ -121,7 +136,14 @@ const getProjectWork = async (req: Request, res: Response) => {
   })
 }
 
-//Get all work done for course
+/**
+ * ! Point is to get all hours for a course by course's ID currently implemented for logged in user
+ * TODO: Comments
+ * TODO: Use course's ID in params instead of body
+ * TODO: Refactor calculations using the work duration from db
+ * TODO: Make response simpler
+ * TODO: Simply refactor
+ */
 const ProjectHoursFromFullCourse = async (req: Request, res: Response) => {
   const userId = req.user!.userId
   const body = req.body as z.infer<

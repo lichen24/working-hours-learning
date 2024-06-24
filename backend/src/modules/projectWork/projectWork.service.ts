@@ -56,9 +56,9 @@ const update = async (
 
 /**
  * Function to delete project work entry
- * 
+ *
  * @param unique - Project work's ID from URL params
- * @returns 
+ * @returns - Deleted project work entry object
  */
 const deleteProjectWorkEntry = async (
   unique: Prisma.ProjectWorkWhereUniqueInput
@@ -76,6 +76,14 @@ const deleteProjectWorkEntry = async (
   })
 }
 
+/**
+ * ! Is used to update a single project work entry with admin's comment
+ * TODO: Complete route
+ * TODO: Add/fix error handling
+ * TODO: Remove zod from service
+ * TODO: Better naming
+ * TODO: Comment
+ */
 const verify = async (
   unique: Prisma.ProjectWorkWhereUniqueInput["id"],
   data: z.infer<typeof ProjectWorkValidator.verifyProjectWork>["body"]
@@ -90,18 +98,61 @@ const verify = async (
   return workUpdate
 }
 
-//Service for getting existing project work
+/**
+ * ! Used to get a single project work entry by ID
+ * TODO: Comments
+ * TODO: Better naming
+ * TODO: Error handling
+ */
 const get = async (unique: Prisma.ProjectWorkWhereUniqueInput) => {
   const work = await client.projectWork.findUnique({
     where: unique,
   })
   return work
 }
+
+/**
+ * ! Is not used
+ * ! I think the point is to get all project work entries by week's ID (could be changed to week number)
+ * ! Includes all project work entries for all users in a specific week
+ * TODO: Refactor
+ * TODO: Finish route
+ * TODO: Error handling
+ */
 const getall = async (weekId: string) => {
   return await client.projectWork.findMany({
     where: { weekId: weekId },
   })
 }
+
+/**
+ * ! Point is to get all work hours in a course by user's ID and course's ID
+ * TODO: Refactor
+ * TODO: Comments
+ * TODO: Better naming
+ * TODO: Use Prisma types instead of zod
+ * TODO: Fix error handling
+ */
+const getCourseAllHours = async (
+  userId: string,
+  data: z.infer<typeof ProjectWorkValidator.getFullCourse>["body"]
+) => {
+  const courseHours = await client.projectWork.findMany({
+    where: {
+      userId: userId,
+      courseId: data.courseId,
+    },
+  })
+  if (!courseHours) {
+    throw new RequestError(
+      StatusCodes.NOT_FOUND,
+      "No work done under user or wrong course"
+    )
+  } else {
+    return courseHours
+  }
+}
+
 //Gets users week
 const getUsersWeek = async (
   userId: string,
@@ -145,26 +196,6 @@ const getWeek = async (unique: Prisma.ProjectWeekWhereUniqueInput) => {
     throw new RequestError(StatusCodes.NOT_FOUND, "Foreign key error")
   }
   return project
-}
-//Get all hours done for course
-const getCourseAllHours = async (
-  userId: string,
-  data: z.infer<typeof ProjectWorkValidator.getFullCourse>["body"]
-) => {
-  const courseHours = await client.projectWork.findMany({
-    where: {
-      userId: userId,
-      courseId: data.courseId,
-    },
-  })
-  if (!courseHours) {
-    throw new RequestError(
-      StatusCodes.NOT_FOUND,
-      "No work done under user or wrong course"
-    )
-  } else {
-    return courseHours
-  }
 }
 
 const getProjectAllHours = async (
