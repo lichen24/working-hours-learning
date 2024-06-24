@@ -130,13 +130,19 @@ const getProjectWork = async (req: Request, res: Response) => {
   res.status(StatusCodes.OK).json(workInHours)
 }
 
-
+/**
+ * Function to calculate hours and minutes from work duration (which is only in minutes)
+ * 
+ * @param workDuration - Duration of work in a single project work entry as minutes
+ * @returns - An object which has done work in hours and minutes
+ */
 const workDurationInHours = async (workDuration: number) => {
   const workHours = Math.floor(workDuration / 60)
   const workMinutes = workDuration % 60
 
   return { workHours, workMinutes }
 }
+
 /**
  * ! Point is to get all hours for a course by course's ID currently implemented for logged in user
  * TODO: Comments
