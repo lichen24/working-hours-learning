@@ -21,18 +21,29 @@ To get started with the project, follow these steps:
 
 3. Set up your coding environment by cloning the repository and installing dependencies:
 
-```bash
-git clone git@git.dc.turkuamk.fi:cataclysm/pg2.0-frontend.git
+   ```bash
+   git clone git@git.dc.turkuamk.fi:cataclysm/pg2.0-frontend.git
+   ```
 
-# If that doesn't work, try this:
-git clone https://git.dc.turkuamk.fi/cataclysm/pg2.0-frontend.git
+   **If that doesn't work, try this:**
 
-cd pg2.0-frontend
+   ```bash
+   git clone https://git.dc.turkuamk.fi/cataclysm/pg2.0-frontend.git pg2.0-frontend
+   ```
 
-npm install
-```
+4. Change the current working directory to the frontend directory:
 
-4. Clone the backend and run it.
+   ```bash
+   cd pg2.0-frontend
+   ```
+
+5. Create a .env file with data from example.env
+
+   ```bash
+   cp example.env .env
+   ```
+
+6. Clone the backend and run it.
    How to:
 
 - [Mac OS/(Linux)](/docs/backendMac.md)
@@ -40,37 +51,22 @@ npm install
 
 5. Run the React app on your machine:
 
-```bash
-npm run dev
-```
+   ```bash
+   npm run dev
+   ```
 
-### Running ESLint
+### Running ESLint (Required)
 
-To run ESLint, you have two options:
+To run ESLint
 
-> Highly recommended:
->
-> 1. Install the ESLint extension on VS Code and follow the recommended settings.
+> Install the ESLint extension on VS Code and follow the recommended settings.
 
-2.  Run the following command:
+### Running Prettier (Required)
 
-```bash
-npm run lint
-```
+To run Prettier
 
-### Running Prettier
-
-To run Prettier, you have two options:
-
-> Highly recommended:
->
-> 1. Install the Prettier extension on VS Code and configure it to format the code on save. [Here is a guide on how to do it](https://www.freecodecamp.org/news/how-to-use-prettier-in-visual-studio-code/).
-
-2.  Run the following command:
-
-```bash
-npm run prettier
-```
+> Install the Prettier extension on VS Code and configure it to format the code on save.  
+> [Here is a guide on how to do it](https://www.freecodecamp.org/news/how-to-use-prettier-in-visual-studio-code/).
 
 ## Our Coding Rules
 

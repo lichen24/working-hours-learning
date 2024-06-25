@@ -1,10 +1,6 @@
 import { Image } from "@chakra-ui/react"
 
-interface HeroImageProps {
-  img: string
-}
-
-export const HeroImage: React.FC<HeroImageProps> = ({ img }) => {
+export const HeroImage = ({ img }: { img: string }) => {
   return (
     <Image
       src={img}

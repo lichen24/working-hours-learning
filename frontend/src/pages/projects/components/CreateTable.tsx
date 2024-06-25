@@ -11,14 +11,28 @@ import {
   Button,
 } from "@chakra-ui/react"
 import { Link } from "@tanstack/react-router"
+
 import { Tag } from "../../../components/Tag"
+import { OpenPosition, ProjectMember } from "../../../types/Project"
+import { firstLetterToCapital } from "../../../utils/firstLetterToCapital"
 
 interface CreateTableProps {
   data: any
-  topic: string
+  topicTitle: string
 }
 
-export const CreateTable = ({ data, topic }: CreateTableProps) => {
+const NoData = ({ topicTitle, text }: { topicTitle: string; text: string }) => {
+  return (
+    <Flex direction={"column"}>
+      <Text color={"firma.shade"} py={"10px"}>
+        {topicTitle}
+      </Text>
+      <Text fontWeight={500}>{text}</Text>
+    </Flex>
+  )
+}
+
+export const CreateTable = ({ data, topicTitle }: CreateTableProps) => {
   // tried to do a theme for tables but it didn't work...
   const border = "1px solid #E9ECEF"
 
@@ -26,156 +40,136 @@ export const CreateTable = ({ data, topic }: CreateTableProps) => {
   // TODO: when user info is available
   const isMember = true
 
-  if (topic === "PROJECT MEMBERS") {
-    if (data.length === undefined || data.length === 0) {
-      return (
-        <Flex direction={"column"}>
-          <Text color={"firma.shade"} py={"10px"}>
-            {topic}
-          </Text>
-          <Text fontWeight={500}>No members</Text>
-        </Flex>
-      )
-    } else {
-      return (
-        <Flex direction={"column"} w={"full"} pt={"20px"}>
-          <Text color={"firma.shade"} py={"10px"}>
-            {topic}
-          </Text>
+  if (topicTitle.toLowerCase() === "project members") {
+    if (!data.length) {
+      return <NoData topicTitle={topicTitle} text="No members" />
+    }
 
-          <TableContainer>
-            <Table size={"sm"}>
-              <Thead>
-                <Tr bg={"#F8F9FA"} color={"#8385A4"} border={border} h={"40px"}>
-                  <Th w={"200px"}>Name</Th>
-                  <Th border={border}>Role</Th>
-                  <Th w={"152px"}>Status</Th>
-                  <Th border={border} w={"152px"}>
-                    Peer Assesment
-                  </Th>
-                </Tr>
-              </Thead>
-              <Tbody>
-                {data.map((member: any) => (
-                  <Tr
-                    key={member.firstName + member.lastName}
-                    bg={"white"}
-                    border={border}
-                  >
-                    <Td _hover={{ color: "firma.main" }} h={"65px"}>
-                      <Link
-                        to="/profile/$profileId"
-                        params={{ profileId: member.id }}
+    return (
+      <Flex direction={"column"} w={"full"} pt={"20px"}>
+        <Text color={"firma.shade"} py={"10px"}>
+          {topicTitle}
+        </Text>
+        <TableContainer>
+          <Table size={"sm"}>
+            <Thead>
+              <Tr bg={"#F8F9FA"} color={"#8385A4"} border={border} h={"40px"}>
+                <Th w={"200px"}>Name</Th>
+                <Th border={border}>Role</Th>
+                <Th w={"152px"}>Status</Th>
+                <Th border={border} w={"152px"}>
+                  Peer Assessment
+                </Th>
+              </Tr>
+            </Thead>
+            <Tbody>
+              {(data as ProjectMember[]).map(
+                ({ userId, firstName, lastName, roles, status }) => {
+                  return (
+                    <Tr key={userId} bg={"white"} border={border}>
+                      <Td _hover={{ color: "firma.main" }} h={"65px"}>
+                        <Link
+                          to={"/profile/$profileId"}
+                          params={{ profileId: userId }}
+                        >
+                          {firstName} {lastName}
+                        </Link>
+                      </Td>
+                      <Td border={border}>
+                        <Flex wrap={"wrap"}>
+                          {roles.map((role) => {
+                            return <Tag key={role} text={role} />
+                          })}
+                        </Flex>
+                      </Td>
+                      <Td
+                        color={
+                          status.toLowerCase() === "active"
+                            ? "firma.green"
+                            : "firma.red"
+                        }
+                        border={border}
                       >
-                        {member.firstName} {member.lastName}
-                      </Link>
-                    </Td>
-                    <Td border={border}>{member.role}</Td>
-                    <Td
-                      color={
-                        member.status === "Active" ? "firma.green" : "firma.red"
-                      }
-                      border={border}
-                    >
-                      {member.status}
-                    </Td>
-
-                    {/* Non members get unclickable Assess button, members get btn:
-                  Assess or text: Assesed */}
-                    {isMember ? (
-                      member.assesed === "yes" ? (
-                        <Td color={"firma.green"}>Assesed</Td>
+                        {firstLetterToCapital(status)}
+                      </Td>
+                      {isMember ? (
+                        <Td>
+                          <Button>Assess</Button>
+                        </Td>
                       ) : (
                         <Td>
-                          <Link to={member.assesed}>
-                            <Button>Assess</Button>
-                          </Link>
+                          <Button
+                            bg={"#F8F9FA"}
+                            color={"firma.shade"}
+                            border={"1px solid white"}
+                            _hover={{
+                              bg: "#F8F9FA",
+                              color: "firma.shade",
+                              cursor: "default",
+                            }}
+                          >
+                            Assess
+                          </Button>
                         </Td>
-                      )
-                    ) : (
-                      <Td>
-                        <Button
-                          bg={"#F8F9FA"}
-                          color={"firma.shade"}
-                          border={"1px solid white"}
-                          _hover={{
-                            bg: "#F8F9FA",
-                            color: "firma.shade",
-                            cursor: "default",
-                          }}
-                        >
-                          Assess
-                        </Button>
-                      </Td>
-                    )}
-                  </Tr>
-                ))}
-              </Tbody>
-            </Table>
-          </TableContainer>
-        </Flex>
-      )
+                      )}
+                    </Tr>
+                  )
+                }
+              )}
+            </Tbody>
+          </Table>
+        </TableContainer>
+      </Flex>
+    )
+  } else if (topicTitle.toLowerCase() === "open positions") {
+    if (!data.length) {
+      return <NoData topicTitle={topicTitle} text="No open positions" />
     }
-  } else if (topic === "OPEN POSITIONS") {
-    if (data.length === 0) {
-      return (
-        <Flex direction={"column"}>
-          <Text color={"firma.shade"} py={"10px"}>
-            {topic}
-          </Text>
-          <Text fontWeight={500}>No open positions</Text>
-        </Flex>
-      )
-    } else {
-      return (
-        <Flex direction={"column"} w={"full"} pt={"20px"}>
-          <Text color={"firma.shade"} py={"10px"}>
-            {topic}
-          </Text>
 
-          <TableContainer>
-            <Table whiteSpace={"wrap"} size={"sm"}>
-              <Thead>
-                <Tr bg={"#F8F9FA"} color={"#8385A4"} border={border} h={"40px"}>
-                  <Th w={"200px"}>Role</Th>
-                  <Th border={border}>Skills</Th>
-                  <Th border={border} w={"152px"}>
-                    Open Positions
-                  </Th>
-                  <Th border={border} w={"152px"}>
-                    Apply
-                  </Th>
-                </Tr>
-              </Thead>
-              <Tbody>
-                {data.map((openPositions: any) => (
-                  <Tr key={openPositions.position} bg={"white"}>
-                    <Td>{openPositions.position}</Td>
-
+    return (
+      <Flex direction={"column"} w={"full"} pt={"20px"}>
+        <Text color={"firma.shade"} py={"10px"}>
+          {topicTitle}
+        </Text>
+        <TableContainer>
+          <Table whiteSpace={"wrap"} size={"sm"}>
+            <Thead>
+              <Tr bg={"#F8F9FA"} color={"#8385A4"} border={border} h={"40px"}>
+                <Th w={"200px"}>Role</Th>
+                <Th border={border}>Skills</Th>
+                <Th border={border} w={"152px"}>
+                  Open Positions
+                </Th>
+                <Th border={border} w={"152px"}>
+                  Apply
+                </Th>
+              </Tr>
+            </Thead>
+            <Tbody>
+              {(data as OpenPosition[]).map(({ count, role, skills }) => {
+                return (
+                  <Tr key={role} bg={"white"}>
+                    <Td>{role}</Td>
                     <Td border={border}>
                       <Flex wrap={"wrap"} left={"-10px"} position={"relative"}>
-                        {openPositions.skills.map((skill: string) => (
-                          <Tag key={skill} text={skill} />
-                        ))}
+                        {skills.map((skill: string) => {
+                          return <Tag key={skill} text={skill} />
+                        })}
                       </Flex>
                     </Td>
-
                     <Td border={border} textAlign={"center"} fontWeight={600}>
-                      {openPositions.amount}
+                      {count}
                     </Td>
-
                     <Td border={border}>
                       <Button>Apply</Button>
                     </Td>
                   </Tr>
-                ))}
-              </Tbody>
-            </Table>
-          </TableContainer>
-        </Flex>
-      )
-    }
-  } else {
-    return null
+                )
+              })}
+            </Tbody>
+          </Table>
+        </TableContainer>
+      </Flex>
+    )
   }
 }

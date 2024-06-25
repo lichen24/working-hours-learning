@@ -1,6 +1,7 @@
-import React, { useRef } from "react"
+import { useRef } from "react"
 import { Input, Button, IconButton, Flex, Text } from "@chakra-ui/react"
 import { SearchIcon, RepeatIcon } from "@chakra-ui/icons"
+
 import { IconBox } from "../../../components/IconBox"
 
 interface SearchBarProps {
@@ -8,20 +9,21 @@ interface SearchBarProps {
   setNameSearchValue: (value: string) => void
 }
 
-export const SearchBar: React.FC<SearchBarProps> = ({
+export const SearchBar = ({
   // Do not make since atm to make this global component
-  // because the buttons may very, and the logic is simple.
+  // because the buttons may vary, and the logic is simple.
   // TODO: Maybe create a input theme variant called search?
 
   setSortingValues,
   setNameSearchValue,
-}) => {
-  // TODO: Test and think if submit and reset button is not needed
+}: SearchBarProps) => {
+  // TODO: Test and see if submit and reset buttons are not needed
   const inputRef = useRef<HTMLInputElement>(null)
 
   // 'Search' button clicked
   const handleSubmit = (event: React.FormEvent<HTMLDivElement>) => {
     event.preventDefault()
+
     if (inputRef.current) {
       const inputValue = inputRef.current.value
       setNameSearchValue(inputValue)
@@ -47,7 +49,6 @@ export const SearchBar: React.FC<SearchBarProps> = ({
       onSubmit={handleSubmit}
     >
       <IconBox icon={<SearchIcon />} />
-
       <Flex
         direction={"column"}
         textAlign={"left"}
@@ -66,7 +67,6 @@ export const SearchBar: React.FC<SearchBarProps> = ({
         >
           Find By Name
         </Text>
-
         <Input
           ref={inputRef}
           type="text"
@@ -80,12 +80,11 @@ export const SearchBar: React.FC<SearchBarProps> = ({
           onChange={(event) => setNameSearchValue(event.target.value)}
         />
       </Flex>
-
       <IconButton
         variant={"white"}
         aria-label={"Remove search terms"}
         icon={<RepeatIcon />}
-        onClick={() => clearAllValues()}
+        onClick={clearAllValues}
       />
       <Button type="submit">Search</Button>
     </Flex>

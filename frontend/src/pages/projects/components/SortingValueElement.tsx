@@ -6,45 +6,42 @@ export interface SortingValueProps {
   setSortingValues: (values: string[]) => void
 }
 
-export const SortingValueElement: React.FC<SortingValueProps> = ({
-  // This is will create empty Flex for potential sorting values
+export const SortingValueElement = ({
+  // This is will create an empty Flex for potential sorting values
   // That way all other content does not move when sorting values are added.
-  // And list chosen sorting values and add a 'Remove All' button
-  // if there are > 0 sorting values
 
   sortingValues,
   setSortingValues,
-}) => {
+}: SortingValueProps) => {
   const removeValue = (value: string) => {
     setSortingValues(sortingValues.filter((item) => item !== value))
   }
 
-  const removeAll = () => {
-    setSortingValues([])
-  }
+  const removeAll = () => setSortingValues([])
 
   return (
     <Flex minH={"50px"} w={"100%"} wrap={"wrap"}>
-      {sortingValues.length !== 0 && (
+      {sortingValues.length > 0 && (
         <Button
           variant={"gentleWhite"}
           rightIcon={<DeleteIcon />}
-          onClick={() => removeAll()}
+          onClick={removeAll}
         >
           Remove All
         </Button>
       )}
-
-      {sortingValues.map((value) => (
-        <Button
-          key={value}
-          variant={"gentleWhite"}
-          rightIcon={<SmallCloseIcon />}
-          onClick={() => removeValue(value)}
-        >
-          {value}
-        </Button>
-      ))}
+      {sortingValues.map((value) => {
+        return (
+          <Button
+            key={value}
+            variant={"gentleWhite"}
+            rightIcon={<SmallCloseIcon />}
+            onClick={() => removeValue(value)}
+          >
+            {value}
+          </Button>
+        )
+      })}
     </Flex>
   )
 }

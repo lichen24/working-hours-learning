@@ -1,10 +1,10 @@
-import React from "react"
 import { Box, Flex, Text, Link, Icon } from "@chakra-ui/react"
 import { EmailIcon, PhoneIcon, InfoIcon } from "@chakra-ui/icons"
+
 import footerthefirma from "../assets/footerthefirma.png"
 import footerturkuamk from "../assets/footerturkuamk.png"
 
-const Footer: React.FC = () => {
+export const Footer = () => {
   return (
     <Box bg="#0a0d26" color="#ffffff" py={12}>
       <Box maxW="1200px" mx="auto" px={4}>
@@ -112,5 +112,3 @@ const Footer: React.FC = () => {
     </Box>
   )
 }
-
-export default Footer

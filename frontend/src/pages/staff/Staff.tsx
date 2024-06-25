@@ -1,12 +1,10 @@
 import { Heading } from "@chakra-ui/react"
-import PageContainer from "../../components/PageContainer"
+import { PageContainer } from "../../components/PageContainer"
 
-function Staff() {
+export const Staff = () => {
   return (
     <PageContainer>
       <Heading>Staff</Heading>
     </PageContainer>
   )
 }
-
-export default Staff

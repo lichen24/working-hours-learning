@@ -1,13 +1,10 @@
-import React from "react"
 import { Box, Button, Text, Divider, Flex } from "@chakra-ui/react"
 
 interface StatusSelectionProps {
   onSelectStatus: (status: string) => void
 }
 
-const StatusSelection: React.FC<StatusSelectionProps> = ({
-  onSelectStatus,
-}) => {
+export const StatusSelection = ({ onSelectStatus }: StatusSelectionProps) => {
   return (
     <Box>
       <Text fontSize={["md", "lg"]} color="firma.shade" mb={4}>
@@ -19,11 +16,9 @@ const StatusSelection: React.FC<StatusSelectionProps> = ({
         by your teacher.
       </Text>
       <Divider borderColor="firma.shade" mb={4} />
-
       <Text fontSize={["md", "lg"]} color="firma.shade" mb={8}>
         PLEASE CHOOSE YOUR STATUS
       </Text>
-
       <Flex justify="center" gap={4}>
         <Button
           variant="white"
@@ -53,5 +48,3 @@ const StatusSelection: React.FC<StatusSelectionProps> = ({
     </Box>
   )
 }
-
-export default StatusSelection

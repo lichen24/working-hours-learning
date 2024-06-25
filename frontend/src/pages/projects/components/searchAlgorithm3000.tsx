@@ -6,35 +6,31 @@ import {
   roles,
   technologies,
 } from "../../../config/constants"
-import { ProjectProps } from "../../../types/ProjectProps"
+import { Project } from "../../../types/Project"
 
 export const searchAlgorithm3000 = (
   nameSearchValue: string,
-  projects: ProjectProps[],
+  projects: Project[],
   sortingValues: string[],
   setMemberName: (value: string) => void
 ) => {
   let projectsToShow = projects
 
-  // Remove all of the highlishted names
+  // Remove all of the highlighted names
   setMemberName("")
 
   // Filter by project name
   if (nameSearchValue) {
-    projectsToShow = projectsToShow.filter((project) =>
-      project.projectName.toLowerCase().includes(nameSearchValue.toLowerCase())
+    projectsToShow = projectsToShow.filter(({ name }) =>
+      name.toLowerCase().includes(nameSearchValue.toLowerCase())
     )
-    // If no project names is found, search by projectMembers names
-    if (projectsToShow.length === 0) {
-      projectsToShow = projects.filter((project) =>
-        project.projectMembers
-          ? project.projectMembers.some((member) => {
-              const name = member.firstName + " " + member.lastName
-              return name
-                .toLowerCase()
-                .startsWith(nameSearchValue.toLowerCase())
-            })
-          : false
+    // If no project names are found, search by projectMembers names
+    if (!projectsToShow.length) {
+      projectsToShow = projects.filter(({ projectMembers }) =>
+        projectMembers.some(({ firstName, lastName }) => {
+          const name = `${firstName} ${lastName}`
+          return name.toLowerCase().startsWith(nameSearchValue.toLowerCase())
+        })
       )
       // Highlight the name of the member
       if (nameSearchValue.length > 2) {
@@ -44,55 +40,55 @@ export const searchAlgorithm3000 = (
   }
 
   // Filter by sorting values
-  if (sortingValues.length > 0) {
+  if (sortingValues.length) {
     sortingValues.forEach((value) => {
       if (projectStatuses.includes(value)) {
         projectsToShow = projectsToShow.filter(
-          (project) => project.projectStatus === value
+          (project) => project.status.toLowerCase() === value.toLowerCase()
         )
       }
 
       if (positions.includes(value)) {
-        projectsToShow = projectsToShow.filter(
-          (project) => project.positions === value
-        )
+        projectsToShow = projectsToShow.filter((project) => {
+          const positions = project.openPositionsOnProject.some(
+            ({ count }) => count > 0
+          )
+            ? "Open positions"
+            : "No open positions"
+          positions.toLowerCase() === value.toLowerCase()
+        })
       }
 
       if (projectTypes.includes(value)) {
         projectsToShow = projectsToShow.filter(
-          (project) => project.projectType === value
+          (project) => project.type.toLowerCase() === value.toLowerCase()
         )
       }
 
       if (languages.includes(value)) {
         projectsToShow = projectsToShow.filter((project) =>
-          project.languages?.includes(value)
+          project.languages.some(({ name }) => name === value)
         )
       }
 
       // Roles in project's open positions
       // Includes: For example, 'Backend Developer' will return true for 'Backend'
       if (roles.includes(value)) {
-        projectsToShow = projectsToShow.filter((project) =>
-          project.openPositions
-            ? project.openPositions.some((openPosition) => {
-                if (openPosition.position.includes(value)) {
-                  return true
-                }
-              })
-            : false
+        projectsToShow = projectsToShow.filter(({ openPositionsOnProject }) =>
+          openPositionsOnProject.some(({ role }) => role.includes(value))
         )
       }
 
       if (technologies.includes(value)) {
         projectsToShow = projectsToShow.filter((project) =>
-          project.technologies ? project.technologies.includes(value) : false
+          project.skillsInProject.includes(value)
         )
       }
     })
 
     projectsToShow = projectsToShow.filter(() => {
       let isProjectToShow = false
+
       sortingValues.forEach((value) => {
         if (
           projectStatuses.includes(value) ||
@@ -108,5 +104,6 @@ export const searchAlgorithm3000 = (
       return isProjectToShow
     })
   }
+
   return projectsToShow
 }

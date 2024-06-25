@@ -1,4 +1,3 @@
-import PageContainer from "../../components/PageContainer"
 import { useEffect } from "react"
 import {
   Heading,
@@ -12,30 +11,32 @@ import {
   TabPanels,
   TabPanel,
 } from "@chakra-ui/react"
+
+import { PageContainer } from "../../components/PageContainer"
 import { Biography } from "./components/Biography"
 import { ProjectHistory } from "./components/ProjectHistory"
 import { OpenApplications } from "./components/OpenApplications"
 import { CurrentProjects } from "./components/CurrentProjects"
 import defaultProfileBg from "../../assets/defaultProfileBg.png"
 import profileAvatar from "../../assets/profileAvatar.png"
+import { Route } from "../../routes/_auth/profile.$profileId"
 
-import { Route } from "../../routes/profile.$profileId/index"
-
-export default function Profile() {
-  // routes/profile.$profileId.tsx
-  const profile = Route.useLoaderData()
-
-  const name = profile.firstName + " " + profile.lastName
-
-  useEffect(() => {
-    window.scrollTo(0, 0)
-  }, [])
-
-  const IconText = ({ children }: { children: React.ReactNode }) => (
+const IconText = ({ children }: React.PropsWithChildren) => {
+  return (
     <Flex align={"center"} gap={2} flexShrink={0} mr={"20px"}>
       {children}
     </Flex>
   )
+}
+
+export const Profile = () => {
+  const profile = Route.useLoaderData()
+
+  const name = `${profile.firstName} ${profile.lastName}`
+
+  useEffect(() => {
+    window.scrollTo(0, 0)
+  }, [])
 
   return (
     <PageContainer>
@@ -50,7 +51,6 @@ export default function Profile() {
         <Flex minH={"150px"} maxH={"250px"}>
           <Image src={defaultProfileBg} alt={name} />{" "}
         </Flex>
-
         {/* Profile img, name, and other info */}
         <Flex
           w={{ sm: "90%", md: "85%" }}
@@ -63,7 +63,6 @@ export default function Profile() {
             alt={name}
             h={{ sm: "100px", md: "150px" }}
           />
-
           <Flex direction={"column"} ml={"20px"} h={"90px"} w={"full"}>
             {/* Make sure the white text is visible */}
             <Flex>
@@ -76,7 +75,6 @@ export default function Profile() {
                 {name}
               </Heading>
             </Flex>
-
             <Flex
               color={"firma.shade"}
               align={"center"}
@@ -96,20 +94,26 @@ export default function Profile() {
               </IconText>
               <IconText>
                 <Icon />
-                <Text>{profile.class}</Text>
+                <Text>
+                  {/* FIXME: add track suffix. examples: O, I, H, - PTIVIS23O, PTIVIS23I, PTIVIS23H */}
+                  Class:{" "}
+                  {`${profile.studentProfile?.studyTrack}${String(profile.studentProfile?.enrollmentYear).slice(2)}`}
+                </Text>
               </IconText>
               <IconText>
                 <Icon />
-                <Text>{profile.graduated ? "Yes" : "No"}</Text>
+                <Text>
+                  Graduated:{" "}
+                  {profile.studentProfile?.hasGraduated ? "Yes" : "No"}
+                </Text>
               </IconText>
               <IconText>
                 <Icon />
-                <Text>{profile.available ? "Yes" : "No"}</Text>
+                <Text>Available: {profile.isAvailable ? "Yes" : "No"}</Text>
               </IconText>
             </Flex>
           </Flex>
         </Flex>
-
         {/* Tabs */}
         <Flex
           w={{ sm: "90%", md: "85%" }}
@@ -152,25 +156,26 @@ export default function Profile() {
                 Open Applications
               </Tab>
             </TabList>
-
             <TabPanels>
               <TabPanel>
                 <Biography
-                  aboutMe={profile.aboutMe}
-                  interestedRoles={profile.interestedRoles}
-                  notInterestedRoles={profile.notInterestedRoles}
+                  profileId={profile.id}
+                  // TODO: placeholder for bio
+                  bio={profile.bio || "no bio :("}
+                  roles={profile.roles}
                   skills={profile.skills}
-                  skillsToLearn={profile.skillsToLearn}
-                  profileId={String(profile.id)}
                 />
               </TabPanel>
               <TabPanel>
+                {/* FIXME: add */}
                 <CurrentProjects currentProjects={profile.currentProjects} />
               </TabPanel>
               <TabPanel>
+                {/* FIXME: add */}
                 <ProjectHistory projectHistory={profile.projectHistory} />
               </TabPanel>
               <TabPanel>
+                {/* FIXME: add */}
                 <OpenApplications openApplications={profile.openApplications} />
               </TabPanel>
             </TabPanels>
