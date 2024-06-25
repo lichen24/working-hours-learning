@@ -1,65 +1,77 @@
-import {  
-    Flex,  
-    Tabs, 
-    TabList, 
-    TabPanels, 
-    Tab, 
-    TabPanel,
-    TabIndicator,} from "@chakra-ui/react"
-import { StaffProfileWithRole } from "../../../types/StaffProps";
-import { StaffCard } from "./StaffCard";
+import {
+  Flex,
+  Tabs,
+  TabList,
+  TabPanels,
+  Tab,
+  TabPanel,
+  TabIndicator,
+} from "@chakra-ui/react"
+import { StaffProfileWithRole } from "../../../types/StaffProps"
+import { StaffCard } from "./StaffCard"
 
-export const StaffContainer = (
-    {staff}:{staff: StaffProfileWithRole}
-) => {
-    const categories = [
-        { label: "theFIRMA Teachers", role: "teachers" },
-        { label: "Project Managers", role: "projectManager" },
-        { label: "Developers", role: "developers" },
-        { label: "Designers", role: "designers" },
-        { label: "Mentors", role: "mentors" }
-    ];
+export const StaffContainer = ({ staff }: { staff: StaffProfileWithRole }) => {
+  const categories = [
+    { label: "theFIRMA Teachers", role: "teachers" },
+    { label: "Project Managers", role: "projectManager" },
+    { label: "Developers", role: "developers" },
+    { label: "Designers", role: "designers" },
+    { label: "Mentors", role: "mentors" },
+  ]
 
-    return(
-        <Flex 
-        mt="20px"
-        mb="20px"
-        w={{ sm: "80%", md: "80%" }}
-        position="relative"
-        direction="column"
-        top = '-7em'
-        border= '1px'
-        borderColor={'#CCCCCC'}>
-            <Tabs position='relative' variant='unstyled'>
-                <TabList mt='10px' borderBottom='1px' borderColor='#CCCCCC'>
-                    {categories.map(({ label }) => ( 
-                        <Tab key={label} fontSize={{ sm: "9px", md: "16px" }} _selected={{ color: 'firma.main' }}>
-                            {label}
-                        </Tab>
-                    ))}
-                </TabList>
-                <TabIndicator mt='-1.5px' height='1px' bg='firma.main' borderRadius='1px' />
-                <TabPanels color='black'>
-                    {categories.map(({role}, index) => (
-                        <TabPanel 
-                            key={index} 
-                            paddingLeft='10px'
-                            paddingRight='10px'
-                            paddingTop='20px'
-                            >
-                            <Flex flexWrap='wrap' margin='0px' display='flex' justifyContent='center'>
-                                {staff[role as keyof StaffProfileWithRole].map((filteredStaff) => (
-                                    <StaffCard key={filteredStaff.id} staff={filteredStaff} />
-                                ))}
-                            </Flex>
-
-                        </TabPanel>
-                    ))}
-                </TabPanels>
-            </Tabs>
-        </Flex>
-        
-    )
-        
+  return (
+    <Flex
+      mt="20px"
+      mb="20px"
+      w={{ sm: "80%", md: "80%" }}
+      position="relative"
+      direction="column"
+      top="-7em"
+      border="1px"
+      borderColor={"#CCCCCC"}
+    >
+      <Tabs position="relative" variant="unstyled">
+        <TabList mt="10px" borderBottom="1px" borderColor="#CCCCCC">
+          {categories.map(({ label }) => (
+            <Tab
+              key={label}
+              fontSize={{ sm: "9px", md: "16px" }}
+              _selected={{ color: "firma.main" }}
+            >
+              {label}
+            </Tab>
+          ))}
+        </TabList>
+        <TabIndicator
+          mt="-1.5px"
+          height="1px"
+          bg="firma.main"
+          borderRadius="1px"
+        />
+        <TabPanels color="black">
+          {categories.map(({ role }, index) => (
+            <TabPanel
+              key={index}
+              paddingLeft="10px"
+              paddingRight="10px"
+              paddingTop="20px"
+            >
+              <Flex
+                flexWrap="wrap"
+                margin="0px"
+                display="flex"
+                justifyContent="center"
+              >
+                {staff[role as keyof StaffProfileWithRole].map(
+                  (filteredStaff) => (
+                    <StaffCard key={filteredStaff.id} staff={filteredStaff} />
+                  )
+                )}
+              </Flex>
+            </TabPanel>
+          ))}
+        </TabPanels>
+      </Tabs>
+    </Flex>
+  )
 }
-

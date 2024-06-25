@@ -29,9 +29,9 @@ export const SearchBar: React.FC<SearchBarProps> = ({
   }
   //Updating the result after each letter input
   const handleInputChange = (event: React.ChangeEvent<HTMLInputElement>) => {
-    const value = event.target.value;
-    setNameSearchValue(value);
-  };
+    const value = event.target.value
+    setNameSearchValue(value)
+  }
 
   // The clear all button - left side of 'Search' button
   const clearAllValues = () => {

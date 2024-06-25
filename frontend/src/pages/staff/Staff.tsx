@@ -1,8 +1,4 @@
-import { 
-  Heading, 
-  Flex, 
-  Text,
-  } from "@chakra-ui/react"
+import { Heading, Flex, Text } from "@chakra-ui/react"
 import PageContainer from "../../components/PageContainer"
 import { HeroImage } from "../../components/HeroImage"
 import projectsPageHero from "../../assets/projectsPageHero.png"
@@ -12,40 +8,45 @@ import { useEffect, useState } from "react"
 import { Route } from "../../routes/staff.lazy"
 import { StaffProfileWithRole } from "../../types/StaffProps"
 
-export default function Staff(){
+export default function Staff() {
   const staff = Route.useLoaderData<StaffProfileWithRole>()
-  const [sortingValues, setSortingValues] = useState<string[]>([]);
-  const [nameSearchValue, setNameSearchValue] = useState<string>("");
-  const [staffShowing, setStaffShowing] = useState<StaffProfileWithRole>(staff);
+  const [sortingValues, setSortingValues] = useState<string[]>([])
+  const [nameSearchValue, setNameSearchValue] = useState<string>("")
+  const [staffShowing, setStaffShowing] = useState<StaffProfileWithRole>(staff)
 
   //Using to search staff by name
   useEffect(() => {
     const filteredStaff: StaffProfileWithRole = {
       teachers: staff.teachers.filter(
-        (s) => s.firstName.toLowerCase().includes(nameSearchValue.toLowerCase()) ||
+        (s) =>
+          s.firstName.toLowerCase().includes(nameSearchValue.toLowerCase()) ||
           s.lastName.toLowerCase().includes(nameSearchValue.toLowerCase())
       ),
       projectManager: staff.projectManager.filter(
-        (s) => s.firstName.toLowerCase().includes(nameSearchValue.toLowerCase()) ||
+        (s) =>
+          s.firstName.toLowerCase().includes(nameSearchValue.toLowerCase()) ||
           s.lastName.toLowerCase().includes(nameSearchValue.toLowerCase())
       ),
       developers: staff.developers.filter(
-        (s) => s.firstName.toLowerCase().includes(nameSearchValue.toLowerCase()) ||
+        (s) =>
+          s.firstName.toLowerCase().includes(nameSearchValue.toLowerCase()) ||
           s.lastName.toLowerCase().includes(nameSearchValue.toLowerCase())
       ),
       designers: staff.designers.filter(
-        (s) => s.firstName.toLowerCase().includes(nameSearchValue.toLowerCase()) ||
+        (s) =>
+          s.firstName.toLowerCase().includes(nameSearchValue.toLowerCase()) ||
           s.lastName.toLowerCase().includes(nameSearchValue.toLowerCase())
       ),
       mentors: staff.mentors.filter(
-        (s) => s.firstName.toLowerCase().includes(nameSearchValue.toLowerCase()) ||
+        (s) =>
+          s.firstName.toLowerCase().includes(nameSearchValue.toLowerCase()) ||
           s.lastName.toLowerCase().includes(nameSearchValue.toLowerCase())
       ),
       qa: [],
-      some: []
-    };
-    setStaffShowing(filteredStaff);
-  }, [nameSearchValue, staff]);
+      some: [],
+    }
+    setStaffShowing(filteredStaff)
+  }, [nameSearchValue, staff])
 
   const getStaffCount = (staff: StaffProfileWithRole) => {
     return (
@@ -55,21 +56,21 @@ export default function Staff(){
       staff.designers.length +
       staff.mentors.length
       //TODO add qa and some
-    );
-  };
+    )
+  }
 
-  const staffCount = getStaffCount(staffShowing);
+  const staffCount = getStaffCount(staffShowing)
 
   return (
     <PageContainer>
       <HeroImage img={projectsPageHero}></HeroImage>
 
       <Flex
-      direction="column"
-      top="-150px"
-      position="relative"
-      w="80%"
-      maxW="80%"
+        direction="column"
+        top="-150px"
+        position="relative"
+        w="80%"
+        maxW="80%"
       >
         <Heading color="white" mt="20px" mb="20px">
           Staffs
@@ -89,8 +90,8 @@ export default function Staff(){
         top="-150px"
       >
         <SearchBar
-        setSortingValues={setSortingValues}
-        setNameSearchValue={setNameSearchValue}
+          setSortingValues={setSortingValues}
+          setNameSearchValue={setNameSearchValue}
         ></SearchBar>
       </Flex>
 
@@ -102,10 +103,8 @@ export default function Staff(){
         direction="column"
         top="-100px"
       >
-        <Heading>
-          Staff Members
-        </Heading>
-        <Text 
+        <Heading>Staff Members</Heading>
+        <Text
           color="firma.shade"
           fontSize="14px"
           lineHeight="24px"
@@ -118,15 +117,16 @@ export default function Staff(){
             <Text mt="10px" fontSize="16px" fontWeight="bold">
               {staffCount} staff found:
             </Text>
-            <Text 
+            <Text
               color="firma.shade"
               fontSize="14px"
               lineHeight="24px"
-              fontWeight="500">
-              {staffShowing.teachers.length} Teachers, 
-              {staffShowing.projectManager.length} Project Managers, 
-              {staffShowing.developers.length} Developers, 
-              {staffShowing.designers.length} Designers, 
+              fontWeight="500"
+            >
+              {staffShowing.teachers.length} Teachers,
+              {staffShowing.projectManager.length} Project Managers,
+              {staffShowing.developers.length} Developers,
+              {staffShowing.designers.length} Designers,
               {staffShowing.mentors.length} Mentors
             </Text>
           </>
@@ -136,4 +136,3 @@ export default function Staff(){
     </PageContainer>
   )
 }
-
