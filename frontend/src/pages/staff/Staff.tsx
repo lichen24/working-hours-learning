@@ -123,7 +123,11 @@ export default function Staff(){
               fontSize="14px"
               lineHeight="24px"
               fontWeight="500">
-              {staffShowing.teachers.length} Teachers, {staffShowing.projectManager.length} Project Managers, {staffShowing.developers.length} Developers, {staffShowing.designers.length} Designers, {staffShowing.mentors.length} Mentors
+              {staffShowing.teachers.length} Teachers, 
+              {staffShowing.projectManager.length} Project Managers, 
+              {staffShowing.developers.length} Developers, 
+              {staffShowing.designers.length} Designers, 
+              {staffShowing.mentors.length} Mentors
             </Text>
           </>
         )}
