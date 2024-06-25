@@ -6,7 +6,7 @@
 
 The seed fills the database with random hardcoded data. You can find the related files [here](../scripts/seeding/). This only exists purely for debugging. It should be removed before deployment.
 
-- The [data file](../scripts/seeding/data.ts) contains hardcoded data that is used to fill the database. 
+- The [data file](../scripts/seeding/data.ts) contains hardcoded data that is used to fill the database.
 - The [seed file](../scripts/seeding/seed.ts) does the work of sending the data to the database.
 
 Commands for seeding are `npm run seed:up` and `npm run seed:down`.
@@ -79,9 +79,9 @@ roleId: string, related to roleId
 */
 // Follows the same naming convention
 export const hardcodedProjectApplications: CreateProjectApplicationSeed[] = [
-    {
+  {
     // id is an empty string as it is being created in the seed file
-    id: "",                  
+    id: "",
     priority: 1,
     // Due to status being enum in the database, this is how we access it. Values are OPEN, ACCEPTED and REJECTED
     status: ApplicationStatus.OPEN,
@@ -98,7 +98,7 @@ export const hardcodedProjectApplications: CreateProjectApplicationSeed[] = [
 ]
 ```
 
-`projectId` and `roleId` are filled in a loop in the seed to get somewhat random data. In case you would want to  Now we have set the base data that will be used in the seed file.
+`projectId` and `roleId` are filled in a loop in the seed to get somewhat random data. In case you would want to Now we have set the base data that will be used in the seed file.
 
 ## Seed file
 
@@ -106,7 +106,7 @@ This file loops over the hardcoded data in the `data file`. In the case some
 
 ### Seed imports
 
-- `languageMap` imports a list of languages from the file named languages that contains pretty much every language in use. We only use two from there, English and Finnish. 
+- `languageMap` imports a list of languages from the file named languages that contains pretty much every language in use. We only use two from there, English and Finnish.
 
 - `client` is needed to access prisma for filling the tables with data.
 
@@ -122,7 +122,7 @@ The `main` function contains all the code that fills the database with data. Do 
 
 ```typescript
 async function main() {
-    // All code goes in here
+  // All code goes in here
 }
 
 main()
@@ -139,80 +139,81 @@ function randomItem<T>(items: T[]) {
 }
 ```
 
-Currently there are two ways the data is being created inside the main function, both involve `for loops`. One is used when the hardcoded data is pretty much fully set in the `data file`. The other when you want the data to be more randomized.
+Currently there are two ways the data is being created inside the main function, both involve `for loops`. `for (const variable)` is used when almost all the data is set in the `data file`. `for (let i = 0; i < 12; i++)` is used for less random data and create more than is set in the `data file`.
 
-For more randomized data you can use something like this:
-
-```typescript
-  // Enum imported from the database and taken into use here
-  const statusTypes = [
-    ApplicationStatus.OPEN,
-    ApplicationStatus.ACCEPTED,
-    ApplicationStatus.REJECTED,
-  ]
-  // This will create 12 different applications on projects.
-  for (let i = 0; i < 12; i++) {
-    // Indexing is used here to keep the applications unique
-    const user = fakeUsers[i]
-    const project = hardcodedProjects[i % 3]
-    const role = hardcodedRoles[i % 4]
-    const application = hardcodedProjectApplications[i % 3]
-    // Creates an ID for applications based on the index number
-    const applicationId = "Application" + i
-    // Selects a random status type from ApplicationStatus
-    const status = randomItem(statusTypes)
-
-    try {
-      // This is important! It finds the related table from prisma and creates the table & data with specified values.
-      await client.applicationsOnProject.create({
-        data: {
-          // Unpacks the hardcodedProjectApplications data
-          ...application,
-          // Rewrites the existing data with new data
-          id: applicationId,
-          status: status,
-          applicantId: user.id,
-          projectId: project.id,
-          roleId: role.id,
-        },
-      })
-      // These logs are important to know if creation was successful or not.
-      console.log(`Created application on "${project.id}"`)
-    } catch (err) {
-      console.log(err)
-      console.log(`Failed to create application on "${project.id}"`)
-    }
-  }
-```
-
-When most of the data is set in the `data file`, this is more suitable.
+## For (const) example
 
 ```typescript
-  // Uses function in data file to create 40 random students.
-  const fakeUsers = generateFakeStudents(40)
-  // Loops through sample users and freshly created fake users and assigns them into user constant.
-  for (const user of [...hardcodedSampleUsers, ...fakeUsers]) {
-    // These two pick a random item from the specified hardcoded data
-    const randomStudyTrack = randomItem(hardcodedStudyTracks)
-    const randomCompetenceTrack = randomItem(hardcodedCompetenceTracks)
+// Uses function in data file to create 40 random students. This number can be changed for less or more users.
+const fakeUsers = generateFakeStudents(40)
+// Loops through sample users and freshly created fake users and assigns them into user constant.
+// The amount of users created is tied to the amount of `fakeUsers` created.
+for (const user of [...hardcodedSampleUsers, ...fakeUsers]) {
+  // These two pick a random item from the specified hardcoded data
+  const randomStudyTrack = randomItem(hardcodedStudyTracks)
+  const randomCompetenceTrack = randomItem(hardcodedCompetenceTracks)
 
-    try {
-      await client.user.create({
-        data: {
-          ...user,
-          studentProfile: {
-            create: {
-              competenceTrackId: randomCompetenceTrack.id,
-              studyTrackId: randomStudyTrack.id,
-              // You can also assign hard data here
-              enrollmentYear: 2023,
-            },
+  try {
+    await client.user.create({
+      data: {
+        ...user,
+        studentProfile: {
+          create: {
+            competenceTrackId: randomCompetenceTrack.id,
+            studyTrackId: randomStudyTrack.id,
+            // You can also assign hard data here
+            enrollmentYear: 2023,
           },
         },
-      })
-      console.log(`Created user with email "${user.email}"`)
-    } catch (err) {
-      console.error(`Failed to create user with email "${user.email}"`)
-    }
+      },
+    })
+    console.log(`Created user with email "${user.email}"`)
+  } catch (err) {
+    console.error(`Failed to create user with email "${user.email}"`)
   }
+}
+```
+
+## For (let i = 0; i < 12; i++) example
+
+```typescript
+// Enum imported from the database and taken into use here
+const statusTypes = [
+  ApplicationStatus.OPEN,
+  ApplicationStatus.ACCEPTED,
+  ApplicationStatus.REJECTED,
+]
+// This will create 12 different applications on projects. This number can be changed to create less or more.
+for (let i = 0; i < 12; i++) {
+  // Indexing is used here to keep the applications unique
+  const randomUser = user[i]
+  const project = hardcodedProjects[i % 3]
+  const role = hardcodedRoles[i % 4]
+  const application = hardcodedProjectApplications[i % 3]
+  // Creates an ID for applications based on the index number
+  const applicationId = "Application" + i
+  // Selects a random status type from ApplicationStatus
+  const status = randomItem(statusTypes)
+
+  try {
+    // This is important! It finds the related table from prisma and creates the table & data with specified values.
+    await client.applicationsOnProject.create({
+      data: {
+        // Unpacks the hardcodedProjectApplications data
+        ...application,
+        // Rewrites the existing data with new data
+        id: applicationId,
+        status: status,
+        applicantId: randomUser.id,
+        projectId: project.id,
+        roleId: role.id,
+      },
+    })
+    // These logs are important to know if creation was successful or not.
+    console.log(`Created application on "${project.id}"`)
+  } catch (err) {
+    console.log(err)
+    console.log(`Failed to create application on "${project.id}"`)
+  }
+}
 ```

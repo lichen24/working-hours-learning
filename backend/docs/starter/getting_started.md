@@ -4,7 +4,7 @@ The general API doc can be found [here](../../docs/modules/creating_modules.md).
 
 A list of current implemented modules:
 
-- [Application](../../docs/modules/application_module.md)  
+- [Application](../../docs/modules/application_module.md)
 - [Course](../../docs/modules/course_module.md)
 - [Peer assessment](../../docs/modules/peer_assessment_module.md)
 - [Playbook](../../docs/modules/playbook_module.md)
@@ -41,6 +41,19 @@ Style guide docs can be found [here](style_guide.md)
 
 ⚠️ **Note**: This project requires Node.js 20.9.0 to run
 
+Before you start, install an SQL database on your computer. The recommended database to use is `MariaDB`, but in the end it's up to your own preference, as long as the database is SQL.
+
+Here are some possible SQL databases you can use:
+
+- [MariaDB](https://mariadb.org/download/)
+- [MySQL](https://dev.mysql.com/downloads/installer/)
+
+Not recommended, but visually clearer
+
+- [XAMPP](https://www.apachefriends.org/index.html)
+
+⚠️ **Note**: While installing `XAMPP` uncheck everything else except `XAMPP` and `phpMyAdmin`. Those extras are mostly useless for this project.
+
 Name your branch `firstname-dev`. This is not conventional, but it is a school project and this way it is known who is making changes.
 
 ```bash
@@ -49,6 +62,8 @@ $ cd pg2.0-backend # Go into the backend directory
 ```
 
 If you're using Windows, run the `./setup.sh {YOUR DATABASE URL HERE}` file using git bash inside the backend directory. If you're using linux you can just run the file as is.
+
+When the console asks you about a `JWT` passkey, leave it empty or there might be problems.
 
 #### ./setup.sh HAS TO BE RUN IN GIT BASH!
 
