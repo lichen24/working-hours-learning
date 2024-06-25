@@ -29,7 +29,10 @@ const createNewProjectWork = async (req: Request, res: Response) => {
   const startTime = new Date(body.startTime)
   const endTime = new Date(body.endTime)
 
-  const workDuration = await projectWorkUtils.workDurationCalc(startTime, endTime)
+  const workDuration = await projectWorkUtils.workDurationCalc(
+    startTime,
+    endTime
+  )
 
   const userId = req.user!.userId
 
@@ -57,7 +60,10 @@ const updateProjectWork = async (req: Request, res: Response) => {
   const startTime = new Date(body.startTime)
   const endTime = new Date(body.endTime)
 
-  const workDuration = await projectWorkUtils.workDurationCalc(startTime, endTime)
+  const workDuration = await projectWorkUtils.workDurationCalc(
+    startTime,
+    endTime
+  )
 
   const data = { ...body, workDuration: workDuration }
   await projectWorkService.update(data, { id })
@@ -101,10 +107,10 @@ const approveProjectWork = async (req: Request, res: Response) => {
 }
 
 /**
- * Function to get project work by ID
+ * Function to get work hours by project work's ID
  * Takes ID from URL as parameters
  *
- * Responds with OK(200) and worked hours in hours and minutes as an object in JSON
+ * Responds with OK(200) and an object of work time in hours and minutes
  */
 const getProjectWork = async (req: Request, res: Response) => {
   const { id } = req.params as z.infer<
@@ -112,49 +118,46 @@ const getProjectWork = async (req: Request, res: Response) => {
   >["params"]
 
   const projectWorkEntry = await projectWorkService.get({ id })
-  const workInHours = projectWorkUtils.workDurationInHours(projectWorkEntry.workDuration)
+  const workInHours = projectWorkUtils.workDurationInHours(
+    projectWorkEntry.workDuration
+  )
 
   res.status(StatusCodes.OK).json(workInHours)
 }
 
 /**
- * Function to get all hours per course by course's ID for currently logged in user
+ * Function to get all work hours per course by course's ID for currently logged in user
  * Takes course's ID from URL parameters
+ * 
+ * Responds with OK(200) and an object of work time in hours and minutes
  */
 const getProjectWorkInCourse = async (req: Request, res: Response) => {
   const userId = req.user!.userId
-  const { courseId } = req.params as z.infer<
-    typeof projectWorkValidator.getWorkHoursInCourse
+  const { courseId, workType } = req.params as z.infer<
+    typeof projectWorkValidator.getProjectWorkByCourseId
   >["params"]
 
-  const data = { userId, courseId }
+  const data = { userId, courseId, workType }
   const projectWorkEntries = await projectWorkService.getCourseAllHours(data)
 
   const workTime = projectWorkUtils.combinedWorkHoursCalc(projectWorkEntries)
 
   res.status(StatusCodes.OK).json(workTime)
 }
-
 /*
 //Get all work done for course REMOTE
-const ProjectHoursFullCourseRemote = async (req: Request, res: Response) => {
+const getProjectWorkInCourseRemote = async (req: Request, res: Response) => {
   const userId = req.user!.userId
-  const body = req.body as z.infer<
-    typeof projectWorkValidator.getFullCourse
-  >["body"]
-  var total = 0
-  const getWeeks = await projectWorkService.getRemoteHoursCourse(userId, body)
-  var map = getWeeks.map((element) => {
-    var hours = calculateDuration(element.startTime, element.endTime)
-    //total += hours
-    return hours
-  })
-  console.log(map, total.toFixed(3))
-  res.json({
-    getWeeks,
-    "Remote-hours: ": map,
-    "Total-remote: ": total.toFixed(3),
-  })
+  const {courseId, workType} = req.params as z.infer<
+    typeof projectWorkValidator.getProjectWorkByCourseId
+  >["params"]
+
+  const data = { courseId, workType, userId}
+  const projectWorkEntries = await projectWorkService.getRemoteHoursCourse(data)
+
+  const workTime = projectWorkUtils.combinedWorkHoursCalc(projectWorkEntries)
+
+  res.status(StatusCodes.OK).json(workTime)
 }
 
 //Get all work done for course ONSITE
@@ -178,36 +181,33 @@ const ProjectHoursFullCourseSite = async (req: Request, res: Response) => {
   })
 }
 */
-//Get all work done in week
-const getWeeksProjectWork = async (req: Request, res: Response) => {
+
+/**
+ * Function to get all work hours in a single week by week's ID for currently logged in user
+ * Takes weekId from URL parameters
+ * 
+ * Responds with OK(200) and an object which includes work time in hours and minutes
+ */
+const getProjectWorkInWeek = async (req: Request, res: Response) => {
   const userId = req.user!.userId
-  const body = req.body as z.infer<
-    typeof projectWorkValidator.projectWorkWeekGet
-  >["body"]
-  var h = 0
-  var m = 0
-  var s = 0
-  var time = { h, m, s }
-  const getWeeks = await projectWorkService.getUsersWeek(userId, body)
-  var map = getWeeks.map((element) => {
-    var hours = calculateDuration(element.startTime, element.endTime)
-    time.h += hours.h
-    time.m += hours.m
-    time.s += hours.s
-    return hours.h + ":" + hours.m + ":" + hours.s
-  })
-  console.log(map, time)
-  res.json({
-    getWeeks,
-    "Hours: ": map,
-    "Total-hours: ": time.h + ":" + time.m + ":" + time.s,
-  })
+  const { weekId } = req.params as z.infer<
+    typeof projectWorkValidator.getProjectWorkByWeekId
+  >["params"]
+
+  const data = { weekId, userId }
+  const projectWorkEntries =
+    await projectWorkService.getProjectWorkByWeekId(data)
+
+  const workTime = projectWorkUtils.combinedWorkHoursCalc(projectWorkEntries)
+
+  res.status(StatusCodes.OK).json(workTime)
 }
 
+/*
 const getWeeksProjectWorkOnsite = async (req: Request, res: Response) => {
   const userId = req.user!.userId
   const body = req.body as z.infer<
-    typeof projectWorkValidator.projectWorkWeekGet
+    typeof projectWorkValidator.getProjectWorkByWeekId
   >["body"]
   await projectWorkService.getWeek({ weekId: body.weekId })
   var h = 0
@@ -232,7 +232,7 @@ const getWeeksProjectWorkOnsite = async (req: Request, res: Response) => {
 const getWeeksProjectWorkRemote = async (req: Request, res: Response) => {
   const userId = req.user!.userId
   const body = req.body as z.infer<
-    typeof projectWorkValidator.projectWorkWeekGet
+    typeof projectWorkValidator.getProjectWorkByWeekId
   >["body"]
   await projectWorkService.getWeek({ weekId: body.weekId })
   var h = 0
@@ -254,32 +254,28 @@ const getWeeksProjectWorkRemote = async (req: Request, res: Response) => {
     "Total-hours: ": time.h + ":" + time.m + ":" + time.s,
   })
 }
-//Get all work done for project
-const ProjectHoursFromFullProject = async (req: Request, res: Response) => {
-  const userId = req.user!.userId
-  const body = req.body as z.infer<
-    typeof projectWorkValidator.getFullProject
-  >["body"]
-  var h = 0
-  var m = 0
-  var s = 0
-  var time = { h, m, s }
-  const getWeeks = await projectWorkService.getProjectAllHours(userId, body)
-  var map = getWeeks.map((element) => {
-    var hours = calculateDuration(element.startTime, element.endTime)
-    time.h += hours.h
-    time.m += hours.m
-    time.s += hours.s
-    return hours.h + ":" + hours.m + ":" + hours.s
-  })
-  console.log(map, time)
-  res.json({
-    getWeeks,
-    "Hours: ": map,
-    "Total-hours: ": time.h + ":" + time.m + ":" + time.s,
-  })
-}
+*/
 
+/**
+ * Function to get work hours by project's ID
+ * Takes project's ID from URL parameters
+ * 
+ * Responds with OK(200) and an object which includes work time in hours and minutes
+ */
+const getProjectWorkInProject = async (req: Request, res: Response) => {
+  const userId = req.user!.userId
+  const { projectId } = req.params as z.infer<
+    typeof projectWorkValidator.getProjectWorkByProjectId
+  >["params"]
+
+  const data = { projectId, userId}
+  const projectWorkEntries = await projectWorkService.getProjectWorkByProjectId(data)
+  
+  const workTime = projectWorkUtils.combinedWorkHoursCalc(projectWorkEntries)
+
+  res.status(StatusCodes.OK).json(workTime)
+}
+/*
 //Get all work done for course REMOTE
 const ProjectHoursFullProjectRemote = async (req: Request, res: Response) => {
   const userId = req.user!.userId
@@ -331,45 +327,21 @@ const ProjectHoursFullProjectSite = async (req: Request, res: Response) => {
     "Total-hours: ": time.h + ":" + time.m + ":" + time.s,
   })
 }
-
+*/
 export const projectWorkController = {
   createNewProjectWork,
   updateProjectWork,
+  deleteProjectWork,
   approveProjectWork,
   getProjectWork,
-  getWeeksProjectWork,
+  getProjectWorkInWeek,
   getProjectWorkInCourse,
-  deleteProjectWork,
+  //getProjectWorkInCourseRemote,
   //ProjectHoursFullCourseRemote,
   //ProjectHoursFullCourseSite,
-  ProjectHoursFullProjectRemote,
-  ProjectHoursFullProjectSite,
-  getWeeksProjectWorkOnsite,
-  getWeeksProjectWorkRemote,
-  ProjectHoursFromFullProject,
-}
-
-//figure out way to do this smarter it just seems too large and has too many conversions that aren't even used
-function calculateDuration(startTime: Date, endTime: Date) {
-  // Convert ISO datetime strings to Date objects
-  let startDate = new Date(startTime)
-  let endDate = new Date(endTime)
-  let durationMillis = endDate.getTime() - startDate.getTime()
-
-  var hours = durationMillis / (1000 * 60 * 60)
-  var absoluteHours = Math.floor(hours)
-  var h = absoluteHours > 9 ? absoluteHours : 0 + absoluteHours
-
-  //Get remainder from hours and convert to minutes
-  var minutes = (hours - absoluteHours) * 60
-  var absoluteMinutes = Math.floor(minutes)
-  var m = absoluteMinutes > 9 ? absoluteMinutes : 0 + absoluteMinutes
-
-  //Get remainder from minutes and convert to seconds
-  var seconds = (minutes - absoluteMinutes) * 60
-  var absoluteSeconds = Math.floor(seconds)
-  var s = absoluteSeconds > 9 ? absoluteSeconds : 0 + absoluteSeconds
-  var values = { h, m, s }
-  return values
-  //return h + ":" + m + ":" + s
+  //ProjectHoursFullProjectRemote,
+  //ProjectHoursFullProjectSite,
+  //getWeeksProjectWorkOnsite,
+  //getWeeksProjectWorkRemote,
+  getProjectWorkInProject,
 }

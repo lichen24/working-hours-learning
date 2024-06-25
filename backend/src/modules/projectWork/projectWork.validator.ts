@@ -16,7 +16,7 @@ const createProjectWork = z.object({
     weekId: z.string(),
     courseId: z.string(),
     projectId: z.string(),
-    remoteWork: z.boolean(),
+    workType: z.enum(["remote", "onsite"]),
     workDescription: z.string(),
     startTime: z.string().datetime(),
     endTime: z.string().datetime(),
@@ -33,7 +33,7 @@ const updateProjectWork = z.object({
     endTime: z.string().datetime(),
     roleId: z.string().optional(),
     workDescription: z.string().optional(),
-    remoteWork: z.boolean().optional(),
+    workType: z.enum(["remote", "onsite"]).optional(),
   }),
   params: z.object({
     id: z.string(),
@@ -43,36 +43,46 @@ const updateProjectWork = z.object({
 const updateProjectWorkAdmin = z.object({
   body: z.object({
     adminsComment: z.string().optional(),
-    accepted: z.boolean()
+    accepted: z.boolean(),
   }),
   params: z.object({
-    id: z.string()
-  })
+    id: z.string(),
+  }),
 })
 
 /**
- * Validator for getting project work entry by ID
+ * Validator for getting project work by ID
  */
 const getProjectWorkById = z.object({
   params: z.object({
-    id: z.string()
-  })
+    id: z.string(),
+  }),
 })
 
-const projectWorkWeekGet = z.object({
-  body: z.object({
+/**
+ * Validator for getting project work by week's ID
+ */
+const getProjectWorkByWeekId = z.object({
+  params: z.object({
     weekId: z.string(),
   }),
 })
 
-const getWorkHoursInCourse = z.object({
+/**
+ * Validator for getting project work by course's ID
+ */
+const getProjectWorkByCourseId = z.object({
   params: z.object({
     courseId: z.string(),
+    workType: z.enum(["remote", "onsite"]).optional(),
   }),
 })
 
-const getFullProject = z.object({
-  body: z.object({
+/**
+ * Validator for getting project work entry by project's ID
+ */
+const getProjectWorkByProjectId = z.object({
+  params: z.object({
     projectId: z.string(),
   }),
 })
@@ -82,7 +92,7 @@ export const projectWorkValidator = {
   updateProjectWork,
   updateProjectWorkAdmin,
   getProjectWorkById,
-  projectWorkWeekGet,
-  getWorkHoursInCourse,
-  getFullProject,
+  getProjectWorkByWeekId,
+  getProjectWorkByCourseId,
+  getProjectWorkByProjectId,
 }

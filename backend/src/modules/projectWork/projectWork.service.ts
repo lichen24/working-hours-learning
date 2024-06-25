@@ -149,18 +149,17 @@ const getall = async (weekId: string) => {
 
 /**
  * ! Point is to get all work hours in a course by user's ID and course's ID
- * TODO: Refactor
- * TODO: Comments
- * TODO: Better naming
- * TODO: Use Prisma types instead of zod
- * TODO: Fix error handling
+ * Function to get all project work entries by course's ID and user's ID
+ *
+ * @param input - Includes user's ID and course's ID
+ * @returns - An array of project work entry objects
  */
 const getCourseAllHours = async (input: Prisma.ProjectWorkWhereInput) => {
   const projectWorkEntries = await client.projectWork.findMany({
     where: input,
   })
 
-  if (projectWorkEntries.length === 0) {
+  if (!projectWorkEntries.length) {
     throw new RequestError(
       StatusCodes.NOT_FOUND,
       "No project work entries found for this student on this course"
@@ -170,20 +169,24 @@ const getCourseAllHours = async (input: Prisma.ProjectWorkWhereInput) => {
   return projectWorkEntries
 }
 
-//Gets users week
-const getUsersWeek = async (
-  userId: string,
-  input: z.infer<typeof projectWorkValidator.projectWorkWeekGet>["body"]
-) => {
-  const week = await client.projectWork.findMany({
-    where: { weekId: input.weekId, userId: userId },
+/**
+ * Function to get project work by week's ID for currently logged in user
+ *
+ * @param input - Includes user's ID and week's ID
+ * @returns - An array of project work entry objects
+ */
+const getProjectWorkByWeekId = async (input: Prisma.ProjectWorkWhereInput) => {
+  const projectWorkEntries = await client.projectWork.findMany({
+    where: input,
   })
-  if (!week) {
-    throw new RequestError(StatusCodes.NOT_FOUND, "Non-existent user or week")
-  } else {
-    return week
+
+  if (!projectWorkEntries.length) {
+    throw new RequestError(StatusCodes.NOT_FOUND, "Work entries not found!")
   }
+
+  return projectWorkEntries
 }
+
 //Gets users course
 const getCourse = async (unique: Prisma.CourseWhereUniqueInput) => {
   const course = await client.course.findUnique({
@@ -215,24 +218,27 @@ const getWeek = async (unique: Prisma.ProjectWeekWhereUniqueInput) => {
   return project
 }
 
-const getProjectAllHours = async (
-  userId: string,
-  data: z.infer<typeof projectWorkValidator.getFullProject>["body"]
+/**
+ * Function to get project work by project's ID for currently logged in user
+ * 
+ * @param input - Includes user's ID and project's ID
+ * @returns - An array of project work entry objects
+ */
+const getProjectWorkByProjectId = async (
+  input: Prisma.ProjectWorkWhereInput
 ) => {
-  const projectHours = await client.projectWork.findMany({
-    where: {
-      userId: userId,
-      courseId: data.projectId,
-    },
+  const projectWorkEntries = await client.projectWork.findMany({
+    where: input,
   })
-  if (!projectHours) {
+
+  if (!projectWorkEntries.length) {
     throw new RequestError(
       StatusCodes.NOT_FOUND,
-      "No work done under user or wrong project"
+      "No project work entries found!"
     )
-  } else {
-    return projectHours
   }
+
+  return projectWorkEntries
 }
 
 const getRole = async (unique: Prisma.RoleWhereUniqueInput) => {
@@ -257,19 +263,18 @@ const getInternship = async (unique: Prisma.CourseWhereUniqueInput) => {
   }
 }
 /*
-const getRemoteHoursCourse = async (
-  userId: string,
-  data: z.infer<typeof projectWorkValidator.getFullCourse>["body"]
-) => {
-  const Hours = await client.projectWork.findMany({
-    where: {
-      userId: userId,
-      courseId: data.courseId,
-      remoteWork: true,
-    },
+const getRemoteHoursCourse = async (input: Prisma.ProjectWorkWhereInput) => {
+  const projectWorkEntries = await client.projectWork.findMany({
+    where: input
   })
-  return Hours
+  
+  if (!projectWorkEntries.length) {
+    throw new RequestError(StatusCodes.NOT_FOUND, "Project work entries were not found!")
+  }
+
+  return projectWorkEntries
 }
+
 
 const getOnsiteHoursCourse = async (
   userId: string,
@@ -284,7 +289,7 @@ const getOnsiteHoursCourse = async (
   })
   return Hours
 }
-*/
+
 const getRemoteHoursProject = async (
   userId: string,
   data: z.infer<typeof projectWorkValidator.getFullProject>["body"]
@@ -315,7 +320,7 @@ const getOnsiteHoursProject = async (
 
 const getRemoteHoursWeek = async (
   userId: string,
-  data: z.infer<typeof projectWorkValidator.projectWorkWeekGet>["body"]
+  data: z.infer<typeof projectWorkValidator.getProjectWorkByWeekId>["body"]
 ) => {
   const Hours = await client.projectWork.findMany({
     where: {
@@ -326,9 +331,10 @@ const getRemoteHoursWeek = async (
   })
   return Hours
 }
+
 const getOnsiteHoursWeek = async (
   userId: string,
-  data: z.infer<typeof projectWorkValidator.projectWorkWeekGet>["body"]
+  data: z.infer<typeof projectWorkValidator.getProjectWorkByWeekId>["body"]
 ) => {
   const Hours = await client.projectWork.findMany({
     where: {
@@ -339,26 +345,27 @@ const getOnsiteHoursWeek = async (
   })
   return Hours
 }
+*/
 const projectWorkService = {
   create,
   get,
   update,
   getall,
   updateProjectWorkAdmin,
-  getUsersWeek,
+  getProjectWorkByWeekId,
   getProject,
   getCourse,
   getWeek,
   getCourseAllHours,
   deleteProjectWorkEntry,
-  getProjectAllHours,
+  getProjectWorkByProjectId,
   getRole,
   getInternship,
   //getRemoteHoursCourse,
-  getOnsiteHoursProject,
-  getOnsiteHoursWeek,
-  getRemoteHoursProject,
-  getRemoteHoursWeek,
+  //getOnsiteHoursProject,
+  //getOnsiteHoursWeek,
+  //getRemoteHoursProject,
+  //getRemoteHoursWeek,
   //getOnsiteHoursCourse,
 }
 
