@@ -21,52 +21,46 @@ To get started with the project, follow these steps:
 
 3. Set up your coding environment by cloning the repository and installing dependencies:
 
-```bash
-git clone git@git.dc.turkuamk.fi:cataclysm/pg2.0-frontend.git
+   ```bash
+   git clone git@git.dc.turkuamk.fi:cataclysm/pg2.0-frontend.git
+   ```
 
-# If that doesn't work, try this:
-git clone https://git.dc.turkuamk.fi/cataclysm/pg2.0-frontend.git
+   **If that doesn't work, try this:**
 
-cd pg2.0-frontend
+   ```bash
+   git clone https://git.dc.turkuamk.fi/cataclysm/pg2.0-frontend.git pg2.0-frontend
+   ```
 
-    # Create a .env file with data from example.env
-    cp example.env .env
+4. Change the current working directory to the frontend directory:
 
-### 4. Running the React app on your machine:
+   ```bash
+   cd pg2.0-frontend
+   ```
 
-4. Run the React app on your machine:
+5. Create a .env file with data from example.env
 
-```bash
-npm run dev
-```
+   ```bash
+   cp example.env .env
+   ```
 
-### Running ESLint
+6. Running the React app on your machine:
 
-To run ESLint, you have two options:
+   ```bash
+   npm run dev
+   ```
 
-> Highly recommended:
->
-> 1. Install the ESLint extension on VS Code and follow the recommended settings.
+### Running ESLint (Required)
 
-2.  Run the following command:
+To run ESLint
 
-```bash
-npm run lint
-```
+> Install the ESLint extension on VS Code and follow the recommended settings.
 
-### Running Prettier
+### Running Prettier (Required)
 
-To run Prettier, you have two options:
+To run Prettier
 
-> Highly recommended:
->
-> 1. Install the Prettier extension on VS Code and configure it to format the code on save. [Here is a guide on how to do it](https://www.freecodecamp.org/news/how-to-use-prettier-in-visual-studio-code/).
-
-2.  Run the following command:
-
-```bash
-npm run prettier
-```
+> Install the Prettier extension on VS Code and configure it to format the code on save.  
+> [Here is a guide on how to do it](https://www.freecodecamp.org/news/how-to-use-prettier-in-visual-studio-code/).
 
 ## Our Coding Rules
 
