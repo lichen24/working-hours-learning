@@ -6,7 +6,7 @@ import { RequestError } from "../../utils/errors"
 import { StatusCodes } from "http-status-codes"
 
 /**
- * TODO: Refactor everything
+ * TODO: Refactor all functions
  * TODO: Commenting
  * TODO: Fix error handling
  * TODO: use ID as params in routes instead of body

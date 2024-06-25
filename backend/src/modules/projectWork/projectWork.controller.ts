@@ -3,7 +3,7 @@ import { z } from "zod"
 import projectWorkService from "./projectWork.service"
 import { projectWorkValidator } from "./projectWork.validator"
 import { StatusCodes } from "http-status-codes"
-import { courseService } from "../course/course.service"
+import { projectWorkUtils } from "./projectWorkUtils"
 
 /**
  * TODO: Comments
@@ -29,7 +29,7 @@ const createNewProjectWork = async (req: Request, res: Response) => {
   const startTime = new Date(body.startTime)
   const endTime = new Date(body.endTime)
 
-  const workDuration = await workDurationCalc(startTime, endTime)
+  const workDuration = await projectWorkUtils.workDurationCalc(startTime, endTime)
 
   const userId = req.user!.userId
 
@@ -57,24 +57,12 @@ const updateProjectWork = async (req: Request, res: Response) => {
   const startTime = new Date(body.startTime)
   const endTime = new Date(body.endTime)
 
-  const workDuration = await workDurationCalc(startTime, endTime)
+  const workDuration = await projectWorkUtils.workDurationCalc(startTime, endTime)
 
   const data = { ...body, workDuration: workDuration }
   await projectWorkService.update(data, { id })
 
   res.sendStatus(StatusCodes.OK)
-}
-
-/**
- * Function to calculate work duration in minutes
- *
- * @param startTime - Starting time in Date form example: 2024-06-24T20:00:00.000Z
- * @param endTime - Ending time in Date form example: 2024-06-24T22:00:00.000Z
- * @returns - Duration of work between start and end time in minutes
- */
-const workDurationCalc = async (startTime: Date, endTime: Date) => {
-  // getTime() function returns milliseconds so 1000 * 60 means converting to seconds and then minutes
-  return (endTime.getTime() - startTime.getTime()) / (1000 * 60)
 }
 
 /**
@@ -124,31 +112,14 @@ const getProjectWork = async (req: Request, res: Response) => {
   >["params"]
 
   const projectWorkEntry = await projectWorkService.get({ id })
-  const workInHours = workDurationInHours(projectWorkEntry.workDuration)
+  const workInHours = projectWorkUtils.workDurationInHours(projectWorkEntry.workDuration)
 
   res.status(StatusCodes.OK).json(workInHours)
 }
 
 /**
- * Function to calculate hours and minutes from work duration (which is only in minutes)
- *
- * @param workDuration - Duration of work in a single project work entry as minutes
- * @returns - An object which has done work in hours and minutes
- */
-const workDurationInHours = (workDuration: number) => {
-  const workHours = Math.floor(workDuration / 60)
-  const workMinutes = workDuration % 60
-
-  return { workHours, workMinutes }
-}
-
-/**
- * ! Point is to get all hours for a course by course's ID currently implemented for logged in user
- * TODO: Comments
- * TODO: Use course's ID in params instead of body
- * TODO: Refactor calculations using the work duration from db
- * TODO: Make response simpler
- * TODO: Simply refactor
+ * Function to get all hours per course by course's ID for currently logged in user
+ * Takes course's ID from URL parameters
  */
 const getProjectWorkInCourse = async (req: Request, res: Response) => {
   const userId = req.user!.userId
@@ -159,27 +130,11 @@ const getProjectWorkInCourse = async (req: Request, res: Response) => {
   const data = { userId, courseId }
   const projectWorkEntries = await projectWorkService.getCourseAllHours(data)
 
-  const workTime = combinedWorkHoursCalc(projectWorkEntries)
+  const workTime = projectWorkUtils.combinedWorkHoursCalc(projectWorkEntries)
 
   res.status(StatusCodes.OK).json(workTime)
 }
 
-const combinedWorkHoursCalc = (entries: Array<{ workDuration: number }>) => {
-  let totalHours = 0
-  let totalMinutes = 0
-
-  entries.map((entry) => {
-    const { workDuration } = entry
-    const { workHours, workMinutes } = workDurationInHours(workDuration)
-    totalHours += workHours
-    totalMinutes += workMinutes
-  })
-
-  totalHours += Math.floor(totalMinutes / 60)
-  totalMinutes = totalMinutes % 60
-
-  return { totalHours, totalMinutes }
-}
 /*
 //Get all work done for course REMOTE
 const ProjectHoursFullCourseRemote = async (req: Request, res: Response) => {
