@@ -1,6 +1,4 @@
 import client from "../../db/prisma"
-import { projectWorkValidator } from "./projectWork.validator"
-import { z } from "zod"
 import { Prisma } from "@prisma/client"
 import { RequestError } from "../../utils/errors"
 import { StatusCodes } from "http-status-codes"
@@ -148,13 +146,12 @@ const getall = async (weekId: string) => {
 }
 
 /**
- * ! Point is to get all work hours in a course by user's ID and course's ID
  * Function to get all project work entries by course's ID and user's ID
  *
  * @param input - Includes user's ID and course's ID
  * @returns - An array of project work entry objects
  */
-const getCourseAllHours = async (input: Prisma.ProjectWorkWhereInput) => {
+const getProjectWorkByCourseId = async (input: Prisma.ProjectWorkWhereInput) => {
   const projectWorkEntries = await client.projectWork.findMany({
     where: input,
   })
@@ -182,6 +179,29 @@ const getProjectWorkByWeekId = async (input: Prisma.ProjectWorkWhereInput) => {
 
   if (!projectWorkEntries.length) {
     throw new RequestError(StatusCodes.NOT_FOUND, "Work entries not found!")
+  }
+
+  return projectWorkEntries
+}
+
+/**
+ * Function to get project work by project's ID for currently logged in user
+ * 
+ * @param input - Includes user's ID and project's ID
+ * @returns - An array of project work entry objects
+ */
+const getProjectWorkByProjectId = async (
+  input: Prisma.ProjectWorkWhereInput
+) => {
+  const projectWorkEntries = await client.projectWork.findMany({
+    where: input,
+  })
+
+  if (!projectWorkEntries.length) {
+    throw new RequestError(
+      StatusCodes.NOT_FOUND,
+      "No project work entries found!"
+    )
   }
 
   return projectWorkEntries
@@ -218,29 +238,6 @@ const getWeek = async (unique: Prisma.ProjectWeekWhereUniqueInput) => {
   return project
 }
 
-/**
- * Function to get project work by project's ID for currently logged in user
- * 
- * @param input - Includes user's ID and project's ID
- * @returns - An array of project work entry objects
- */
-const getProjectWorkByProjectId = async (
-  input: Prisma.ProjectWorkWhereInput
-) => {
-  const projectWorkEntries = await client.projectWork.findMany({
-    where: input,
-  })
-
-  if (!projectWorkEntries.length) {
-    throw new RequestError(
-      StatusCodes.NOT_FOUND,
-      "No project work entries found!"
-    )
-  }
-
-  return projectWorkEntries
-}
-
 const getRole = async (unique: Prisma.RoleWhereUniqueInput) => {
   const Role = await client.role.findUnique({
     where: unique,
@@ -273,7 +270,7 @@ const projectWorkService = {
   getProject,
   getCourse,
   getWeek,
-  getCourseAllHours,
+  getProjectWorkByCourseId,
   deleteProjectWorkEntry,
   getProjectWorkByProjectId,
   getRole,
