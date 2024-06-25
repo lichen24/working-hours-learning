@@ -515,7 +515,7 @@ export const hardcodedPlayBookEntries = [
     internshipLength: 7,
     courseId: hardcodedCourse[0].id,
     studentId: uuid(),
-    createdAt: new Date("2023-12-01"),
+    createdAt: new Date("2023-09-20"),
   },
   {
     id: "internSpring",
@@ -525,7 +525,7 @@ export const hardcodedPlayBookEntries = [
     internshipLength: 7,
     courseId: hardcodedCourse[0].id,
     studentId: uuid(),
-    createdAt: new Date("2024-02-20"),
+    createdAt: new Date("2024-01-20"),
   },
   {
     id: "internSummer",
@@ -535,7 +535,7 @@ export const hardcodedPlayBookEntries = [
     internshipLength: 14,
     courseId: hardcodedCourse[0].id,
     studentId: uuid(),
-    createdAt: new Date("2024-01-10"),
+    createdAt: new Date("2024-05-10"),
   },
   {
     id: "studentSpring",
@@ -555,7 +555,7 @@ export const hardcodedPlayBookEntries = [
     internshipLength: 0,
     courseId: hardcodedCourse[3].id,
     studentId: uuid(),
-    createdAt: new Date("2023-12-01"),
+    createdAt: new Date("2023-10-01"),
   },
   {
     id: "studentSummer",
@@ -565,7 +565,17 @@ export const hardcodedPlayBookEntries = [
     internshipLength: 0,
     courseId: hardcodedCourse[2].id,
     studentId: uuid(),
-    createdAt: new Date("2024-01-10"),
+    createdAt: new Date("2024-06-10"),
+  },
+  {
+    id: "studentFreeHours",
+    semester: Semester.SUMMER,
+    isIntern: false,
+    accepted: true,
+    internshipLength: 0,
+    courseId: hardcodedCourse[4].id,
+    studentId: uuid(),
+    createdAt: new Date("2024-06-01"),
   },
 ]
 
@@ -659,7 +669,7 @@ export const hardcodedUserSkills = [
 
 export const hardcodedSelfAssessments: CreateSelfAssessmentSeed[] = [
   {
-    id: uuid(),
+    id: "selfassessment ",
     userId: uuid(),
     courseId: hardcodedCourse[0].id,
     projectId: hardcodedProjects[0].id,
@@ -688,7 +698,7 @@ export const hardcodedSelfAssessments: CreateSelfAssessmentSeed[] = [
       "I am eager to continue learning and contributing to future projects.",
   },
   {
-    id: uuid(),
+    id: "selfassessment ",
     userId: uuid(),
     courseId: hardcodedCourse[1].id,
     projectId: hardcodedProjects[1].id,
@@ -720,7 +730,7 @@ export const hardcodedSelfAssessments: CreateSelfAssessmentSeed[] = [
 
 export const hardcodedPeerAssessments: CreatePeerAssessmentSeed[] = [
   {
-    id: "peerassessmentOne",
+    id: "peerassessment ",
     assesserId: uuid(),
     assessedId: uuid(),
     courseId: hardcodedCourse[3].id,
@@ -738,7 +748,7 @@ export const hardcodedPeerAssessments: CreatePeerAssessmentSeed[] = [
     freeWord: "",
   },
   {
-    id: "peerassessmentTwo",
+    id: "peerassessment ",
     assesserId: uuid(),
     assessedId: uuid(),
     courseId: hardcodedCourse[1].id,
