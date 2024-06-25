@@ -7,59 +7,13 @@ import { StaffContainer } from "./components/StaffContainer"
 import { useEffect, useState } from "react"
 import { Route } from "../../routes/staff.lazy"
 import { StaffProfileWithRole } from "../../types/StaffProps"
+import { useFilteredStaff } from "./components/useFilteredStaff"
 
 export default function Staff() {
   const staff = Route.useLoaderData<StaffProfileWithRole>()
   const [sortingValues, setSortingValues] = useState<string[]>([])
   const [nameSearchValue, setNameSearchValue] = useState<string>("")
-  const [staffShowing, setStaffShowing] = useState<StaffProfileWithRole>(staff)
-
-  //Using to search staff by name
-  useEffect(() => {
-    const filteredStaff: StaffProfileWithRole = {
-      teachers: staff.teachers.filter(
-        (s) =>
-          s.firstName.toLowerCase().includes(nameSearchValue.toLowerCase()) ||
-          s.lastName.toLowerCase().includes(nameSearchValue.toLowerCase())
-      ),
-      projectManager: staff.projectManager.filter(
-        (s) =>
-          s.firstName.toLowerCase().includes(nameSearchValue.toLowerCase()) ||
-          s.lastName.toLowerCase().includes(nameSearchValue.toLowerCase())
-      ),
-      developers: staff.developers.filter(
-        (s) =>
-          s.firstName.toLowerCase().includes(nameSearchValue.toLowerCase()) ||
-          s.lastName.toLowerCase().includes(nameSearchValue.toLowerCase())
-      ),
-      designers: staff.designers.filter(
-        (s) =>
-          s.firstName.toLowerCase().includes(nameSearchValue.toLowerCase()) ||
-          s.lastName.toLowerCase().includes(nameSearchValue.toLowerCase())
-      ),
-      mentors: staff.mentors.filter(
-        (s) =>
-          s.firstName.toLowerCase().includes(nameSearchValue.toLowerCase()) ||
-          s.lastName.toLowerCase().includes(nameSearchValue.toLowerCase())
-      ),
-      qa: [],
-      some: [],
-    }
-    setStaffShowing(filteredStaff)
-  }, [nameSearchValue, staff])
-
-  const getStaffCount = (staff: StaffProfileWithRole) => {
-    return (
-      staff.teachers.length +
-      staff.projectManager.length +
-      staff.developers.length +
-      staff.designers.length +
-      staff.mentors.length
-      //TODO add qa and some
-    )
-  }
-
-  const staffCount = getStaffCount(staffShowing)
+  const { staffShowing, staffCount } = useFilteredStaff(staff, nameSearchValue)
 
   return (
     <PageContainer>
