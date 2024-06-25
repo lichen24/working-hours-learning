@@ -6,32 +6,12 @@ import {
     Tab, 
     TabPanel,
     TabIndicator,} from "@chakra-ui/react"
-import { useState, useEffect } from 'react';
 import { StaffProfileWithRole } from "../../../types/StaffProps";
 import { StaffCard } from "./StaffCard";
 
 export const StaffContainer = (
     {staff}:{staff: StaffProfileWithRole}
 ) => {
-    const [fontSize, setFontSize] = useState(16);
-
-    useEffect(() => {
-        const handleResize = () => {
-        const width = window.innerWidth; 
-        let newFontSize = 16
-        if (width < 768){
-            newFontSize = 9
-        } else {
-            newFontSize = 16
-        }
-        setFontSize(newFontSize);
-        };
-
-        window.addEventListener('resize', handleResize);
-        handleResize();
-        return () => window.removeEventListener('resize', handleResize);
-    }, []);
-
     const categories = [
         { label: "theFIRMA Teachers", role: "teachers" },
         { label: "Project Managers", role: "projectManager" },
@@ -53,7 +33,7 @@ export const StaffContainer = (
             <Tabs position='relative' variant='unstyled'>
                 <TabList mt='10px' borderBottom='1px' borderColor='#CCCCCC'>
                     {categories.map(({ label }) => ( 
-                        <Tab key={label} fontSize={`${fontSize}px`} _selected={{ color: 'firma.main' }}>
+                        <Tab key={label} fontSize={{ sm: "9px", md: "16px" }} _selected={{ color: 'firma.main' }}>
                             {label}
                         </Tab>
                     ))}
