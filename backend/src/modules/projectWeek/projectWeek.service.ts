@@ -104,7 +104,7 @@ const getWeeksByUserId = async (
   const projectWeek = await client.projectWeek.findMany({
     where: { userId: unique },
   })
-  if (projectWeek.length === 0) {
+  if (!projectWeek.length) {
     throw new RequestError(
       StatusCodes.NOT_FOUND,
       "Weeks not found for this user!"
@@ -128,7 +128,7 @@ const getCurrentWeek = async (
     where: { userId: unique, week },
   })
 
-  if (currentWeek.length === 0) {
+  if (!currentWeek.length) {
     throw new RequestError(StatusCodes.NOT_FOUND, "Week not found")
   }
 
@@ -146,7 +146,7 @@ const getAllWeeksInCourse = async (input: Prisma.ProjectWeekWhereInput) => {
     where: { courseId: input.courseId, userId: input.userId },
   })
 
-  if (projectWeeks.length === 0) {
+  if (!projectWeeks.length) {
     throw new RequestError(
       StatusCodes.NOT_FOUND,
       "No work weeks found under this course!"

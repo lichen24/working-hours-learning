@@ -71,7 +71,7 @@ const update = async (
     )
   }
 
-  if (playbooks.length === 0) {
+  if (!playbooks.length) {
     throw new RequestError(
       StatusCodes.NOT_FOUND,
       "No playbook entry found for this student!"
@@ -97,7 +97,7 @@ const update = async (
  */
 const getAll = async () => {
   const playbooks = await client.playBookEntry.findMany()
-  if (playbooks.length === 0) {
+  if (!playbooks.length) {
     throw new RequestError(StatusCodes.NOT_FOUND, "No playbook entries found!")
   }
   return playbooks
@@ -135,7 +135,7 @@ const getByStudentId = async (
   const playbook = await client.playBookEntry.findMany({
     where: { studentId: unique },
   })
-  if (playbook.length === 0) {
+  if (!playbook.length) {
     throw new RequestError(StatusCodes.NOT_FOUND, "Playbook entry not found")
   }
   return playbook
@@ -152,7 +152,7 @@ const getByCourseId = async (
   const playbook = await client.playBookEntry.findMany({
     where: { courseId: unique },
   })
-  if (playbook.length === 0) {
+  if (!playbook.length) {
     throw new RequestError(StatusCodes.NOT_FOUND, "Playbook entry not found")
   }
   return playbook
