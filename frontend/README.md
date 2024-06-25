@@ -32,7 +32,13 @@ cd pg2.0-frontend
 npm install
 ```
 
-4. Run the React app on your machine:
+4. Clone the backend and run it.
+   How to:
+
+- [Mac OS/(Linux)](/docs/backendMac.md)
+- Windows TODO
+
+5. Run the React app on your machine:
 
 ```bash
 npm run dev

@@ -186,3 +186,59 @@ export const routeTree = rootRoute.addChildren({
 })
 
 /* prettier-ignore-end */
+
+/* ROUTE_MANIFEST_START
+{
+  "routes": {
+    "__root__": {
+      "filePath": "__root.tsx",
+      "children": [
+        "/",
+        "/login",
+        "/events",
+        "/playbooks",
+        "/staff",
+        "/test",
+        "/workingHours",
+        "/projects/$projectId",
+        "/projects/",
+        "/profile/$profileId/edit",
+        "/profile/$profileId/"
+      ]
+    },
+    "/": {
+      "filePath": "index.lazy.tsx"
+    },
+    "/login": {
+      "filePath": "login.tsx"
+    },
+    "/events": {
+      "filePath": "events.lazy.tsx"
+    },
+    "/playbooks": {
+      "filePath": "playbooks.lazy.tsx"
+    },
+    "/staff": {
+      "filePath": "staff.lazy.tsx"
+    },
+    "/test": {
+      "filePath": "test.lazy.tsx"
+    },
+    "/workingHours": {
+      "filePath": "workingHours.lazy.tsx"
+    },
+    "/projects/$projectId": {
+      "filePath": "projects/$projectId.tsx"
+    },
+    "/projects/": {
+      "filePath": "projects/index.tsx"
+    },
+    "/profile/$profileId/edit": {
+      "filePath": "profile.$profileId/edit.tsx"
+    },
+    "/profile/$profileId/": {
+      "filePath": "profile.$profileId/index.tsx"
+    }
+  }
+}
+ROUTE_MANIFEST_END */
