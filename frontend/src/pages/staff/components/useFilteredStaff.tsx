@@ -49,4 +49,6 @@ export const useFilteredStaff = (
       //TODO add qa and some
     )
   }
+  const staffCount = getStaffCount(staffShowing)
+  return { staffShowing, staffCount }
 }
