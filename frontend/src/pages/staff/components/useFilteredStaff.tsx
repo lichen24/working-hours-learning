@@ -5,6 +5,7 @@ export const useFilteredStaff = (
   staff: StaffProfileWithRole,
   nameSearchValue: string
 ) => {
+  //Use to search staff by name
   const [staffShowing, setStaffShowing] = useState<StaffProfileWithRole>(staff)
   useEffect(() => {
     const filteredStaff: StaffProfileWithRole = {
