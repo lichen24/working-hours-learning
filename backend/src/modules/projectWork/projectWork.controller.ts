@@ -6,13 +6,6 @@ import { StatusCodes } from "http-status-codes"
 import { projectWorkUtils } from "./projectWorkUtils"
 
 /**
- * TODO: Comments
- * TODO: Refactor everything
- * TODO: Fix Error handling
- * TODO: use ID as params in routes when GET instead of body
- */
-
-/**
  * Function to create a new project work entry
  *
  * Calculates work duration in minutes according to start and end times
@@ -149,6 +142,7 @@ const getProjectWorkInCourse = async (req: Request, res: Response) => {
 /**
  * Function to get all work hours in a single week by week's ID for currently logged in user
  * Takes weekId from URL parameters
+ * If given takes work type (remote/onsite) from URL parameters
  * 
  * Responds with OK(200) and an object which includes work time in hours and minutes
  */
@@ -170,6 +164,7 @@ const getProjectWorkInWeek = async (req: Request, res: Response) => {
 /**
  * Function to get work hours by project's ID
  * Takes project's ID from URL parameters
+ * If given takes work type (remote/onsite) from URL parameters
  * 
  * Responds with OK(200) and an object which includes work time in hours and minutes
  */
