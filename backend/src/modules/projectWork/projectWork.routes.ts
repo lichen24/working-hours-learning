@@ -91,3 +91,10 @@ projectWorkRouter.get(
   validator(projectWorkValidator.getProjectWorkByProjectId),
   projectWorkController.getProjectWorkInProject
 )
+
+projectWorkRouter.get(
+  "/project/:projectId/:workType",
+  authMiddleware.verifyOrThrow,
+  validator(projectWorkValidator.getProjectWorkByProjectId),
+  projectWorkController.getProjectWorkInProject
+)
