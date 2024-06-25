@@ -60,7 +60,7 @@ projectWorkRouter.get(
   projectWorkController.getProjectWorkInWeek
 )
 
-//Get work time by work type remote / onsite
+//Get work time per week by work type remote / onsite
 projectWorkRouter.get(
   "/week/:weekId/:workType",
   authMiddleware.verifyOrThrow,
@@ -76,7 +76,7 @@ projectWorkRouter.get(
   projectWorkController.getProjectWorkInCourse
 )
 
-//Get work time by work type remote / onsite
+//Get work time per course by work type remote / onsite
 projectWorkRouter.get(
   "/course/:courseId/:workType",
   authMiddleware.verifyOrThrow,
@@ -92,6 +92,7 @@ projectWorkRouter.get(
   projectWorkController.getProjectWorkInProject
 )
 
+//Get work time per project by work type remote / onsite
 projectWorkRouter.get(
   "/project/:projectId/:workType",
   authMiddleware.verifyOrThrow,
