@@ -65,6 +65,7 @@ const getProjectWorkById = z.object({
 const getProjectWorkByWeekId = z.object({
   params: z.object({
     weekId: z.string(),
+    workType: z.enum(["remote", "onsite"]).optional(),
   }),
 })
 
@@ -84,6 +85,7 @@ const getProjectWorkByCourseId = z.object({
 const getProjectWorkByProjectId = z.object({
   params: z.object({
     projectId: z.string(),
+    workType: z.enum(["remote", "onsite"]).optional()
   }),
 })
 
