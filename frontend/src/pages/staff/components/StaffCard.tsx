@@ -32,7 +32,7 @@ export const StaffCard = ({ staff }: { staff: StaffProfile }) => {
             marginLeft='16px'
             marginRight='16px' 
             marginBottom='15px' 
-            borderRadius={'0px'} 
+            borderRadius='0px'
             direction='column' 
             textAlign='center'>
             <Image 

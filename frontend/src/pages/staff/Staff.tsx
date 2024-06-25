@@ -12,10 +12,6 @@ import { useEffect, useState } from "react"
 import { Route } from "../../routes/staff.lazy"
 import { StaffProfileWithRole } from "../../types/StaffProps"
 
-
-
-
-
 export default function Staff(){
   const staff = Route.useLoaderData<StaffProfileWithRole>()
   const [sortingValues, setSortingValues] = useState<string[]>([]);
@@ -58,6 +54,7 @@ export default function Staff(){
       staff.developers.length +
       staff.designers.length +
       staff.mentors.length
+      //TODO add qa and some
     );
   };
 
@@ -71,7 +68,7 @@ export default function Staff(){
       direction="column"
       top="-150px"
       position="relative"
-      w={"80%"}
+      w="80%"
       maxW="80%"
       >
         <Heading color="white" mt="20px" mb="20px">
@@ -109,10 +106,10 @@ export default function Staff(){
           Staff Members
         </Heading>
         <Text 
-          color={"firma.shade"}
-          fontSize={"14px"}
-          lineHeight={"24px"}
-          fontWeight={"500"}
+          color="firma.shade"
+          fontSize="14px"
+          lineHeight="24px"
+          fontWeight="500"
         >
           Here are all the wonderful staff in theFIRMA
         </Text>
@@ -122,10 +119,10 @@ export default function Staff(){
               {staffCount} staff found:
             </Text>
             <Text 
-              color={"firma.shade"}
-              fontSize={"14px"}
-              lineHeight={"24px"}
-              fontWeight={"500"}>
+              color="firma.shade"
+              fontSize="14px"
+              lineHeight="24px"
+              fontWeight="500">
               {staffShowing.teachers.length} Teachers, {staffShowing.projectManager.length} Project Managers, {staffShowing.developers.length} Developers, {staffShowing.designers.length} Designers, {staffShowing.mentors.length} Mentors
             </Text>
           </>
