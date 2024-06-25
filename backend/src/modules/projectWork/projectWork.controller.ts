@@ -145,28 +145,6 @@ const getProjectWorkInCourse = async (req: Request, res: Response) => {
 
   res.status(StatusCodes.OK).json(workTime)
 }
-/*
-//Get all work done for course ONSITE
-const ProjectHoursFullCourseSite = async (req: Request, res: Response) => {
-  const userId = req.user!.userId
-  const body = req.body as z.infer<
-    typeof projectWorkValidator.getFullCourse
-  >["body"]
-  var total = 0
-  const getWeeks = await projectWorkService.getOnsiteHoursCourse(userId, body)
-  var map = getWeeks.map((element) => {
-    var hours = calculateDuration(element.startTime, element.endTime)
-    //total += hours
-    return hours
-  })
-  console.log(map, total)
-  res.json({
-    getWeeks,
-    "Remote-hours: ": map,
-    "Total-remote: ": total.toFixed(3),
-  })
-}
-*/
 
 /**
  * Function to get all work hours in a single week by week's ID for currently logged in user
@@ -189,59 +167,6 @@ const getProjectWorkInWeek = async (req: Request, res: Response) => {
   res.status(StatusCodes.OK).json(workTime)
 }
 
-/*
-const getWeeksProjectWorkOnsite = async (req: Request, res: Response) => {
-  const userId = req.user!.userId
-  const body = req.body as z.infer<
-    typeof projectWorkValidator.getProjectWorkByWeekId
-  >["body"]
-  await projectWorkService.getWeek({ weekId: body.weekId })
-  var h = 0
-  var m = 0
-  var s = 0
-  var time = { h, m, s }
-  const getWeeks = await projectWorkService.getOnsiteHoursWeek(userId, body)
-  var map = getWeeks.map((element) => {
-    var hours = calculateDuration(element.startTime, element.endTime)
-    time.h += hours.h
-    time.m += hours.m
-    time.s += hours.s
-    return hours.h + ":" + hours.m + ":" + hours.s
-  })
-  console.log(map, time)
-  res.json({
-    getWeeks,
-    "Hours On-site: ": map,
-    "Total-hours: ": time.h + ":" + time.m + ":" + time.s,
-  })
-}
-const getWeeksProjectWorkRemote = async (req: Request, res: Response) => {
-  const userId = req.user!.userId
-  const body = req.body as z.infer<
-    typeof projectWorkValidator.getProjectWorkByWeekId
-  >["body"]
-  await projectWorkService.getWeek({ weekId: body.weekId })
-  var h = 0
-  var m = 0
-  var s = 0
-  var time = { h, m, s }
-  const getWeeks = await projectWorkService.getOnsiteHoursWeek(userId, body)
-  var map = getWeeks.map((element) => {
-    var hours = calculateDuration(element.startTime, element.endTime)
-    time.h += hours.h
-    time.m += hours.m
-    time.s += hours.s
-    return hours.h + ":" + hours.m + ":" + hours.s
-  })
-  console.log(map, time)
-  res.json({
-    getWeeks,
-    "Hours off-site: ": map,
-    "Total-hours: ": time.h + ":" + time.m + ":" + time.s,
-  })
-}
-*/
-
 /**
  * Function to get work hours by project's ID
  * Takes project's ID from URL parameters
@@ -261,59 +186,7 @@ const getProjectWorkInProject = async (req: Request, res: Response) => {
 
   res.status(StatusCodes.OK).json(workTime)
 }
-/*
-//Get all work done for course REMOTE
-const ProjectHoursFullProjectRemote = async (req: Request, res: Response) => {
-  const userId = req.user!.userId
-  const body = req.body as z.infer<
-    typeof projectWorkValidator.getFullProject
-  >["body"]
-  var h = 0
-  var m = 0
-  var s = 0
-  var time = { h, m, s }
-  const getWeeks = await projectWorkService.getRemoteHoursProject(userId, body)
-  var map = getWeeks.map((element) => {
-    var hours = calculateDuration(element.startTime, element.endTime)
-    time.h += hours.h
-    time.m += hours.m
-    time.s += hours.s
-    return hours.h + ":" + hours.m + ":" + hours.s
-  })
-  console.log(map, time)
-  res.json({
-    getWeeks,
-    "Remove-Hours: ": map,
-    "Total-hours: ": time.h + ":" + time.m + ":" + time.s,
-  })
-}
 
-//Get all work done for course ONSITE
-const ProjectHoursFullProjectSite = async (req: Request, res: Response) => {
-  const userId = req.user!.userId
-  const body = req.body as z.infer<
-    typeof projectWorkValidator.getFullProject
-  >["body"]
-  var h = 0
-  var m = 0
-  var s = 0
-  var time = { h, m, s }
-  const getWeeks = await projectWorkService.getOnsiteHoursProject(userId, body)
-  var map = getWeeks.map((element) => {
-    var hours = calculateDuration(element.startTime, element.endTime)
-    time.h += hours.h
-    time.m += hours.m
-    time.s += hours.s
-    return hours.h + ":" + hours.m + ":" + hours.s
-  })
-  console.log(map, time)
-  res.json({
-    getWeeks,
-    "Onsite-hours: ": map,
-    "Total-hours: ": time.h + ":" + time.m + ":" + time.s,
-  })
-}
-*/
 export const projectWorkController = {
   createNewProjectWork,
   updateProjectWork,
@@ -322,12 +195,5 @@ export const projectWorkController = {
   getProjectWork,
   getProjectWorkInWeek,
   getProjectWorkInCourse,
-  //getProjectWorkInCourseRemote,
-  //ProjectHoursFullCourseRemote,
-  //ProjectHoursFullCourseSite,
-  //ProjectHoursFullProjectRemote,
-  //ProjectHoursFullProjectSite,
-  //getWeeksProjectWorkOnsite,
-  //getWeeksProjectWorkRemote,
   getProjectWorkInProject,
 }

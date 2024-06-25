@@ -91,13 +91,3 @@ projectWorkRouter.get(
   validator(projectWorkValidator.getProjectWorkByProjectId),
   projectWorkController.getProjectWorkInProject
 )
-/*
-//Get project work off site
-projectWorkRouter.get(
-  "/project/off",
-  authMiddleware.verifyOrThrow,
-  validator(projectWorkValidator.getFullProject),
-  projectWorkController.ProjectHoursFullProjectRemote
-)
-
-*/

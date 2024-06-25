@@ -262,90 +262,7 @@ const getInternship = async (unique: Prisma.CourseWhereUniqueInput) => {
     return Internship.isInternship
   }
 }
-/*
-const getRemoteHoursCourse = async (input: Prisma.ProjectWorkWhereInput) => {
-  const projectWorkEntries = await client.projectWork.findMany({
-    where: input
-  })
-  
-  if (!projectWorkEntries.length) {
-    throw new RequestError(StatusCodes.NOT_FOUND, "Project work entries were not found!")
-  }
 
-  return projectWorkEntries
-}
-
-
-const getOnsiteHoursCourse = async (
-  userId: string,
-  data: z.infer<typeof projectWorkValidator.getFullCourse>["body"]
-) => {
-  const Hours = await client.projectWork.findMany({
-    where: {
-      userId: userId,
-      courseId: data.courseId,
-      remoteWork: false,
-    },
-  })
-  return Hours
-}
-
-const getRemoteHoursProject = async (
-  userId: string,
-  data: z.infer<typeof projectWorkValidator.getFullProject>["body"]
-) => {
-  const Hours = await client.projectWork.findMany({
-    where: {
-      userId: userId,
-      courseId: data.projectId,
-      remoteWork: false,
-    },
-  })
-  return Hours
-}
-
-const getOnsiteHoursProject = async (
-  userId: string,
-  data: z.infer<typeof projectWorkValidator.getFullProject>["body"]
-) => {
-  const Hours = await client.projectWork.findMany({
-    where: {
-      userId: userId,
-      projectId: data.projectId,
-      remoteWork: true,
-    },
-  })
-  return Hours
-}
-
-const getRemoteHoursWeek = async (
-  userId: string,
-  data: z.infer<typeof projectWorkValidator.getProjectWorkByWeekId>["body"]
-) => {
-  const Hours = await client.projectWork.findMany({
-    where: {
-      userId: userId,
-      weekId: data.weekId,
-      remoteWork: true,
-    },
-  })
-  return Hours
-}
-
-const getOnsiteHoursWeek = async (
-  userId: string,
-  data: z.infer<typeof projectWorkValidator.getProjectWorkByWeekId>["body"]
-) => {
-  const Hours = await client.projectWork.findMany({
-    where: {
-      userId: userId,
-      weekId: data.weekId,
-      remoteWork: false,
-    },
-  })
-  return Hours
-}
-*/
 const projectWorkService = {
   create,
   get,
@@ -361,12 +278,6 @@ const projectWorkService = {
   getProjectWorkByProjectId,
   getRole,
   getInternship,
-  //getRemoteHoursCourse,
-  //getOnsiteHoursProject,
-  //getOnsiteHoursWeek,
-  //getRemoteHoursProject,
-  //getRemoteHoursWeek,
-  //getOnsiteHoursCourse,
 }
 
 export default projectWorkService
