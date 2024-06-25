@@ -19,6 +19,11 @@ export const StaffContainer = ({ staff }: { staff: StaffProfileWithRole }) => {
     { label: "Mentors", role: "mentors" },
   ]
 
+  //Create an array that just includes only tabs with staff members
+  const filteredCategories = categories.filter(
+    ({ role }) => staff[role as keyof StaffProfileWithRole]?.length > 0
+  )
+
   return (
     <Flex
       mt="20px"
@@ -32,7 +37,7 @@ export const StaffContainer = ({ staff }: { staff: StaffProfileWithRole }) => {
     >
       <Tabs position="relative" variant="unstyled">
         <TabList mt="10px" borderBottom="1px" borderColor="#CCCCCC">
-          {categories.map(({ label }) => (
+          {filteredCategories.map(({ label }) => (
             <Tab
               key={label}
               fontSize={{ sm: "9px", md: "16px" }}
@@ -49,7 +54,7 @@ export const StaffContainer = ({ staff }: { staff: StaffProfileWithRole }) => {
           borderRadius="1px"
         />
         <TabPanels color="black">
-          {categories.map(({ role }, index) => (
+          {filteredCategories.map(({ role }, index) => (
             <TabPanel
               key={index}
               paddingLeft="10px"
