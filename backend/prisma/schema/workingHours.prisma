@@ -26,7 +26,7 @@ model ProjectWork {
   weekId          String
   courseId        String
   userId          String
-  remoteWork      Boolean
+  workType        WorkType
   roles           Role        @relation(fields: [roleId], references: [id])
   roleId          String
   workDescription String
@@ -38,6 +38,11 @@ model ProjectWork {
   sent            Boolean     @default(false)
 
   @@map("project_works")
+}
+
+enum WorkType {
+  onsite
+  remote
 }
 
 enum Semester {
