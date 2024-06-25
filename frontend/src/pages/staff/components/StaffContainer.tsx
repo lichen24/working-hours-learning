@@ -63,11 +63,11 @@ export const StaffContainer = (
                     {categories.map(({role}, index) => (
                         <TabPanel 
                             key={index} 
-                            paddingLeft={`10px`} 
-                            paddingRight={`10px`} 
-                            paddingTop={'20px'}
+                            paddingLeft='10px'
+                            paddingRight='10px'
+                            paddingTop='20px'
                             >
-                            <Flex flexWrap='wrap' margin={'0px'} display={'flex'} justifyContent={'center'}>
+                            <Flex flexWrap='wrap' margin='0px' display='flex' justifyContent='center'>
                                 {staff[role as keyof StaffProfileWithRole].map((filteredStaff) => (
                                     <StaffCard key={filteredStaff.id} staff={filteredStaff} />
                                 ))}
