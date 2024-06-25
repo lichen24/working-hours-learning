@@ -128,6 +128,7 @@ const getProjectWork = async (req: Request, res: Response) => {
 /**
  * Function to get all work hours per course by course's ID for currently logged in user
  * Takes course's ID from URL parameters
+ * If given takes work type (remote/onsite) from URL parameters
  * 
  * Responds with OK(200) and an object of work time in hours and minutes
  */
@@ -145,21 +146,6 @@ const getProjectWorkInCourse = async (req: Request, res: Response) => {
   res.status(StatusCodes.OK).json(workTime)
 }
 /*
-//Get all work done for course REMOTE
-const getProjectWorkInCourseRemote = async (req: Request, res: Response) => {
-  const userId = req.user!.userId
-  const {courseId, workType} = req.params as z.infer<
-    typeof projectWorkValidator.getProjectWorkByCourseId
-  >["params"]
-
-  const data = { courseId, workType, userId}
-  const projectWorkEntries = await projectWorkService.getRemoteHoursCourse(data)
-
-  const workTime = projectWorkUtils.combinedWorkHoursCalc(projectWorkEntries)
-
-  res.status(StatusCodes.OK).json(workTime)
-}
-
 //Get all work done for course ONSITE
 const ProjectHoursFullCourseSite = async (req: Request, res: Response) => {
   const userId = req.user!.userId
