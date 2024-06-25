@@ -1,4 +1,3 @@
-import React from "react"
 import {
   Table,
   TableContainer,
@@ -26,13 +25,13 @@ interface ResponsiveTableProps {
   submitted: boolean
 }
 
-const ResponsiveTable: React.FC<ResponsiveTableProps> = ({
+export const ResponsiveTable = ({
   heading,
   rows,
   checkedRows,
   handleCheckboxChange,
   submitted,
-}) => {
+}: ResponsiveTableProps) => {
   return (
     <Box mb={6}>
       <Heading size="md" color="firma.shade" p="20px">
@@ -75,56 +74,50 @@ const ResponsiveTable: React.FC<ResponsiveTableProps> = ({
             </Tr>
           </Thead>
           <Tbody>
-            {rows.map((row, index) => (
-              <Tr
-                key={index}
-                bg={
-                  submitted && !checkedRows[row.number]
-                    ? "red.50"
-                    : "transparent"
-                }
-              >
-                <Td
-                  border="1px"
-                  borderColor="gray.300"
-                  whiteSpace="normal"
-                  textAlign="center"
-                  color={
-                    submitted && !checkedRows[row.number]
-                      ? "red.500"
-                      : "inherit"
+            {rows.map(({ number, description }, index) => {
+              return (
+                <Tr
+                  key={index}
+                  bg={
+                    submitted && !checkedRows[number] ? "red.50" : "transparent"
                   }
                 >
-                  {row.number}
-                </Td>
-                <Td
-                  border="1px"
-                  borderColor="gray.300"
-                  whiteSpace="normal"
-                  color={
-                    submitted && !checkedRows[row.number]
-                      ? "red.500"
-                      : "inherit"
-                  }
-                  dangerouslySetInnerHTML={{ __html: row.description }}
-                />
-                <Td border="1px" borderColor="gray.300" textAlign="center">
-                  <Checkbox
-                    // colorScheme="firma.main"
-                    // Doesn't show Firma color, instead showing white???
-                    isChecked={checkedRows[row.number]}
-                    onChange={(e) =>
-                      handleCheckboxChange(row.number, e.target.checked)
+                  <Td
+                    border="1px"
+                    borderColor="gray.300"
+                    whiteSpace="normal"
+                    textAlign="center"
+                    color={
+                      submitted && !checkedRows[number] ? "red.500" : "inherit"
                     }
+                  >
+                    {number}
+                  </Td>
+                  <Td
+                    border="1px"
+                    borderColor="gray.300"
+                    whiteSpace="normal"
+                    color={
+                      submitted && !checkedRows[number] ? "red.500" : "inherit"
+                    }
+                    dangerouslySetInnerHTML={{ __html: description }}
                   />
-                </Td>
-              </Tr>
-            ))}
+                  <Td border="1px" borderColor="gray.300" textAlign="center">
+                    <Checkbox
+                      // colorScheme="firma.main"
+                      // Doesn't show Firma color, instead showing white???
+                      isChecked={checkedRows[number]}
+                      onChange={(e) =>
+                        handleCheckboxChange(number, e.target.checked)
+                      }
+                    />
+                  </Td>
+                </Tr>
+              )
+            })}
           </Tbody>
         </Table>
       </TableContainer>
     </Box>
   )
 }
-
-export default ResponsiveTable

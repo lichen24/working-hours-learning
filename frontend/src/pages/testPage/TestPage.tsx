@@ -1,15 +1,13 @@
-import PageContainer from "../../components/PageContainer"
 import { Heading, Button, Text, Flex, Divider } from "@chakra-ui/react"
 
-import ColorPalette from "./components/ColorPalette"
+import { PageContainer } from "../../components/PageContainer"
+import { ColorPalette } from "./components/ColorPalette"
 
-export default function TestPage() {
+export const TestPage = () => {
   return (
     <PageContainer>
       <Heading>Test Page</Heading>
-
       <Divider pt={10} />
-
       <Text pt={10}>Buttons</Text>
       <Flex pt={5}>
         <Button>Normal Button</Button>
@@ -20,9 +18,7 @@ export default function TestPage() {
         <Button size={"md"}>md</Button>
         <Button size={"lg"}>lg</Button>
       </Flex>
-
       <Divider pt={10} />
-
       <Flex pt={5}>
         <ColorPalette color="firma.main" />
         <ColorPalette color="firma.orange" />
@@ -33,7 +29,6 @@ export default function TestPage() {
         <ColorPalette color="firma.footer" />
         <ColorPalette color="firma.whiteBg" />
       </Flex>
-
       <Divider pt={10} />
     </PageContainer>
   )

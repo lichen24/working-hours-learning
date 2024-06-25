@@ -1,56 +1,65 @@
 import { Box } from "@chakra-ui/react"
 
 interface TagProps {
-  text?: string
-  gategory?: string
+  text: string
+  category?: string
 }
 
-export const Tag: React.FC<TagProps> = ({ text, gategory }) => {
+export const Tag = ({ text, category }: TagProps) => {
   let bg = "#F8F9FA"
   let borderColor = "#E9ECEF"
   let color = "firma.text"
 
-  if (gategory) {
-    if (gategory === "projectType") {
-      switch (text) {
-        case "Internal":
+  switch (category) {
+    case "projectType":
+      switch (text.toLowerCase()) {
+        case "internal":
           bg = "#E6F7FA"
           borderColor = "#B3E7EF"
           break
-        case "External":
+        case "external":
           bg = "#FBECD1"
           borderColor = "#DE9E21"
           break
       }
-    } else if (gategory === "projectStatus") {
+      break
+
+    case "projectStatus":
       bg = "transparent"
-      switch (text) {
-        case "Ongoing":
+      switch (text.toLowerCase()) {
+        case "ongoing":
           borderColor = "#2F953F"
           color = "#2F953F"
           break
-        case "Upcoming":
+        case "upcoming":
           borderColor = "#DE9E21"
           color = "#DE9E21"
           break
-        case "Finished":
+        case "finished":
           borderColor = "#FD4646"
           color = "#FD4646"
           break
       }
-    } else if (gategory === "positions") {
+      break
+
+    case "positions":
       bg = "transparent"
-      switch (text) {
-        case "Open positions":
+      switch (text.toLowerCase()) {
+        case "open positions":
           borderColor = "#6473FF"
           color = "#6473FF"
           break
       }
-    } else if (gategory === "participantsNumber") {
+      break
+
+    case "participantsNumber":
       bg = "transparent"
       borderColor = "#6473FF"
       color = "#6473FF"
-    }
+      break
+
+    default:
+      break
   }
 
   return (

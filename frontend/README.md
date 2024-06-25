@@ -29,8 +29,10 @@ git clone https://git.dc.turkuamk.fi/cataclysm/pg2.0-frontend.git
 
 cd pg2.0-frontend
 
-npm install
-```
+    # Create a .env file with data from example.env
+    cp example.env .env
+
+### 4. Running the React app on your machine:
 
 4. Run the React app on your machine:
 

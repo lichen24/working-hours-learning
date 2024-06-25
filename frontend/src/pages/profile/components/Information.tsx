@@ -10,34 +10,33 @@ import {
   Heading,
 } from "@chakra-ui/react"
 
-import { ProfileProps } from "../../../types/ProfileProps"
+import { Profile } from "../../../types/Profile"
 
-export const Information = ({ profile }: { profile: ProfileProps }) => {
+export const Information = ({ profile }: { profile: Profile }) => {
   const InputElement = ({
     text,
     value,
     type,
   }: {
     text: string
-    value: Object
+    value: string
     type?: string
   }) => {
     return (
       <Flex direction={"column"} mr={"20px"} mt={"10px"}>
         <Text>{text}</Text>
-
         <InputGroup>
           <InputLeftElement pointerEvents="none">
             <Icon color="gray.300" />
           </InputLeftElement>
           <Input
             id={text}
-            type={type ? type : "text"}
+            type={type ?? "text"}
             placeholder={`Enter ${text}`}
             bg={"#F8F9FA"}
             border={"1px solid #E9ECEF"}
             borderRadius={"20px"}
-            defaultValue={String(value)}
+            defaultValue={value}
             w={"320px"}
             required
           />
@@ -46,13 +45,7 @@ export const Information = ({ profile }: { profile: ProfileProps }) => {
     )
   }
 
-  const CheckboxElement = ({
-    text,
-    value,
-  }: {
-    text: string
-    value: Object
-  }) => {
+  const CheckboxElement = ({ text, value }: { text: string; value: any }) => {
     return (
       <Flex
         align={"center"}
@@ -68,35 +61,19 @@ export const Information = ({ profile }: { profile: ProfileProps }) => {
       >
         <Icon color="gray.300" />
         <Text pl={"4px"}>{text}</Text>
-
-        {value ? (
-          <Checkbox
-            id={text}
-            size={"lg"}
-            bg={"shade.100"}
-            ml={"auto"}
-            _checked={{
-              "& .chakra-checkbox__control": {
-                background: "firma.main",
-                borderColor: "firma.main",
-              },
-            }}
-            defaultChecked
-          />
-        ) : (
-          <Checkbox
-            id={text}
-            size={"lg"}
-            bg={"shade.100"}
-            ml={"auto"}
-            _checked={{
-              "& .chakra-checkbox__control": {
-                background: "firma.main",
-                borderColor: "firma.main",
-              },
-            }}
-          />
-        )}
+        <Checkbox
+          id={text}
+          size={"lg"}
+          bg={"shade.100"}
+          ml={"auto"}
+          _checked={{
+            "& .chakra-checkbox__control": {
+              background: "firma.main",
+              borderColor: "firma.main",
+            },
+          }}
+          defaultChecked={Boolean(value)}
+        />
       </Flex>
     )
   }
@@ -115,38 +92,39 @@ export const Information = ({ profile }: { profile: ProfileProps }) => {
         <InputElement text={"First Name"} value={profile.firstName} />
         <InputElement text={"Last Name"} value={profile.lastName} />
         <InputElement text={"Email"} value={profile.email} type={"email"} />
+        {/* FIXME: add */}
         <InputElement text={"Class Name"} value={profile.class} />
       </Flex>
-
       {/* Checkboxes */}
       <Flex wrap={"wrap"}>
         <CheckboxElement
           text={"Available For a New Project"}
-          value={profile.available}
+          value={profile.isAvailable}
         />
         <CheckboxElement
           text={"Visiable on Staff Page"}
+          // FIXME: add
           value={profile.visiableInStaffPage}
         />
-        <CheckboxElement text={"Graduated"} value={profile.graduated} />
+        <CheckboxElement
+          text={"Graduated"}
+          value={profile.studentProfile?.hasGraduated}
+        />
       </Flex>
-
       <Heading size={"md"} mt={"20px"}>
         Biography
       </Heading>
-
       {/* About Me */}
       <Flex wrap={"wrap"}>
         <Flex direction={"column"} w={"full"}>
           <Text>About Me</Text>
-
           <Textarea
             id={"About Me"}
             placeholder={"Tell Us About Yourself"}
             bg={"#F8F9FA"}
             border={"1px solid #E9ECEF"}
             borderRadius={"20px"}
-            defaultValue={profile.aboutMe}
+            defaultValue={profile.bio ?? ""}
             maxH={"200px"}
             minLength={50}
             maxLength={500}
@@ -154,7 +132,6 @@ export const Information = ({ profile }: { profile: ProfileProps }) => {
           />
         </Flex>
       </Flex>
-
       {/* Select Roles Section */}
     </Flex>
   )
