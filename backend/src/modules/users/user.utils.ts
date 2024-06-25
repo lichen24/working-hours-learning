@@ -138,7 +138,10 @@ const userResponseMap = (user: PrismaUserPayload, isIntern: boolean) => {
   }
 }
 
-const userSimpleResponseMap = (user: PrismaUserSimplePayload) => {
+const userSimpleResponseMap = (
+  user: PrismaUserSimplePayload,
+  isIntern: boolean
+) => {
   return {
     // Basic information
     id: user.id,
@@ -150,6 +153,7 @@ const userSimpleResponseMap = (user: PrismaUserSimplePayload) => {
     profileImage: `${env.BACKEND_HOST}/api/v1/user/image/${user.id}`,
 
     // Misc
+    isIntern,
     privilege: user.privilege,
     lastLogin: user.lastLogin,
 
