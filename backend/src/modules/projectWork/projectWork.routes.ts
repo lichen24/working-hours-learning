@@ -60,24 +60,15 @@ projectWorkRouter.get(
   projectWorkController.getProjectWorkInWeek
 )
 
-/*
-//Get week onsite
+//Get work time by work type remote / onsite
 projectWorkRouter.get(
-  "/week/on",
+  "/week/:weekId/:workType",
   authMiddleware.verifyOrThrow,
   validator(projectWorkValidator.getProjectWorkByWeekId),
-  projectWorkController.getWeeksProjectWorkOnsite
+  projectWorkController.getProjectWorkInWeek
 )
 
-//Get project work offsite
-projectWorkRouter.get(
-  "/week/off",
-  authMiddleware.verifyOrThrow,
-  validator(projectWorkValidator.getProjectWorkByWeekId),
-  projectWorkController.getWeeksProjectWorkRemote
-)
-*/
-//Get courses work
+//Get work time per course by course's ID
 projectWorkRouter.get(
   "/course/:courseId/",
   authMiddleware.verifyOrThrow,
@@ -85,7 +76,7 @@ projectWorkRouter.get(
   projectWorkController.getProjectWorkInCourse
 )
 
-//Get courses work off site
+//Get work time by work type remote / onsite
 projectWorkRouter.get(
   "/course/:courseId/:workType",
   authMiddleware.verifyOrThrow,
@@ -93,7 +84,7 @@ projectWorkRouter.get(
   projectWorkController.getProjectWorkInCourse
 )
 
-//Get project work
+//Get work time per project by project's ID
 projectWorkRouter.get(
   "/project/:projectId",
   authMiddleware.verifyOrThrow,
@@ -109,12 +100,4 @@ projectWorkRouter.get(
   projectWorkController.ProjectHoursFullProjectRemote
 )
 
-//Get project work on site
-
-projectWorkRouter.get(
-  "/course/on",
-  authMiddleware.verifyOrThrow,
-  validator(projectWorkValidator.getFullCourse),
-  projectWorkController.ProjectHoursFullCourseSite
-)
 */
