@@ -262,15 +262,16 @@ async function main() {
     }
   }
 
-  for (let i = 0; i < 15; i++) {
+  for (let i = 0; i < 30; i++) {
     const userRole = hardcodedUserRoles[i % 4]
-    const randomUser = user[i]
+    const randomUser = user[i % 26]
+    let randomInterest = randomItem([true, false])
     try {
       await client.rolesOnUser.create({
         data: {
           userId: randomUser.id,
           roleId: userRole.roleId,
-          isInterested: userRole.isInterested,
+          isInterested: randomInterest,
         },
       })
       console.log(`Created user role with name "${userRole.userId}"`)
@@ -280,15 +281,17 @@ async function main() {
     }
   }
 
-  for (let i = 0; i < 15; i++) {
+  for (let i = 0; i < 30; i++) {
     const userSkill = hardcodedUserSkills[i % 4]
-    const randomUser = user[i]
+    const randomUser = user[i % 26]
+    let randomInterest = randomItem([true, false])
+
     try {
       await client.skillsOnUser.create({
         data: {
           userId: randomUser.id,
           skillId: userSkill.skillId,
-          wantToLearn: userSkill.wantToLearn,
+          wantToLearn: randomInterest,
         },
       })
       console.log(
@@ -350,8 +353,8 @@ async function main() {
     const course = hardcodedCourse[i % 5]
     const entryNumberId = "Entry" + i
     const projectWeek = hardcodedProjectWeeks[0]
-    const randomAcceptStatus = randomItem([true, false])
-    const randomStatus = randomItem([true, false])
+    let randomAcceptStatus = randomItem([true, false])
+    let randomStatus = randomItem([true, false])
     const randomWeekNr = randomItem([40, 50, 51, 43, 35, 2])
 
     let comment = ""
