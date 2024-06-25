@@ -139,7 +139,7 @@ const getProjectWorkInCourse = async (req: Request, res: Response) => {
   >["params"]
 
   const data = { userId, courseId, workType }
-  const projectWorkEntries = await projectWorkService.getCourseAllHours(data)
+  const projectWorkEntries = await projectWorkService.getProjectWorkByCourseId(data)
 
   const workTime = projectWorkUtils.combinedWorkHoursCalc(projectWorkEntries)
 
@@ -154,11 +154,11 @@ const getProjectWorkInCourse = async (req: Request, res: Response) => {
  */
 const getProjectWorkInWeek = async (req: Request, res: Response) => {
   const userId = req.user!.userId
-  const { weekId } = req.params as z.infer<
+  const { weekId, workType } = req.params as z.infer<
     typeof projectWorkValidator.getProjectWorkByWeekId
   >["params"]
 
-  const data = { weekId, userId }
+  const data = { userId, weekId, workType  }
   const projectWorkEntries =
     await projectWorkService.getProjectWorkByWeekId(data)
 
@@ -175,11 +175,11 @@ const getProjectWorkInWeek = async (req: Request, res: Response) => {
  */
 const getProjectWorkInProject = async (req: Request, res: Response) => {
   const userId = req.user!.userId
-  const { projectId } = req.params as z.infer<
+  const { projectId, workType } = req.params as z.infer<
     typeof projectWorkValidator.getProjectWorkByProjectId
   >["params"]
 
-  const data = { projectId, userId}
+  const data = { userId, projectId, workType  }
   const projectWorkEntries = await projectWorkService.getProjectWorkByProjectId(data)
   
   const workTime = projectWorkUtils.combinedWorkHoursCalc(projectWorkEntries)
