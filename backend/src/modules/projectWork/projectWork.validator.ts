@@ -10,7 +10,7 @@ const createProjectWork = z.object({
     weekId: z.string(),
     courseId: z.string(),
     projectId: z.string(),
-    workType: z.enum(["remote", "onsite"]),
+    workType: z.enum(["REMOTE", "ONSITE"]),
     workDescription: z.string(),
     startTime: z.string().datetime(),
     endTime: z.string().datetime(),
@@ -27,7 +27,7 @@ const updateProjectWork = z.object({
     endTime: z.string().datetime(),
     roleId: z.string().optional(),
     workDescription: z.string().optional(),
-    workType: z.enum(["remote", "onsite"]).optional(),
+    workType: z.enum(["REMOTE", "ONSITE"]).optional(),
   }),
   params: z.object({
     id: z.string(),
