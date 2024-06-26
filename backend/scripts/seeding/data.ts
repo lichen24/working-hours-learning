@@ -360,20 +360,6 @@ export const hardcodedCourse: CreateCourseSeed[] = [
 
 export const hardcodedProjectPositions: CreateMemberPositionSeed[] = [
   {
-    id: "projOne manager",
-    userId: uuid(),
-    projectId: hardcodedProjects[0].id,
-    joinedAt: new Date("2023-11-30"),
-    leftAt: new Date("2024-06-01"),
-  },
-  {
-    id: "projOne front",
-    userId: uuid(),
-    projectId: hardcodedProjects[0].id,
-    joinedAt: new Date("2023-12-30"),
-    leftAt: null,
-  },
-  {
     id: "projOne back",
     userId: uuid(),
     projectId: hardcodedProjects[0].id,
@@ -471,6 +457,20 @@ export const hardcodedProjectPositions: CreateMemberPositionSeed[] = [
     joinedAt: new Date("2023-11-30"),
     leftAt: null,
   },
+  {
+    id: "projOne front",
+    userId: uuid(),
+    projectId: hardcodedProjects[0].id,
+    joinedAt: new Date("2023-12-30"),
+    leftAt: null,
+  },
+  {
+    id: "projOne manager",
+    userId: uuid(),
+    projectId: hardcodedProjects[0].id,
+    joinedAt: new Date("2023-11-30"),
+    leftAt: new Date("2024-06-01"),
+  },
 ]
 
 export const hardcodedProjectApplications: CreateProjectApplicationSeed[] = [
@@ -515,7 +515,7 @@ export const hardcodedPlayBookEntries = [
     internshipLength: 7,
     courseId: hardcodedCourse[0].id,
     studentId: uuid(),
-    createdAt: new Date("2023-12-01"),
+    createdAt: new Date("2023-09-20"),
   },
   {
     id: "internSpring",
@@ -525,7 +525,7 @@ export const hardcodedPlayBookEntries = [
     internshipLength: 7,
     courseId: hardcodedCourse[0].id,
     studentId: uuid(),
-    createdAt: new Date("2024-02-20"),
+    createdAt: new Date("2024-01-20"),
   },
   {
     id: "internSummer",
@@ -535,7 +535,7 @@ export const hardcodedPlayBookEntries = [
     internshipLength: 14,
     courseId: hardcodedCourse[0].id,
     studentId: uuid(),
-    createdAt: new Date("2024-01-10"),
+    createdAt: new Date("2024-05-10"),
   },
   {
     id: "studentSpring",
@@ -555,7 +555,7 @@ export const hardcodedPlayBookEntries = [
     internshipLength: 0,
     courseId: hardcodedCourse[3].id,
     studentId: uuid(),
-    createdAt: new Date("2023-12-01"),
+    createdAt: new Date("2023-10-01"),
   },
   {
     id: "studentSummer",
@@ -565,7 +565,17 @@ export const hardcodedPlayBookEntries = [
     internshipLength: 0,
     courseId: hardcodedCourse[2].id,
     studentId: uuid(),
-    createdAt: new Date("2024-01-10"),
+    createdAt: new Date("2024-06-10"),
+  },
+  {
+    id: "studentFreeHours",
+    semester: Semester.SUMMER,
+    isIntern: false,
+    accepted: true,
+    internshipLength: 0,
+    courseId: hardcodedCourse[4].id,
+    studentId: uuid(),
+    createdAt: new Date("2024-06-01"),
   },
 ]
 
@@ -659,7 +669,7 @@ export const hardcodedUserSkills = [
 
 export const hardcodedSelfAssessments: CreateSelfAssessmentSeed[] = [
   {
-    id: "selfassessmentOne",
+    id: "selfassessment ",
     userId: uuid(),
     courseId: hardcodedCourse[0].id,
     projectId: hardcodedProjects[0].id,
@@ -688,7 +698,7 @@ export const hardcodedSelfAssessments: CreateSelfAssessmentSeed[] = [
       "I am eager to continue learning and contributing to future projects.",
   },
   {
-    id: "selfassessmentTwo",
+    id: "selfassessment ",
     userId: uuid(),
     courseId: hardcodedCourse[1].id,
     projectId: hardcodedProjects[1].id,
@@ -720,7 +730,7 @@ export const hardcodedSelfAssessments: CreateSelfAssessmentSeed[] = [
 
 export const hardcodedPeerAssessments: CreatePeerAssessmentSeed[] = [
   {
-    id: "peerassessmentOne",
+    id: "peerassessment ",
     assesserId: uuid(),
     assessedId: uuid(),
     courseId: hardcodedCourse[3].id,
@@ -738,7 +748,7 @@ export const hardcodedPeerAssessments: CreatePeerAssessmentSeed[] = [
     freeWord: "",
   },
   {
-    id: "peerassessmentTwo",
+    id: "peerassessment ",
     assesserId: uuid(),
     assessedId: uuid(),
     courseId: hardcodedCourse[1].id,
@@ -797,18 +807,35 @@ export const hardcodedEvents: CreateEventSeed[] = [
 
 export const hardcodedNotifications: CreateNotificationSeed[] = [
   {
-    id: "unreadNotification",
-    title: "New Notification 1",
+    id: uuid(),
+    title: "Notification 1",
     content: "This is the content of notification 1.",
     isRead: false,
     createdAt: new Date(),
     updatedAt: new Date(),
   },
   {
-    id: "readNotification",
-    title: "New Notification 2",
+    id: uuid(),
+    title: "Notification 2",
     content: "This is the content of notification 2.",
-    userId: "student",
+    isRead: false,
+    createdAt: new Date(),
+    updatedAt: new Date(),
+  },
+  {
+    id: uuid(),
+    title: "Notification 3",
+    content: "This is the content of notification 3.",
+    userId: uuid(),
+    isRead: true,
+    createdAt: new Date(),
+    updatedAt: new Date(),
+  },
+  {
+    id: uuid(),
+    title: "Notification 4",
+    content: "This is the content of notification 4.",
+    userId: uuid(),
     isRead: true,
     createdAt: new Date(),
     updatedAt: new Date(),
