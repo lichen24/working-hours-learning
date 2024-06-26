@@ -15,8 +15,6 @@ import { StatusCodes } from "http-status-codes"
  * ? is it meant to be a single week where all work goes under? then automation for it?
  */
 const create = async (data: Prisma.ProjectWorkUncheckedCreateInput) => {
-  console.log(data)
-
   return await client.projectWork.create({ data })
 }
 
@@ -135,8 +133,11 @@ const getProjectWorkByWeekId = async (input: Prisma.ProjectWorkWhereInput) => {
     where: input,
   })
 
-  if (!projectWorkEntries.length) {
-    throw new RequestError(StatusCodes.NOT_FOUND, "Work entries not found!")
+  if (!projectWorkEntries.length && input.workType) {
+    throw new RequestError(
+      StatusCodes.NOT_FOUND,
+      "No project work entries not found!"
+    )
   }
 
   return projectWorkEntries
@@ -155,10 +156,10 @@ const getProjectWorkByCourseId = async (
     where: input,
   })
 
-  if (!projectWorkEntries.length) {
+  if (!projectWorkEntries.length && !input.workType) {
     throw new RequestError(
       StatusCodes.NOT_FOUND,
-      "No project work entries found for this student on this course"
+      "No project work entries found!"
     )
   }
 
@@ -178,7 +179,7 @@ const getProjectWorkByProjectId = async (
     where: input,
   })
 
-  if (!projectWorkEntries.length) {
+  if (!projectWorkEntries.length && !input.workType) {
     throw new RequestError(
       StatusCodes.NOT_FOUND,
       "No project work entries found!"

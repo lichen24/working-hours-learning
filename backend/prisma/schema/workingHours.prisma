@@ -41,8 +41,8 @@ model ProjectWork {
 }
 
 enum WorkType {
-  onsite
-  remote
+  ONSITE
+  REMOTE
 }
 
 enum Semester {

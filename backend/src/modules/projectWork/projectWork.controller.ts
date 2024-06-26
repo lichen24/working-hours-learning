@@ -4,6 +4,7 @@ import projectWorkService from "./projectWork.service"
 import { projectWorkValidator } from "./projectWork.validator"
 import { StatusCodes } from "http-status-codes"
 import { projectWorkUtils } from "./projectWorkUtils"
+import { WorkType } from "@prisma/client"
 
 /**
  * Function to create a new project work entry
@@ -28,8 +29,13 @@ const createNewProjectWork = async (req: Request, res: Response) => {
   )
 
   const userId = req.user!.userId
+  
+  const data = {
+    ...body,
+    userId,
+    workDuration: workDuration,
+  }
 
-  const data = { ...body, userId, workDuration: workDuration }
   await projectWorkService.create(data)
 
   res.sendStatus(StatusCodes.CREATED)
@@ -58,7 +64,11 @@ const updateProjectWork = async (req: Request, res: Response) => {
     endTime
   )
 
-  const data = { ...body, workDuration: workDuration }
+  const data = {
+    ...body,
+    workDuration: workDuration,
+  }
+
   await projectWorkService.update(data, { id })
 
   res.sendStatus(StatusCodes.OK)
@@ -131,7 +141,11 @@ const getProjectWorkInWeek = async (req: Request, res: Response) => {
     typeof projectWorkValidator.getProjectWorkByWeekId
   >["params"]
 
-  const data = { userId, weekId, workType }
+  const data = {
+    userId,
+    weekId,
+    workType: workType && WorkType[workType.toUpperCase() as keyof typeof WorkType]
+  }
   const projectWorkEntries =
     await projectWorkService.getProjectWorkByWeekId(data)
 
@@ -153,7 +167,12 @@ const getProjectWorkInCourse = async (req: Request, res: Response) => {
     typeof projectWorkValidator.getProjectWorkByCourseId
   >["params"]
 
-  const data = { userId, courseId, workType }
+const data = {
+  userId,
+  courseId,
+  workType: workType && WorkType[workType.toUpperCase() as keyof typeof WorkType]
+}
+
   const projectWorkEntries =
     await projectWorkService.getProjectWorkByCourseId(data)
 
@@ -175,7 +194,11 @@ const getProjectWorkInProject = async (req: Request, res: Response) => {
     typeof projectWorkValidator.getProjectWorkByProjectId
   >["params"]
 
-  const data = { userId, projectId, workType }
+  const data = {
+    userId,
+    projectId,
+    workType: workType && WorkType[workType.toUpperCase() as keyof typeof WorkType]
+  }
   const projectWorkEntries =
     await projectWorkService.getProjectWorkByProjectId(data)
 

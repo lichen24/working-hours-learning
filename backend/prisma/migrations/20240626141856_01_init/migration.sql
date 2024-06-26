@@ -334,7 +334,7 @@ CREATE TABLE `project_works` (
     `weekId` VARCHAR(191) NOT NULL,
     `courseId` VARCHAR(191) NOT NULL,
     `userId` VARCHAR(191) NOT NULL,
-    `workType` ENUM('onsite', 'remote') NOT NULL,
+    `workType` ENUM('ONSITE', 'REMOTE') NOT NULL,
     `roleId` VARCHAR(191) NOT NULL,
     `workDescription` VARCHAR(191) NOT NULL,
     `startTime` DATETIME(3) NOT NULL,
