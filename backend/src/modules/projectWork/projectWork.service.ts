@@ -4,13 +4,6 @@ import { RequestError } from "../../utils/errors"
 import { StatusCodes } from "http-status-codes"
 
 /**
- * TODO: Refactor all functions
- * TODO: Commenting
- * TODO: Fix error handling
- * TODO: use ID as params in routes instead of body
- */
-
-/**
  * Function to create project work entry
  *
  * @param data - All necessary data to create project work entry
@@ -111,38 +104,24 @@ const updateProjectWorkAdmin = async (
 }
 
 /**
- * ! Used to get a single project work entry by ID
- * TODO: Comments
- * TODO: Better naming
- * TODO: Error handling
+ * Function to get a single project work entry by it's ID
+ * 
+ * @param unique - ID of the project work entry
+ * @returns - Project work entry object
  */
 const get = async (unique: Prisma.ProjectWorkWhereUniqueInput) => {
-  const work = await client.projectWork.findUnique({
+  const projectWorkEntry = await client.projectWork.findUnique({
     where: unique,
   })
 
-  if (!work) {
+  if (!projectWorkEntry) {
     throw new RequestError(
       StatusCodes.NOT_FOUND,
       "Project work entry with that ID not found!"
     )
   }
 
-  return work
-}
-
-/**
- * ! Is not used
- * ! I think the point is to get all project work entries by week's ID (could be changed to week number)
- * ! Includes all project work entries for all users in a specific week
- * TODO: Refactor
- * TODO: Finish route
- * TODO: Error handling
- */
-const getall = async (weekId: string) => {
-  return await client.projectWork.findMany({
-    where: { weekId: weekId },
-  })
+  return projectWorkEntry
 }
 
 /**
@@ -207,74 +186,15 @@ const getProjectWorkByProjectId = async (
   return projectWorkEntries
 }
 
-//Gets users course
-const getCourse = async (unique: Prisma.CourseWhereUniqueInput) => {
-  const course = await client.course.findUnique({
-    where: unique,
-  })
-  if (!course) {
-    throw new RequestError(StatusCodes.NOT_FOUND, "Foreign key error")
-  }
-  return course
-}
-//Gets users project
-const getProject = async (unique: Prisma.ProjectWhereUniqueInput) => {
-  const project = await client.project.findUnique({
-    where: unique,
-  })
-  if (!project) {
-    throw new RequestError(StatusCodes.NOT_FOUND, "Foreign key error")
-  }
-  return project
-}
-//Gets users week used for checking if exists the projectWeek could most likely be merged with getUsersWeek
-const getWeek = async (unique: Prisma.ProjectWeekWhereUniqueInput) => {
-  const project = await client.projectWeek.findUnique({
-    where: unique,
-  })
-  if (!project) {
-    throw new RequestError(StatusCodes.NOT_FOUND, "Foreign key error")
-  }
-  return project
-}
-
-const getRole = async (unique: Prisma.RoleWhereUniqueInput) => {
-  const Role = await client.role.findUnique({
-    where: unique,
-  })
-  if (!Role) {
-    throw new RequestError(StatusCodes.NOT_FOUND, "Foreign key error")
-  } else {
-    return Role
-  }
-}
-
-const getInternship = async (unique: Prisma.CourseWhereUniqueInput) => {
-  const Internship = await client.course.findUnique({
-    where: unique,
-  })
-  if (!Internship) {
-    throw new RequestError(StatusCodes.NOT_FOUND, "Foreign key error")
-  } else {
-    return Internship.isInternship
-  }
-}
-
 const projectWorkService = {
   create,
   get,
   update,
-  getall,
   updateProjectWorkAdmin,
   getProjectWorkByWeekId,
-  getProject,
-  getCourse,
-  getWeek,
   getProjectWorkByCourseId,
   deleteProjectWorkEntry,
   getProjectWorkByProjectId,
-  getRole,
-  getInternship,
 }
 
 export default projectWorkService

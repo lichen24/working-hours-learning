@@ -7,11 +7,6 @@ import { permissionMiddleware } from "../../middleware/permission"
 
 export const projectWorkRouter = express.Router()
 
-/**
- * TODO: Check all routes that they work, possible errors
- * TODO: use ID as params in routes instead of body
- */
-
 //Create project work
 projectWorkRouter.post(
   "/",

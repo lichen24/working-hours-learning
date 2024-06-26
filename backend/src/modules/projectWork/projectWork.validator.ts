@@ -1,11 +1,5 @@
 import { z } from "zod"
 
-/**
- * TODO: Commenting
- * TODO: Review everything
- * TODO: Fix possible problems
- */
-
 //Date must be in format 0000-00-00T00:00:00.000Z
 
 /**
@@ -40,6 +34,9 @@ const updateProjectWork = z.object({
   }),
 })
 
+/**
+ * Validator for accepting project work entries as admin by project work's ID
+ */
 const updateProjectWorkAdmin = z.object({
   body: z.object({
     adminsComment: z.string().optional(),
@@ -85,7 +82,7 @@ const getProjectWorkByCourseId = z.object({
 const getProjectWorkByProjectId = z.object({
   params: z.object({
     projectId: z.string(),
-    workType: z.enum(["remote", "onsite"]).optional()
+    workType: z.enum(["remote", "onsite"]).optional(),
   }),
 })
 
