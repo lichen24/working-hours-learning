@@ -1,5 +1,3 @@
-
-
 /**
  * Function to calculate work duration in minutes
  *
@@ -27,7 +25,7 @@ const workDurationInHours = (workDuration: number) => {
 
 /**
  * Function to calculate work time from multiple project work entries
- * 
+ *
  * @param entries - An array of work duration objects where work time is in minutes
  * @returns - An object which has total hours and total minutes
  */

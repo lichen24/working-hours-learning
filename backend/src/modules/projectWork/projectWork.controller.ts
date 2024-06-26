@@ -122,7 +122,7 @@ const getProjectWork = async (req: Request, res: Response) => {
  * Function to get all work hours per course by course's ID for currently logged in user
  * Takes course's ID from URL parameters
  * If given takes work type (remote/onsite) from URL parameters
- * 
+ *
  * Responds with OK(200) and an object of work time in hours and minutes
  */
 const getProjectWorkInCourse = async (req: Request, res: Response) => {
@@ -132,7 +132,8 @@ const getProjectWorkInCourse = async (req: Request, res: Response) => {
   >["params"]
 
   const data = { userId, courseId, workType }
-  const projectWorkEntries = await projectWorkService.getProjectWorkByCourseId(data)
+  const projectWorkEntries =
+    await projectWorkService.getProjectWorkByCourseId(data)
 
   const workTime = projectWorkUtils.combinedWorkHoursCalc(projectWorkEntries)
 
@@ -143,7 +144,7 @@ const getProjectWorkInCourse = async (req: Request, res: Response) => {
  * Function to get all work hours in a single week by week's ID for currently logged in user
  * Takes weekId from URL parameters
  * If given takes work type (remote/onsite) from URL parameters
- * 
+ *
  * Responds with OK(200) and an object which includes work time in hours and minutes
  */
 const getProjectWorkInWeek = async (req: Request, res: Response) => {
@@ -152,7 +153,7 @@ const getProjectWorkInWeek = async (req: Request, res: Response) => {
     typeof projectWorkValidator.getProjectWorkByWeekId
   >["params"]
 
-  const data = { userId, weekId, workType  }
+  const data = { userId, weekId, workType }
   const projectWorkEntries =
     await projectWorkService.getProjectWorkByWeekId(data)
 
@@ -165,7 +166,7 @@ const getProjectWorkInWeek = async (req: Request, res: Response) => {
  * Function to get work hours by project's ID
  * Takes project's ID from URL parameters
  * If given takes work type (remote/onsite) from URL parameters
- * 
+ *
  * Responds with OK(200) and an object which includes work time in hours and minutes
  */
 const getProjectWorkInProject = async (req: Request, res: Response) => {
@@ -174,9 +175,10 @@ const getProjectWorkInProject = async (req: Request, res: Response) => {
     typeof projectWorkValidator.getProjectWorkByProjectId
   >["params"]
 
-  const data = { userId, projectId, workType  }
-  const projectWorkEntries = await projectWorkService.getProjectWorkByProjectId(data)
-  
+  const data = { userId, projectId, workType }
+  const projectWorkEntries =
+    await projectWorkService.getProjectWorkByProjectId(data)
+
   const workTime = projectWorkUtils.combinedWorkHoursCalc(projectWorkEntries)
 
   res.status(StatusCodes.OK).json(workTime)

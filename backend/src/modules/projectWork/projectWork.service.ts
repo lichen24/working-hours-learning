@@ -105,7 +105,7 @@ const updateProjectWorkAdmin = async (
 
 /**
  * Function to get a single project work entry by it's ID
- * 
+ *
  * @param unique - ID of the project work entry
  * @returns - Project work entry object
  */
@@ -130,7 +130,9 @@ const get = async (unique: Prisma.ProjectWorkWhereUniqueInput) => {
  * @param input - Includes user's ID and course's ID
  * @returns - An array of project work entry objects
  */
-const getProjectWorkByCourseId = async (input: Prisma.ProjectWorkWhereInput) => {
+const getProjectWorkByCourseId = async (
+  input: Prisma.ProjectWorkWhereInput
+) => {
   const projectWorkEntries = await client.projectWork.findMany({
     where: input,
   })
@@ -165,7 +167,7 @@ const getProjectWorkByWeekId = async (input: Prisma.ProjectWorkWhereInput) => {
 
 /**
  * Function to get project work by project's ID for currently logged in user
- * 
+ *
  * @param input - Includes user's ID and project's ID
  * @returns - An array of project work entry objects
  */
