@@ -25,10 +25,18 @@ const workDurationInHours = (workDuration: number) => {
   return { workHours, workMinutes }
 }
 
+/**
+ * Function to calculate work time from multiple project work entries
+ * 
+ * @param entries - An array of work duration objects where work time is in minutes
+ * @returns - An object which has total hours and total minutes
+ */
 const combinedWorkHoursCalc = (entries: Array<{ workDuration: number }>) => {
   let totalHours = 0
   let totalMinutes = 0
 
+  //Calculating work in hours and minutes per each entry using workDurationInHours function
+  //And then adding them together
   entries.map((entry) => {
     const { workDuration } = entry
     const { workHours, workMinutes } = workDurationInHours(workDuration)
