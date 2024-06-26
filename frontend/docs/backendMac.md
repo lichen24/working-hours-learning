@@ -1,8 +1,8 @@
 # How to run the backend on Mac OS or Linux
 
-## 1. Make sure you have the access to the backend Git Lab
+## 1. Make sure you have access to the backend Git Lab called "Cataclysm"
 
-## 2. Read their documentation, on how to run it
+## 2. Read their documentation on how to run it
 
 ## 3. Quick start
 
@@ -31,21 +31,43 @@ brew install mariadb
 mysql.server start
 ```
 
-4.4. Log in as user or root.
+4.4. Log in as root.
 
 ```bash
-mysql
-
 sudo mysql -u root
 ```
 
-### 5. Configure ./setup.sh
+## 5. Configure ./setup.sh
 
 5.1. Sometimes, you need to make the script executable before you can run it. You can do this with the chmod command:
 
 ```bash
 chmod +x setup.sh
 ```
+
+5.2. Run the setup.sh sricpt
+
+```bash
+./setup.sh mysql root:root@localhost:3306/projectGate
+```
+
+### Incase you don't know your root password or it does not work
+
+Change your MySql password
+
+```bash
+sudo mysql
+```
+
+Then enter your Mac user password
+
+```bash
+ALTER USER 'root'@'localhost' IDENTIFIED BY 'newrootpassword';
+```
+
+Replacing newrootpassword with the password you wish to use for the MariaDB root user.
+
+Type `quit;` to exit MySql
 
 ### Update MariaDB (if needed)
 
@@ -59,4 +81,24 @@ Then, to upgrade MariaDB Server:
 
 ```bash
 brew upgrade mariadb
+```
+
+## 6. Create .env file out of example.env
+
+```bash
+cp example.env .env\n
+```
+
+## 7. Seed
+
+```bash
+npm run seed:up
+```
+
+### If there is some error in the backend, remember to try this
+
+```bash
+npm run seed:down
+
+npm run seed:up
 ```
