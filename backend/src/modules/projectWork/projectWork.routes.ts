@@ -23,14 +23,6 @@ projectWorkRouter.put(
   projectWorkController.updateProjectWork
 )
 
-//Delete project work
-projectWorkRouter.delete(
-  "/:id",
-  authMiddleware.verifyOrThrow,
-  validator(projectWorkValidator.getProjectWorkById),
-  projectWorkController.deleteProjectWork
-)
-
 //Approve project work as admin
 projectWorkRouter.put(
   "/admin/:id",
@@ -38,6 +30,14 @@ projectWorkRouter.put(
   permissionMiddleware.isAdmin,
   validator(projectWorkValidator.updateProjectWorkAdmin),
   projectWorkController.approveProjectWork
+)
+
+//Delete project work
+projectWorkRouter.delete(
+  "/:id",
+  authMiddleware.verifyOrThrow,
+  validator(projectWorkValidator.getProjectWorkById),
+  projectWorkController.deleteProjectWork
 )
 
 //Get singular work

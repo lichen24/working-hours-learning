@@ -46,28 +46,6 @@ const update = async (
 }
 
 /**
- * Function to delete project work entry
- *
- * @param unique - Project work's ID from URL params
- * @returns - Deleted project work entry object
- */
-const deleteProjectWorkEntry = async (
-  unique: Prisma.ProjectWorkWhereUniqueInput
-) => {
-  const existingWorkEntry = await client.projectWork.findUnique({
-    where: unique,
-  })
-
-  if (!existingWorkEntry) {
-    throw new RequestError(StatusCodes.NOT_FOUND, "Work entry not found!")
-  }
-
-  return await client.projectWork.delete({
-    where: unique,
-  })
-}
-
-/**
  * Function for admin to approve project work entry
  * Checks if the entry is denied that there has to be a comment
  *
@@ -104,12 +82,34 @@ const updateProjectWorkAdmin = async (
 }
 
 /**
+ * Function to delete project work entry
+ *
+ * @param unique - Project work's ID from URL params
+ * @returns - Deleted project work entry object
+ */
+const deleteProjectWorkEntry = async (
+  unique: Prisma.ProjectWorkWhereUniqueInput
+) => {
+  const existingWorkEntry = await client.projectWork.findUnique({
+    where: unique,
+  })
+
+  if (!existingWorkEntry) {
+    throw new RequestError(StatusCodes.NOT_FOUND, "Work entry not found!")
+  }
+
+  return await client.projectWork.delete({
+    where: unique,
+  })
+}
+
+/**
  * Function to get a single project work entry by it's ID
  *
  * @param unique - ID of the project work entry
  * @returns - Project work entry object
  */
-const get = async (unique: Prisma.ProjectWorkWhereUniqueInput) => {
+const getProjectWorkById = async (unique: Prisma.ProjectWorkWhereUniqueInput) => {
   const projectWorkEntry = await client.projectWork.findUnique({
     where: unique,
   })
@@ -120,8 +120,26 @@ const get = async (unique: Prisma.ProjectWorkWhereUniqueInput) => {
       "Project work entry with that ID not found!"
     )
   }
-
+  
   return projectWorkEntry
+}
+
+/**
+ * Function to get project work by week's ID for currently logged in user
+ *
+ * @param input - Includes user's ID and week's ID
+ * @returns - An array of project work entry objects
+ */
+const getProjectWorkByWeekId = async (input: Prisma.ProjectWorkWhereInput) => {
+  const projectWorkEntries = await client.projectWork.findMany({
+    where: input,
+  })
+
+  if (!projectWorkEntries.length) {
+    throw new RequestError(StatusCodes.NOT_FOUND, "Work entries not found!")
+  }
+
+  return projectWorkEntries
 }
 
 /**
@@ -147,23 +165,6 @@ const getProjectWorkByCourseId = async (
   return projectWorkEntries
 }
 
-/**
- * Function to get project work by week's ID for currently logged in user
- *
- * @param input - Includes user's ID and week's ID
- * @returns - An array of project work entry objects
- */
-const getProjectWorkByWeekId = async (input: Prisma.ProjectWorkWhereInput) => {
-  const projectWorkEntries = await client.projectWork.findMany({
-    where: input,
-  })
-
-  if (!projectWorkEntries.length) {
-    throw new RequestError(StatusCodes.NOT_FOUND, "Work entries not found!")
-  }
-
-  return projectWorkEntries
-}
 
 /**
  * Function to get project work by project's ID for currently logged in user
@@ -190,12 +191,12 @@ const getProjectWorkByProjectId = async (
 
 const projectWorkService = {
   create,
-  get,
   update,
   updateProjectWorkAdmin,
+  deleteProjectWorkEntry,
+  getProjectWorkById,
   getProjectWorkByWeekId,
   getProjectWorkByCourseId,
-  deleteProjectWorkEntry,
   getProjectWorkByProjectId,
 }
 

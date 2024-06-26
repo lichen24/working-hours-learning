@@ -65,21 +65,6 @@ const updateProjectWork = async (req: Request, res: Response) => {
 }
 
 /**
- * Function to delete project work entry
- * Gets ID from URL params
- *
- * Responds with OK(200)
- */
-const deleteProjectWork = async (req: Request, res: Response) => {
-  const { id } = req.params as z.infer<
-    typeof projectWorkValidator.getProjectWorkById
-  >["params"]
-
-  await projectWorkService.deleteProjectWorkEntry({ id })
-  res.sendStatus(StatusCodes.OK)
-}
-
-/**
  * Function to approve project work entry as admin
  * Takes project work's ID from URL as params
  *
@@ -100,6 +85,21 @@ const approveProjectWork = async (req: Request, res: Response) => {
 }
 
 /**
+ * Function to delete project work entry
+ * Gets ID from URL params
+ *
+ * Responds with OK(200)
+ */
+const deleteProjectWork = async (req: Request, res: Response) => {
+  const { id } = req.params as z.infer<
+    typeof projectWorkValidator.getProjectWorkById
+  >["params"]
+
+  await projectWorkService.deleteProjectWorkEntry({ id })
+  res.sendStatus(StatusCodes.OK)
+}
+
+/**
  * Function to get work hours by project work's ID
  * Takes ID from URL as parameters
  *
@@ -110,34 +110,12 @@ const getProjectWork = async (req: Request, res: Response) => {
     typeof projectWorkValidator.getProjectWorkById
   >["params"]
 
-  const projectWorkEntry = await projectWorkService.get({ id })
+  const projectWorkEntry = await projectWorkService.getProjectWorkById({ id })
   const workInHours = projectWorkUtils.workDurationInHours(
     projectWorkEntry.workDuration
   )
 
   res.status(StatusCodes.OK).json(workInHours)
-}
-
-/**
- * Function to get all work hours per course by course's ID for currently logged in user
- * Takes course's ID from URL parameters
- * If given takes work type (remote/onsite) from URL parameters
- *
- * Responds with OK(200) and an object of work time in hours and minutes
- */
-const getProjectWorkInCourse = async (req: Request, res: Response) => {
-  const userId = req.user!.userId
-  const { courseId, workType } = req.params as z.infer<
-    typeof projectWorkValidator.getProjectWorkByCourseId
-  >["params"]
-
-  const data = { userId, courseId, workType }
-  const projectWorkEntries =
-    await projectWorkService.getProjectWorkByCourseId(data)
-
-  const workTime = projectWorkUtils.combinedWorkHoursCalc(projectWorkEntries)
-
-  res.status(StatusCodes.OK).json(workTime)
 }
 
 /**
@@ -156,6 +134,28 @@ const getProjectWorkInWeek = async (req: Request, res: Response) => {
   const data = { userId, weekId, workType }
   const projectWorkEntries =
     await projectWorkService.getProjectWorkByWeekId(data)
+
+  const workTime = projectWorkUtils.combinedWorkHoursCalc(projectWorkEntries)
+
+  res.status(StatusCodes.OK).json(workTime)
+}
+
+/**
+ * Function to get all work hours per course by course's ID for currently logged in user
+ * Takes course's ID from URL parameters
+ * If given takes work type (remote/onsite) from URL parameters
+ *
+ * Responds with OK(200) and an object of work time in hours and minutes
+ */
+const getProjectWorkInCourse = async (req: Request, res: Response) => {
+  const userId = req.user!.userId
+  const { courseId, workType } = req.params as z.infer<
+    typeof projectWorkValidator.getProjectWorkByCourseId
+  >["params"]
+
+  const data = { userId, courseId, workType }
+  const projectWorkEntries =
+    await projectWorkService.getProjectWorkByCourseId(data)
 
   const workTime = projectWorkUtils.combinedWorkHoursCalc(projectWorkEntries)
 
@@ -187,8 +187,8 @@ const getProjectWorkInProject = async (req: Request, res: Response) => {
 export const projectWorkController = {
   createNewProjectWork,
   updateProjectWork,
-  deleteProjectWork,
   approveProjectWork,
+  deleteProjectWork,
   getProjectWork,
   getProjectWorkInWeek,
   getProjectWorkInCourse,
