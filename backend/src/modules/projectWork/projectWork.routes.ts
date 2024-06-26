@@ -18,6 +18,7 @@ projectWorkRouter.post(
 //Update project work
 projectWorkRouter.put(
   "/:id",
+  authMiddleware.verifyOrThrow,
   validator(projectWorkValidator.updateProjectWork),
   projectWorkController.updateProjectWork
 )
