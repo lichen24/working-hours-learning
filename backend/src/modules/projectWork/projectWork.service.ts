@@ -165,7 +165,6 @@ const getProjectWorkByCourseId = async (
   return projectWorkEntries
 }
 
-
 /**
  * Function to get project work by project's ID for currently logged in user
  *
