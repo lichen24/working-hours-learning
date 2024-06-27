@@ -1,8 +1,8 @@
 import { StatusCodes } from "http-status-codes"
 import client from "../../db/prisma"
 import { RequestError } from "../../utils/errors"
-import { Request, Response } from "express"
-import { Prisma, Semester } from "@prisma/client"
+import { Prisma } from "@prisma/client"
+import { playbookUtils } from "./playbook.utils"
 
 /**
  * Function to create a new playbook entry
@@ -57,7 +57,7 @@ const update = async (
   data: Prisma.PlayBookEntryUpdateInput,
   unique: Prisma.PlayBookEntryWhereUniqueInput["studentId"]
 ) => {
-  const currentSemester = getSemesterFromMonth()
+  const currentSemester = playbookUtils.getSemesterFromMonth()
   const playbooks = await client.playBookEntry.findMany({
     where: { studentId: unique, semester: currentSemester },
   })
@@ -87,6 +87,25 @@ const update = async (
     data: {
       internshipLength: data.internshipLength,
     },
+  })
+}
+
+/**
+ * Used to delete playbooks by their ID
+ *
+ * @param id - Playbook's ID
+ */
+const deleteById = async (id: string) => {
+  const playbook = await client.playBookEntry.findUnique({
+    where: { id },
+  })
+
+  if (!playbook) {
+    throw new RequestError(StatusCodes.NOT_FOUND, "Playbook entry not found")
+  }
+
+  await client.playBookEntry.delete({
+    where: { id },
   })
 }
 
@@ -158,103 +177,12 @@ const getByCourseId = async (
   return playbook
 }
 
-/**
- * Used to delete playbooks by their ID
- *
- * @param id - Playbook's ID
- */
-const deleteById = async (id: string) => {
-  const playbook = await client.playBookEntry.findUnique({
-    where: { id },
-  })
-
-  if (!playbook) {
-    throw new RequestError(StatusCodes.NOT_FOUND, "Playbook entry not found")
-  }
-
-  await client.playBookEntry.delete({
-    where: { id },
-  })
-}
-
-/**
- * Function to get student's courses and process them
- *
- * @param studentId - Student's ID
- * @returns student's courses
- */
-const getStudentsCourses = async (studentId: string) => {
-  const courses = await client.coursesOnStudent.findMany({
-    where: {
-      studentId: studentId,
-    },
-    include: { course: true },
-  })
-  return courses
-}
-
-/**
- * Function to get student's course information
- *
- * @returns course's ID and if the course is an internship
- */
-const getCourseInfoForStudent = async (req: Request, res: Response) => {
-  const userId = req.user!.userId
-
-  const studentsCourses = await playbookService.getStudentsCourses(userId)
-  const reversedStudentsCourses = studentsCourses.slice().reverse()
-
-  const isIntern = reversedStudentsCourses.some(
-    (course) => course.course.isInternship
-  )
-
-  let courseId
-  if (isIntern) {
-    const internshipCourse = reversedStudentsCourses.find(
-      (course) => course.course.isInternship
-    )
-
-    if (!internshipCourse) {
-      throw new RequestError(StatusCodes.NOT_FOUND, "Undefined")
-    }
-    courseId = internshipCourse.courseId
-  } else {
-    if (reversedStudentsCourses.length > 0) {
-      courseId = reversedStudentsCourses[0].courseId
-    } else {
-      throw new RequestError(StatusCodes.NOT_FOUND, "Course not found")
-    }
-  }
-  return { courseId, isIntern }
-}
-
-/**
- * Function that determines the current semester based on provided month
- *
- * @returns - The current semester: SPRING for january to April, SUMMER for May to August and AUTUMN for September to December
- */
-
-const getSemesterFromMonth = (): Semester => {
-  const currentMonth = new Date().getMonth() + 1
-
-  if (currentMonth >= 1 && currentMonth <= 4) {
-    return "SPRING"
-  } else if (currentMonth >= 5 && currentMonth <= 8) {
-    return "SUMMER"
-  } else {
-    return "AUTUMN"
-  }
-}
-
 export const playbookService = {
   create,
+  update,
+  deleteById,
   getAll,
   getById,
-  deleteById,
-  getStudentsCourses,
   getByStudentId,
   getByCourseId,
-  getSemesterFromMonth,
-  getCourseInfoForStudent,
-  update,
 }

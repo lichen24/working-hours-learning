@@ -24,6 +24,15 @@ playbookRouter.put(
   playbookController.updatePlaybookByStudentId
 )
 
+//Route for deleting a playbook by its ID from DELETE requests
+playbookRouter.delete(
+  "/:id",
+  authMiddleware.verifyOrThrow,
+  permissionMiddleware.isAdmin,
+  validator(playbookValidator.deletePlaybookById),
+  playbookController.deletePlaybookById
+)
+
 //Route for fetching all playbooks from GET requests
 playbookRouter.get(
   "/",
@@ -55,13 +64,4 @@ playbookRouter.get(
   authMiddleware.verifyOrThrow,
   validator(playbookValidator.getPlaybookByCourseId),
   playbookController.listPlayBooksByCourseId
-)
-
-//Route for deleting a playbook by its ID from DELETE requests
-playbookRouter.delete(
-  "/:id",
-  authMiddleware.verifyOrThrow,
-  permissionMiddleware.isAdmin,
-  validator(playbookValidator.deletePlaybookById),
-  playbookController.deletePlaybookById
 )
