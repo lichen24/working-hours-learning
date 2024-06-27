@@ -135,7 +135,7 @@ const getProjectWorkByWeekId = async (input: Prisma.ProjectWorkWhereInput) => {
     where: input,
   })
 
-  if (!projectWorkEntries.length && input.workType) {
+  if (!projectWorkEntries.length && !input.workType) {
     throw new RequestError(
       StatusCodes.NOT_FOUND,
       "No project work entries not found!"
