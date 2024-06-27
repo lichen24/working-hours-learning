@@ -107,7 +107,9 @@ const deleteProjectWorkEntry = async (
  * @param unique - ID of the project work entry
  * @returns - Project work entry object
  */
-const getProjectWorkById = async (unique: Prisma.ProjectWorkWhereUniqueInput) => {
+const getProjectWorkById = async (
+  unique: Prisma.ProjectWorkWhereUniqueInput
+) => {
   const projectWorkEntry = await client.projectWork.findUnique({
     where: unique,
   })
@@ -118,7 +120,7 @@ const getProjectWorkById = async (unique: Prisma.ProjectWorkWhereUniqueInput) =>
       "Project work entry with that ID not found!"
     )
   }
-  
+
   return projectWorkEntry
 }
 
