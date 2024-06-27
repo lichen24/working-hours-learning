@@ -1,9 +1,9 @@
 import express from "express"
 import validator from "../../middleware/validator"
-import { projectWorkValidator } from "./projectWork.validator"
-import { projectWorkController } from "./projectWork.controller"
 import { authMiddleware } from "../../middleware/auth"
 import { permissionMiddleware } from "../../middleware/permission"
+import { projectWorkValidator } from "./projectWork.validator"
+import { projectWorkController } from "./projectWork.controller"
 
 export const projectWorkRouter = express.Router()
 
