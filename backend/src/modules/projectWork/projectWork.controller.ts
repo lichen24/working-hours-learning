@@ -3,7 +3,7 @@ import { z } from "zod"
 import projectWorkService from "./projectWork.service"
 import { projectWorkValidator } from "./projectWork.validator"
 import { StatusCodes } from "http-status-codes"
-import { projectWorkUtils } from "./projectWorkUtils"
+import { projectWorkUtils } from "./projectWork.utils"
 import { WorkType } from "@prisma/client"
 
 /**
