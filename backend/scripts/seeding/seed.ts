@@ -25,7 +25,7 @@ import {
   hardcodedNotifications,
 } from "./data"
 import { generateReservables } from "./varausapp-data"
-import { ApplicationStatus } from "@prisma/client"
+import { ApplicationStatus, WorkType } from "@prisma/client"
 
 async function main() {
   //  Varausapp seed data   //
@@ -347,6 +347,10 @@ async function main() {
       )
     }
   }
+  const workTypes = [
+    WorkType.ONSITE,
+    WorkType.REMOTE,
+  ]
   for (let i = 0; i < 15; i++) {
     const randomUser = user[i % 12]
     const project = hardcodedProjects[i % 4]
@@ -356,6 +360,7 @@ async function main() {
     let randomAcceptStatus = randomItem([true, false])
     let randomStatus = randomItem([true, false])
     const randomWeekNr = randomItem([40, 50, 51, 43, 35, 2])
+    const randomWorkType= randomItem(workTypes)
 
     let comment = ""
     if (!randomAcceptStatus) {
@@ -394,7 +399,7 @@ async function main() {
           userId: randomUser.id,
           courseId: course.id,
           weekId: entryNumberId,
-          remoteWork: randomStatus,
+          workType: randomWorkType,
           adminsComment: comment,
           roleId: randomRole.id,
         },

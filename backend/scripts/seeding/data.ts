@@ -18,6 +18,7 @@ import {
   PeerAssessment,
   SelfAssessment,
   EventType,
+  WorkType,
 } from "@prisma/client"
 import bcrypt from "bcrypt"
 import { v4 as uuid } from "uuid"
@@ -636,11 +637,14 @@ export const hardcodedProjectWorks: CreateProjectWorkSeed[] = [
     weekId: "",
     courseId: hardcodedCourse[0].id,
     userId: uuid(),
-    remoteWork: false,
+    workType: WorkType.ONSITE,
     roleId: hardcodedRoles[0].id,
     workDescription: "I have worked",
     startTime: new Date("2024-01-20 08:00:00"),
     endTime: new Date("2024-01-20 16:00:00"),
+    workDuration: 480,
+    accepted: false,
+    sent: false,
     adminsComment: "",
   },
 ]
