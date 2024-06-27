@@ -1,7 +1,7 @@
 import { StatusCodes } from "http-status-codes"
+import { Prisma } from "@prisma/client"
 import client from "../../db/prisma"
 import { RequestError } from "../../utils/errors"
-import { Prisma } from "@prisma/client"
 import { playbookUtils } from "./playbook.utils"
 
 /**

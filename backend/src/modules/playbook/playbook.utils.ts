@@ -1,7 +1,7 @@
-import { Semester } from "@prisma/client"
-import { RequestError } from "../../utils/errors"
 import { StatusCodes } from "http-status-codes"
 import { Request, Response } from "express"
+import { Semester } from "@prisma/client"
+import { RequestError } from "../../utils/errors"
 import client from "../../db/prisma"
 
 /**
