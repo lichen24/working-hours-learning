@@ -20,19 +20,27 @@ const createCourse = async (req: Request, res: Response) => {
 
 /**
  * Function to get all courses
+ *
+ * Responds with OK(200) and a json which has an array of course objects
  */
 const getAllCourses = async (req: Request, res: Response) => {
   const courses = await courseService.getAll()
   res.status(StatusCodes.OK).json(courses)
 }
 
+/**
+ * Function to get course by it's ID
+ * Takes course's ID from URL parameters
+ *
+ * Responds with OK(200) and a json which has a course object
+ */
 const getCourseById = async (req: Request, res: Response) => {
-  const { courseId } = req.params as z.infer<
+  const { id } = req.params as z.infer<
     typeof courseValidator.getCourseValidator
   >["params"]
 
-  const course = await courseService.getById({ id: courseId })
-  res.json(course)
+  const course = await courseService.getById({ id })
+  res.status(StatusCodes.OK).json(course)
 }
 
 export const courseController = {

@@ -39,11 +39,19 @@ const getAll = async () => {
   return courses
 }
 
+/**
+ * Function to get course's by ID
+ *
+ * @param unique - course's ID
+ * @returns - a course object
+ */
 const getById = async (unique: Prisma.CourseWhereUniqueInput) => {
   const course = await client.course.findUnique({ where: unique })
+
   if (!course) {
     throw new RequestError(StatusCodes.NOT_FOUND, "course not found")
   }
+
   return course
 }
 
