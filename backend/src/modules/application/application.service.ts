@@ -89,12 +89,12 @@ const getApplicationById = async (
 /**
  * Function to get the count of open positions in a project for a specific role
  */
-async function getProjectPositionsOpenCount(
-  openPositionId: string
-): Promise<number> {
+const getProjectPositionsOpenCount = async (
+  unique: Prisma.ApplicationsOnProjectWhereUniqueInput["id"]
+): Promise<number> => {
   const openPositionsOnProject = await client.openPositionsOnProject.findUnique(
     {
-      where: { id: openPositionId },
+      where: { id: unique },
       select: {
         count: true,
         projectId: true,
