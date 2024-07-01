@@ -11,7 +11,7 @@ const createCourseValidator = z.object({
 
 const getCourseValidator = z.object({
   params: z.object({
-    courseId: z.string(),
+    id: z.string(),
   }),
 })
 

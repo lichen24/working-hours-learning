@@ -23,7 +23,7 @@ courseRouter.get("/", courseController.getAllCourses)
 
 // Get course by it's ID
 courseRouter.get(
-  "/:courseId",
+  "/:id",
   validator(courseValidator.getCourseValidator),
   courseController.getCourseById
 )
