@@ -7,6 +7,11 @@ import userService from "../users/user.service"
 import { applicationService } from "./application.service"
 import { applicationValidator } from "./application.validator"
 
+/**
+ * Function to create new application to project
+ *
+ * Responds with CREATED(201)
+ */
 const createApplication = async (req: Request, res: Response) => {
   const body = req.body as z.infer<
     typeof applicationValidator.createApplicationValidation
@@ -27,34 +32,26 @@ const createApplication = async (req: Request, res: Response) => {
     applicantId: userId,
     roleId: openPositionOnProject.roleId,
   }
-  
+
   await applicationService.createApplication(data)
 
   res.sendStatus(StatusCodes.CREATED)
 }
 
+/**
+ * Function to get application by it's ID as PM or higher permissions
+ * Takes application's ID from URL parameters
+ * 
+ * Responds with OK(200) and a json object of the application
+ */
 const getApplication = async (req: Request, res: Response) => {
-  const query = req.params as z.infer<
+  const { applicationId } = req.params as z.infer<
     typeof applicationValidator.getApplicationValidation
   >["params"]
-  const user = await userService.get({ id: req.user!.userId })
 
-  if (!user) {
-    throw new RequestError(StatusCodes.BAD_REQUEST, "User not found.")
-  }
+  const application = await applicationService.getApplicationById(applicationId)
 
-  if (user.privilege === Privilege.STUDENT) {
-    throw new RequestError(
-      StatusCodes.FORBIDDEN,
-      "You do not have the privilege required to use this action."
-    )
-  }
-
-  const results = await applicationService.getApplicationById(
-    query.applicationId
-  )
-
-  res.json(results)
+  res.status(StatusCodes.OK).json(application)
 }
 
 export const applicationController = {
