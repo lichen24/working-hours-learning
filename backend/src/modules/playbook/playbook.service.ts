@@ -84,9 +84,7 @@ const update = async (
 
   return await client.playBookEntry.update({
     where: { id: latestPlaybook.id },
-    data: {
-      internshipLength: data.internshipLength,
-    },
+    data
   })
 }
 
