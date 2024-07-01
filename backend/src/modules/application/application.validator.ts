@@ -15,7 +15,7 @@ const createApplicationValidation = z.object({
 
 const getApplicationValidation = z.object({
   params: z.object({
-    applicationId: z.string(),
+    id: z.string(),
   }),
 })
 

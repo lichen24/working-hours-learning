@@ -52,11 +52,13 @@ const createApplication = async (req: Request, res: Response) => {
  * Responds with OK(200) and a json object of the application
  */
 const getApplication = async (req: Request, res: Response) => {
-  const { applicationId } = req.params as z.infer<
+  const { id } = req.params as z.infer<
     typeof applicationValidator.getApplicationValidation
   >["params"]
 
-  const application = await applicationService.getApplicationById(applicationId)
+  const application = await applicationService.getApplicationById({
+    id,
+  })
 
   res.status(StatusCodes.OK).json(application)
 }

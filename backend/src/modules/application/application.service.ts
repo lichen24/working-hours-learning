@@ -59,10 +59,10 @@ const createApplication = async (
  * @returns - Application object
  */
 const getApplicationById = async (
-  unique: Prisma.ApplicationsOnProjectWhereUniqueInput["id"]
+  unique: Prisma.ApplicationsOnProjectWhereUniqueInput
 ) => {
   const application = await client.applicationsOnProject.findUnique({
-    where: { id: unique },
+    where: unique,
     include: {
       applicant: {
         select: {
