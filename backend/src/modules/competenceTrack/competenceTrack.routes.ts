@@ -1,15 +1,20 @@
 import express from "express"
 import { competenceTrackController } from "./competenceTrack.controller"
+import validator from "../../middleware/validator"
+import { competenceTrackValidator } from "./competenceTrack.validator"
+import { permissionMiddleware } from "../../middleware/permission"
 
 export const competenceTrackRouter = express.Router()
-
-// Get all competence tracks
-competenceTrackRouter.get("/", competenceTrackController.getCompetenceTracks)
 
 // Create a new competence track
 competenceTrackRouter.post(
   "/",
-  competenceTrackController.createNewCompetenceTrack
+  competenceTrackController.createNewCompetenceTrack,
+  permissionMiddleware.isAdmin,
+  validator(competenceTrackValidator.createCompetenceTrack)
 )
+
+// Get all competence tracks
+competenceTrackRouter.get("/", competenceTrackController.getAllCompetenceTracks)
 
 // TODO: Add PUT, DELETE and GET BY ID
