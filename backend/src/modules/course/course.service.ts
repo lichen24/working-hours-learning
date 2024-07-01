@@ -42,8 +42,8 @@ async function isUserInActiveCourse(userId: string): Promise<boolean> {
   const result = await client.coursesOnStudent.findFirst({
     where: { studentId: userId, course: { isActive: true } },
   })
-
-  return !result
+  
+  return !!result
 }
 
 const getRequiredHours = async (unique: Prisma.CourseWhereUniqueInput) => {
