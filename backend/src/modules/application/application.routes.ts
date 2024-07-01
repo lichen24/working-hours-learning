@@ -3,6 +3,7 @@ import { authMiddleware } from "../../middleware/auth"
 import validator from "../../middleware/validator"
 import { applicationController } from "./application.controller"
 import { applicationValidator } from "./application.validator"
+import { permissionMiddleware } from "../../middleware/permission"
 
 export const applicationRouter = express.Router()
 
@@ -18,6 +19,7 @@ applicationRouter.post(
 applicationRouter.get(
   "/:applicationId",
   authMiddleware.verifyOrThrow,
+  permissionMiddleware.isPM,
   validator(applicationValidator.getApplicationValidation),
   applicationController.getApplication
 )

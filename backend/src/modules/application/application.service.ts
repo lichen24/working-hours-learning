@@ -4,6 +4,11 @@ import client from "../../db/prisma"
 import { RequestError } from "../../utils/errors"
 import { courseService } from "../course/course.service"
 
+/**
+ * Function to create a new application
+ *
+ * @param input - Includes applications body, priority number, project's ID, Applicant's ID (userId) and role's ID
+ */
 const createApplication = async (
   input: Prisma.ApplicationsOnProjectUncheckedCreateInput
 ) => {
@@ -35,9 +40,17 @@ const createApplication = async (
   })
 }
 
-const getApplicationById = async (applicationId: string) => {
-  return await client.applicationsOnProject.findUnique({
-    where: { id: applicationId },
+/**
+ * Function to get application by it's ID
+ *
+ * @param unique - Application's ID
+ * @returns - Application object
+ */
+const getApplicationById = async (
+  unique: Prisma.ApplicationsOnProjectWhereUniqueInput["id"]
+) => {
+  const application = await client.applicationsOnProject.findUnique({
+    where: { id: unique },
     include: {
       applicant: {
         select: {
@@ -62,6 +75,15 @@ const getApplicationById = async (applicationId: string) => {
       },
     },
   })
+
+  if (!application) {
+    throw new RequestError(
+      StatusCodes.NOT_FOUND,
+      "Application with that ID not found!"
+    )
+  }
+
+  return application
 }
 
 /**
