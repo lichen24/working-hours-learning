@@ -32,11 +32,11 @@ const create = async (input: Prisma.CompetenceTrackCreateInput) => {
  * @param data - Updated name of the competence track
  */
 const update = async (
-  unique: Prisma.CompetenceTrackWhereUniqueInput["id"],
+  unique: Prisma.CompetenceTrackWhereUniqueInput,
   data: Prisma.CompetenceTrackUpdateInput
 ) => {
   const competenceTrack = await client.competenceTrack.findUnique({
-    where: { id: unique },
+    where: unique,
   })
 
   if (!competenceTrack) {
@@ -47,16 +47,16 @@ const update = async (
   }
 
   await client.competenceTrack.update({
-    where: { id: unique },
+    where: unique,
     data,
   })
 }
 
 const deleteCompetenceTrack = async (
-  unique: Prisma.CompetenceTrackWhereUniqueInput["id"]
+  unique: Prisma.CompetenceTrackWhereUniqueInput
 ) => {
   const competenceTrack = await client.competenceTrack.findUnique({
-    where: { id: unique },
+    where: unique,
   })
 
   if (!competenceTrack) {
@@ -67,7 +67,7 @@ const deleteCompetenceTrack = async (
   }
 
   await client.competenceTrack.delete({
-    where: { id: unique },
+    where: unique,
   })
 }
 
@@ -93,10 +93,10 @@ const getAll = async () => {
  * @returns - Competence track object
  */
 const getById = async (
-  unique: Prisma.CompetenceTrackWhereUniqueInput["id"]
+  unique: Prisma.CompetenceTrackWhereUniqueInput
 ) => {
   const competenceTrack = await client.competenceTrack.findUnique({
-    where: { id: unique },
+    where: unique ,
   })
 
   if (!competenceTrack) {
