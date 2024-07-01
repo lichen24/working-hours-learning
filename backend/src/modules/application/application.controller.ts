@@ -3,6 +3,7 @@ import { StatusCodes } from "http-status-codes"
 import { z } from "zod"
 import { applicationService } from "./application.service"
 import { applicationValidator } from "./application.validator"
+import { RequestError } from "../../utils/errors"
 
 /**
  * Function to create new application to project
@@ -16,7 +17,15 @@ const createApplication = async (req: Request, res: Response) => {
 
   const userId = req.user!.userId
 
-  await applicationService.getProjectPositionsOpenCount(body.openPositionId)
+  const positionsOpen = await applicationService.getProjectPositionsOpenCount(
+    body.openPositionId
+  )
+  if (positionsOpen === 0) {
+    throw new RequestError(
+      StatusCodes.BAD_REQUEST,
+      "There are no open positions for this role!"
+    )
+  }
 
   const openPositionOnProject = await applicationService.getOpenPositionById(
     body.openPositionId
@@ -38,7 +47,7 @@ const createApplication = async (req: Request, res: Response) => {
 /**
  * Function to get application by it's ID as PM or higher permissions
  * Takes application's ID from URL parameters
- * 
+ *
  * Responds with OK(200) and a json object of the application
  */
 const getApplication = async (req: Request, res: Response) => {
