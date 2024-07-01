@@ -4,7 +4,7 @@ import { HeroImage } from "../../components/HeroImage"
 import projectsPageHero from "../../assets/projectsPageHero.png"
 import { SearchBar } from "./components/SearchBar"
 import { StaffContainer } from "./components/StaffContainer"
-import { useState } from "react"
+import { useEffect, useState } from "react"
 import { Route } from "../../routes/staff.lazy"
 import { StaffProfileWithRole } from "../../types/StaffProps"
 import { useFilteredStaff } from "./components/useFilteredStaff"
@@ -13,7 +13,21 @@ export default function Staff() {
   const staff = Route.useLoaderData<StaffProfileWithRole>()
   const [, setSortingValues] = useState<string[]>([])
   const [nameSearchValue, setNameSearchValue] = useState<string>("")
+  const [activeIndexTab, setActiveIndexTab] = useState(0)
+  const [searchPerformed, setSearchPerformed] = useState(false)
   const { staffShowing, staffCount } = useFilteredStaff(staff, nameSearchValue)
+
+  //use to reset tab index to 0 so alway show the first tab after search
+  useEffect(() => {
+    if (nameSearchValue && !searchPerformed) {
+      setActiveIndexTab(0)
+      setSearchPerformed(true)
+    }
+  }),
+    [nameSearchValue, searchPerformed]
+  useEffect(() => {
+    setSearchPerformed(false)
+  }, [nameSearchValue])
 
   return (
     <PageContainer>
@@ -86,7 +100,11 @@ export default function Staff() {
           </>
         )}
       </Flex>
-      <StaffContainer staff={staffShowing} />
+      <StaffContainer
+        staff={staffShowing}
+        activeIndexTab={activeIndexTab}
+        setActiveIndexTab={setActiveIndexTab}
+      />
     </PageContainer>
   )
 }

@@ -10,7 +10,15 @@ import {
 import { StaffProfileWithRole } from "../../../types/StaffProps"
 import { StaffCard } from "./StaffCard"
 
-export const StaffContainer = ({ staff }: { staff: StaffProfileWithRole }) => {
+export const StaffContainer = ({
+  staff,
+  activeIndexTab,
+  setActiveIndexTab,
+}: {
+  staff: StaffProfileWithRole
+  activeIndexTab: number
+  setActiveIndexTab: (index: number) => void
+}) => {
   const categories = [
     { label: "theFIRMA Teachers", role: "teachers" },
     { label: "Project Managers", role: "projectManager" },
@@ -19,7 +27,7 @@ export const StaffContainer = ({ staff }: { staff: StaffProfileWithRole }) => {
     { label: "Mentors", role: "mentors" },
   ]
 
-  //Create an array that just includes only tabs with staff members
+  //An array that just includes only tabs with staff members
   const filteredCategories = categories.filter(
     ({ role }) => staff[role as keyof StaffProfileWithRole]?.length > 0
   )
@@ -35,7 +43,12 @@ export const StaffContainer = ({ staff }: { staff: StaffProfileWithRole }) => {
       border="1px"
       borderColor={"#CCCCCC"}
     >
-      <Tabs position="relative" variant="unstyled">
+      <Tabs
+        position="relative"
+        variant="unstyled"
+        index={activeIndexTab}
+        onChange={setActiveIndexTab}
+      >
         <TabList mt="10px" borderBottom="1px" borderColor="#CCCCCC">
           {filteredCategories.map(({ label }) => (
             <Tab
@@ -52,6 +65,7 @@ export const StaffContainer = ({ staff }: { staff: StaffProfileWithRole }) => {
           height="1px"
           bg="firma.main"
           borderRadius="1px"
+          tabIndex={activeIndexTab}
         />
         <TabPanels color="black">
           {filteredCategories.map(({ role }, index) => (

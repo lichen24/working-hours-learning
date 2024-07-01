@@ -34,6 +34,7 @@ export const useFilteredStaff = (
           s.firstName.toLowerCase().includes(nameSearchValue.toLowerCase()) ||
           s.lastName.toLowerCase().includes(nameSearchValue.toLowerCase())
       ),
+      //TODO: add for qa and some
       qa: [],
       some: [],
     }
