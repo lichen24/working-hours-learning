@@ -53,6 +53,28 @@ const update = async (
 }
 
 /**
+ * Function to delete course by it's ID as a teacher
+ *
+ * @param unique - Course's ID
+ */
+const deleteCourse = async (unique: Prisma.CourseWhereUniqueInput) => {
+  const course = await client.course.findUnique({
+    where: unique,
+  })
+
+  if (!course) {
+    throw new RequestError(
+      StatusCodes.NOT_FOUND,
+      "No course found with that ID"
+    )
+  }
+
+  await client.course.delete({
+    where: unique,
+  })
+}
+
+/**
  * Function to get all courses
  *
  * @returns - an array of course objects
@@ -146,6 +168,7 @@ const getRequiredHours = async (unique: Prisma.CourseWhereUniqueInput) => {
 export const courseService = {
   create,
   update,
+  deleteCourse,
   getAll,
   getById,
   getCoursesByUserId,

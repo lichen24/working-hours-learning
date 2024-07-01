@@ -21,7 +21,7 @@ const createCourse = async (req: Request, res: Response) => {
 /**
  * Function to update course as a teacher by it's ID
  * Takes ID of the course from URL parameters
- * 
+ *
  * Responds with OK(200)
  */
 const updateCourse = async (req: Request, res: Response) => {
@@ -33,6 +33,21 @@ const updateCourse = async (req: Request, res: Response) => {
   >["params"]
 
   await courseService.update({ id }, body)
+  res.sendStatus(StatusCodes.OK)
+}
+
+/**
+ * Function to delete a course by it's ID as a teacher
+ * Takes ID for URL parameters
+ * 
+ * Responds with OK(200)
+ */
+const deleteCourse = async (req: Request, res: Response) => {
+  const { id } = req.params as z.infer<
+    typeof courseValidator.getCourseValidator
+  >["params"]
+
+  await courseService.deleteCourse({ id })
   res.sendStatus(StatusCodes.OK)
 }
 
@@ -64,6 +79,7 @@ const getCourseById = async (req: Request, res: Response) => {
 export const courseController = {
   createCourse,
   updateCourse,
+  deleteCourse,
   getAllCourses,
   getCourseById,
 }
