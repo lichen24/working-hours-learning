@@ -33,7 +33,7 @@ const updateCompetenceTrack = async (req: Request, res: Response) => {
     typeof competenceTrackValidator.updateCompetenceTrack
   >["params"]
 
-  await competenceTrackService.update(id, body)
+  await competenceTrackService.update({ id }, body)
   res.sendStatus(StatusCodes.OK)
 }
 
@@ -47,7 +47,7 @@ const deleteCompetenceTrack = async (req: Request, res: Response) => {
     typeof competenceTrackValidator.getCompetenceTrack
   >["params"]
 
-  await competenceTrackService.deleteCompetenceTrack(id)
+  await competenceTrackService.deleteCompetenceTrack({ id })
   res.sendStatus(StatusCodes.OK)
 }
 
@@ -72,7 +72,7 @@ const getCompetenceTrackById = async (req: Request, res: Response) => {
     typeof competenceTrackValidator.getCompetenceTrack
   >["params"]
 
-  const competenceTrack = await competenceTrackService.getById(id)
+  const competenceTrack = await competenceTrackService.getById({ id })
   res.status(StatusCodes.OK).json(competenceTrack)
 }
 
