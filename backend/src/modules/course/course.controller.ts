@@ -4,9 +4,23 @@ import { z } from "zod"
 import { courseService } from "./course.service"
 import { courseValidator } from "./course.validator"
 
+/**
+ * Function to create a new course
+ *
+ * Responds with CREATED(201)
+ */
+const createCourse = async (req: Request, res: Response) => {
+  const body = req.body as z.infer<
+    typeof courseValidator.createCourseValidator
+  >["body"]
+
+  await courseService.create(body)
+  res.sendStatus(StatusCodes.CREATED)
+}
+
 const getAllCourses = async (req: Request, res: Response) => {
   const courses = await courseService.getAll()
-  res.json(courses)
+  res.status(StatusCodes.OK).json(courses)
 }
 
 const getCourseById = async (req: Request, res: Response) => {
@@ -18,17 +32,8 @@ const getCourseById = async (req: Request, res: Response) => {
   res.json(course)
 }
 
-const addCourse = async (req: Request, res: Response) => {
-  const body = req.body as z.infer<
-    typeof courseValidator.createCourseValidator
-  >["body"]
-
-  await courseService.addCourse(body)
-  res.sendStatus(StatusCodes.CREATED)
-}
-
 export const courseController = {
+  createCourse,
   getAllCourses,
   getCourseById,
-  addCourse,
 }

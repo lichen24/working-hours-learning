@@ -1,7 +1,29 @@
-import { Prisma } from "@prisma/client"
 import { StatusCodes } from "http-status-codes"
+import { Prisma } from "@prisma/client"
 import client from "../../db/prisma"
 import { RequestError } from "../../utils/errors"
+
+/**
+ * Function to create a new course
+ *
+ * @param data - name, isActive, isInternship and required hours
+ */
+const create = async (data: Prisma.CourseCreateInput) => {
+  const existingCourse = await client.course.findUnique({
+    where: { name: data.name, isActive: data.isActive },
+  })
+
+  if (existingCourse) {
+    throw new RequestError(
+      StatusCodes.BAD_REQUEST,
+      "Course with that name already exists!"
+    )
+  }
+
+  await client.course.create({
+    data,
+  })
+}
 
 const getAll = async () => {
   return await client.course.findMany()
@@ -15,17 +37,6 @@ const getById = async (unique: Prisma.CourseWhereUniqueInput) => {
   return course
 }
 
-const addCourse = async (data: Prisma.CourseCreateInput) => {
-  return await client.course.create({
-    data: {
-      name: data.name,
-      isActive: data.isActive,
-      isInternship: data.isInternship,
-      requiredHours: data.requiredHours,
-    },
-  })
-}
-
 const getCoursesByUserId = async (userId: string) => {
   return await client.coursesOnStudent.findMany({
     where: {
@@ -37,12 +48,14 @@ const getCoursesByUserId = async (userId: string) => {
 
 /**
  * Function to check if a user is enrolled in an active course
+ * 
+ * Returns true/false if the user is on an active course
  */
 async function isUserInActiveCourse(userId: string): Promise<boolean> {
   const result = await client.coursesOnStudent.findFirst({
     where: { studentId: userId, course: { isActive: true } },
   })
-  
+
   return !!result
 }
 
@@ -57,10 +70,10 @@ const getRequiredHours = async (unique: Prisma.CourseWhereUniqueInput) => {
 }
 
 export const courseService = {
+  create,
   getAll,
   getById,
   getCoursesByUserId,
-  addCourse,
   getRequiredHours,
   isUserInActiveCourse,
 }
