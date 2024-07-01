@@ -7,7 +7,7 @@ import { permissionMiddleware } from "../../middleware/permission"
 
 export const courseRouter = express.Router()
 
-// TODO: Add PUT and DELETE
+// TODO: Add DELETE
 
 // Create a new course
 courseRouter.post(
@@ -18,13 +18,22 @@ courseRouter.post(
   courseController.createCourse
 )
 
-// Update a course as teacher
+// Update a course as a teacher by it's ID
 courseRouter.put(
   "/:id",
   authMiddleware.verifyOrThrow,
   permissionMiddleware.isTeacher,
   validator(courseValidator.updateCourseValidator),
   courseController.updateCourse
+)
+
+// Delete course as a teacher by it's ID
+courseRouter.delete(
+  "/:id",
+  authMiddleware.verifyOrThrow,
+  permissionMiddleware.isTeacher,
+  validator(courseValidator.getCourseValidator),
+  courseController.deleteCourse
 )
 
 // Get all courses
