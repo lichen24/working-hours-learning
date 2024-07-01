@@ -1,14 +1,39 @@
-import { Privilege } from "@prisma/client"
 import { Request, Response } from "express"
 import { StatusCodes } from "http-status-codes"
 import { z } from "zod"
+import { Privilege } from "@prisma/client"
 import { RequestError } from "../../utils/errors"
-import { courseService } from "../course/course.service"
 import userService from "../users/user.service"
 import { applicationService } from "./application.service"
 import { applicationValidator } from "./application.validator"
 
-async function getApplication(req: Request, res: Response) {
+const createApplication = async (req: Request, res: Response) => {
+  const body = req.body as z.infer<
+    typeof applicationValidator.createApplicationValidation
+  >["body"]
+
+  const userId = req.user!.userId
+
+  await applicationService.getProjectPositionsOpenCount(body.openPositionId)
+
+  const openPositionOnProject = await applicationService.getOpenPositionById(
+    body.openPositionId
+  )
+
+  const data = {
+    body: body.body,
+    priority: body.priority,
+    projectId: openPositionOnProject.projectId,
+    applicantId: userId,
+    roleId: openPositionOnProject.roleId,
+  }
+  
+  await applicationService.createApplication(data)
+
+  res.sendStatus(StatusCodes.CREATED)
+}
+
+const getApplication = async (req: Request, res: Response) => {
   const query = req.params as z.infer<
     typeof applicationValidator.getApplicationValidation
   >["params"]
@@ -30,54 +55,6 @@ async function getApplication(req: Request, res: Response) {
   )
 
   res.json(results)
-}
-
-async function createApplication(req: Request, res: Response) {
-  const {
-    openPositionId,
-    priority,
-    body: applicationContent,
-  } = req.body as z.infer<
-    typeof applicationValidator.createApplicationValidation
-  >["body"]
-
-  const positionsOpen =
-    await applicationService.getProjectPositionsOpenCount(openPositionId)
-
-  if (positionsOpen === 0) {
-    throw new RequestError(
-      StatusCodes.BAD_REQUEST,
-      "There are no open positions for this role."
-    )
-  }
-
-  const isUserInActiveCourse = await courseService.isUserInActiveCourse(
-    req.user!.userId
-  )
-
-  if (!isUserInActiveCourse) {
-    throw new RequestError(
-      StatusCodes.BAD_REQUEST,
-      'Invalid "courseId". You must be in the course you are using as a reason to apply.'
-    )
-  }
-
-  const openPositionOnProject =
-    await applicationService.getOpenPositionById(openPositionId)
-
-  if (!openPositionOnProject) {
-    throw new RequestError(StatusCodes.NOT_FOUND, "Open position not found.")
-  }
-
-  await applicationService.createApplication({
-    projectId: openPositionOnProject.projectId,
-    applicantId: req.user!.userId,
-    roleId: openPositionOnProject.roleId,
-    priority,
-    body: applicationContent,
-  })
-
-  res.sendStatus(StatusCodes.CREATED)
 }
 
 export const applicationController = {

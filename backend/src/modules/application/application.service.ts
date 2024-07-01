@@ -2,12 +2,36 @@ import { Prisma } from "@prisma/client"
 import { StatusCodes } from "http-status-codes"
 import client from "../../db/prisma"
 import { RequestError } from "../../utils/errors"
+import { courseService } from "../course/course.service"
 
-async function createApplication(
-  createInput: Prisma.ApplicationsOnProjectUncheckedCreateInput
-) {
+const createApplication = async (
+  input: Prisma.ApplicationsOnProjectUncheckedCreateInput
+) => {
+  const isUserInActiveCourse = await courseService.isUserInActiveCourse(
+    input.applicantId
+  )
+
+  if (!isUserInActiveCourse) {
+    throw new RequestError(
+      StatusCodes.BAD_REQUEST,
+      "You must be on a course to apply to projects!"
+    )
+  }
+
+  const checkExistingApplicationPriority =
+    await client.applicationsOnProject.findMany({
+      where: { priority: input.priority, applicantId: input.applicantId },
+    })
+
+  if (checkExistingApplicationPriority.length > 0) {
+    throw new RequestError(
+      StatusCodes.UNAUTHORIZED,
+      "You already have a application with that priority!"
+    )
+  }
+
   await client.applicationsOnProject.create({
-    data: createInput,
+    data: input,
   })
 }
 
@@ -76,9 +100,15 @@ async function getProjectPositionsOpenCount(
 }
 
 const getOpenPositionById = async (openPositionId: string) => {
-  return await client.openPositionsOnProject.findUnique({
+  const openPositionOnProject = await client.openPositionsOnProject.findUnique({
     where: { id: openPositionId },
   })
+
+  if (!openPositionOnProject) {
+    throw new RequestError(StatusCodes.NOT_FOUND, "Open position not found.")
+  }
+
+  return openPositionOnProject
 }
 
 export const applicationService = {
