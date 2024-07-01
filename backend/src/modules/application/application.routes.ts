@@ -11,7 +11,7 @@ export const applicationRouter = express.Router()
 applicationRouter.post(
   "/",
   authMiddleware.verifyOrThrow,
-  validator(applicationValidator.createApplicationValidation),
+  validator(applicationValidator.createApplicationValidator),
   applicationController.createApplication
 )
 
@@ -20,6 +20,6 @@ applicationRouter.get(
   "/:applicationId",
   authMiddleware.verifyOrThrow,
   permissionMiddleware.isPM,
-  validator(applicationValidator.getApplicationValidation),
+  validator(applicationValidator.getApplicationValidator),
   applicationController.getApplication
 )
