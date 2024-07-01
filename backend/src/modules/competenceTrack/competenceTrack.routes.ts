@@ -16,7 +16,7 @@ competenceTrackRouter.post(
   competenceTrackController.createNewCompetenceTrack
 )
 
-//Update existing competence track
+//Update existing competence track by it's ID
 competenceTrackRouter.put(
   "/:id",
   authMiddleware.verifyOrThrow,
@@ -25,7 +25,16 @@ competenceTrackRouter.put(
   competenceTrackController.updateCompetenceTrack
 )
 
+//Delete competence track by it's ID
+competenceTrackRouter.delete(
+  "/:id",
+  authMiddleware.verifyOrThrow,
+  permissionMiddleware.isTeacher,
+  validator(competenceTrackValidator.getCompetenceTrack),
+  competenceTrackController.deleteCompetenceTrack
+)
+
 // Get all competence tracks
 competenceTrackRouter.get("/", competenceTrackController.getAllCompetenceTracks)
 
-// TODO: Add PUT, DELETE and GET BY ID
+// TODO: Add DELETE and GET BY ID
