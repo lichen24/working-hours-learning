@@ -25,8 +25,18 @@ const create = async (data: Prisma.CourseCreateInput) => {
   })
 }
 
+/**
+ * Function to get all courses
+ *
+ * @returns - an array of course objects
+ */
 const getAll = async () => {
-  return await client.course.findMany()
+  const courses = await client.course.findMany()
+  if (!courses.length) {
+    throw new RequestError(StatusCodes.NOT_FOUND, "No courses found!")
+  }
+
+  return courses
 }
 
 const getById = async (unique: Prisma.CourseWhereUniqueInput) => {
@@ -48,7 +58,7 @@ const getCoursesByUserId = async (userId: string) => {
 
 /**
  * Function to check if a user is enrolled in an active course
- * 
+ *
  * Returns true/false if the user is on an active course
  */
 async function isUserInActiveCourse(userId: string): Promise<boolean> {
