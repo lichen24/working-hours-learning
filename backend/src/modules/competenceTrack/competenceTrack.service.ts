@@ -86,9 +86,27 @@ const getAll = async () => {
   return competenceTracks
 }
 
+const getById = async (
+  unique: Prisma.CompetenceTrackWhereUniqueInput["id"]
+) => {
+  const competenceTrack = await client.competenceTrack.findUnique({
+    where: { id: unique },
+  })
+
+  if (!competenceTrack) {
+    throw new RequestError(
+      StatusCodes.NOT_FOUND,
+      "Competence track with that ID not found!"
+    )
+  }
+
+  return competenceTrack
+}
+
 export const competenceTrackService = {
   create,
   update,
   deleteCompetenceTrack,
   getAll,
+  getById,
 }
