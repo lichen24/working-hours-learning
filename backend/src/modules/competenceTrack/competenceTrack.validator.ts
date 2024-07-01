@@ -15,7 +15,14 @@ const updateCompetenceTrack = z.object({
   })
 })
 
+const getCompetenceTrack = z.object({
+  params: z.object({
+    id: z.string()
+  })
+})
+
 export const competenceTrackValidator = {
   createCompetenceTrack,
   updateCompetenceTrack,
+  getCompetenceTrack,
 }

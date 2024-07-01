@@ -38,6 +38,20 @@ const updateCompetenceTrack = async (req: Request, res: Response) => {
 }
 
 /**
+ * Function to delete competence track by it's ID
+ * 
+ * Responds with OK(200)
+ */
+const deleteCompetenceTrack = async (req: Request, res: Response) => {
+  const { id } = req.params as z.infer<
+    typeof competenceTrackValidator.getCompetenceTrack
+  >["params"]
+
+  await competenceTrackService.deleteCompetenceTrack(id)
+  res.sendStatus(StatusCodes.OK)
+}
+
+/**
  * Function to get all competence tracks
  *
  * Responds with OK(200) and a json which is an array of competence track objects
@@ -50,5 +64,6 @@ const getAllCompetenceTracks = async (req: Request, res: Response) => {
 export const competenceTrackController = {
   createNewCompetenceTrack,
   updateCompetenceTrack,
+  deleteCompetenceTrack,
   getAllCompetenceTracks,
 }

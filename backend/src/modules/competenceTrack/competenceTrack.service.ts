@@ -52,6 +52,25 @@ const update = async (
   })
 }
 
+const deleteCompetenceTrack = async (
+  unique: Prisma.CompetenceTrackWhereUniqueInput["id"]
+) => {
+  const competenceTrack = await client.competenceTrack.findUnique({
+    where: { id: unique },
+  })
+
+  if (!competenceTrack) {
+    throw new RequestError(
+      StatusCodes.NOT_FOUND,
+      "Competence track with that ID not found!"
+    )
+  }
+
+  await client.competenceTrack.delete({
+    where: { id: unique },
+  })
+}
+
 /**
  * Function to get all competence tracks
  *
@@ -69,6 +88,7 @@ const getAll = async () => {
 
 export const competenceTrackService = {
   create,
-  getAll,
   update,
+  deleteCompetenceTrack,
+  getAll,
 }
