@@ -18,6 +18,9 @@ const createCourse = async (req: Request, res: Response) => {
   res.sendStatus(StatusCodes.CREATED)
 }
 
+/**
+ * Function to get all courses
+ */
 const getAllCourses = async (req: Request, res: Response) => {
   const courses = await courseService.getAll()
   res.status(StatusCodes.OK).json(courses)
