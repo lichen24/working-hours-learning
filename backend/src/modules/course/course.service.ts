@@ -35,7 +35,6 @@ const getAll = async () => {
   if (!courses.length) {
     throw new RequestError(StatusCodes.NOT_FOUND, "No courses found!")
   }
-
   return courses
 }
 
@@ -51,17 +50,32 @@ const getById = async (unique: Prisma.CourseWhereUniqueInput) => {
   if (!course) {
     throw new RequestError(StatusCodes.NOT_FOUND, "course not found")
   }
-
   return course
 }
 
-const getCoursesByUserId = async (userId: string) => {
-  return await client.coursesOnStudent.findMany({
+/**
+ * Function to get courses that a user is on by user's ID
+ *
+ * @param userId - user's ID
+ * @returns - An array of course objects
+ */
+const getCoursesByUserId = async (
+  unique: Prisma.CoursesOnStudentWhereUniqueInput["studentId"]
+) => {
+  const courses = await client.coursesOnStudent.findMany({
     where: {
-      studentId: userId,
+      studentId: unique,
     },
     include: { course: true, student: true },
   })
+
+  if (!courses.length) {
+    throw new RequestError(
+      StatusCodes.NOT_FOUND,
+      "No courses found for this student!"
+    )
+  }
+  return courses
 }
 
 /**
@@ -73,7 +87,6 @@ async function isUserInActiveCourse(userId: string): Promise<boolean> {
   const result = await client.coursesOnStudent.findFirst({
     where: { studentId: userId, course: { isActive: true } },
   })
-
   return !!result
 }
 
