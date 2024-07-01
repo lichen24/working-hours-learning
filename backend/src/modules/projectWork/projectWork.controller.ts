@@ -2,7 +2,7 @@ import { StatusCodes } from "http-status-codes"
 import { Request, Response } from "express"
 import { z } from "zod"
 import { WorkType } from "@prisma/client"
-import projectWorkService from "./projectWork.service"
+import { projectWorkService } from "./projectWork.service"
 import { projectWorkValidator } from "./projectWork.validator"
 import { projectWorkUtils } from "./projectWork.utils"
 

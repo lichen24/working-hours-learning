@@ -191,7 +191,7 @@ const getProjectWorkByProjectId = async (
   return projectWorkEntries
 }
 
-const projectWorkService = {
+export const projectWorkService = {
   create,
   update,
   updateProjectWorkAdmin,
@@ -201,5 +201,3 @@ const projectWorkService = {
   getProjectWorkByCourseId,
   getProjectWorkByProjectId,
 }
-
-export default projectWorkService
