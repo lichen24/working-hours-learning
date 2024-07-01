@@ -3,15 +3,17 @@ import { competenceTrackController } from "./competenceTrack.controller"
 import validator from "../../middleware/validator"
 import { competenceTrackValidator } from "./competenceTrack.validator"
 import { permissionMiddleware } from "../../middleware/permission"
+import { authMiddleware } from "../../middleware/auth"
 
 export const competenceTrackRouter = express.Router()
 
 // Create a new competence track
 competenceTrackRouter.post(
   "/",
-  competenceTrackController.createNewCompetenceTrack,
+  authMiddleware.verifyOrThrow,
   permissionMiddleware.isAdmin,
-  validator(competenceTrackValidator.createCompetenceTrack)
+  validator(competenceTrackValidator.createCompetenceTrack),
+  competenceTrackController.createNewCompetenceTrack
 )
 
 // Get all competence tracks
