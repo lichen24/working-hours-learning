@@ -12,7 +12,7 @@ import { RequestError } from "../../utils/errors"
  */
 const createApplication = async (req: Request, res: Response) => {
   const body = req.body as z.infer<
-    typeof applicationValidator.createApplicationValidation
+    typeof applicationValidator.createApplicationValidator
   >["body"]
 
   const userId = req.user!.userId
@@ -53,7 +53,7 @@ const createApplication = async (req: Request, res: Response) => {
  */
 const getApplication = async (req: Request, res: Response) => {
   const { id } = req.params as z.infer<
-    typeof applicationValidator.getApplicationValidation
+    typeof applicationValidator.getApplicationValidator
   >["params"]
 
   const application = await applicationService.getApplicationById({
