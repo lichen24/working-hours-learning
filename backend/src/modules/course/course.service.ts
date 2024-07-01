@@ -92,14 +92,25 @@ const isUserInActiveCourse = async (
   return !!result
 }
 
+/**
+ * Function to return required hours for a course
+ * 
+ * @param unique - ID of the course
+ * @returns - course object with name and required hours data
+ */
 const getRequiredHours = async (unique: Prisma.CourseWhereUniqueInput) => {
-  return await client.course.findUnique({
+  const courseInfo =  await client.course.findUnique({
     where: unique,
     select: {
       name: true,
       requiredHours: true,
     },
   })
+
+  if(!courseInfo) {
+    throw new RequestError(StatusCodes.NOT_FOUND, "No course with this ID found!")
+  }
+  return courseInfo
 }
 
 export const courseService = {
