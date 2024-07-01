@@ -1,9 +1,6 @@
 import { Request, Response } from "express"
 import { StatusCodes } from "http-status-codes"
 import { z } from "zod"
-import { Privilege } from "@prisma/client"
-import { RequestError } from "../../utils/errors"
-import userService from "../users/user.service"
 import { applicationService } from "./application.service"
 import { applicationValidator } from "./application.validator"
 
