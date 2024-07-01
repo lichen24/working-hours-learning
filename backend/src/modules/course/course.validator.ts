@@ -9,6 +9,18 @@ const createCourseValidator = z.object({
   }),
 })
 
+const updateCourseValidator = z.object({
+  body: z.object({
+    name: z.string().optional(),
+    isActive: z.boolean().optional(),
+    isInternship: z.boolean().optional(),
+    requiredHours: z.number(),
+  }),
+  params: z.object({
+    id: z.string(),
+  }),
+})
+
 const getCourseValidator = z.object({
   params: z.object({
     id: z.string(),
@@ -16,6 +28,7 @@ const getCourseValidator = z.object({
 })
 
 export const courseValidator = {
-  getCourseValidator,
   createCourseValidator,
+  updateCourseValidator,
+  getCourseValidator,
 }

@@ -18,6 +18,15 @@ courseRouter.post(
   courseController.createCourse
 )
 
+// Update a course as teacher
+courseRouter.put(
+  "/:id",
+  authMiddleware.verifyOrThrow,
+  permissionMiddleware.isTeacher,
+  validator(courseValidator.updateCourseValidator),
+  courseController.updateCourse
+)
+
 // Get all courses
 courseRouter.get("/", courseController.getAllCourses)
 
