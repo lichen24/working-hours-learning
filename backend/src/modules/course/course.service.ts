@@ -26,6 +26,33 @@ const create = async (data: Prisma.CourseCreateInput) => {
 }
 
 /**
+ * Function to update a course by it's ID
+ *
+ * @param unique - course's ID
+ * @param data - name, isActive, requiredHours, isInternship
+ */
+const update = async (
+  unique: Prisma.CourseWhereUniqueInput,
+  data: Prisma.CourseUpdateInput
+) => {
+  const course = await client.course.findUnique({
+    where: unique,
+  })
+
+  if (!course) {
+    throw new RequestError(
+      StatusCodes.NOT_FOUND,
+      "Course with that ID not found!"
+    )
+  }
+
+  await client.course.update({
+    where: unique,
+    data: data,
+  })
+}
+
+/**
  * Function to get all courses
  *
  * @returns - an array of course objects
@@ -94,12 +121,12 @@ const isUserInActiveCourse = async (
 
 /**
  * Function to return required hours for a course
- * 
+ *
  * @param unique - ID of the course
  * @returns - course object with name and required hours data
  */
 const getRequiredHours = async (unique: Prisma.CourseWhereUniqueInput) => {
-  const courseInfo =  await client.course.findUnique({
+  const courseInfo = await client.course.findUnique({
     where: unique,
     select: {
       name: true,
@@ -107,14 +134,18 @@ const getRequiredHours = async (unique: Prisma.CourseWhereUniqueInput) => {
     },
   })
 
-  if(!courseInfo) {
-    throw new RequestError(StatusCodes.NOT_FOUND, "No course with this ID found!")
+  if (!courseInfo) {
+    throw new RequestError(
+      StatusCodes.NOT_FOUND,
+      "No course with this ID found!"
+    )
   }
   return courseInfo
 }
 
 export const courseService = {
   create,
+  update,
   getAll,
   getById,
   getCoursesByUserId,

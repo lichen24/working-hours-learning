@@ -19,6 +19,24 @@ const createCourse = async (req: Request, res: Response) => {
 }
 
 /**
+ * Function to update course as a teacher by it's ID
+ * Takes ID of the course from URL parameters
+ * 
+ * Responds with OK(200)
+ */
+const updateCourse = async (req: Request, res: Response) => {
+  const body = req.body as z.infer<
+    typeof courseValidator.updateCourseValidator
+  >["body"]
+  const { id } = req.params as z.infer<
+    typeof courseValidator.updateCourseValidator
+  >["params"]
+
+  await courseService.update({ id }, body)
+  res.sendStatus(StatusCodes.OK)
+}
+
+/**
  * Function to get all courses
  *
  * Responds with OK(200) and a json which has an array of course objects
@@ -45,6 +63,7 @@ const getCourseById = async (req: Request, res: Response) => {
 
 export const courseController = {
   createCourse,
+  updateCourse,
   getAllCourses,
   getCourseById,
 }
