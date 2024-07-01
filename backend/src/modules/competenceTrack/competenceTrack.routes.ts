@@ -16,6 +16,15 @@ competenceTrackRouter.post(
   competenceTrackController.createNewCompetenceTrack
 )
 
+//Update existing competence track
+competenceTrackRouter.put(
+  "/:id",
+  authMiddleware.verifyOrThrow,
+  permissionMiddleware.isTeacher,
+  validator(competenceTrackValidator.updateCompetenceTrack),
+  competenceTrackController.updateCompetenceTrack
+)
+
 // Get all competence tracks
 competenceTrackRouter.get("/", competenceTrackController.getAllCompetenceTracks)
 
