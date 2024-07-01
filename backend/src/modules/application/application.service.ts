@@ -30,8 +30,20 @@ const createApplication = async (
 
   if (checkExistingApplicationPriority.length > 0) {
     throw new RequestError(
-      StatusCodes.UNAUTHORIZED,
-      "You already have a application with that priority!"
+      StatusCodes.BAD_REQUEST,
+      "You already have a application with that priority or you have applied for that role!"
+    )
+  }
+
+  const checkExistingApplicationForRole =
+    await client.applicationsOnProject.findMany({
+      where: { applicantId: input.applicantId, roleId: input.roleId },
+    })
+
+  if (checkExistingApplicationForRole.length > 0) {
+    throw new RequestError(
+      StatusCodes.BAD_REQUEST,
+      "You have already applied for that position!"
     )
   }
 
