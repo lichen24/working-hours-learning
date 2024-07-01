@@ -11,7 +11,7 @@ import { useFilteredStaff } from "./components/useFilteredStaff"
 
 export default function Staff() {
   const staff = Route.useLoaderData<StaffProfileWithRole>()
-  const [sortingValues, setSortingValues] = useState<string[]>([])
+  const [, setSortingValues] = useState<string[]>([])
   const [nameSearchValue, setNameSearchValue] = useState<string>("")
   const { staffShowing, staffCount } = useFilteredStaff(staff, nameSearchValue)
 
