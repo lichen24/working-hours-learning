@@ -88,15 +88,13 @@ const getAll = async () => {
 
 /**
  * Function to get competence track by it's ID
- * 
+ *
  * @param unique - ID of the competence track
  * @returns - Competence track object
  */
-const getById = async (
-  unique: Prisma.CompetenceTrackWhereUniqueInput
-) => {
+const getById = async (unique: Prisma.CompetenceTrackWhereUniqueInput) => {
   const competenceTrack = await client.competenceTrack.findUnique({
-    where: unique ,
+    where: unique,
   })
 
   if (!competenceTrack) {

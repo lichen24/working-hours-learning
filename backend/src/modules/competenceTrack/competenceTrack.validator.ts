@@ -1,28 +1,28 @@
 import { z } from "zod"
 
-const createCompetenceTrack = z.object({
+const createCompetenceTrackValidation = z.object({
   body: z.object({
     name: z.string().min(1),
   }),
 })
 
-const updateCompetenceTrack = z.object({
+const updateCompetenceTrackValidation = z.object({
   body: z.object({
-    name: z.string().min(1)
+    name: z.string().min(1),
   }),
   params: z.object({
-    id: z.string()
-  })
+    id: z.string(),
+  }),
 })
 
-const getCompetenceTrack = z.object({
+const getCompetenceTrackValidation = z.object({
   params: z.object({
-    id: z.string()
-  })
+    id: z.string(),
+  }),
 })
 
 export const competenceTrackValidator = {
-  createCompetenceTrack,
-  updateCompetenceTrack,
-  getCompetenceTrack,
+  createCompetenceTrackValidation,
+  updateCompetenceTrackValidation,
+  getCompetenceTrackValidation,
 }

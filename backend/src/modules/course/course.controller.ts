@@ -11,7 +11,7 @@ import { courseValidator } from "./course.validator"
  */
 const createCourse = async (req: Request, res: Response) => {
   const body = req.body as z.infer<
-    typeof courseValidator.createCourseValidator
+    typeof courseValidator.createCourseValidation
   >["body"]
 
   await courseService.create(body)
@@ -26,10 +26,10 @@ const createCourse = async (req: Request, res: Response) => {
  */
 const updateCourse = async (req: Request, res: Response) => {
   const body = req.body as z.infer<
-    typeof courseValidator.updateCourseValidator
+    typeof courseValidator.updateCourseValidation
   >["body"]
   const { id } = req.params as z.infer<
-    typeof courseValidator.updateCourseValidator
+    typeof courseValidator.updateCourseValidation
   >["params"]
 
   await courseService.update({ id }, body)
@@ -39,12 +39,12 @@ const updateCourse = async (req: Request, res: Response) => {
 /**
  * Function to delete a course by it's ID as a teacher
  * Takes ID for URL parameters
- * 
+ *
  * Responds with OK(200)
  */
 const deleteCourse = async (req: Request, res: Response) => {
   const { id } = req.params as z.infer<
-    typeof courseValidator.getCourseValidator
+    typeof courseValidator.getCourseValidation
   >["params"]
 
   await courseService.deleteCourse({ id })
@@ -69,7 +69,7 @@ const getAllCourses = async (req: Request, res: Response) => {
  */
 const getCourseById = async (req: Request, res: Response) => {
   const { id } = req.params as z.infer<
-    typeof courseValidator.getCourseValidator
+    typeof courseValidator.getCourseValidation
   >["params"]
 
   const course = await courseService.getById({ id })
