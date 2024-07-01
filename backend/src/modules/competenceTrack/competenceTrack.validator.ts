@@ -2,7 +2,7 @@ import { z } from "zod"
 
 const createCompetenceTrack = z.object({
   body: z.object({
-    name: z.string(),
+    name: z.string().min(1),
   }),
 })
 
