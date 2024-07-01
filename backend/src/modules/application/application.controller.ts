@@ -20,6 +20,7 @@ const createApplication = async (req: Request, res: Response) => {
   const positionsOpen = await applicationService.getProjectPositionsOpenCount(
     body.openPositionId
   )
+
   if (positionsOpen === 0) {
     throw new RequestError(
       StatusCodes.BAD_REQUEST,
