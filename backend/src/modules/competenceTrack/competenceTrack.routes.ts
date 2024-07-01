@@ -37,4 +37,9 @@ competenceTrackRouter.delete(
 // Get all competence tracks
 competenceTrackRouter.get("/", competenceTrackController.getAllCompetenceTracks)
 
-// TODO: Add DELETE and GET BY ID
+//Get competence track by it's ID
+competenceTrackRouter.get(
+  "/:id",
+  validator(competenceTrackValidator.getCompetenceTrack),
+  competenceTrackController.getCompetenceTrackById
+)
