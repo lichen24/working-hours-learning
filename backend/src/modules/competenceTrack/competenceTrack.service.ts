@@ -5,7 +5,7 @@ import { StatusCodes } from "http-status-codes"
 
 /**
  * Function to create a new competence track
- * 
+ *
  * @param input - Name of the competence track
  */
 const create = async (input: Prisma.CompetenceTrackCreateInput) => {
@@ -26,8 +26,35 @@ const create = async (input: Prisma.CompetenceTrackCreateInput) => {
 }
 
 /**
+ * Function to update the name of a competence track as admin by it's ID
+ *
+ * @param unique - Competence track's ID
+ * @param data - Updated name of the competence track
+ */
+const update = async (
+  unique: Prisma.CompetenceTrackWhereUniqueInput["id"],
+  data: Prisma.CompetenceTrackUpdateInput
+) => {
+  const competenceTrack = await client.competenceTrack.findUnique({
+    where: { id: unique },
+  })
+
+  if (!competenceTrack) {
+    throw new RequestError(
+      StatusCodes.NOT_FOUND,
+      "Competence track with that ID not found!"
+    )
+  }
+
+  await client.competenceTrack.update({
+    where: { id: unique },
+    data,
+  })
+}
+
+/**
  * Function to get all competence tracks
- * 
+ *
  * @returns An array of competence track objects
  */
 const getAll = async () => {
@@ -43,4 +70,5 @@ const getAll = async () => {
 export const competenceTrackService = {
   create,
   getAll,
+  update,
 }

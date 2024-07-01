@@ -7,21 +7,39 @@ import { competenceTrackValidator } from "./competenceTrack.validator"
 /**
  * Function to create a new competence track
  * Body includes the name of the competence track
- * 
+ *
  * Responds with CREATED(201)
  */
 const createNewCompetenceTrack = async (req: Request, res: Response) => {
   const body = req.body as z.infer<
-  typeof competenceTrackValidator.createCompetenceTrack
+    typeof competenceTrackValidator.createCompetenceTrack
   >["body"]
-  
+
   await competenceTrackService.create(body)
   res.sendStatus(StatusCodes.CREATED)
 }
 
 /**
+ * Function to update competence track's name as admin by it's ID
+ *
+ * Responds with status OK(200)
+ */
+const updateCompetenceTrack = async (req: Request, res: Response) => {
+  const body = req.body as z.infer<
+    typeof competenceTrackValidator.updateCompetenceTrack
+  >["body"]
+
+  const { id } = req.params as z.infer<
+    typeof competenceTrackValidator.updateCompetenceTrack
+  >["params"]
+
+  await competenceTrackService.update(id, body)
+  res.sendStatus(StatusCodes.OK)
+}
+
+/**
  * Function to get all competence tracks
- * 
+ *
  * Responds with OK(200) and a json which is an array of competence track objects
  */
 const getAllCompetenceTracks = async (req: Request, res: Response) => {
@@ -31,5 +49,6 @@ const getAllCompetenceTracks = async (req: Request, res: Response) => {
 
 export const competenceTrackController = {
   createNewCompetenceTrack,
+  updateCompetenceTrack,
   getAllCompetenceTracks,
 }

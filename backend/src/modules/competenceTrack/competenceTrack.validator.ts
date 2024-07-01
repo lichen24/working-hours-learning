@@ -6,6 +6,16 @@ const createCompetenceTrack = z.object({
   }),
 })
 
+const updateCompetenceTrack = z.object({
+  body: z.object({
+    name: z.string().min(1)
+  }),
+  params: z.object({
+    id: z.string()
+  })
+})
+
 export const competenceTrackValidator = {
   createCompetenceTrack,
+  updateCompetenceTrack,
 }
