@@ -14,7 +14,7 @@ courseRouter.post(
   "/",
   authMiddleware.verifyOrThrow,
   permissionMiddleware.isTeacher,
-  validator(courseValidator.createCourseValidator),
+  validator(courseValidator.createCourseValidation),
   courseController.createCourse
 )
 
@@ -23,7 +23,7 @@ courseRouter.put(
   "/:id",
   authMiddleware.verifyOrThrow,
   permissionMiddleware.isTeacher,
-  validator(courseValidator.updateCourseValidator),
+  validator(courseValidator.updateCourseValidation),
   courseController.updateCourse
 )
 
@@ -32,7 +32,7 @@ courseRouter.delete(
   "/:id",
   authMiddleware.verifyOrThrow,
   permissionMiddleware.isTeacher,
-  validator(courseValidator.getCourseValidator),
+  validator(courseValidator.getCourseValidation),
   courseController.deleteCourse
 )
 
@@ -42,6 +42,6 @@ courseRouter.get("/", courseController.getAllCourses)
 // Get course by it's ID
 courseRouter.get(
   "/:id",
-  validator(courseValidator.getCourseValidator),
+  validator(courseValidator.getCourseValidation),
   courseController.getCourseById
 )
