@@ -1,4 +1,4 @@
-import { Text, Flex, Image } from "@chakra-ui/react"
+import { Text, Flex, Image, Link } from "@chakra-ui/react"
 import { useEffect, useState } from "react"
 import { StaffProfile } from "../../../types/StaffProps"
 import defaultAvatar from "../../../assets/staffAvatar1.png"
@@ -44,15 +44,15 @@ export const StaffCard = ({ staff }: { staff: StaffProfile }) => {
       <Text marginTop="10px">
         {staff.lastName} {staff.firstName}
       </Text>
-      <Text fontSize="14px" color="firma.shade">
+      <Link fontSize="14px" color="firma.shade">
         {staff.email}
-      </Text>
-      <Text fontSize="14px" color="firma.shade">
+      </Link>
+      <Link fontSize="14px" color="firma.shade">
         {staff.discord}
-      </Text>
-      <Text fontSize="14px" color="firma.shade">
+      </Link>
+      <Link fontSize="14px" color="firma.shade">
         {staff.linkedIn}
-      </Text>
+      </Link>
     </Flex>
   )
 }
