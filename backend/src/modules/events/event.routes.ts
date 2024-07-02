@@ -7,8 +7,6 @@ import { permissionMiddleware } from "../../middleware/permission"
 
 export const eventRouter = Router()
 
-// TODO: Add PUT and DELETE
-
 // Route to create an event
 eventRouter.post(
   "/",
@@ -17,7 +15,7 @@ eventRouter.post(
   validator(eventValidator.createEventValidation),
   eventController.createEvent
 )
-/*
+
 // Route to update an event
 eventRouter.put(
   "/:id",
@@ -35,6 +33,6 @@ eventRouter.delete(
   validator(eventValidator.deleteEventValidation),
   eventController.deleteEvent
 )
-*/
+
 // Route to get all events
 eventRouter.get("/", eventController.getEvents)
