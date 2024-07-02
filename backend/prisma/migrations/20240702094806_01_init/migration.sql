@@ -169,7 +169,7 @@ CREATE TABLE `project_phases` (
 CREATE TABLE `users_positions` (
     `id` VARCHAR(191) NOT NULL,
     `userId` VARCHAR(191) NOT NULL,
-    `projectId` VARCHAR(191) NOT NULL,
+    `projectPhaseId` VARCHAR(191) NOT NULL,
     `joinedAt` DATETIME(3) NOT NULL DEFAULT CURRENT_TIMESTAMP(3),
     `leftAt` DATETIME(3) NULL,
 
@@ -422,7 +422,7 @@ ALTER TABLE `project_phases` ADD CONSTRAINT `project_phases_projectId_fkey` FORE
 ALTER TABLE `users_positions` ADD CONSTRAINT `users_positions_userId_fkey` FOREIGN KEY (`userId`) REFERENCES `users`(`id`) ON DELETE RESTRICT ON UPDATE CASCADE;
 
 -- AddForeignKey
-ALTER TABLE `users_positions` ADD CONSTRAINT `users_positions_projectId_fkey` FOREIGN KEY (`projectId`) REFERENCES `projects`(`id`) ON DELETE RESTRICT ON UPDATE CASCADE;
+ALTER TABLE `users_positions` ADD CONSTRAINT `users_positions_projectPhaseId_fkey` FOREIGN KEY (`projectPhaseId`) REFERENCES `project_phases`(`id`) ON DELETE RESTRICT ON UPDATE CASCADE;
 
 -- AddForeignKey
 ALTER TABLE `projectMember_roles` ADD CONSTRAINT `projectMember_roles_projectMemberId_fkey` FOREIGN KEY (`projectMemberId`) REFERENCES `users_positions`(`id`) ON DELETE RESTRICT ON UPDATE CASCADE;
