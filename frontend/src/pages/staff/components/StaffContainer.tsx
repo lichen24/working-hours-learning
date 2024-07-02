@@ -50,13 +50,28 @@ export const StaffContainer = ({
         onChange={setActiveIndexTab}
       >
         <TabList mt="10px" borderBottom="1px" borderColor="#CCCCCC">
-          {filteredCategories.map(({ label }) => (
+          {filteredCategories.map(({ label, role }) => (
             <Tab
               key={label}
               fontSize={{ sm: "9px", md: "16px" }}
               _selected={{ color: "firma.main" }}
             >
               {label}
+              <Flex
+                borderRadius="100%"
+                borderColor="black"
+                borderWidth="1px"
+                backgroundColor="white"
+                w="25px"
+                h="25px"
+                justifyContent="center"
+                textAlign="center"
+                paddingTop="2px"
+                marginLeft="5px"
+                fontSize="12px"
+              >
+                {staff[role as keyof StaffProfileWithRole].length}
+              </Flex>
             </Tab>
           ))}
         </TabList>
