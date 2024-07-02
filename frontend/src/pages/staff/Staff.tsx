@@ -16,17 +16,20 @@ export default function Staff() {
   const [activeIndexTab, setActiveIndexTab] = useState(0)
   const [searchPerformed, setSearchPerformed] = useState(false)
   const { staffShowing, staffCount } = useFilteredStaff(staff, nameSearchValue)
+  const [hasSearched, setHasSearched] = useState(false)
 
   //use to reset tab index to 0 so alway show the first tab after search
   useEffect(() => {
     if (nameSearchValue && !searchPerformed) {
       setActiveIndexTab(0)
       setSearchPerformed(true)
+      setHasSearched(true)
     }
   }),
     [nameSearchValue, searchPerformed]
   useEffect(() => {
     setSearchPerformed(false)
+    setHasSearched(false)
   }, [nameSearchValue])
 
   return (
@@ -104,6 +107,7 @@ export default function Staff() {
         staff={staffShowing}
         activeIndexTab={activeIndexTab}
         setActiveIndexTab={setActiveIndexTab}
+        hasSearched={hasSearched}
       />
     </PageContainer>
   )

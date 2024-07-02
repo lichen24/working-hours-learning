@@ -14,10 +14,12 @@ export const StaffContainer = ({
   staff,
   activeIndexTab,
   setActiveIndexTab,
+  hasSearched,
 }: {
   staff: StaffProfileWithRole
   activeIndexTab: number
   setActiveIndexTab: (index: number) => void
+  hasSearched: boolean
 }) => {
   const categories = [
     { label: "theFIRMA Teachers", role: "teachers" },
@@ -57,27 +59,29 @@ export const StaffContainer = ({
               _selected={{ color: "firma.main" }}
             >
               {label}
-              <Flex
-                borderRadius="100%"
-                borderColor="black"
-                borderWidth="1px"
-                backgroundColor="white"
-                w="25px"
-                h="25px"
-                justifyContent="center"
-                textAlign="center"
-                paddingTop="2px"
-                marginLeft="5px"
-                fontSize="12px"
-              >
-                {staff[role as keyof StaffProfileWithRole].length}
-              </Flex>
+              {hasSearched && (
+                <Flex
+                  borderRadius="100%"
+                  borderColor="black"
+                  borderWidth="1px"
+                  bg="white"
+                  w="25px"
+                  h="25px"
+                  justifyContent="center"
+                  textAlign="center"
+                  paddingTop="2px"
+                  marginLeft="5px"
+                  fontSize="12px"
+                >
+                  {staff[role as keyof StaffProfileWithRole].length}
+                </Flex>
+              )}
             </Tab>
           ))}
         </TabList>
         <TabIndicator
           mt="-1.5px"
-          height="1px"
+          h="1px"
           bg="firma.main"
           borderRadius="1px"
           tabIndex={activeIndexTab}
