@@ -1,9 +1,9 @@
 import { Request, Response } from "express"
 import { StatusCodes } from "http-status-codes"
 import { z } from "zod"
+import { RequestError } from "../../utils/errors"
 import { applicationService } from "./application.service"
 import { applicationValidator } from "./application.validator"
-import { RequestError } from "../../utils/errors"
 
 /**
  * Function to create new application to project
@@ -15,11 +15,9 @@ const createApplication = async (req: Request, res: Response) => {
     typeof applicationValidator.createApplicationValidation
   >["body"]
 
-  const userId = req.user!.userId
-
-  const positionsOpen = await applicationService.getProjectPositionsOpenCount(
-    body.openPositionId
-  )
+  const positionsOpen = await applicationService.getProjectPositionsOpenCount({
+    id: body.openPositionId,
+  })
 
   if (positionsOpen === 0) {
     throw new RequestError(
@@ -36,7 +34,7 @@ const createApplication = async (req: Request, res: Response) => {
     body: body.body,
     priority: body.priority,
     projectId: openPositionOnProject.projectId,
-    applicantId: userId,
+    applicantId: req.user!.userId,
     roleId: openPositionOnProject.roleId,
   }
 

@@ -16,27 +16,30 @@ const projectSelectInput = Prisma.validator<Prisma.ProjectSelect>()({
   isUnderNDA: true,
   type: true,
   status: true,
-  projectMembers: {
-    select: {
-      joinedAt: true,
-      leftAt: true,
-      user: {
-        select: {
-          id: true,
-          firstName: true,
-          lastName: true,
-          email: true,
-        },
-      },
-      roles: { select: { role: { select: { name: true } } } },
-    },
-  },
   skillsInProject: {
     select: { skill: { select: { name: true } } },
   },
   startDate: true,
   endDate: true,
-  projectPhases: true,
+  projectPhases: {
+    include: {
+      projectMembers: {
+        select: {
+          joinedAt: true,
+          leftAt: true,
+          user: {
+            select: {
+              id: true,
+              firstName: true,
+              lastName: true,
+              email: true,
+            },
+          },
+          roles: { select: { role: { select: { name: true } } } },
+        },
+      },
+    },
+  },
   openPositionsOnProject: {
     select: {
       count: true,
@@ -54,6 +57,11 @@ const projectSelectInput = Prisma.validator<Prisma.ProjectSelect>()({
  * Map a Prisma project response to a simpler object
  */
 const projectResponseMap = (project: PrismaProjectPayload) => {
+  // Get the latest project phase
+  const latestProjectPhase = project.projectPhases.reduce((max, obj) =>
+    obj.phase > max.phase ? obj : max
+  )
+
   return {
     // Basic information
     id: project.id,
@@ -65,7 +73,7 @@ const projectResponseMap = (project: PrismaProjectPayload) => {
     languages: project.languages.map((language) => language.language),
 
     // Members
-    projectMembers: project.projectMembers.map((member) => ({
+    projectMembers: latestProjectPhase.projectMembers.map((member) => ({
       userId: member.user.id,
       firstName: member.user.firstName,
       lastName: member.user.lastName,
