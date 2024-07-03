@@ -142,10 +142,10 @@ const getProjectPositionsOpenCount = async (
  * @returns - An open position object
  */
 const getOpenPositionById = async (
-  unique: Prisma.ApplicationsOnProjectWhereUniqueInput["id"]
+  unique: Prisma.OpenPositionsOnProjectWhereUniqueInput
 ) => {
   const openPositionOnProject = await client.openPositionsOnProject.findUnique({
-    where: { id: unique },
+    where: unique,
   })
 
   if (!openPositionOnProject) {
