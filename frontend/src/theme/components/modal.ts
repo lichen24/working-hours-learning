@@ -83,35 +83,32 @@ const defaultLargeConfig = {
 }
 
 const sizes = {
-  "4xl": defineMultiStyleConfig({
+  "4xl": {
     ...defaultLargeConfig,
-  }),
-  "5xl": defineMultiStyleConfig({
+  },
+  "5xl": {
     ...defaultLargeConfig,
-  }),
-  "6xl": defineMultiStyleConfig({
+  },
+  "6xl": {
     ...defaultLargeConfig,
-  }),
-  full: defineMultiStyleConfig({
+  },
+  full: {
     ...defaultLargeConfig,
     dialog: { ...largeDialog, borderRadius: "none" },
     dialogContainer: {
       padding: "0",
     },
-  }),
-  maxWidth: defineMultiStyleConfig({
+  },
+  maxWidth: {
     ...defaultLargeConfig,
     dialog: {
       ...largeDialog,
       maxWidth: { base: "100%", sm: "100%" },
     },
-  }),
+  },
 }
 
 export default defineMultiStyleConfig({
   baseStyle,
-  sizes,
-  defaultProps: {
-    isCentered: true,
-  },
+  sizes
 })

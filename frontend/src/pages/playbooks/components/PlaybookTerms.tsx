@@ -19,7 +19,7 @@ export const PlaybookTerms = ({ status }: { status: string }) => {
   const [keySequence, setKeySequence] = useState<string[]>([])
 
   useEffect(() => {
-    const handleKeyDown = (event: React.KeyboardEvent) => {
+    const handleKeyDown = (event: KeyboardEvent) => {
       const key = event.key
       setKeySequence((prevKeys) => [...prevKeys, key].slice(-3))
 
