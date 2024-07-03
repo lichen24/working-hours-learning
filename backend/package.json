@@ -6,8 +6,8 @@
   "scripts": {
     "dev": "cross-env NODE_ENV=development nodemon src/index.ts",
     "start:dev": "cross-env NODE_ENV=development ts-node src/index.ts",
-    "start": "cross-env NODE_ENV=production node dist/index.js",
-    "build": "tsc -p",
+    "start": "prisma db push && cross-env NODE_ENV=production node dist/index.js",
+    "build": "tsc",
     "test": "jest jest --verbose ./tests",
     "prettier": "npx prettier . --write",
     "seed": "prisma migrate reset -f && ts-node ./scripts/seeding/seed.ts",
