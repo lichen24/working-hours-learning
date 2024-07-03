@@ -22,12 +22,15 @@ import {
 } from "@prisma/client"
 import bcrypt from "bcrypt"
 import { v4 as uuid } from "uuid"
+import { randomItem } from "./utils"
 
 const PASSWORD = bcrypt.hashSync("password", 10)
 
 export type CreateUserSeed = User
 export type CreateOpenPositionSeed = OpenPositionsOnProject
-export type CreateMemberPositionSeed = ProjectMemberPosition
+export type CreateMemberPositionSeed = ProjectMemberPosition & {
+  roles: string[]
+}
 export type CreateProjectRolesSeed = RolesOnProjectMembers
 export type CreateProjectApplicationSeed = ApplicationsOnProject
 export type CreatePeerAssessmentSeed = PeerAssessment
@@ -57,6 +60,32 @@ export type CreateNotificationSeed = {
   createdAt: Date
   updatedAt: Date
 }
+
+function generateFakeStudents(amount: number): CreateUserSeed[] {
+  return Array.from({ length: amount }).map(() => {
+    const randomFirstName = faker.person.firstName()
+    const randomLastName = faker.person.lastName()
+    const email = `${randomFirstName.toLowerCase()}.${randomLastName.toLowerCase()}@edu.turkuamk.fi`
+
+    return {
+      id: uuid(),
+      firstName: randomFirstName,
+      lastName: randomLastName,
+      bio: faker.lorem.sentences(2),
+      isEmailConfirmed: false,
+      email,
+      password: PASSWORD,
+      privilege: "STUDENT",
+      lastLogin: new Date(),
+      emailConfirmationToken: null,
+      isAvailable: true,
+      discordUsername: "discord",
+      linkedInLink: "https://www.linkedin.com/",
+    }
+  })
+}
+
+export const hardcodedFakeUsers = generateFakeStudents(40)
 
 export const hardcodedSampleUsers: CreateUserSeed[] = [
   {
@@ -375,120 +404,45 @@ export const hardcodedCourse: CreateCourseSeed[] = [
   },
 ]
 
-export const hardcodedProjectPositions: CreateMemberPositionSeed[] = [
-  {
-    id: "projOne back",
-    userId: uuid(),
-    projectPhaseId: hardcodedProjects[0].projectPhases[0].id!,
-    joinedAt: new Date("2023-11-22"),
-    leftAt: null,
-  },
-  {
-    id: "projOne design",
-    userId: uuid(),
-    projectPhaseId: hardcodedProjects[0].projectPhases[0].id!,
-    joinedAt: new Date("2023-12-30"),
-    leftAt: new Date("2024-04-02"),
-  },
-  {
-    id: "projTwo manager",
-    userId: uuid(),
-    projectPhaseId: hardcodedProjects[1].projectPhases[0].id!,
+const getRandomRoles = () => {
+  const roles = ["frontend", "backend", "designer"]
+  const shuffledRoles = roles.sort(() => 0.5 - Math.random())
+  return shuffledRoles.slice(0, 2)
+}
+
+export const hardcodedProjectPositions: CreateMemberPositionSeed[] = []
+for (const project of hardcodedProjects) {
+  hardcodedProjectPositions.push({
+    id: `${project.id}_manager`,
+    userId: "projectManager",
+    projectPhaseId: project.projectPhases[0].id!,
     joinedAt: new Date("2023-11-30"),
     leftAt: null,
-  },
-  {
-    id: "projTwo front",
-    userId: uuid(),
-    projectPhaseId: hardcodedProjects[1].projectPhases[0].id!,
-    joinedAt: new Date("2023-12-30"),
-    leftAt: new Date("2024-04-02"),
-  },
-  {
-    id: "projTwo back",
-    userId: uuid(),
-    projectPhaseId: hardcodedProjects[1].projectPhases[0].id!,
-    joinedAt: new Date("2023-12-30"),
-    leftAt: new Date("2024-04-02"),
-  },
-  {
-    id: "projTwo design",
-    userId: uuid(),
-    projectPhaseId: hardcodedProjects[1].projectPhases[0].id!,
-    joinedAt: new Date("2023-11-25"),
-    leftAt: null,
-  },
-  {
-    id: "projThree manager",
-    userId: uuid(),
-    projectPhaseId: hardcodedProjects[2].projectPhases[0].id!,
+    roles: ["manager"],
+  })
+
+  hardcodedProjectPositions.push({
+    id: `${project.id}_student`,
+    userId: "student",
+    projectPhaseId: project.projectPhases[0].id!,
     joinedAt: new Date("2023-11-30"),
     leftAt: null,
-  },
-  {
-    id: "projThree front",
-    userId: uuid(),
-    projectPhaseId: hardcodedProjects[2].projectPhases[0].id!,
-    joinedAt: new Date("2023-12-30"),
-    leftAt: new Date("2024-04-02"),
-  },
-  {
-    id: "projThree back",
-    userId: uuid(),
-    projectPhaseId: hardcodedProjects[2].projectPhases[0].id!,
-    joinedAt: new Date("2023-12-30"),
-    leftAt: new Date("2024-04-02"),
-  },
-  {
-    id: "projThree design",
-    userId: uuid(),
-    projectPhaseId: hardcodedProjects[2].projectPhases[0].id!,
-    joinedAt: new Date("2023-12-30"),
-    leftAt: new Date("2024-04-02"),
-  },
-  {
-    id: "projFour manager",
-    userId: uuid(),
-    projectPhaseId: hardcodedProjects[3].projectPhases[0].id!,
-    joinedAt: new Date("2023-11-30"),
-    leftAt: null,
-  },
-  {
-    id: "projFour front",
-    userId: uuid(),
-    projectPhaseId: hardcodedProjects[3].projectPhases[0].id!,
-    joinedAt: new Date("2023-12-30"),
-    leftAt: new Date("2024-04-02"),
-  },
-  {
-    id: "projFour back",
-    userId: uuid(),
-    projectPhaseId: hardcodedProjects[3].projectPhases[0].id!,
-    joinedAt: new Date("2023-12-30"),
-    leftAt: new Date("2024-04-02"),
-  },
-  {
-    id: "projFour design",
-    userId: uuid(),
-    projectPhaseId: hardcodedProjects[3].projectPhases[0].id!,
-    joinedAt: new Date("2023-11-30"),
-    leftAt: null,
-  },
-  {
-    id: "projOne front",
-    userId: uuid(),
-    projectPhaseId: hardcodedProjects[0].projectPhases[0].id!,
-    joinedAt: new Date("2023-12-30"),
-    leftAt: null,
-  },
-  {
-    id: "projOne manager",
-    userId: uuid(),
-    projectPhaseId: hardcodedProjects[0].projectPhases[0].id!,
-    joinedAt: new Date("2023-11-30"),
-    leftAt: new Date("2024-06-01"),
-  },
-]
+    roles: getRandomRoles(),
+  })
+
+  for (let i = 0; i < 4; i++) {
+    const randomUser = randomItem(hardcodedFakeUsers)
+
+    hardcodedProjectPositions.push({
+      id: uuid(),
+      userId: randomUser.id,
+      projectPhaseId: project.projectPhases[0].id!,
+      joinedAt: new Date("2023-11-30"),
+      leftAt: null,
+      roles: getRandomRoles(),
+    })
+  }
+}
 
 export const hardcodedProjectApplications: CreateProjectApplicationSeed[] = [
   {
@@ -664,14 +618,6 @@ export const hardcodedProjectWorks: CreateProjectWorkSeed[] = [
     adminsComment: "",
   },
 ]
-
-export const hardcodedMemberRoles: CreateProjectRolesSeed[] = []
-hardcodedProjectPositions.forEach((_, index) => {
-  hardcodedMemberRoles.push({
-    projectMemberId: hardcodedProjectPositions[index].id,
-    roleId: hardcodedRoles[index % hardcodedRoles.length].id,
-  })
-})
 
 export const hardcodedUserRoles = [
   { userId: uuid(), roleId: hardcodedRoles[0].id, isInterested: true },
@@ -861,27 +807,3 @@ export const hardcodedNotifications: CreateNotificationSeed[] = [
     updatedAt: new Date(),
   },
 ]
-
-export function generateFakeStudents(amount: number): CreateUserSeed[] {
-  return Array.from({ length: amount }).map(() => {
-    const randomFirstName = faker.person.firstName()
-    const randomLastName = faker.person.lastName()
-    const email = `${randomFirstName.toLowerCase()}.${randomLastName.toLowerCase()}@edu.turkuamk.fi`
-
-    return {
-      id: uuid(),
-      bio: faker.lorem.sentences(2),
-      firstName: randomFirstName,
-      lastName: randomLastName,
-      email,
-      isEmailConfirmed: false,
-      password: PASSWORD,
-      privilege: "STUDENT",
-      lastLogin: new Date(),
-      emailConfirmationToken: null,
-      discordUsername: "discord",
-      linkedInLink: "www.linkedin.com",
-      isAvailable: true,
-    }
-  })
-}
