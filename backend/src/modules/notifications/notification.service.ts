@@ -2,15 +2,39 @@ import { Prisma } from "@prisma/client"
 import client from "../../db/prisma"
 
 /**
- * Get notification meant for the user only, or notifications meant for all users
+ * Use this to create a new notification for a user
  */
-const getNotificationsByUserId = async (userId: string) => {
+const createNotification = async (input: Prisma.NotificationCreateInput) => {
+  await client.notification.create({
+    data: input,
+  })
+}
+
+/**
+ * Function to get notifications meant for all users
+ *
+ * Returns an array of notification objects
+ */
+const getGlobalNotifications = async () => {
+  return await client.notification.findMany({
+    where: { userId: null },
+  })
+}
+
+/**
+ * Function to get all notifications for currently logged-in user including personal and global notifications
+ *
+ * @returns - An array which has an array of global notification objects and an array of personal notification objects
+ */
+const getNotificationsByUserId = async (
+  unique: Prisma.NotificationWhereInput
+) => {
   const personalNotifications = await client.notification.findMany({
-    where: { OR: [{ userId }, { userId: null }] },
+    where: unique,
   })
 
   await client.notification.updateMany({
-    where: { userId, isRead: false },
+    where: { userId: unique.userId, isRead: false },
     data: { isRead: true },
   })
 
@@ -21,26 +45,8 @@ const getNotificationsByUserId = async (userId: string) => {
   return [...globalNotifications, ...personalNotifications]
 }
 
-/**
- * Get notification meant for all users
- */
-const getGlobalNotifications = async () => {
-  return await client.notification.findMany({
-    where: { userId: null },
-  })
-}
-
-/**
- * Use this to create a new notification for a user
- */
-const createNotification = async (input: Prisma.NotificationCreateInput) => {
-  await client.notification.create({
-    data: input,
-  })
-}
-
 export const notificationService = {
-  getNotificationsByUserId,
-  getGlobalNotifications,
   createNotification,
+  getGlobalNotifications,
+  getNotificationsByUserId,
 }
