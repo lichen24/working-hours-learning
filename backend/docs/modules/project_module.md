@@ -65,8 +65,10 @@ interface ProjectPhase {
   id: string
 
   phase: number
+  projectMembers: ProjectMember[]
+
   startDate: string // ISO date in string format
-  endDate: string // ISO date in string format
+  endDate: string | null // ISO date in string format
 }
 
 enum ProjectMemberStatus {
