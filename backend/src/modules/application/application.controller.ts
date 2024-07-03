@@ -17,9 +17,9 @@ const createApplication = async (req: Request, res: Response) => {
 
   const userId = req.user!.userId
 
-  const positionsOpen = await applicationService.getProjectPositionsOpenCount(
-    body.openPositionId
-  )
+  const positionsOpen = await applicationService.getProjectPositionsOpenCount({
+    id: body.openPositionId,
+  })
 
   if (positionsOpen === 0) {
     throw new RequestError(
