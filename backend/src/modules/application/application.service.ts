@@ -12,9 +12,9 @@ import { courseService } from "../course/course.service"
 const createApplication = async (
   input: Prisma.ApplicationsOnProjectUncheckedCreateInput
 ) => {
-  const isUserInActiveCourse = await courseService.isUserInActiveCourse(
-    input.applicantId
-  )
+  const isUserInActiveCourse = await courseService.isUserInActiveCourse({
+    studentId: input.applicantId,
+  })
 
   if (!isUserInActiveCourse) {
     throw new RequestError(
@@ -104,11 +104,11 @@ const getApplicationById = async (
  * Returns a number of how many positions there are open for a role
  */
 const getProjectPositionsOpenCount = async (
-  unique: Prisma.ApplicationsOnProjectWhereUniqueInput["id"]
+  unique: Prisma.OpenPositionsOnProjectWhereUniqueInput
 ): Promise<number> => {
   const openPositionsOnProject = await client.openPositionsOnProject.findUnique(
     {
-      where: { id: unique },
+      where: unique,
       select: {
         count: true,
         projectId: true,
