@@ -104,14 +104,14 @@ const getApplicationById = async (
  * Returns a number of how many positions there are open for a role
  */
 const getProjectPositionsOpenCount = async (
-  unique: Prisma.OpenPositionsOnProjectWhereUniqueInput
-): Promise<number> => {
+  uniqueProject: Prisma.OpenPositionsOnProjectWhereUniqueInput
+) => {
   const openPositionsOnProject = await client.openPositionsOnProject.findUnique(
     {
-      where: unique,
+      where: uniqueProject,
       select: {
-        count: true,
         projectId: true,
+        count: true,
         roleId: true,
       },
     }
@@ -121,9 +121,28 @@ const getProjectPositionsOpenCount = async (
     throw new RequestError(StatusCodes.NOT_FOUND, "Open position not found.")
   }
 
-  const positionUsed = await client.projectMemberPosition.count({
+  const latestPhase = await client.projectPhase.findFirst({
     where: {
       projectId: openPositionsOnProject.projectId,
+    },
+    select: {
+      id: true,
+    },
+    orderBy: {
+      phase: "desc",
+    },
+  })
+
+  if (!latestPhase) {
+    throw new RequestError(
+      StatusCodes.NOT_FOUND,
+      "Project phase not found for the project."
+    )
+  }
+
+  const positionUsed = await client.projectMemberPosition.count({
+    where: {
+      projectPhaseId: latestPhase.id,
       roles: { some: { roleId: openPositionsOnProject.roleId } },
     },
   })
