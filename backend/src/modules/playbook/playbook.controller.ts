@@ -43,14 +43,14 @@ const createNewPlaybookEntry = async (req: Request, res: Response) => {
  * Responds with OK(200)
  */
 const updatePlaybookById = async (req: Request, res: Response) => {
-  const { studentId } = req.params as z.infer<
+  const { id } = req.params as z.infer<
     typeof playbookValidator.updatePlaybookByIdValidation
   >["params"]
   const body = req.body as z.infer<
     typeof playbookValidator.updatePlaybookByIdValidation
   >["body"]
 
-  await playbookService.update(body, { studentId })
+  await playbookService.update(body, { id })
 
   res.sendStatus(StatusCodes.OK)
 }

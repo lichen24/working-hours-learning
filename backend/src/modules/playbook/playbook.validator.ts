@@ -12,7 +12,7 @@ const updatePlaybookByIdValidation = z.object({
     internshipLength: z.number(),
   }),
   params: z.object({
-    studentId: z.string(),
+    id: z.string(),
   }),
 })
 
