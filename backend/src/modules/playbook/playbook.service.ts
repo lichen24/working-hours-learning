@@ -2,7 +2,6 @@ import { StatusCodes } from "http-status-codes"
 import { Prisma } from "@prisma/client"
 import client from "../../db/prisma"
 import { RequestError } from "../../utils/errors"
-import { playbookUtils } from "./playbook.utils"
 
 /**
  * Function to create a new playbook entry
