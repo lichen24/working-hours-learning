@@ -83,7 +83,7 @@ const update = async (
 /**
  * Used to delete playbooks by their ID
  *
- * @param id - Playbook's ID
+ * @param unique - Playbook's ID
  */
 const deleteById = async (unique: Prisma.PlayBookEntryWhereUniqueInput) => {
   const playbook = await client.playBookEntry.findUnique({
@@ -93,7 +93,6 @@ const deleteById = async (unique: Prisma.PlayBookEntryWhereUniqueInput) => {
   if (!playbook) {
     throw new RequestError(StatusCodes.NOT_FOUND, "Playbook entry not found")
   }
-
   await client.playBookEntry.delete({
     where: unique,
   })
@@ -106,6 +105,7 @@ const deleteById = async (unique: Prisma.PlayBookEntryWhereUniqueInput) => {
  */
 const getAll = async () => {
   const playbooks = await client.playBookEntry.findMany()
+
   if (!playbooks.length) {
     throw new RequestError(StatusCodes.NOT_FOUND, "No playbook entries found!")
   }
@@ -115,15 +115,14 @@ const getAll = async () => {
 /**
  * Function to fetch playbook by its ID
  *
- * @param id - playbook's ID
+ * @param unique - playbook's ID
  * @returns a playbook
  */
-const getById = async (unique: Prisma.PlayBookEntryWhereUniqueInput["id"]) => {
+const getById = async (unique: Prisma.PlayBookEntryWhereUniqueInput) => {
   const playbook = await client.playBookEntry.findUnique({
-    where: {
-      id: unique,
-    },
+    where: unique,
   })
+
   if (!playbook) {
     throw new RequestError(
       StatusCodes.NOT_FOUND,
@@ -136,14 +135,14 @@ const getById = async (unique: Prisma.PlayBookEntryWhereUniqueInput["id"]) => {
 /**
  * Function to fetch playbook entry with student's ID
  *
+ * @param whereInput- Student's ID
  * @returns playbook entries for the specific student
  */
-const getByStudentId = async (
-  unique: Prisma.PlayBookEntryWhereUniqueInput["studentId"]
-) => {
+const getByStudentId = async (whereInput: Prisma.PlayBookEntryWhereInput) => {
   const playbook = await client.playBookEntry.findMany({
-    where: { studentId: unique },
+    where: whereInput,
   })
+
   if (!playbook.length) {
     throw new RequestError(StatusCodes.NOT_FOUND, "Playbook entry not found")
   }
@@ -153,14 +152,14 @@ const getByStudentId = async (
 /**
  * Function to fetch playbook entry with course's ID
  *
+ * @param whereInput - Course's ID
  * @returns playbook entries for the specific course
  */
-const getByCourseId = async (
-  unique: Prisma.PlayBookEntryWhereUniqueInput["courseId"]
-) => {
+const getByCourseId = async (whereInput: Prisma.PlayBookEntryWhereInput) => {
   const playbook = await client.playBookEntry.findMany({
-    where: { courseId: unique },
+    where: whereInput,
   })
+
   if (!playbook.length) {
     throw new RequestError(StatusCodes.NOT_FOUND, "Playbook entry not found")
   }

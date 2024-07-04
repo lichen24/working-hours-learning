@@ -24,9 +24,8 @@ const createNotification = async (req: Request, res: Response) => {
  * Responds with OK(200) and a json which has an array of notification objects
  */
 const getNotificationForUser = async (req: Request, res: Response) => {
-  const userId = req.user!.userId
   const notifications = await notificationService.getNotificationsByUserId({
-    userId,
+    userId: req.user!.userId,
   })
 
   res.status(StatusCodes.OK).json(notifications)
