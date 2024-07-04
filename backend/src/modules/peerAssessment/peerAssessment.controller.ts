@@ -20,31 +20,14 @@ const createNewPeerAssessment = async (req: Request, res: Response) => {
     typeof peerAssessmentValidator.createPeerAssessmentValidation
   >["params"]
 
-  // Fetches assesser's courses by assesser's ID
-  const assessersCourses = await courseService.getCoursesByUserId({
+  const highestPriorityCourse = await courseService.highestPriorityCourse({
     studentId: req.user!.userId,
   })
 
-  /**
-   * Used to find the highest priority course for the assesser
-   * Filters to be only active courses
-   * Then finds the lowest priorityIndex number, internship has the lowest
-   * Returns the highest priority
-   */
-  const highestPriorityCourse = assessersCourses
-    .filter((item) => item.course.isActive)
-    .reduce((max, item) => {
-      if (item.course.priorityIndex < max.course.priorityIndex) {
-        return item
-      } else {
-        return max
-      }
-    })
-  console.log(params)
   const data = {
     ...body,
     assesserId: req.user!.userId,
-    courseId: highestPriorityCourse.course.id,
+    courseId: highestPriorityCourse.courseId,
     projectId: params.projectId,
     assessedId: params.assessedId,
   }

@@ -163,6 +163,35 @@ const getRequiredHours = async (unique: Prisma.CourseWhereUniqueInput) => {
   return courseInfo
 }
 
+/**
+ * Function to find the highest priority course for the assesser
+ * Filters to be only active courses
+ * Then finds the lowest priorityIndex number, internship has the lowest
+ *
+ * @param input - user's ID
+ * @returns - course ID of the highest priority course of the user and boolean isInternship
+ */
+const highestPriorityCourse = async (
+  input: Prisma.CoursesOnStudentWhereInput
+) => {
+  const courses = await getCoursesByUserId(input)
+
+  const highestPriorityCourse = courses
+    .filter((item) => item.course.isActive)
+    .reduce((max, item) => {
+      if (item.course.priorityIndex < max.course.priorityIndex) {
+        return item
+      } else {
+        return max
+      }
+    })
+
+  return {
+    courseId: highestPriorityCourse.course.id,
+    isInternship: highestPriorityCourse.course.isInternship,
+  }
+}
+
 export const courseService = {
   create,
   update,
@@ -172,4 +201,5 @@ export const courseService = {
   getCoursesByUserId,
   getRequiredHours,
   isUserInActiveCourse,
+  highestPriorityCourse,
 }
