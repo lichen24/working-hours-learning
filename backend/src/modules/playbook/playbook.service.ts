@@ -57,16 +57,16 @@ const create = async (data: Prisma.PlayBookEntryUncheckedCreateInput) => {
  * Function to update playbook entry object so admin can change internship's length
  *
  * @param data - Internship's length from body
- * @param unique  - Student's ID
+ * @param whereInput  - Student's ID
  * @returns - Updated playbook entry object
  */
 const update = async (
   data: Prisma.PlayBookEntryUpdateInput,
-  unique: Prisma.PlayBookEntryWhereUniqueInput["studentId"]
+  whereInput: Prisma.PlayBookEntryWhereInput
 ) => {
   const currentSemester = playbookUtils.getSemesterFromMonth()
   const playbooks = await client.playBookEntry.findMany({
-    where: { studentId: unique, semester: currentSemester },
+    where: { studentId: whereInput.studentId, semester: currentSemester },
   })
 
   const latestPlaybook = playbooks[0]
