@@ -41,6 +41,13 @@ const create = async (data: Prisma.PlayBookEntryUncheckedCreateInput) => {
     }
   }
 
+  if (data.internshipLength && !data.isIntern) {
+    throw new RequestError(
+      StatusCodes.BAD_REQUEST,
+      "Student is not an intern so no internship length allowed!"
+    )
+  }
+
   return await client.playBookEntry.create({
     data,
   })
@@ -84,7 +91,7 @@ const update = async (
 
   return await client.playBookEntry.update({
     where: { id: latestPlaybook.id },
-    data
+    data,
   })
 }
 
