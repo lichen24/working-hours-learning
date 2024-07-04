@@ -1,7 +1,7 @@
-import client from "../../db/prisma"
-import { Prisma } from "@prisma/client"
-import { RequestError } from "../../utils/errors"
 import { StatusCodes } from "http-status-codes"
+import { Prisma } from "@prisma/client"
+import client from "../../db/prisma"
+import { RequestError } from "../../utils/errors"
 
 /**
  * Function to create project work entry
@@ -107,7 +107,9 @@ const deleteProjectWorkEntry = async (
  * @param unique - ID of the project work entry
  * @returns - Project work entry object
  */
-const getProjectWorkById = async (unique: Prisma.ProjectWorkWhereUniqueInput) => {
+const getProjectWorkById = async (
+  unique: Prisma.ProjectWorkWhereUniqueInput
+) => {
   const projectWorkEntry = await client.projectWork.findUnique({
     where: unique,
   })
@@ -118,7 +120,7 @@ const getProjectWorkById = async (unique: Prisma.ProjectWorkWhereUniqueInput) =>
       "Project work entry with that ID not found!"
     )
   }
-  
+
   return projectWorkEntry
 }
 
@@ -133,7 +135,7 @@ const getProjectWorkByWeekId = async (input: Prisma.ProjectWorkWhereInput) => {
     where: input,
   })
 
-  if (!projectWorkEntries.length && input.workType) {
+  if (!projectWorkEntries.length && !input.workType) {
     throw new RequestError(
       StatusCodes.NOT_FOUND,
       "No project work entries not found!"
@@ -189,7 +191,7 @@ const getProjectWorkByProjectId = async (
   return projectWorkEntries
 }
 
-const projectWorkService = {
+export const projectWorkService = {
   create,
   update,
   updateProjectWorkAdmin,
@@ -199,5 +201,3 @@ const projectWorkService = {
   getProjectWorkByCourseId,
   getProjectWorkByProjectId,
 }
-
-export default projectWorkService

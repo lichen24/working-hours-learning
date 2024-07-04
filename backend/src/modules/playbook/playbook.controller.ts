@@ -1,8 +1,9 @@
+import { StatusCodes } from "http-status-codes"
 import { Request, Response } from "express"
 import { z } from "zod"
 import { playbookService } from "./playbook.service"
 import { playbookValidator } from "./playbook.validator"
-import { StatusCodes } from "http-status-codes"
+import { playbookUtils } from "./playbook.utils"
 
 /**
  * Function that creates a new playbook entry for student
@@ -16,8 +17,8 @@ const createNewPlaybookEntry = async (req: Request, res: Response) => {
   >["body"]
 
   const userId = req.user!.userId
-  const courseData = await playbookService.getCourseInfoForStudent(req, res)
-  const semester = playbookService.getSemesterFromMonth()
+  const courseData = await playbookUtils.getCourseInfoForStudent(req, res)
+  const semester = playbookUtils.getSemesterFromMonth()
 
   const dataWithCourseId = {
     ...body,
@@ -48,6 +49,20 @@ const updatePlaybookByStudentId = async (req: Request, res: Response) => {
 
   await playbookService.update(body, studentId)
 
+  res.sendStatus(StatusCodes.OK)
+}
+
+/**
+ * Function that deletes a playbook by its ID
+ *
+ * @param req - Contains playbook's ID in URL params
+ * Responds with OK(200)
+ */
+const deletePlaybookById = async (req: Request, res: Response) => {
+  const { id } = req.params as z.infer<
+    typeof playbookValidator.deletePlaybookById
+  >["params"]
+  await playbookService.deleteById(id)
   res.sendStatus(StatusCodes.OK)
 }
 
@@ -103,26 +118,12 @@ const listPlayBooksByCourseId = async (req: Request, res: Response) => {
   res.status(StatusCodes.OK).json(playbookEntry)
 }
 
-/**
- * Function that deletes a playbook by its ID
- *
- * @param req - Contains playbook's ID in URL params
- * Responds with OK(200)
- */
-const deletePlaybookById = async (req: Request, res: Response) => {
-  const { id } = req.params as z.infer<
-    typeof playbookValidator.deletePlaybookById
-  >["params"]
-  await playbookService.deleteById(id)
-  res.sendStatus(StatusCodes.OK)
-}
-
 export const playbookController = {
   createNewPlaybookEntry,
+  updatePlaybookByStudentId,
+  deletePlaybookById,
   listPlaybooks,
   listOnePlaybookById,
-  deletePlaybookById,
   listPlayBookByStudentId,
   listPlayBooksByCourseId,
-  updatePlaybookByStudentId,
 }

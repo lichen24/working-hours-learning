@@ -48,7 +48,9 @@ const getUser = async (req: Request, res: Response) => {
     id: userId,
   })
 
-  const coursesOnStudent = await courseService.getCoursesByUserId(userId)
+  const coursesOnStudent = await courseService.getCoursesByUserId({
+    studentId: userId,
+  })
   const course = coursesOnStudent.find(
     (courseOnStudent) =>
       courseOnStudent.course.isActive && courseOnStudent.course.isInternship
