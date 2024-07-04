@@ -8,6 +8,7 @@ import { courseService } from "../course/course.service"
 
 /**
  * Function to create a new peer assessment
+ * Takes project's ID and assessed's Id from URL parameters
  *
  * Responds with CREATED(201)
  */
@@ -52,67 +53,81 @@ const createNewPeerAssessment = async (req: Request, res: Response) => {
   res.sendStatus(StatusCodes.CREATED)
 }
 
+/**
+ * Function to get all peer assessments
+ *
+ * Responds with OK(200) and a json which has an array of peer assessment objects
+ */
 const getAllPeerAssessments = async (req: Request, res: Response) => {
-  const response = await peerAssessmentService.getAll()
+  const peerAssessments = await peerAssessmentService.getAll()
 
-  if (!response.length) {
-    return res
-      .status(StatusCodes.NOT_FOUND)
-      .send("No peer assessment records were found.")
-  }
-
-  res.json(response)
+  res.status(StatusCodes.OK).json(peerAssessments)
 }
 
+/**
+ * Function to get peer assessment by it's ID
+ * Takes ID from URL parameters
+ *
+ * Responds with OK(200) and a json which has an peer assessment object
+ */
 const getPeerAssessmentById = async (req: Request, res: Response) => {
-  const response = await peerAssessmentService.get({ id: req.params.id })
+  const { id } = req.params as z.infer<
+    typeof peerAssessmentValidator.getPeerAssessmentValidation
+  >["params"]
 
-  if (!response) {
-    return res
-      .status(StatusCodes.NOT_FOUND)
-      .send("The requested peer assessment could not be found.")
-  }
-
-  res.json(response)
+  const peerAssessment = await peerAssessmentService.getById({ id })
+  res.status(StatusCodes.OK).json(peerAssessment)
 }
 
+/**
+ * Function to get peer assessments by assesser's ID
+ * Takes assesser's ID from URL parameters
+ *
+ * Responds with OK(200) and a json which has an array of peer assessment objects
+ */
 const getPeerAssessmentsByAssesserId = async (req: Request, res: Response) => {
-  const response = await peerAssessmentService.getByAssesserId(req.params.id)
+  const params = req.params as z.infer<
+    typeof peerAssessmentValidator.getPeerAssessmentValidation
+  >["params"]
 
-  if (!response.length) {
-    return res
-      .status(StatusCodes.NOT_FOUND)
-      .send("No peer assessments were found for the requested assesser.")
-  }
-
-  res.json(response)
+  const peerAssessments = await peerAssessmentService.getByAssesserId({
+    assesserId: params.id,
+  })
+  res.status(StatusCodes.OK).json(peerAssessments)
 }
 
+/**
+ * Function to get peer assessments by assessed's ID
+ * Takes assessed's ID from URL parameters
+ *
+ * Responds with OK(200) and a json which has an array of peer assessment objects
+ */
 const getPeerAssessmentsByAssessedId = async (req: Request, res: Response) => {
-  const response = await peerAssessmentService.getByAssessedId(req.params.id)
+  const params = req.params as z.infer<
+    typeof peerAssessmentValidator.getPeerAssessmentValidation
+  >["params"]
 
-  if (!response.length) {
-    return res
-      .status(StatusCodes.NOT_FOUND)
-      .send("No peer assessments were found for the requested assessed.")
-  }
-
-  res.json(response)
+  const peerAssessments = await peerAssessmentService.getByAssessedId({
+    assessedId: params.id,
+  })
+  res.status(StatusCodes.OK).json(peerAssessments)
 }
 
+/**
+ * Function to calculate peer assessment's average grades for each peer assessment by course's ID
+ * Takes course's ID from URL parameters
+ */
 const calculateUsersGradesAverageOnCourseByCourseId = async (
   req: Request,
   res: Response
 ) => {
-  const peerAssessments = await peerAssessmentService.getByCourseId(
-    req.params.id
-  )
+  const params = req.params as z.infer<
+    typeof peerAssessmentValidator.getPeerAssessmentValidation
+  >["params"]
 
-  if (!peerAssessments.length) {
-    return res
-      .status(StatusCodes.NOT_FOUND)
-      .send("No peer assessments were found for the requested course.")
-  }
+  const peerAssessments = await peerAssessmentService.getByCourseId({
+    courseId: params.id,
+  })
 
   // use userId's (assessedId) included in peerAssessments to find the corresponding user's data
   const usersData = await userService.getUsersSimple({

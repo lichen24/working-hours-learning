@@ -34,38 +34,104 @@ const create = async (input: Prisma.PeerAssessmentUncheckedCreateInput) => {
   })
 }
 
+/**
+ * Function to get all peer assessments
+ *
+ * @returns - An array of peer assessment objects
+ */
 const getAll = async () => {
-  return await client.peerAssessment.findMany()
+  const peerAssessments = await client.peerAssessment.findMany()
+
+  if (!peerAssessments.length) {
+    throw new RequestError(StatusCodes.NOT_FOUND, "Peer assessments not found!")
+  }
+  return peerAssessments
 }
 
-const get = async (unique: Prisma.PeerAssessmentWhereUniqueInput) => {
-  return await client.peerAssessment.findUnique({
+/**
+ * Function to get peer assessment by it's ID
+ *
+ * @param unique - peer assessment's ID
+ * @returns - a peer assessment's object
+ */
+const getById = async (unique: Prisma.PeerAssessmentWhereUniqueInput) => {
+  const peerAssessment = await client.peerAssessment.findUnique({
     where: unique,
   })
+
+  if (!peerAssessment) {
+    throw new RequestError(
+      StatusCodes.NOT_FOUND,
+      "Peer assessments not found with this ID!"
+    )
+  }
+  return peerAssessment
 }
 
-const getByAssesserId = async (assesserId: string) => {
-  return await client.peerAssessment.findMany({
-    where: { assesserId },
+/**
+ * Function to get by peer assessment by assesser's ID
+ *
+ * @param whereInput - assesser's ID
+ * @returns - an array of peer assessment objects
+ */
+const getByAssesserId = async (whereInput: Prisma.PeerAssessmentWhereInput) => {
+  const peerAssessments = await client.peerAssessment.findMany({
+    where: whereInput,
   })
+
+  if (!peerAssessments.length) {
+    throw new RequestError(
+      StatusCodes.NOT_FOUND,
+      "Peer assessment's not found for this assesser!"
+    )
+  }
+  return peerAssessments
 }
 
-const getByAssessedId = async (assessedId: string) => {
-  return await client.peerAssessment.findMany({
-    where: { assessedId },
+/**
+ * Function to get peer assessments by Assessee's ID
+ *
+ * @param whereInput - Assessee's ID
+ * @returns - an array of peer assessment objects
+ */
+const getByAssessedId = async (whereInput: Prisma.PeerAssessmentWhereInput) => {
+  const peerAssessments = await client.peerAssessment.findMany({
+    where: whereInput,
   })
+
+  if (!peerAssessments.length) {
+    throw new RequestError(
+      StatusCodes.NOT_FOUND,
+      "Peer assessment's not found with this assessee's ID!"
+    )
+  }
+  return peerAssessments
 }
 
-const getByCourseId = async (courseId: string) => {
-  return await client.peerAssessment.findMany({
-    where: { courseId },
+/**
+ * Function to get peer assessments by course's ID
+ * 
+ * @param whereInput - course's ID
+ * @returns - an array of peer assessment objects
+ */
+const getByCourseId = async (whereInput: Prisma.PeerAssessmentWhereInput) => {
+  const peerAssessments = await client.peerAssessment.findMany({
+    where: whereInput,
   })
+
+  if (!peerAssessments.length) {
+    throw new RequestError(
+      StatusCodes.NOT_FOUND,
+      "Peer assessment's for that course not found!"
+    )
+  }
+  return peerAssessments
 }
 
 export const peerAssessmentService = {
   create,
   getAll,
-  get,
+  getById,
   getByAssesserId,
   getByAssessedId,
   getByCourseId,
