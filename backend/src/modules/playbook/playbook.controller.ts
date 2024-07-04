@@ -36,10 +36,10 @@ const createNewPlaybookEntry = async (req: Request, res: Response) => {
 }
 
 /**
- * Function to update playbook by playbook's ID
+ * Function to update a playbook by its ID
  * Updates the internship length value
- *
- * @param req - Contains student's ID in the URL params
+ * Takes ID of the playbook from URL parameters
+ * 
  * Responds with OK(200)
  */
 const updatePlaybookById = async (req: Request, res: Response) => {
@@ -57,8 +57,8 @@ const updatePlaybookById = async (req: Request, res: Response) => {
 
 /**
  * Function that deletes a playbook by its ID
- *
- * @param req - Contains playbook's ID in URL params
+ * Takes ID of the playbook from URL parameters
+ * 
  * Responds with OK(200)
  */
 const deletePlaybookById = async (req: Request, res: Response) => {
@@ -71,6 +71,7 @@ const deletePlaybookById = async (req: Request, res: Response) => {
 
 /**
  * Function that lists all playbooks
+ * 
  * Responds with OK(200)
  */
 const listPlaybooks = async (req: Request, res: Response) => {
@@ -80,8 +81,8 @@ const listPlaybooks = async (req: Request, res: Response) => {
 
 /**
  * Function that lists a single playbook by its ID
- *
- * @param req - Contains playbook's ID in the URL params
+ * Takes ID of the playbook from URL parameters
+ * 
  * Responds with OK(200)
  */
 const listOnePlaybookById = async (req: Request, res: Response) => {
@@ -95,8 +96,8 @@ const listOnePlaybookById = async (req: Request, res: Response) => {
 
 /**
  * Function to fetch playbooks by student's ID
- *
- * @param req - Contains student's ID in the URL params
+ * Takes ID of the student from URL parameters
+ * 
  * @returns array of playbook entry objects
  */
 const listPlayBookByStudentId = async (req: Request, res: Response) => {
@@ -110,6 +111,8 @@ const listPlayBookByStudentId = async (req: Request, res: Response) => {
 
 /**
  * Function to fetch playbooks by course's ID
+ * Takes ID of the course from URL parameters
+ * 
  * Responds with OK(200)
  */
 const listPlayBooksByCourseId = async (req: Request, res: Response) => {
