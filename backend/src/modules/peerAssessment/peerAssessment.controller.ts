@@ -116,6 +116,10 @@ const getPeerAssessmentsByAssessedId = async (req: Request, res: Response) => {
 /**
  * Function to calculate peer assessment's average grades for each peer assessment by course's ID
  * Takes course's ID from URL parameters
+ *
+ * Responds with OK(200)
+ * and json which has an array of peer assessment objects with calculated average grade
+ * and assesser's and assessed's names
  */
 const calculateUsersGradesAverageOnCourseByCourseId = async (
   req: Request,
@@ -179,7 +183,7 @@ const calculateUsersGradesAverageOnCourseByCourseId = async (
     }
   )
 
-  res.json(peerAssessmentsGradesAveragePerUser)
+  res.status(StatusCodes.OK).json(peerAssessmentsGradesAveragePerUser)
 }
 export const peerAssessmentController = {
   createNewPeerAssessment,
