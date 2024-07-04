@@ -85,9 +85,9 @@ const update = async (
  *
  * @param id - Playbook's ID
  */
-const deleteById = async (id: string) => {
+const deleteById = async (unique: Prisma.PlayBookEntryWhereUniqueInput) => {
   const playbook = await client.playBookEntry.findUnique({
-    where: { id },
+    where: unique,
   })
 
   if (!playbook) {
@@ -95,7 +95,7 @@ const deleteById = async (id: string) => {
   }
 
   await client.playBookEntry.delete({
-    where: { id },
+    where: unique,
   })
 }
 

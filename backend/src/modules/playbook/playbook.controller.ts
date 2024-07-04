@@ -62,7 +62,7 @@ const updatePlaybookById = async (req: Request, res: Response) => {
  * Responds with OK(200)
  */
 const deletePlaybookById = async (req: Request, res: Response) => {
-  const { id } = req.params as z.infer<
+  const id = req.params as z.infer<
     typeof playbookValidator.deletePlaybookByIdValidation
   >["params"]
   await playbookService.deleteById(id)
