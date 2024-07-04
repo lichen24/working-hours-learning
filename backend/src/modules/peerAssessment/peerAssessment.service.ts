@@ -7,15 +7,16 @@ const create = async (input: Prisma.PeerAssessmentUncheckedCreateInput) => {
   })
 }
 
+const getAll = async () => {
+  return await client.peerAssessment.findMany()
+}
+
 const get = async (unique: Prisma.PeerAssessmentWhereUniqueInput) => {
   return await client.peerAssessment.findUnique({
     where: unique,
   })
 }
 
-const getAll = async () => {
-  return await client.peerAssessment.findMany()
-}
 
 const getByAssesserId = async (assesserId: string) => {
   return await client.peerAssessment.findMany({
@@ -37,8 +38,8 @@ const getByCourseId = async (courseId: string) => {
 
 export const peerAssessmentService = {
   create,
-  get,
   getAll,
+  get,
   getByAssesserId,
   getByAssessedId,
   getByCourseId,

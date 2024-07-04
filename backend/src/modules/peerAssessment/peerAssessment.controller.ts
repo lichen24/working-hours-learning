@@ -6,16 +6,21 @@ import userService from "../users/user.service"
 import { peerAssessmentService } from "./peerAssessment.service"
 import { peerAssessmentValidator } from "./peerAssessment.validator"
 
-const getPeerAssessmentById = async (req: Request, res: Response) => {
-  const response = await peerAssessmentService.get({ id: req.params.id })
+const createNewPeerAssessment = async (req: Request, res: Response) => {
+  const body = req.body as z.infer<
+    typeof peerAssessmentValidator.createPeerAssessmentValidation
+  >["body"]
 
-  if (!response) {
-    return res
+  if (body.assessedId == body.assesserId) {
+    res
       .status(StatusCodes.NOT_FOUND)
-      .send("The requested peer assessment could not be found.")
+      .send("You cannot create peer assessments for yourself.")
   }
 
-  res.json(response)
+  await peerAssessmentService.create(body)
+  res
+    .status(StatusCodes.CREATED)
+    .send("Successfully created new peer assessment.")
 }
 
 const getAllPeerAssessments = async (res: Response) => {
@@ -30,22 +35,19 @@ const getAllPeerAssessments = async (res: Response) => {
   res.json(response)
 }
 
-const createNewPeerAssessment = async (req: Request, res: Response) => {
-  const body = req.body as z.infer<
-    typeof peerAssessmentValidator.createPeerAssessment
-  >["body"]
+const getPeerAssessmentById = async (req: Request, res: Response) => {
+  const response = await peerAssessmentService.get({ id: req.params.id })
 
-  if (body.assessedId == body.assesserId) {
-    res
+  if (!response) {
+    return res
       .status(StatusCodes.NOT_FOUND)
-      .send("You cannot create peer assessments for yourself.")
+      .send("The requested peer assessment could not be found.")
   }
 
-  await peerAssessmentService.create(body)
-  res
-    .status(StatusCodes.CREATED)
-    .send("Successfully created new peer assessment.")
+  res.json(response)
 }
+
+
 
 const getPeerAssessmentsByAssesserId = async (req: Request, res: Response) => {
   const response = await peerAssessmentService.getByAssesserId(req.params.id)
@@ -138,9 +140,9 @@ const calculateUsersGradesAverageOnCourseByCourseId = async (
   res.json(peerAssessmentsGradesAveragePerUser)
 }
 export const peerAssessmentController = {
-  getPeerAssessmentById,
-  getAllPeerAssessments,
   createNewPeerAssessment,
+  getAllPeerAssessments,
+  getPeerAssessmentById,
   getPeerAssessmentsByAssesserId,
   getPeerAssessmentsByAssessedId,
   calculateUsersGradesAverageOnCourseByCourseId,
