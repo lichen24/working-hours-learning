@@ -4,6 +4,7 @@ import { z } from "zod"
 import { playbookService } from "./playbook.service"
 import { playbookValidator } from "./playbook.validator"
 import { playbookUtils } from "./playbook.utils"
+import { courseService } from "../course/course.service"
 
 /**
  * Function that creates a new playbook entry for student
@@ -16,15 +17,17 @@ const createNewPlaybookEntry = async (req: Request, res: Response) => {
     typeof playbookValidator.createPlaybook
   >["body"]
 
-  const userId = req.user!.userId
-  const courseData = await playbookUtils.getCourseInfoForStudent(req, res)
+  const course = await courseService.highestPriorityCourse({
+    studentId: req.user!.userId,
+  })
+
   const semester = playbookUtils.getSemesterFromMonth()
 
   const dataWithCourseId = {
     ...body,
-    courseId: courseData.courseId,
-    isIntern: courseData.isIntern,
-    studentId: userId,
+    courseId: course.courseId,
+    isIntern: course.isInternship,
+    studentId: req.user!.userId,
     semester: semester,
   }
 
