@@ -2,38 +2,40 @@
 
 ## General
 
-### The seed should be refactored if there is some extra time
+Seed script will populate the database with our own fake data to use for debugging. Seed helps keep the data constant for every developer, so when a bug or a problem is encountered it should be the same for everyone. For this project we use a custom seed script due to the nature of our data.
 
-The seed fills the database with random hardcoded data. You can find the related files [here](../scripts/seeding/). This only exists purely for debugging. It should be removed before deployment.
+Files that handle seeding the database:
 
 - The [data file](../scripts/seeding/data.ts) contains hardcoded data that is used to fill the database.
 - The [seed file](../scripts/seeding/seed.ts) does the work of sending the data to the database.
 
 Commands for seeding are `npm run seed:up` and `npm run seed:down`.
 
-- `Seed:up` runs the script and fills the database
-- `Seed:down` does the reverse, it empties the database
+- `Seed:up` runs the script and fills the database with predetermined data
+- `Seed:down` does the reverse, it empties the database from any existing data
 
 ## Data file
 
-This needs to be created before moving on to the seed file. The data in this file is needed before you use it in the seed file.  
-Some exceptions exist.
+This needs to be created before moving on to the seed file. The data in this file is needed before you use it in the seed file.
 
 ### Data imports
 
+---
+
 - We use the `faker` library to fill some parts of tables with random data, such as `faker.lorem` and `faker.person`.
 
-- `Lorem` is the classic Lorem Ipsum, we use it to fill longer text fields. It takes parameters like `paragraph`, `sentence` and `word`.
-
-- Some data will need to have types imported from the database. This is done by adding the table name to the list of `"@prisma/client"`. TypeScript will let you know when it's needed by causing a certain error. To fix this error, create `export type Create_blank_Seed` at the top of the file. Change `_blank_` to fit the name of the table.
+- Some data will need to have types imported from the database. This is done by adding the table name to the list of `"@prisma/client"`. TypeScript will let you know when it's needed by causing a certain error. To fix this error, create `export type Create_blank_Seed` at the top of the file. Change `_blank_` to fit the name of the table. _See existing examples_.
 
 - `Bcrypt` is used to hash the password. Two important params for `hashSync` are the password to be hashed and the number of times it is hashed.
 
-- `Uuid` is used to create unique IDs. This creates a long `string` of mixed letters and numbers. All but users will have their IDs hardcoded to make debugging easier. Not using `uuid` will cause the validators to break when Frontend tries to use them. So we should temporarily disable the ID part of validators where necessary for Frontend.
+- `Uuid` is used to create unique IDs. This creates a long `string` of mixed letters and numbers. All but users will have their IDs hardcoded to make debugging easier.
+  - In development not using `uuid` will cause the validators to break when Frontend tries to use them. So they should be removed from validators for the duration of development and added when the product goes into production.
 
 ### Data code
 
-Before starting here make sure you check how the table in the database looks like. The structure in the `data file` will follow the `prisma` table. The `key` should be named the same and `value` should be the same type as in the table.
+---
+
+Before starting, get familiar with the `prisma` tables related to the tables you are trying to fill with data. The structure in the `data file` will follow the `prisma` table. The `key` should be named the same and `value` should be the same type as in the table.
 
 As mentioned above, some data will need to use the typing from `prisma`. The import and use will look something like this:
 
@@ -98,13 +100,15 @@ export const hardcodedProjectApplications: CreateProjectApplicationSeed[] = [
 ]
 ```
 
-`projectId` and `roleId` are filled in a loop in the seed to get somewhat random data. In case you would want to Now we have set the base data that will be used in the seed file.
+`id`, `projectId` and `roleId` are filled in a loop in the seed to get consistent data. This has set up the base data to fill the table of `Project applications`
 
 ## Seed file
 
-This file loops over the hardcoded data in the `data file`. In the case some
+This file loops over the hardcoded data in the `data file`.
 
 ### Seed imports
+
+---
 
 - `languageMap` imports a list of languages from the file named languages that contains pretty much every language in use. We only use two from there, English and Finnish.
 
@@ -118,7 +122,9 @@ This file loops over the hardcoded data in the `data file`. In the case some
 
 ### Seed code
 
-The `main` function contains all the code that fills the database with data. Do not enter `client.$disconnect()` into the main function as it is being handled when the main function is called.
+---
+
+The `main` function contains all the code that fills the database with data. Do **not** enter `client.$disconnect()` into the main function as it is being handled when the main function is called.
 
 ```typescript
 async function main() {
@@ -217,3 +223,9 @@ for (let i = 0; i < 12; i++) {
   }
 }
 ```
+
+References:
+
+- [Faker](https://github.com/faker-ruby/faker/tree/main)
+- [Bcrypt](https://www.npmjs.com/package/bcrypt)
+- [Uuid](https://www.techtarget.com/searchapparchitecture/definition/UUID-Universal-Unique-Identifier)
