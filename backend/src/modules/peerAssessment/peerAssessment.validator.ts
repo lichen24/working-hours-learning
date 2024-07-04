@@ -2,10 +2,6 @@ import { z } from "zod"
 
 const createPeerAssessmentValidation = z.object({
   body: z.object({
-    assesserId: z.string(),
-    assessedId: z.string(),
-    courseId: z.string(),
-    projectId: z.string(),
     positiveText: z.string(),
     negativeText: z.string(),
     freeWord: z.string().nullish(),
@@ -16,6 +12,10 @@ const createPeerAssessmentValidation = z.object({
     softSkillsGrade: z.number(),
     describeGrade: z.number(),
     workAgainGrade: z.number(),
+  }),
+  params: z.object({
+    projectId: z.string(),
+    assessedId: z.string(),
   }),
 })
 

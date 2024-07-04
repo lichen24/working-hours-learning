@@ -9,7 +9,7 @@ export const peerAssessmentRouter = express.Router()
 
 // Create a new peer assessment
 peerAssessmentRouter.post(
-  "/",
+  "/:projectId/:assessedId",
   authMiddleware.verifyOrThrow,
   validator(peerAssessmentValidator.createPeerAssessmentValidation),
   peerAssessmentController.createNewPeerAssessment

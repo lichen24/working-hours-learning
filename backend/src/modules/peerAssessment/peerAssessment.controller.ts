@@ -4,25 +4,55 @@ import { StatusCodes } from "http-status-codes"
 import userService from "../users/user.service"
 import { peerAssessmentService } from "./peerAssessment.service"
 import { peerAssessmentValidator } from "./peerAssessment.validator"
+import { courseService } from "../course/course.service"
 
+/**
+ * Function to create a new peer assessment
+ *
+ * Responds with CREATED(201)
+ */
 const createNewPeerAssessment = async (req: Request, res: Response) => {
   const body = req.body as z.infer<
     typeof peerAssessmentValidator.createPeerAssessmentValidation
   >["body"]
+  const params = req.params as z.infer<
+    typeof peerAssessmentValidator.createPeerAssessmentValidation
+  >["params"]
 
-  if (body.assessedId == body.assesserId) {
-    res
-      .status(StatusCodes.NOT_FOUND)
-      .send("You cannot create peer assessments for yourself.")
+  // Fetches assesser's courses by assesser's ID
+  const assessersCourses = await courseService.getCoursesByUserId({
+    studentId: req.user!.userId,
+  })
+
+  /**
+   * Used to find the highest priority course for the assesser
+   * Filters to be only active courses
+   * Then finds the lowest priorityIndex number, internship has the lowest
+   * Returns the highest priority
+   */
+  const highestPriorityCourse = assessersCourses
+    .filter((item) => item.course.isActive)
+    .reduce((max, item) => {
+      if (item.course.priorityIndex < max.course.priorityIndex) {
+        return item
+      } else {
+        return max
+      }
+    })
+  console.log(params)
+  const data = {
+    ...body,
+    assesserId: req.user!.userId,
+    courseId: highestPriorityCourse.course.id,
+    projectId: params.projectId,
+    assessedId: params.assessedId,
   }
 
-  await peerAssessmentService.create(body)
-  res
-    .status(StatusCodes.CREATED)
-    .send("Successfully created new peer assessment.")
+  await peerAssessmentService.create(data)
+  res.sendStatus(StatusCodes.CREATED)
 }
 
-const getAllPeerAssessments = async (res: Response) => {
+const getAllPeerAssessments = async (req: Request, res: Response) => {
   const response = await peerAssessmentService.getAll()
 
   if (!response.length) {
@@ -45,8 +75,6 @@ const getPeerAssessmentById = async (req: Request, res: Response) => {
 
   res.json(response)
 }
-
-
 
 const getPeerAssessmentsByAssesserId = async (req: Request, res: Response) => {
   const response = await peerAssessmentService.getByAssesserId(req.params.id)

@@ -1,8 +1,34 @@
 import { Prisma } from "@prisma/client"
 import client from "../../db/prisma"
+import { RequestError } from "../../utils/errors"
+import { StatusCodes } from "http-status-codes"
 
+/**
+ * Function to create a new peer assessment
+ *
+ * @param input - All data from peer assessment, including assesser's ID
+ * TODO: need to add check that the assessed is in the same project phase
+ */
 const create = async (input: Prisma.PeerAssessmentUncheckedCreateInput) => {
-  return await client.peerAssessment.create({
+  if (input.assesserId === input.assessedId) {
+    throw new RequestError(
+      StatusCodes.BAD_REQUEST,
+      "You cannot peer assess yourself!"
+    )
+  }
+
+  const existingPeerAssessment = await client.peerAssessment.findMany({
+    where: { assessedId: input.assessedId, assesserId: input.assesserId },
+  })
+
+  if (existingPeerAssessment.length > 0) {
+    throw new RequestError(
+      StatusCodes.BAD_REQUEST,
+      "You have already assessed this person!"
+    )
+  }
+
+  await client.peerAssessment.create({
     data: input,
   })
 }
@@ -16,7 +42,6 @@ const get = async (unique: Prisma.PeerAssessmentWhereUniqueInput) => {
     where: unique,
   })
 }
-
 
 const getByAssesserId = async (assesserId: string) => {
   return await client.peerAssessment.findMany({
