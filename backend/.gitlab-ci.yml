@@ -27,10 +27,7 @@ deploy-job:      # This job runs in the deploy stage.
     - ssh-keyscan $SSH_HOST >> ~/.ssh/known_hosts
     - chmod 644 ~/.ssh/known_hosts
   script:
-    - ssh -P 50110 -o StrictHostKeyChecking=no $SSH_USER@$SSH_HOST"
-        docker login -u $CI_REGISTRY_USER --password-stdin $CI_REGISTRY &&
-        docker compose -f ~/project-gate-2.0/docker-compose.yml -d up
-      "
+    - ssh -P 50110 -o StrictHostKeyChecking=no $SSH_USER@$SSH_HOST "docker login -u $CI_REGISTRY_USER --password-stdin $CI_REGISTRY && docker compose -f ~/project-gate-2.0/docker-compose.yml -d up"
   only:
     - main
     - dev
