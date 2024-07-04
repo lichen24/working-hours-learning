@@ -154,7 +154,7 @@ const getUserSimple = async (unique: Prisma.UserWhereUniqueInput) => {
 /**
  * Smaller profile return.
  * Can be returned to the client
- * @param {Prisma.UserWhereUniqueInput} unique - The unique identifier of the user
+ * @param {Prisma.UserWhereUniqueInput} whereInput - The unique identifier of the user
  */
 const getUsersSimple = async (whereInput: Prisma.UserWhereInput) => {
   return await client.user.findMany({
