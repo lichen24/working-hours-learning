@@ -16,35 +16,14 @@ const updatePlaybookByIdValidation = z.object({
   }),
 })
 
-const deletePlaybookByIdValidation = z.object({
-  params: z.object({
-    id: z.string(),
-  }),
-})
-
 const getPlaybookByIdValidation = z.object({
   params: z.object({
     id: z.string(),
   }),
 })
 
-const getPlaybookByStudentIdValidation = z.object({
-  params: z.object({
-    studentId: z.string(),
-  }),
-})
-
-const getPlaybookByCourseIdValidation = z.object({
-  params: z.object({
-    courseId: z.string(),
-  }),
-})
-
 export const playbookValidator = {
   createPlaybookValidation,
   updatePlaybookByIdValidation,
-  deletePlaybookByIdValidation,
   getPlaybookByIdValidation,
-  getPlaybookByCourseIdValidation,
-  getPlaybookByStudentIdValidation,
 }

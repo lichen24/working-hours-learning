@@ -29,7 +29,7 @@ playbookRouter.delete(
   "/:id",
   authMiddleware.verifyOrThrow,
   permissionMiddleware.isAdmin,
-  validator(playbookValidator.deletePlaybookByIdValidation),
+  validator(playbookValidator.getPlaybookByIdValidation),
   playbookController.deletePlaybookById
 )
 
@@ -53,7 +53,7 @@ playbookRouter.get(
 playbookRouter.get(
   "/student/:studentId",
   authMiddleware.verifyOrThrow,
-  validator(playbookValidator.getPlaybookByStudentIdValidation),
+  validator(playbookValidator.getPlaybookByIdValidation),
   permissionMiddleware.isAdmin,
   playbookController.listPlayBookByStudentId
 )
@@ -62,6 +62,6 @@ playbookRouter.get(
 playbookRouter.get(
   "/course/:courseId",
   authMiddleware.verifyOrThrow,
-  validator(playbookValidator.getPlaybookByCourseIdValidation),
+  validator(playbookValidator.getPlaybookByIdValidation),
   playbookController.listPlayBooksByCourseId
 )
