@@ -40,7 +40,7 @@ const updateEvent = async (req: Request, res: Response) => {
 /**
  * Function to delete an event
  * Takes ID of the event from URL parameters
- *
+ * 
  * Responds with OK(200)
  */
 const deleteEvent = async (req: Request, res: Response) => {
