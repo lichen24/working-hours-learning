@@ -10,12 +10,12 @@ build-job:       # This job runs in the build stage, which runs first.
   variables:
     IMAGE_TAG: $CI_REGISTRY_IMAGE:$CI_COMMIT_REF_SLUG
   script:
-    - echo "$MY_PASSWORD" | docker login -u $CI_REGISTRY_USER --password-stdin $CI_REGISTRY
     - docker build -t $IMAGE_TAG .
     - docker push $IMAGE_TAG
   only:
     - main
     - dev
+    - triggers
 
 deploy-job:      # This job runs in the deploy stage.
   stage: deploy  # It only runs when *both* jobs in the test stage complete successfully.
@@ -29,9 +29,9 @@ deploy-job:      # This job runs in the deploy stage.
     - chmod 644 ~/.ssh/known_hosts
   script:
     - ssh -P 50110 -o StrictHostKeyChecking=no $SSH_USER@$SSH_HOST"
-        docker login -u $CI_REGISTRY_USER --password-stdin $CI_REGISTRY &&
         docker compose -f ~/project-gate-2.0/docker-compose.yml -d up
       "
   only:
     - main
     - dev
+    - triggers
