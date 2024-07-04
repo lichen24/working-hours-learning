@@ -30,7 +30,7 @@ const createProject = async (req: Request, res: Response) => {
     },
   })
 
-  res.sendStatus(StatusCodes.OK)
+  res.sendStatus(StatusCodes.CREATED)
 }
 
 const startNewPhase = async (req: Request, res: Response) => {
