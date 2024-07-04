@@ -8,6 +8,7 @@ import { StatusCodes } from "http-status-codes"
  *
  * @param input - All data from peer assessment, including assesser's ID
  * TODO: need to add check that the assessed is in the same project phase
+ * TODO: need to add check that the student is on the project that is in URL
  */
 const create = async (input: Prisma.PeerAssessmentUncheckedCreateInput) => {
   if (input.assesserId === input.assessedId) {
