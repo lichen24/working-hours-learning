@@ -105,14 +105,14 @@ const getById = async (unique: Prisma.CourseWhereUniqueInput) => {
 /**
  * Function to get courses that a user is on by user's ID
  *
- * @param userId - user's ID
+ * @param whereInput - user's ID
  * @returns - An array of course objects
  */
 const getCoursesByUserId = async (
-  unique: Prisma.CoursesOnStudentWhereInput
+  whereInput: Prisma.CoursesOnStudentWhereInput
 ) => {
   const courses = await client.coursesOnStudent.findMany({
-    where: unique,
+    where: whereInput,
     include: { course: true, student: true },
   })
 
