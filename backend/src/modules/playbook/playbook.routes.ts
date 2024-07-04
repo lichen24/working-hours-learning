@@ -7,7 +7,7 @@ import { permissionMiddleware } from "../../middleware/permission"
 
 export const playbookRouter = express.Router()
 
-//Route for creating a new playbook entry from POST requests
+// Create a new playbook entry
 playbookRouter.post(
   "/",
   authMiddleware.verifyOrThrow,
@@ -15,7 +15,7 @@ playbookRouter.post(
   playbookController.createNewPlaybookEntry
 )
 
-//Route for updating playbook as admin
+// Update playbook as admin
 playbookRouter.put(
   "/student/:studentId",
   authMiddleware.verifyOrThrow,
@@ -24,7 +24,7 @@ playbookRouter.put(
   playbookController.updatePlaybookByStudentId
 )
 
-//Route for deleting a playbook by its ID from DELETE requests
+// Delete a playbook by its ID
 playbookRouter.delete(
   "/:id",
   authMiddleware.verifyOrThrow,
@@ -33,7 +33,7 @@ playbookRouter.delete(
   playbookController.deletePlaybookById
 )
 
-//Route for fetching all playbooks from GET requests
+// Get all playbooks
 playbookRouter.get(
   "/",
   authMiddleware.verifyOrThrow,
@@ -41,7 +41,7 @@ playbookRouter.get(
   playbookController.listPlaybooks
 )
 
-//Route for fetching a playbook by its ID from GET requests
+// Get a playbook by its ID
 playbookRouter.get(
   "/:id",
   authMiddleware.verifyOrThrow,
@@ -49,7 +49,7 @@ playbookRouter.get(
   playbookController.listOnePlaybookById
 )
 
-//Route for fetching a playbook by student's ID
+// Get a playbook by student's ID
 playbookRouter.get(
   "/student/:studentId",
   authMiddleware.verifyOrThrow,
@@ -58,7 +58,7 @@ playbookRouter.get(
   playbookController.listPlayBookByStudentId
 )
 
-//Route for fetching a playbook by course's ID
+// Get a playbook by course's ID
 playbookRouter.get(
   "/course/:courseId",
   authMiddleware.verifyOrThrow,
