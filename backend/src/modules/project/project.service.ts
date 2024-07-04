@@ -12,29 +12,8 @@ const createProject = async (data: Prisma.ProjectCreateInput) => {
   const createdProject = await client.project.create({
     data,
   })
-
+  
   return createdProject.id
-}
-
-// Delete a project
-const deleteProject = async (unique: Prisma.ProjectWhereUniqueInput) => {
-  await client.project.delete({ where: unique })
-}
-
-// Get all projects with an optional status filter
-const getAllProjects = async (status?: $Enums.ProjectStatus) => {
-  return await client.project.findMany({
-    where: { status },
-    select: projectUtils.projectSelectInput,
-  })
-}
-
-// Get a project by its ID
-const getProjectById = async (unique: Prisma.ProjectWhereUniqueInput) => {
-  return await client.project.findUnique({
-    where: unique,
-    select: projectUtils.projectSelectInput,
-  })
 }
 
 /**
@@ -73,11 +52,32 @@ const startNewPhase = async (projectId: string, startDate: string) => {
   })
 }
 
+// Delete a project
+const deleteProject = async (unique: Prisma.ProjectWhereUniqueInput) => {
+  await client.project.delete({ where: unique })
+}
+
+// Get all projects with an optional status filter
+const getAllProjects = async (status?: $Enums.ProjectStatus) => {
+  return await client.project.findMany({
+    where: { status },
+    select: projectUtils.projectSelectInput,
+  })
+}
+
+// Get a project by its ID
+const getProjectById = async (unique: Prisma.ProjectWhereUniqueInput) => {
+  return await client.project.findUnique({
+    where: unique,
+    select: projectUtils.projectSelectInput,
+  })
+}
+
+
 export const projectService = {
   createProject,
+  startNewPhase,
   deleteProject,
   getAllProjects,
   getProjectById,
-
-  startNewPhase,
 }

@@ -6,32 +6,6 @@ import { projectService } from "./project.service"
 import { projectUtils } from "./project.utils"
 import { projectValidator } from "./project.validator"
 
-// Get all projects
-const getAllProjects = async (req: Request, res: Response) => {
-  const { status } = req.query as z.infer<
-    typeof projectValidator.getAllProjectsValidator
-  >["query"]
-  const projects = await projectService.getAllProjects(status)
-  const mappedProjects = projects.map(projectUtils.projectResponseMap)
-  res.json(mappedProjects)
-}
-
-// Get project by ID
-const getProjectById = async (
-  req: Request<{ projectId: string }>,
-  res: Response
-) => {
-  const project = await projectService.getProjectById({
-    id: req.params.projectId,
-  })
-
-  if (!project) {
-    throw new RequestError(StatusCodes.NOT_FOUND, "Project not found")
-  }
-
-  res.json(projectUtils.projectResponseMap(project))
-}
-
 // Create a new project
 const createProject = async (req: Request, res: Response) => {
   const body = req.body as z.infer<
@@ -70,10 +44,37 @@ const startNewPhase = async (req: Request, res: Response) => {
   res.sendStatus(StatusCodes.OK)
 }
 
+// Get all projects
+const getAllProjects = async (req: Request, res: Response) => {
+  const { status } = req.query as z.infer<
+    typeof projectValidator.getAllProjectsValidator
+  >["query"]
+  const projects = await projectService.getAllProjects(status)
+  const mappedProjects = projects.map(projectUtils.projectResponseMap)
+  res.json(mappedProjects)
+}
+
+// Get project by ID
+const getProjectById = async (
+  req: Request<{ projectId: string }>,
+  res: Response
+) => {
+  const project = await projectService.getProjectById({
+    id: req.params.projectId,
+  })
+
+  if (!project) {
+    throw new RequestError(StatusCodes.NOT_FOUND, "Project not found")
+  }
+
+  res.json(projectUtils.projectResponseMap(project))
+}
+
+
+
 export const projectController = {
+  createProject,
+  startNewPhase,
   getAllProjects,
   getProjectById,
-  createProject,
-
-  startNewPhase,
 }
