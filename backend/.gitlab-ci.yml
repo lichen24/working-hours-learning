@@ -32,7 +32,7 @@ deploy-job:      # This job runs in the deploy stage.
     - ssh-add <(echo "$SSH_PRIVATE_KEY")  # Add the SSH private key to the agent
     - mkdir -p ~/.ssh
     - ssh -P 50110 -o StrictHostKeyChecking=no $SSH_USER@$SSH_HOST"
-        docker login -u $CI_REGISTRY_USER -p $CI_REGISTRY_PASSWORD $CI_REGISTRY &&
+        echo "$MY_PASSWORD" | docker login -u $CI_REGISTRY_USER --password-stdin $CI_REGISTRY &&
         docker compose -f ~/project-gate-2.0/docker-compose.yml -d up
       "
   only:
