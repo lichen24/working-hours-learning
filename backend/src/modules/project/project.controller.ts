@@ -1,9 +1,9 @@
 import { Request, Response } from "express"
 import { StatusCodes } from "http-status-codes"
 import { z } from "zod"
-import { RequestError } from "../../utils/errors"
 import { projectService } from "./project.service"
-import { projectUtils } from "./project.utils"
+import { projectUtils } from "./responseUtils/project.utils"
+import { userProjectsUtils } from "./responseUtils/userProjects.utils"
 import { projectValidator } from "./project.validator"
 
 /**
@@ -90,7 +90,7 @@ const getProjectById = async (req: Request, res: Response) => {
  * Function to get projects by user's ID
  * Takes user's ID from URL parameters
  * Maps user's projects using projectUtils response map
- * 
+ *
  * Responds with OK(200) and a json which includes an array of mapped projects
  * Includes all details of the projects
  */
@@ -100,7 +100,7 @@ const getProjectsByUserId = async (req: Request, res: Response) => {
   >["params"]
 
   const projects = await projectService.getProjectByUserId({ userId: id })
-  const mappedProjects = projects.map(projectUtils.projectResponseMap)
+  const mappedProjects = projects.map(userProjectsUtils.userProjectResponseMap)
   res.status(StatusCodes.OK).json(mappedProjects)
 }
 export const projectController = {

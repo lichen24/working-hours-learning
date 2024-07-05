@@ -3,7 +3,8 @@ import { StatusCodes } from "http-status-codes"
 import { languageMap } from "../../db/languages"
 import client from "../../db/prisma"
 import { RequestError } from "../../utils/errors"
-import { projectUtils } from "./project.utils"
+import { projectUtils } from "./responseUtils/project.utils"
+import { userProjectsUtils } from "./responseUtils/userProjects.utils"
 
 export type LangCode = typeof languageMap
 
@@ -97,10 +98,9 @@ const getProjectById = async (unique: Prisma.ProjectWhereUniqueInput) => {
   return project
 }
 
-
 /**
  * Function to get all projects by user's ID
- * 
+ *
  * @param input - user's ID
  * @returns - All projects user is on
  */
@@ -117,7 +117,7 @@ const getProjectByUserId = async (
         },
       },
     },
-    select: projectUtils.projectSelectInput,
+    select: userProjectsUtils.userProjectSelectInput,
   })
 
   return projects
