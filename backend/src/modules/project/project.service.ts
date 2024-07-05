@@ -102,7 +102,7 @@ const getProjectById = async (unique: Prisma.ProjectWhereUniqueInput) => {
  * Function to get all projects by user's ID
  *
  * @param input - user's ID
- * @returns - All projects user is on
+ * @returns - All projects the user is on
  */
 const getProjectByUserId = async (
   input: Prisma.ProjectMemberPositionWhereInput
