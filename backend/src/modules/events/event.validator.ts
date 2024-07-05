@@ -1,7 +1,7 @@
 import { EventType } from "@prisma/client"
 import { z } from "zod"
 
-const createEventValidation = z.object({
+const createEventValidator = z.object({
   body: z.object({
     title: z.string(),
     description: z.string(),
@@ -18,7 +18,7 @@ const createEventValidation = z.object({
   }),
 })
 
-const updateEventValidation = z.object({
+const updateEventValidator = z.object({
   body: z.object({
     title: z.string().optional(),
     description: z.string().optional(),
@@ -40,14 +40,14 @@ const updateEventValidation = z.object({
   }),
 })
 
-const deleteEventValidation = z.object({
+const deleteEventValidator = z.object({
   params: z.object({
     id: z.string(),
   }),
 })
 
 export const eventValidator = {
-  createEventValidation,
-  updateEventValidation,
-  deleteEventValidation,
+  createEventValidator,
+  updateEventValidator,
+  deleteEventValidator,
 }

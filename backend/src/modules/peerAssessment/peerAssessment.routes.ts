@@ -11,7 +11,7 @@ export const peerAssessmentRouter = express.Router()
 peerAssessmentRouter.post(
   "/:projectId/:assessedId",
   authMiddleware.verifyOrThrow,
-  validator(peerAssessmentValidator.createPeerAssessmentValidation),
+  validator(peerAssessmentValidator.createPeerAssessmentValidator),
   peerAssessmentController.createNewPeerAssessment
 )
 
@@ -28,7 +28,7 @@ peerAssessmentRouter.get(
   "/:id",
   authMiddleware.verifyOrThrow,
   permissionMiddleware.isTeacher,
-  validator(peerAssessmentValidator.getPeerAssessmentValidation),
+  validator(peerAssessmentValidator.getPeerAssessmentValidator),
   peerAssessmentController.getPeerAssessmentById
 )
 
@@ -37,7 +37,7 @@ peerAssessmentRouter.get(
   "/assesser/:id",
   authMiddleware.verifyOrThrow,
   permissionMiddleware.isTeacher,
-  validator(peerAssessmentValidator.getPeerAssessmentValidation),
+  validator(peerAssessmentValidator.getPeerAssessmentValidator),
   peerAssessmentController.getPeerAssessmentsByAssesserId
 )
 
@@ -46,7 +46,7 @@ peerAssessmentRouter.get(
   "/assessed/:id",
   authMiddleware.verifyOrThrow,
   permissionMiddleware.isTeacher,
-  validator(peerAssessmentValidator.getPeerAssessmentValidation),
+  validator(peerAssessmentValidator.getPeerAssessmentValidator),
   peerAssessmentController.getPeerAssessmentsByAssessedId
 )
 
@@ -55,6 +55,6 @@ peerAssessmentRouter.get(
   "/course/:id/grades-average",
   authMiddleware.verifyOrThrow,
   permissionMiddleware.isTeacher,
-  validator(peerAssessmentValidator.getPeerAssessmentValidation),
+  validator(peerAssessmentValidator.getPeerAssessmentValidator),
   peerAssessmentController.calculateUsersGradesAverageOnCourseByCourseId
 )

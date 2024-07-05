@@ -10,7 +10,7 @@ export const notificationRouter = express.Router()
 notificationRouter.post(
   "/",
   authMiddleware.verifyOrThrow,
-  validator(notificationValidator.createNotificationValidation),
+  validator(notificationValidator.createNotificationValidator),
   notificationController.createNotification
 )
 

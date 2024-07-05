@@ -11,7 +11,7 @@ export const playbookRouter = express.Router()
 playbookRouter.post(
   "/",
   authMiddleware.verifyOrThrow,
-  validator(playbookValidator.createPlaybookValidation),
+  validator(playbookValidator.createPlaybookValidator),
   playbookController.createNewPlaybookEntry
 )
 
@@ -20,7 +20,7 @@ playbookRouter.put(
   "/:id",
   authMiddleware.verifyOrThrow,
   permissionMiddleware.isAdmin,
-  validator(playbookValidator.updatePlaybookByIdValidation),
+  validator(playbookValidator.updatePlaybookByIdValidator),
   playbookController.updatePlaybookById
 )
 
@@ -29,7 +29,7 @@ playbookRouter.delete(
   "/:id",
   authMiddleware.verifyOrThrow,
   permissionMiddleware.isAdmin,
-  validator(playbookValidator.getPlaybookByIdValidation),
+  validator(playbookValidator.getPlaybookByIdValidator),
   playbookController.deletePlaybookById
 )
 
@@ -45,7 +45,7 @@ playbookRouter.get(
 playbookRouter.get(
   "/:id",
   authMiddleware.verifyOrThrow,
-  validator(playbookValidator.getPlaybookByIdValidation),
+  validator(playbookValidator.getPlaybookByIdValidator),
   playbookController.listOnePlaybookById
 )
 
@@ -53,7 +53,7 @@ playbookRouter.get(
 playbookRouter.get(
   "/student/:studentId",
   authMiddleware.verifyOrThrow,
-  validator(playbookValidator.getPlaybookByIdValidation),
+  validator(playbookValidator.getPlaybookByIdValidator),
   permissionMiddleware.isAdmin,
   playbookController.listPlayBookByStudentId
 )
@@ -62,6 +62,6 @@ playbookRouter.get(
 playbookRouter.get(
   "/course/:courseId",
   authMiddleware.verifyOrThrow,
-  validator(playbookValidator.getPlaybookByIdValidation),
+  validator(playbookValidator.getPlaybookByIdValidator),
   playbookController.listPlayBooksByCourseId
 )

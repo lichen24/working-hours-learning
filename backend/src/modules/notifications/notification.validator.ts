@@ -1,6 +1,6 @@
 import { z } from "zod"
 
-const createNotificationValidation = z.object({
+const createNotificationValidator = z.object({
   body: z.object({
     title: z.string(),
     content: z.string(),
@@ -9,5 +9,5 @@ const createNotificationValidation = z.object({
 })
 
 export const notificationValidator = {
-  createNotificationValidation,
+  createNotificationValidator,
 }

@@ -1,6 +1,6 @@
 import { z } from "zod"
 
-const createCourseValidation = z.object({
+const createCourseValidator = z.object({
   body: z.object({
     name: z.string({ message: "Course name cannot be empty" }),
     isActive: z.boolean(),
@@ -9,7 +9,7 @@ const createCourseValidation = z.object({
   }),
 })
 
-const updateCourseValidation = z.object({
+const updateCourseValidator = z.object({
   body: z.object({
     name: z.string().optional(),
     isActive: z.boolean().optional(),
@@ -21,14 +21,14 @@ const updateCourseValidation = z.object({
   }),
 })
 
-const getCourseValidation = z.object({
+const getCourseValidator = z.object({
   params: z.object({
     id: z.string(),
   }),
 })
 
 export const courseValidator = {
-  createCourseValidation,
-  updateCourseValidation,
-  getCourseValidation,
+  createCourseValidator,
+  updateCourseValidator,
+  getCourseValidator,
 }

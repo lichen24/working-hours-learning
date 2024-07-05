@@ -11,7 +11,7 @@ import { courseValidator } from "./course.validator"
  */
 const createCourse = async (req: Request, res: Response) => {
   const body = req.body as z.infer<
-    typeof courseValidator.createCourseValidation
+    typeof courseValidator.createCourseValidator
   >["body"]
 
   await courseService.create(body)
@@ -26,10 +26,10 @@ const createCourse = async (req: Request, res: Response) => {
  */
 const updateCourse = async (req: Request, res: Response) => {
   const body = req.body as z.infer<
-    typeof courseValidator.updateCourseValidation
+    typeof courseValidator.updateCourseValidator
   >["body"]
   const { id } = req.params as z.infer<
-    typeof courseValidator.updateCourseValidation
+    typeof courseValidator.updateCourseValidator
   >["params"]
 
   await courseService.update({ id }, body)
@@ -44,7 +44,7 @@ const updateCourse = async (req: Request, res: Response) => {
  */
 const deleteCourse = async (req: Request, res: Response) => {
   const { id } = req.params as z.infer<
-    typeof courseValidator.getCourseValidation
+    typeof courseValidator.getCourseValidator
   >["params"]
 
   await courseService.deleteCourse({ id })
@@ -69,7 +69,7 @@ const getAllCourses = async (req: Request, res: Response) => {
  */
 const getCourseById = async (req: Request, res: Response) => {
   const { id } = req.params as z.infer<
-    typeof courseValidator.getCourseValidation
+    typeof courseValidator.getCourseValidator
   >["params"]
 
   const course = await courseService.getById({ id })

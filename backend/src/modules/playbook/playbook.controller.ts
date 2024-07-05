@@ -14,7 +14,7 @@ import { courseService } from "../course/course.service"
  */
 const createNewPlaybookEntry = async (req: Request, res: Response) => {
   const body = req.body as z.infer<
-    typeof playbookValidator.createPlaybookValidation
+    typeof playbookValidator.createPlaybookValidator
   >["body"]
 
   const course = await courseService.highestPriorityCourse({
@@ -44,10 +44,10 @@ const createNewPlaybookEntry = async (req: Request, res: Response) => {
  */
 const updatePlaybookById = async (req: Request, res: Response) => {
   const { id } = req.params as z.infer<
-    typeof playbookValidator.updatePlaybookByIdValidation
+    typeof playbookValidator.updatePlaybookByIdValidator
   >["params"]
   const body = req.body as z.infer<
-    typeof playbookValidator.updatePlaybookByIdValidation
+    typeof playbookValidator.updatePlaybookByIdValidator
   >["body"]
 
   await playbookService.update(body, { id })
@@ -63,7 +63,7 @@ const updatePlaybookById = async (req: Request, res: Response) => {
  */
 const deletePlaybookById = async (req: Request, res: Response) => {
   const { id } = req.params as z.infer<
-    typeof playbookValidator.getPlaybookByIdValidation
+    typeof playbookValidator.getPlaybookByIdValidator
   >["params"]
   await playbookService.deleteById({ id })
   res.sendStatus(StatusCodes.OK)
@@ -87,7 +87,7 @@ const listPlaybooks = async (req: Request, res: Response) => {
  */
 const listOnePlaybookById = async (req: Request, res: Response) => {
   const { id } = req.params as z.infer<
-    typeof playbookValidator.getPlaybookByIdValidation
+    typeof playbookValidator.getPlaybookByIdValidator
   >["params"]
   const playbookEntry = await playbookService.getById({ id })
 
@@ -102,7 +102,7 @@ const listOnePlaybookById = async (req: Request, res: Response) => {
  */
 const listPlayBookByStudentId = async (req: Request, res: Response) => {
   const { id } = req.params as z.infer<
-    typeof playbookValidator.getPlaybookByIdValidation
+    typeof playbookValidator.getPlaybookByIdValidator
   >["params"]
   const playbookEntry = await playbookService.getByStudentId({ studentId: id })
 
@@ -117,7 +117,7 @@ const listPlayBookByStudentId = async (req: Request, res: Response) => {
  */
 const listPlayBooksByCourseId = async (req: Request, res: Response) => {
   const { id } = req.params as z.infer<
-    typeof playbookValidator.getPlaybookByIdValidation
+    typeof playbookValidator.getPlaybookByIdValidator
   >["params"]
   const playbookEntry = await playbookService.getByCourseId({ courseId: id })
 

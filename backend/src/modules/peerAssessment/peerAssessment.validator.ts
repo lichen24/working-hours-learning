@@ -1,6 +1,6 @@
 import { z } from "zod"
 
-const createPeerAssessmentValidation = z.object({
+const createPeerAssessmentValidator = z.object({
   body: z.object({
     positiveText: z.string(),
     negativeText: z.string(),
@@ -19,13 +19,13 @@ const createPeerAssessmentValidation = z.object({
   }),
 })
 
-const getPeerAssessmentValidation = z.object({
+const getPeerAssessmentValidator = z.object({
   params: z.object({
     id: z.string(),
   }),
 })
 
 export const peerAssessmentValidator = {
-  createPeerAssessmentValidation,
-  getPeerAssessmentValidation,
+  createPeerAssessmentValidator,
+  getPeerAssessmentValidator,
 }

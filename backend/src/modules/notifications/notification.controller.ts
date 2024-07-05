@@ -11,7 +11,7 @@ import { notificationValidator } from "./notification.validator"
  */
 const createNotification = async (req: Request, res: Response) => {
   const body = req.body as z.infer<
-    typeof notificationValidator.createNotificationValidation
+    typeof notificationValidator.createNotificationValidator
   >["body"]
 
   await notificationService.createNotification(body)

@@ -12,7 +12,7 @@ competenceTrackRouter.post(
   "/",
   authMiddleware.verifyOrThrow,
   permissionMiddleware.isAdmin,
-  validator(competenceTrackValidator.createCompetenceTrackValidation),
+  validator(competenceTrackValidator.createCompetenceTrackValidator),
   competenceTrackController.createNewCompetenceTrack
 )
 
@@ -21,7 +21,7 @@ competenceTrackRouter.put(
   "/:id",
   authMiddleware.verifyOrThrow,
   permissionMiddleware.isTeacher,
-  validator(competenceTrackValidator.updateCompetenceTrackValidation),
+  validator(competenceTrackValidator.updateCompetenceTrackValidator),
   competenceTrackController.updateCompetenceTrack
 )
 
@@ -30,7 +30,7 @@ competenceTrackRouter.delete(
   "/:id",
   authMiddleware.verifyOrThrow,
   permissionMiddleware.isTeacher,
-  validator(competenceTrackValidator.getCompetenceTrackValidation),
+  validator(competenceTrackValidator.getCompetenceTrackValidator),
   competenceTrackController.deleteCompetenceTrack
 )
 
@@ -40,6 +40,6 @@ competenceTrackRouter.get("/", competenceTrackController.getAllCompetenceTracks)
 //Get competence track by it's ID
 competenceTrackRouter.get(
   "/:id",
-  validator(competenceTrackValidator.getCompetenceTrackValidation),
+  validator(competenceTrackValidator.getCompetenceTrackValidator),
   competenceTrackController.getCompetenceTrackById
 )

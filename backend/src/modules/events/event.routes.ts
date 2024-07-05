@@ -12,7 +12,7 @@ eventRouter.post(
   "/",
   authMiddleware.verifyOrThrow,
   permissionMiddleware.isSome,
-  validator(eventValidator.createEventValidation),
+  validator(eventValidator.createEventValidator),
   eventController.createEvent
 )
 
@@ -21,7 +21,7 @@ eventRouter.put(
   "/:id",
   authMiddleware.verifyOrThrow,
   permissionMiddleware.isSome,
-  validator(eventValidator.updateEventValidation),
+  validator(eventValidator.updateEventValidator),
   eventController.updateEvent
 )
 
@@ -30,7 +30,7 @@ eventRouter.delete(
   "/:id",
   authMiddleware.verifyOrThrow,
   permissionMiddleware.isSome,
-  validator(eventValidator.deleteEventValidation),
+  validator(eventValidator.deleteEventValidator),
   eventController.deleteEvent
 )
 

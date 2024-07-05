@@ -1,13 +1,13 @@
 import { z } from "zod"
 
-const createPlaybookValidation = z.object({
+const createPlaybookValidator = z.object({
   body: z.object({
     accepted: z.boolean(),
     internshipLength: z.number().optional(),
   }),
 })
 
-const updatePlaybookByIdValidation = z.object({
+const updatePlaybookByIdValidator = z.object({
   body: z.object({
     internshipLength: z.number(),
   }),
@@ -16,14 +16,14 @@ const updatePlaybookByIdValidation = z.object({
   }),
 })
 
-const getPlaybookByIdValidation = z.object({
+const getPlaybookByIdValidator = z.object({
   params: z.object({
     id: z.string(),
   }),
 })
 
 export const playbookValidator = {
-  createPlaybookValidation,
-  updatePlaybookByIdValidation,
-  getPlaybookByIdValidation,
+  createPlaybookValidator,
+  updatePlaybookByIdValidator,
+  getPlaybookByIdValidator,
 }

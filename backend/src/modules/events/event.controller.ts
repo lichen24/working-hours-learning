@@ -11,7 +11,7 @@ import { eventValidator } from "./event.validator"
  */
 const createEvent = async (req: Request, res: Response) => {
   const body = req.body as z.infer<
-    typeof eventValidator.createEventValidation
+    typeof eventValidator.createEventValidator
   >["body"]
   await eventService.create(body)
 
@@ -26,10 +26,10 @@ const createEvent = async (req: Request, res: Response) => {
  */
 const updateEvent = async (req: Request, res: Response) => {
   const body = req.body as z.infer<
-    typeof eventValidator.updateEventValidation
+    typeof eventValidator.updateEventValidator
   >["body"]
   const { id } = req.params as z.infer<
-    typeof eventValidator.updateEventValidation
+    typeof eventValidator.updateEventValidator
   >["params"]
 
   await eventService.update({ id }, body)
@@ -45,7 +45,7 @@ const updateEvent = async (req: Request, res: Response) => {
  */
 const deleteEvent = async (req: Request, res: Response) => {
   const { id } = req.params as z.infer<
-    typeof eventValidator.deleteEventValidation
+    typeof eventValidator.deleteEventValidator
   >["params"]
 
   await eventService.deleteEvent({ id })

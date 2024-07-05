@@ -14,10 +14,10 @@ import { courseService } from "../course/course.service"
  */
 const createNewPeerAssessment = async (req: Request, res: Response) => {
   const body = req.body as z.infer<
-    typeof peerAssessmentValidator.createPeerAssessmentValidation
+    typeof peerAssessmentValidator.createPeerAssessmentValidator
   >["body"]
   const params = req.params as z.infer<
-    typeof peerAssessmentValidator.createPeerAssessmentValidation
+    typeof peerAssessmentValidator.createPeerAssessmentValidator
   >["params"]
 
   const highestPriorityCourse = await courseService.highestPriorityCourse({
@@ -55,7 +55,7 @@ const getAllPeerAssessments = async (req: Request, res: Response) => {
  */
 const getPeerAssessmentById = async (req: Request, res: Response) => {
   const { id } = req.params as z.infer<
-    typeof peerAssessmentValidator.getPeerAssessmentValidation
+    typeof peerAssessmentValidator.getPeerAssessmentValidator
   >["params"]
 
   const peerAssessment = await peerAssessmentService.getById({ id })
@@ -70,7 +70,7 @@ const getPeerAssessmentById = async (req: Request, res: Response) => {
  */
 const getPeerAssessmentsByAssesserId = async (req: Request, res: Response) => {
   const params = req.params as z.infer<
-    typeof peerAssessmentValidator.getPeerAssessmentValidation
+    typeof peerAssessmentValidator.getPeerAssessmentValidator
   >["params"]
 
   const peerAssessments = await peerAssessmentService.getByAssesserId({
@@ -87,7 +87,7 @@ const getPeerAssessmentsByAssesserId = async (req: Request, res: Response) => {
  */
 const getPeerAssessmentsByAssessedId = async (req: Request, res: Response) => {
   const params = req.params as z.infer<
-    typeof peerAssessmentValidator.getPeerAssessmentValidation
+    typeof peerAssessmentValidator.getPeerAssessmentValidator
   >["params"]
 
   const peerAssessments = await peerAssessmentService.getByAssessedId({
@@ -109,7 +109,7 @@ const calculateUsersGradesAverageOnCourseByCourseId = async (
   res: Response
 ) => {
   const params = req.params as z.infer<
-    typeof peerAssessmentValidator.getPeerAssessmentValidation
+    typeof peerAssessmentValidator.getPeerAssessmentValidator
   >["params"]
 
   const peerAssessments = await peerAssessmentService.getByCourseId({
