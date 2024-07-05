@@ -86,9 +86,27 @@ const getProjectById = async (req: Request, res: Response) => {
   res.status(StatusCodes.OK).json(projectUtils.projectResponseMap(project))
 }
 
+/**
+ * Function to get projects by user's ID
+ * Takes user's ID from URL parameters
+ * Maps user's projects using projectUtils response map
+ * 
+ * Responds with OK(200) and a json which includes an array of mapped projects
+ * Includes all details of the projects
+ */
+const getProjectsByUserId = async (req: Request, res: Response) => {
+  const { id } = req.params as z.infer<
+    typeof projectValidator.getProjectByIdValidator
+  >["params"]
+
+  const projects = await projectService.getProjectByUserId({ userId: id })
+  const mappedProjects = projects.map(projectUtils.projectResponseMap)
+  res.status(StatusCodes.OK).json(mappedProjects)
+}
 export const projectController = {
   createProject,
   startNewPhase,
   getAllProjects,
   getProjectById,
+  getProjectsByUserId,
 }

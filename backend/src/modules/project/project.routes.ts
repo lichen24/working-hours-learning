@@ -33,9 +33,18 @@ projectRouter.get(
   projectController.getAllProjects
 )
 
-// Get a project by id
+// Get a project by its ID
 projectRouter.get(
   "/:id",
+  authMiddleware.verifyOrThrow,
   validator(projectValidator.getProjectByIdValidator),
   projectController.getProjectById
+)
+
+// Get a projects by user's ID
+projectRouter.get(
+  "/user/:id",
+  authMiddleware.verifyOrThrow,
+  validator(projectValidator.getProjectByIdValidator),
+  projectController.getProjectsByUserId
 )

@@ -97,10 +97,37 @@ const getProjectById = async (unique: Prisma.ProjectWhereUniqueInput) => {
   return project
 }
 
+
+/**
+ * Function to get all projects by user's ID
+ * 
+ * @param input - user's ID
+ * @returns - All projects user is on
+ */
+const getProjectByUserId = async (
+  input: Prisma.ProjectMemberPositionWhereInput
+) => {
+  const projects = await client.project.findMany({
+    where: {
+      projectPhases: {
+        some: {
+          projectMembers: {
+            some: input,
+          },
+        },
+      },
+    },
+    select: projectUtils.projectSelectInput,
+  })
+
+  return projects
+}
+
 export const projectService = {
   createProject,
   startNewPhase,
   deleteProject,
   getAllProjects,
   getProjectById,
+  getProjectByUserId,
 }
