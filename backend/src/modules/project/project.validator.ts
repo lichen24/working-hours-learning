@@ -23,7 +23,7 @@ const startNewPhaseValidator = z.object({
     startDate: z.string().datetime(),
   }),
   params: z.object({
-    projectId: z.string().uuid(),
+    projectId: z.string(),
   }),
 })
 
