@@ -8,7 +8,7 @@ import { courseService } from "../course/course.service"
 
 /**
  * Function to create a new peer assessment
- * Takes project's ID and assessed's Id from URL parameters
+ * Takes project's ID and assessed's ID from URL parameters
  *
  * Responds with CREATED(201)
  */

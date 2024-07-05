@@ -6,7 +6,12 @@ import { projectService } from "./project.service"
 import { projectUtils } from "./project.utils"
 import { projectValidator } from "./project.validator"
 
-// Create a new project
+/**
+ * Function to create a new project
+ * creates the first phase for it and adds a language to languages on project
+ *
+ * Responds with CREATED(201)
+ */
 const createProject = async (req: Request, res: Response) => {
   const body = req.body as z.infer<
     typeof projectValidator.createProjectValidator
@@ -33,44 +38,53 @@ const createProject = async (req: Request, res: Response) => {
   res.sendStatus(StatusCodes.CREATED)
 }
 
+/**
+ * Function to start a new phase in a project
+ * Takes ID of the project from URL params
+ *
+ * Responds with OK(200)
+ */
 const startNewPhase = async (req: Request, res: Response) => {
   const { startDate } = req.body as z.infer<
     typeof projectValidator.startNewPhaseValidator
   >["body"]
-  const projectId = req.params.projectId
 
-  await projectService.startNewPhase(projectId, startDate)
+  const { id } = req.params as z.infer<
+    typeof projectValidator.startNewPhaseValidator
+  >["params"]
+
+  await projectService.startNewPhase(id, startDate)
 
   res.sendStatus(StatusCodes.OK)
 }
 
-// Get all projects
+/**
+ * Function to get all projects
+ * Has an optional query in the URL with status( UPCOMING, ONGOING, COMPLETED)
+ *
+ * Responds with OK(200) and a json which includes an array of mapped projects
+ * Includes all the details of the projects
+ * Project's info, languages, project members, project phases, open positions
+ */
 const getAllProjects = async (req: Request, res: Response) => {
   const { status } = req.query as z.infer<
     typeof projectValidator.getAllProjectsValidator
   >["query"]
-  const projects = await projectService.getAllProjects(status)
+
+  const projects = await projectService.getAllProjects({ status })
   const mappedProjects = projects.map(projectUtils.projectResponseMap)
-  res.json(mappedProjects)
+  res.status(StatusCodes.OK).json(mappedProjects)
 }
 
 // Get project by ID
-const getProjectById = async (
-  req: Request<{ projectId: string }>,
-  res: Response
-) => {
-  const project = await projectService.getProjectById({
-    id: req.params.projectId,
-  })
+const getProjectById = async (req: Request, res: Response) => {
+  const { id } = req.params as z.infer<
+    typeof projectValidator.getProjectByIdValidator
+  >["params"]
 
-  if (!project) {
-    throw new RequestError(StatusCodes.NOT_FOUND, "Project not found")
-  }
-
-  res.json(projectUtils.projectResponseMap(project))
+  const project = await projectService.getProjectById({ id })
+  res.status(StatusCodes.OK).json(projectUtils.projectResponseMap(project))
 }
-
-
 
 export const projectController = {
   createProject,

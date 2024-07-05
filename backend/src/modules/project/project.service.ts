@@ -1,4 +1,4 @@
-import { $Enums, Prisma } from "@prisma/client"
+import { Prisma } from "@prisma/client"
 import { StatusCodes } from "http-status-codes"
 import { languageMap } from "../../db/languages"
 import client from "../../db/prisma"
@@ -7,24 +7,28 @@ import { projectUtils } from "./project.utils"
 
 export type LangCode = typeof languageMap
 
-// Create a new project
+/**
+ * Function to create a new project
+ *
+ * @param data - Name, description, type, status, isUnderNDA, startDate, endDate
+ */
 const createProject = async (data: Prisma.ProjectCreateInput) => {
-  const createdProject = await client.project.create({
+  await client.project.create({
     data,
   })
-  
-  return createdProject.id
 }
 
 /**
- * Start a new phase of a project
+ * Function to start a new phase in a project
+ * Updates previous phase's end date to be new phase's start date
+ * Then creates a new phase
  *
- * @param projectId Project ID
+ * @param id - Project's ID
  * @param startDate ISO Date as string
  */
-const startNewPhase = async (projectId: string, startDate: string) => {
+const startNewPhase = async (id: string, startDate: string) => {
   const project = await client.project.findUnique({
-    where: { id: projectId },
+    where: { id },
     select: { id: true, projectPhases: { orderBy: { phase: "desc" } } },
   })
 
@@ -38,41 +42,60 @@ const startNewPhase = async (projectId: string, startDate: string) => {
     where: {
       id: project.projectPhases[0].id,
     },
-    data: {
-      endDate: startDate,
-    },
+    data: { endDate: startDate },
   })
 
   await client.projectPhase.create({
     data: {
       startDate,
       phase: newPhase,
-      projectId,
+      projectId: id,
     },
   })
 }
 
-// Delete a project
+/**
+ * Function to delete a project by it's ID
+ *
+ * @param unique - Project's ID
+ */
 const deleteProject = async (unique: Prisma.ProjectWhereUniqueInput) => {
   await client.project.delete({ where: unique })
 }
 
-// Get all projects with an optional status filter
-const getAllProjects = async (status?: $Enums.ProjectStatus) => {
+/**
+ * Function to get all projects
+ *
+ * @param query - Optional query, UPCOMING, ONGOING or COMPLETED
+ * @returns - An array of project details, check projectUtils.ts for projectSelectInput
+ */
+const getAllProjects = async (query?: Prisma.ProjectWhereInput) => {
   return await client.project.findMany({
-    where: { status },
+    where: query,
     select: projectUtils.projectSelectInput,
   })
 }
 
-// Get a project by its ID
+/**
+ * Function to get project by its ID
+ * @param unique - Project's ID
+ *
+ * @returns - An object of project's details
+ */
 const getProjectById = async (unique: Prisma.ProjectWhereUniqueInput) => {
-  return await client.project.findUnique({
+  const project = await client.project.findUnique({
     where: unique,
     select: projectUtils.projectSelectInput,
   })
-}
 
+  if (!project) {
+    throw new RequestError(
+      StatusCodes.NOT_FOUND,
+      "Project with that ID not found!"
+    )
+  }
+  return project
+}
 
 export const projectService = {
   createProject,
