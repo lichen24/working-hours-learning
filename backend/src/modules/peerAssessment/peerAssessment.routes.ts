@@ -34,7 +34,7 @@ peerAssessmentRouter.get(
 
 // Get all peer assessment by specific assesser's ID
 peerAssessmentRouter.get(
-  "/assesser/:id",
+  "/assesser/:userId",
   authMiddleware.verifyOrThrow,
   permissionMiddleware.isTeacher,
   validator(peerAssessmentValidator.getPeerAssessmentValidator),
@@ -43,7 +43,7 @@ peerAssessmentRouter.get(
 
 // Get all peer assessments by specific assessed's ID
 peerAssessmentRouter.get(
-  "/assessed/:id",
+  "/assessed/:userId",
   authMiddleware.verifyOrThrow,
   permissionMiddleware.isTeacher,
   validator(peerAssessmentValidator.getPeerAssessmentValidator),
@@ -52,7 +52,7 @@ peerAssessmentRouter.get(
 
 // Get the average peer assessment grades of a specific course
 peerAssessmentRouter.get(
-  "/course/:id/grades-average",
+  "/course/:courseId/grades-average",
   authMiddleware.verifyOrThrow,
   permissionMiddleware.isTeacher,
   validator(peerAssessmentValidator.getPeerAssessmentValidator),
