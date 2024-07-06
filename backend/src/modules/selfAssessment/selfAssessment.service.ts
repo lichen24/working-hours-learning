@@ -7,15 +7,16 @@ const create = async (input: Prisma.SelfAssessmentUncheckedCreateInput) => {
   })
 }
 
-const get = async (unique: Prisma.SelfAssessmentWhereUniqueInput) => {
+const getAll = async () => {
+  return await client.selfAssessment.findMany()
+}
+
+const getbyId = async (unique: Prisma.SelfAssessmentWhereUniqueInput) => {
   return await client.selfAssessment.findUnique({
     where: unique,
   })
 }
 
-const getAll = async () => {
-  return await client.selfAssessment.findMany()
-}
 
 const getByUserId = async (userId: string) => {
   return await client.selfAssessment.findMany({
@@ -37,7 +38,7 @@ const getByProjectId = async (projectId: string) => {
 
 export const selfAssessmentService = {
   create,
-  get,
+  getbyId,
   getAll,
   getByUserId,
   getByCourseId,

@@ -1,21 +1,20 @@
 import { Request, Response } from "express"
 import { z } from "zod"
-
 import { StatusCodes } from "http-status-codes"
 import userService from "../users/user.service"
 import { selfAssessmentService } from "./selfAssessment.service"
 import { selfAssessmentValidator } from "./selfAssessment.validator"
 
-const getSelfAssessmentById = async (req: Request, res: Response) => {
-  const response = await selfAssessmentService.get({ id: req.params.id })
+const createNewSelfAssessment = async (req: Request, res: Response) => {
+  const body = req.body as z.infer<
+    typeof selfAssessmentValidator.createSelfAssessment
+  >["body"]
 
-  if (!response) {
-    return res
-      .status(StatusCodes.NOT_FOUND)
-      .send("The requested self assessment could not be found.")
-  }
+  await selfAssessmentService.create(body)
 
-  res.json(response)
+  res
+    .status(StatusCodes.CREATED)
+    .send("Successfully created new self assessment.")
 }
 
 const getAllSelfAssessments = async (res: Response) => {
@@ -30,16 +29,16 @@ const getAllSelfAssessments = async (res: Response) => {
   res.json(response)
 }
 
-const createNewSelfAssessment = async (req: Request, res: Response) => {
-  const body = req.body as z.infer<
-    typeof selfAssessmentValidator.createSelfAssessment
-  >["body"]
+const getSelfAssessmentById = async (req: Request, res: Response) => {
+  const response = await selfAssessmentService.getbyId({ id: req.params.id })
 
-  await selfAssessmentService.create(body)
+  if (!response) {
+    return res
+      .status(StatusCodes.NOT_FOUND)
+      .send("The requested self assessment could not be found.")
+  }
 
-  res
-    .status(StatusCodes.CREATED)
-    .send("Successfully created new self assessment.")
+  res.json(response)
 }
 
 const getSelfAssessmentsByUserId = async (req: Request, res: Response) => {
@@ -144,9 +143,9 @@ const calculateUsersGradesAverageOnCourseByCourseId = async (
 }
 
 export const selfAssessmentController = {
-  getSelfAssessmentById,
-  getAllSelfAssessments,
   createNewSelfAssessment,
+  getAllSelfAssessments,
+  getSelfAssessmentById,
   getSelfAssessmentsByUserId,
   getSelfAssessmentsByCourseId,
   getSelfAssessmentsByProjectId,
