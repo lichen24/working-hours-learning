@@ -11,12 +11,14 @@ const create = async (input: Prisma.SelfAssessmentUncheckedCreateInput) => {
       courseId: input.courseId,
     },
   })
+
   if (existingSelfAssessment) {
     throw new RequestError(
       StatusCodes.BAD_REQUEST,
       "You already have filled self assessment for this project!"
     )
   }
+
   return await client.selfAssessment.create({
     data: input,
   })
