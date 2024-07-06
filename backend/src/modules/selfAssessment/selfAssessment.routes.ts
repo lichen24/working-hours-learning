@@ -9,7 +9,7 @@ export const selfAssessmentRouter = express.Router()
 
 // Create a new self assessment
 selfAssessmentRouter.post(
-  "/",
+  "/:projectId",
   validator(selfAssessmentValidator.createSelfAssessment),
   selfAssessmentController.createNewSelfAssessment
 )

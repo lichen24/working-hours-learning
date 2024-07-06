@@ -4,17 +4,30 @@ import { StatusCodes } from "http-status-codes"
 import userService from "../users/user.service"
 import { selfAssessmentService } from "./selfAssessment.service"
 import { selfAssessmentValidator } from "./selfAssessment.validator"
+import { courseService } from "../course/course.service"
 
 const createNewSelfAssessment = async (req: Request, res: Response) => {
   const body = req.body as z.infer<
     typeof selfAssessmentValidator.createSelfAssessment
   >["body"]
+  const { projectId } = req.params as z.infer<
+    typeof selfAssessmentValidator.createSelfAssessment
+  >["params"]
 
-  await selfAssessmentService.create(body)
+  const highestPriorityCourse = await courseService.highestPriorityCourse({
+    studentId: req.user!.userId,
+  })
 
-  res
-    .status(StatusCodes.CREATED)
-    .send("Successfully created new self assessment.")
+  const data = {
+    ...body,
+    userId: req.user!.userId,
+    courseId: highestPriorityCourse.courseId,
+    projectId,
+  }
+
+  await selfAssessmentService.create(data)
+
+  res.status(StatusCodes.CREATED)
 }
 
 const getAllSelfAssessments = async (res: Response) => {
