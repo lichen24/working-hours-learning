@@ -51,7 +51,7 @@ const createApplication = async (req: Request, res: Response) => {
  */
 const getApplication = async (req: Request, res: Response) => {
   const { id } = req.params as z.infer<
-    typeof applicationValidator.getApplicationValidator
+    typeof applicationValidator.getApplicationByIdValidator
   >["params"]
 
   const application = await applicationService.getApplicationById({
