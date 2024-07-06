@@ -20,6 +20,6 @@ applicationRouter.get(
   "/:applicationId",
   authMiddleware.verifyOrThrow,
   permissionMiddleware.isPM,
-  validator(applicationValidator.getApplicationByIdValidator),
+  validator(applicationValidator.getApplicationValidator),
   applicationController.getApplication
 )

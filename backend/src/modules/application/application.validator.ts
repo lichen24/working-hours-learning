@@ -13,7 +13,7 @@ const createApplicationValidator = z.object({
   }),
 })
 
-const getApplicationByIdValidator = z.object({
+const getApplicationValidator = z.object({
   params: z.object({
     id: z.string(),
   }),
@@ -21,5 +21,5 @@ const getApplicationByIdValidator = z.object({
 
 export const applicationValidator = {
   createApplicationValidator,
-  getApplicationByIdValidator,
+  getApplicationValidator,
 }
