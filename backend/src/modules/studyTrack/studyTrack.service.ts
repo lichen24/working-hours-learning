@@ -1,11 +1,26 @@
-import { z } from "zod"
+import { Prisma } from "@prisma/client"
 import client from "../../db/prisma"
-import { studyTrackValidator } from "./studyTrack.validator"
+import { RequestError } from "../../utils/errors"
+import { StatusCodes } from "http-status-codes"
 
-const create = async (
-  input: z.infer<typeof studyTrackValidator.createStudyTrack>["body"]
-) => {
-  return await client.studyTrack.create({
+/**
+ * Function to create a new study track
+ *
+ * @param input - Name of the study track
+ */
+const create = async (input: Prisma.StudyTrackUncheckedCreateInput) => {
+  const existingStudyTrack = await client.studyTrack.findUnique({
+    where: { name: input.name },
+  })
+
+  if (existingStudyTrack) {
+    throw new RequestError(
+      StatusCodes.BAD_REQUEST,
+      "Study track already exists!"
+    )
+  }
+
+  await client.studyTrack.create({
     data: input,
   })
 }
