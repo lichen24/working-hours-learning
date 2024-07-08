@@ -62,16 +62,22 @@ const getSelfAssessmentById = async (req: Request, res: Response) => {
   res.status(StatusCodes.OK).json(selfAssessment)
 }
 
+/**
+ * Function to get all self assessments by user's ID
+ * Takes user's ID from URL parameters
+ *
+ * Responds with OK(200) and a json which has an array of self assessment objects
+ */
 const getSelfAssessmentsByUserId = async (req: Request, res: Response) => {
-  const response = await selfAssessmentService.getByUserId(req.params.id)
+  const { id } = req.params as z.infer<
+    typeof selfAssessmentValidator.getSelfAssessmentValidator
+  >["params"]
 
-  if (!response.length) {
-    return res
-      .status(StatusCodes.NOT_FOUND)
-      .send("No self assessments were found for the requested user.")
-  }
+  const selfAssessments = await selfAssessmentService.getByUserId({
+    userId: id,
+  })
 
-  res.json(response)
+  res.status(StatusCodes.OK).json(selfAssessments)
 }
 
 const getSelfAssessmentsByCourseId = async (req: Request, res: Response) => {
