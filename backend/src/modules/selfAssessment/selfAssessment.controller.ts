@@ -113,10 +113,13 @@ const calculateUsersGradesAverageOnCourseByCourseId = async (
   req: Request,
   res: Response
 ) => {
-  /*
-  const selfAssessments = await selfAssessmentService.getByCourseId(
-    req.params.id
-  )
+  const { id } = req.params as z.infer<
+    typeof selfAssessmentValidator.getSelfAssessmentValidator
+  >["params"]
+
+  const selfAssessments = await selfAssessmentService.getByCourseId({
+    courseId: id,
+  })
 
   if (!selfAssessments.length) {
     return res
@@ -173,7 +176,6 @@ const calculateUsersGradesAverageOnCourseByCourseId = async (
   )
 
   res.json(selfAssessmentsGradesAveragePerUser)
-  */
 }
 
 export const selfAssessmentController = {
