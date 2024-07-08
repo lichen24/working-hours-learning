@@ -30,8 +30,18 @@ const create = async (input: Prisma.SelfAssessmentUncheckedCreateInput) => {
   })
 }
 
+/**
+ * Function to get all self assessments
+ *
+ * @returns - An array of self assessment objects
+ */
 const getAll = async () => {
-  return await client.selfAssessment.findMany()
+  const selfAssessments = await client.selfAssessment.findMany()
+
+  if (!selfAssessments.length) {
+    throw new RequestError(StatusCodes.NOT_FOUND, "Self assessments not found!")
+  }
+  return selfAssessments
 }
 
 const getbyId = async (unique: Prisma.SelfAssessmentWhereUniqueInput) => {

@@ -9,7 +9,7 @@ import { courseService } from "../course/course.service"
 /**
  * Function to create a new self assessment
  * Takes project's ID from URL parameters, uses user's highest priority course as courseId
- * 
+ *
  * Responds with CREATED(201)
  */
 const createNewSelfAssessment = async (req: Request, res: Response) => {
@@ -36,16 +36,15 @@ const createNewSelfAssessment = async (req: Request, res: Response) => {
   res.status(StatusCodes.CREATED)
 }
 
-const getAllSelfAssessments = async (res: Response) => {
-  const response = await selfAssessmentService.getAll()
+/**
+ * Function to get all self assessments
+ *
+ * Responds with OK(200) and a json which has an array of self assessment objects
+ */
+const getAllSelfAssessments = async (req: Request, res: Response) => {
+  const selfAssessments = await selfAssessmentService.getAll()
 
-  if (!response.length) {
-    return res
-      .status(StatusCodes.NOT_FOUND)
-      .send("No self assessment records were found.")
-  }
-
-  res.json(response)
+  res.status(StatusCodes.OK).json(selfAssessments)
 }
 
 const getSelfAssessmentById = async (req: Request, res: Response) => {
