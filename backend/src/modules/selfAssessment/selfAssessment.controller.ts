@@ -42,7 +42,6 @@ const createNewSelfAssessment = async (req: Request, res: Response) => {
  */
 const getAllSelfAssessments = async (req: Request, res: Response) => {
   const selfAssessments = await selfAssessmentService.getAll()
-
   res.status(StatusCodes.OK).json(selfAssessments)
 }
 
@@ -57,7 +56,6 @@ const getSelfAssessmentById = async (req: Request, res: Response) => {
   >["params"]
 
   const selfAssessment = await selfAssessmentService.getById({ id })
-
   res.status(StatusCodes.OK).json(selfAssessment)
 }
 
@@ -75,7 +73,6 @@ const getSelfAssessmentsByUserId = async (req: Request, res: Response) => {
   const selfAssessments = await selfAssessmentService.getByUserId({
     userId,
   })
-
   res.status(StatusCodes.OK).json(selfAssessments)
 }
 
