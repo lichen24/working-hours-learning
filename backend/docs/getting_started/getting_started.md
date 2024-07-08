@@ -2,7 +2,7 @@
 
 This page contains information about the technologies we use and guides on how to get started on this project's backend. This document includes links to setup guides for `Windows`, `Linux` and `Mac`.
 
-## Technologies used
+## Technologies used (external links)
 
 - [Node.js v20.9.0](https://nodejs.org/en)
 - [Typescript](https://www.typescriptlang.org/)
@@ -59,13 +59,13 @@ npx prisma migrate  # Migrate changes made to the database
 npx prisma generate # Generate Prisma client, should run after each change in the database
 ```
 
-[All Prisma commands can be found here](https://www.prisma.io/docs/orm/reference/prisma-cli-reference)
+[All Prisma commands can be found here](https://www.prisma.io/docs/orm/reference/prisma-cli-reference) (external link)
 
 ## Seeding
 
 Seed script will populate the database with our own fake data to use for debugging. Seed helps keep the data constant for every developer, so when a bug or a problem is encountered it should be the same for everyone. For this project we use a custom seed script due to the nature of our data.
 
-Our seeding [documentation](../seeding.md)
+Our seeding [documentation](../getting_started/seeding.md)
 
 ```bash
 npm run seed:up     # Seed the database with pre-generated data
