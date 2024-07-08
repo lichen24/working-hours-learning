@@ -96,6 +96,12 @@ const getByCourseId = async (input: Prisma.SelfAssessmentWhereInput) => {
     where: input,
   })
 
+  if (!selfAssessments.length) {
+    throw new RequestError(
+      StatusCodes.NOT_FOUND,
+      "Self assessments not found for this course!"
+    )
+  }
   return selfAssessments
 }
 
