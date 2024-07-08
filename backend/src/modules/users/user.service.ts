@@ -47,16 +47,6 @@ const create = async (
   }
 }
 
-const confirmUserEmail = async (userId: string, token: string) => {
-  await client.user.update({
-    where: { id: userId, emailConfirmationToken: token },
-    data: {
-      isEmailConfirmed: true,
-      emailConfirmationToken: null,
-    },
-  })
-}
-
 const update = async (
   userId: string,
   input: z.infer<typeof userValidator.updateUserValidation>["body"]
@@ -88,22 +78,6 @@ const getAll = async () => {
   return await client.user.findMany()
 }
 
-const getPrivilege = async (unique: Prisma.UserWhereUniqueInput) => {
-  const user = await client.user.findUnique({
-    where: unique,
-    select: {
-      id: true,
-      privilege: true,
-    },
-  })
-
-  if (!user) {
-    throw new RequestError(StatusCodes.NOT_FOUND, "User not found")
-  }
-
-  return user
-}
-
 /**
  *  This user object should not be returned to the client.
  *  ! Only for backend usage!
@@ -131,7 +105,7 @@ const getUser = async (unique: Prisma.UserWhereUniqueInput) => {
 /**
  * Can be returned to the client
  * @param {Prisma.UserWhereInput} whereInput - The unique identifier of the user
- */
+*/
 const getUsers = async (whereInput: Prisma.UserWhereInput) => {
   return await client.user.findMany({
     where: whereInput,
@@ -143,7 +117,7 @@ const getUsers = async (whereInput: Prisma.UserWhereInput) => {
  * Smaller profile return.
  * Can be returned to the client
  * @param {Prisma.UserWhereUniqueInput} unique - The unique identifier of the user
- */
+*/
 const getUserSimple = async (unique: Prisma.UserWhereUniqueInput) => {
   return await client.user.findUnique({
     where: unique,
@@ -155,7 +129,7 @@ const getUserSimple = async (unique: Prisma.UserWhereUniqueInput) => {
  * Smaller profile return.
  * Can be returned to the client
  * @param {Prisma.UserWhereUniqueInput} whereInput - The unique identifier of the user
- */
+*/
 const getUsersSimple = async (whereInput: Prisma.UserWhereInput) => {
   return await client.user.findMany({
     where: whereInput,
@@ -163,15 +137,9 @@ const getUsersSimple = async (whereInput: Prisma.UserWhereInput) => {
   })
 }
 
-const isCommonPassword = async (password: string) => {
-  const filename = path.join(process.cwd(), "assets", "common_passwords.txt")
-  const contents = await fs.readFile(filename, "utf-8")
-  return contents.includes(password)
-}
-
 /**
  * Returns the user object with the profile icon id
- */
+*/
 const getUserLogo = async (unique: Prisma.UserWhereUniqueInput) => {
   const user = await client.user.findUnique({
     where: unique,
@@ -183,24 +151,56 @@ const getUserLogo = async (unique: Prisma.UserWhereUniqueInput) => {
   if (!user) {
     throw new RequestError(StatusCodes.NOT_FOUND, "User not found")
   }
-
+  
   return user
+}
+
+const getPrivilege = async (unique: Prisma.UserWhereUniqueInput) => {
+  const user = await client.user.findUnique({
+    where: unique,
+    select: {
+      id: true,
+      privilege: true,
+    },
+  })
+  
+  if (!user) {
+    throw new RequestError(StatusCodes.NOT_FOUND, "User not found")
+  }
+  
+  return user
+}
+
+const confirmUserEmail = async (userId: string, token: string) => {
+  await client.user.update({
+    where: { id: userId, emailConfirmationToken: token },
+    data: {
+      isEmailConfirmed: true,
+      emailConfirmationToken: null,
+    },
+  })
+}
+
+const isCommonPassword = async (password: string) => {
+  const filename = path.join(process.cwd(), "assets", "common_passwords.txt")
+  const contents = await fs.readFile(filename, "utf-8")
+  return contents.includes(password)
 }
 
 const userService = {
   create,
   update,
   remove,
-  get,
   getAll,
+  get,
   getUser,
   getUsers,
   getUserSimple,
   getUsersSimple,
   getUserLogo,
-  isCommonPassword,
   getPrivilege,
   confirmUserEmail,
+  isCommonPassword,
 }
 
 export default userService

@@ -3,7 +3,7 @@ import { z } from "zod"
 const firstName = z.string().min(1).max(50)
 const lastName = z.string().min(1).max(50)
 const email = z.string().email()
-export const enrollmentYearValidator = z
+const enrollmentYearValidator = z
   .number()
   // for e.g year must be 2023 - 8 so 2015
   .refine((year) => year >= new Date().getUTCFullYear() - 8)
@@ -63,10 +63,9 @@ const confirmUserEmailValidation = z.object({
 })
 
 export const userValidator = {
-  getUserValidation,
   createUserValidation,
   updateUserValidation,
-  confirmUserEmailValidation,
-
+  getUserValidation,
   enrollmentYearValidator,
+  confirmUserEmailValidation,
 }
