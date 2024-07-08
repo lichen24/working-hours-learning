@@ -14,6 +14,8 @@ For `Project Gate 2.0` weekly hours will be moved from Excel and assessments fro
 
 All of these will improve the life quality of everyone using `Project Gate`, biggest improvements will be for the customers.
 
+You can find the project scope plan [here](./docs/project_scope_plan.md)
+
 ## About using GitLab
 
 The `main` branch of `GitLab` is protected and only `owners` can merge into there, others need to create `merge requests`. **Only fully functional and code reviewed** code will be merged into `main`. The main branches to use for development are `dev` and your own `firstname-dev` branch.

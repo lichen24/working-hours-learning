@@ -1,37 +1,111 @@
-### **Service**
+# **Service**
 
-In `service` the most important imports are tables and client from `prisma` and `validator` from the related path.
+In `service` the most important imports are tables and client from `prisma`, `StatusCodes` and `RequestError`. `Service` handles calls to the database. Functions here create new, update existing, delete and fetch data in the database.
 
-Here you will create the functions that fetch data from or modify existing data in the database. Such functions can be getting existing data by using certain identifiers, like IDs, or creating new data in an existing table.
-
-#### Service example
-
-This is not a great example as the `validator` is not in use but it should give some insight into how the content might look like.
+## Service example
 
 ```typescript
-import { StudentProfile } from "@prisma/client"
-import client from "../../../db/prisma"
-import { profileValidator } from "./studentProfile.validator"
+import { StatusCodes } from "http-status-codes"
+import { Prisma } from "@prisma/client"
+import client from "../../db/prisma"
+import { RequestError } from "../../utils/errors"
 
-const getStudentProfileByUserId = async (userId: string) => {
-  return await client.studentProfile.findUnique({
-    where: { id: userId },
+/**
+ * Function to create a new course
+ *
+ * @param data - name, isActive, isInternship and required hours
+ */
+const create = async (data: Prisma.CourseCreateInput) => {
+  const existingCourse = await client.course.findUnique({
+    where: { name: data.name, isActive: data.isActive },
+  })
+
+  if (existingCourse) {
+    throw new RequestError(
+      StatusCodes.BAD_REQUEST,
+      "Course with that name already exists!"
+    )
+  }
+
+  await client.course.create({
+    data,
   })
 }
 
-const createOrModifyStudentProfile = async (
-  userId: string,
-  profile: Omit<StudentProfile, "id">
+/**
+ * Function to update a course by it's ID
+ *
+ * @param unique - course's ID
+ * @param data - name, isActive, requiredHours, isInternship
+ */
+const update = async (
+  unique: Prisma.CourseWhereUniqueInput,
+  data: Prisma.CourseUpdateInput
 ) => {
-  await client.studentProfile.upsert({
-    where: { id: userId },
-    update: profile,
-    create: { id: userId, ...profile },
+  const course = await client.course.findUnique({
+    where: unique,
+  })
+
+  if (!course) {
+    throw new RequestError(
+      StatusCodes.NOT_FOUND,
+      "Course with that ID not found!"
+    )
+  }
+
+  await client.course.update({
+    where: unique,
+    data: data,
   })
 }
 
-export const studentProfileService = {
-  getStudentProfileByUserId,
-  createOrModifyStudentProfile,
+/**
+ * Function to delete course by it's ID as a teacher
+ *
+ * @param unique - Course's ID
+ */
+const deleteCourse = async (unique: Prisma.CourseWhereUniqueInput) => {
+  const course = await client.course.findUnique({
+    where: unique,
+  })
+
+  if (!course) {
+    throw new RequestError(
+      StatusCodes.NOT_FOUND,
+      "No course found with that ID"
+    )
+  }
+
+  await client.course.delete({
+    where: unique,
+  })
+}
+
+/**
+ * Function to get all courses
+ *
+ * @returns - an array of course objects
+ */
+const getAll = async () => {
+  const courses = await client.course.findMany()
+  if (!courses.length) {
+    throw new RequestError(StatusCodes.NOT_FOUND, "No courses found!")
+  }
+  return courses
+}
+
+/**
+ * Function to get course's by ID
+ *
+ * @param unique - course's ID
+ * @returns - a course object
+ */
+const getById = async (unique: Prisma.CourseWhereUniqueInput) => {
+  const course = await client.course.findUnique({ where: unique })
+
+  if (!course) {
+    throw new RequestError(StatusCodes.NOT_FOUND, "course not found")
+  }
+  return course
 }
 ```

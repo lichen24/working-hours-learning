@@ -30,6 +30,6 @@
 
    - Make sure you have `GitBash` open and that you are in the correct directory, which is `pg2.0-backend`.
    - Run `./setup.sh mysql username:password@localhost:3306/projectgate` command in the **GitBash**.
-     - ⚠️ **Note**: Change `username` and `password` to match the ones used while installing the database.
+     - **Note**: Change `username` and `password` to match the ones used while installing the database.
 
-⚠️ **Note**: When the console asks you about a `JWT` passkey, leave it empty or there might be problems.
+⚠️ **IMPORTANT**: When the console asks you about a `JWT` passkey, leave it empty or there might be problems.
