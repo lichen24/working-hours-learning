@@ -29,11 +29,11 @@ const create = async (input: Prisma.CompetenceTrackCreateInput) => {
  * Function to update the name of a competence track as admin by it's ID
  *
  * @param unique - Competence track's ID
- * @param data - Updated name of the competence track
+ * @param input - Updated name of the competence track
  */
 const update = async (
   unique: Prisma.CompetenceTrackWhereUniqueInput,
-  data: Prisma.CompetenceTrackUpdateInput
+  input: Prisma.CompetenceTrackUpdateInput
 ) => {
   const competenceTrack = await client.competenceTrack.findUnique({
     where: unique,
@@ -48,7 +48,7 @@ const update = async (
 
   await client.competenceTrack.update({
     where: unique,
-    data,
+    data: input,
   })
 }
 

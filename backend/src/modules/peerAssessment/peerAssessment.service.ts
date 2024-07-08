@@ -71,12 +71,12 @@ const getById = async (unique: Prisma.PeerAssessmentWhereUniqueInput) => {
 /**
  * Function to get by peer assessment by assesser's ID
  *
- * @param whereInput - assesser's ID
+ * @param input - assesser's ID
  * @returns - an array of peer assessment objects
  */
-const getByAssesserId = async (whereInput: Prisma.PeerAssessmentWhereInput) => {
+const getByAssesserId = async (input: Prisma.PeerAssessmentWhereInput) => {
   const peerAssessments = await client.peerAssessment.findMany({
-    where: whereInput,
+    where: input,
   })
 
   if (!peerAssessments.length) {
@@ -91,12 +91,12 @@ const getByAssesserId = async (whereInput: Prisma.PeerAssessmentWhereInput) => {
 /**
  * Function to get peer assessments by Assessee's ID
  *
- * @param whereInput - Assessee's ID
+ * @param input - Assessee's ID
  * @returns - an array of peer assessment objects
  */
-const getByAssessedId = async (whereInput: Prisma.PeerAssessmentWhereInput) => {
+const getByAssessedId = async (input: Prisma.PeerAssessmentWhereInput) => {
   const peerAssessments = await client.peerAssessment.findMany({
-    where: whereInput,
+    where: input,
   })
 
   if (!peerAssessments.length) {
@@ -110,13 +110,13 @@ const getByAssessedId = async (whereInput: Prisma.PeerAssessmentWhereInput) => {
 
 /**
  * Function to get peer assessments by course's ID
- * 
- * @param whereInput - course's ID
+ *
+ * @param input - course's ID
  * @returns - an array of peer assessment objects
  */
-const getByCourseId = async (whereInput: Prisma.PeerAssessmentWhereInput) => {
+const getByCourseId = async (input: Prisma.PeerAssessmentWhereInput) => {
   const peerAssessments = await client.peerAssessment.findMany({
-    where: whereInput,
+    where: input,
   })
 
   if (!peerAssessments.length) {

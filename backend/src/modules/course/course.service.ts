@@ -6,11 +6,11 @@ import { RequestError } from "../../utils/errors"
 /**
  * Function to create a new course
  *
- * @param data - name, isActive, isInternship and required hours
+ * @param input - name, isActive, isInternship and required hours
  */
-const create = async (data: Prisma.CourseCreateInput) => {
+const create = async (input: Prisma.CourseCreateInput) => {
   const existingCourse = await client.course.findUnique({
-    where: { name: data.name, isActive: data.isActive },
+    where: { name: input.name, isActive: input.isActive },
   })
 
   if (existingCourse) {
@@ -21,7 +21,7 @@ const create = async (data: Prisma.CourseCreateInput) => {
   }
 
   await client.course.create({
-    data,
+    data: input,
   })
 }
 
@@ -29,11 +29,11 @@ const create = async (data: Prisma.CourseCreateInput) => {
  * Function to update a course by it's ID
  *
  * @param unique - course's ID
- * @param data - name, isActive, requiredHours, isInternship
+ * @param input - name, isActive, requiredHours, isInternship
  */
 const update = async (
   unique: Prisma.CourseWhereUniqueInput,
-  data: Prisma.CourseUpdateInput
+  input: Prisma.CourseUpdateInput
 ) => {
   const course = await client.course.findUnique({
     where: unique,
@@ -48,7 +48,7 @@ const update = async (
 
   await client.course.update({
     where: unique,
-    data: data,
+    data: input,
   })
 }
 
@@ -105,14 +105,12 @@ const getById = async (unique: Prisma.CourseWhereUniqueInput) => {
 /**
  * Function to get courses that a user is on by user's ID
  *
- * @param whereInput - user's ID
+ * @param input - user's ID
  * @returns - An array of course objects
  */
-const getCoursesByUserId = async (
-  whereInput: Prisma.CoursesOnStudentWhereInput
-) => {
+const getCoursesByUserId = async (input: Prisma.CoursesOnStudentWhereInput) => {
   const courses = await client.coursesOnStudent.findMany({
-    where: whereInput,
+    where: input,
     include: { course: true, student: true },
   })
 

@@ -16,11 +16,11 @@ const create = async (input: Prisma.EventCreateInput) => {
  * Function to update an event
  *
  * @param unique - ID of the event
- * @param data - All the same data as in create but as optional
+ * @param input - All the same data as in create but as optional
  */
 const update = async (
   unique: Prisma.EventWhereUniqueInput,
-  data: Prisma.EventUpdateInput
+  input: Prisma.EventUpdateInput
 ) => {
   const event = await client.event.findUnique({
     where: unique,
@@ -35,7 +35,7 @@ const update = async (
 
   await client.event.update({
     where: unique,
-    data: data,
+    data: input,
   })
 }
 

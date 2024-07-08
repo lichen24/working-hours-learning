@@ -85,7 +85,7 @@ const deleteWeek = async (req: Request, res: Response) => {
 
 /**
  * Function to get current week entry for logged in user
- * 
+ *
  * Responds with OK and a json of the current week entry
  */
 const listCurrentWeek = async (req: Request, res: Response) => {
@@ -107,11 +107,10 @@ const listWeeksByUserId = async (req: Request, res: Response) => {
     typeof projectWeekValidator.getWeeksByUserId
   >["params"]
 
-  const projectWeek = await projectWeekService.getWeeksByUserId(userId)
+  const projectWeek = await projectWeekService.getWeeksByUserId({ userId })
 
   res.status(StatusCodes.OK).json(projectWeek)
 }
-
 
 /**
  * Function to list all project weeks for currently logged user by course's ID

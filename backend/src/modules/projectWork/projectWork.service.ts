@@ -21,12 +21,12 @@ const create = async (data: Prisma.ProjectWorkUncheckedCreateInput) => {
 /**
  * Function to update existing project work entry
  *
- * @param data - Update data: Start and end time, description, role and is the work remote
+ * @param input - Update data: Start and end time, description, role and is the work remote
  * @param where - ID of the project work entry
  * @returns - Updated project work object
  */
 const update = async (
-  data: Prisma.ProjectWorkUpdateInput,
+  input: Prisma.ProjectWorkUpdateInput,
   where: Prisma.ProjectWorkWhereUniqueInput
 ) => {
   const existingWorkEntry = await client.projectWork.findUnique({
@@ -39,7 +39,7 @@ const update = async (
 
   return await client.projectWork.update({
     where,
-    data,
+    data: input,
   })
 }
 
@@ -47,12 +47,12 @@ const update = async (
  * Function for admin to approve project work entry
  * Checks if the entry is denied that there has to be a comment
  *
- * @param data - Admin's comment and accepted
+ * @param input - Admin's comment and accepted
  * @param unique  - Project work's ID from URL
  * @returns - Updated project work object
  */
 const updateProjectWorkAdmin = async (
-  data: Prisma.ProjectWorkUpdateInput,
+  input: Prisma.ProjectWorkUpdateInput,
   unique: Prisma.ProjectWorkWhereUniqueInput
 ) => {
   const existingWorkEntry = client.projectWork.findUnique({
@@ -66,7 +66,7 @@ const updateProjectWorkAdmin = async (
     )
   }
 
-  if (!data.accepted && !data.adminsComment) {
+  if (!input.accepted && !input.adminsComment) {
     throw new RequestError(
       StatusCodes.BAD_REQUEST,
       "Denied work entries need a comment!"
@@ -75,7 +75,7 @@ const updateProjectWorkAdmin = async (
 
   return await client.projectWork.update({
     where: unique,
-    data,
+    data: input,
   })
 }
 

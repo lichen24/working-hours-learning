@@ -6,14 +6,14 @@ import { RequestError } from "../../utils/errors"
 /**
  * Function to create a new playbook entry
  *
- * @param data - id, semester, isIntern, accepted, courseId, studentId and createdAt
+ * @param input - id, semester, isIntern, accepted, courseId, studentId and createdAt
  * @returns created playbook entry object
  */
-const create = async (data: Prisma.PlayBookEntryUncheckedCreateInput) => {
+const create = async (input: Prisma.PlayBookEntryUncheckedCreateInput) => {
   const existingPlaybook = await client.playBookEntry.findMany({
     where: {
-      studentId: data.studentId,
-      semester: data.semester,
+      studentId: input.studentId,
+      semester: input.semester,
     },
   })
 
@@ -24,15 +24,15 @@ const create = async (data: Prisma.PlayBookEntryUncheckedCreateInput) => {
     )
   }
 
-  if (!data.accepted) {
+  if (!input.accepted) {
     throw new RequestError(
       StatusCodes.BAD_REQUEST,
       "Playbook hasn't been filled!(Accepted)"
     )
   }
 
-  if (data.isIntern) {
-    if (![0, 7, 14].includes(data.internshipLength as number)) {
+  if (input.isIntern) {
+    if (![0, 7, 14].includes(input.internshipLength as number)) {
       throw new RequestError(
         StatusCodes.BAD_REQUEST,
         "Internship's length must be 0, 7 or 14 weeks."
@@ -40,7 +40,7 @@ const create = async (data: Prisma.PlayBookEntryUncheckedCreateInput) => {
     }
   }
 
-  if (data.internshipLength && !data.isIntern) {
+  if (input.internshipLength && !input.isIntern) {
     throw new RequestError(
       StatusCodes.BAD_REQUEST,
       "Student is not an intern so no internship length allowed!"
@@ -48,19 +48,19 @@ const create = async (data: Prisma.PlayBookEntryUncheckedCreateInput) => {
   }
 
   return await client.playBookEntry.create({
-    data,
+    data: input,
   })
 }
 
 /**
  * Function to update playbook entry object so admin can change internship's length
  *
- * @param data - Internship's length from body
+ * @param input - Internship's length from body
  * @param unique  - Playbook's ID
  * @returns - Updated playbook entry object
  */
 const update = async (
-  data: Prisma.PlayBookEntryUpdateInput,
+  input: Prisma.PlayBookEntryUpdateInput,
   unique: Prisma.PlayBookEntryWhereUniqueInput
 ) => {
   const playbook = await client.playBookEntry.findUnique({
@@ -76,7 +76,7 @@ const update = async (
 
   return await client.playBookEntry.update({
     where: unique,
-    data,
+    data: input,
   })
 }
 
@@ -135,12 +135,12 @@ const getById = async (unique: Prisma.PlayBookEntryWhereUniqueInput) => {
 /**
  * Function to fetch playbook entry with student's ID
  *
- * @param whereInput- Student's ID
+ * @param input- Student's ID
  * @returns playbook entries for the specific student
  */
-const getByStudentId = async (whereInput: Prisma.PlayBookEntryWhereInput) => {
+const getByStudentId = async (input: Prisma.PlayBookEntryWhereInput) => {
   const playbook = await client.playBookEntry.findMany({
-    where: whereInput,
+    where: input,
   })
 
   if (!playbook.length) {
@@ -152,12 +152,12 @@ const getByStudentId = async (whereInput: Prisma.PlayBookEntryWhereInput) => {
 /**
  * Function to fetch playbook entry with course's ID
  *
- * @param whereInput - Course's ID
+ * @param input - Course's ID
  * @returns playbook entries for the specific course
  */
-const getByCourseId = async (whereInput: Prisma.PlayBookEntryWhereInput) => {
+const getByCourseId = async (input: Prisma.PlayBookEntryWhereInput) => {
   const playbook = await client.playBookEntry.findMany({
-    where: whereInput,
+    where: input,
   })
 
   if (!playbook.length) {
