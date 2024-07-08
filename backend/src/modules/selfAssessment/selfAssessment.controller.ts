@@ -32,7 +32,7 @@ const createNewSelfAssessment = async (req: Request, res: Response) => {
   }
 
   await selfAssessmentService.create(data)
-  res.status(StatusCodes.CREATED)
+  res.sendStatus(StatusCodes.CREATED)
 }
 
 /**
