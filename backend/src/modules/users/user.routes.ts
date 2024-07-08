@@ -17,10 +17,10 @@ userRouter.post(
   userController.createUser
 )
 
-//TODO: add auth middleware
 // Update user
 userRouter.put(
   "/update",
+  authMiddleware.verifyOrThrow,
   validator(userValidator.updateUserValidation),
   userController.updateUser
 )
