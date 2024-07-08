@@ -1,6 +1,6 @@
 import { z } from "zod"
 
-const createSelfAssessment = z.object({
+const createSelfAssessmentValidator = z.object({
   body: z.object({
     aboutText: z.string(),
     mainTaskText: z.string(),
@@ -21,9 +21,16 @@ const createSelfAssessment = z.object({
   }),
   params: z.object({
     projectId: z.string(),
-  })
+  }),
+})
+
+const getSelfAssessmentValidator = z.object({
+  params: z.object({
+    id: z.string(),
+  }),
 })
 
 export const selfAssessmentValidator = {
-  createSelfAssessment,
+  createSelfAssessmentValidator,
+  getSelfAssessmentValidator,
 }

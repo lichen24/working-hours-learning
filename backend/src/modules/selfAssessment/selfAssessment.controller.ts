@@ -8,10 +8,10 @@ import { courseService } from "../course/course.service"
 
 const createNewSelfAssessment = async (req: Request, res: Response) => {
   const body = req.body as z.infer<
-    typeof selfAssessmentValidator.createSelfAssessment
+    typeof selfAssessmentValidator.createSelfAssessmentValidator
   >["body"]
   const { projectId } = req.params as z.infer<
-    typeof selfAssessmentValidator.createSelfAssessment
+    typeof selfAssessmentValidator.createSelfAssessmentValidator
   >["params"]
 
   const highestPriorityCourse = await courseService.highestPriorityCourse({
