@@ -87,7 +87,11 @@ const getSelfAssessmentsByUserId = async (req: Request, res: Response) => {
  * Responds with OK(200) and a json which has an array of self assessment objects
  */
 const getSelfAssessmentsByCourseId = async (req: Request, res: Response) => {
-  const response = await selfAssessmentService.getByCourseId(req.params.id)
+  const { id } = req.params as z.infer<
+    typeof selfAssessmentValidator.getSelfAssessmentValidator
+  >["params"]
+
+  const response = await selfAssessmentService.getByCourseId(id)
 
   if (!response.length) {
     return res
