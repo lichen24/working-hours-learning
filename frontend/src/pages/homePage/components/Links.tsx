@@ -5,10 +5,11 @@ import { useState } from "react"
 type LinksProps = {
     id: string;
     src: string;
-    text: string
+    text: string;
+    href: string
 };
 
-export default function Links({ id, src, text }: LinksProps) {
+export default function Links({ id, src, text, href }: LinksProps) {
 
     const [isHovering, setIsHovering] = useState(false);
 
@@ -22,7 +23,7 @@ export default function Links({ id, src, text }: LinksProps) {
     return (
         <>
             <Link
-                href='/projects'
+                href={href}
                 key={id}
                 mx='10px'
                 flex="1"
@@ -37,7 +38,6 @@ export default function Links({ id, src, text }: LinksProps) {
                     height="100%"
                     borderColor='firma.main'
                     borderWidth={isHovering ? '4px' : '0px'}
-
                 >
                     <Image
                         src={src}
@@ -46,7 +46,6 @@ export default function Links({ id, src, text }: LinksProps) {
                         objectFit="cover"
 
                     />
-
                     <Text
                         position="absolute"
                         top="90%"
@@ -60,7 +59,6 @@ export default function Links({ id, src, text }: LinksProps) {
                     >
                         {text} {isHovering && <ArrowRightIcon color='firma.main' />}
                     </Text>
-
                 </Box>
             </Link >
         </>
