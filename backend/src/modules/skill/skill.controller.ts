@@ -1,7 +1,7 @@
 import { Request, Response } from "express"
 import { StatusCodes } from "http-status-codes"
-import { skillService } from "./skill.service"
 import { z } from "zod"
+import { skillService } from "./skill.service"
 import { skillValidator } from "./skill.validator"
 
 /**
