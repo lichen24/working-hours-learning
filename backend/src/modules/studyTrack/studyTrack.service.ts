@@ -25,8 +25,18 @@ const create = async (input: Prisma.StudyTrackUncheckedCreateInput) => {
   })
 }
 
+/**
+ * Function to get all study tracks
+ *
+ * @returns - An array of study track objects
+ */
 const getAll = async () => {
-  return await client.studyTrack.findMany()
+  const studyTracks = await client.studyTrack.findMany()
+
+  if (!studyTracks.length) {
+    throw new RequestError(StatusCodes.NOT_FOUND, "Study tracks not found!")
+  }
+  return studyTracks
 }
 
 export const studyTrackService = {

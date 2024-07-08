@@ -18,9 +18,14 @@ const createNewStudyTrack = async (req: Request, res: Response) => {
   res.sendStatus(StatusCodes.CREATED)
 }
 
+/**
+ * Function to get all study tracks
+ *
+ * Responds with OK(200) and a json which has an array of study track objects
+ */
 const getStudyTracks = async (req: Request, res: Response) => {
-  const response = await studyTrackService.getAll()
-  res.json(response)
+  const studyTracks = await studyTrackService.getAll()
+  res.status(StatusCodes.OK).json(studyTracks)
 }
 
 export const studyTrackController = {
