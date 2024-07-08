@@ -1,7 +1,6 @@
 import { Prisma } from "@prisma/client"
 import bcrypt from "bcrypt"
 import crypto from "crypto"
-import * as fs from "fs/promises"
 import { StatusCodes } from "http-status-codes"
 import path from "path"
 import { z } from "zod"
@@ -22,7 +21,7 @@ export const USER_PROFILE_IMAGES = path.join(
 const create = async (
   input: z.infer<typeof userValidator.createUserValidation>["body"]
 ) => {
-  if (!isCommonPassword(input.password)) {
+  if (!userUtils.isCommonPassword(input.password)) {
     throw new RequestError(StatusCodes.BAD_REQUEST, "Password is too common")
   }
 
@@ -55,7 +54,7 @@ const update = async (
 ) => {
   // This is to update the user password correctly
   if (input.password) {
-    if (!isCommonPassword(input.password)) {
+    if (!userUtils.isCommonPassword(input.password)) {
       throw new RequestError(StatusCodes.BAD_REQUEST, "Password is too common")
     }
 
@@ -192,14 +191,6 @@ const confirmUserEmail = async (userId: string, token: string) => {
   })
 }
 
-//TODO: Comments
-// ? Prisma type
-const isCommonPassword = async (password: string) => {
-  const filename = path.join(process.cwd(), "assets", "common_passwords.txt")
-  const contents = await fs.readFile(filename, "utf-8")
-  return contents.includes(password)
-}
-
 const userService = {
   create,
   update,
@@ -213,7 +204,6 @@ const userService = {
   getUserLogo,
   getPrivilege,
   confirmUserEmail,
-  isCommonPassword,
 }
 
 export default userService
