@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Box, Text, Button, Heading } from "@chakra-ui/react";
+import { Box, Text, Button, Heading, Link } from "@chakra-ui/react";
 import homePage from '../../../assets/homePage.png';
 import media from '../../../assets/media.png';
 import game from '../../../assets/game.png';
@@ -8,17 +8,21 @@ const slides = [
     {
         bgImage: homePage,
         title: 'Welcome To Project Gate!',
-        description: "This website's goal is to make a common platform for project seekers and project owners."
+        description: "This website's goal is to make a common platform for project seekers and project owners.",
+        href: '/projects'
     },
     {
         bgImage: media,
         title: 'Welcome To Social Media & Events!',
-        description: "This website's goal is to make a common platform for project seekers and project owners."
+        description: "This website's goal is to make a common platform for project seekers and project owners.",
+        href: '/events'
     },
     {
         bgImage: game,
         title: 'Welcome To Games!',
-        description: "This website's goal is to make a common platform for project seekers and project owners."
+        description: "This website's goal is to make a common platform for project seekers and project owners.",
+        href: '/projects'
+
     }
 ];
 
@@ -47,22 +51,26 @@ export default function ImageCarousel() {
             style={{
                 backgroundImage: `linear-gradient(to right, black 30%, transparent 50%), url(${slides[currentSlide].bgImage})`,
             }}
+
         >
             <Box ml='6em'
             >
-                <Heading fontSize='50px' mb={4} color="white">
+                <Heading fontSize='50px' mb={4} color="white" >
                     {slides[currentSlide].title}
                 </Heading>
                 <Text fontSize='15px' mb={6} color="firma.shade" maxW="md">
                     {slides[currentSlide].description}
                 </Text>
-                <Button
-                    w="200px"
-                    h="50px"
-                    fontSize='16px'
-                >
-                    Learn more
-                </Button>
+                <Link href={slides[currentSlide].href}>
+                    <Button
+                        w="200px"
+                        h="50px"
+                        fontSize='16px'
+
+                    >
+                        Learn more
+                    </Button>
+                </Link>
             </Box>
 
             <Box

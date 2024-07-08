@@ -68,7 +68,7 @@ function HomePage() {
               id='workinghourapp'
               src={clock}
               text="Working Hour App"
-              href='/projects'
+              href='/workingHours'
             />
           </Box>
         </Box>
