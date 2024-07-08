@@ -6,6 +6,11 @@ import { projectWeekValidator } from "./projectWeek.validator"
 import { getCurrentWeekNumber } from "./projectWeek.utils"
 
 /**
+ * ! NEEDS REFACTORING
+ * TODO: REFACTOR
+ */
+
+/**
  * Function to create a new project week
  *
  * ? This is a single work week is this done per project or per week? either way need to add checks for those

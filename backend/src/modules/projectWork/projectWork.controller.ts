@@ -7,6 +7,11 @@ import { projectWorkValidator } from "./projectWork.validator"
 import { projectWorkUtils } from "./projectWork.utils"
 
 /**
+ * ! NEEDS REFACTORING
+ * TODO: REFACTOR
+ */
+
+/**
  * Function to create a new project work entry
  *
  * Calculates work duration in minutes according to start and end times

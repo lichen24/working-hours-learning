@@ -5,6 +5,12 @@ import { RequestError } from "../../utils/errors"
 import { getCurrentWeekNumber } from "./projectWeek.utils"
 
 /**
+ * ! NEEDS REFACTORING
+ * TODO: REFACTOR
+ */
+
+
+/**
  * Function to create a new week entry
  *
  * @param data - All data for a week entry

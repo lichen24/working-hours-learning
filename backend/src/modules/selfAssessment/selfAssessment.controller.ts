@@ -1,21 +1,33 @@
 import { Request, Response } from "express"
 import { z } from "zod"
-
 import { StatusCodes } from "http-status-codes"
 import userService from "../users/user.service"
 import { selfAssessmentService } from "./selfAssessment.service"
 import { selfAssessmentValidator } from "./selfAssessment.validator"
+import { courseService } from "../course/course.service"
 
-const getSelfAssessmentById = async (req: Request, res: Response) => {
-  const response = await selfAssessmentService.get({ id: req.params.id })
+const createNewSelfAssessment = async (req: Request, res: Response) => {
+  const body = req.body as z.infer<
+    typeof selfAssessmentValidator.createSelfAssessment
+  >["body"]
+  const { projectId } = req.params as z.infer<
+    typeof selfAssessmentValidator.createSelfAssessment
+  >["params"]
 
-  if (!response) {
-    return res
-      .status(StatusCodes.NOT_FOUND)
-      .send("The requested self assessment could not be found.")
+  const highestPriorityCourse = await courseService.highestPriorityCourse({
+    studentId: req.user!.userId,
+  })
+
+  const data = {
+    ...body,
+    userId: req.user!.userId,
+    courseId: highestPriorityCourse.courseId,
+    projectId,
   }
 
-  res.json(response)
+  await selfAssessmentService.create(data)
+
+  res.status(StatusCodes.CREATED)
 }
 
 const getAllSelfAssessments = async (res: Response) => {
@@ -30,16 +42,16 @@ const getAllSelfAssessments = async (res: Response) => {
   res.json(response)
 }
 
-const createNewSelfAssessment = async (req: Request, res: Response) => {
-  const body = req.body as z.infer<
-    typeof selfAssessmentValidator.createSelfAssessment
-  >["body"]
+const getSelfAssessmentById = async (req: Request, res: Response) => {
+  const response = await selfAssessmentService.getbyId({ id: req.params.id })
 
-  await selfAssessmentService.create(body)
+  if (!response) {
+    return res
+      .status(StatusCodes.NOT_FOUND)
+      .send("The requested self assessment could not be found.")
+  }
 
-  res
-    .status(StatusCodes.CREATED)
-    .send("Successfully created new self assessment.")
+  res.json(response)
 }
 
 const getSelfAssessmentsByUserId = async (req: Request, res: Response) => {
@@ -144,9 +156,9 @@ const calculateUsersGradesAverageOnCourseByCourseId = async (
 }
 
 export const selfAssessmentController = {
-  getSelfAssessmentById,
-  getAllSelfAssessments,
   createNewSelfAssessment,
+  getAllSelfAssessments,
+  getSelfAssessmentById,
   getSelfAssessmentsByUserId,
   getSelfAssessmentsByCourseId,
   getSelfAssessmentsByProjectId,

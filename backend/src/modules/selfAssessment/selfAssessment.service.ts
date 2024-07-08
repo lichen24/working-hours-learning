@@ -1,20 +1,37 @@
 import { Prisma } from "@prisma/client"
+import { StatusCodes } from "http-status-codes"
 import client from "../../db/prisma"
+import { RequestError } from "../../utils/errors"
 
 const create = async (input: Prisma.SelfAssessmentUncheckedCreateInput) => {
+  const existingSelfAssessment = await client.selfAssessment.findMany({
+    where: {
+      userId: input.userId,
+      projectId: input.projectId,
+      courseId: input.courseId,
+    },
+  })
+
+  if (existingSelfAssessment) {
+    throw new RequestError(
+      StatusCodes.BAD_REQUEST,
+      "You already have filled self assessment for this project!"
+    )
+  }
+
   return await client.selfAssessment.create({
     data: input,
   })
 }
 
-const get = async (unique: Prisma.SelfAssessmentWhereUniqueInput) => {
+const getAll = async () => {
+  return await client.selfAssessment.findMany()
+}
+
+const getbyId = async (unique: Prisma.SelfAssessmentWhereUniqueInput) => {
   return await client.selfAssessment.findUnique({
     where: unique,
   })
-}
-
-const getAll = async () => {
-  return await client.selfAssessment.findMany()
 }
 
 const getByUserId = async (userId: string) => {
@@ -37,7 +54,7 @@ const getByProjectId = async (projectId: string) => {
 
 export const selfAssessmentService = {
   create,
-  get,
+  getbyId,
   getAll,
   getByUserId,
   getByCourseId,

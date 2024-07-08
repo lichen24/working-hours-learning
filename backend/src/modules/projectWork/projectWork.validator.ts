@@ -1,5 +1,7 @@
 import { z } from "zod"
 
+// TODO: Rename validators to have Validator at the end
+
 //Date must be in format 0000-00-00T00:00:00.000Z
 
 /**
