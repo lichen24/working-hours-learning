@@ -19,6 +19,11 @@ const createSkill = async (req: Request, res: Response) => {
   res.sendStatus(StatusCodes.CREATED)
 }
 
+/**
+ * Function to get all skills
+ *
+ * Responds with OK(200) and a json which has an array of skill objects
+ */
 const getAllSkills = async (req: Request, res: Response) => {
   const skills = await skillService.getAllSkills()
   res.status(StatusCodes.OK).json(skills)

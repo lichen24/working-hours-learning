@@ -22,8 +22,18 @@ const create = async (input: Prisma.SkillUncheckedCreateInput) => {
   await client.skill.create({ data: input })
 }
 
-async function getAllSkills() {
-  return await client.skill.findMany()
+/**
+ * Function to get all skills
+ *
+ * @returns - An array of skill objects
+ */
+const getAllSkills = async () => {
+  const skills = await client.skill.findMany()
+
+  if (!skills.length) {
+    throw new RequestError(StatusCodes.NOT_FOUND, "Skills not found!")
+  }
+  return skills
 }
 
 export const skillService = {
