@@ -80,6 +80,12 @@ const getSelfAssessmentsByUserId = async (req: Request, res: Response) => {
   res.status(StatusCodes.OK).json(selfAssessments)
 }
 
+/**
+ * Function to get self assessments by course's ID
+ * Takes course's ID from URL parameters
+ *
+ * Responds with OK(200) and a json which has an array of self assessment objects
+ */
 const getSelfAssessmentsByCourseId = async (req: Request, res: Response) => {
   const response = await selfAssessmentService.getByCourseId(req.params.id)
 
