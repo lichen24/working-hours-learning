@@ -15,7 +15,6 @@ const createSkill = async (req: Request, res: Response) => {
   >["body"]
 
   await skillService.create(body)
-
   res.sendStatus(StatusCodes.CREATED)
 }
 

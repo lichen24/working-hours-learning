@@ -1,7 +1,6 @@
 import { Request, Response } from "express"
-import { z } from "zod"
-
 import { StatusCodes } from "http-status-codes"
+import { z } from "zod"
 import { studyTrackService } from "./studyTrack.service"
 import { studyTrackValidator } from "./studyTrack.validator"
 
@@ -20,6 +19,6 @@ const createNewStudyTrack = async (req: Request, res: Response) => {
 }
 
 export const studyTrackController = {
-  getStudyTracks,
   createNewStudyTrack,
+  getStudyTracks,
 }
