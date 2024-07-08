@@ -105,12 +105,6 @@ const getSelfAssessmentsByCourseId = async (req: Request, res: Response) => {
 const getSelfAssessmentsByProjectId = async (req: Request, res: Response) => {
   const response = await selfAssessmentService.getByProjectId(req.params.id)
 
-  if (!response.length) {
-    return res
-      .status(StatusCodes.NOT_FOUND)
-      .send("No self assessments were found for the requested project.")
-  }
-
   res.status(StatusCodes.OK).json(response)
 }
 

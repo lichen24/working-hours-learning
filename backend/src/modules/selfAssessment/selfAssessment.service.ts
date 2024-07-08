@@ -112,9 +112,17 @@ const getByCourseId = async (input: Prisma.SelfAssessmentWhereInput) => {
  * @returns - An array of self assessment objects
  */
 const getByProjectId = async (projectId: string) => {
-  return await client.selfAssessment.findMany({
+  const selfAssessments = await client.selfAssessment.findMany({
     where: { projectId },
   })
+
+  if (!selfAssessments.length) {
+    throw new RequestError(
+      StatusCodes.NOT_FOUND,
+      "Self assessments not found for this project!"
+    )
+  }
+  return selfAssessments
 }
 
 export const selfAssessmentService = {
