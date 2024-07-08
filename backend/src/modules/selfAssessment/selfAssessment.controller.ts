@@ -131,12 +131,6 @@ const calculateUsersGradesAverageOnCourseByCourseId = async (
     courseId,
   })
 
-  if (!selfAssessments.length) {
-    return res
-      .status(StatusCodes.NOT_FOUND)
-      .send("No self assessments were found for the requested course.")
-  }
-
   // use userId's included in selfAssessments to find the corresponding user's data
   const usersData = await userService.getUsersSimple({
     id: { in: selfAssessments.map(({ userId }) => userId) },
