@@ -123,12 +123,12 @@ const calculateUsersGradesAverageOnCourseByCourseId = async (
   req: Request,
   res: Response
 ) => {
-  const { id } = req.params as z.infer<
-    typeof selfAssessmentValidator.getSelfAssessmentValidator
+  const { courseId } = req.params as z.infer<
+    typeof selfAssessmentValidator.getSelfAssessmentByCourseIdValidator
   >["params"]
 
   const selfAssessments = await selfAssessmentService.getByCourseId({
-    courseId: id,
+    courseId,
   })
 
   if (!selfAssessments.length) {
