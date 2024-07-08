@@ -11,8 +11,7 @@
 
    - [XAMPP](https://www.apachefriends.org/index.html)
 
-   > [!IMPORTANT]  
-   > While installing `XAMPP` uncheck everything else except `XAMPP` and `phpMyAdmin`. Those extras are not required for this project.
+   ⚠️ **Note**: While installing `XAMPP` uncheck everything else except `XAMPP` and `phpMyAdmin`. Those extras are not required for this project.
 
 2. Now you can start setting up your `Git` branch.
 
@@ -33,5 +32,4 @@
    - Run `./setup.sh mysql username:password@localhost:3306/projectgate` command in the **GitBash**.
      - **Note**: Change `username` and `password` to match the ones used while installing the database.
 
-> [!CAUTION]  
-> When the console asks you about a `JWT` passkey, leave it empty or there might be problems.
+⚠️ **IMPORTANT**: When the console asks you about a `JWT` passkey, leave it empty or there might be problems.
