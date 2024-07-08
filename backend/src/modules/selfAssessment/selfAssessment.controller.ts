@@ -32,7 +32,6 @@ const createNewSelfAssessment = async (req: Request, res: Response) => {
   }
 
   await selfAssessmentService.create(data)
-
   res.status(StatusCodes.CREATED)
 }
 
@@ -97,6 +96,12 @@ const getSelfAssessmentsByCourseId = async (req: Request, res: Response) => {
   res.status(StatusCodes.OK).json(selfAssessments)
 }
 
+/**
+ * Function to get self assessments by project's ID
+ * Takes project's ID from URL parameters
+ *
+ * Responds with OK(200) and a json which has an array of self assessment objects
+ */
 const getSelfAssessmentsByProjectId = async (req: Request, res: Response) => {
   const response = await selfAssessmentService.getByProjectId(req.params.id)
 
@@ -106,7 +111,7 @@ const getSelfAssessmentsByProjectId = async (req: Request, res: Response) => {
       .send("No self assessments were found for the requested project.")
   }
 
-  res.json(response)
+  res.status(StatusCodes.OK).json(response)
 }
 
 const calculateUsersGradesAverageOnCourseByCourseId = async (

@@ -105,6 +105,12 @@ const getByCourseId = async (input: Prisma.SelfAssessmentWhereInput) => {
   return selfAssessments
 }
 
+/**
+ * Function to get all self assessment by project's ID
+ *
+ * @param input - Project's ID
+ * @returns - An array of self assessment objects
+ */
 const getByProjectId = async (projectId: string) => {
   return await client.selfAssessment.findMany({
     where: { projectId },
