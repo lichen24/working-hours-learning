@@ -11,6 +11,8 @@ import userService, { USER_PROFILE_IMAGES } from "./user.service"
 import { userUtils } from "./user.utils"
 import { userValidator } from "./user.validator"
 
+//TODO: Remove error handling from controller and move it to service
+//TODO: Add comments
 const createUser = async (req: Request, res: Response) => {
   const body = req.body as z.infer<
     typeof userValidator.createUserValidation
@@ -25,6 +27,7 @@ const createUser = async (req: Request, res: Response) => {
   res.sendStatus(StatusCodes.OK)
 }
 
+//TODO: add comments
 const updateUser = async (req: Request, res: Response) => {
   const body = req.body as z.infer<
     typeof userValidator.updateUserValidation
@@ -34,10 +37,11 @@ const updateUser = async (req: Request, res: Response) => {
   res.sendStatus(StatusCodes.OK)
 }
 
+//TODO: add comments, move error handling to service
 const getUser = async (req: Request, res: Response) => {
   const query = req.query as z.infer<
     typeof userValidator.getUserValidation
-    >["query"]
+  >["query"]
   const params = req.params as z.infer<
     typeof userValidator.getUserValidation
   >["params"]
@@ -56,7 +60,7 @@ const getUser = async (req: Request, res: Response) => {
   const user = await userService.getUser({
     id: userId,
   })
-  
+
   const coursesOnStudent = await courseService.getCoursesByUserId({
     studentId: userId,
   })
@@ -64,14 +68,16 @@ const getUser = async (req: Request, res: Response) => {
     (courseOnStudent) =>
       courseOnStudent.course.isActive && courseOnStudent.course.isInternship
   )
-  
+
   if (!user) {
     throw new RequestError(StatusCodes.NOT_FOUND, "User not found")
   }
-  
+
   res.json(userUtils.userResponseMap(user, !!course))
 }
 
+//TODO: Add comments, refactoring
+// ? point of getUserLogo is only to check if the user exists? Should most of this be in service?
 const getUserProfileImage = async (
   req: Request<{ userId: string }>,
   res: Response
@@ -92,6 +98,7 @@ const getUserProfileImage = async (
   return res.sendFile(logoPath)
 }
 
+//TODO: add comments
 const confirmUserEmail = async (req: Request, res: Response) => {
   const query = req.body as z.infer<
     typeof userValidator.confirmUserEmailValidation

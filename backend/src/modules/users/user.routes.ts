@@ -7,8 +7,6 @@ import { userValidator } from "./user.validator"
 
 export const userRouter = express.Router()
 
-//TODO: Get all and delete
-
 // Student Profile routes
 userRouter.use("/student-profile", studentProfileRouter)
 
@@ -19,6 +17,7 @@ userRouter.post(
   userController.createUser
 )
 
+//TODO: add auth middleware
 // Update user
 userRouter.put(
   "/update",

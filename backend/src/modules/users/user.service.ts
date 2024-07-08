@@ -18,6 +18,7 @@ export const USER_PROFILE_IMAGES = path.join(
   "profile-images"
 )
 
+//TODO: implement creation of student profile in this, change to Prisma type from zod, comments
 const create = async (
   input: z.infer<typeof userValidator.createUserValidation>["body"]
 ) => {
@@ -47,6 +48,7 @@ const create = async (
   }
 }
 
+//TODO: Start to use Prisma type instead of zod, comments
 const update = async (
   userId: string,
   input: z.infer<typeof userValidator.updateUserValidation>["body"]
@@ -68,17 +70,19 @@ const update = async (
   })
 }
 
+//TODO: Comments, Prisma type + check if user exists, complete route?
 const remove = async (userId: string) => {
   await client.user.delete({
     where: { id: userId },
   })
 }
-
+// ! Probably for only backend usage, not used anywhere
 const getAll = async () => {
   return await client.user.findMany()
 }
 
 /**
+ * TODO: Update comments, error handling
  *  This user object should not be returned to the client.
  *  ! Only for backend usage!
  *
@@ -91,6 +95,7 @@ const get = async (unique: Prisma.UserWhereUniqueInput) => {
 }
 
 /**
+ * TODO: Error handling, update comment
  * Full profile of the user.
  * Can be returned to the client
  * @param {Prisma.UserWhereUniqueInput} unique - The unique identifier of the user
@@ -103,6 +108,7 @@ const getUser = async (unique: Prisma.UserWhereUniqueInput) => {
 }
 
 /**
+ * TODO: error handling, update comment
  * Can be returned to the client
  * @param {Prisma.UserWhereInput} whereInput - The unique identifier of the user
 */
@@ -114,6 +120,7 @@ const getUsers = async (whereInput: Prisma.UserWhereInput) => {
 }
 
 /**
+ * TODO: error handling, update comment
  * Smaller profile return.
  * Can be returned to the client
  * @param {Prisma.UserWhereUniqueInput} unique - The unique identifier of the user
@@ -126,6 +133,7 @@ const getUserSimple = async (unique: Prisma.UserWhereUniqueInput) => {
 }
 
 /**
+ * TODO: error handling, update comment, rename whereInput to input
  * Smaller profile return.
  * Can be returned to the client
  * @param {Prisma.UserWhereUniqueInput} whereInput - The unique identifier of the user
@@ -138,7 +146,7 @@ const getUsersSimple = async (whereInput: Prisma.UserWhereInput) => {
 }
 
 /**
- * Returns the user object with the profile icon id
+ * ! This is a placeholder, waits for profile picture implementation, needs refactoring
 */
 const getUserLogo = async (unique: Prisma.UserWhereUniqueInput) => {
   const user = await client.user.findUnique({
@@ -155,6 +163,7 @@ const getUserLogo = async (unique: Prisma.UserWhereUniqueInput) => {
   return user
 }
 
+//TODO: comments
 const getPrivilege = async (unique: Prisma.UserWhereUniqueInput) => {
   const user = await client.user.findUnique({
     where: unique,
@@ -171,6 +180,8 @@ const getPrivilege = async (unique: Prisma.UserWhereUniqueInput) => {
   return user
 }
 
+//TODO: Comments, error handling
+// ? Prisma type
 const confirmUserEmail = async (userId: string, token: string) => {
   await client.user.update({
     where: { id: userId, emailConfirmationToken: token },
@@ -181,6 +192,8 @@ const confirmUserEmail = async (userId: string, token: string) => {
   })
 }
 
+//TODO: Comments
+// ? Prisma type
 const isCommonPassword = async (password: string) => {
   const filename = path.join(process.cwd(), "assets", "common_passwords.txt")
   const contents = await fs.readFile(filename, "utf-8")
