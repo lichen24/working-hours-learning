@@ -6,6 +6,8 @@ import { RequestError } from "../../utils/errors"
 /**
  * Function to create a self assessment
  * Checks if there is an existing self assessment for this user on this project and course
+ * ! Might need to add checks that the student is a member in that project + that the project exists
+ * ! This because projectId comes from URL and raccoons might change it
  *
  * @param input - Self assessment's data, check schema
  */
@@ -18,7 +20,7 @@ const create = async (input: Prisma.SelfAssessmentUncheckedCreateInput) => {
     },
   })
 
-  if (existingSelfAssessment) {
+  if (existingSelfAssessment.length > 0) {
     throw new RequestError(
       StatusCodes.BAD_REQUEST,
       "You already have filled self assessment for this project!"
