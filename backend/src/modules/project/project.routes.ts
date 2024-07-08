@@ -45,6 +45,6 @@ projectRouter.get(
 projectRouter.get(
   "/user/:userId",
   authMiddleware.verifyOrThrow,
-  validator(projectValidator.getProjectByIdValidator),
+  validator(projectValidator.getProjectByUserIdValidator),
   projectController.getProjectsByUserId
 )

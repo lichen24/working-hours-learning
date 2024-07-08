@@ -22,8 +22,22 @@ const getPlaybookByIdValidator = z.object({
   }),
 })
 
+const getPlaybookByStudentIdValidator = z.object({
+  params: z.object({
+    studentId: z.string(),
+  }),
+})
+
+const getPlaybookByCourseIdValidator = z.object({
+  params: z.object({
+    courseId: z.string(),
+  }),
+})
+
 export const playbookValidator = {
   createPlaybookValidator,
   updatePlaybookByIdValidator,
   getPlaybookByIdValidator,
+  getPlaybookByStudentIdValidator,
+  getPlaybookByCourseIdValidator,
 }

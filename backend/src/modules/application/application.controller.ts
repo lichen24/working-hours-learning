@@ -27,7 +27,7 @@ const createApplication = async (req: Request, res: Response) => {
   }
 
   const openPositionOnProject = await applicationService.getOpenPositionById({
-    id: body.openPositionId
+    id: body.openPositionId,
   })
 
   const data = {

@@ -55,7 +55,7 @@ const getAllPeerAssessments = async (req: Request, res: Response) => {
  */
 const getPeerAssessmentById = async (req: Request, res: Response) => {
   const { id } = req.params as z.infer<
-    typeof peerAssessmentValidator.getPeerAssessmentValidator
+    typeof peerAssessmentValidator.getPeerAssessmentByIdValidator
   >["params"]
 
   const peerAssessment = await peerAssessmentService.getById({ id })
@@ -69,12 +69,12 @@ const getPeerAssessmentById = async (req: Request, res: Response) => {
  * Responds with OK(200) and a json which has an array of peer assessment objects
  */
 const getPeerAssessmentsByAssesserId = async (req: Request, res: Response) => {
-  const params = req.params as z.infer<
-    typeof peerAssessmentValidator.getPeerAssessmentValidator
+  const { userId } = req.params as z.infer<
+    typeof peerAssessmentValidator.getPeerAssessmentByUserIdValidator
   >["params"]
 
   const peerAssessments = await peerAssessmentService.getByAssesserId({
-    assesserId: params.id,
+    assesserId: userId,
   })
   res.status(StatusCodes.OK).json(peerAssessments)
 }
@@ -86,12 +86,12 @@ const getPeerAssessmentsByAssesserId = async (req: Request, res: Response) => {
  * Responds with OK(200) and a json which has an array of peer assessment objects
  */
 const getPeerAssessmentsByAssessedId = async (req: Request, res: Response) => {
-  const params = req.params as z.infer<
-    typeof peerAssessmentValidator.getPeerAssessmentValidator
+  const { userId } = req.params as z.infer<
+    typeof peerAssessmentValidator.getPeerAssessmentByUserIdValidator
   >["params"]
 
   const peerAssessments = await peerAssessmentService.getByAssessedId({
-    assessedId: params.id,
+    assessedId: userId,
   })
   res.status(StatusCodes.OK).json(peerAssessments)
 }
@@ -108,12 +108,12 @@ const calculateUsersGradesAverageOnCourseByCourseId = async (
   req: Request,
   res: Response
 ) => {
-  const params = req.params as z.infer<
-    typeof peerAssessmentValidator.getPeerAssessmentValidator
+  const { courseId } = req.params as z.infer<
+    typeof peerAssessmentValidator.getPeerAssessmentByCourseIdValidator
   >["params"]
 
   const peerAssessments = await peerAssessmentService.getByCourseId({
-    courseId: params.id,
+    courseId,
   })
 
   // use userId's (assessedId) included in peerAssessments to find the corresponding user's data

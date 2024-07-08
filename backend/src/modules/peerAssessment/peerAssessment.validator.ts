@@ -19,13 +19,27 @@ const createPeerAssessmentValidator = z.object({
   }),
 })
 
-const getPeerAssessmentValidator = z.object({
+const getPeerAssessmentByIdValidator = z.object({
   params: z.object({
     id: z.string(),
   }),
 })
 
+const getPeerAssessmentByUserIdValidator = z.object({
+  params: z.object({
+    userId: z.string(),
+  }),
+})
+
+const getPeerAssessmentByCourseIdValidator = z.object({
+  params: z.object({
+    courseId: z.string(),
+  }),
+})
+
 export const peerAssessmentValidator = {
   createPeerAssessmentValidator,
-  getPeerAssessmentValidator,
+  getPeerAssessmentByIdValidator,
+  getPeerAssessmentByUserIdValidator,
+  getPeerAssessmentByCourseIdValidator,
 }

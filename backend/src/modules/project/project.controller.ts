@@ -95,11 +95,11 @@ const getProjectById = async (req: Request, res: Response) => {
  * Includes all details of the projects
  */
 const getProjectsByUserId = async (req: Request, res: Response) => {
-  const { id } = req.params as z.infer<
-    typeof projectValidator.getProjectByIdValidator
+  const { userId } = req.params as z.infer<
+    typeof projectValidator.getProjectByUserIdValidator
   >["params"]
 
-  const projects = await projectService.getProjectByUserId({ userId: id })
+  const projects = await projectService.getProjectByUserId({ userId })
   const mappedProjects = projects.map(userProjectsUtils.userProjectResponseMap)
   res.status(StatusCodes.OK).json(mappedProjects)
 }

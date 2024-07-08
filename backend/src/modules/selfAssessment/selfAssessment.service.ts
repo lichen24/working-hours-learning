@@ -3,6 +3,14 @@ import { StatusCodes } from "http-status-codes"
 import client from "../../db/prisma"
 import { RequestError } from "../../utils/errors"
 
+/**
+ * Function to create a self assessment
+ * Checks if there is an existing self assessment for this user on this project and course
+ * ! Might need to add checks that the student is a member in that project + that the project exists
+ * ! This because projectId comes from URL and raccoons might change it
+ *
+ * @param input - Self assessment's data, check schema
+ */
 const create = async (input: Prisma.SelfAssessmentUncheckedCreateInput) => {
   const existingSelfAssessment = await client.selfAssessment.findMany({
     where: {
@@ -12,49 +20,116 @@ const create = async (input: Prisma.SelfAssessmentUncheckedCreateInput) => {
     },
   })
 
-  if (existingSelfAssessment) {
+  if (existingSelfAssessment.length > 0) {
     throw new RequestError(
       StatusCodes.BAD_REQUEST,
       "You already have filled self assessment for this project!"
     )
   }
 
-  return await client.selfAssessment.create({
+  await client.selfAssessment.create({
     data: input,
   })
 }
 
+/**
+ * Function to get all self assessments
+ *
+ * @returns - An array of self assessment objects
+ */
 const getAll = async () => {
-  return await client.selfAssessment.findMany()
+  const selfAssessments = await client.selfAssessment.findMany()
+
+  if (!selfAssessments.length) {
+    throw new RequestError(StatusCodes.NOT_FOUND, "Self assessments not found!")
+  }
+  return selfAssessments
 }
 
-const getbyId = async (unique: Prisma.SelfAssessmentWhereUniqueInput) => {
-  return await client.selfAssessment.findUnique({
+/**
+ * Gets self assessment by it's ID
+ * Takes ID from URL parameters
+ *
+ * @param unique - ID of the self assessment
+ * @returns - An self assessment object
+ */
+const getById = async (unique: Prisma.SelfAssessmentWhereUniqueInput) => {
+  const selfAssessment = await client.selfAssessment.findUnique({
     where: unique,
   })
+
+  if (!selfAssessment) {
+    throw new RequestError(
+      StatusCodes.NOT_FOUND,
+      "Self assessment with that ID not found!"
+    )
+  }
+  return selfAssessment
 }
 
-const getByUserId = async (userId: string) => {
-  return await client.selfAssessment.findMany({
-    where: { userId },
+/**
+ * Function to get all self assessments by user's ID
+ *
+ * @param input - user's ID
+ * @returns - An array of self assessment objects
+ */
+const getByUserId = async (input: Prisma.SelfAssessmentWhereInput) => {
+  const selfAssessments = await client.selfAssessment.findMany({
+    where: input,
   })
+
+  if (!selfAssessments.length) {
+    throw new RequestError(
+      StatusCodes.NOT_FOUND,
+      "Self assessments not found for this user!"
+    )
+  }
+  return selfAssessments
 }
 
-const getByCourseId = async (courseId: string) => {
-  return await client.selfAssessment.findMany({
-    where: { courseId },
+/**
+ * Function to get self assessments by course's ID
+ *
+ * @param input - Course's ID
+ * @returns - An array of self assessment objects
+ */
+const getByCourseId = async (input: Prisma.SelfAssessmentWhereInput) => {
+  const selfAssessments = await client.selfAssessment.findMany({
+    where: input,
   })
+
+  if (!selfAssessments.length) {
+    throw new RequestError(
+      StatusCodes.NOT_FOUND,
+      "Self assessments not found for this course!"
+    )
+  }
+  return selfAssessments
 }
 
-const getByProjectId = async (projectId: string) => {
-  return await client.selfAssessment.findMany({
-    where: { projectId },
+/**
+ * Function to get all self assessment by project's ID
+ *
+ * @param input - Project's ID
+ * @returns - An array of self assessment objects
+ */
+const getByProjectId = async (input: Prisma.SelfAssessmentWhereInput) => {
+  const selfAssessments = await client.selfAssessment.findMany({
+    where: input,
   })
+
+  if (!selfAssessments.length) {
+    throw new RequestError(
+      StatusCodes.NOT_FOUND,
+      "Self assessments not found for this project!"
+    )
+  }
+  return selfAssessments
 }
 
 export const selfAssessmentService = {
   create,
-  getbyId,
+  getById,
   getAll,
   getByUserId,
   getByCourseId,
