@@ -211,12 +211,12 @@ async function main() {
         },
       })
       console.log(
-        `Created member position"${memberPosition.id}" on project for user "${memberPosition.userId}"`
+        `Created member position "${memberPosition.id}" on project for user "${memberPosition.userId}"`
       )
     } catch (err) {
       console.log(err)
       console.error(
-        `Failed to create member position"${memberPosition.id}" on project for user "${memberPosition.userId}"`
+        `Failed to create member position "${memberPosition.id}" on project for user "${memberPosition.userId}"`
       )
     }
   }

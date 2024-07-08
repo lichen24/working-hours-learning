@@ -1,40 +1,32 @@
-# Creating Modules
+# Creating modules
 
-[Folder structure](#folder-structure)
+This document will go through the steps in creating modules for our backend. The backend is organized into different modules and possible sub-modules, each containing features specific to those modules.
 
-[Module file structure](#module-file-structure)
+You are **required** to write documentation for each route you complete. This will make sure you understand the code you have written, lessen errors and help new people get on board quicker.
 
-- [Controller](#controller)
-  - [Example](#controller-example)
-- [Router](#router)
-  - [Example](#router-example)
-- [Service](#service)
-  - [Example](#service-example)
-- [Validator](#validator)
-  - [Example](#validator-example)
-
-[Doc file structure](#doc-file-structure)
-
-- [Examples](#doc-file-example)
+**Always remember to register the route in index.ts file.**
 
 ## Folder structure
 
-The backend is organized into different modules, each containing a feature and its possible sub-modules. Example:
+The following image is a good example on how to set up backend folder structure. There are no extra/unnecessary folders, and folders and files are not too nested. It is unavoidable to nest folders, but there should **never** be any unnecessary nesting. The same rules as in coding apply to folders as well, if you are planning to nest one step further, think if that is the most optimal.
 
-src/modules/users/
+![Folder structure](./folder_structures.png)
 
-- user.controller.ts
-- user.routes.ts
-- user.service.ts
-- user.validation.ts // If required for validating requests
+## Creating backend routes
 
-If you want to create modules, you can use these modules as an example.
+These files create and handle the connections, data handling and data modifications between database and frontend.
 
-See example folder [here](../../src/modules/users/)
+Below are links to guides for creating each file.
 
-**Remember to register the route in index.ts file**
+- [controller](./controller.md)
+- [routes](./routes.md)
+- [service](./service.md)
+- [validator](./validator.md)
+- [utils](./utils.md)
 
-## Doc file structure
+## Documentation file structure
+
+Below you will find guidelines for creating documentation for our API. Everyone is expected to follow this, so the documentation stays unified and easy to understand for anyone looking at it.
 
 ### Name of module
 
@@ -83,11 +75,3 @@ Type example is enough, but a proper JSON response with fake data would be bette
 ### Submodules
 
 Submodules should be mentioned here if there are any. There should also be a link to the documentation.
-
-### Doc file example
-
-Here are a few different examples how the module docs have been created:
-
-- [Peer assessment](../../docs/modules/peer_assessment_module.md)
-- [User](../../docs/modules/user_module.md)
-- [Project](../../docs/modules/project_module.md)
