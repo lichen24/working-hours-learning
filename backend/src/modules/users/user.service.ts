@@ -17,10 +17,25 @@ export const USER_PROFILE_IMAGES = path.join(
   "profile-images"
 )
 
-//TODO: implement creation of student profile in this, change to Prisma type from zod, comments
+/**
+ * Function to create a new user with student profile
+ * Checks if user exists already by email
+ * Checks if password is too common
+ * Hashes the password
+ * Creates email confirmation token and sends the email
+ *
+ * @param input - Data for creating user
+ * @param studentProfileData - Data for creating student profile
+ */
 const create = async (
-  input: z.infer<typeof userValidator.createUserValidation>["body"]
+  input: Prisma.UserCreateInput,
+  studentProfileData: Prisma.StudentProfileUncheckedCreateInput
 ) => {
+  const existingUser = await get({ email: input.email })
+  if (existingUser) {
+    throw new RequestError(StatusCodes.CONFLICT, "User already exists")
+  }
+
   if (!userUtils.isCommonPassword(input.password)) {
     throw new RequestError(StatusCodes.BAD_REQUEST, "Password is too common")
   }
@@ -35,6 +50,11 @@ const create = async (
       password: hash,
       isEmailConfirmed: env.REQUIRE_EMAIL_CONFIRMATION ? false : true,
       emailConfirmationToken,
+      studentProfile: {
+        create: {
+          ...studentProfileData,
+        },
+      },
     },
   })
 
@@ -110,7 +130,7 @@ const getUser = async (unique: Prisma.UserWhereUniqueInput) => {
  * TODO: error handling, update comment
  * Can be returned to the client
  * @param {Prisma.UserWhereInput} whereInput - The unique identifier of the user
-*/
+ */
 const getUsers = async (whereInput: Prisma.UserWhereInput) => {
   return await client.user.findMany({
     where: whereInput,
@@ -123,7 +143,7 @@ const getUsers = async (whereInput: Prisma.UserWhereInput) => {
  * Smaller profile return.
  * Can be returned to the client
  * @param {Prisma.UserWhereUniqueInput} unique - The unique identifier of the user
-*/
+ */
 const getUserSimple = async (unique: Prisma.UserWhereUniqueInput) => {
   return await client.user.findUnique({
     where: unique,
@@ -136,7 +156,7 @@ const getUserSimple = async (unique: Prisma.UserWhereUniqueInput) => {
  * Smaller profile return.
  * Can be returned to the client
  * @param {Prisma.UserWhereUniqueInput} whereInput - The unique identifier of the user
-*/
+ */
 const getUsersSimple = async (whereInput: Prisma.UserWhereInput) => {
   return await client.user.findMany({
     where: whereInput,
@@ -146,7 +166,7 @@ const getUsersSimple = async (whereInput: Prisma.UserWhereInput) => {
 
 /**
  * ! This is a placeholder, waits for profile picture implementation, needs refactoring
-*/
+ */
 const getUserLogo = async (unique: Prisma.UserWhereUniqueInput) => {
   const user = await client.user.findUnique({
     where: unique,
@@ -158,7 +178,7 @@ const getUserLogo = async (unique: Prisma.UserWhereUniqueInput) => {
   if (!user) {
     throw new RequestError(StatusCodes.NOT_FOUND, "User not found")
   }
-  
+
   return user
 }
 
@@ -171,11 +191,11 @@ const getPrivilege = async (unique: Prisma.UserWhereUniqueInput) => {
       privilege: true,
     },
   })
-  
+
   if (!user) {
     throw new RequestError(StatusCodes.NOT_FOUND, "User not found")
   }
-  
+
   return user
 }
 

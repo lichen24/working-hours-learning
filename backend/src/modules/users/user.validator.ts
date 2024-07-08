@@ -33,6 +33,9 @@ const createUserValidation = z.object({
     lastName,
     email,
     password,
+    enrollmentYear: enrollmentYearValidator,
+    studyTrackId: z.string(),
+    competenceTrackId: z.string(),
   }),
 })
 

@@ -11,20 +11,31 @@ import userService, { USER_PROFILE_IMAGES } from "./user.service"
 import { userUtils } from "./user.utils"
 import { userValidator } from "./user.validator"
 
-//TODO: Remove error handling from controller and move it to service
-//TODO: Add comments
+/**
+ * Function to create a new user
+ *
+ * Responds with CREATED(201)
+ */
 const createUser = async (req: Request, res: Response) => {
   const body = req.body as z.infer<
     typeof userValidator.createUserValidation
   >["body"]
 
-  const user = await userService.get({ email: body.email })
-  if (user) {
-    throw new RequestError(StatusCodes.CONFLICT, "User already exists")
+  const userData = {
+    firstName: body.firstName,
+    lastName: body.lastName,
+    email: body.email,
+    password: body.password,
   }
 
-  await userService.create(body)
-  res.sendStatus(StatusCodes.OK)
+  const studentProfileData = {
+    enrollmentYear: body.enrollmentYear,
+    studyTrackId: body.studyTrackId,
+    competenceTrackId: body.competenceTrackId
+  }
+
+  await userService.create(userData, studentProfileData)
+  res.sendStatus(StatusCodes.CREATED)
 }
 
 //TODO: add comments
