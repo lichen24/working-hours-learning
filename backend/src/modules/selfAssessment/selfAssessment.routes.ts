@@ -10,6 +10,7 @@ export const selfAssessmentRouter = express.Router()
 // Create a new self assessment
 selfAssessmentRouter.post(
   "/:projectId",
+  authMiddleware.verifyOrThrow,
   validator(selfAssessmentValidator.createSelfAssessmentValidator),
   selfAssessmentController.createNewSelfAssessment
 )
@@ -63,6 +64,6 @@ selfAssessmentRouter.get(
   "/course/:courseId/grades-average",
   authMiddleware.verifyOrThrow,
   permissionMiddleware.isTeacher,
-  validator(selfAssessmentValidator.getSelfAssessmentValidator),
+  validator(selfAssessmentValidator.getSelfAssessmentByCourseIdValidator),
   selfAssessmentController.calculateUsersGradesAverageOnCourseByCourseId
 )
