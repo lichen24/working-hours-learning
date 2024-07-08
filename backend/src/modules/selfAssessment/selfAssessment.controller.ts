@@ -179,7 +179,7 @@ const calculateUsersGradesAverageOnCourseByCourseId = async (
     }
   )
 
-  res.json(selfAssessmentsGradesAveragePerUser)
+  res.status(StatusCodes.OK).json(selfAssessmentsGradesAveragePerUser)
 }
 
 export const selfAssessmentController = {
