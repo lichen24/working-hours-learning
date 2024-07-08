@@ -16,5 +16,14 @@ skillRouter.post(
   skillController.createSkill
 )
 
+// Delete a skill
+skillRouter.delete(
+  "/:id",
+  authMiddleware.verifyOrThrow,
+  permissionMiddleware.isAdmin,
+  validator(skillValidator.getSkillByIdValidator),
+  skillController.deleteSkillById
+)
+
 // Get all skills
 skillRouter.get("/", authMiddleware.verifyOrThrow, skillController.getAllSkills)

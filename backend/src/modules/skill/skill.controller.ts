@@ -20,6 +20,21 @@ const createSkill = async (req: Request, res: Response) => {
 }
 
 /**
+ * Function to delete skill by its ID
+ * Takes ID of the skill from URL parameters
+ *
+ * Responds with OK(200)
+ */
+const deleteSkillById = async (req: Request, res: Response) => {
+  const { id } = req.params as z.infer<
+    typeof skillValidator.getSkillByIdValidator
+  >["params"]
+
+  await skillService.deleteSkillById({ id })
+  res.sendStatus(StatusCodes.OK)
+}
+
+/**
  * Function to get all skills
  *
  * Responds with OK(200) and a json which has an array of skill objects
@@ -31,5 +46,6 @@ const getAllSkills = async (req: Request, res: Response) => {
 
 export const skillController = {
   createSkill,
+  deleteSkillById,
   getAllSkills,
 }

@@ -6,6 +6,13 @@ const createSkillValidator = z.object({
   }),
 })
 
+const getSkillByIdValidator = z.object({
+  params: z.object({
+    id: z.string(),
+  }),
+})
+
 export const skillValidator = {
   createSkillValidator,
+  getSkillByIdValidator,
 }

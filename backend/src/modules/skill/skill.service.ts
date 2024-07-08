@@ -23,6 +23,29 @@ const create = async (input: Prisma.SkillUncheckedCreateInput) => {
 }
 
 /**
+ * Function to delete skill by its ID
+ * Deletes skill from users, roles, projects and open positions
+ *
+ * @param unique - Skill's ID
+ */
+const deleteSkillById = async (unique: Prisma.SkillWhereUniqueInput) => {
+  const existingSkill = await client.skill.findUnique({
+    where: unique,
+  })
+
+  if (!existingSkill) {
+    throw new RequestError(
+      StatusCodes.NOT_FOUND,
+      "Skill with that ID not found!"
+    )
+  }
+
+  await client.skill.delete({
+    where: unique,
+  })
+}
+
+/**
  * Function to get all skills
  *
  * @returns - An array of skill objects
@@ -38,5 +61,6 @@ const getAllSkills = async () => {
 
 export const skillService = {
   create,
+  deleteSkillById,
   getAllSkills,
 }
