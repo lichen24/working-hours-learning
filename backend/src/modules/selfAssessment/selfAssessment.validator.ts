@@ -30,7 +30,28 @@ const getSelfAssessmentValidator = z.object({
   }),
 })
 
+const getSelfAssessmentByUserIdValidator = z.object({
+  params: z.object({
+    userId: z.string(),
+  }),
+})
+
+const getSelfAssessmentByCourseIdValidator = z.object({
+  params: z.object({
+    courseId: z.string(),
+  }),
+})
+
+const getSelfAssessmentByProjectIdValidator = z.object({
+  params: z.object({
+    projectId: z.string(),
+  }),
+})
+
 export const selfAssessmentValidator = {
   createSelfAssessmentValidator,
   getSelfAssessmentValidator,
+  getSelfAssessmentByUserIdValidator,
+  getSelfAssessmentByCourseIdValidator,
+  getSelfAssessmentByProjectIdValidator,
 }

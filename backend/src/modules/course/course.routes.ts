@@ -7,8 +7,6 @@ import { permissionMiddleware } from "../../middleware/permission"
 
 export const courseRouter = express.Router()
 
-// TODO: Add DELETE
-
 // Create a new course
 courseRouter.post(
   "/",

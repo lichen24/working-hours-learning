@@ -68,12 +68,12 @@ const getSelfAssessmentById = async (req: Request, res: Response) => {
  * Responds with OK(200) and a json which has an array of self assessment objects
  */
 const getSelfAssessmentsByUserId = async (req: Request, res: Response) => {
-  const { id } = req.params as z.infer<
-    typeof selfAssessmentValidator.getSelfAssessmentValidator
+  const { userId } = req.params as z.infer<
+    typeof selfAssessmentValidator.getSelfAssessmentByUserIdValidator
   >["params"]
 
   const selfAssessments = await selfAssessmentService.getByUserId({
-    userId: id,
+    userId,
   })
 
   res.status(StatusCodes.OK).json(selfAssessments)
@@ -86,12 +86,12 @@ const getSelfAssessmentsByUserId = async (req: Request, res: Response) => {
  * Responds with OK(200) and a json which has an array of self assessment objects
  */
 const getSelfAssessmentsByCourseId = async (req: Request, res: Response) => {
-  const { id } = req.params as z.infer<
-    typeof selfAssessmentValidator.getSelfAssessmentValidator
+  const { courseId } = req.params as z.infer<
+    typeof selfAssessmentValidator.getSelfAssessmentByCourseIdValidator
   >["params"]
 
   const selfAssessments = await selfAssessmentService.getByCourseId({
-    courseId: id,
+    courseId,
   })
   res.status(StatusCodes.OK).json(selfAssessments)
 }
@@ -103,16 +103,22 @@ const getSelfAssessmentsByCourseId = async (req: Request, res: Response) => {
  * Responds with OK(200) and a json which has an array of self assessment objects
  */
 const getSelfAssessmentsByProjectId = async (req: Request, res: Response) => {
-  const { id } = req.params as z.infer<
-    typeof selfAssessmentValidator.getSelfAssessmentValidator
+  const { projectId } = req.params as z.infer<
+    typeof selfAssessmentValidator.getSelfAssessmentByProjectIdValidator
   >["params"]
 
   const selfAssessments = await selfAssessmentService.getByProjectId({
-    projectId: id,
+    projectId,
   })
   res.status(StatusCodes.OK).json(selfAssessments)
 }
 
+/**
+ * Function to calculate user's grade average for self assessments by course's ID
+ *
+ * Responds with OK(200) and a json which has user's average grade for self assessments on a course
+ * self assessment's ID, user's ID, course's ID, project's ID, average grade and student's name
+ */
 const calculateUsersGradesAverageOnCourseByCourseId = async (
   req: Request,
   res: Response

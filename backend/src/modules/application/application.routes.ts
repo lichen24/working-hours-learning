@@ -17,7 +17,7 @@ applicationRouter.post(
 
 // Get project application by id
 applicationRouter.get(
-  "/:applicationId",
+  "/:id",
   authMiddleware.verifyOrThrow,
   permissionMiddleware.isPM,
   validator(applicationValidator.getApplicationValidator),

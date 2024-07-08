@@ -45,9 +45,16 @@ const getProjectByIdValidator = z.object({
   }),
 })
 
+const getProjectByUserIdValidator = z.object({
+  params: z.object({
+    userId: z.string(),
+  }),
+})
+
 export const projectValidator = {
   createProjectValidator,
   startNewPhaseValidator,
   getAllProjectsValidator,
   getProjectByIdValidator,
+  getProjectByUserIdValidator,
 }

@@ -36,7 +36,7 @@ selfAssessmentRouter.get(
   "/user/:userId",
   authMiddleware.verifyOrThrow,
   permissionMiddleware.isTeacher,
-  validator(selfAssessmentValidator.getSelfAssessmentValidator),
+  validator(selfAssessmentValidator.getSelfAssessmentByUserIdValidator),
   selfAssessmentController.getSelfAssessmentsByUserId
 )
 
@@ -45,7 +45,7 @@ selfAssessmentRouter.get(
   "/course/:courseId",
   authMiddleware.verifyOrThrow,
   permissionMiddleware.isTeacher,
-  validator(selfAssessmentValidator.getSelfAssessmentValidator),
+  validator(selfAssessmentValidator.getSelfAssessmentByCourseIdValidator),
   selfAssessmentController.getSelfAssessmentsByCourseId
 )
 
@@ -54,7 +54,7 @@ selfAssessmentRouter.get(
   "/project/:projectId",
   authMiddleware.verifyOrThrow,
   permissionMiddleware.isTeacher,
-  validator(selfAssessmentValidator.getSelfAssessmentValidator),
+  validator(selfAssessmentValidator.getSelfAssessmentByProjectIdValidator),
   selfAssessmentController.getSelfAssessmentsByProjectId
 )
 

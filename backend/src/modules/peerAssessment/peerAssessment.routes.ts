@@ -28,7 +28,7 @@ peerAssessmentRouter.get(
   "/:id",
   authMiddleware.verifyOrThrow,
   permissionMiddleware.isTeacher,
-  validator(peerAssessmentValidator.getPeerAssessmentValidator),
+  validator(peerAssessmentValidator.getPeerAssessmentByIdValidator),
   peerAssessmentController.getPeerAssessmentById
 )
 
@@ -37,7 +37,7 @@ peerAssessmentRouter.get(
   "/assesser/:userId",
   authMiddleware.verifyOrThrow,
   permissionMiddleware.isTeacher,
-  validator(peerAssessmentValidator.getPeerAssessmentValidator),
+  validator(peerAssessmentValidator.getPeerAssessmentByUserIdValidator),
   peerAssessmentController.getPeerAssessmentsByAssesserId
 )
 
@@ -46,7 +46,7 @@ peerAssessmentRouter.get(
   "/assessed/:userId",
   authMiddleware.verifyOrThrow,
   permissionMiddleware.isTeacher,
-  validator(peerAssessmentValidator.getPeerAssessmentValidator),
+  validator(peerAssessmentValidator.getPeerAssessmentByUserIdValidator),
   peerAssessmentController.getPeerAssessmentsByAssessedId
 )
 
@@ -55,6 +55,6 @@ peerAssessmentRouter.get(
   "/course/:courseId/grades-average",
   authMiddleware.verifyOrThrow,
   permissionMiddleware.isTeacher,
-  validator(peerAssessmentValidator.getPeerAssessmentValidator),
+  validator(peerAssessmentValidator.getPeerAssessmentByCourseIdValidator),
   peerAssessmentController.calculateUsersGradesAverageOnCourseByCourseId
 )
