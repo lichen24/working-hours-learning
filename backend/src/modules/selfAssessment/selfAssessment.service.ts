@@ -44,10 +44,25 @@ const getAll = async () => {
   return selfAssessments
 }
 
-const getbyId = async (unique: Prisma.SelfAssessmentWhereUniqueInput) => {
-  return await client.selfAssessment.findUnique({
+/**
+ * Gets self assessment by it's ID
+ * Takes ID from URL parameters
+ *
+ * @param unique - ID of the self assessment
+ * @returns - An self assessment object
+ */
+const getById = async (unique: Prisma.SelfAssessmentWhereUniqueInput) => {
+  const selfAssessment = await client.selfAssessment.findUnique({
     where: unique,
   })
+
+  if (!selfAssessment) {
+    throw new RequestError(
+      StatusCodes.NOT_FOUND,
+      "Self assessment with that ID not found!"
+    )
+  }
+  return selfAssessment
 }
 
 const getByUserId = async (userId: string) => {
@@ -70,7 +85,7 @@ const getByProjectId = async (projectId: string) => {
 
 export const selfAssessmentService = {
   create,
-  getbyId,
+  getById,
   getAll,
   getByUserId,
   getByCourseId,
