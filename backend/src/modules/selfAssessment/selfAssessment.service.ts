@@ -3,6 +3,12 @@ import { StatusCodes } from "http-status-codes"
 import client from "../../db/prisma"
 import { RequestError } from "../../utils/errors"
 
+/**
+ * Function to create a self assessment
+ * Checks if there is an existing self assessment for this user on this project and course
+ *
+ * @param input - Self assessment's data, check schema
+ */
 const create = async (input: Prisma.SelfAssessmentUncheckedCreateInput) => {
   const existingSelfAssessment = await client.selfAssessment.findMany({
     where: {
@@ -19,7 +25,7 @@ const create = async (input: Prisma.SelfAssessmentUncheckedCreateInput) => {
     )
   }
 
-  return await client.selfAssessment.create({
+  await client.selfAssessment.create({
     data: input,
   })
 }

@@ -6,6 +6,12 @@ import { selfAssessmentService } from "./selfAssessment.service"
 import { selfAssessmentValidator } from "./selfAssessment.validator"
 import { courseService } from "../course/course.service"
 
+/**
+ * Function to create a new self assessment
+ * Takes project's ID from URL parameters, uses user's highest priority course as courseId
+ * 
+ * Responds with CREATED(201)
+ */
 const createNewSelfAssessment = async (req: Request, res: Response) => {
   const body = req.body as z.infer<
     typeof selfAssessmentValidator.createSelfAssessmentValidator
