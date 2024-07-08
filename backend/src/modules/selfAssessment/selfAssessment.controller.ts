@@ -91,15 +91,8 @@ const getSelfAssessmentsByCourseId = async (req: Request, res: Response) => {
     typeof selfAssessmentValidator.getSelfAssessmentValidator
   >["params"]
 
-  const response = await selfAssessmentService.getByCourseId(id)
-
-  if (!response.length) {
-    return res
-      .status(StatusCodes.NOT_FOUND)
-      .send("No self assessments were found for the requested course.")
-  }
-
-  res.json(response)
+  const selfAssessments = await selfAssessmentService.getByCourseId(id)
+  res.status(StatusCodes.OK).json(selfAssessments)
 }
 
 const getSelfAssessmentsByProjectId = async (req: Request, res: Response) => {
