@@ -107,9 +107,10 @@ const getSelfAssessmentsByProjectId = async (req: Request, res: Response) => {
     typeof selfAssessmentValidator.getSelfAssessmentValidator
   >["params"]
 
-  const response = await selfAssessmentService.getByProjectId({ projectId: id })
-
-  res.status(StatusCodes.OK).json(response)
+  const selfAssessments = await selfAssessmentService.getByProjectId({
+    projectId: id,
+  })
+  res.status(StatusCodes.OK).json(selfAssessments)
 }
 
 const calculateUsersGradesAverageOnCourseByCourseId = async (
