@@ -91,10 +91,12 @@ const getByUserId = async (input: Prisma.SelfAssessmentWhereInput) => {
  * @param input - Course's ID
  * @returns - An array of self assessment objects
  */
-const getByCourseId = async (courseId: string) => {
-  return await client.selfAssessment.findMany({
-    where: { courseId },
+const getByCourseId = async (input: Prisma.SelfAssessmentWhereInput) => {
+  const selfAssessments = await client.selfAssessment.findMany({
+    where: input,
   })
+
+  return selfAssessments
 }
 
 const getByProjectId = async (projectId: string) => {

@@ -91,7 +91,9 @@ const getSelfAssessmentsByCourseId = async (req: Request, res: Response) => {
     typeof selfAssessmentValidator.getSelfAssessmentValidator
   >["params"]
 
-  const selfAssessments = await selfAssessmentService.getByCourseId(id)
+  const selfAssessments = await selfAssessmentService.getByCourseId({
+    courseId: id,
+  })
   res.status(StatusCodes.OK).json(selfAssessments)
 }
 
@@ -111,6 +113,7 @@ const calculateUsersGradesAverageOnCourseByCourseId = async (
   req: Request,
   res: Response
 ) => {
+  /*
   const selfAssessments = await selfAssessmentService.getByCourseId(
     req.params.id
   )
@@ -170,6 +173,7 @@ const calculateUsersGradesAverageOnCourseByCourseId = async (
   )
 
   res.json(selfAssessmentsGradesAveragePerUser)
+  */
 }
 
 export const selfAssessmentController = {
