@@ -3,13 +3,11 @@ import bcrypt from "bcrypt"
 import crypto from "crypto"
 import { StatusCodes } from "http-status-codes"
 import path from "path"
-import { z } from "zod"
 import client from "../../db/prisma"
 import { emailUtils } from "../../utils/email"
 import env from "../../utils/env"
 import { RequestError } from "../../utils/errors"
 import { userUtils } from "./user.utils"
-import { userValidator } from "./user.validator"
 
 export const USER_PROFILE_IMAGES = path.join(
   process.cwd(),
@@ -36,7 +34,7 @@ const create = async (
     throw new RequestError(StatusCodes.CONFLICT, "User already exists")
   }
 
-  if (!userUtils.isCommonPassword(input.password)) {
+  if (await userUtils.isCommonPassword(input.password)) {
     throw new RequestError(StatusCodes.BAD_REQUEST, "Password is too common")
   }
 
@@ -67,14 +65,21 @@ const create = async (
   }
 }
 
-//TODO: Start to use Prisma type instead of zod, comments
+/**
+ * Function to update user's info for currently logged in user
+ * If user is updating password check that it isn't too common
+ * 
+ * @param unique - User's ID
+ * @param input - Email, first name, last name, password and bio
+ */
 const update = async (
-  userId: string,
-  input: z.infer<typeof userValidator.updateUserValidation>["body"]
+  unique: Prisma.UserWhereUniqueInput,
+  input: Prisma.UserUpdateInput
 ) => {
+
   // This is to update the user password correctly
-  if (input.password) {
-    if (!userUtils.isCommonPassword(input.password)) {
+  if (typeof input.password === "string") {
+    if (await userUtils.isCommonPassword(input.password)) {
       throw new RequestError(StatusCodes.BAD_REQUEST, "Password is too common")
     }
 
@@ -82,7 +87,7 @@ const update = async (
   }
 
   await client.user.update({
-    where: { id: userId },
+    where: unique,
     data: {
       ...input,
     },
