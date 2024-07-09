@@ -144,9 +144,9 @@ const getAllByReservableId = async (input: Prisma.BookingWhereInput) => {
  * @param unique - Booking's ID
  * @returns - A booking object
  */
-const getById = async (id: string) => {
+const getById = async (unique: Prisma.BookingWhereUniqueInput) => {
   const booking = await client.booking.findUnique({
-    where: { id },
+    where: unique,
     include: {
       reservable: true,
       user: { select: { id: true, firstName: true, lastName: true } },
