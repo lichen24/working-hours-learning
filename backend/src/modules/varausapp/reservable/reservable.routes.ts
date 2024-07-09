@@ -9,7 +9,7 @@ export const reservableRouter = express.Router()
 
 // Admin routes
 
-// Create new reservable
+// Create a new reservable
 reservableRouter.post(
   "/",
   validator(reservableValidator.createReservableValidator),
@@ -18,7 +18,7 @@ reservableRouter.post(
   reservableController.createReservable
 )
 
-// Update reservable
+// Update a reservable
 reservableRouter.put(
   "/:reservableId",
   validator(reservableValidator.getReservableValidator),
@@ -27,7 +27,7 @@ reservableRouter.put(
   reservableController.updateReservable
 )
 
-// Delete reservable
+// Delete a reservable
 reservableRouter.delete(
   "/:reservableId",
   validator(reservableValidator.getReservableValidator),
@@ -45,7 +45,7 @@ reservableRouter.get(
   reservableController.getAllReservables
 )
 
-// Get reservable by Id
+// Get reservable by its ID
 reservableRouter.get(
   "/:reservableId",
   validator(reservableValidator.getReservableValidator),
