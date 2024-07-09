@@ -11,7 +11,7 @@ export const courseRouter = express.Router()
 courseRouter.post(
   "/",
   authMiddleware.verifyOrThrow,
-  permissionMiddleware.isTeacher,
+  permissionMiddleware.isAdmin,
   validator(courseValidator.createCourseValidator),
   courseController.createCourse
 )
@@ -20,7 +20,7 @@ courseRouter.post(
 courseRouter.put(
   "/:id",
   authMiddleware.verifyOrThrow,
-  permissionMiddleware.isTeacher,
+  permissionMiddleware.isAdmin,
   validator(courseValidator.updateCourseValidator),
   courseController.updateCourse
 )
@@ -29,7 +29,7 @@ courseRouter.put(
 courseRouter.delete(
   "/:id",
   authMiddleware.verifyOrThrow,
-  permissionMiddleware.isTeacher,
+  permissionMiddleware.isAdmin,
   validator(courseValidator.getCourseValidator),
   courseController.deleteCourse
 )
