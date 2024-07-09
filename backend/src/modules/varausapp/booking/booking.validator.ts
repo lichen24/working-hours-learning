@@ -17,15 +17,15 @@ const deleteBookingValidator = z.object({
   }),
 })
 
-const getBookingByIdValidator = z.object({
-  params: z.object({
-    bookingId: z.string().uuid(),
-  }),
-})
-
 const getBookingsByReservableIdValidator = z.object({
   params: z.object({
     reservableId: z.string().uuid(),
+  }),
+})
+
+const getBookingByIdValidator = z.object({
+  params: z.object({
+    bookingId: z.string().uuid(),
   }),
 })
 
@@ -38,8 +38,7 @@ const getBookingsByUserIdValidator = z.object({
 export const bookingValidator = {
   createBookingValidator,
   deleteBookingValidator,
-
-  getBookingByIdValidator,
   getBookingsByReservableIdValidator,
+  getBookingByIdValidator,
   getBookingsByUserIdValidator,
 }

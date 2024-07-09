@@ -7,18 +7,27 @@ import { permissionMap } from "../../../utils/permission"
 import { bookingService } from "./booking.service"
 import { bookingValidator } from "./booking.validator"
 
+/**
+ * Function to create a new booking
+ * Takes reservable's ID from URL parameters
+ *
+ * Responds with OK(200) and a json object of the reservation
+ */
 const createBooking = async (req: Request, res: Response) => {
-  const reservableId = req.params.reservableId
-  const { date, startTime, endTime } = req.body
+  const { reservableId } = req.params as z.infer<
+    typeof bookingValidator.createBookingValidator
+  >["params"]
+  const body = req.body as z.infer<
+    typeof bookingValidator.createBookingValidator
+  >["body"]
 
   const reservation = await bookingService.create({
+    ...body,
     reservableId,
     userId: req.user!.userId,
-    date,
-    startTime,
-    endTime,
   })
-  res.json(reservation)
+
+  res.status(StatusCodes.OK).json(reservation)
 }
 
 const deleteBooking = async (req: Request, res: Response) => {
@@ -27,9 +36,6 @@ const deleteBooking = async (req: Request, res: Response) => {
   >["params"]
 
   const booking = await bookingService.getById(bookingId)
-  if (!booking) {
-    throw new RequestError(StatusCodes.NOT_FOUND, "Booking not found")
-  }
 
   if (
     booking.userId != req.user!.userId &&
@@ -38,18 +44,13 @@ const deleteBooking = async (req: Request, res: Response) => {
     throw new RequestError(StatusCodes.UNAUTHORIZED, "Unauthorized")
   }
 
-  await bookingService.remove(bookingId)
+  await bookingService.remove({ id: bookingId })
   res.sendStatus(StatusCodes.OK)
 }
 
-const getBooking = async (req: Request, res: Response) => {
-  const booking = await bookingService.getById(req.params.reservationId)
-
-  if (!booking) {
-    throw new RequestError(StatusCodes.NOT_FOUND, "Booking not found")
-  }
-
-  res.json(booking)
+const getBookings = async (req: Request, res: Response) => {
+  const bookings = await bookingService.getAll()
+  res.json(bookings)
 }
 
 const getBookingsByReservableId = async (req: Request, res: Response) => {
@@ -60,9 +61,10 @@ const getBookingsByReservableId = async (req: Request, res: Response) => {
   res.json(bookings)
 }
 
-const getBookings = async (req: Request, res: Response) => {
-  const bookings = await bookingService.getAll()
-  res.json(bookings)
+const getBooking = async (req: Request, res: Response) => {
+  const booking = await bookingService.getById(req.params.reservationId)
+
+  res.json(booking)
 }
 
 const getBookingsByUserId = async (req: Request, res: Response) => {
@@ -73,8 +75,8 @@ const getBookingsByUserId = async (req: Request, res: Response) => {
 export const bookingController = {
   createBooking,
   deleteBooking,
-  getBooking,
-  getBookingsByReservableId,
   getBookings,
+  getBookingsByReservableId,
+  getBooking,
   getBookingsByUserId,
 }

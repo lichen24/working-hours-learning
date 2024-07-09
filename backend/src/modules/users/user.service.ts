@@ -1,16 +1,13 @@
 import { Prisma } from "@prisma/client"
 import bcrypt from "bcrypt"
 import crypto from "crypto"
-import * as fs from "fs/promises"
 import { StatusCodes } from "http-status-codes"
 import path from "path"
-import { z } from "zod"
 import client from "../../db/prisma"
 import { emailUtils } from "../../utils/email"
 import env from "../../utils/env"
 import { RequestError } from "../../utils/errors"
 import { userUtils } from "./user.utils"
-import { userValidator } from "./user.validator"
 
 export const USER_PROFILE_IMAGES = path.join(
   process.cwd(),
@@ -18,10 +15,26 @@ export const USER_PROFILE_IMAGES = path.join(
   "profile-images"
 )
 
+/**
+ * Function to create a new user with student profile
+ * Checks if user exists already by email
+ * Checks if password is too common
+ * Hashes the password
+ * Creates email confirmation token and sends the email
+ *
+ * @param input - Data for creating user
+ * @param studentProfileData - Data for creating student profile
+ */
 const create = async (
-  input: z.infer<typeof userValidator.createUserValidation>["body"]
+  input: Prisma.UserCreateInput,
+  studentProfileData: Prisma.StudentProfileUncheckedCreateInput
 ) => {
-  if (!isCommonPassword(input.password)) {
+  const existingUser = await get({ email: input.email })
+  if (existingUser) {
+    throw new RequestError(StatusCodes.CONFLICT, "User already exists")
+  }
+
+  if (await userUtils.isCommonPassword(input.password)) {
     throw new RequestError(StatusCodes.BAD_REQUEST, "Password is too common")
   }
 
@@ -35,6 +48,11 @@ const create = async (
       password: hash,
       isEmailConfirmed: env.REQUIRE_EMAIL_CONFIRMATION ? false : true,
       emailConfirmationToken,
+      studentProfile: {
+        create: {
+          ...studentProfileData,
+        },
+      },
     },
   })
 
@@ -47,13 +65,20 @@ const create = async (
   }
 }
 
+/**
+ * Function to update user's info for currently logged in user
+ * If user is updating password check that it isn't too common
+ *
+ * @param unique - User's ID
+ * @param input - Email, first name, last name, password and bio
+ */
 const update = async (
-  userId: string,
-  input: z.infer<typeof userValidator.updateUserValidation>["body"]
+  unique: Prisma.UserWhereUniqueInput,
+  input: Prisma.UserUpdateInput
 ) => {
   // This is to update the user password correctly
-  if (input.password) {
-    if (!isCommonPassword(input.password)) {
+  if (typeof input.password === "string") {
+    if (await userUtils.isCommonPassword(input.password)) {
       throw new RequestError(StatusCodes.BAD_REQUEST, "Password is too common")
     }
 
@@ -61,28 +86,52 @@ const update = async (
   }
 
   await client.user.update({
-    where: { id: userId },
+    where: unique,
     data: {
       ...input,
     },
   })
 }
 
-const remove = async (userId: string) => {
-  await client.user.delete({
-    where: { id: userId },
+/**
+ * Function to confirm user's email
+ *
+ * @param userId - user's ID
+ * @param token - Email confirmation token, which was created at the same time the user was
+ */
+const confirmUserEmail = async (userId: string, token: string) => {
+  await client.user.update({
+    where: { id: userId, emailConfirmationToken: token },
+    data: {
+      isEmailConfirmed: true,
+      emailConfirmationToken: null,
+    },
   })
 }
 
+/**
+ * Function to delete a user
+ *
+ * @param unique - user's ID
+ */
+const remove = async (unique: Prisma.UserWhereUniqueInput) => {
+  await client.user.delete({
+    where: unique,
+  })
+}
+
+// ! Probably for only backend usage, not used anywhere
 const getAll = async () => {
   return await client.user.findMany()
 }
 
 /**
+ *  Function to get user for backend usage
  *  This user object should not be returned to the client.
  *  ! Only for backend usage!
+ *  ! Don't add check if user exists, breaks authentication module
  *
- * @param {Prisma.UserWhereUniqueInput} unique - The unique identifier of the user
+ * @param unique - user's ID
  */
 const get = async (unique: Prisma.UserWhereUniqueInput) => {
   return await client.user.findUnique({
@@ -91,55 +140,74 @@ const get = async (unique: Prisma.UserWhereUniqueInput) => {
 }
 
 /**
- * Full profile of the user.
+ * Function to get full profile of the user.
  * Can be returned to the client
- * @param {Prisma.UserWhereUniqueInput} unique - The unique identifier of the user
+ *
+ * @param unique - user's ID
  */
 const getUser = async (unique: Prisma.UserWhereUniqueInput) => {
-  return await client.user.findUnique({
+  const user = await client.user.findUnique({
     where: unique,
     select: userUtils.userSelectInput,
   })
+
+  if (!user) {
+    throw new RequestError(StatusCodes.NOT_FOUND, "User not found!")
+  }
+  return user
 }
 
 /**
+ * Function to get users profiles
  * Can be returned to the client
- * @param {Prisma.UserWhereInput} whereInput - The unique identifier of the user
-*/
-const getUsers = async (whereInput: Prisma.UserWhereInput) => {
+ * ! Not used anywhere
+ * ? Why input is user's ID, shouldn't it just be empty?
+ *
+ * @param input - The unique identifier of the user
+ */
+const getUsers = async (input: Prisma.UserWhereInput) => {
   return await client.user.findMany({
-    where: whereInput,
+    where: input,
     select: userUtils.userSelectInput,
   })
 }
 
 /**
- * Smaller profile return.
+ * Function to get smaller user's profile return
  * Can be returned to the client
- * @param {Prisma.UserWhereUniqueInput} unique - The unique identifier of the user
-*/
+ *
+ * @param unique - user's ID
+ */
 const getUserSimple = async (unique: Prisma.UserWhereUniqueInput) => {
-  return await client.user.findUnique({
+  const user = await client.user.findUnique({
     where: unique,
     select: userUtils.userSimpleSelectInput,
   })
+
+  if (!user) {
+    throw new RequestError(StatusCodes.NOT_FOUND, "User not found")
+  }
+  return user
 }
 
 /**
- * Smaller profile return.
+ * Function to get smaller profiles for users
  * Can be returned to the client
- * @param {Prisma.UserWhereUniqueInput} whereInput - The unique identifier of the user
-*/
-const getUsersSimple = async (whereInput: Prisma.UserWhereInput) => {
+ * ! Not used anywhere
+ * ? Why input is user's ID? Shouldn't it just be empty?
+ *
+ * @param input - user's ID
+ */
+const getUsersSimple = async (input: Prisma.UserWhereInput) => {
   return await client.user.findMany({
-    where: whereInput,
+    where: input,
     select: userUtils.userSimpleSelectInput,
   })
 }
 
 /**
- * Returns the user object with the profile icon id
-*/
+ * ! This is a placeholder, waits for profile picture implementation, needs refactoring
+ */
 const getUserLogo = async (unique: Prisma.UserWhereUniqueInput) => {
   const user = await client.user.findUnique({
     where: unique,
@@ -151,10 +219,16 @@ const getUserLogo = async (unique: Prisma.UserWhereUniqueInput) => {
   if (!user) {
     throw new RequestError(StatusCodes.NOT_FOUND, "User not found")
   }
-  
+
   return user
 }
 
+/**
+ * Function to get user's privilege
+ *
+ * @param unique - user's ID
+ * @returns user's ID and privilege
+ */
 const getPrivilege = async (unique: Prisma.UserWhereUniqueInput) => {
   const user = await client.user.findUnique({
     where: unique,
@@ -163,33 +237,18 @@ const getPrivilege = async (unique: Prisma.UserWhereUniqueInput) => {
       privilege: true,
     },
   })
-  
+
   if (!user) {
     throw new RequestError(StatusCodes.NOT_FOUND, "User not found")
   }
-  
+
   return user
-}
-
-const confirmUserEmail = async (userId: string, token: string) => {
-  await client.user.update({
-    where: { id: userId, emailConfirmationToken: token },
-    data: {
-      isEmailConfirmed: true,
-      emailConfirmationToken: null,
-    },
-  })
-}
-
-const isCommonPassword = async (password: string) => {
-  const filename = path.join(process.cwd(), "assets", "common_passwords.txt")
-  const contents = await fs.readFile(filename, "utf-8")
-  return contents.includes(password)
 }
 
 const userService = {
   create,
   update,
+  confirmUserEmail,
   remove,
   getAll,
   get,
@@ -199,8 +258,6 @@ const userService = {
   getUsersSimple,
   getUserLogo,
   getPrivilege,
-  confirmUserEmail,
-  isCommonPassword,
 }
 
 export default userService

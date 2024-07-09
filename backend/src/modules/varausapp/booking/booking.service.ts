@@ -4,6 +4,12 @@ import cron from "node-cron"
 import client from "../../../db/prisma"
 import { RequestError } from "../../../utils/errors"
 
+/**
+ * Function to create a new booking
+ *
+ * @param input - date, start time, end time, user's ID and reservable's ID
+ * @returns - created reservation object
+ */
 const create = async (input: Prisma.BookingUncheckedCreateInput) => {
   const reservable = await client.reservable.findUnique({
     where: { id: input.reservableId },
@@ -68,40 +74,20 @@ const create = async (input: Prisma.BookingUncheckedCreateInput) => {
   })
 }
 
-const remove = async (bookingId: string) => {
+const remove = async (unique: Prisma.BookingWhereUniqueInput) => {
   const reservation = await client.booking.findUnique({
-    where: { id: bookingId },
+    where: unique,
   })
 
   if (!reservation) {
     throw new RequestError(
       StatusCodes.NOT_FOUND,
-      `Booking of ID '${bookingId}' not found`
+      `Booking of ID '${unique}' not found`
     )
   }
 
   await client.booking.delete({
-    where: { id: bookingId },
-  })
-}
-
-const getById = async (id: string) => {
-  return await client.booking.findUnique({
-    where: { id },
-    include: {
-      reservable: true,
-      user: { select: { id: true, firstName: true, lastName: true } },
-    },
-  })
-}
-
-const getByUserId = async (userId: string) => {
-  return await client.booking.findMany({
-    where: { userId },
-    include: {
-      reservable: true,
-      user: { select: { id: true, firstName: true, lastName: true } },
-    },
+    where: unique,
   })
 }
 
@@ -136,6 +122,34 @@ const getAllByReservableId = async (reservableId: string) => {
   })
 }
 
+const getById = async (id: string) => {
+  const booking = await client.booking.findUnique({
+    where: { id },
+    include: {
+      reservable: true,
+      user: { select: { id: true, firstName: true, lastName: true } },
+    },
+  })
+
+  if (!booking) {
+    throw new RequestError(
+      StatusCodes.NOT_FOUND,
+      "No booking with this ID found!"
+    )
+  }
+  return booking
+}
+
+const getByUserId = async (userId: string) => {
+  return await client.booking.findMany({
+    where: { userId },
+    include: {
+      reservable: true,
+      user: { select: { id: true, firstName: true, lastName: true } },
+    },
+  })
+}
+
 const deleteOldReservations = async () => {
   const now = new Date()
   now.setHours(0, 0, 0, 0)
@@ -154,8 +168,8 @@ cron.schedule("0 3 * * 0", deleteOldReservations, {
 export const bookingService = {
   create,
   remove,
-  getById,
-  getByUserId,
   getAll,
   getAllByReservableId,
+  getById,
+  getByUserId,
 }
