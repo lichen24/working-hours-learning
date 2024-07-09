@@ -76,7 +76,7 @@ const create = async (input: Prisma.BookingUncheckedCreateInput) => {
 
 /**
  * Function to delete a booking
- * 
+ *
  * @param unique - ID of the booking
  */
 const remove = async (unique: Prisma.BookingWhereUniqueInput) => {
@@ -98,7 +98,7 @@ const remove = async (unique: Prisma.BookingWhereUniqueInput) => {
 
 /**
  * Function to get all bookings
- * 
+ *
  * @returns - An array of booking objects
  */
 const getAll = async () => {
@@ -118,13 +118,13 @@ const getAll = async () => {
 
 /**
  * Function to get all bookings by reservable's ID
- * 
- * @param unique - Reservable's ID 
+ *
+ * @param input - Reservable's ID
  * @returns - An array of booking objects
  */
-const getAllByReservableId = async (reservableId: string) => {
+const getAllByReservableId = async (input: Prisma.BookingWhereInput) => {
   return await client.booking.findMany({
-    where: { reservableId },
+    where: input,
     include: {
       reservable: true,
       user: {
@@ -140,7 +140,7 @@ const getAllByReservableId = async (reservableId: string) => {
 
 /**
  * Function to get a booking by its ID
- * 
+ *
  * @param unique - Booking's ID
  * @returns - A booking object
  */
@@ -164,7 +164,7 @@ const getById = async (id: string) => {
 
 /**
  * Function to get bookings by user's ID
- * 
+ *
  * @param input - User's ID
  * @returns - An array of booking objects
  */
