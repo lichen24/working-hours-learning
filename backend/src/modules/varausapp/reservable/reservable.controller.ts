@@ -5,12 +5,18 @@ import { RequestError } from "../../../utils/errors"
 import { reservableService } from "./reservable.service"
 import { reservableValidator } from "./reservable.validator"
 
+/**
+ * Function to create a new reservable
+ *
+ * Responds with CREATED(201)
+ */
 const createReservable = async (req: Request, res: Response) => {
   const body = req.body as z.infer<
     typeof reservableValidator.createReservableValidator
   >["body"]
-  const computer = await reservableService.create(body)
-  res.json(computer)
+  
+  await reservableService.create(body)
+  res.sendStatus(StatusCodes.CREATED)
 }
 
 const updateReservable = async (
