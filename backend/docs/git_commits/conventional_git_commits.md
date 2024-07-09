@@ -10,7 +10,7 @@ In case this document is confusing or you would like more information about `con
 
 `VSCode` has an extension named `Conventional Commits` which can make this whole process more streamlined. If you are interested in taking this extension into use, you can find our guide [here](./conventional_commits_extension.md)
 
-## Default
+## Default commit message
 
 This depicts how the commit message should look when typing in the commit message manually. By clicking on the links you will be taken to a section that will tell you more about that specific part of the message.
 
@@ -58,7 +58,7 @@ Breaking changes should be indicated by an `!` before the `:` in the subject lin
 `description` contains a concise description of the change.
 
 - This is **MANDATORY**
-- Use "change", not "changed" or changes"
+- Use "change", not "changed" or "changes"
   - Think `This commit will...` or `This commit should`
   - Do **not** write this part in the commit though
 - Don't capitalize the first letter
@@ -73,10 +73,10 @@ Breaking changes should be indicated by an `!` before the `:` in the subject lin
 
 ## Footer
 
-`footer` should contain information about **Breaking Changes**
+`footer` should contain information about **creaking changes**
 
 - This is **optional**
-- **Breaking Changes** should start with the word `BREAKING CHANGES:` followed by space or two newlines. The rest of the message is then used for explaining the changes
+- **breaking changes** should start with the word `BREAKING CHANGES:` followed by space or two newlines. The rest of the message is then used for explaining the changes
 
 ## References
 

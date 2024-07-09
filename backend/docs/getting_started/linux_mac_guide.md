@@ -4,13 +4,13 @@
 
 1. If you have not yet, install [Homebrew](https://brew.sh) package manager
 
-2. Install MariaDB Server.
+2. Install `MariaDB` Server.
 
    ```bash
    brew install mariadb
    ```
 
-3. Start MariaDB Server.
+3. Start `MariaDB` Server.
 
    ```bash
    mysql.server start
@@ -30,7 +30,7 @@
   ALTER USER 'root'@'localhost' IDENTIFIED BY 'newrootpassword';
   ```
 
-  Replacing `newrootpassword` with the password you wish to use for the MariaDB root user. Most commonly used passwords for these safe environments are `root`, `1234` or `asd`.
+  Replacing `newrootpassword` with the password you wish to use for the `MariaDB` root user. Most commonly used passwords for these safe environments are `root`, `1234` or `asd`.
 
 - Type `quit;` to exit MySql
 
@@ -60,13 +60,15 @@ cd pg2.0-backend
 
 ### Update MariaDB (if needed)
 
+---
+
 1. First you may need to update your brew installation:
 
    ```bash
    brew update
    ```
 
-2. Update MariaDB Server:
+2. Update `MariaDB` Server:
 
    ```bash
    brew upgrade mariadb

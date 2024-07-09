@@ -16,7 +16,7 @@ This page contains information about the technologies we use and guides on how t
 - [Bcrypt](https://www.npmjs.com/package/bcrypt)
 - [GitLab](https://git.dc.turkuamk.fi/)
 
-⚠️ **Note**: This project requires Node.js 20.9.0 to run
+⚠️ **Note**: This project requires `Node.js 20.9.0` to run
 
 ## Technical details
 

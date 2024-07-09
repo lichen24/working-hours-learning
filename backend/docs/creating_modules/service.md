@@ -1,6 +1,6 @@
 # **Service**
 
-In `service` the most important imports are tables and client from `prisma`, `StatusCodes` and `RequestError`. `Service` handles calls to the database. Functions here create new, update existing, delete and fetch data in the database.
+In `service` the most important imports are tables and client from `Prisma`, `StatusCodes` and `RequestError`. `Service` handles calls to the database. Functions here create new, update existing, delete and fetch data in the database.
 
 ## Service example
 

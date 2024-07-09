@@ -6,7 +6,7 @@ Anyone working on this project is **required** to get familiar with all of these
 
 ## Intro
 
-`Project Gate 2.0` was started due to current `Project Gate` version not being up to standards. One of the biggest factor in us being unable to update the current `Project Gate` is its non-existent documentation. The other being technologies that were used to create the current version are outdated and would take more work than creating a whole new project. In addition, the original version of `Project Gate` is not very user friendly. Some functions on the site don't work as they should and some do not work at all. The new version aims to improve the whole concept of `Project Gate`. Currently the project related documents and functions are in a few different places, like `itsLearning` and `Teams`. The customers (theFIRMA: teachers, CEO, VCEO and HoO) would like most of these to be a part of `Project Gate`.
+`Project Gate 2.0` was started due to current `Project Gate` version not being up to standards. One of the biggest factor in us being unable to update the current `Project Gate` is its non-existent documentation. The other being technologies that were used to create the current version are outdated. and would take more work than creating a whole new project. In addition, the original version of `Project Gate` is not very user friendly. Some functions on the site don't work as they should and some do not work at all. The new version aims to improve the whole concept of `Project Gate`. Currently the project related documents and functions are in a few different places, like `itsLearning` and `Teams`. The customers (theFIRMA: teachers, CEO, VCEO and HoO) would like most of these to be a part of `Project Gate`.
 
 For `Project Gate 2.0` weekly hours will be moved from Excel and assessments from Microsoft Forms to be an integrated part of `Project Gate`. The overall design will be improved and brought up to date. The basic functionalities of the site are going to be made to function properly and the documentation will be kept up to date.
 
@@ -20,22 +20,65 @@ The `main` branch of `GitLab` is protected and only `owners` can merge into ther
 
 **If you do not follow our commit guide, your changes will not be accepted into the main branch.** So make sure you get familiar with the concept of `conventional commits`.
 
-## Documentation table of content
+## Table of content
 
 All the documentation folder which contains all of the files below can be found [here](./docs/)
 
-- [**Getting started**](./docs/getting_started/getting_started.md)
+- [**Getting started**](./docs/getting_started/getting_started.md#getting-started)
 
-  - [Windows](./docs/getting_started/windows_guide.md)
-  - [Linux / Mac](./docs/getting_started/linux_mac_guide.md)
-  - [Seeding](./docs/getting_started/seeding.md)
+  - [Technologies](./docs/getting_started/getting_started.md#technologies-used-external-links)
+  - [Technical details](./docs/getting_started/getting_started.md#technical-details)
+  - [Setting up](./docs/getting_started/getting_started.md#setting-up-the-backend)
+  - [Npm commands](./docs/getting_started/getting_started.md#npm-commands)
+  - [Database commands](./docs/getting_started/getting_started.md#database-commands)
+  - [Seeding](./docs/getting_started/getting_started.md#seeding)
+    - [General](./docs/getting_started/seeding.md#general)
+    - [Data file](./docs/getting_started/seeding.md#data-file)
+    - [Seed file](./docs/getting_started/seeding.md#seed-file)
+    - [Loop examples](./docs/getting_started/seeding.md#for-const-example)
 
-- [**Git commit documentation**](./docs/git_commits/conventional_git_commits.md)
+- [**Git commit documentation**](./docs/git_commits/conventional_git_commits.md#conventional-git-commits)
 
-  - [Conventional commits extension](./docs/git_commits/conventional_commits_extension.md)
+  - [Conventional commits extension](./docs/git_commits/conventional_commits_extension.md#conventional-commits-extension)
+    - [Install](./docs/git_commits/conventional_commits_extension.md#install)
+    - [Getting familiar](./docs/git_commits/conventional_commits_extension.md#getting-familiar-with-the-extension)
+    - [Use of the extension](./docs/git_commits/conventional_commits_extension.md#use-of-conventional-commits-guide)
+  - [Default commit message](./docs/git_commits/conventional_git_commits.md#default-commit-message)
+  - [Commit types](./docs/git_commits/conventional_git_commits.md#commit-types)
+  - [Scopes](./docs/git_commits/conventional_git_commits.md#scopes)
+  - [Breaking changes](./docs/git_commits/conventional_git_commits.md#breaking-changes-indicator)
+  - [Description](./docs/git_commits/conventional_git_commits.md#description)
+  - [Body](./docs/git_commits/conventional_git_commits.md#body)
+  - [Footer](./docs/git_commits/conventional_git_commits.md#footer)
+  - [References](./docs/git_commits/conventional_git_commits.md#references)
+  - [Examples](./docs/git_commits/conventional_git_commits.md#examples)
 
-- [**Style guide**](./docs/getting_started/style_guide.md)
+- [**Style guide**](./docs/getting_started/style_guide.md#backend-style-guide)
 
-- [**Creating modules guide**](./docs/creating_modules/creating_modules.md)
+  - [Naming](./docs/getting_started/style_guide.md#naming-conventions)
+  - [Commenting](./docs/getting_started/style_guide.md#commenting)
+  - [Importing](./docs/getting_started/style_guide.md#import-organization-not-necessary)
+  - [Error handling](./docs/getting_started/style_guide.md#error-handling)
+  - [Route testing](./docs/getting_started/style_guide.md#route-testing-and-validation)
+  - [Version control](./docs/getting_started/style_guide.md#version-control-and-collaboration)
+  - [Best practices](./docs/getting_started/style_guide.md#best-practices)
+  - [Schema guide](./docs/getting_started/style_guide.md#schema-guide)
+
+- [**Creating modules guide**](./docs/creating_modules/creating_modules.md#creating-modules)
+
+  - [Folder structure](./docs/creating_modules/creating_modules.md#folder-structure)
+  - [Creating routes](./docs/creating_modules/creating_modules.md#creating-backend-routes)
+    - [Controller](./docs/creating_modules/controller.md)
+    - [Routes](./docs/creating_modules/routes.md)
+    - [Service](./docs/creating_modules/service.md)
+    - [Validator](./docs/creating_modules/validator.md)
+    - [Utils](./docs/creating_modules/utils.md)
+  - [Documentation files](./docs/creating_modules/creating_modules.md#documentation-file-structure)
+
+- **Miscellaneous**
+
+  - [Authentication](./docs/authentication.md)
+  - [Credentials](./docs/credentials.md)
+  - [Middleware](./docs/middleware.md)
 
 ## **Good luck!**

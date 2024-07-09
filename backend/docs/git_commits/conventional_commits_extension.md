@@ -40,6 +40,6 @@ Since `Gitmojis` are **forbidden** in this project, it would be wise to disable 
 
    ![Commit body message](./img/body.png)
 
-5. Footer should contain any information about `Breaking changes`
+5. Footer should contain any information about `breaking changes`
 
    ![Footer message](./img/footer.png)

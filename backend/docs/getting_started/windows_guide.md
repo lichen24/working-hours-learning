@@ -19,7 +19,7 @@
 
      - This is not a normally used practice, but because this is a school project it will make it easier for project members to stay up to date on other members' work.
 
-   - Open **GitBash** and run the commands below to clone the GitLab repository to your machine.
+   - Open **GitBash** and run the commands below to clone the `GitLab` repository to your machine.
 
    ```bash
    git clone https://git.dc.turkuamk.fi/cataclysm/pg2.0-backend.git # Clone this repository
@@ -28,7 +28,7 @@
 
 3. Once you have successfully cloned the repository and navigated to the backend directory you will need to run `./setup.sh` shell script.
 
-   - Make sure you have `GitBash` open and that you are in the correct directory, which is `pg2.0-backend`.
+   - Make sure you have **GitBash** open and that you are in the correct directory, which is `pg2.0-backend`.
    - Run `./setup.sh mysql username:password@localhost:3306/projectgate` command in the **GitBash**.
      - **Note**: Change `username` and `password` to match the ones used while installing the database.
 

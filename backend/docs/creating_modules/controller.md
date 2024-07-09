@@ -1,8 +1,8 @@
 # **Controller**
 
-Controller handles `HTTP` requests by using implemented service methods and sending responses back to the client. Using `express` is required. These responses and requests are in the form of `JSON`
+Controller handles `HTTP` requests by using implemented service methods and sending responses back to the client. Using `Express` is required. These responses and requests are in the form of `JSON`
 
-`Request` and `Response` should be imported from express to make requests and send responses. In addition `StatusCodes` and `RequestError` should be imported for error handling. Using these removes the need to use `try-catch` blocks. `Zod` validation should be called in this file. Finally related `service` method has to be imported for use.
+`Request` and `Response` should be imported from `Express` to make requests and send responses. In addition `StatusCodes` and `RequestError` should be imported for error handling. Using these removes the need to use `try-catch` blocks. `Zod` validation should be called in this file. Finally related `service` method has to be imported for use.
 
 Functions here call methods created in the `service` file. These functions will return the data as a `JSON` response and an `HTTP status code`. There are different kinds of returnable status codes (200-OK, 201-Created, 400-Bad Request, etc.).
 

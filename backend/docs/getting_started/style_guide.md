@@ -11,7 +11,7 @@ const courseId = z.string()
 const userId = z.string()
 ```
 
-## Commenting and documentation
+## Commenting
 
 - Single-line Comments: Use for brief explanations.
 
@@ -105,7 +105,7 @@ export const updateProjectValidator = z.object({
 
 ## Version control and collaboration
 
-- GitLab is used for version control.
+- `GitLab` is used for version control.
 
   - Make sure you have created a branch for yourself when working on the code.
 
@@ -126,8 +126,8 @@ export const updateProjectValidator = z.object({
 
 - Fix issues promptly and contact other team members if you are unable to do so yourself.
 - Be accountable for mistakes you have made.
-- Use Prettier to maintain consistent code formatting.
-- Use ESLint to enforce code quality and consistency.
+- Use `Prettier` to maintain consistent code formatting.
+- Use `ESLint` to enforce code quality and consistency.
 
 ## Schema guide
 

@@ -18,11 +18,11 @@ These files create and handle the connections, data handling and data modificati
 
 Below are links to guides for creating each file.
 
-- [controller](./controller.md)
-- [routes](./routes.md)
-- [service](./service.md)
-- [validator](./validator.md)
-- [utils](./utils.md)
+- [Controller](./controller.md)
+- [Routes](./routes.md)
+- [Service](./service.md)
+- [Validator](./validator.md)
+- [Utils](./utils.md)
 
 ## Documentation file structure
 
