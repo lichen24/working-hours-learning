@@ -74,6 +74,11 @@ const create = async (input: Prisma.BookingUncheckedCreateInput) => {
   })
 }
 
+/**
+ * Function to delete a booking
+ * 
+ * @param unique - 
+ */
 const remove = async (unique: Prisma.BookingWhereUniqueInput) => {
   const reservation = await client.booking.findUnique({
     where: unique,
