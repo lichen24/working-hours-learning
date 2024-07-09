@@ -54,28 +54,52 @@ const deleteBooking = async (req: Request, res: Response) => {
   res.sendStatus(StatusCodes.OK)
 }
 
+/**
+ * Function to get all bookings
+ *
+ * Responds with OK(200) and a json which has an array of booking objects
+ */
 const getBookings = async (req: Request, res: Response) => {
   const bookings = await bookingService.getAll()
   res.status(StatusCodes.OK).json(bookings)
 }
 
+/**
+ * Function to get bookings by reservable's ID (Devices, couches)
+ * Takes reservable's ID from URL parameters
+ *
+ * Responds with OK(200) and a json which has an array of booking objects
+ */
 const getBookingsByReservableId = async (req: Request, res: Response) => {
   const bookings = await bookingService.getAllByReservableId(
     req.params.reservableId
   )
 
-  res.json(bookings)
+  res.status(StatusCodes.OK).json(bookings)
 }
 
-const getBooking = async (req: Request, res: Response) => {
+/**
+ * Function to get booking by it's ID
+ * Takes booking's ID from URL parameters
+ *
+ * Responds with OK(200) and a json which has a booking object
+ */
+const getBookingById = async (req: Request, res: Response) => {
   const booking = await bookingService.getById(req.params.reservationId)
 
-  res.json(booking)
+  res.status(StatusCodes.OK).json(booking)
 }
 
+/**
+ * Function to get bookings by user's ID
+ * Takes user's ID from URL parameters
+ *
+ * Responds with OK(200) and a json which has an array of booking objects
+ */
 const getBookingsByUserId = async (req: Request, res: Response) => {
   const bookings = await bookingService.getByUserId(req.params.userId)
-  res.json(bookings)
+  
+  res.status(StatusCodes.OK).json(bookings)
 }
 
 export const bookingController = {
@@ -83,6 +107,6 @@ export const bookingController = {
   deleteBooking,
   getBookings,
   getBookingsByReservableId,
-  getBooking,
+  getBookingById,
   getBookingsByUserId,
 }
