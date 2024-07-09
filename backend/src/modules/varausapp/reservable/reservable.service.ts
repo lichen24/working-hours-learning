@@ -1,7 +1,19 @@
 import { Prisma, ReservableType } from "@prisma/client"
+import { StatusCodes } from "http-status-codes"
 import client from "../../../db/prisma"
+import { RequestError } from "../../../utils/errors"
 
 const create = async (input: Prisma.ReservableCreateInput) => {
+  const existingReservable = await client.reservable.findFirst({
+    where: { name: input.name },
+  })
+  
+  if (existingReservable) {
+    throw new RequestError(
+      StatusCodes.BAD_REQUEST,
+      "There is a reservable with that name already!"
+    )
+  }
   return await client.reservable.create({ data: input })
 }
 
