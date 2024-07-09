@@ -26,6 +26,13 @@ userRouter.put(
   userController.updateUser
 )
 
+// Email confirmation route
+userRouter.put(
+  "/confirm-email",
+  validator(userValidator.confirmUserEmailValidation),
+  userController.confirmUserEmail
+)
+
 // Delete user
 userRouter.delete(
   "/delete/:userId",

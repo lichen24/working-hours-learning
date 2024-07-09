@@ -49,6 +49,13 @@ const updateUserValidation = z.object({
   }),
 })
 
+const confirmUserEmailValidation = z.object({
+  query: z.object({
+    token: z.string(),
+    userId: z.string(),
+  }),
+})
+
 const getUserValidation = z.object({
   query: z.object({
     type: z.enum(["FULL", "SIMPLE"]).default("FULL"),
@@ -60,13 +67,6 @@ const getUserValidation = z.object({
 
 const getUserByIdValidator = z.object({
   params: z.object({
-    userId: z.string(),
-  }),
-})
-
-const confirmUserEmailValidation = z.object({
-  query: z.object({
-    token: z.string(),
     userId: z.string(),
   }),
 })

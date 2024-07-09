@@ -52,9 +52,24 @@ const updateUser = async (req: Request, res: Response) => {
 }
 
 /**
+ * Function to confirm user's email
+ * Takes user's ID and token as a query from URL
+ *
+ * As a response redirects the user
+ */
+const confirmUserEmail = async (req: Request, res: Response) => {
+  const query = req.body as z.infer<
+    typeof userValidator.confirmUserEmailValidation
+  >["query"]
+
+  await userService.confirmUserEmail(query.userId, query.token)
+  res.redirect(env.FRONTEND_HOST)
+}
+
+/**
  * Function to delete a user by user's ID
  * Takes user's ID from URL parameters
- * 
+ *
  * Responds with OK(200)
  */
 const deleteUser = async (req: Request, res: Response) => {
@@ -132,26 +147,11 @@ const getUserProfileImage = async (req: Request, res: Response) => {
   return res.sendFile(logoPath)
 }
 
-/**
- * Function to confirm user's email
- * Takes user's ID and token as a query from URL
- *
- * As a response redirects the user
- */
-const confirmUserEmail = async (req: Request, res: Response) => {
-  const query = req.body as z.infer<
-    typeof userValidator.confirmUserEmailValidation
-  >["query"]
-
-  await userService.confirmUserEmail(query.userId, query.token)
-  res.redirect(env.FRONTEND_HOST)
-}
-
 export const userController = {
   createUser,
   updateUser,
+  confirmUserEmail,
   deleteUser,
   getUser,
   getUserProfileImage,
-  confirmUserEmail,
 }

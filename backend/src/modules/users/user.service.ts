@@ -95,6 +95,22 @@ const update = async (
 }
 
 /**
+ * Function to confirm user's email
+ *
+ * @param userId - user's ID
+ * @param token - Email confirmation token, which was created at the same time the user was
+ */
+const confirmUserEmail = async (userId: string, token: string) => {
+  await client.user.update({
+    where: { id: userId, emailConfirmationToken: token },
+    data: {
+      isEmailConfirmed: true,
+      emailConfirmationToken: null,
+    },
+  })
+}
+
+/**
  * Function to delete a user
  *
  * @param unique - user's ID
@@ -230,25 +246,10 @@ const getPrivilege = async (unique: Prisma.UserWhereUniqueInput) => {
   return user
 }
 
-/**
- * Function to confirm user's email
- *
- * @param userId - user's ID
- * @param token - Email confirmation token, which was created at the same time the user was
- */
-const confirmUserEmail = async (userId: string, token: string) => {
-  await client.user.update({
-    where: { id: userId, emailConfirmationToken: token },
-    data: {
-      isEmailConfirmed: true,
-      emailConfirmationToken: null,
-    },
-  })
-}
-
 const userService = {
   create,
   update,
+  confirmUserEmail,
   remove,
   getAll,
   get,
@@ -258,7 +259,6 @@ const userService = {
   getUsersSimple,
   getUserLogo,
   getPrivilege,
-  confirmUserEmail,
 }
 
 export default userService
