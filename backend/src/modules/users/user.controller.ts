@@ -65,10 +65,8 @@ const getUser = async (req: Request, res: Response) => {
 
   if (query.type === "SIMPLE") {
     const user = await userService.getUserSimple({ id: userId })
-    if (!user) {
-      throw new RequestError(StatusCodes.NOT_FOUND, "User not found")
-    }
-    res.json(user)
+
+    res.status(StatusCodes.OK).json(user)
     return
   }
 

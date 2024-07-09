@@ -68,7 +68,7 @@ const create = async (
 /**
  * Function to update user's info for currently logged in user
  * If user is updating password check that it isn't too common
- * 
+ *
  * @param unique - User's ID
  * @param input - Email, first name, last name, password and bio
  */
@@ -76,7 +76,6 @@ const update = async (
   unique: Prisma.UserWhereUniqueInput,
   input: Prisma.UserUpdateInput
 ) => {
-
   // This is to update the user password correctly
   if (typeof input.password === "string") {
     if (await userUtils.isCommonPassword(input.password)) {
@@ -144,16 +143,21 @@ const getUsers = async (whereInput: Prisma.UserWhereInput) => {
 }
 
 /**
- * TODO: error handling, update comment
- * Smaller profile return.
+ * Function to get smaller user's profile return
  * Can be returned to the client
- * @param {Prisma.UserWhereUniqueInput} unique - The unique identifier of the user
+ * 
+ * @param unique - user's ID
  */
 const getUserSimple = async (unique: Prisma.UserWhereUniqueInput) => {
-  return await client.user.findUnique({
+  const user = await client.user.findUnique({
     where: unique,
     select: userUtils.userSimpleSelectInput,
   })
+
+  if (!user) {
+    throw new RequestError(StatusCodes.NOT_FOUND, "User not found")
+  }
+  return user
 }
 
 /**
