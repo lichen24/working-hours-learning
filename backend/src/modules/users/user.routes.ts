@@ -34,4 +34,8 @@ userRouter.get(
 )
 
 // Get user's profile image
-userRouter.get("/image/:userId", userController.getUserProfileImage)
+userRouter.get(
+  "/image/:userId",
+  validator(userValidator.getUserValidation),
+  userController.getUserProfileImage
+)
