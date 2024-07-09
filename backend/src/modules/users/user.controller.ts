@@ -31,7 +31,7 @@ const createUser = async (req: Request, res: Response) => {
   const studentProfileData = {
     enrollmentYear: body.enrollmentYear,
     studyTrackId: body.studyTrackId,
-    competenceTrackId: body.competenceTrackId
+    competenceTrackId: body.competenceTrackId,
   }
 
   await userService.create(userData, studentProfileData)
@@ -40,7 +40,7 @@ const createUser = async (req: Request, res: Response) => {
 
 /**
  * Function to update currently logged in user
- * 
+ *
  * Responds with OK(200)
  */
 const updateUser = async (req: Request, res: Response) => {
@@ -48,11 +48,17 @@ const updateUser = async (req: Request, res: Response) => {
     typeof userValidator.updateUserValidation
   >["body"]
 
-  await userService.update({id: req.user!.userId}, body)
+  await userService.update({ id: req.user!.userId }, body)
   res.sendStatus(StatusCodes.OK)
 }
 
-//TODO: add comments, move error handling to service
+/**
+ * Function to get user's profile
+ * Takes SIMPLE or FULL from URL query
+ * Takes user's ID from URL parameters
+ *
+ * Responds with OK(200) and a json which has user's profile object and isIntern boolean
+ */
 const getUser = async (req: Request, res: Response) => {
   const query = req.query as z.infer<
     typeof userValidator.getUserValidation
@@ -82,20 +88,20 @@ const getUser = async (req: Request, res: Response) => {
       courseOnStudent.course.isActive && courseOnStudent.course.isInternship
   )
 
-  if (!user) {
-    throw new RequestError(StatusCodes.NOT_FOUND, "User not found")
-  }
-
-  res.json(userUtils.userResponseMap(user, !!course))
+  res.status(StatusCodes.OK).json(userUtils.userResponseMap(user, !!course))
 }
 
-//TODO: Add comments, refactoring
-// ? point of getUserLogo is only to check if the user exists? Should most of this be in service?
-const getUserProfileImage = async (
-  req: Request<{ userId: string }>,
-  res: Response
-) => {
-  const userId = req.params.userId
+/**
+ * Function to get user's profile image, doesn't work right now
+ * TODO: refactoring
+ * ! Is a placeholder function until profile pictures are implemented
+ * @returns - user's profile picture
+ */
+const getUserProfileImage = async (req: Request, res: Response) => {
+  const { userId } = req.params as z.infer<
+    typeof userValidator.getUserValidation
+  >["params"]
+
   const user = await userService.getUserLogo({ id: userId })
 
   const logoPath = path.join(USER_PROFILE_IMAGES, user.id)
@@ -111,7 +117,12 @@ const getUserProfileImage = async (
   return res.sendFile(logoPath)
 }
 
-//TODO: add comments
+/**
+ * Function to confirm user's email
+ * Takes user's ID and token as a query from URL
+ * 
+ * As a response redirects the user
+ */
 const confirmUserEmail = async (req: Request, res: Response) => {
   const query = req.body as z.infer<
     typeof userValidator.confirmUserEmailValidation
