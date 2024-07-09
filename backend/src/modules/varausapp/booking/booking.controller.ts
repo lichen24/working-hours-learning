@@ -41,7 +41,7 @@ const deleteBooking = async (req: Request, res: Response) => {
     typeof bookingValidator.deleteBookingValidator
   >["params"]
 
-  const booking = await bookingService.getById(bookingId)
+  const booking = await bookingService.getById({ id: bookingId })
 
   if (
     booking.userId != req.user!.userId &&
@@ -74,7 +74,7 @@ const getBookingsByReservableId = async (req: Request, res: Response) => {
   const { reservableId } = req.params as z.infer<
     typeof bookingValidator.getBookingsByReservableIdValidator
   >["params"]
-  const bookings = await bookingService.getAllByReservableId({reservableId})
+  const bookings = await bookingService.getAllByReservableId({ reservableId })
 
   res.status(StatusCodes.OK).json(bookings)
 }
@@ -86,7 +86,10 @@ const getBookingsByReservableId = async (req: Request, res: Response) => {
  * Responds with OK(200) and a json which has a booking object
  */
 const getBookingById = async (req: Request, res: Response) => {
-  const booking = await bookingService.getById(req.params.reservationId)
+  const { bookingId } = req.params as z.infer<
+    typeof bookingValidator.getBookingByIdValidator
+  >["params"]
+  const booking = await bookingService.getById({ id: bookingId })
 
   res.status(StatusCodes.OK).json(booking)
 }
