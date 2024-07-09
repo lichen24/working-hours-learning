@@ -6,7 +6,7 @@ import { RequestError } from "../../../utils/errors"
 
 /**
  * Function to create a new booking
- * 
+ *
  * @param input - date, start time, end time, user's ID and reservable's ID
  * @returns - created reservation object
  */
@@ -123,13 +123,21 @@ const getAllByReservableId = async (reservableId: string) => {
 }
 
 const getById = async (id: string) => {
-  return await client.booking.findUnique({
+  const booking = await client.booking.findUnique({
     where: { id },
     include: {
       reservable: true,
       user: { select: { id: true, firstName: true, lastName: true } },
     },
   })
+
+  if (!booking) {
+    throw new RequestError(
+      StatusCodes.NOT_FOUND,
+      "No booking with this ID found!"
+    )
+  }
+  return booking
 }
 
 const getByUserId = async (userId: string) => {

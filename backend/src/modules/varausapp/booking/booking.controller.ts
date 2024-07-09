@@ -36,9 +36,6 @@ const deleteBooking = async (req: Request, res: Response) => {
   >["params"]
 
   const booking = await bookingService.getById(bookingId)
-  if (!booking) {
-    throw new RequestError(StatusCodes.NOT_FOUND, "Booking not found")
-  }
 
   if (
     booking.userId != req.user!.userId &&
@@ -66,10 +63,6 @@ const getBookingsByReservableId = async (req: Request, res: Response) => {
 
 const getBooking = async (req: Request, res: Response) => {
   const booking = await bookingService.getById(req.params.reservationId)
-
-  if (!booking) {
-    throw new RequestError(StatusCodes.NOT_FOUND, "Booking not found")
-  }
 
   res.json(booking)
 }
