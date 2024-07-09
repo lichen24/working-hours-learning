@@ -38,13 +38,17 @@ const createUser = async (req: Request, res: Response) => {
   res.sendStatus(StatusCodes.CREATED)
 }
 
-//TODO: add comments
+/**
+ * Function to update currently logged in user
+ * 
+ * Responds with OK(200)
+ */
 const updateUser = async (req: Request, res: Response) => {
   const body = req.body as z.infer<
     typeof userValidator.updateUserValidation
   >["body"]
 
-  await userService.update(req.user!.userId, body)
+  await userService.update({id: req.user!.userId}, body)
   res.sendStatus(StatusCodes.OK)
 }
 
