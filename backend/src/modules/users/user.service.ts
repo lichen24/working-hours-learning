@@ -21,6 +21,7 @@ export const USER_PROFILE_IMAGES = path.join(
  * Checks if password is too common
  * Hashes the password
  * Creates email confirmation token and sends the email
+ * ! Route for email confirmation not done
  *
  * @param input - Data for creating user
  * @param studentProfileData - Data for creating student profile
@@ -93,23 +94,29 @@ const update = async (
   })
 }
 
-//TODO: Comments, Prisma type + check if user exists, complete route?
+/**
+ * Function to delete a user
+ *
+ * @param unique - user's ID
+ */
 const remove = async (userId: string) => {
   await client.user.delete({
     where: { id: userId },
   })
 }
+
 // ! Probably for only backend usage, not used anywhere
 const getAll = async () => {
   return await client.user.findMany()
 }
 
 /**
- * TODO: Update comments, error handling
+ *  Function to get user for backend usage
  *  This user object should not be returned to the client.
  *  ! Only for backend usage!
+ *  ! Don't add check if user exists, breaks authentication module
  *
- * @param {Prisma.UserWhereUniqueInput} unique - The unique identifier of the user
+ * @param unique - user's ID
  */
 const get = async (unique: Prisma.UserWhereUniqueInput) => {
   return await client.user.findUnique({
@@ -118,26 +125,34 @@ const get = async (unique: Prisma.UserWhereUniqueInput) => {
 }
 
 /**
- * TODO: Error handling, update comment
- * Full profile of the user.
+ * Function to get full profile of the user.
  * Can be returned to the client
- * @param {Prisma.UserWhereUniqueInput} unique - The unique identifier of the user
+ *
+ * @param unique - user's ID
  */
 const getUser = async (unique: Prisma.UserWhereUniqueInput) => {
-  return await client.user.findUnique({
+  const user = await client.user.findUnique({
     where: unique,
     select: userUtils.userSelectInput,
   })
+
+  if (!user) {
+    throw new RequestError(StatusCodes.NOT_FOUND, "User not found!")
+  }
+  return user
 }
 
 /**
- * TODO: error handling, update comment
+ * Function to get users profiles
  * Can be returned to the client
- * @param {Prisma.UserWhereInput} whereInput - The unique identifier of the user
+ * ! Not used anywhere
+ * ? Why input is user's ID, shouldn't it just be empty?
+ *
+ * @param input - The unique identifier of the user
  */
-const getUsers = async (whereInput: Prisma.UserWhereInput) => {
+const getUsers = async (input: Prisma.UserWhereInput) => {
   return await client.user.findMany({
-    where: whereInput,
+    where: input,
     select: userUtils.userSelectInput,
   })
 }
@@ -145,7 +160,7 @@ const getUsers = async (whereInput: Prisma.UserWhereInput) => {
 /**
  * Function to get smaller user's profile return
  * Can be returned to the client
- * 
+ *
  * @param unique - user's ID
  */
 const getUserSimple = async (unique: Prisma.UserWhereUniqueInput) => {
@@ -161,14 +176,16 @@ const getUserSimple = async (unique: Prisma.UserWhereUniqueInput) => {
 }
 
 /**
- * TODO: error handling, update comment, rename whereInput to input
- * Smaller profile return.
+ * Function to get smaller profiles for users
  * Can be returned to the client
- * @param {Prisma.UserWhereUniqueInput} whereInput - The unique identifier of the user
+ * ! Not used anywhere
+ * ? Why input is user's ID? Shouldn't it just be empty?
+ *
+ * @param input - user's ID
  */
-const getUsersSimple = async (whereInput: Prisma.UserWhereInput) => {
+const getUsersSimple = async (input: Prisma.UserWhereInput) => {
   return await client.user.findMany({
-    where: whereInput,
+    where: input,
     select: userUtils.userSimpleSelectInput,
   })
 }
@@ -191,7 +208,12 @@ const getUserLogo = async (unique: Prisma.UserWhereUniqueInput) => {
   return user
 }
 
-//TODO: comments
+/**
+ * Function to get user's privilege
+ *
+ * @param unique - user's ID
+ * @returns user's ID and privilege
+ */
 const getPrivilege = async (unique: Prisma.UserWhereUniqueInput) => {
   const user = await client.user.findUnique({
     where: unique,
@@ -208,8 +230,12 @@ const getPrivilege = async (unique: Prisma.UserWhereUniqueInput) => {
   return user
 }
 
-//TODO: Comments, error handling
-// ? Prisma type
+/**
+ * Function to confirm user's email
+ *
+ * @param userId - user's ID
+ * @param token - Email confirmation token, which was created at the same time the user was
+ */
 const confirmUserEmail = async (userId: string, token: string) => {
   await client.user.update({
     where: { id: userId, emailConfirmationToken: token },
