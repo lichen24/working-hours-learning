@@ -2,16 +2,32 @@ import { Prisma } from "@prisma/client"
 import { StatusCodes } from "http-status-codes"
 import client from "../../db/prisma"
 import { RequestError } from "../../utils/errors"
+import { projectService } from "../project/project.service"
 
 /**
  * Function to create a self assessment
  * Checks if there is an existing self assessment for this user on this project and course
- * ! Might need to add checks that the student is a member in that project + that the project exists
- * ! This because projectId comes from URL and raccoons might change it
  *
  * @param input - Self assessment's data, check schema
  */
 const create = async (input: Prisma.SelfAssessmentUncheckedCreateInput) => {
+  await projectService.getProjectById({ id: input.projectId })
+
+  const projectsOnUser = await projectService.getProjectByUserId({
+    userId: input.userId,
+  })
+
+  const isUserProjectMember = projectsOnUser.find(
+    (project) => project.id === input.projectId
+  )
+
+  if (!isUserProjectMember) {
+    throw new RequestError(
+      StatusCodes.BAD_REQUEST,
+      "You are not a member on this project!"
+    )
+  }
+
   const existingSelfAssessment = await client.selfAssessment.findMany({
     where: {
       userId: input.userId,

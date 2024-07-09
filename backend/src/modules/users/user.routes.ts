@@ -7,6 +7,8 @@ import { userValidator } from "./user.validator"
 
 export const userRouter = express.Router()
 
+//TODO: Get all and delete
+
 // Student Profile routes
 userRouter.use("/student-profile", studentProfileRouter)
 
@@ -18,19 +20,19 @@ userRouter.post(
 )
 
 // Update user
-userRouter.post(
+userRouter.put(
   "/update",
   validator(userValidator.updateUserValidation),
   userController.updateUser
 )
 
-// Profile Image route
-userRouter.get("/image/:userId", userController.getUserProfileImage)
-
-// Get user by id
+// Get user by user's ID
 userRouter.get(
   "/:userId",
   authMiddleware.verifyOrThrow,
   validator(userValidator.getUserValidation),
   userController.getUser
 )
+
+// Get user's profile image
+userRouter.get("/image/:userId", userController.getUserProfileImage)

@@ -25,10 +25,19 @@ const createUser = async (req: Request, res: Response) => {
   res.sendStatus(StatusCodes.OK)
 }
 
+const updateUser = async (req: Request, res: Response) => {
+  const body = req.body as z.infer<
+    typeof userValidator.updateUserValidation
+  >["body"]
+
+  await userService.update(req.user!.userId, body)
+  res.sendStatus(StatusCodes.OK)
+}
+
 const getUser = async (req: Request, res: Response) => {
   const query = req.query as z.infer<
     typeof userValidator.getUserValidation
-  >["query"]
+    >["query"]
   const params = req.params as z.infer<
     typeof userValidator.getUserValidation
   >["params"]
@@ -47,7 +56,7 @@ const getUser = async (req: Request, res: Response) => {
   const user = await userService.getUser({
     id: userId,
   })
-
+  
   const coursesOnStudent = await courseService.getCoursesByUserId({
     studentId: userId,
   })
@@ -55,11 +64,11 @@ const getUser = async (req: Request, res: Response) => {
     (courseOnStudent) =>
       courseOnStudent.course.isActive && courseOnStudent.course.isInternship
   )
-
+  
   if (!user) {
     throw new RequestError(StatusCodes.NOT_FOUND, "User not found")
   }
-
+  
   res.json(userUtils.userResponseMap(user, !!course))
 }
 
@@ -81,15 +90,6 @@ const getUserProfileImage = async (
   }
 
   return res.sendFile(logoPath)
-}
-
-const updateUser = async (req: Request, res: Response) => {
-  const body = req.body as z.infer<
-    typeof userValidator.updateUserValidation
-  >["body"]
-
-  await userService.update(req.user!.userId, body)
-  res.sendStatus(StatusCodes.OK)
 }
 
 const confirmUserEmail = async (req: Request, res: Response) => {
