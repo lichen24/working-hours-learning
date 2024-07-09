@@ -14,7 +14,7 @@ userRouter.use("/student-profile", studentProfileRouter)
 // Create a new user aka. register
 userRouter.post(
   "/",
-  validator(userValidator.createUserValidation),
+  validator(userValidator.createUserValidator),
   userController.createUser
 )
 
@@ -22,14 +22,14 @@ userRouter.post(
 userRouter.put(
   "/update",
   authMiddleware.verifyOrThrow,
-  validator(userValidator.updateUserValidation),
+  validator(userValidator.updateUserValidator),
   userController.updateUser
 )
 
 // Email confirmation route
 userRouter.put(
   "/confirm-email",
-  validator(userValidator.confirmUserEmailValidation),
+  validator(userValidator.confirmUserEmailValidator),
   userController.confirmUserEmail
 )
 
@@ -46,7 +46,7 @@ userRouter.delete(
 userRouter.get(
   "/:userId",
   authMiddleware.verifyOrThrow,
-  validator(userValidator.getUserValidation),
+  validator(userValidator.getUserValidator),
   userController.getUser
 )
 

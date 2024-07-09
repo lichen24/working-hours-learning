@@ -27,7 +27,7 @@ const password = z
     message: "Password must contain at least one special character.",
   })
 
-const createUserValidation = z.object({
+const createUserValidator = z.object({
   body: z.object({
     firstName,
     lastName,
@@ -39,7 +39,7 @@ const createUserValidation = z.object({
   }),
 })
 
-const updateUserValidation = z.object({
+const updateUserValidator = z.object({
   body: z.object({
     firstName: firstName.optional(),
     lastName: lastName.optional(),
@@ -49,14 +49,14 @@ const updateUserValidation = z.object({
   }),
 })
 
-const confirmUserEmailValidation = z.object({
+const confirmUserEmailValidator = z.object({
   query: z.object({
     token: z.string(),
     userId: z.string(),
   }),
 })
 
-const getUserValidation = z.object({
+const getUserValidator = z.object({
   query: z.object({
     type: z.enum(["FULL", "SIMPLE"]).default("FULL"),
   }),
@@ -72,10 +72,10 @@ const getUserByIdValidator = z.object({
 })
 
 export const userValidator = {
-  createUserValidation,
-  updateUserValidation,
-  getUserValidation,
+  createUserValidator,
+  updateUserValidator,
+  confirmUserEmailValidator,
+  getUserValidator,
   getUserByIdValidator,
   enrollmentYearValidator,
-  confirmUserEmailValidation,
 }

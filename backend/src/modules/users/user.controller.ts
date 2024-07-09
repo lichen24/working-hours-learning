@@ -17,7 +17,7 @@ import { userValidator } from "./user.validator"
  */
 const createUser = async (req: Request, res: Response) => {
   const body = req.body as z.infer<
-    typeof userValidator.createUserValidation
+    typeof userValidator.createUserValidator
   >["body"]
 
   const userData = {
@@ -44,7 +44,7 @@ const createUser = async (req: Request, res: Response) => {
  */
 const updateUser = async (req: Request, res: Response) => {
   const body = req.body as z.infer<
-    typeof userValidator.updateUserValidation
+    typeof userValidator.updateUserValidator
   >["body"]
 
   await userService.update({ id: req.user!.userId }, body)
@@ -59,7 +59,7 @@ const updateUser = async (req: Request, res: Response) => {
  */
 const confirmUserEmail = async (req: Request, res: Response) => {
   const query = req.body as z.infer<
-    typeof userValidator.confirmUserEmailValidation
+    typeof userValidator.confirmUserEmailValidator
   >["query"]
 
   await userService.confirmUserEmail(query.userId, query.token)
@@ -91,10 +91,10 @@ const deleteUser = async (req: Request, res: Response) => {
  */
 const getUser = async (req: Request, res: Response) => {
   const query = req.query as z.infer<
-    typeof userValidator.getUserValidation
+    typeof userValidator.getUserValidator
   >["query"]
   const params = req.params as z.infer<
-    typeof userValidator.getUserValidation
+    typeof userValidator.getUserValidator
   >["params"]
 
   const userId = params.userId ?? req.user!.userId
@@ -129,7 +129,7 @@ const getUser = async (req: Request, res: Response) => {
  */
 const getUserProfileImage = async (req: Request, res: Response) => {
   const { userId } = req.params as z.infer<
-    typeof userValidator.getUserValidation
+    typeof userValidator.getUserValidator
   >["params"]
 
   const user = await userService.getUserLogo({ id: userId })
