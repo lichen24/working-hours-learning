@@ -32,4 +32,4 @@
    - Run `./setup.sh mysql username:password@localhost:3306/projectgate` command in the **GitBash**.
      - **Note**: Change `username` and `password` to match the ones used while installing the database.
 
-⚠️ **IMPORTANT**: When the console asks you about a `JWT` passkey, leave it empty or there might be problems.
+⚠️ **IMPORTANT**: When the console asks you about a `JWT` passkey, leave it empty or the database will not function properly.

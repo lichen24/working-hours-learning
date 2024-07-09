@@ -6,9 +6,7 @@ Anyone working on this project is **required** to get familiar with all of these
 
 ## Intro
 
-`Project Gate 2.0` was started due to current `Project Gate` version not being up to standards. One of the biggest factor in us being unable to update the current `Project Gate` is its non-existent documentation. The other being technologies that were used to create the current version are outdated and would take more work than creating a whole new project.
-
-In addition, the original version of `Project Gate` is not very user friendly. Some functions on the site do not work at all and some don't work as they should. The new version aims to improve the whole concept of `Project Gate`. Currently the project related documents and functions are in a few different places, like `itsLearning` and `Teams`. The customers (theFIRMA: teachers, CEO, VCEO and HoO) would like most of these to be a part of `Project Gate`.
+`Project Gate 2.0` was started due to current `Project Gate` version not being up to standards. One of the biggest factor in us being unable to update the current `Project Gate` is its non-existent documentation. The other being technologies that were used to create the current version are outdated and would take more work than creating a whole new project. In addition, the original version of `Project Gate` is not very user friendly. Some functions on the site don't work as they should and some do not work at all. The new version aims to improve the whole concept of `Project Gate`. Currently the project related documents and functions are in a few different places, like `itsLearning` and `Teams`. The customers (theFIRMA: teachers, CEO, VCEO and HoO) would like most of these to be a part of `Project Gate`.
 
 For `Project Gate 2.0` weekly hours will be moved from Excel and assessments from Microsoft Forms to be an integrated part of `Project Gate`. The overall design will be improved and brought up to date. The basic functionalities of the site are going to be made to function properly and the documentation will be kept up to date.
 
