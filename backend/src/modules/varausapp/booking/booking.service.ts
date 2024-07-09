@@ -168,9 +168,9 @@ const getById = async (unique: Prisma.BookingWhereUniqueInput) => {
  * @param input - User's ID
  * @returns - An array of booking objects
  */
-const getByUserId = async (userId: string) => {
+const getByUserId = async (input: Prisma.BookingWhereInput) => {
   return await client.booking.findMany({
-    where: { userId },
+    where: input,
     include: {
       reservable: true,
       user: { select: { id: true, firstName: true, lastName: true } },

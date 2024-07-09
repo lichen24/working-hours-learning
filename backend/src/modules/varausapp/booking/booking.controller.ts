@@ -101,7 +101,11 @@ const getBookingById = async (req: Request, res: Response) => {
  * Responds with OK(200) and a json which has an array of booking objects
  */
 const getBookingsByUserId = async (req: Request, res: Response) => {
-  const bookings = await bookingService.getByUserId(req.params.userId)
+  const { userId } = req.params as z.infer<
+    typeof bookingValidator.getBookingsByUserIdValidator
+  >["params"]
+  
+  const bookings = await bookingService.getByUserId({ userId })
 
   res.status(StatusCodes.OK).json(bookings)
 }
