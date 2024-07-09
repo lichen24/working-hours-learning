@@ -10,7 +10,7 @@ import { bookingValidator } from "./booking.validator"
 /**
  * Function to create a new booking
  * Takes reservable's ID from URL parameters
- * 
+ *
  * Responds with OK(200) and a json object of the reservation
  */
 const createBooking = async (req: Request, res: Response) => {
@@ -44,7 +44,7 @@ const deleteBooking = async (req: Request, res: Response) => {
     throw new RequestError(StatusCodes.UNAUTHORIZED, "Unauthorized")
   }
 
-  await bookingService.remove(bookingId)
+  await bookingService.remove({ id: bookingId })
   res.sendStatus(StatusCodes.OK)
 }
 

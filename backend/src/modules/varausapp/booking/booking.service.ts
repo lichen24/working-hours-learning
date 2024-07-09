@@ -74,20 +74,20 @@ const create = async (input: Prisma.BookingUncheckedCreateInput) => {
   })
 }
 
-const remove = async (bookingId: string) => {
+const remove = async (unique: Prisma.BookingWhereUniqueInput) => {
   const reservation = await client.booking.findUnique({
-    where: { id: bookingId },
+    where: unique,
   })
 
   if (!reservation) {
     throw new RequestError(
       StatusCodes.NOT_FOUND,
-      `Booking of ID '${bookingId}' not found`
+      `Booking of ID '${unique}' not found`
     )
   }
 
   await client.booking.delete({
-    where: { id: bookingId },
+    where: unique,
   })
 }
 
