@@ -85,26 +85,6 @@ const remove = async (bookingId: string) => {
   })
 }
 
-const getById = async (id: string) => {
-  return await client.booking.findUnique({
-    where: { id },
-    include: {
-      reservable: true,
-      user: { select: { id: true, firstName: true, lastName: true } },
-    },
-  })
-}
-
-const getByUserId = async (userId: string) => {
-  return await client.booking.findMany({
-    where: { userId },
-    include: {
-      reservable: true,
-      user: { select: { id: true, firstName: true, lastName: true } },
-    },
-  })
-}
-
 const getAll = async () => {
   return await client.booking.findMany({
     include: {
@@ -136,6 +116,26 @@ const getAllByReservableId = async (reservableId: string) => {
   })
 }
 
+const getById = async (id: string) => {
+  return await client.booking.findUnique({
+    where: { id },
+    include: {
+      reservable: true,
+      user: { select: { id: true, firstName: true, lastName: true } },
+    },
+  })
+}
+
+const getByUserId = async (userId: string) => {
+  return await client.booking.findMany({
+    where: { userId },
+    include: {
+      reservable: true,
+      user: { select: { id: true, firstName: true, lastName: true } },
+    },
+  })
+}
+
 const deleteOldReservations = async () => {
   const now = new Date()
   now.setHours(0, 0, 0, 0)
@@ -154,8 +154,8 @@ cron.schedule("0 3 * * 0", deleteOldReservations, {
 export const bookingService = {
   create,
   remove,
-  getById,
-  getByUserId,
   getAll,
   getAllByReservableId,
+  getById,
+  getByUserId,
 }

@@ -42,14 +42,9 @@ const deleteBooking = async (req: Request, res: Response) => {
   res.sendStatus(StatusCodes.OK)
 }
 
-const getBooking = async (req: Request, res: Response) => {
-  const booking = await bookingService.getById(req.params.reservationId)
-
-  if (!booking) {
-    throw new RequestError(StatusCodes.NOT_FOUND, "Booking not found")
-  }
-
-  res.json(booking)
+const getBookings = async (req: Request, res: Response) => {
+  const bookings = await bookingService.getAll()
+  res.json(bookings)
 }
 
 const getBookingsByReservableId = async (req: Request, res: Response) => {
@@ -60,9 +55,14 @@ const getBookingsByReservableId = async (req: Request, res: Response) => {
   res.json(bookings)
 }
 
-const getBookings = async (req: Request, res: Response) => {
-  const bookings = await bookingService.getAll()
-  res.json(bookings)
+const getBooking = async (req: Request, res: Response) => {
+  const booking = await bookingService.getById(req.params.reservationId)
+
+  if (!booking) {
+    throw new RequestError(StatusCodes.NOT_FOUND, "Booking not found")
+  }
+
+  res.json(booking)
 }
 
 const getBookingsByUserId = async (req: Request, res: Response) => {
@@ -73,8 +73,8 @@ const getBookingsByUserId = async (req: Request, res: Response) => {
 export const bookingController = {
   createBooking,
   deleteBooking,
-  getBooking,
-  getBookingsByReservableId,
   getBookings,
+  getBookingsByReservableId,
+  getBooking,
   getBookingsByUserId,
 }
