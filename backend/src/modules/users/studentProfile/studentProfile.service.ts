@@ -36,11 +36,19 @@ const updateStudentProfile = async (
  * @param unique - user's ID
  * @returns - A student profile object
  */
-const getStudentProfileByUserId = async (userId: string) => {
+const getStudentProfileByUserId = async (
+  unique: Prisma.StudentProfileWhereUniqueInput
+) => {
   const studentProfile = await client.studentProfile.findUnique({
-    where: { id: userId },
+    where: unique,
   })
 
+  if (!studentProfile) {
+    throw new RequestError(
+      StatusCodes.NOT_FOUND,
+      "Student profile not found for this user!"
+    )
+  }
   return studentProfile
 }
 

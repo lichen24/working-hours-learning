@@ -30,9 +30,13 @@ const updateStudentProfile = async (req: Request, res: Response) => {
  * Responds with OK(200)
  */
 const getStudentProfileByUserId = async (req: Request, res: Response) => {
-  const studentProfile = await studentProfileService.getStudentProfileByUserId(
-    req.params.userId
-  )
+  const { userId } = req.params as z.infer<
+    typeof studentProfileValidator.getStudentProfileByUserIdValidator
+  >["params"]
+
+  const studentProfile = await studentProfileService.getStudentProfileByUserId({
+    id: userId,
+  })
 
   res.status(StatusCodes.OK).json(studentProfile)
 }
