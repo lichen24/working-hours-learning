@@ -21,15 +21,15 @@ const remove = async (id: string) => {
   })
 }
 
-const getById = async (id: string) => {
-  return await client.reservable.findUnique({
-    where: { id },
-  })
-}
-
 const getAll = async (reservableType?: ReservableType) => {
   return await client.reservable.findMany({
     where: { type: reservableType },
+  })
+}
+
+const getById = async (id: string) => {
+  return await client.reservable.findUnique({
+    where: { id },
   })
 }
 
@@ -37,6 +37,6 @@ export const reservableService = {
   create,
   update,
   remove,
-  getById,
   getAll,
+  getById,
 }
