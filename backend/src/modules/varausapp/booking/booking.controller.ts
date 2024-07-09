@@ -8,17 +8,20 @@ import { bookingService } from "./booking.service"
 import { bookingValidator } from "./booking.validator"
 
 const createBooking = async (req: Request, res: Response) => {
-  const reservableId = req.params.reservableId
-  const { date, startTime, endTime } = req.body
+  const { reservableId } = req.params as z.infer<
+    typeof bookingValidator.createBookingValidator
+  >["params"]
+  const body = req.body as z.infer<
+    typeof bookingValidator.createBookingValidator
+  >["body"]
 
   const reservation = await bookingService.create({
+    ...body,
     reservableId,
     userId: req.user!.userId,
-    date,
-    startTime,
-    endTime,
   })
-  res.json(reservation)
+
+  res.status(StatusCodes.OK).json(reservation)
 }
 
 const deleteBooking = async (req: Request, res: Response) => {
