@@ -6,6 +6,7 @@ This document will contain the planned functionality implementations divided int
 
 - Register
 - Login
+- RESET PASSWORD !!!!
 - Home
 - Projects
 - View project
