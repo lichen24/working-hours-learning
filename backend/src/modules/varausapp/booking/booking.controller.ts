@@ -7,6 +7,12 @@ import { permissionMap } from "../../../utils/permission"
 import { bookingService } from "./booking.service"
 import { bookingValidator } from "./booking.validator"
 
+/**
+ * Function to create a new booking
+ * Takes reservable's ID from URL parameters
+ * 
+ * Responds with OK(200) and a json object of the reservation
+ */
 const createBooking = async (req: Request, res: Response) => {
   const { reservableId } = req.params as z.infer<
     typeof bookingValidator.createBookingValidator

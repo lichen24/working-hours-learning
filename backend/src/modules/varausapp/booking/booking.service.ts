@@ -4,6 +4,12 @@ import cron from "node-cron"
 import client from "../../../db/prisma"
 import { RequestError } from "../../../utils/errors"
 
+/**
+ * Function to create a new booking
+ * 
+ * @param input - date, start time, end time, user's ID and reservable's ID
+ * @returns - created reservation object
+ */
 const create = async (input: Prisma.BookingUncheckedCreateInput) => {
   const reservable = await client.reservable.findUnique({
     where: { id: input.reservableId },
