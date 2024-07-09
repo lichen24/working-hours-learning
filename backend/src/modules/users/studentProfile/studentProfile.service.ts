@@ -1,13 +1,7 @@
 import { StudentProfile } from "@prisma/client"
 import client from "../../../db/prisma"
 
-const getStudentProfileByUserId = async (userId: string) => {
-  return await client.studentProfile.findUnique({
-    where: { id: userId },
-  })
-}
-
-const createOrModifyStudentProfile = async (
+const updateStudentProfile = async (
   userId: string,
   profile: Omit<StudentProfile, "id">
 ) => {
@@ -18,7 +12,14 @@ const createOrModifyStudentProfile = async (
   })
 }
 
+const getStudentProfileByUserId = async (userId: string) => {
+  return await client.studentProfile.findUnique({
+    where: { id: userId },
+  })
+}
+
+
 export const studentProfileService = {
+  updateStudentProfile,
   getStudentProfileByUserId,
-  createOrModifyStudentProfile,
 }
