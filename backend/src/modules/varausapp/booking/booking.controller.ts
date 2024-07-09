@@ -29,7 +29,13 @@ const createBooking = async (req: Request, res: Response) => {
 
   res.status(StatusCodes.OK).json(reservation)
 }
-
+/**
+ * Function to delete a booking by it's ID
+ * Takes booking's ID from URL parameters
+ * Checks that the user is either the booker or an admin
+ *
+ * Responds with OK(200)
+ */
 const deleteBooking = async (req: Request, res: Response) => {
   const { bookingId } = req.params as z.infer<
     typeof bookingValidator.deleteBookingValidator
@@ -50,7 +56,7 @@ const deleteBooking = async (req: Request, res: Response) => {
 
 const getBookings = async (req: Request, res: Response) => {
   const bookings = await bookingService.getAll()
-  res.json(bookings)
+  res.status(StatusCodes.OK).json(bookings)
 }
 
 const getBookingsByReservableId = async (req: Request, res: Response) => {
