@@ -21,7 +21,6 @@ export const USER_PROFILE_IMAGES = path.join(
  * Checks if password is too common
  * Hashes the password
  * Creates email confirmation token and sends the email
- * ! Route for email confirmation not done
  *
  * @param input - Data for creating user
  * @param studentProfileData - Data for creating student profile
