@@ -7,7 +7,7 @@ import { studentProfileValidator } from "./studentProfile.validator"
 
 export const studentProfileRouter = express.Router()
 
-// Update users student profile
+// Update user's student profile
 studentProfileRouter.put(
   "/:userId",
   authMiddleware.verifyOrThrow,
@@ -16,9 +16,10 @@ studentProfileRouter.put(
   studentProfileController.updateStudentProfile
 )
 
-// Get users student profile
+// Get user's student profile by user's ID
 studentProfileRouter.get(
   "/:userId",
+  authMiddleware.verifyOrThrow,
   validator(studentProfileValidator.getStudentProfileByUserIdValidator),
   studentProfileController.getStudentProfileByUserId
 )
