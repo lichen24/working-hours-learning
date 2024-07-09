@@ -7,21 +7,7 @@ import { reservableValidator } from "./reservable.validator"
 
 export const reservableRouter = express.Router()
 
-// Get all reservables
-reservableRouter.get(
-  "/all",
-  validator(reservableValidator.getAllReservableValidator),
-  reservableController.getAllReservables
-)
-
-// Get reservable by Id
-reservableRouter.get(
-  "/:reservableId",
-  validator(reservableValidator.getReservableValidator),
-  reservableController.getReservable
-)
-
-// Admin routes //
+// Admin routes
 
 // Create new reservable
 reservableRouter.post(
@@ -48,4 +34,20 @@ reservableRouter.delete(
   authMiddleware.verifyOrThrow,
   permissionMiddleware.isAdmin,
   reservableController.deleteReservable
+)
+
+// User's routes
+
+// Get all reservables
+reservableRouter.get(
+  "/all",
+  validator(reservableValidator.getAllReservableValidator),
+  reservableController.getAllReservables
+)
+
+// Get reservable by Id
+reservableRouter.get(
+  "/:reservableId",
+  validator(reservableValidator.getReservableValidator),
+  reservableController.getReservable
 )

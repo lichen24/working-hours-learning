@@ -32,16 +32,6 @@ const deleteReservable = async (req: Request, res: Response) => {
   res.sendStatus(StatusCodes.OK)
 }
 
-const getReservable = async (req: Request, res: Response) => {
-  const reservable = await reservableService.getById(req.params.reservableId)
-
-  if (!reservable) {
-    throw new RequestError(StatusCodes.NOT_FOUND, "Reservable not found")
-  }
-
-  res.json(reservable)
-}
-
 const getAllReservables = async (req: Request, res: Response) => {
   const { type } = req.query as z.infer<
     typeof reservableValidator.getAllReservableValidator
@@ -69,10 +59,20 @@ const getAllReservables = async (req: Request, res: Response) => {
   res.json(sorted)
 }
 
+const getReservable = async (req: Request, res: Response) => {
+  const reservable = await reservableService.getById(req.params.reservableId)
+
+  if (!reservable) {
+    throw new RequestError(StatusCodes.NOT_FOUND, "Reservable not found")
+  }
+
+  res.json(reservable)
+}
+
 export const reservableController = {
   createReservable,
   updateReservable,
   deleteReservable,
-  getReservable,
   getAllReservables,
+  getReservable,
 }
