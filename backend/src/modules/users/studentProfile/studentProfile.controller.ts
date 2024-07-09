@@ -1,6 +1,8 @@
 import { Request, Response } from "express"
 import { StatusCodes } from "http-status-codes"
+import { z } from "zod"
 import { studentProfileService } from "./studentProfile.service"
+import { studentProfileValidator } from "./studentProfile.validator"
 
 /**
  * Function to update user's student profile
@@ -9,7 +11,14 @@ import { studentProfileService } from "./studentProfile.service"
  * Responds with OK(200)
  */
 const updateStudentProfile = async (req: Request, res: Response) => {
-  await studentProfileService.updateStudentProfile(req.params.userId, req.body)
+  const { userId } = req.params as z.infer<
+    typeof studentProfileValidator.updateStudentProfileValidator
+  >["params"]
+  const body = req.body as z.infer<
+    typeof studentProfileValidator.updateStudentProfileValidator
+  >["body"]
+
+  await studentProfileService.updateStudentProfile({ id: userId }, body)
 
   res.sendStatus(StatusCodes.OK)
 }
