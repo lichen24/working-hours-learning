@@ -71,9 +71,10 @@ const getBookings = async (req: Request, res: Response) => {
  * Responds with OK(200) and a json which has an array of booking objects
  */
 const getBookingsByReservableId = async (req: Request, res: Response) => {
-  const bookings = await bookingService.getAllByReservableId(
-    req.params.reservableId
-  )
+  const { reservableId } = req.params as z.infer<
+    typeof bookingValidator.getBookingsByReservableIdValidator
+  >["params"]
+  const bookings = await bookingService.getAllByReservableId({reservableId})
 
   res.status(StatusCodes.OK).json(bookings)
 }
@@ -98,7 +99,7 @@ const getBookingById = async (req: Request, res: Response) => {
  */
 const getBookingsByUserId = async (req: Request, res: Response) => {
   const bookings = await bookingService.getByUserId(req.params.userId)
-  
+
   res.status(StatusCodes.OK).json(bookings)
 }
 
