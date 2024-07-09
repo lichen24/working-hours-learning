@@ -23,12 +23,18 @@ const updateStudentProfile = async (req: Request, res: Response) => {
   res.sendStatus(StatusCodes.OK)
 }
 
+/**
+ * Function to get student profile by user's ID
+ * Takes user's ID from URL parameters
+ *
+ * Responds with OK(200)
+ */
 const getStudentProfileByUserId = async (req: Request, res: Response) => {
   const studentProfile = await studentProfileService.getStudentProfileByUserId(
     req.params.userId
   )
 
-  res.json(studentProfile)
+  res.status(StatusCodes.OK).json(studentProfile)
 }
 
 export const studentProfileController = {

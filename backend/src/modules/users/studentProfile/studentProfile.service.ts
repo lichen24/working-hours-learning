@@ -30,10 +30,18 @@ const updateStudentProfile = async (
   })
 }
 
+/**
+ * Function to get student profile by user's ID
+ *
+ * @param unique - user's ID
+ * @returns - A student profile object
+ */
 const getStudentProfileByUserId = async (userId: string) => {
-  return await client.studentProfile.findUnique({
+  const studentProfile = await client.studentProfile.findUnique({
     where: { id: userId },
   })
+
+  return studentProfile
 }
 
 export const studentProfileService = {
