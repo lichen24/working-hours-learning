@@ -99,9 +99,9 @@ const update = async (
  *
  * @param unique - user's ID
  */
-const remove = async (userId: string) => {
+const remove = async (unique: Prisma.UserWhereUniqueInput) => {
   await client.user.delete({
-    where: { id: userId },
+    where: unique,
   })
 }
 

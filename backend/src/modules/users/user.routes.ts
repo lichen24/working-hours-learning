@@ -4,6 +4,7 @@ import validator from "../../middleware/validator"
 import { studentProfileRouter } from "./studentProfile/studentProfile.router"
 import { userController } from "./user.controller"
 import { userValidator } from "./user.validator"
+import { permissionMiddleware } from "../../middleware/permission"
 
 export const userRouter = express.Router()
 
@@ -25,6 +26,15 @@ userRouter.put(
   userController.updateUser
 )
 
+// Delete user
+userRouter.delete(
+  "/delete/:userId",
+  authMiddleware.verifyOrThrow,
+  permissionMiddleware.isTeacher,
+  validator(userValidator.getUserByIdValidator),
+  userController.deleteUser
+)
+
 // Get user by user's ID
 userRouter.get(
   "/:userId",
@@ -36,6 +46,6 @@ userRouter.get(
 // Get user's profile image
 userRouter.get(
   "/image/:userId",
-  validator(userValidator.getUserValidation),
+  validator(userValidator.getUserByIdValidator),
   userController.getUserProfileImage
 )

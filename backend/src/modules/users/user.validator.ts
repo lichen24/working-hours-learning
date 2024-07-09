@@ -58,6 +58,12 @@ const getUserValidation = z.object({
   }),
 })
 
+const getUserByIdValidator = z.object({
+  params: z.object({
+    userId: z.string(),
+  }),
+})
+
 const confirmUserEmailValidation = z.object({
   query: z.object({
     token: z.string(),
@@ -69,6 +75,7 @@ export const userValidator = {
   createUserValidation,
   updateUserValidation,
   getUserValidation,
+  getUserByIdValidator,
   enrollmentYearValidator,
   confirmUserEmailValidation,
 }

@@ -5,7 +5,6 @@ import { toSvg } from "jdenticon"
 import path from "path"
 import { z } from "zod"
 import env from "../../utils/env"
-import { RequestError } from "../../utils/errors"
 import { courseService } from "../course/course.service"
 import userService, { USER_PROFILE_IMAGES } from "./user.service"
 import { userUtils } from "./user.utils"
@@ -49,6 +48,22 @@ const updateUser = async (req: Request, res: Response) => {
   >["body"]
 
   await userService.update({ id: req.user!.userId }, body)
+  res.sendStatus(StatusCodes.OK)
+}
+
+/**
+ * Function to delete a user by user's ID
+ * Takes user's ID from URL parameters
+ * 
+ * Responds with OK(200)
+ */
+const deleteUser = async (req: Request, res: Response) => {
+  const { userId } = req.params as z.infer<
+    typeof userValidator.getUserByIdValidator
+  >["params"]
+
+  await userService.remove({ id: userId })
+
   res.sendStatus(StatusCodes.OK)
 }
 
@@ -120,7 +135,7 @@ const getUserProfileImage = async (req: Request, res: Response) => {
 /**
  * Function to confirm user's email
  * Takes user's ID and token as a query from URL
- * 
+ *
  * As a response redirects the user
  */
 const confirmUserEmail = async (req: Request, res: Response) => {
@@ -135,6 +150,7 @@ const confirmUserEmail = async (req: Request, res: Response) => {
 export const userController = {
   createUser,
   updateUser,
+  deleteUser,
   getUser,
   getUserProfileImage,
   confirmUserEmail,
