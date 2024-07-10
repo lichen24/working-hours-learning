@@ -24,7 +24,7 @@ The `main` branch of `GitLab` is protected and only `owners` can merge into ther
 
 All the documentation folder which contains all of the files below can be found [here](./docs/)
 
-- [**Getting started**](./docs/getting_started/getting_started.md#getting-started)
+1. [**Getting started**](./docs/getting_started/getting_started.md#getting-started)
 
   - [Technologies](./docs/getting_started/getting_started.md#technologies-used-external-links)
   - [Technical details](./docs/getting_started/getting_started.md#technical-details)
@@ -37,7 +37,7 @@ All the documentation folder which contains all of the files below can be found 
     - [Seed file](./docs/getting_started/seeding.md#seed-file)
     - [Loop examples](./docs/getting_started/seeding.md#for-const-example)
 
-- [**Git commit documentation**](./docs/git_commits/conventional_git_commits.md#conventional-git-commits)
+2. [**Git commit documentation**](./docs/git_commits/conventional_git_commits.md#conventional-git-commits)
 
   - [Conventional commits extension](./docs/git_commits/conventional_commits_extension.md#conventional-commits-extension)
     - [Install](./docs/git_commits/conventional_commits_extension.md#install)
@@ -53,7 +53,7 @@ All the documentation folder which contains all of the files below can be found 
   - [References](./docs/git_commits/conventional_git_commits.md#references)
   - [Examples](./docs/git_commits/conventional_git_commits.md#examples)
 
-- [**Style guide**](./docs/getting_started/style_guide.md#backend-style-guide)
+3. [**Style guide**](./docs/getting_started/style_guide.md#backend-style-guide)
 
   - [Naming](./docs/getting_started/style_guide.md#naming-conventions)
   - [Commenting](./docs/getting_started/style_guide.md#commenting)
@@ -64,7 +64,7 @@ All the documentation folder which contains all of the files below can be found 
   - [Best practices](./docs/getting_started/style_guide.md#best-practices)
   - [Schema guide](./docs/getting_started/style_guide.md#schema-guide)
 
-- [**Creating modules guide**](./docs/creating_modules/creating_modules.md#creating-modules)
+4. [**Creating modules guide**](./docs/creating_modules/creating_modules.md#creating-modules)
 
   - [Folder structure](./docs/creating_modules/creating_modules.md#folder-structure)
   - [Creating routes](./docs/creating_modules/creating_modules.md#creating-backend-routes)
@@ -75,7 +75,7 @@ All the documentation folder which contains all of the files below can be found 
     - [Utils](./docs/creating_modules/utils.md)
   - [Documentation files](./docs/creating_modules/creating_modules.md#documentation-file-structure)
 
-- **Miscellaneous**
+5. **Miscellaneous**
 
   - [Authentication](./docs/authentication.md)
   - [Credentials](./docs/credentials.md)
