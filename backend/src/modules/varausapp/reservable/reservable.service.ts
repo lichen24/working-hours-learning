@@ -67,6 +67,12 @@ const remove = async (unique: Prisma.ReservableWhereUniqueInput) => {
   })
 }
 
+/**
+ * Function to get all reservables
+ * 
+ * @param reservableType 
+ * @returns - An array of reservable objects
+ */
 const getAll = async (reservableType?: ReservableType) => {
   return await client.reservable.findMany({
     where: { type: reservableType },

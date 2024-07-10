@@ -52,6 +52,12 @@ const deleteReservable = async (req: Request, res: Response) => {
   res.sendStatus(StatusCodes.OK)
 }
 
+/**
+ * Function to get all reservables
+ * Takes type(Computer, meeting space, item) as a query from URL
+ *
+ * Responds with OK(200) and a json which has an array of reservable objects
+ */
 const getAllReservables = async (req: Request, res: Response) => {
   const { type } = req.query as z.infer<
     typeof reservableValidator.getAllReservableValidator
@@ -76,7 +82,7 @@ const getAllReservables = async (req: Request, res: Response) => {
     return Number(lastA) - Number(lastB)
   })
 
-  res.json(sorted)
+  res.status(StatusCodes.OK).json(sorted)
 }
 
 const getReservable = async (req: Request, res: Response) => {
