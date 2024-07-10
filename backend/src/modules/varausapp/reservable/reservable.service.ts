@@ -47,12 +47,12 @@ const update = async (
 
 /**
  * Function to delete a reservable by its ID
- * 
+ *
  * @param unique - ID of the reservable
  */
-const remove = async (id: string) => {
+const remove = async (unique: Prisma.ReservableWhereUniqueInput) => {
   await client.reservable.delete({
-    where: { id },
+    where: unique,
   })
 }
 
