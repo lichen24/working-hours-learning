@@ -85,6 +85,12 @@ const getAllReservables = async (req: Request, res: Response) => {
   res.status(StatusCodes.OK).json(sorted)
 }
 
+/**
+ * Function to get a reservable by its ID
+ * Takes reservable's ID from URL parameters
+ * 
+ * Responds with OK(200) and a json which has a reservable object
+ */
 const getReservable = async (req: Request, res: Response) => {
   const reservable = await reservableService.getById(req.params.reservableId)
 

@@ -79,6 +79,12 @@ const getAll = async (reservableType?: ReservableType) => {
   })
 }
 
+/**
+ * Function to get reservable by its ID
+ * 
+ * @param unique - ID of the reservable 
+ * @returns - A reservable object
+ */
 const getById = async (id: string) => {
   return await client.reservable.findUnique({
     where: { id },
