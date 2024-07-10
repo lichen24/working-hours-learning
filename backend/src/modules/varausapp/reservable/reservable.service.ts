@@ -69,8 +69,8 @@ const remove = async (unique: Prisma.ReservableWhereUniqueInput) => {
 
 /**
  * Function to get all reservables
- * 
- * @param reservableType 
+ *
+ * @param reservableType
  * @returns - An array of reservable objects
  */
 const getAll = async (reservableType?: ReservableType) => {
@@ -81,14 +81,22 @@ const getAll = async (reservableType?: ReservableType) => {
 
 /**
  * Function to get reservable by its ID
- * 
- * @param unique - ID of the reservable 
+ *
+ * @param unique - ID of the reservable
  * @returns - A reservable object
  */
-const getById = async (id: string) => {
-  return await client.reservable.findUnique({
-    where: { id },
+const getById = async (unique: Prisma.ReservableWhereUniqueInput) => {
+  const existingReservable = await client.reservable.findUnique({
+    where: unique,
   })
+
+  if (!existingReservable) {
+    throw new RequestError(
+      StatusCodes.NOT_FOUND,
+      "Reservable with that ID not found!"
+    )
+  }
+  return existingReservable
 }
 
 export const reservableService = {
