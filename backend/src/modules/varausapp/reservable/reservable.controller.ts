@@ -1,7 +1,6 @@
 import { Request, Response } from "express"
 import { StatusCodes } from "http-status-codes"
 import { z } from "zod"
-import { RequestError } from "../../../utils/errors"
 import { reservableService } from "./reservable.service"
 import { reservableValidator } from "./reservable.validator"
 
@@ -88,17 +87,16 @@ const getAllReservables = async (req: Request, res: Response) => {
 /**
  * Function to get a reservable by its ID
  * Takes reservable's ID from URL parameters
- * 
+ *
  * Responds with OK(200) and a json which has a reservable object
  */
 const getReservable = async (req: Request, res: Response) => {
-  const reservable = await reservableService.getById(req.params.reservableId)
+  const { reservableId } = req.params as z.infer<
+    typeof reservableValidator.getReservableValidator
+  >["params"]
 
-  if (!reservable) {
-    throw new RequestError(StatusCodes.NOT_FOUND, "Reservable not found")
-  }
-
-  res.json(reservable)
+  const reservable = await reservableService.getById({ id: reservableId })
+  res.status(StatusCodes.OK).json(reservable)
 }
 
 export const reservableController = {
