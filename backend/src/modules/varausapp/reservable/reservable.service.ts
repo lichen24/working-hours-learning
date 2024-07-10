@@ -51,6 +51,17 @@ const update = async (
  * @param unique - ID of the reservable
  */
 const remove = async (unique: Prisma.ReservableWhereUniqueInput) => {
+  const existingReservable = await client.reservable.findUnique({
+    where: unique,
+  })
+
+  if (!existingReservable) {
+    throw new RequestError(
+      StatusCodes.NOT_FOUND,
+      "Reservable with that ID not found!"
+    )
+  }
+
   await client.reservable.delete({
     where: unique,
   })
