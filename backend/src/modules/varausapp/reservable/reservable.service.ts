@@ -38,13 +38,18 @@ const update = async (
       "Reservable with that ID not found!"
     )
   }
-  
+
   return await client.reservable.update({
     where: unique,
     data: input,
   })
 }
 
+/**
+ * Function to delete a reservable by its ID
+ * 
+ * @param unique - ID of the reservable
+ */
 const remove = async (id: string) => {
   await client.reservable.delete({
     where: { id },

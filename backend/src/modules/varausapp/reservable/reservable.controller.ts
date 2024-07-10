@@ -37,6 +37,12 @@ const updateReservable = async (req: Request, res: Response) => {
   res.status(StatusCodes.OK).json(reservable)
 }
 
+/**
+ * Function to delete a reservable by its ID
+ * Takes reservable's ID from URL parameters
+ *
+ * Responds with OK(200)
+ */
 const deleteReservable = async (req: Request, res: Response) => {
   await reservableService.remove(req.params.reservableId)
   res.sendStatus(StatusCodes.OK)
