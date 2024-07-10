@@ -44,7 +44,11 @@ const updateReservable = async (req: Request, res: Response) => {
  * Responds with OK(200)
  */
 const deleteReservable = async (req: Request, res: Response) => {
-  await reservableService.remove(req.params.reservableId)
+  const { reservableId } = req.params as z.infer<
+    typeof reservableValidator.getReservableValidator
+  >["params"]
+
+  await reservableService.remove({ id: reservableId })
   res.sendStatus(StatusCodes.OK)
 }
 
