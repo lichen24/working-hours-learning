@@ -14,23 +14,27 @@ const createReservable = async (req: Request, res: Response) => {
   const body = req.body as z.infer<
     typeof reservableValidator.createReservableValidator
   >["body"]
-  
+
   await reservableService.create(body)
   res.sendStatus(StatusCodes.CREATED)
 }
 
-const updateReservable = async (
-  req: Request<
-    z.infer<typeof reservableValidator.updateReservableValidator>["params"]
-  >,
-  res: Response
-) => {
-  const reservable = await reservableService.update(
-    { id: req.params.reservableId },
-    req.body
-  )
+/**
+ * Function to update a reservable
+ * Takes reservable's ID from URL parameters
+ *
+ * Responds with OK(200) and a json which has the updated reservable object
+ */
+const updateReservable = async (req: Request, res: Response) => {
+  const { reservableId } = req.params as z.infer<
+    typeof reservableValidator.updateReservableValidator
+  >["params"]
+  const body = req.body as z.infer<
+    typeof reservableValidator.updateReservableValidator
+  >["body"]
 
-  res.json(reservable)
+  const reservable = await reservableService.update({ id: reservableId }, body)
+  res.status(StatusCodes.OK).json(reservable)
 }
 
 const deleteReservable = async (req: Request, res: Response) => {
