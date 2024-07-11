@@ -1,6 +1,6 @@
 # Frontend style guide
 
-While working on `DigiCollector`, you are **required** to follow this style guide and follow general coding principles. Everything mentioned below has been agreed upon with the team that started the project. This guide is here to make sure the code quality in every file is up to the standards we are looking for in `DigiCollector`
+While working on `Project Gate 2.0`, you are **required** to follow this style guide and follow general coding principles. Everything mentioned below has been agreed upon with the team that started the project. This guide is here to make sure the code quality in every file is up to the standards we are looking for in `Project Gate 2.0`
 
 This guide is for a tech stack that uses
 
@@ -246,7 +246,26 @@ Because we are using ChakraUI, there should only be one index.css file in the wh
 
 For more precise styling you need to create Chakra themes that has base styles from the ChakraUI components.
 
-Do not use the `sx` variable that is available in ChakraUI components. Use named props that ChakraUI components have.
+- Utilize <a href="https://v2.chakra-ui.com/docs/components">ChakraUI components.</a> For example:
+
+```jsx
+import { Button } from "@chakra-ui/react"
+
+return (
+  <Flex h="100vh" w="full">
+    <Button>Make Mommy Proud!</Button>
+  </Flex>
+)
+
+// And not like this:
+return (
+  <div height="100vh" width="100%">
+    <button>Make Mommy Sad :(</button>
+  </div>
+)
+```
+
+- Do not use the `sx` variable that is available in ChakraUI components.
 
 ```tsx
 // DO THIS
