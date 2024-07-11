@@ -7,6 +7,15 @@ import { permissionMiddleware } from "../../middleware/permission"
 
 export const applicationRouter = express.Router()
 
+// Get project application by id
+applicationRouter.get(
+  "/:applicationId",
+  authMiddleware.verifyOrThrow,
+  permissionMiddleware.isPM,
+  validator(applicationValidator.getApplicationValidator),
+  applicationController.getApplicationById
+)
+
 // Create a new application for a project
 applicationRouter.post(
   "/",
@@ -15,11 +24,10 @@ applicationRouter.post(
   applicationController.createApplication
 )
 
-// Get project application by id
-applicationRouter.get(
-  "/:id",
+// Delete an application by its ID
+applicationRouter.delete(
+  "/:applicationId",
   authMiddleware.verifyOrThrow,
-  permissionMiddleware.isPM,
   validator(applicationValidator.getApplicationValidator),
-  applicationController.getApplication
+  applicationController.deleteApplicationById
 )

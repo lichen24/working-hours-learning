@@ -5,54 +5,6 @@ import { RequestError } from "../../utils/errors"
 import { courseService } from "../course/course.service"
 
 /**
- * Function to create a new application
- *
- * @param input - Includes applications body, priority number, project's ID, Applicant's ID (userId) and role's ID
- */
-const createApplication = async (
-  input: Prisma.ApplicationsOnProjectUncheckedCreateInput
-) => {
-  const isUserInActiveCourse = await courseService.isUserInActiveCourse({
-    studentId: input.applicantId,
-  })
-
-  if (!isUserInActiveCourse) {
-    throw new RequestError(
-      StatusCodes.BAD_REQUEST,
-      "You must be on a course to apply to projects!"
-    )
-  }
-
-  const checkExistingApplicationPriority =
-    await client.applicationsOnProject.findMany({
-      where: { priority: input.priority, applicantId: input.applicantId },
-    })
-
-  if (checkExistingApplicationPriority.length > 0) {
-    throw new RequestError(
-      StatusCodes.BAD_REQUEST,
-      "You already have a application with that priority or you have applied for that role!"
-    )
-  }
-
-  const checkExistingApplicationForRole =
-    await client.applicationsOnProject.findMany({
-      where: { applicantId: input.applicantId, roleId: input.roleId },
-    })
-
-  if (checkExistingApplicationForRole.length > 0) {
-    throw new RequestError(
-      StatusCodes.BAD_REQUEST,
-      "You have already applied for that position!"
-    )
-  }
-
-  await client.applicationsOnProject.create({
-    data: input,
-  })
-}
-
-/**
  * Function to get application by it's ID
  *
  * @param unique - Application's ID
@@ -174,9 +126,78 @@ const getOpenPositionById = async (
   return openPositionOnProject
 }
 
+/**
+ * Function to create a new application
+ *
+ * @param input - Includes applications body, priority number, project's ID, Applicant's ID (userId) and role's ID
+ */
+const createApplication = async (
+  input: Prisma.ApplicationsOnProjectUncheckedCreateInput
+) => {
+  const isUserInActiveCourse = await courseService.isUserInActiveCourse({
+    studentId: input.applicantId,
+  })
+
+  if (!isUserInActiveCourse) {
+    throw new RequestError(
+      StatusCodes.BAD_REQUEST,
+      "You must be on a course to apply to projects!"
+    )
+  }
+
+  const checkExistingApplicationPriority =
+    await client.applicationsOnProject.findMany({
+      where: { priority: input.priority, applicantId: input.applicantId },
+    })
+
+  if (checkExistingApplicationPriority.length > 0) {
+    throw new RequestError(
+      StatusCodes.BAD_REQUEST,
+      "You already have a application with that priority or you have applied for that role!"
+    )
+  }
+
+  const checkExistingApplicationForRole =
+    await client.applicationsOnProject.findMany({
+      where: { applicantId: input.applicantId, roleId: input.roleId },
+    })
+
+  if (checkExistingApplicationForRole.length > 0) {
+    throw new RequestError(
+      StatusCodes.BAD_REQUEST,
+      "You have already applied for that position!"
+    )
+  }
+
+  await client.applicationsOnProject.create({
+    data: input,
+  })
+}
+
+// Function to delete an application by its ID
+const deleteApplication = async (
+  unique: Prisma.ApplicationsOnProjectWhereUniqueInput
+) => {
+  const existingApplication = await client.applicationsOnProject.findUnique({
+    where: unique,
+  })
+
+  if (!existingApplication) {
+    throw new RequestError(
+      StatusCodes.NOT_FOUND,
+      "Application with that ID not found!"
+    )
+  }
+
+  await client.applicationsOnProject.delete({
+    where: unique,
+  })
+}
+
 export const applicationService = {
-  createApplication,
   getApplicationById,
   getProjectPositionsOpenCount,
   getOpenPositionById,
+  createApplication,
+  deleteApplication,
 }
