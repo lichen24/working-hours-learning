@@ -24,6 +24,14 @@ applicationRouter.post(
   applicationController.createApplication
 )
 
+// Update an application by its ID
+applicationRouter.put(
+  "/:applicationId",
+  authMiddleware.verifyOrThrow,
+  validator(applicationValidator.updateApplicationValidator),
+  applicationController.updateApplicationById
+)
+
 // Delete an application by its ID
 applicationRouter.delete(
   "/:applicationId",

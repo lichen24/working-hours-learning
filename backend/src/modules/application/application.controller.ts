@@ -61,6 +61,31 @@ const createApplication = async (req: Request, res: Response) => {
   res.sendStatus(StatusCodes.CREATED)
 }
 
+/*
+  Function to update application by its ID
+  Takes application's ID from URL parameters
+
+  Responds with OK(200)
+*/
+const updateApplicationById = async (req: Request, res: Response) => {
+  const { applicationId } = req.params as z.infer<
+    typeof applicationValidator.updateApplicationValidator
+  >["params"]
+  const body = req.body as z.infer<
+    typeof applicationValidator.updateApplicationValidator
+  >["body"]
+
+  await applicationService.updateApplication({ id: applicationId }, body)
+
+  res.sendStatus(StatusCodes.OK)
+}
+
+/*
+  Function to delete application by its ID
+  Takes ID from URL parameters
+
+  Responds with OK(200)
+*/
 const deleteApplicationById = async (req: Request, res: Response) => {
   const { applicationId } = req.params as z.infer<
     typeof applicationValidator.getApplicationValidator
@@ -74,5 +99,6 @@ const deleteApplicationById = async (req: Request, res: Response) => {
 export const applicationController = {
   getApplicationById,
   createApplication,
+  updateApplicationById,
   deleteApplicationById,
 }

@@ -174,6 +174,28 @@ const createApplication = async (
   })
 }
 
+// Function to update an application by its ID
+const updateApplication = async (
+  unique: Prisma.ApplicationsOnProjectWhereUniqueInput,
+  input: Prisma.ApplicationsOnProjectUpdateInput
+) => {
+  const existingApplication = await client.applicationsOnProject.findUnique({
+    where: unique,
+  })
+
+  if (!existingApplication) {
+    throw new RequestError(
+      StatusCodes.NOT_FOUND,
+      "Application with that ID not found!"
+    )
+  }
+
+  await client.applicationsOnProject.update({
+    where: unique,
+    data: input,
+  })
+}
+
 // Function to delete an application by its ID
 const deleteApplication = async (
   unique: Prisma.ApplicationsOnProjectWhereUniqueInput
@@ -199,5 +221,6 @@ export const applicationService = {
   getProjectPositionsOpenCount,
   getOpenPositionById,
   createApplication,
+  updateApplication,
   deleteApplication,
 }
