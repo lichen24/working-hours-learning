@@ -29,13 +29,19 @@ const createBooking = async (req: Request, res: Response) => {
 
   res.status(StatusCodes.OK).json(reservation)
 }
-
+/**
+ * Function to delete a booking by it's ID
+ * Takes booking's ID from URL parameters
+ * Checks that the user is either the booker or an admin
+ *
+ * Responds with OK(200)
+ */
 const deleteBooking = async (req: Request, res: Response) => {
   const { bookingId } = req.params as z.infer<
     typeof bookingValidator.deleteBookingValidator
   >["params"]
 
-  const booking = await bookingService.getById(bookingId)
+  const booking = await bookingService.getById({ id: bookingId })
 
   if (
     booking.userId != req.user!.userId &&
@@ -48,28 +54,60 @@ const deleteBooking = async (req: Request, res: Response) => {
   res.sendStatus(StatusCodes.OK)
 }
 
+/**
+ * Function to get all bookings
+ *
+ * Responds with OK(200) and a json which has an array of booking objects
+ */
 const getBookings = async (req: Request, res: Response) => {
   const bookings = await bookingService.getAll()
-  res.json(bookings)
+  res.status(StatusCodes.OK).json(bookings)
 }
 
+/**
+ * Function to get bookings by reservable's ID (Devices, couches)
+ * Takes reservable's ID from URL parameters
+ *
+ * Responds with OK(200) and a json which has an array of booking objects
+ */
 const getBookingsByReservableId = async (req: Request, res: Response) => {
-  const bookings = await bookingService.getAllByReservableId(
-    req.params.reservableId
-  )
+  const { reservableId } = req.params as z.infer<
+    typeof bookingValidator.getBookingsByReservableIdValidator
+  >["params"]
+  const bookings = await bookingService.getAllByReservableId({ reservableId })
 
-  res.json(bookings)
+  res.status(StatusCodes.OK).json(bookings)
 }
 
-const getBooking = async (req: Request, res: Response) => {
-  const booking = await bookingService.getById(req.params.reservationId)
+/**
+ * Function to get booking by it's ID
+ * Takes booking's ID from URL parameters
+ *
+ * Responds with OK(200) and a json which has a booking object
+ */
+const getBookingById = async (req: Request, res: Response) => {
+  const { bookingId } = req.params as z.infer<
+    typeof bookingValidator.getBookingByIdValidator
+  >["params"]
+  const booking = await bookingService.getById({ id: bookingId })
 
-  res.json(booking)
+  res.status(StatusCodes.OK).json(booking)
 }
 
+/**
+ * Function to get bookings by user's ID
+ * Takes user's ID from URL parameters
+ *
+ * Responds with OK(200) and a json which has an array of booking objects
+ */
 const getBookingsByUserId = async (req: Request, res: Response) => {
-  const bookings = await bookingService.getByUserId(req.params.userId)
-  res.json(bookings)
+  const { userId } = req.params as z.infer<
+    typeof bookingValidator.getBookingsByUserIdValidator
+  >["params"]
+  
+  const bookings = await bookingService.getByUserId({ userId })
+
+  res.status(StatusCodes.OK).json(bookings)
 }
 
 export const bookingController = {
@@ -77,6 +115,6 @@ export const bookingController = {
   deleteBooking,
   getBookings,
   getBookingsByReservableId,
-  getBooking,
+  getBookingById,
   getBookingsByUserId,
 }

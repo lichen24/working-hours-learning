@@ -74,6 +74,11 @@ const create = async (input: Prisma.BookingUncheckedCreateInput) => {
   })
 }
 
+/**
+ * Function to delete a booking
+ *
+ * @param unique - ID of the booking
+ */
 const remove = async (unique: Prisma.BookingWhereUniqueInput) => {
   const reservation = await client.booking.findUnique({
     where: unique,
@@ -91,6 +96,11 @@ const remove = async (unique: Prisma.BookingWhereUniqueInput) => {
   })
 }
 
+/**
+ * Function to get all bookings
+ *
+ * @returns - An array of booking objects
+ */
 const getAll = async () => {
   return await client.booking.findMany({
     include: {
@@ -106,9 +116,15 @@ const getAll = async () => {
   })
 }
 
-const getAllByReservableId = async (reservableId: string) => {
+/**
+ * Function to get all bookings by reservable's ID
+ *
+ * @param input - Reservable's ID
+ * @returns - An array of booking objects
+ */
+const getAllByReservableId = async (input: Prisma.BookingWhereInput) => {
   return await client.booking.findMany({
-    where: { reservableId },
+    where: input,
     include: {
       reservable: true,
       user: {
@@ -122,9 +138,15 @@ const getAllByReservableId = async (reservableId: string) => {
   })
 }
 
-const getById = async (id: string) => {
+/**
+ * Function to get a booking by its ID
+ *
+ * @param unique - Booking's ID
+ * @returns - A booking object
+ */
+const getById = async (unique: Prisma.BookingWhereUniqueInput) => {
   const booking = await client.booking.findUnique({
-    where: { id },
+    where: unique,
     include: {
       reservable: true,
       user: { select: { id: true, firstName: true, lastName: true } },
@@ -140,9 +162,15 @@ const getById = async (id: string) => {
   return booking
 }
 
-const getByUserId = async (userId: string) => {
+/**
+ * Function to get bookings by user's ID
+ *
+ * @param input - User's ID
+ * @returns - An array of booking objects
+ */
+const getByUserId = async (input: Prisma.BookingWhereInput) => {
   return await client.booking.findMany({
-    where: { userId },
+    where: input,
     include: {
       reservable: true,
       user: { select: { id: true, firstName: true, lastName: true } },
@@ -150,6 +178,9 @@ const getByUserId = async (userId: string) => {
   })
 }
 
+/**
+ * Function to delete old reservations
+ */
 const deleteOldReservations = async () => {
   const now = new Date()
   now.setHours(0, 0, 0, 0)

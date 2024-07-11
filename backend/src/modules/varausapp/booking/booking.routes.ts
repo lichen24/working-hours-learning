@@ -35,7 +35,7 @@ bookingRouter.get(
   "/by-booking/:bookingId",
   authMiddleware.verifyOrThrow,
   validator(bookingValidator.getBookingByIdValidator),
-  bookingController.getBooking
+  bookingController.getBookingById
 )
 
 // Get all bookings by the reserved item/space/computer
