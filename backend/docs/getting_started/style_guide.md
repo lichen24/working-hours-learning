@@ -1,6 +1,37 @@
 # Backend style guide
 
-While working on `Project Gate 2.0`, you are **required** to follow this style guide and follow general coding principles. Everything mentioned below has been agreed upon with the team that started the project. This guide is here to make sure the code quality in every file is up to the standards we are looking for in `Project Gate 2.0`
+While working on `Project Gate 2.0`, you are **required** to follow this style guide and follow general coding principles. Everything mentioned below has been agreed upon with the team that started the project. This guide is here to make sure the code quality in every file is up to the standards we are looking for in `Project Gate 2.0`.
+
+TypeScript familiarity mention Docs something
+
+## General
+
+- Fix issues promptly and contact other team members if you are unable to do so yourself.
+- Be accountable for mistakes you have made.
+- You are **required** `Prettier` to maintain consistent code formatting.
+  - Add format on save guide
+- You are **required** `ESLint` to enforce code quality and consistency.
+  - **DO NOT** disable `ESLint` in **ANY WAY**
+  - `ESLint` errors need to be fixed before you commit anything
+- Optional extension BetterComments
+
+## Named exports
+
+**Never** export default
+
+```tsx
+export default yadayda()
+```
+
+## Functions
+
+Use arrow functions
+
+```tsx
+const asd = async () => {
+  something
+}
+```
 
 ## Naming conventions
 
@@ -10,6 +41,15 @@ While working on `Project Gate 2.0`, you are **required** to follow this style g
 const courseId = z.string()
 const userId = z.string()
 ```
+
+- Always use `const`, if necessary use `let`. **Avoid** the use of `var`
+
+  - `const` is used for variables that are immutable (not modifiable)
+
+- createUserValidator for Validators. Validator after every validator.
+
+- Controller functions should contain specifics in names. BY_ID, GETALL_peerassessments
+  - Service without
 
 ## Commenting
 
@@ -21,18 +61,26 @@ const userId = z.string()
 
 - Multi-line Comments: Use for more detailed explanations or complex logic.
 
-```typescript
-/**
- * Retrieves user data by ID.
- * @param userId - The ID of the user to retrieve
- * @returns The user data
- */
-function getUserById(userId: string): User { ... }
+```tsx
+/*
+
+*/
 ```
 
-## Import organization (Not necessary)
+- JSDoc Comments: Use for more detailed explanations or complex logic.
 
-_This is not required as it does not change anything functionally. It is just for visual clarity._
+```tsx
+/**
+ *
+ */
+const asd = async () => {
+  something
+}
+```
+
+## Import organization
+
+Add guide for setting format on save and shortcut shift-alt-o
 
 - Imports: Organize imports in the following sequence:
   1. Node.js built-in modules
@@ -47,28 +95,34 @@ import { getUserById } from "./services/userService" // Internal
 
 ## Error handling
 
-- We do not use `try-catch` blocks for error handling. Instead we use status codes defined in [errors.ts](../../src/utils/errors.ts) while handling errors.
+- We do not use `try-catch` blocks for error handling. This is done in the background. Instead we use status codes defined in [errors.ts](../../src/utils/errors.ts) while handling errors.
 
-- Take the error handling into use by importing `RequestError` from `errors.ts`
+  - Take the error handling into use by importing `RequestError` from `errors.ts`
 
   ```typescript
   import { RequestError } from "../../utils/errors"
   ```
 
-- Example of use
+- Provide descriptive error messages, unless it may pose as a security risk.
 
-  ```typescript
-  if (!user) {
-    throw new RequestError(StatusCodes.BAD_REQUEST, "User not found.")
-  }
+### Example of use (find better example)
 
-  if (user.privilege === Privilege.STUDENT) {
-    throw new RequestError(
-      StatusCodes.FORBIDDEN,
-      "You do not have the privilege required to use this action."
-    )
-  }
-  ```
+```typescript
+if (!user) {
+  throw new RequestError(StatusCodes.BAD_REQUEST, "User not found.")
+}
+
+if (user.privilege === Privilege.STUDENT) {
+  throw new RequestError(
+    StatusCodes.FORBIDDEN,
+    "You do not have the privilege required to use this action." // <- This is a descriptive error message>
+  )
+}
+```
+
+## If statements
+
+- Use brackets with if statements, unless you instantly return and it fits on one line.
 
 ## Route testing and validation
 
@@ -79,15 +133,15 @@ Example .rest file:
 
 ```https
 # Get User By ID
-GET http://localhost:3001/api/v1/user/:userid
+GET http://localhost:3001/api/v1/user/:userId
 Content-Type: application/json
 Cookie: auth-token=TOKEN_HERE
 ```
 
-- Request Validation: Validate incoming requests using a schema validation library like Zod.
+- Request Validation: Validate incoming requests using Zod.
 
 ```typescript
-export const updateProjectValidator = z.object({
+const updateProjectValidator = z.object({
   body: z.object({
     name: z.string().min(2).max(40),
     description: z.string().min(0).max(150),
@@ -95,11 +149,9 @@ export const updateProjectValidator = z.object({
     managerId: z.string().optional(),
     ownerId: z.string(),
     status: z.enum(["OPEN", "ONGOING", "COMPLETED"]),
-    start: z.string(),
-    end: z.string(),
     languages: z.string().min(2).max(2).array(),
-    logo: z.any(),
   }),
+  Add Params and query
 })
 ```
 
@@ -111,7 +163,8 @@ export const updateProjectValidator = z.object({
 
 - Code reviews will be conducted when enough new functions have been accomplished.
 
-  - Code reviews are done by experienced `team leaders` and `project owners`.
+  - Ideally made every other week.
+  - Code reviews are done by experienced team members decided inside the team or an external experienced person.
 
 - Follow our `conventional commits` guide for proper commit styling.
 
@@ -122,13 +175,6 @@ export const updateProjectValidator = z.object({
     fix: correct validation logic for user input
     ```
 
-## Best practices
-
-- Fix issues promptly and contact other team members if you are unable to do so yourself.
-- Be accountable for mistakes you have made.
-- Use `Prettier` to maintain consistent code formatting.
-- Use `ESLint` to enforce code quality and consistency.
-
 ## Schema guide
 
 Below you will find instructions for how `Prisma` schemas are expected to be made.
@@ -138,18 +184,20 @@ Below you will find instructions for how `Prisma` schemas are expected to be mad
 ---
 
 ```prisma
-model User {
-    id               String        @id @default(uuid())
-    firstName        String
-    lastName         String
-    bio              String?       @db.VarChar(500)
-    email            String        @unique @db.VarChar(50)
-    password         String
+model StudentProfile {
+  id                String @id @default(uuid())
+  user              User   @relation(fields: [id], references: [id])
 
-    managedProjects  Project[]     @relation("manager")
-    ownedProjects    Project[]     @relation("owner")
+  hasGraduated      Boolean @default(false)
+  enrollmentYear    Int
 
-    @@map("users")
+  studyTrackId      String
+  studyTrack        StudyTrack @relation(fields: [studyTrackId], references: [id])
+
+  competenceTrackId String
+  competenceTrack   CompetenceTrack @relation(fields: [competenceTrackId], references: [id])
+
+  @@map("student_profiles")
 }
 ```
 
@@ -170,4 +218,4 @@ model User {
 
 - Always have the number of the migration first, e.g. 01, 02, 03. This helps keep track of the migrations.
   - The second part should be the name for the migration
-    - For example the first migration should always look like this: `datetimenumbers_01_init`. The `datetimenumbers` are generated automatically
+    - For example the first migration should always look like this: `{datetime}_01_init`. The `{datetime}` is generated automatically

@@ -100,7 +100,20 @@ interface Project {
   languages: string[] // Languages in readable format
 
   // Members
-  projectMembers: ProjectMember[]
+  projectMembers: ProjectMember[
+
+    interface ProjectMember {
+        id: string
+        firstName: string
+        lastName: string
+        email: string
+        role: Role
+
+        status: ProjectMemberStatus
+        joinedAt: string // ISO date in string format
+        leftAt: string // ISO date in string format
+        }
+  ]
 
   // Opens positions and skills
   openPositionsOnProject: OpenPositionsOnProject[]
@@ -110,18 +123,6 @@ interface Project {
   startDate: string // ISO date in string format
   endDate: string // ISO date in string format
   projectPhases: ProjectPhase[]
-}
-
-interface ProjectMember {
-  id: string
-  firstName: string
-  lastName: string
-  email: string
-  role: Role
-
-  status: ProjectMemberStatus
-  joinedAt: string // ISO date in string format
-  leftAt: string // ISO date in string format
 }
 
 interface OpenPositionOnProject {
@@ -178,7 +179,7 @@ enum ProjectStatus = {
     COMPLETED = "COMPLETED",
 }
 
-// Zed Schema
+// Zod Schema
 const schema = {
   name: z.string().min(2).max(40),
   description: z.string().min(0).max(150),

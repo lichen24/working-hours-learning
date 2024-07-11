@@ -6,6 +6,8 @@ You are **required** to write documentation for each route you complete. This wi
 
 **Always remember to register the route in index.ts file.**
 
+All route structures are organized in the same way. First is GETALL, otherGETs, POST, PUT, DELETE
+
 ## Folder structure
 
 The following image is a good example on how to set up backend folder structure. There are no extra/unnecessary folders, and folders and files are not too nested. It is unavoidable to nest folders, but there should **never** be any unnecessary nesting. The same rules as in coding apply to folders as well, if you are planning to nest one step further, think if that is the most optimal.

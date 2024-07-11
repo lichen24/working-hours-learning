@@ -7,24 +7,13 @@ The purpose of `utils.ts` file is to avoid code duplication and keep the code cl
 In the example below the `utils` file is being used for time calculations. These are used often so they were moved into a separate file named `projectWork.utils.ts`
 
 ```typescript
-/**
- * Function to calculate work duration in minutes
- *
- * @param startTime - Starting time in Date form example: 2024-06-24T20:00:00.000Z
- * @param endTime - Ending time in Date form example: 2024-06-24T22:00:00.000Z
- * @returns - Duration of work between start and end time in minutes
- */
+// Function to calculate work duration in minutes
 const workDurationCalc = async (startTime: Date, endTime: Date) => {
   // getTime() function returns milliseconds so 1000 * 60 means converting to seconds and then minutes
   return (endTime.getTime() - startTime.getTime()) / (1000 * 60)
 }
 
-/**
- * Function to calculate hours and minutes from work duration (which is only in minutes)
- *
- * @param workDuration - Duration of work in a single project work entry as minutes
- * @returns - An object which has done work in hours and minutes
- */
+// Function to calculate hours and minutes from work duration (which is only in minutes)
 const workDurationInHours = (workDuration: number) => {
   const workHours = Math.floor(workDuration / 60)
   const workMinutes = workDuration % 60
@@ -32,12 +21,7 @@ const workDurationInHours = (workDuration: number) => {
   return { workHours, workMinutes }
 }
 
-/**
- * Function to calculate work time from multiple project work entries
- *
- * @param entries - An array of work duration objects where work time is in minutes
- * @returns - An object which has total hours and total minutes
- */
+// Function to calculate work time from multiple project work entries
 const combinedWorkHoursCalc = (entries: Array<{ workDuration: number }>) => {
   let totalHours = 0
   let totalMinutes = 0

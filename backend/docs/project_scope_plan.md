@@ -4,9 +4,13 @@ This document will contain the planned functionality implementations divided int
 
 ## Project Gate 2.0 (The first version)
 
+| Register | 
+
 - Register
+  - Create account with only **edu.turkuamk.fi** and **turkuamk.fi** emails
+  - 
 - Login
-- RESET PASSWORD !!!!
+  - RESET PASSWORD !!!!
 - Home
 - Projects
 - View project

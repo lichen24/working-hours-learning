@@ -34,7 +34,7 @@ Commit message examples can be found at the bottom of this document or by follow
     - `perf`: This is a special `refactor` commit which improves performance
   - `style`: You have changed the code functions. (White-space changes, formatting, missing semi-colons, etc)
 - Other types of commits
-  - `docs`: You have added new documentation or changed old
+  - `docs`: You have added new documentation, changed old or added comments
   - `test`: You have added missing tests or corrected existing ones
   - `build`: You commit affects build components, like build tool, dependencies, project version, etc
   - `ops`: Your commit affects operational components, like infrastructure, backup, recovery, etc
