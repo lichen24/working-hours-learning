@@ -181,15 +181,15 @@ export const ComponentName = ({ children }: ComponentNameProps) => {
 **Never** export default
 
 ```tsx
-// Do not do this
-const foo = () => {}
-
-export default foo
+// Do do this
+export const bar = () => {}
 ```
 
 ```tsx
 // Do not do this
-export const bar = () => {}
+const foo = () => {}
+
+export default foo
 ```
 
 ## Commenting
