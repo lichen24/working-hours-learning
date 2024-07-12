@@ -7,7 +7,7 @@ While working on `Project Gate 2.0`, you are **required** to follow this style g
 - [General](#general)
 - [Naming conventions](#naming-conventions)
 - [Commenting](#commenting)
-- [Import organization](#import-organization)
+- [Importing](#import-organization)
 - [Named exports](#named-exports)
 - [Functions](#functions)
 - [Error handling](#error-handling)

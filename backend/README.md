@@ -55,14 +55,19 @@ All the documentation folder which contains all of the files below can be found 
 
 3. [**Style guide**](./docs/getting_started/style_guide.md#backend-style-guide)
 
-   - [Naming](./docs/getting_started/style_guide.md#naming-conventions)
+   - [General](./docs/getting_started/style_guide.md#general)
+   - [Naming conventions](./docs/getting_started/style_guide.md#naming-conventions)
    - [Commenting](./docs/getting_started/style_guide.md#commenting)
    - [Importing](./docs/getting_started/style_guide.md#import-organization-not-necessary)
+   - [Named exports](./docs/getting_started/style_guide.md#named-exports)
+   - [Functions](./docs/getting_started/style_guide.md#functions)
    - [Error handling](./docs/getting_started/style_guide.md#error-handling)
+     - [Example](./docs/getting_started/style_guide.md#example-of-use)
    - [Route testing](./docs/getting_started/style_guide.md#route-testing-and-validation)
    - [Version control](./docs/getting_started/style_guide.md#version-control-and-collaboration)
-   - [Best practices](./docs/getting_started/style_guide.md#best-practices)
    - [Schema guide](./docs/getting_started/style_guide.md#schema-guide)
+     - [Prisma schema](./docs/getting_started/style_guide.md#prisma-schema)
+     - [Prisma migrations](./docs/getting_started/style_guide.md#prisma-migrations)
 
 4. [**Creating modules guide**](./docs/creating_modules/creating_modules.md#creating-modules)
 
