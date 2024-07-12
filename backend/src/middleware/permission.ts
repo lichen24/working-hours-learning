@@ -13,7 +13,7 @@ const hasPrivilege = (privilege: Privilege) => {
     const user = req.user
 
     if (!permissionMap[privilege].includes(user!.privilege)) {
-      throw new RequestError(StatusCodes.UNAUTHORIZED, "Invalid token")
+      throw new RequestError(StatusCodes.FORBIDDEN, "Invalid token")
     }
 
     next()
@@ -24,7 +24,7 @@ const isSome = (req: Request, res: Response, next: NextFunction) => {
   const user = req.user
 
   if (!permissionMap[Privilege.SOME].includes(user!.privilege)) {
-    throw new RequestError(StatusCodes.UNAUTHORIZED, "Invalid token")
+    throw new RequestError(StatusCodes.FORBIDDEN, "Invalid token")
   }
 
   next()
@@ -34,7 +34,7 @@ const isQA = (req: Request, res: Response, next: NextFunction) => {
   const user = req.user
 
   if (!permissionMap[Privilege.QA].includes(user!.privilege)) {
-    throw new RequestError(StatusCodes.UNAUTHORIZED, "Invalid token")
+    throw new RequestError(StatusCodes.FORBIDDEN, "Invalid token")
   }
 
   next()
@@ -44,7 +44,7 @@ const isPM = (req: Request, res: Response, next: NextFunction) => {
   const user = req.user
 
   if (!permissionMap[Privilege.PM].includes(user!.privilege)) {
-    throw new RequestError(StatusCodes.UNAUTHORIZED, "Invalid token")
+    throw new RequestError(StatusCodes.FORBIDDEN, "Invalid token")
   }
 
   next()
@@ -54,7 +54,7 @@ const isAdmin = (req: Request, res: Response, next: NextFunction) => {
   const user = req.user
 
   if (!permissionMap[Privilege.ADMIN].includes(user!.privilege)) {
-    throw new RequestError(StatusCodes.UNAUTHORIZED, "Invalid token")
+    throw new RequestError(StatusCodes.FORBIDDEN, "Invalid token")
   }
 
   next()
@@ -64,7 +64,7 @@ const isTeacher = (req: Request, res: Response, next: NextFunction) => {
   const user = req.user
 
   if (!permissionMap[Privilege.TEACHER].includes(user!.privilege)) {
-    throw new RequestError(StatusCodes.UNAUTHORIZED, "Invalid token")
+    throw new RequestError(StatusCodes.FORBIDDEN, "Invalid token")
   }
 
   next()
