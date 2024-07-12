@@ -68,12 +68,15 @@ All the documentation folder which contains all of the files below can be found 
 
    - [Folder structure](./docs/creating_modules/creating_modules.md#folder-structure)
    - [Creating routes](./docs/creating_modules/creating_modules.md#creating-backend-routes)
-     - [Controller](./docs/creating_modules/controller.md)
-     - [Routes](./docs/creating_modules/routes.md)
-     - [Service](./docs/creating_modules/service.md)
-     - [Validator](./docs/creating_modules/validator.md)
-     - [Utils](./docs/creating_modules/utils.md)
-   - [Documentation files](./docs/creating_modules/creating_modules.md#documentation-file-structure)
+     - [Controller](./docs/creating_modules/routes_info/controller.md)
+     - [Routes](./docs/creating_modules/routes_info/routes.md)
+     - [Service](./docs/creating_modules/routes_info/service.md)
+     - [Validator](./docs/creating_modules/routes_info/validator.md)
+     - [Utils](./docs/creating_modules/routes_info/utils.md)
+   - [File structure](./docs/creating_modules/creating_modules.md#route-structure-in-files)
+     - [Example](./docs/creating_modules/creating_modules.md#example)
+   - [Documentation files](./docs/creating_modules/module_documentation_guide.md#documentation-file-structure)
+     - [Template](./docs/creating_modules/module_doc_template.md)
 
 5. **Miscellaneous**
 

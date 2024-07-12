@@ -6,7 +6,9 @@ You are **required** to write documentation for each route you complete. This wi
 
 **Always remember to register the route in index.ts file.**
 
-All route structures are organized in the same way. First is GETALL, otherGETs, POST, PUT, DELETE
+Documentation guide can be found [here](./module_documentation_guide.md).
+
+We have created a [module template](./module_doc_template.md) for easier module documentation.
 
 ## Folder structure
 
@@ -20,60 +22,109 @@ These files create and handle the connections, data handling and data modificati
 
 Below are links to guides for creating each file.
 
-- [Controller](./controller.md)
-- [Routes](./routes.md)
-- [Service](./service.md)
-- [Validator](./validator.md)
-- [Utils](./utils.md)
+- [Controller](./routes_info/controller.md)
+- [Routes](./routes_info/routes.md)
+- [Service](./routes_info/service.md)
+- [Validator](./routes_info/validator.md)
+- [Utils](./routes_info/utils.md)
 
-## Documentation file structure
+## Route structure in files
 
-Below you will find guidelines for creating documentation for our API. Everyone is expected to follow this, so the documentation stays unified and easy to understand for anyone looking at it.
+All the files are organized in the same way. The first function in `controller` and `service` has to be `getAll`, if it is used. Following that are all other `GET` functions, like `getById` and `get{X}ById`. After all the `GET` functions come `POST` functions. The last two are `PUT` and `DELETE`, in this order.
 
-### Name of module
+### Example
 
-`/api/v1/module_name`
+```tsx
+// Function to get all courses
+const getAll = async () => {
+  const courses = await client.course.findMany()
+  if (!courses.length) {
+    throw new RequestError(StatusCodes.NOT_FOUND, "No courses found!")
+  }
+  return courses
+}
 
-Example: `/api/v1/user`
+// Function to get course's by ID
+const getById = async (unique: Prisma.CourseWhereUniqueInput) => {
+  const course = await client.course.findUnique({ where: unique })
 
-### Name of endpoint
+  if (!course) {
+    throw new RequestError(StatusCodes.NOT_FOUND, "course not found")
+  }
+  return course
+}
 
-**Endpoint:** `TYPE /route`  
-Write the endpoint route.  
- Example: `GET /:userId`
+// Function to get courses that a user is on by user's ID
+const getCoursesByUserId = async (input: Prisma.CoursesOnStudentWhereInput) => {
+  const courses = await client.coursesOnStudent.findMany({
+    where: input,
+    include: { course: true, student: true },
+  })
 
-**Path parameters:**
+  if (!courses.length) {
+    throw new RequestError(
+      StatusCodes.NOT_FOUND,
+      "No courses found for this student!"
+    )
+  }
+  return courses
+}
 
-- `parameter`: Explain parameter
+// Function to create a new course
+const create = async (input: Prisma.CourseCreateInput) => {
+  const existingCourse = await client.course.findUnique({
+    where: { name: input.name, isActive: input.isActive },
+  })
 
-**Query parameters:**
+  if (existingCourse) {
+    throw new RequestError(
+      StatusCodes.BAD_REQUEST,
+      "Course with that name already exists!"
+    )
+  }
 
-List query parameters if there are any.
+  await client.course.create({
+    data: input,
+  })
+}
 
-**Response:**
+// Function to update a course by it's ID
+const update = async (
+  unique: Prisma.CourseWhereUniqueInput,
+  input: Prisma.CourseUpdateInput
+) => {
+  const course = await client.course.findUnique({
+    where: unique,
+  })
 
-List possible responses.  
-Examples:
+  if (!course) {
+    throw new RequestError(
+      StatusCodes.NOT_FOUND,
+      "Course with that ID not found!"
+    )
+  }
 
-- 200 OK
-- 500 Internal Server Error
+  await client.course.update({
+    where: unique,
+    data: input,
+  })
+}
 
-**JSON response examples:**
+// Function to delete course by it's ID as a teacher
+const deleteCourse = async (unique: Prisma.CourseWhereUniqueInput) => {
+  const course = await client.course.findUnique({
+    where: unique,
+  })
 
-Type example is enough, but a proper JSON response with fake data would be better.
+  if (!course) {
+    throw new RequestError(
+      StatusCodes.NOT_FOUND,
+      "No course found with that ID"
+    )
+  }
 
-```typescript
-{
-    id: string,
-    firstName: string,
-    lastName: string,
-    email: string,
-    bio: string,
-    privilege: Privilege,
-    lastLogin: Date,
+  await client.course.delete({
+    where: unique,
+  })
 }
 ```
-
-### Submodules
-
-Submodules should be mentioned here if there are any. There should also be a link to the documentation.

@@ -3,11 +3,96 @@ import { Prisma } from "@prisma/client"
 import client from "../../db/prisma"
 import { RequestError } from "../../utils/errors"
 
-/**
- * Function to create a new course
- *
- * @param input - name, isActive, isInternship and required hours
- */
+// Function to get all courses
+const getAll = async () => {
+  const courses = await client.course.findMany()
+  if (!courses.length) {
+    throw new RequestError(StatusCodes.NOT_FOUND, "No courses found!")
+  }
+  return courses
+}
+
+// Function to get course's by ID
+const getById = async (unique: Prisma.CourseWhereUniqueInput) => {
+  const course = await client.course.findUnique({ where: unique })
+
+  if (!course) {
+    throw new RequestError(StatusCodes.NOT_FOUND, "course not found")
+  }
+  return course
+}
+
+// Function to get courses that a user is on by user's ID
+const getCoursesByUserId = async (input: Prisma.CoursesOnStudentWhereInput) => {
+  const courses = await client.coursesOnStudent.findMany({
+    where: input,
+    include: { course: true, student: true },
+  })
+
+  if (!courses.length) {
+    throw new RequestError(
+      StatusCodes.NOT_FOUND,
+      "No courses found for this student!"
+    )
+  }
+  return courses
+}
+
+// Function to return required hours for a course
+const getRequiredHours = async (unique: Prisma.CourseWhereUniqueInput) => {
+  const courseInfo = await client.course.findUnique({
+    where: unique,
+    select: {
+      name: true,
+      requiredHours: true,
+    },
+  })
+
+  if (!courseInfo) {
+    throw new RequestError(
+      StatusCodes.NOT_FOUND,
+      "No course with this ID found!"
+    )
+  }
+  return courseInfo
+}
+
+// Function to check if a user is enrolled in an active course
+// Returns true/false if the user is on an active course
+const isUserInActiveCourse = async (
+  unique: Prisma.CoursesOnStudentWhereInput
+): Promise<boolean> => {
+  const result = await client.coursesOnStudent.findFirst({
+    where: { studentId: unique.studentId, course: { isActive: true } },
+  })
+  return !!result
+}
+
+// Function to find the highest priority course for the assessor
+// Filters to be only active courses
+// Then finds the lowest priorityIndex number, internship has the lowest
+const highestPriorityCourse = async (
+  input: Prisma.CoursesOnStudentWhereInput
+) => {
+  const courses = await getCoursesByUserId(input)
+
+  const highestPriorityCourse = courses
+    .filter((item) => item.course.isActive)
+    .reduce((max, item) => {
+      if (item.course.priorityIndex < max.course.priorityIndex) {
+        return item
+      } else {
+        return max
+      }
+    })
+
+  return {
+    courseId: highestPriorityCourse.course.id,
+    isInternship: highestPriorityCourse.course.isInternship,
+  }
+}
+
+// Function to create a new course
 const create = async (input: Prisma.CourseCreateInput) => {
   const existingCourse = await client.course.findUnique({
     where: { name: input.name, isActive: input.isActive },
@@ -25,12 +110,7 @@ const create = async (input: Prisma.CourseCreateInput) => {
   })
 }
 
-/**
- * Function to update a course by it's ID
- *
- * @param unique - course's ID
- * @param input - name, isActive, requiredHours, isInternship
- */
+// Function to update a course by it's ID
 const update = async (
   unique: Prisma.CourseWhereUniqueInput,
   input: Prisma.CourseUpdateInput
@@ -52,11 +132,7 @@ const update = async (
   })
 }
 
-/**
- * Function to delete course by it's ID as a teacher
- *
- * @param unique - Course's ID
- */
+// Function to delete course by it's ID as a teacher
 const deleteCourse = async (unique: Prisma.CourseWhereUniqueInput) => {
   const course = await client.course.findUnique({
     where: unique,
@@ -72,122 +148,6 @@ const deleteCourse = async (unique: Prisma.CourseWhereUniqueInput) => {
   await client.course.delete({
     where: unique,
   })
-}
-
-/**
- * Function to get all courses
- *
- * @returns - an array of course objects
- */
-const getAll = async () => {
-  const courses = await client.course.findMany()
-  if (!courses.length) {
-    throw new RequestError(StatusCodes.NOT_FOUND, "No courses found!")
-  }
-  return courses
-}
-
-/**
- * Function to get course's by ID
- *
- * @param unique - course's ID
- * @returns - a course object
- */
-const getById = async (unique: Prisma.CourseWhereUniqueInput) => {
-  const course = await client.course.findUnique({ where: unique })
-
-  if (!course) {
-    throw new RequestError(StatusCodes.NOT_FOUND, "course not found")
-  }
-  return course
-}
-
-/**
- * Function to get courses that a user is on by user's ID
- *
- * @param input - user's ID
- * @returns - An array of course objects
- */
-const getCoursesByUserId = async (input: Prisma.CoursesOnStudentWhereInput) => {
-  const courses = await client.coursesOnStudent.findMany({
-    where: input,
-    include: { course: true, student: true },
-  })
-
-  if (!courses.length) {
-    throw new RequestError(
-      StatusCodes.NOT_FOUND,
-      "No courses found for this student!"
-    )
-  }
-  return courses
-}
-
-/**
- * Function to check if a user is enrolled in an active course
- *
- * Returns true/false if the user is on an active course
- */
-const isUserInActiveCourse = async (
-  unique: Prisma.CoursesOnStudentWhereInput
-): Promise<boolean> => {
-  const result = await client.coursesOnStudent.findFirst({
-    where: { studentId: unique.studentId, course: { isActive: true } },
-  })
-  return !!result
-}
-
-/**
- * Function to return required hours for a course
- *
- * @param unique - ID of the course
- * @returns - course object with name and required hours data
- */
-const getRequiredHours = async (unique: Prisma.CourseWhereUniqueInput) => {
-  const courseInfo = await client.course.findUnique({
-    where: unique,
-    select: {
-      name: true,
-      requiredHours: true,
-    },
-  })
-
-  if (!courseInfo) {
-    throw new RequestError(
-      StatusCodes.NOT_FOUND,
-      "No course with this ID found!"
-    )
-  }
-  return courseInfo
-}
-
-/**
- * Function to find the highest priority course for the assesser
- * Filters to be only active courses
- * Then finds the lowest priorityIndex number, internship has the lowest
- *
- * @param input - user's ID
- * @returns - course ID of the highest priority course of the user and boolean isInternship
- */
-const highestPriorityCourse = async (
-  input: Prisma.CoursesOnStudentWhereInput
-) => {
-  const courses = await getCoursesByUserId(input)
-
-  const highestPriorityCourse = courses
-    .filter((item) => item.course.isActive)
-    .reduce((max, item) => {
-      if (item.course.priorityIndex < max.course.priorityIndex) {
-        return item
-      } else {
-        return max
-      }
-    })
-
-  return {
-    courseId: highestPriorityCourse.course.id,
-    isInternship: highestPriorityCourse.course.isInternship,
-  }
 }
 
 export const courseService = {
