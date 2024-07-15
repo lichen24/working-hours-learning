@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Box, Text, Button, Heading, Link } from "@chakra-ui/react";
 import homePage from '../../../assets/homePage.png';
 import media from '../../../assets/media.png';
@@ -34,13 +34,21 @@ export default function ImageCarousel() {
         setCurrentSlide(index);
     };
 
+    useEffect(() => {
+        const timer = setInterval(() => {
+            setCurrentSlide((currentSlide + 1) % slides.length);
+        }, 5500);
+
+        return () => clearInterval(timer)
+    }, [currentSlide])
+
     return (
         <Box
             position="relative"
             display="flex"
             flexDirection="column"
             justifyContent="center"
-            height="35rem"
+            height="100vh"
             width='100%'
             bgColor='black'
             minWidth='320px'
