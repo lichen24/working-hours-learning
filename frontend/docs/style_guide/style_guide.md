@@ -134,6 +134,21 @@ Use arrow functions
 const foo = () => {}
 ```
 
+### Parameters
+
+- Use regular parameter syntax.
+
+- **Notice:** Props and function parameters are in logic the same things but have two different meanings
+  - Props are React Component function parameters
+
+```tsx
+const foo = (name: string, active: boolean): boolean => {
+    ...
+}
+
+foo("Tauno", true)
+```
+
 ### React Components
 
 - React components: Use PascalCase and use arrow functions to create the component
