@@ -41,29 +41,20 @@ export enum ReservableType {
 }
 ```
 
-**Example Response:**
+**Zod schema:**
 
-```json
-[
-  {
-    "id": "052cb4e7-eb1a-48cc-9063-36fec8e5d691",
-    "name": "Computer 17",
-    "location": "Computer 17",
-    "type": "Computer",
-    "isEnabled": true,
-    "createdAt": "2024-05-24T09:23:57.494Z",
-    "updatedAt": "2024-05-24T09:23:57.494Z"
-  },
-  {
-    "id": "0754efcf-9de8-4d33-93f5-868febe79a4c",
-    "name": "Computer 1",
-    "location": "Computer 1",
-    "type": "Computer",
-    "isEnabled": true,
-    "createdAt": "2024-05-24T09:23:57.494Z",
-    "updatedAt": "2024-05-24T09:23:57.494Z"
-  }
-]
+```typescript
+const getAllReservableValidator = z.object({
+  query: z.object({
+    type: z
+      .enum([
+        ReservableType.Computer,
+        ReservableType.MeetingSpace,
+        ReservableType.Item,
+      ])
+      .optional(),
+  }),
+})
 ```
 
 ## Get Reservable by ID
@@ -100,6 +91,16 @@ enum ReservableType {
 }
 ```
 
+**Zod schema:**
+
+```typescript
+const getReservableValidator = z.object({
+  params: z.object({
+    reservableId: z.string().uuid(),
+  }),
+})
+```
+
 ## Add New Reservable
 
 **Endpoint:** `POST /`
@@ -107,22 +108,38 @@ enum ReservableType {
 **Body:**
 
 ```typescript
-const body = z.object({
-  name: z.string().min(1).max(20),
-  location: z.string().min(1).max(30),
-  type: z.enum([
-    ReservableType.Computer,
-    ReservableType.MeetingSpace,
-    ReservableType.Item,
-  ]),
-  isEnabled: z.boolean().optional(),
-})
+interface Reservable {
+  id: string
+  name: string
+  location: string
+  type: ReservableType
+  isEnabled: boolean
+  createdAt: Date
+  updatedAt: Date
+}
 
 enum ReservableType {
   Computer = "Computer",
   Item = "Item",
   MeetingSpace = "MeetingSpace",
 }
+```
+
+**Zod schema:**
+
+```typescript
+const createReservableValidator = z.object({
+  body: z.object({
+    name: z.string().min(1).max(20),
+    location: z.string().min(1).max(30),
+    type: z.enum([
+      ReservableType.Computer,
+      ReservableType.MeetingSpace,
+      ReservableType.Item,
+    ]),
+    isEnabled: z.boolean().optional(),
+  }),
+})
 ```
 
 **Response:**
@@ -157,26 +174,33 @@ enum ReservableType {
   Item = "Item",
   MeetingSpace = "MeetingSpace",
 }
-
-// Zod schema
-const updateSchema = z.object({
-  name: z.string().min(1).max(20).optional(),
-  location: z.string().min(1).max(30).optional(),
-  type: z
-    .enum([
-      ReservableType.Computer,
-      ReservableType.MeetingSpace,
-      ReservableType.Item,
-    ])
-    .optional(),
-  isEnabled: z.boolean().optional(),
-})
 ```
 
 **Response:**
 
 - 500 Internal Server Error
 - 200 OK
+
+```typescript
+// Zod schema
+const updateReservableValidator = z.object({
+  params: z.object({
+    reservableId: z.string().uuid(),
+  }),
+  body: z.object({
+    name: z.string().min(1).max(20).optional(),
+    location: z.string().min(1).max(30).optional(),
+    type: z
+      .enum([
+        ReservableType.Computer,
+        ReservableType.MeetingSpace,
+        ReservableType.Item,
+      ])
+      .optional(),
+    isEnabled: z.boolean().optional(),
+  }),
+})
+```
 
 ## Delete Reservable
 
@@ -190,3 +214,9 @@ const updateSchema = z.object({
 
 - 500 Internal Server Error
 - 200 OK
+
+**Zod schema:**
+
+```typescript
+
+```

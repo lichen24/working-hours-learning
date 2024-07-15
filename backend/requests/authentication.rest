@@ -1,0 +1,18 @@
+### Heartbeat request
+GET http://localhost:3001/api/v1/auth/heartbeat HTTP/1.1
+Cookie: auth-token=eyJhbGciOiJSUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOiJhZG1pbiIsInByaXZpbGVnZSI6IkFETUlOIiwiaWF0IjoxNzIxMDI1MzgwLCJleHAiOjE3MjEwMzI1ODAsImlzcyI6InByb2plY3QtZ2F0ZS0yLjAifQ.RJ9PlIMfuWI2Gl_LsIUwtFqDXpJUurlugqvQMpyzRrTKo3pxiCOgqFnlLG7zrCR5syJzI4_8EE_0MwfPU6y6J5DECSKadg3kCA5gNuXbL5ts24608REJDpLR8GNk0Xt07TZmSVNKH58BYcpivUEEWjkCHhyXHFv6JsML-1JaoBRvgyQb4sNnY3vftnVFqE0YFLPGZ7l1n_owemOZFFk3iN8HntJ-iqKnqdGk5lKZESJpOM-_3Ta4PuSRi4mKCwOKerFlx2ERne2ptqSXnA19Me8ADFLo_tRVVZe68viXeBaBXrEu9f7Z9-HtCeWIqe3woyebsWVbMzN9T3nbneMqe6pJfNcBkeIz5Knm-Pc51vctkGcIOY8ZIAOMm3bqPkbLGMpwGQEhcyR-wPzd5tBZojzm7QrOWM_hLJgY9VJGvMMivoTtkTwuznSrkQ7FaBh2LL6jxJbpHhvFomnuf0oTXHDwmpWsRG3gjTrG_LKJk9DsD2bw_bRWHdbbvXE9PGeCmtiMGEGnTYbJUyvGERp-k2Q-qFf1JfSuPDkUVttpBdDskmRrhel7TgleqGxwvQBMQ8hlJthFje6DfnIKcMSuiYJu1XeCOTQ-2NqFYH9RWWjAXz_nPk274ySY5dBpKk8aP1IS76tQaDb1mCkGIeMO_ltyB0HFOAxHlU3baiu7bAc
+
+### Login request
+
+POST http://localhost:3001/api/v1/auth/login HTTP/1.1
+Content-Type: application/json
+
+{
+  "email": "admin@turkuamk.fi",
+  "password": "password"
+}
+
+### Logout request
+
+DELETE http://localhost:3001/api/v1/auth/logout HTTP/1.1
+Content-Type: application/json

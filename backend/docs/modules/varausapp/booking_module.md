@@ -1,17 +1,12 @@
-# Project Module
+# Booking module
 
 `/api/v1/varausapp/booking`
 
 ## List all bookings
 
-**Endpoint:** `GET /all?type={ReservableType}`
+**Endpoint:** `GET /all`
 
 **Description:** Retrieves a list of all bookings (computers, items, meeting spaces).
-
-**Response:**
-
-- 500 Internal Server Error
-- 200 OK
 
 **Response Body:**
 
@@ -21,45 +16,105 @@ const body: Booking[]
 
 interface Booking {
   id: string
+  userId: string
+  reservableId: string
   date: Date
   startTime: number
   endTime: number
-  reservableId: string
-  userId: string
+  createdAt: Date
+  updatedAt: Date
+  reservable: Reservable{}
   user: {
     id: string
     firstName: string
     lastName: string
-    email: string
   }
-  reservable: Reservable
 }
 ```
 
-**Example Response:**
-
-```json
-[
-  {
-    "id": "052cb4e7-eb1a-48cc-9063-36fec8e5d691",
-    "name": "Computer 17",
-    "location": "Computer 17",
-    "type": "Computer",
-    "isEnabled": true,
-    "createdAt": "2024-05-24T09:23:57.494Z",
-    "updatedAt": "2024-05-24T09:23:57.494Z"
-  },
-  {
-    "id": "0754efcf-9de8-4d33-93f5-868febe79a4c",
-    "name": "Computer 1",
-    "location": "Computer 1",
-    "type": "Computer",
-    "isEnabled": true,
-    "createdAt": "2024-05-24T09:23:57.494Z",
-    "updatedAt": "2024-05-24T09:23:57.494Z"
-  }
-]
+```typescript
+interface Reservable {
+  id: string
+  name: string
+  location: string
+  type: ReservableType
+  isEnabled: boolean
+  createdAt: Date
+  updatedAt: Date
+}
+enum ReservableType {
+  Computer = "Computer",
+  Item = "Item",
+  MeetingSpace = "MeetingSpace",
+}
 ```
+
+**Response:**
+
+- 500 Internal Server Error
+- 200 OK
+
+## Get by booking id
+
+**Endpoint:** `GET /by-booking/:bookingId`
+
+**Path Parameters:**
+
+- `bookingId`: The unique identifier of a booking (UUID)
+
+**Return type:**
+
+```typescript
+interface Booking {
+  id: string
+  userId: string
+  reservableId: string
+  date: Date
+  startTime: number
+  endTime: number
+  createdAt: Date
+  updatedAt: Date
+  reservable: Reservable{}
+  user: {
+    id: string
+    firstName: string
+    lastName: string
+  }
+}
+```
+
+```typescript
+interface Reservable {
+  id: string
+  name: string
+  location: string
+  type: ReservableType
+  isEnabled: boolean
+  createdAt: Date
+  updatedAt: Date
+}
+enum ReservableType {
+  Computer = "Computer",
+  Item = "Item",
+  MeetingSpace = "MeetingSpace",
+}
+```
+
+**Zod schema:**
+
+```typescript
+const getBookingByIdValidator = z.object({
+  params: z.object({
+    bookingId: z.string().uuid(),
+  }),
+})
+```
+
+**Response:**
+
+- 500 Internal Server Error
+- 404 Not Found
+- 200 OK
 
 ## Get by reservable Id
 
@@ -105,11 +160,21 @@ enum ReservableType {
 }
 ```
 
+**Zod schema:**
+
+```typescript
+const getBookingsByReservableIdValidator = z.object({
+  params: z.object({
+    reservableId: z.string().uuid(),
+  }),
+})
+```
+
 **Response:**
 
 - 500 Internal Server Error
 - 200 OK
-  - Response will always return an array, **expect** when an error occurs
+  - Response will always return an array, **except** when an error occurs
 
 ## Get by user id
 
@@ -155,61 +220,21 @@ enum ReservableType {
 }
 ```
 
-**Response:**
-
-- 500 Internal Server Error
-- 200 OK
-  - Array of Bookings
-
-## Get by booking id
-
-**Endpoint:** `GET /by-booking/:bookingId`
-
-**Path Parameters:**
-
-- `bookingId`: The unique identifier of a booking (UUID)
-
-**Return type:**
+**Zod schema:**
 
 ```typescript
-interface Booking {
-  id: string
-  date: Date
-  startTime: number
-  endTime: number
-  reservableId: string
-  userId: string
-  user: {
-    id: string
-    firstName: string
-    lastName: string
-    email: string
-  }
-  reservable: Reservable
-}
-
-interface Reservable {
-  id: string
-  name: string
-  location: string
-  type: ReservableType
-  isEnabled: boolean
-  createdAt: Date
-  updatedAt: Date
-}
-
-enum ReservableType {
-  Computer = "Computer",
-  Item = "Item",
-  MeetingSpace = "MeetingSpace",
-}
+const getBookingsByUserIdValidator = z.object({
+  params: z.object({
+    userId: z.string().uuid(),
+  }),
+})
 ```
 
 **Response:**
 
 - 500 Internal Server Error
-- 404 Not Found
 - 200 OK
+  - Array of Bookings
 
 ## Create a new booking
 
@@ -229,10 +254,15 @@ interface BookingCreate {
 }
 
 // Zod schema
-const body = z.object({
-  date: z.string().datetime(),
-  startTime: z.number().min(0).max(23),
-  endTime: z.number().min(0).max(23),
+const createBookingValidator = z.object({
+  body: z.object({
+    date: z.string().datetime(),
+    startTime: z.number().min(0).max(23),
+    endTime: z.number().min(0).max(23),
+  }),
+  params: z.object({
+    reservableId: z.string().uuid(),
+  }),
 })
 ```
 
@@ -253,3 +283,13 @@ const body = z.object({
 
 - 500 Internal Server Error
 - 200 OK
+
+**Zod schema:**
+
+```typescript
+const deleteBookingValidator = z.object({
+  params: z.object({
+    bookingId: z.string().uuid(),
+  }),
+})
+```

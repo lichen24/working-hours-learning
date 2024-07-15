@@ -10,8 +10,6 @@
 
 **Description:**
 
-**Response:**
-
 **Body response:**
 
 ```typescript
@@ -23,5 +21,7 @@
 ```typescript
 
 ```
+
+**Response:**
 
 ### Submodules

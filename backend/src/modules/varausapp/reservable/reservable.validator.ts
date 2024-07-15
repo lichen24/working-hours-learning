@@ -1,6 +1,24 @@
 import { ReservableType } from "@prisma/client"
 import { z } from "zod"
 
+const getAllReservableValidator = z.object({
+  query: z.object({
+    type: z
+      .enum([
+        ReservableType.Computer,
+        ReservableType.MeetingSpace,
+        ReservableType.Item,
+      ])
+      .optional(),
+  }),
+})
+
+const getReservableValidator = z.object({
+  params: z.object({
+    reservableId: z.string().uuid(),
+  }),
+})
+
 const createReservableValidator = z.object({
   body: z.object({
     name: z.string().min(1).max(20),
@@ -29,24 +47,6 @@ const updateReservableValidator = z.object({
       ])
       .optional(),
     isEnabled: z.boolean().optional(),
-  }),
-})
-
-const getAllReservableValidator = z.object({
-  query: z.object({
-    type: z
-      .enum([
-        ReservableType.Computer,
-        ReservableType.MeetingSpace,
-        ReservableType.Item,
-      ])
-      .optional(),
-  }),
-})
-
-const getReservableValidator = z.object({
-  params: z.object({
-    reservableId: z.string().uuid(),
   }),
 })
 
