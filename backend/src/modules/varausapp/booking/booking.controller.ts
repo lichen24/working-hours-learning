@@ -18,21 +18,6 @@ const getBookings = async (req: Request, res: Response) => {
 }
 
 /**
- * Function to get bookings by reservable's ID (Devices, couches)
- * Takes reservable's ID from URL parameters
- *
- * Responds with OK(200) and a json which has an array of booking objects
- */
-const getBookingsByReservableId = async (req: Request, res: Response) => {
-  const { reservableId } = req.params as z.infer<
-    typeof bookingValidator.getBookingsByReservableIdValidator
-  >["params"]
-  const bookings = await bookingService.getAllByReservableId({ reservableId })
-
-  res.status(StatusCodes.OK).json(bookings)
-}
-
-/**
  * Function to get booking by it's ID
  * Takes booking's ID from URL parameters
  *
@@ -45,6 +30,21 @@ const getBookingById = async (req: Request, res: Response) => {
   const booking = await bookingService.getById({ id: bookingId })
 
   res.status(StatusCodes.OK).json(booking)
+}
+
+/**
+ * Function to get bookings by reservable's ID (Devices, couches)
+ * Takes reservable's ID from URL parameters
+ *
+ * Responds with OK(200) and a json which has an array of booking objects
+ */
+const getBookingsByReservableId = async (req: Request, res: Response) => {
+  const { reservableId } = req.params as z.infer<
+    typeof bookingValidator.getBookingsByReservableIdValidator
+  >["params"]
+  const bookings = await bookingService.getAllByReservableId({ reservableId })
+
+  res.status(StatusCodes.OK).json(bookings)
 }
 
 /**

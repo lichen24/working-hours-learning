@@ -1,14 +1,14 @@
 import { z } from "zod"
 
-const getBookingsByReservableIdValidator = z.object({
-  params: z.object({
-    reservableId: z.string().uuid(),
-  }),
-})
-
 const getBookingByIdValidator = z.object({
   params: z.object({
     bookingId: z.string().uuid(),
+  }),
+})
+
+const getBookingsByReservableIdValidator = z.object({
+  params: z.object({
+    reservableId: z.string().uuid(),
   }),
 })
 

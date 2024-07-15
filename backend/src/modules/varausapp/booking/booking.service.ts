@@ -5,6 +5,88 @@ import client from "../../../db/prisma"
 import { RequestError } from "../../../utils/errors"
 
 /**
+ * Function to get all bookings
+ *
+ * @returns - An array of booking objects
+ */
+const getAll = async () => {
+  return await client.booking.findMany({
+    include: {
+      reservable: true,
+      user: {
+        select: {
+          id: true,
+          firstName: true,
+          lastName: true,
+        },
+      },
+    },
+  })
+}
+
+/**
+ * Function to get a booking by its ID
+ *
+ * @param unique - Booking's ID
+ * @returns - A booking object
+ */
+const getById = async (unique: Prisma.BookingWhereUniqueInput) => {
+  const booking = await client.booking.findUnique({
+    where: unique,
+    include: {
+      reservable: true,
+      user: { select: { id: true, firstName: true, lastName: true } },
+    },
+  })
+
+  if (!booking) {
+    throw new RequestError(
+      StatusCodes.NOT_FOUND,
+      "No booking with this ID found!"
+    )
+  }
+  return booking
+}
+
+/**
+ * Function to get all bookings by reservable's ID
+ *
+ * @param input - Reservable's ID
+ * @returns - An array of booking objects
+ */
+const getAllByReservableId = async (input: Prisma.BookingWhereInput) => {
+  return await client.booking.findMany({
+    where: input,
+    include: {
+      reservable: true,
+      user: {
+        select: {
+          id: true,
+          firstName: true,
+          lastName: true,
+        },
+      },
+    },
+  })
+}
+
+/**
+ * Function to get bookings by user's ID
+ *
+ * @param input - User's ID
+ * @returns - An array of booking objects
+ */
+const getByUserId = async (input: Prisma.BookingWhereInput) => {
+  return await client.booking.findMany({
+    where: input,
+    include: {
+      reservable: true,
+      user: { select: { id: true, firstName: true, lastName: true } },
+    },
+  })
+}
+
+/**
  * Function to create a new booking
  *
  * @param input - date, start time, end time, user's ID and reservable's ID
@@ -48,12 +130,12 @@ const create = async (input: Prisma.BookingUncheckedCreateInput) => {
       reservableId: input.reservableId,
       date: input.date,
       startTime: {
-        lte: input.endTime,
         gte: input.startTime,
+        lte: input.endTime,
       },
       endTime: {
-        lte: input.startTime,
-        gte: input.endTime,
+        gte: input.startTime,
+        lte: input.endTime,
       },
     },
   })
@@ -93,88 +175,6 @@ const remove = async (unique: Prisma.BookingWhereUniqueInput) => {
 
   await client.booking.delete({
     where: unique,
-  })
-}
-
-/**
- * Function to get all bookings
- *
- * @returns - An array of booking objects
- */
-const getAll = async () => {
-  return await client.booking.findMany({
-    include: {
-      reservable: true,
-      user: {
-        select: {
-          id: true,
-          firstName: true,
-          lastName: true,
-        },
-      },
-    },
-  })
-}
-
-/**
- * Function to get all bookings by reservable's ID
- *
- * @param input - Reservable's ID
- * @returns - An array of booking objects
- */
-const getAllByReservableId = async (input: Prisma.BookingWhereInput) => {
-  return await client.booking.findMany({
-    where: input,
-    include: {
-      reservable: true,
-      user: {
-        select: {
-          id: true,
-          firstName: true,
-          lastName: true,
-        },
-      },
-    },
-  })
-}
-
-/**
- * Function to get a booking by its ID
- *
- * @param unique - Booking's ID
- * @returns - A booking object
- */
-const getById = async (unique: Prisma.BookingWhereUniqueInput) => {
-  const booking = await client.booking.findUnique({
-    where: unique,
-    include: {
-      reservable: true,
-      user: { select: { id: true, firstName: true, lastName: true } },
-    },
-  })
-
-  if (!booking) {
-    throw new RequestError(
-      StatusCodes.NOT_FOUND,
-      "No booking with this ID found!"
-    )
-  }
-  return booking
-}
-
-/**
- * Function to get bookings by user's ID
- *
- * @param input - User's ID
- * @returns - An array of booking objects
- */
-const getByUserId = async (input: Prisma.BookingWhereInput) => {
-  return await client.booking.findMany({
-    where: input,
-    include: {
-      reservable: true,
-      user: { select: { id: true, firstName: true, lastName: true } },
-    },
   })
 }
 

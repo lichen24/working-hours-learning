@@ -114,6 +114,9 @@ const getBookingByIdValidator = z.object({
 
 - 500 Internal Server Error
 - 404 Not Found
+  - No booking with this ID found!
+- 400 Bad Request
+  - Request validation failed
 - 200 OK
 
 ## Get by reservable Id
@@ -129,20 +132,23 @@ const getBookingByIdValidator = z.object({
 ```typescript
 interface Booking {
   id: string
+  userId: string
+  reservableId: string
   date: Date
   startTime: number
   endTime: number
-  reservableId: string
-  userId: string
+  createdAt: Date
+  updatedAt: Date
+  reservable: Reservable{}
   user: {
     id: string
     firstName: string
     lastName: string
-    email: string
   }
-  reservable: Reservable
 }
+```
 
+```typescript
 interface Reservable {
   id: string
   name: string
@@ -152,7 +158,6 @@ interface Reservable {
   createdAt: Date
   updatedAt: Date
 }
-
 enum ReservableType {
   Computer = "Computer",
   Item = "Item",
@@ -174,7 +179,6 @@ const getBookingsByReservableIdValidator = z.object({
 
 - 500 Internal Server Error
 - 200 OK
-  - Response will always return an array, **except** when an error occurs
 
 ## Get by user id
 
@@ -238,7 +242,7 @@ const getBookingsByUserIdValidator = z.object({
 
 ## Create a new booking
 
-**Endpoint:** `GET /:reservableId`
+**Endpoint:** `POST /:reservableId`
 
 **Path Parameters:**
 
@@ -269,11 +273,18 @@ const createBookingValidator = z.object({
 **Response:**
 
 - 500 Internal Server Error
+- 409 Conflict
+  - Reservation overlaps with an existing reservation
+- 404 Not Found
+  - Reservable of ID {reservable.id} cannot be found
+- 400 Bad Request
+  - Reservable of ID {reservable.id} cannot be found
+  - Cannot reserve anything past two weeks
 - 200 OK
 
 ## Delete a booking
 
-**Endpoint:** `GET /:bookingId`
+**Endpoint:** `DELETE /:bookingId`
 
 **Path Parameters:**
 
@@ -282,6 +293,8 @@ const createBookingValidator = z.object({
 **Response:**
 
 - 500 Internal Server Error
+- 404 Not Found
+  - Booking of ID {unique} not found
 - 200 OK
 
 **Zod schema:**
