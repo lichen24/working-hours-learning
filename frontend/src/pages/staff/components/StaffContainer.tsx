@@ -6,7 +6,6 @@ import {
   Tab,
   TabPanel,
   TabIndicator,
-  Heading,
 } from "@chakra-ui/react"
 import { StaffProfileWithRole } from "../../../types/StaffProps"
 import { StaffCard } from "./StaffCard"
@@ -59,6 +58,7 @@ export const StaffContainer = ({
               fontSize={{ sm: "9px", md: "16px" }}
               fontWeight="500"
               _selected={{ color: "firma.main" }}
+              pb="15px"
             >
               {label}
               {hasSearched && (
