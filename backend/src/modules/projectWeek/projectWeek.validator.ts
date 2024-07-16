@@ -4,7 +4,6 @@ import { z } from "zod"
  * TODO: Unify naming to have Validator at the end
  */
 
-
 /**
  * Validator for creating a project week
  * Course ID and project ID in body
@@ -54,7 +53,6 @@ const deleteProjectWeek = z.object({
     weekId: z.string(),
   }),
 })
-
 
 /**
  * Validator for getting the week by user's ID

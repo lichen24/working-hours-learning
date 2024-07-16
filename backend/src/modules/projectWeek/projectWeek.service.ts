@@ -9,7 +9,6 @@ import { getCurrentWeekNumber } from "./projectWeek.utils"
  * TODO: REFACTOR
  */
 
-
 /**
  * Function to create a new week entry
  *
