@@ -88,7 +88,7 @@ This site contains more information about conventional commits:
 
 ## Examples
 
-**Bad examples:**
+**Bad examples:**  
 ![Bad example 1](./img/bad_1.png)  
 ![Bad example 2](./img/bad_2.png)  
 ![Bad example 3](./img/bad_3.png)  
