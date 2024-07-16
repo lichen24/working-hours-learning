@@ -1,32 +1,31 @@
 import { Privilege, RoleType } from "@prisma/client"
 import client from "../../db/prisma"
-import { PersonelRole } from "./personel.utils"
-import { personelResponseUtils } from "./response-utils/personel.response-utils"
+import { PersonelRole, personelUtils } from "./personel.utils"
 
 const getPersonel = async () => {
   const teachers = await client.user.findMany({
-    select: personelResponseUtils.userPersonelSelect,
+    select: personelUtils.userPersonelSelect,
     where: {
       privilege: Privilege.TEACHER,
     },
   })
 
   const admins = await client.user.findMany({
-    select: personelResponseUtils.userPersonelSelect,
+    select: personelUtils.userPersonelSelect,
     where: {
       privilege: Privilege.ADMIN,
     },
   })
 
   const qa = await client.user.findMany({
-    select: personelResponseUtils.userPersonelSelect,
+    select: personelUtils.userPersonelSelect,
     where: {
       privilege: Privilege.QA,
     },
   })
 
   const some = await client.user.findMany({
-    select: personelResponseUtils.userPersonelSelect,
+    select: personelUtils.userPersonelSelect,
     where: {
       privilege: Privilege.SOME,
     },
@@ -40,7 +39,7 @@ const getPersonel = async () => {
           leftAt: null,
         },
       },
-      select: personelResponseUtils.rolesOnProjectMembersSelectInput,
+      select: personelUtils.rolesOnProjectMembersSelectInput,
     })
 
   const getUsersFromRoles = (roleType: RoleType) => {
