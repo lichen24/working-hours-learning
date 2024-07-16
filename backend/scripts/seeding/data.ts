@@ -14,6 +14,7 @@ import {
   ProjectType,
   ProjectWeek,
   ProjectWork,
+  RoleType,
   RolesOnProjectMembers,
   SelfAssessment,
   Semester,
@@ -274,10 +275,10 @@ export const hardcodedCompetenceTracks = [
 ]
 
 export const hardcodedRoles = [
-  { id: "manager", name: "Project Manager" },
-  { id: "frontend", name: "Frontend Developer" },
-  { id: "backend", name: "Backend Developer" },
-  { id: "designer", name: "UI/UX Designer" },
+  { id: "manager", name: "Project Manager", type: RoleType.PM },
+  { id: "frontend", name: "Frontend Developer", type: RoleType.DEVELOPER },
+  { id: "backend", name: "Backend Developer", type: RoleType.DEVELOPER },
+  { id: "designer", name: "UI/UX Designer", type: RoleType.DESIGNER },
 ]
 
 export const hardcodedSkills = [
