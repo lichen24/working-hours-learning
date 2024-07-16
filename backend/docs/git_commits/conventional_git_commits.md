@@ -90,14 +90,14 @@ This site contains more information about conventional commits:
 
 **Bad examples:**
 ![Bad example 1](./img/bad_1.png)  
-![Bad example 2](./img/bad_2.png)
-![Bad example 3](./img/bad_3.png)
+![Bad example 2](./img/bad_2.png)  
+![Bad example 3](./img/bad_3.png)  
 
 **Good examples:**
 
 ![Good example 1](./img/good_1.png)  
-![Good example 2](./img/good_2.png)
-![Good example 3](./img/good_3.png)
+![Good example 2](./img/good_2.png)  
+![Good example 3](./img/good_3.png)  
 
 ---
 
