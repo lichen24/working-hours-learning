@@ -1,5 +1,11 @@
 import { z } from "zod"
 
+const getApplicationValidator = z.object({
+  params: z.object({
+    id: z.string(),
+  }),
+})
+
 const createApplicationValidator = z.object({
   body: z.object({
     openPositionId: z.string(),
@@ -10,12 +16,6 @@ const createApplicationValidator = z.object({
     body: z
       .string()
       .max(150, '"body" must be less than or equal to 150 characters.'),
-  }),
-})
-
-const getApplicationValidator = z.object({
-  params: z.object({
-    id: z.string(),
   }),
 })
 

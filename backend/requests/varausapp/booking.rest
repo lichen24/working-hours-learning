@@ -1,13 +1,13 @@
 ### These may not work properly currently as there is UUID validation for IDs
 
 ### Get all bookings on Varausapp
-GET http://localhost:3001/api/v1/varausapp/booking/all HTTP/1.1
+GET http://localhost:3001/api/v1/varausapp/booking/all
 
 ### Get a booking by booking ID
 GET http://localhost:3001/api/v1/varausapp/booking/by-booking/062e4dd1-3a63-40bd-b4e8-b05af5338f02
 
 ### Get all bookings by the reservable item/space/computer ID
-GET http://localhost:3001/api/v1/varausapp/booking/by-reservable/f4a9014a-5a4a-4d17-b1fa-9a04f3385f55
+GET http://localhost:3001/api/v1/varausapp/booking/by-reservable/f4a9014a-5a4a-4d17-b1fa-9a04f3385f5
 
 ### Get bookings by user ID
 GET http://localhost:3001/api/v1/varausapp/booking/by-user/07d67052-1c71-45f0-9f90-2b9366450b6a

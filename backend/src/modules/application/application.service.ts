@@ -4,11 +4,115 @@ import client from "../../db/prisma"
 import { RequestError } from "../../utils/errors"
 import { courseService } from "../course/course.service"
 
-/**
- * Function to create a new application
- *
- * @param input - Includes applications body, priority number, project's ID, Applicant's ID (userId) and role's ID
- */
+// Function to get application by it's ID
+const getApplicationById = async (
+  unique: Prisma.ApplicationsOnProjectWhereUniqueInput
+) => {
+  const application = await client.applicationsOnProject.findUnique({
+    where: unique,
+    include: {
+      applicant: {
+        select: {
+          id: true,
+          firstName: true,
+          lastName: true,
+          email: true,
+          studentProfile: true,
+        },
+      },
+      project: {
+        select: {
+          id: true,
+          name: true,
+        },
+      },
+      role: {
+        select: {
+          id: true,
+          name: true,
+        },
+      },
+    },
+  })
+
+  if (!application) {
+    throw new RequestError(
+      StatusCodes.NOT_FOUND,
+      "Application with that ID not found!"
+    )
+  }
+
+  return application
+}
+
+// Function to get the count of open positions in a project for a specific role
+const getProjectPositionsOpenCount = async (
+  unique: Prisma.OpenPositionsOnProjectWhereUniqueInput
+) => {
+  const openPositionsOnProject = await client.openPositionsOnProject.findUnique(
+    {
+      where: unique,
+      select: {
+        projectId: true,
+        count: true,
+        roleId: true,
+      },
+    }
+  )
+  console.log(openPositionsOnProject)
+  if (!openPositionsOnProject) {
+    throw new RequestError(StatusCodes.NOT_FOUND, "Open position not found.")
+  }
+
+  const latestPhase = await client.projectPhase.findFirst({
+    where: {
+      projectId: openPositionsOnProject.projectId,
+    },
+    select: {
+      id: true,
+    },
+    orderBy: {
+      phase: "desc",
+    },
+  })
+
+  if (!latestPhase) {
+    throw new RequestError(
+      StatusCodes.NOT_FOUND,
+      "Project phase not found for the project."
+    )
+  }
+
+  const positionUsed = await client.projectMemberPosition.count({
+    where: {
+      projectPhaseId: latestPhase.id,
+      roles: { some: { roleId: openPositionsOnProject.roleId } },
+    },
+  })
+
+  const totalOpenPositions = openPositionsOnProject.count
+  let result = totalOpenPositions - positionUsed
+  if (result < 0) result = 0
+
+  return result
+}
+
+// Function to get open position by it's ID
+const getOpenPositionById = async (
+  unique: Prisma.OpenPositionsOnProjectWhereUniqueInput
+) => {
+  const openPositionOnProject = await client.openPositionsOnProject.findUnique({
+    where: unique,
+  })
+
+  if (!openPositionOnProject) {
+    throw new RequestError(StatusCodes.NOT_FOUND, "Open position not found.")
+  }
+
+  return openPositionOnProject
+}
+
+// Function to create a new application
 const createApplication = async (
   input: Prisma.ApplicationsOnProjectUncheckedCreateInput
 ) => {
@@ -50,128 +154,6 @@ const createApplication = async (
   await client.applicationsOnProject.create({
     data: input,
   })
-}
-
-/**
- * Function to get application by it's ID
- *
- * @param unique - Application's ID
- * @returns - Application object
- */
-const getApplicationById = async (
-  unique: Prisma.ApplicationsOnProjectWhereUniqueInput
-) => {
-  const application = await client.applicationsOnProject.findUnique({
-    where: unique,
-    include: {
-      applicant: {
-        select: {
-          id: true,
-          firstName: true,
-          lastName: true,
-          email: true,
-          studentProfile: true,
-        },
-      },
-      project: {
-        select: {
-          id: true,
-          name: true,
-        },
-      },
-      role: {
-        select: {
-          id: true,
-          name: true,
-        },
-      },
-    },
-  })
-
-  if (!application) {
-    throw new RequestError(
-      StatusCodes.NOT_FOUND,
-      "Application with that ID not found!"
-    )
-  }
-
-  return application
-}
-
-/**
- * Function to get the count of open positions in a project for a specific role
- *
- * Returns a number of how many positions there are open for a role
- */
-const getProjectPositionsOpenCount = async (
-  unique: Prisma.OpenPositionsOnProjectWhereUniqueInput
-) => {
-  const openPositionsOnProject = await client.openPositionsOnProject.findUnique(
-    {
-      where: unique,
-      select: {
-        projectId: true,
-        count: true,
-        roleId: true,
-      },
-    }
-  )
-
-  if (!openPositionsOnProject) {
-    throw new RequestError(StatusCodes.NOT_FOUND, "Open position not found.")
-  }
-
-  const latestPhase = await client.projectPhase.findFirst({
-    where: {
-      projectId: openPositionsOnProject.projectId,
-    },
-    select: {
-      id: true,
-    },
-    orderBy: {
-      phase: "desc",
-    },
-  })
-
-  if (!latestPhase) {
-    throw new RequestError(
-      StatusCodes.NOT_FOUND,
-      "Project phase not found for the project."
-    )
-  }
-
-  const positionUsed = await client.projectMemberPosition.count({
-    where: {
-      projectPhaseId: latestPhase.id,
-      roles: { some: { roleId: openPositionsOnProject.roleId } },
-    },
-  })
-
-  const totalOpenPositions = openPositionsOnProject.count
-  let result = totalOpenPositions - positionUsed
-  if (result < 0) result = 0
-
-  return result
-}
-
-/**
- * Function to get open position by it's ID
- *
- * @param unique - Open position's ID
- * @returns - An open position object
- */
-const getOpenPositionById = async (
-  unique: Prisma.OpenPositionsOnProjectWhereUniqueInput
-) => {
-  const openPositionOnProject = await client.openPositionsOnProject.findUnique({
-    where: unique,
-  })
-
-  if (!openPositionOnProject) {
-    throw new RequestError(StatusCodes.NOT_FOUND, "Open position not found.")
-  }
-
-  return openPositionOnProject
 }
 
 export const applicationService = {

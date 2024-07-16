@@ -23,7 +23,15 @@ interface Booking {
   endTime: number
   createdAt: Date
   updatedAt: Date
-  reservable: Reservable{}
+  reservable: {
+    id: string
+    name: string
+    location: string
+    type: ReservableType
+    isEnabled: boolean
+    createdAt: Date
+    updatedAt: Date
+  }
   user: {
     id: string
     firstName: string
@@ -33,15 +41,6 @@ interface Booking {
 ```
 
 ```typescript
-interface Reservable {
-  id: string
-  name: string
-  location: string
-  type: ReservableType
-  isEnabled: boolean
-  createdAt: Date
-  updatedAt: Date
-}
 enum ReservableType {
   Computer = "Computer",
   Item = "Item",
@@ -74,7 +73,15 @@ interface Booking {
   endTime: number
   createdAt: Date
   updatedAt: Date
-  reservable: Reservable{}
+  reservable: {
+    id: string
+    name: string
+    location: string
+    type: ReservableType
+    isEnabled: boolean
+    createdAt: Date
+    updatedAt: Date
+  }
   user: {
     id: string
     firstName: string
@@ -84,15 +91,6 @@ interface Booking {
 ```
 
 ```typescript
-interface Reservable {
-  id: string
-  name: string
-  location: string
-  type: ReservableType
-  isEnabled: boolean
-  createdAt: Date
-  updatedAt: Date
-}
 enum ReservableType {
   Computer = "Computer",
   Item = "Item",
@@ -139,7 +137,15 @@ interface Booking {
   endTime: number
   createdAt: Date
   updatedAt: Date
-  reservable: Reservable{}
+  reservable: {
+    id: string
+    name: string
+    location: string
+    type: ReservableType
+    isEnabled: boolean
+    createdAt: Date
+    updatedAt: Date
+  }
   user: {
     id: string
     firstName: string
@@ -149,15 +155,6 @@ interface Booking {
 ```
 
 ```typescript
-interface Reservable {
-  id: string
-  name: string
-  location: string
-  type: ReservableType
-  isEnabled: boolean
-  createdAt: Date
-  updatedAt: Date
-}
 enum ReservableType {
   Computer = "Computer",
   Item = "Item",
@@ -178,6 +175,8 @@ const getBookingsByReservableIdValidator = z.object({
 **Response:**
 
 - 500 Internal Server Error
+- 400 Bad Request
+  - Request validation failed
 - 200 OK
 
 ## Get by user id
@@ -204,19 +203,19 @@ interface Booking {
     lastName: string
     email: string
   }
-  reservable: Reservable
+  reservable: {
+    id: string
+    name: string
+    location: string
+    type: ReservableType
+    isEnabled: boolean
+    createdAt: Date
+    updatedAt: Date
+  }
 }
+```
 
-interface Reservable {
-  id: string
-  name: string
-  location: string
-  type: ReservableType
-  isEnabled: boolean
-  createdAt: Date
-  updatedAt: Date
-}
-
+```typescript
 enum ReservableType {
   Computer = "Computer",
   Item = "Item",
@@ -237,8 +236,9 @@ const getBookingsByUserIdValidator = z.object({
 **Response:**
 
 - 500 Internal Server Error
+- 400 Bad Request
+  - Request validation failed
 - 200 OK
-  - Array of Bookings
 
 ## Create a new booking
 
@@ -295,6 +295,8 @@ const createBookingValidator = z.object({
 - 500 Internal Server Error
 - 404 Not Found
   - Booking of ID {unique} not found
+- 401 Unauthorized
+  - Unauthorized
 - 200 OK
 
 **Zod schema:**

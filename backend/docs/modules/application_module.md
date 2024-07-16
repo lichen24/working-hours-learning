@@ -1,27 +1,153 @@
-# X module
+# Application module
 
-`/api/v1/X`
+`/api/v1/application`
 
-## List all X
+## List all applications
 
-**Endpoint:** `GET /`
+**Endpoint:** `GET /:id`
 
-**Path parameters:**
+**Description:** Retrieves a single application
 
-**Description:**
+**Body Response:**
+
+```typescript
+interface Application {
+  id: string
+  priority: number (1-3)
+  body: string
+  status: ApplicationStatus
+  appliedAt: Date
+  applicantId: string // remove after fixing include
+  projectId: string // remove after fixing include
+  roleId: string
+  applicant: {
+    id: string
+    firstName: string
+    lastName: string
+    email: string
+    studentProfile: {
+      id: string
+      hasGraduated: Boolean
+      enrollmentYear: number
+      studyTrackId: string
+      competenceTrackId: string
+    }
+  }
+  project: {
+    id: string
+    name: string
+  }
+  role: {
+    id: string
+    name: string
+  }
+}
+```
+
+```typescript
+enum ApplicationStatus {
+  OPEN = "OPEN",
+  REJECTED = "REJECTED",
+  ACCEPTED = "ACCEPTED",
+}
+```
+
+**Zod Schema:**
+
+```typescript
+const getApplicationValidator = z.object({
+  params: z.object({
+    id: z.string(),
+  }),
+})
+```
 
 **Response:**
 
-**Body response:**
+- 500 Internal Server Error
+- 404 Not Found
+  - Application with that ID not found
+- 403 Forbidden
+  - Invalid token
+- 400 Bad Request // Once the proper validation has been implemented
+  - Request validation failed
+- 200 OK
+
+## Create a new application for a project
+
+**Endpoint:** `POST /`
+
+**Description:** Creates a new application on a project
+
+**Body Response:**
 
 ```typescript
-
+interface Application {
+  openPositionId: string
+  id: string
+  priority: number (1-3)
+  body: string
+  status: ApplicationStatus
+  appliedAt: Date
+  applicantId: string // remove after fixing include
+  projectId: string // remove after fixing include
+  roleId: string
+  applicant: {
+    id: string
+    firstName: string
+    lastName: string
+    email: string
+    studentProfile: {
+      id: string
+      hasGraduated: Boolean
+      enrollmentYear: number
+      studyTrackId: string
+      competenceTrackId: string
+    }
+  }
+  project: {
+    id: string
+    name: string
+  }
+  role: {
+    id: string
+    name: string
+  }
+}
 ```
-
-**Zod schema:**
 
 ```typescript
-
+enum ApplicationStatus {
+  OPEN = "OPEN",
+  REJECTED = "REJECTED",
+  ACCEPTED = "ACCEPTED",
+}
 ```
 
-### Submodules
+**Zod Schema:**
+
+```typescript
+const createApplicationValidator = z.object({
+  body: z.object({
+    openPositionId: z.string(),
+    priority: z
+      .number()
+      .min(0, '"priority" must be greater than or equal to 0')
+      .max(2, '"priority" must be less than or equal to 2'),
+    body: z
+      .string()
+      .max(150, '"body" must be less than or equal to 150 characters.'),
+  }),
+})
+```
+
+**Response:**
+
+- 500 Internal Server Error
+- 404 Not Found
+  - Open position not found
+- 403 Forbidden
+  - Invalid token
+- 400 Bad Request
+  - You must be on a course to apply to projects
+- 200 OK
