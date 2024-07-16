@@ -3,8 +3,17 @@ import { authMiddleware } from "../../middleware/auth"
 import validator from "../../middleware/validator"
 import { applicationController } from "./application.controller"
 import { applicationValidator } from "./application.validator"
+import { permissionMiddleware } from "../../middleware/permission"
 
 export const applicationRouter = express.Router()
+
+// Function to get all applications
+applicationRouter.get(
+  "/",
+  authMiddleware.verifyOrThrow,
+  permissionMiddleware.isAdmin,
+  applicationController.getAllApplications
+)
 
 // Get project application by id
 applicationRouter.get(

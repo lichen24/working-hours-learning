@@ -5,6 +5,12 @@ import { RequestError } from "../../utils/errors"
 import { applicationService } from "./application.service"
 import { applicationValidator } from "./application.validator"
 
+// Function to get all applications
+const getAllApplications = async (req: Request, res: Response) => {
+  const applications = await applicationService.getAllApplications()
+  res.status(StatusCodes.OK).json(applications)
+}
+
 // Function to get application by it's ID
 // Takes application's ID from URL parameters
 const getApplication = async (req: Request, res: Response) => {
@@ -79,6 +85,7 @@ const deleteApplication = async (req: Request, res: Response) => {
 }
 
 export const applicationController = {
+  getAllApplications,
   getApplication,
   createApplication,
   updateApplication,

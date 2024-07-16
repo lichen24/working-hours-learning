@@ -4,6 +4,16 @@ import client from "../../db/prisma"
 import { RequestError } from "../../utils/errors"
 import { courseService } from "../course/course.service"
 
+// Function to get all applications
+const getAllApplications = async () => {
+  const applications = await client.applicationsOnProject.findMany()
+
+  if (!applications.length) {
+    throw new RequestError(StatusCodes.NOT_FOUND, "Applications not found!")
+  }
+  return applications
+}
+
 // Function to get application by it's ID
 const getApplicationById = async (
   unique: Prisma.ApplicationsOnProjectWhereUniqueInput
@@ -199,6 +209,7 @@ const deleteApplicationById = async (
 }
 
 export const applicationService = {
+  getAllApplications,
   getApplicationById,
   getProjectPositionsOpenCount,
   getOpenPositionById,
