@@ -1,96 +1,99 @@
 import { z } from "zod"
 
-/**
- * TODO: Commenting
- * TODO: Review everything
- * TODO: Fix possible problems
- */
+// TODO: Rename validators to have Validator at the end
 
-const weekId = z.string() // need to be verified to avoid crash from db
-const courseId = z.string() // need to be verified to avoid crash from db
-const projectId = z.string() // need to be verified to avoid crash from db
-const userId = z.string() // need to be verified to avoid crash from db
-const remoteWork = z.boolean()
-const workDescription = z.string()
-const startTime = z.string().datetime()
-const endTime = z.string().datetime()
-const roleId = z.string() // need to be verified to avoid crash from db
-const adminsComment = z.string()
-const id = z.string()
 //Date must be in format 0000-00-00T00:00:00.000Z
 
+/**
+ * Validator for creating a project work entry
+ */
 const createProjectWork = z.object({
   body: z.object({
-    weekId,
-    courseId,
-    projectId,
-    remoteWork,
-    workDescription,
-    startTime,
-    endTime,
-    roleId,
+    weekId: z.string(),
+    courseId: z.string(),
+    projectId: z.string(),
+    workType: z.enum(["REMOTE", "ONSITE"]),
+    workDescription: z.string(),
+    startTime: z.string().datetime(),
+    endTime: z.string().datetime(),
+    roleId: z.string(),
   }),
 })
 
+/**
+ * Validator for updating a project work entry
+ */
 const updateProjectWork = z.object({
   body: z.object({
-    startTime: startTime.optional(),
-    endTime: endTime.optional(),
-    roleId: roleId.optional(),
-    workDescription: workDescription.optional(),
-    remoteWork: remoteWork.optional(),
-    id,
-  }),
-})
-
-const verifyProjectWork = z.object({
-  body: z.object({
-    adminsComment,
-  }),
-})
-
-const projectWorkGetById = z.object({
-  body: z.object({
-    id,
+    startTime: z.string().datetime(),
+    endTime: z.string().datetime(),
+    roleId: z.string().optional(),
+    workDescription: z.string().optional(),
+    workType: z.enum(["REMOTE", "ONSITE"]).optional(),
   }),
   params: z.object({
-    userId: z.string().uuid().optional(),
+    id: z.string(),
   }),
 })
 
-const projectWorkWeekGet = z.object({
+/**
+ * Validator for accepting project work entries as admin by project work's ID
+ */
+const updateProjectWorkAdmin = z.object({
   body: z.object({
-    weekId,
+    adminsComment: z.string().optional(),
+    accepted: z.boolean(),
   }),
   params: z.object({
-    userId: z.string().uuid().optional(),
+    id: z.string(),
   }),
 })
 
-const getFullCourse = z.object({
+/**
+ * Validator for getting project work by ID
+ */
+const getProjectWorkById = z.object({
   params: z.object({
-    userId: z.string().uuid().optional(),
-  }),
-  body: z.object({
-    courseId,
+    id: z.string(),
   }),
 })
 
-const getFullProject = z.object({
+/**
+ * Validator for getting project work by week's ID
+ */
+const getProjectWorkByWeekId = z.object({
   params: z.object({
-    userId: z.string().uuid().optional(),
-  }),
-  body: z.object({
-    projectId,
+    weekId: z.string(),
+    workType: z.enum(["remote", "onsite"]).optional(),
   }),
 })
 
-export const ProjectWorkValidator = {
+/**
+ * Validator for getting project work by course's ID
+ */
+const getProjectWorkByCourseId = z.object({
+  params: z.object({
+    courseId: z.string(),
+    workType: z.enum(["remote", "onsite"]).optional(),
+  }),
+})
+
+/**
+ * Validator for getting project work entry by project's ID
+ */
+const getProjectWorkByProjectId = z.object({
+  params: z.object({
+    projectId: z.string(),
+    workType: z.enum(["remote", "onsite"]).optional(),
+  }),
+})
+
+export const projectWorkValidator = {
   createProjectWork,
   updateProjectWork,
-  verifyProjectWork,
-  projectWorkGetById,
-  projectWorkWeekGet,
-  getFullCourse,
-  getFullProject,
+  updateProjectWorkAdmin,
+  getProjectWorkById,
+  getProjectWorkByWeekId,
+  getProjectWorkByCourseId,
+  getProjectWorkByProjectId,
 }

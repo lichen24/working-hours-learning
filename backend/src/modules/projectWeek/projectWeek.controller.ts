@@ -1,8 +1,14 @@
-import { Request, Response } from "express"
-import { projectWeekService } from "./projectWeek.service"
-import { z } from "zod"
-import { projectWeekValidator } from "./projectWeek.validator"
 import { StatusCodes } from "http-status-codes"
+import { Request, Response } from "express"
+import { z } from "zod"
+import { projectWeekService } from "./projectWeek.service"
+import { projectWeekValidator } from "./projectWeek.validator"
+import { getCurrentWeekNumber } from "./projectWeek.utils"
+
+/**
+ * ! NEEDS REFACTORING
+ * TODO: REFACTOR
+ */
 
 /**
  * Function to create a new project week
@@ -18,7 +24,7 @@ const createNewProjectWeek = async (req: Request, res: Response) => {
 
   const userId = req.user!.userId
 
-  const week = projectWeekService.getCurrentWeekNumber()
+  const week = getCurrentWeekNumber()
   const dataWithUserId = {
     ...body,
     userId: userId,
@@ -69,26 +75,46 @@ const sendProjectWeek = async (req: Request, res: Response) => {
 }
 
 /**
- * Function to get user's project weeks
+ * Function to delete project week
  *
  * responds with OK (200)
  */
-const listWeeksByUserId = async (req: Request, res: Response) => {
-  const { userId } = req.params as z.infer<
-    typeof projectWeekValidator.getWeeksByUserId
+const deleteWeek = async (req: Request, res: Response) => {
+  const { weekId } = req.params as z.infer<
+    typeof projectWeekValidator.deleteProjectWeek
   >["params"]
 
-  const projectWeek = await projectWeekService.getWeeksByUserId(userId)
-
-  res.status(StatusCodes.OK).json(projectWeek)
+  await projectWeekService.deleteByWeekId(weekId)
+  res.sendStatus(StatusCodes.OK)
 }
 
+/**
+ * Function to get current week entry for logged in user
+ *
+ * Responds with OK and a json of the current week entry
+ */
 const listCurrentWeek = async (req: Request, res: Response) => {
   const userId = req.user!.userId
 
   const currentWeek = await projectWeekService.getCurrentWeek(userId)
 
   res.status(StatusCodes.OK).json(currentWeek)
+}
+
+/**
+ * Function to get user's project weeks
+ * Takes user's ID from URL parameters
+ *
+ * Responds with OK (200) and all project weeks under user
+ */
+const listWeeksByUserId = async (req: Request, res: Response) => {
+  const { userId } = req.params as z.infer<
+    typeof projectWeekValidator.getWeeksByUserId
+  >["params"]
+
+  const projectWeek = await projectWeekService.getWeeksByUserId({ userId })
+
+  res.status(StatusCodes.OK).json(projectWeek)
 }
 
 /**
@@ -110,26 +136,12 @@ const listCourseWork = async (req: Request, res: Response) => {
   res.status(StatusCodes.OK).json(courseProjectWeeks)
 }
 
-/**
- * Function to delete project week
- *
- * responds with OK (200)
- */
-const deleteWeek = async (req: Request, res: Response) => {
-  const { weekId } = req.params as z.infer<
-    typeof projectWeekValidator.deleteProjectWeek
-  >["params"]
-
-  await projectWeekService.deleteByWeekId(weekId)
-  res.sendStatus(StatusCodes.OK)
-}
-
 export const projectWeekController = {
   createNewProjectWeek,
   updateExistingProjectWeek,
   sendProjectWeek,
-  listWeeksByUserId,
   deleteWeek,
   listCurrentWeek,
+  listWeeksByUserId,
   listCourseWork,
 }

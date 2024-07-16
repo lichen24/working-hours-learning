@@ -1,8 +1,10 @@
+import { StatusCodes } from "http-status-codes"
 import { Request, Response } from "express"
 import { z } from "zod"
 import { playbookService } from "./playbook.service"
 import { playbookValidator } from "./playbook.validator"
-import { StatusCodes } from "http-status-codes"
+import { playbookUtils } from "./playbook.utils"
+import { courseService } from "../course/course.service"
 
 /**
  * Function that creates a new playbook entry for student
@@ -12,18 +14,20 @@ import { StatusCodes } from "http-status-codes"
  */
 const createNewPlaybookEntry = async (req: Request, res: Response) => {
   const body = req.body as z.infer<
-    typeof playbookValidator.createPlaybook
+    typeof playbookValidator.createPlaybookValidator
   >["body"]
 
-  const userId = req.user!.userId
-  const courseData = await playbookService.getCourseInfoForStudent(req, res)
-  const semester = playbookService.getSemesterFromMonth()
+  const course = await courseService.highestPriorityCourse({
+    studentId: req.user!.userId,
+  })
+
+  const semester = playbookUtils.getSemesterFromMonth()
 
   const dataWithCourseId = {
     ...body,
-    courseId: courseData.courseId,
-    isIntern: courseData.isIntern,
-    studentId: userId,
+    courseId: course.courseId,
+    isIntern: course.isInternship,
+    studentId: req.user!.userId,
     semester: semester,
   }
 
@@ -32,27 +36,42 @@ const createNewPlaybookEntry = async (req: Request, res: Response) => {
 }
 
 /**
- * Function to update playbook by student's ID
+ * Function to update a playbook by its ID
  * Updates the internship length value
+ * Takes ID of the playbook from URL parameters
  *
- * @param req - Contains student's ID in the URL params
  * Responds with OK(200)
  */
-const updatePlaybookByStudentId = async (req: Request, res: Response) => {
-  const { studentId } = req.params as z.infer<
-    typeof playbookValidator.putPlaybookByStudentId
+const updatePlaybookById = async (req: Request, res: Response) => {
+  const { id } = req.params as z.infer<
+    typeof playbookValidator.updatePlaybookByIdValidator
   >["params"]
   const body = req.body as z.infer<
-    typeof playbookValidator.putPlaybookByStudentId
+    typeof playbookValidator.updatePlaybookByIdValidator
   >["body"]
 
-  await playbookService.update(body, studentId)
+  await playbookService.update(body, { id })
 
   res.sendStatus(StatusCodes.OK)
 }
 
 /**
+ * Function that deletes a playbook by its ID
+ * Takes ID of the playbook from URL parameters
+ *
+ * Responds with OK(200)
+ */
+const deletePlaybookById = async (req: Request, res: Response) => {
+  const { id } = req.params as z.infer<
+    typeof playbookValidator.getPlaybookByIdValidator
+  >["params"]
+  await playbookService.deleteById({ id })
+  res.sendStatus(StatusCodes.OK)
+}
+
+/**
  * Function that lists all playbooks
+ *
  * Responds with OK(200)
  */
 const listPlaybooks = async (req: Request, res: Response) => {
@@ -62,67 +81,55 @@ const listPlaybooks = async (req: Request, res: Response) => {
 
 /**
  * Function that lists a single playbook by its ID
+ * Takes ID of the playbook from URL parameters
  *
- * @param req - Contains playbook's ID in the URL params
  * Responds with OK(200)
  */
 const listOnePlaybookById = async (req: Request, res: Response) => {
   const { id } = req.params as z.infer<
-    typeof playbookValidator.getPlaybookById
+    typeof playbookValidator.getPlaybookByIdValidator
   >["params"]
-  const playbookEntry = await playbookService.getById(id)
+  const playbookEntry = await playbookService.getById({ id })
 
   res.status(StatusCodes.OK).json(playbookEntry)
 }
 
 /**
  * Function to fetch playbooks by student's ID
+ * Takes ID of the student from URL parameters
  *
- * @param req - Contains student's ID in the URL params
  * @returns array of playbook entry objects
  */
 const listPlayBookByStudentId = async (req: Request, res: Response) => {
   const { studentId } = req.params as z.infer<
-    typeof playbookValidator.getPlaybookByStudentId
+    typeof playbookValidator.getPlaybookByStudentIdValidator
   >["params"]
-  const playbookEntry = await playbookService.getByStudentId(studentId)
+  const playbookEntry = await playbookService.getByStudentId({ studentId })
 
   res.status(StatusCodes.OK).json(playbookEntry)
 }
 
 /**
  * Function to fetch playbooks by course's ID
+ * Takes ID of the course from URL parameters
+ *
  * Responds with OK(200)
  */
 const listPlayBooksByCourseId = async (req: Request, res: Response) => {
   const { courseId } = req.params as z.infer<
-    typeof playbookValidator.getPlaybookByCourseId
+    typeof playbookValidator.getPlaybookByCourseIdValidator
   >["params"]
-  const playbookEntry = await playbookService.getByCourseId(courseId)
+  const playbookEntry = await playbookService.getByCourseId({ courseId })
 
   res.status(StatusCodes.OK).json(playbookEntry)
 }
 
-/**
- * Function that deletes a playbook by its ID
- *
- * @param req - Contains playbook's ID in URL params
- * Responds with OK(200)
- */
-const deletePlaybookById = async (req: Request, res: Response) => {
-  const { id } = req.params as z.infer<
-    typeof playbookValidator.deletePlaybookById
-  >["params"]
-  await playbookService.deleteById(id)
-  res.sendStatus(StatusCodes.OK)
-}
-
 export const playbookController = {
   createNewPlaybookEntry,
+  updatePlaybookById,
+  deletePlaybookById,
   listPlaybooks,
   listOnePlaybookById,
-  deletePlaybookById,
   listPlayBookByStudentId,
   listPlayBooksByCourseId,
-  updatePlaybookByStudentId,
 }

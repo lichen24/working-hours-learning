@@ -7,24 +7,33 @@ import { permissionMiddleware } from "../../middleware/permission"
 
 export const playbookRouter = express.Router()
 
-//Route for creating a new playbook entry from POST requests
+// Create a new playbook entry
 playbookRouter.post(
   "/",
   authMiddleware.verifyOrThrow,
-  validator(playbookValidator.createPlaybook),
+  validator(playbookValidator.createPlaybookValidator),
   playbookController.createNewPlaybookEntry
 )
 
-//Route for updating playbook as admin
+// Update playbook as admin
 playbookRouter.put(
-  "/student/:studentId",
+  "/:id",
   authMiddleware.verifyOrThrow,
   permissionMiddleware.isAdmin,
-  validator(playbookValidator.putPlaybookByStudentId),
-  playbookController.updatePlaybookByStudentId
+  validator(playbookValidator.updatePlaybookByIdValidator),
+  playbookController.updatePlaybookById
 )
 
-//Route for fetching all playbooks from GET requests
+// Delete a playbook by its ID
+playbookRouter.delete(
+  "/:id",
+  authMiddleware.verifyOrThrow,
+  permissionMiddleware.isAdmin,
+  validator(playbookValidator.getPlaybookByIdValidator),
+  playbookController.deletePlaybookById
+)
+
+// Get all playbooks
 playbookRouter.get(
   "/",
   authMiddleware.verifyOrThrow,
@@ -32,36 +41,27 @@ playbookRouter.get(
   playbookController.listPlaybooks
 )
 
-//Route for fetching a playbook by its ID from GET requests
+// Get a playbook by its ID
 playbookRouter.get(
   "/:id",
   authMiddleware.verifyOrThrow,
-  validator(playbookValidator.getPlaybookById),
+  validator(playbookValidator.getPlaybookByIdValidator),
   playbookController.listOnePlaybookById
 )
 
-//Route for fetching a playbook by student's ID
+// Get a playbook by student's ID
 playbookRouter.get(
   "/student/:studentId",
   authMiddleware.verifyOrThrow,
-  validator(playbookValidator.getPlaybookByStudentId),
+  validator(playbookValidator.getPlaybookByStudentIdValidator),
   permissionMiddleware.isAdmin,
   playbookController.listPlayBookByStudentId
 )
 
-//Route for fetching a playbook by course's ID
+// Get a playbook by course's ID
 playbookRouter.get(
   "/course/:courseId",
   authMiddleware.verifyOrThrow,
-  validator(playbookValidator.getPlaybookByCourseId),
+  validator(playbookValidator.getPlaybookByCourseIdValidator),
   playbookController.listPlayBooksByCourseId
-)
-
-//Route for deleting a playbook by its ID from DELETE requests
-playbookRouter.delete(
-  "/:id",
-  authMiddleware.verifyOrThrow,
-  permissionMiddleware.isAdmin,
-  validator(playbookValidator.deletePlaybookById),
-  playbookController.deletePlaybookById
 )

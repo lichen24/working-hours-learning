@@ -51,8 +51,8 @@ const updateReservableValidator = z.object({
 })
 
 export const reservableValidator = {
-  getAllReservableValidator,
-  getReservableValidator,
   createReservableValidator,
   updateReservableValidator,
+  getAllReservableValidator,
+  getReservableValidator,
 }

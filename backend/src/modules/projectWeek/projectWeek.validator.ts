@@ -1,8 +1,9 @@
 import { z } from "zod"
 
 /**
- * TODO: Update everything according to routes
+ * TODO: Unify naming to have Validator at the end
  */
+
 
 /**
  * Validator for creating a project week
@@ -12,16 +13,6 @@ const createProjectWeek = z.object({
   body: z.object({
     courseId: z.string(),
     projectId: z.string(),
-  }),
-})
-
-/**
- * Validator for deleting a project week
- * Week's ID in URL params
- */
-const deleteProjectWeek = z.object({
-  params: z.object({
-    weekId: z.string(),
   }),
 })
 
@@ -55,6 +46,17 @@ const sentProjectWeek = z.object({
 })
 
 /**
+ * Validator for deleting a project week
+ * Week's ID in URL params
+ */
+const deleteProjectWeek = z.object({
+  params: z.object({
+    weekId: z.string(),
+  }),
+})
+
+
+/**
  * Validator for getting the week by user's ID
  * User ID in URL params
  */
@@ -74,19 +76,11 @@ const getByCourseId = z.object({
   }),
 })
 
-//! Not used anywhere? Figure this out
-//? maybe meant to be used with GET by project's ID?
-const getFullProject = z.object({
-  body: z.object({
-    projectId: z.string(),
-  }),
-})
-
 export const projectWeekValidator = {
   createProjectWeek,
   updateProjectWeek,
   sentProjectWeek,
+  deleteProjectWeek,
   getWeeksByUserId,
   getByCourseId,
-  deleteProjectWeek,
 }

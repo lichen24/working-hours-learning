@@ -1,7 +1,29 @@
 import express from "express"
-import { skillService } from "./skill.service"
+import { authMiddleware } from "../../middleware/auth"
+import { permissionMiddleware } from "../../middleware/permission"
+import validator from "../../middleware/validator"
+import { skillController } from "./skill.controller"
+import { skillValidator } from "./skill.validator"
 
 export const skillRouter = express.Router()
 
+// Create a new skill
+skillRouter.post(
+  "/",
+  authMiddleware.verifyOrThrow,
+  permissionMiddleware.isAdmin,
+  validator(skillValidator.createSkillValidator),
+  skillController.createSkill
+)
+
+// Delete a skill
+skillRouter.delete(
+  "/:id",
+  authMiddleware.verifyOrThrow,
+  permissionMiddleware.isAdmin,
+  validator(skillValidator.getSkillByIdValidator),
+  skillController.deleteSkillById
+)
+
 // Get all skills
-skillRouter.get("/", skillService.getAllSkills)
+skillRouter.get("/", authMiddleware.verifyOrThrow, skillController.getAllSkills)

@@ -2,7 +2,7 @@ import { z } from "zod"
 
 let envSchema = z.object({
   NODE_ENV: z.enum(["development", "production"]).default("development"),
-  PORT: z.number().default(3001),
+  PORT: z.string().default("3001"),
   DATABASE_URL: z.string().min(1),
   BACKEND_HOST: z.string().default("http://localhost:3001"),
   FRONTEND_HOST: z.string().default("http://localhost:3000"),

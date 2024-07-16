@@ -1,8 +1,8 @@
-# Middleware
+# Middleware | 22.05.2024
 
 ## Authentication
 
-Currently (22.5.2024) there are only two authentication middlewares.
+Currently there are only two authentication middlewares.
 
 - verifyAndContinue: Only tries to populate `req.user` and if the token verification fails the request handling continues.
 - verifyOrThrow: Tries to populate `req.user`, if token verification fails then throw an error at the user.
@@ -104,7 +104,7 @@ projectWeekRouter.post(
   authMiddleware.verifyOrThrow,
   permissionMiddleware.isAdmin,
   validator(createProjectWeek),
-    projectWeekController.createNewProjectWeek
+  projectWeekController.createNewProjectWeek
 )
 //permissions that are available admin and superadmin can get access to these all except admin cannot access superadmin specific routes
 export const permissionMiddleware = {

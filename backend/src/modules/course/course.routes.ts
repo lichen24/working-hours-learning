@@ -2,22 +2,44 @@ import express from "express"
 import validator from "../../middleware/validator"
 import { courseController } from "./course.controller"
 import { courseValidator } from "./course.validator"
+import { authMiddleware } from "../../middleware/auth"
+import { permissionMiddleware } from "../../middleware/permission"
 
 export const courseRouter = express.Router()
-
-// Get all courese
-courseRouter.get("/", courseController.getAllCourses)
-
-// Get course by id
-courseRouter.get(
-  "/:courseId",
-  validator(courseValidator.getCourseValidator),
-  courseController.getCourseById
-)
 
 // Create a new course
 courseRouter.post(
   "/",
+  authMiddleware.verifyOrThrow,
+  permissionMiddleware.isAdmin,
   validator(courseValidator.createCourseValidator),
-  courseController.addCourse
+  courseController.createCourse
+)
+
+// Update a course as a teacher by it's ID
+courseRouter.put(
+  "/:id",
+  authMiddleware.verifyOrThrow,
+  permissionMiddleware.isAdmin,
+  validator(courseValidator.updateCourseValidator),
+  courseController.updateCourse
+)
+
+// Delete course as a teacher by it's ID
+courseRouter.delete(
+  "/:id",
+  authMiddleware.verifyOrThrow,
+  permissionMiddleware.isAdmin,
+  validator(courseValidator.getCourseValidator),
+  courseController.deleteCourse
+)
+
+// Get all courses
+courseRouter.get("/", courseController.getAllCourses)
+
+// Get course by it's ID
+courseRouter.get(
+  "/:id",
+  validator(courseValidator.getCourseValidator),
+  courseController.getCourseById
 )

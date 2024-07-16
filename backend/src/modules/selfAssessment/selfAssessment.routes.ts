@@ -1,6 +1,5 @@
 import express from "express"
 import validator from "../../middleware/validator"
-
 import { authMiddleware } from "../../middleware/auth"
 import { permissionMiddleware } from "../../middleware/permission"
 import { selfAssessmentController } from "./selfAssessment.controller"
@@ -8,7 +7,15 @@ import { selfAssessmentValidator } from "./selfAssessment.validator"
 
 export const selfAssessmentRouter = express.Router()
 
-// get all self assessments
+// Create a new self assessment
+selfAssessmentRouter.post(
+  "/:projectId",
+  authMiddleware.verifyOrThrow,
+  validator(selfAssessmentValidator.createSelfAssessmentValidator),
+  selfAssessmentController.createNewSelfAssessment
+)
+
+// Get all self assessments
 selfAssessmentRouter.get(
   "/",
   authMiddleware.verifyOrThrow,
@@ -16,49 +23,47 @@ selfAssessmentRouter.get(
   selfAssessmentController.getAllSelfAssessments
 )
 
-// get self assessment by id
+// Get self assessment by ID
 selfAssessmentRouter.get(
   "/:id",
   authMiddleware.verifyOrThrow,
   permissionMiddleware.isTeacher,
+  validator(selfAssessmentValidator.getSelfAssessmentValidator),
   selfAssessmentController.getSelfAssessmentById
 )
 
-// get all self assessments of a specific user
+// Get all self assessments by user's ID
 selfAssessmentRouter.get(
-  "/user/:id",
+  "/user/:userId",
   authMiddleware.verifyOrThrow,
   permissionMiddleware.isTeacher,
+  validator(selfAssessmentValidator.getSelfAssessmentByUserIdValidator),
   selfAssessmentController.getSelfAssessmentsByUserId
 )
 
-// get all self assessments for a specific course
+// Get all self assessments by course's ID
 selfAssessmentRouter.get(
-  "/course/:id",
+  "/course/:courseId",
   authMiddleware.verifyOrThrow,
   permissionMiddleware.isTeacher,
+  validator(selfAssessmentValidator.getSelfAssessmentByCourseIdValidator),
   selfAssessmentController.getSelfAssessmentsByCourseId
 )
 
-// get the average self assessment grades of a specific course
+// Get self assessment by project's ID
 selfAssessmentRouter.get(
-  "/course/:id/grades-average",
+  "/project/:projectId",
   authMiddleware.verifyOrThrow,
   permissionMiddleware.isTeacher,
-  selfAssessmentController.calculateUsersGradesAverageOnCourseByCourseId
-)
-
-// get self assessment by project id
-selfAssessmentRouter.get(
-  "/project/:id",
-  authMiddleware.verifyOrThrow,
-  permissionMiddleware.isTeacher,
+  validator(selfAssessmentValidator.getSelfAssessmentByProjectIdValidator),
   selfAssessmentController.getSelfAssessmentsByProjectId
 )
 
-// create a new project assessment
-selfAssessmentRouter.post(
-  "/",
-  validator(selfAssessmentValidator.createSelfAssessment),
-  selfAssessmentController.createNewSelfAssessment
+// Get the average self assessment grades by course's ID
+selfAssessmentRouter.get(
+  "/course/:courseId/grades-average",
+  authMiddleware.verifyOrThrow,
+  permissionMiddleware.isTeacher,
+  validator(selfAssessmentValidator.getSelfAssessmentByCourseIdValidator),
+  selfAssessmentController.calculateUsersGradesAverageOnCourseByCourseId
 )

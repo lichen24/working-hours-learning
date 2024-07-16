@@ -1,47 +1,62 @@
 import { Request, Response } from "express"
 import { StatusCodes } from "http-status-codes"
 import { z } from "zod"
-import { RequestError } from "../../../utils/errors"
 import { reservableService } from "./reservable.service"
 import { reservableValidator } from "./reservable.validator"
 
+/**
+ * Function to create a new reservable
+ *
+ * Responds with CREATED(201)
+ */
 const createReservable = async (req: Request, res: Response) => {
   const body = req.body as z.infer<
     typeof reservableValidator.createReservableValidator
   >["body"]
-  const computer = await reservableService.create(body)
-  res.json(computer)
+
+  await reservableService.create(body)
+  res.sendStatus(StatusCodes.CREATED)
 }
 
-const updateReservable = async (
-  req: Request<
-    z.infer<typeof reservableValidator.updateReservableValidator>["params"]
-  >,
-  res: Response
-) => {
-  const reservable = await reservableService.update(
-    { id: req.params.reservableId },
-    req.body
-  )
+/**
+ * Function to update a reservable
+ * Takes reservable's ID from URL parameters
+ *
+ * Responds with OK(200) and a json which has the updated reservable object
+ */
+const updateReservable = async (req: Request, res: Response) => {
+  const { reservableId } = req.params as z.infer<
+    typeof reservableValidator.updateReservableValidator
+  >["params"]
+  const body = req.body as z.infer<
+    typeof reservableValidator.updateReservableValidator
+  >["body"]
 
-  res.json(reservable)
+  const reservable = await reservableService.update({ id: reservableId }, body)
+  res.status(StatusCodes.OK).json(reservable)
 }
 
+/**
+ * Function to delete a reservable by its ID
+ * Takes reservable's ID from URL parameters
+ *
+ * Responds with OK(200)
+ */
 const deleteReservable = async (req: Request, res: Response) => {
-  await reservableService.remove(req.params.reservableId)
+  const { reservableId } = req.params as z.infer<
+    typeof reservableValidator.getReservableValidator
+  >["params"]
+
+  await reservableService.remove({ id: reservableId })
   res.sendStatus(StatusCodes.OK)
 }
 
-const getReservable = async (req: Request, res: Response) => {
-  const reservable = await reservableService.getById(req.params.reservableId)
-
-  if (!reservable) {
-    throw new RequestError(StatusCodes.NOT_FOUND, "Reservable not found")
-  }
-
-  res.json(reservable)
-}
-
+/**
+ * Function to get all reservables
+ * Takes type(Computer, meeting space, item) as a query from URL
+ *
+ * Responds with OK(200) and a json which has an array of reservable objects
+ */
 const getAllReservables = async (req: Request, res: Response) => {
   const { type } = req.query as z.infer<
     typeof reservableValidator.getAllReservableValidator
@@ -66,13 +81,28 @@ const getAllReservables = async (req: Request, res: Response) => {
     return Number(lastA) - Number(lastB)
   })
 
-  res.json(sorted)
+  res.status(StatusCodes.OK).json(sorted)
+}
+
+/**
+ * Function to get a reservable by its ID
+ * Takes reservable's ID from URL parameters
+ *
+ * Responds with OK(200) and a json which has a reservable object
+ */
+const getReservable = async (req: Request, res: Response) => {
+  const { reservableId } = req.params as z.infer<
+    typeof reservableValidator.getReservableValidator
+  >["params"]
+
+  const reservable = await reservableService.getById({ id: reservableId })
+  res.status(StatusCodes.OK).json(reservable)
 }
 
 export const reservableController = {
   createReservable,
   updateReservable,
   deleteReservable,
-  getReservable,
   getAllReservables,
+  getReservable,
 }

@@ -1,11 +1,7 @@
 import { z } from "zod"
 
-const createSelfAssessment = z.object({
+const createSelfAssessmentValidator = z.object({
   body: z.object({
-    userId: z.string(),
-    courseId: z.string(),
-    projectId: z.string(),
-
     aboutText: z.string(),
     mainTaskText: z.string(),
     outcomeText: z.string(),
@@ -23,8 +19,39 @@ const createSelfAssessment = z.object({
     overallText: z.string(),
     freeWord: z.string().nullish(),
   }),
+  params: z.object({
+    projectId: z.string(),
+  }),
+})
+
+const getSelfAssessmentValidator = z.object({
+  params: z.object({
+    id: z.string(),
+  }),
+})
+
+const getSelfAssessmentByUserIdValidator = z.object({
+  params: z.object({
+    userId: z.string(),
+  }),
+})
+
+const getSelfAssessmentByCourseIdValidator = z.object({
+  params: z.object({
+    courseId: z.string(),
+  }),
+})
+
+const getSelfAssessmentByProjectIdValidator = z.object({
+  params: z.object({
+    projectId: z.string(),
+  }),
 })
 
 export const selfAssessmentValidator = {
-  createSelfAssessment,
+  createSelfAssessmentValidator,
+  getSelfAssessmentValidator,
+  getSelfAssessmentByUserIdValidator,
+  getSelfAssessmentByCourseIdValidator,
+  getSelfAssessmentByProjectIdValidator,
 }

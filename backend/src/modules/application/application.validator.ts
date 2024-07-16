@@ -1,6 +1,12 @@
 import { z } from "zod"
 
-const createApplicationValidation = z.object({
+const getApplicationValidator = z.object({
+  params: z.object({
+    id: z.string(),
+  }),
+})
+
+const createApplicationValidator = z.object({
   body: z.object({
     openPositionId: z.string(),
     priority: z
@@ -13,13 +19,7 @@ const createApplicationValidation = z.object({
   }),
 })
 
-const getApplicationValidation = z.object({
-  params: z.object({
-    applicationId: z.string(),
-  }),
-})
-
 export const applicationValidator = {
-  createApplicationValidation,
-  getApplicationValidation,
+  createApplicationValidator,
+  getApplicationValidator,
 }

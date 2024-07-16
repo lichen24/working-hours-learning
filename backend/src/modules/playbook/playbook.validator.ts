@@ -1,54 +1,43 @@
 import { z } from "zod"
 
-//This is a boolean for checking if the playbook is accepted (filled completely)
-const accepted = z.boolean()
-const internshipLength = z.number().optional()
-
-const createPlaybook = z.object({
+const createPlaybookValidator = z.object({
   body: z.object({
-    accepted,
-    internshipLength,
+    accepted: z.boolean(),
+    internshipLength: z.number().optional(),
   }),
 })
 
-const putPlaybookByStudentId = z.object({
+const updatePlaybookByIdValidator = z.object({
   body: z.object({
     internshipLength: z.number(),
   }),
-  params: z.object({
-    studentId: z.string(),
-  }),
-})
-
-const getPlaybookById = z.object({
   params: z.object({
     id: z.string(),
   }),
 })
 
-const getPlaybookByStudentId = z.object({
+const getPlaybookByIdValidator = z.object({
+  params: z.object({
+    id: z.string(),
+  }),
+})
+
+const getPlaybookByStudentIdValidator = z.object({
   params: z.object({
     studentId: z.string(),
   }),
 })
 
-const getPlaybookByCourseId = z.object({
+const getPlaybookByCourseIdValidator = z.object({
   params: z.object({
     courseId: z.string(),
   }),
 })
 
-const deletePlaybookById = z.object({
-  params: z.object({
-    id: z.string(),
-  }),
-})
-
 export const playbookValidator = {
-  createPlaybook,
-  getPlaybookById,
-  getPlaybookByCourseId,
-  getPlaybookByStudentId,
-  deletePlaybookById,
-  putPlaybookByStudentId,
+  createPlaybookValidator,
+  updatePlaybookByIdValidator,
+  getPlaybookByIdValidator,
+  getPlaybookByStudentIdValidator,
+  getPlaybookByCourseIdValidator,
 }

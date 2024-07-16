@@ -1,21 +1,12 @@
-# Project Module
+# Reservable module
 
 `/api/v1/varausapp/reservable`
 
-## List all reservable's
+## List all reservables
 
 **Endpoint:** `GET /all`
 
 **Description:** Retrieves a list of all reservables (computers, items, meeting spaces).
-
-**Query Parameters:**
-
-- `type`: You can specify the type of reservable: "Computer", "Item", "MeetingSpace"
-
-**Response:**
-
-- 500 Internal Server Error
-- 200 OK
 
 **Body Response:**
 
@@ -23,50 +14,48 @@
 // Response will be an array
 const body: Reservable[]
 
-export interface Reservable {
-    id: string
-    name: string
-    location: string
-    isEnabled: boolean
-    type: ReservableType
+interface Reservable {
+  id: string
+  name: string
+  location: string
+  type: ReservableType
+  isEnabled: boolean
 
-    createdAt: string // ISO date as string
-    updatedAt: string // ISO date as string
+  createdAt: string // ISO date as string
+  updatedAt: string // ISO date as string
 }
+```
 
-export enum ReservableType {
+```typescript
+enum ReservableType {
   Computer = "Computer"
   Item = "Item"
   MeetingSpace = "MeetingSpace"
 }
 ```
 
-**Example Response:**
+**Zod Schema:**
 
-```json
-[
-  {
-    "id": "052cb4e7-eb1a-48cc-9063-36fec8e5d691",
-    "name": "Computer 17",
-    "location": "Computer 17",
-    "type": "Computer",
-    "isEnabled": true,
-    "createdAt": "2024-05-24T09:23:57.494Z",
-    "updatedAt": "2024-05-24T09:23:57.494Z"
-  },
-  {
-    "id": "0754efcf-9de8-4d33-93f5-868febe79a4c",
-    "name": "Computer 1",
-    "location": "Computer 1",
-    "type": "Computer",
-    "isEnabled": true,
-    "createdAt": "2024-05-24T09:23:57.494Z",
-    "updatedAt": "2024-05-24T09:23:57.494Z"
-  }
-]
+```typescript
+const getAllReservableValidator = z.object({
+  query: z.object({
+    type: z
+      .enum([
+        ReservableType.Computer,
+        ReservableType.MeetingSpace,
+        ReservableType.Item,
+      ])
+      .optional(),
+  }),
+})
 ```
 
-## Get Reservable by ID
+**Response:**
+
+- 500 Internal Server Error
+- 200 OK
+
+## Get reservable by ID
 
 **Endpoint:** `GET /:reservableId`
 
@@ -74,13 +63,52 @@ export enum ReservableType {
 
 - `reservableId`: The unique identifier of a reservable (UUID)
 
+**Example Response:**
+
+```typescript
+interface Reservable {
+  id: string
+  name: string
+  location: string
+  type: ReservableType
+  isEnabled: boolean
+  createdAt: Date
+  updatedAt: Date
+}
+```
+
+```typescript
+enum ReservableType {
+  Computer = "Computer",
+  Item = "Item",
+  MeetingSpace = "MeetingSpace",
+}
+```
+
+**Zod Schema:**
+
+```typescript
+const getReservableValidator = z.object({
+  params: z.object({
+    reservableId: z.string().uuid(),
+  }),
+})
+```
+
 **Response:**
 
 - 500 Internal Server Error
 - 404 Not Found
+  - Reservable with that ID not found
+- 400 Bad Request
+  - Request validation failed
 - 200 OK
 
-**Example Response:**
+## Add new reservable
+
+**Endpoint:** `POST /`
+
+**Body:**
 
 ```typescript
 interface Reservable {
@@ -100,41 +128,34 @@ enum ReservableType {
 }
 ```
 
-## Add New Reservable
-
-**Endpoint:** `POST /`
-
-**Body:**
+**Zod Schema:**
 
 ```typescript
-const body = z.object({
-  name: z.string().min(1).max(20),
-  location: z.string().min(1).max(30),
-  type: z.enum([
-    ReservableType.Computer,
-    ReservableType.MeetingSpace,
-    ReservableType.Item,
-  ]),
-  isEnabled: z.boolean().optional(),
+const createReservableValidator = z.object({
+  body: z.object({
+    name: z.string().min(1).max(20),
+    location: z.string().min(1).max(30),
+    type: z.enum([
+      ReservableType.Computer,
+      ReservableType.MeetingSpace,
+      ReservableType.Item,
+    ]),
+    isEnabled: z.boolean().optional(),
+  }),
 })
-
-enum ReservableType {
-  Computer = "Computer",
-  Item = "Item",
-  MeetingSpace = "MeetingSpace",
-}
 ```
 
 **Response:**
 
 - 500 Internal Server Error
 - 403 Forbidden
-  - You do not have the permission to create projects
+  - You do not have the permission to create reservable
 - 400 Bad Request
-- 404 Not Found
+  - There is a reservable with that name already
+  - Request validation failed
 - 200 OK
 
-## Update Reservable
+## Update reservable
 
 **Endpoint:** `PUT /:reservableId`
 
@@ -157,28 +178,42 @@ enum ReservableType {
   Item = "Item",
   MeetingSpace = "MeetingSpace",
 }
+```
 
-// Zod schema
-const updateSchema = z.object({
-  name: z.string().min(1).max(20).optional(),
-  location: z.string().min(1).max(30).optional(),
-  type: z
-    .enum([
-      ReservableType.Computer,
-      ReservableType.MeetingSpace,
-      ReservableType.Item,
-    ])
-    .optional(),
-  isEnabled: z.boolean().optional(),
+**Zod Schema:**
+
+```typescript
+const updateReservableValidator = z.object({
+  params: z.object({
+    reservableId: z.string().uuid(),
+  }),
+  body: z.object({
+    name: z.string().min(1).max(20).optional(),
+    location: z.string().min(1).max(30).optional(),
+    type: z
+      .enum([
+        ReservableType.Computer,
+        ReservableType.MeetingSpace,
+        ReservableType.Item,
+      ])
+      .optional(),
+    isEnabled: z.boolean().optional(),
+  }),
 })
 ```
 
 **Response:**
 
 - 500 Internal Server Error
+- 404 Not Found
+  - Reservable with that ID not found
+- 403 Forbidden
+  - You do not have the permission to update reservables
+- 400 Bad Request
+  - Request validation failed
 - 200 OK
 
-## Delete Reservable
+## Delete reservable
 
 **Endpoint:** `POST /:reservableId`
 
@@ -189,4 +224,20 @@ const updateSchema = z.object({
 **Response:**
 
 - 500 Internal Server Error
+- 403 Forbidden
+  - You do not have the permission to create projects
+- 400 Bad Request
+  - Request validation failed
+- 404 Not Found
+  - Reservable with that ID not found
 - 200 OK
+
+**Zod Schema:**
+
+```typescript
+const getReservableValidator = z.object({
+  params: z.object({
+    reservableId: z.string().uuid(),
+  }),
+})
+```

@@ -1,13 +1,14 @@
-import client from "../../db/prisma"
-import { z } from "zod"
-import { Prisma } from "@prisma/client"
-import { RequestError } from "../../utils/errors"
 import { StatusCodes } from "http-status-codes"
-import { projectWeekValidator } from "./projectWeek.validator"
+import { Prisma } from "@prisma/client"
+import client from "../../db/prisma"
+import { RequestError } from "../../utils/errors"
+import { getCurrentWeekNumber } from "./projectWeek.utils"
 
 /**
- * TODO: get: Is this needed? It isn't used anywhere. Route needs completion? DO LATER
+ * ! NEEDS REFACTORING
+ * TODO: REFACTOR
  */
+
 
 /**
  * Function to create a new week entry
@@ -16,8 +17,27 @@ import { projectWeekValidator } from "./projectWeek.validator"
  * @returns created week entry object
  */
 const create = async (data: Prisma.ProjectWeekUncheckedCreateInput) => {
-  await getProject({ id: data.projectId })
-  await getCourse({ id: data.courseId })
+  const course = await client.course.findUnique({
+    where: { id: data.courseId },
+  })
+
+  const project = await client.project.findUnique({
+    where: { id: data.projectId },
+  })
+
+  if (!course) {
+    throw new RequestError(
+      StatusCodes.NOT_FOUND,
+      "Course with that ID not found!"
+    )
+  }
+
+  if (!project) {
+    throw new RequestError(
+      StatusCodes.NOT_FOUND,
+      "Project with that ID not found!"
+    )
+  }
 
   return await client.projectWeek.create({
     data,
@@ -25,26 +45,14 @@ const create = async (data: Prisma.ProjectWeekUncheckedCreateInput) => {
 }
 
 /**
- * Function to get a unique project week
- * ? This isn't used anywhere, is this necessary?
- * ? Route needs to be completed?
- * ? What is this supposed to be?
- */
-const get = async (unique: Prisma.ProjectWeekWhereUniqueInput) => {
-  return await client.projectWeek.findUnique({
-    where: unique,
-  })
-}
-
-/**
  * Function to update a project week
  *
- * @param data - All necessary data for the Project week entry
+ * @param input - All necessary data for the Project week entry
  * @param where - Week's ID
  * @returns - updated project Week entry object
  */
 const update = async (
-  data: Prisma.ProjectWeekUpdateInput,
+  input: Prisma.ProjectWeekUpdateInput,
   where: Prisma.ProjectWeekWhereUniqueInput
 ) => {
   const existingWeekEntry = await client.projectWeek.findUnique({
@@ -57,20 +65,20 @@ const update = async (
 
   return await client.projectWeek.update({
     where,
-    data,
+    data: input,
   })
 }
 
 /**
  * Function to send project week
- * 
+ *
  * ? Should sent automatically be set to true when routed to this instead of body?
- * @param data - boolean field sent, body should include true
+ * @param input - boolean field sent, body should include true
  * @param where - Week ID which comes from URL params
  * @returns - updated project week object
  */
 const sendWeek = async (
-  data: Prisma.ProjectWeekUpdateInput,
+  input: Prisma.ProjectWeekUpdateInput,
   where: Prisma.ProjectWeekWhereUniqueInput
 ) => {
   const existingWeekEntry = await client.projectWeek.findUnique({
@@ -81,7 +89,7 @@ const sendWeek = async (
     throw new RequestError(StatusCodes.NOT_FOUND, "Week entry not found!")
   }
 
-  if (!data.sent) {
+  if (!input.sent) {
     throw new RequestError(
       StatusCodes.BAD_REQUEST,
       "Sent must be changed to true!"
@@ -90,70 +98,8 @@ const sendWeek = async (
 
   return await client.projectWeek.update({
     where,
-    data,
+    data: input,
   })
-}
-
-/**
- * Function to get project weeks by user's ID
- *
- * @param unique - user's ID
- * @returns - an array of project week objects
- */
-const getWeeksByUserId = async (
-  unique: Prisma.ProjectWeekWhereUniqueInput["userId"]
-) => {
-  const projectWeek = await client.projectWeek.findMany({
-    where: { userId: unique },
-  })
-  if (projectWeek.length === 0) {
-    throw new RequestError(
-      StatusCodes.NOT_FOUND,
-      "Weeks not found for this user!"
-    )
-  }
-  return projectWeek
-}
-
-/**
- * Function to get current project week by currently logged in user
- *
- * @param userId - User's ID
- * @returns Array of project week objects from current week
- */
-const getCurrentWeek = async (unique: Prisma.ProjectWeekWhereUniqueInput["userId"]) => {
-  const week = getCurrentWeekNumber()
-
-  const currentWeek = await client.projectWeek.findMany({
-    where: { userId: unique, week },
-  })
-
-  if (currentWeek.length === 0) {
-    throw new RequestError(StatusCodes.NOT_FOUND, "Week not found")
-  }
-
-  return currentWeek
-}
-
-/**
- * Function to get all project weeks in a course
- *
- * @param unique - object which includes ID of the logged in user and the course's ID from params
- * @returns - an array of project week objects
- */
-const getAllWeeksInCourse = async (input: Prisma.ProjectWeekWhereInput) => {
-  const projectWeeks = await client.projectWeek.findMany({
-    where: { courseId: input.courseId, userId: input.userId },
-  })
-
-  if (projectWeeks.length === 0) {
-    throw new RequestError(
-      StatusCodes.NOT_FOUND,
-      "No work weeks found under this course!"
-    )
-  }
-
-  return projectWeeks
 }
 
 /**
@@ -178,106 +124,72 @@ const deleteByWeekId = async (
 }
 
 /**
- * Function to get course's information, checks if the course exists
+ * Function to get current project week by currently logged in user
  *
- * @param unique - Course's ID
- * @returns course object
+ * @param userId - User's ID
+ * @returns Array of project week objects from current week
  */
-const getCourse = async (unique: Prisma.CourseWhereUniqueInput) => {
-  const course = await client.course.findUnique({
-    where: unique,
+const getCurrentWeek = async (
+  unique: Prisma.ProjectWeekWhereUniqueInput["userId"]
+) => {
+  const week = getCurrentWeekNumber()
+
+  const currentWeek = await client.projectWeek.findMany({
+    where: { userId: unique, week },
   })
 
-  if (!course) {
-    throw new RequestError(
-      StatusCodes.NOT_FOUND,
-      "Course with that ID not found!"
-    )
+  if (!currentWeek.length) {
+    throw new RequestError(StatusCodes.NOT_FOUND, "Week not found")
   }
-
-  return course
+  return currentWeek
 }
 
 /**
- * Function to get Project's information and checking if it exists
+ * Function to get project weeks by user's ID
  *
- * @param unique - project's ID
- * @returns project object
+ * @param unique - user's ID
+ * @returns - an array of project week objects
  */
-const getProject = async (unique: Prisma.ProjectWhereUniqueInput) => {
-  const project = await client.project.findUnique({
-    where: unique,
+const getWeeksByUserId = async (input: Prisma.ProjectWeekWhereInput) => {
+  const projectWeek = await client.projectWeek.findMany({
+    where: input,
   })
 
-  if (!project) {
+  if (!projectWeek.length) {
     throw new RequestError(
       StatusCodes.NOT_FOUND,
-      "Project with that ID not found!"
+      "Weeks not found for this user!"
     )
   }
-
-  return project
+  return projectWeek
 }
 
 /**
- * This function is used to get the current week's number
- * ? Library to do this?
+ * Function to get all project weeks in a course
  *
- * @returns - current week's numerical value
+ * @param unique - object which includes ID of the logged in user and the course's ID from params
+ * @returns - an array of project week objects
  */
-const getCurrentWeekNumber = (): number => {
-  //Gets current date
-  const currentDate = new Date()
-  //Gets 1st of january from current year
-  const januaryFirst = new Date(currentDate.getFullYear(), 0, 1)
+const getAllWeeksInCourse = async (input: Prisma.ProjectWeekWhereInput) => {
+  const projectWeeks = await client.projectWeek.findMany({
+    where: { courseId: input.courseId, userId: input.userId },
+  })
 
-  let daysUntilNextMonday: number
-  //Calculate how many days till the next monday
-  //If january 1st is monday, set the next monday to be now
-  //Otherwise calculate how many days left till next monday
-  if (januaryFirst.getDay() === 1) {
-    daysUntilNextMonday = 0
-  } else {
-    daysUntilNextMonday = 7 - (januaryFirst.getDay() % 7)
-  }
-  //Calculates the date of next monday
-  const nextMonday = new Date(
-    currentDate.getFullYear(),
-    0,
-    januaryFirst.getDate() + daysUntilNextMonday
-  )
-
-  let weekNumber: number
-
-  //If current date is before than the next monday set week number to 52
-  //For example, if january 1st is on friday and not at the beginning of the week
-  if (currentDate < nextMonday) {
-    weekNumber = 52
-  }
-  //If current date is after next monday calculate the week number
-  if (currentDate > nextMonday) {
-    weekNumber = Math.ceil(
-      (currentDate.getTime() - nextMonday.getTime()) / (24 * 3600 * 1000) / 7
+  if (!projectWeeks.length) {
+    throw new RequestError(
+      StatusCodes.NOT_FOUND,
+      "No work weeks found under this course!"
     )
-  } else {
-    //If the current date is the next monday (Jan 1st is on monday) it is the first week
-    weekNumber = 1
   }
-
-  return weekNumber
+  return projectWeeks
 }
-
-//gives into api console whats the current week is
-console.log(`Current week number is: ${getCurrentWeekNumber()}`)
 
 export const projectWeekService = {
   create,
-  get,
   update,
   sendWeek,
-  getWeeksByUserId,
-  getCurrentWeek,
-  getAllWeeksInCourse,
   deleteByWeekId,
-  getCurrentWeekNumber,
+  getCurrentWeek,
+  getWeeksByUserId,
+  getAllWeeksInCourse,
 }

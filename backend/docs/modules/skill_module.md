@@ -1,18 +1,27 @@
-# Skill Module
+# X module
 
-`/api/v1/skill`
+`/api/v1/X`
 
-## List Skills
+## List all X
 
-Endpoint: `GET /:trackTypes`
+**Endpoint:** `GET /`
 
-Retrieves a list of all skills filtered by track type (study, competence, or all).
+**Path parameters:**
 
-**Query Parameters:**
+**Description:**
 
-- `trackTypes`: The type of track to filter the skills by. Possible values are `study`, `competence`, or `all`.
+**Response:**
 
-**Responses:**
+**Body response:**
 
-- 200 OK
-- 500 Internal Server Error
+```typescript
+
+```
+
+**Zod schema:**
+
+```typescript
+
+```
+
+### Submodules

@@ -1,31 +1,31 @@
+import { ApplicationStatus, WorkType } from "@prisma/client"
 import { languageMap } from "../../src/db/languages"
 import client from "../../src/db/prisma"
 import {
-  generateFakeStudents,
   hardcodedCompetenceTracks,
   hardcodedCourse,
-  hardcodedMemberRoles,
+  hardcodedEvents,
+  hardcodedFakeUsers,
+  hardcodedNotifications,
   hardcodedOpenPositions,
-  hardcodedProjectPositions,
-  hardcodedProjects,
-  hardcodedRoles,
-  hardcodedSampleUsers,
-  hardcodedSkills,
-  hardcodedStudyTracks,
-  hardcodedProjectApplications,
-  hardcodedUserRoles,
-  hardcodedUserSkills,
+  hardcodedPeerAssessments,
   hardcodedPlayBookEntries,
+  hardcodedProjectApplications,
+  hardcodedProjectPositions,
   hardcodedProjectSkills,
   hardcodedProjectWeeks,
   hardcodedProjectWorks,
+  hardcodedProjects,
+  hardcodedRoles,
+  hardcodedSampleUsers,
   hardcodedSelfAssessments,
-  hardcodedPeerAssessments,
-  hardcodedEvents,
-  hardcodedNotifications,
+  hardcodedSkills,
+  hardcodedStudyTracks,
+  hardcodedUserRoles,
+  hardcodedUserSkills,
 } from "./data"
+import { randomItem } from "./utils"
 import { generateReservables } from "./varausapp-data"
-import { ApplicationStatus } from "@prisma/client"
 
 async function main() {
   //  Varausapp seed data   //
@@ -111,8 +111,7 @@ async function main() {
     }
   }
 
-  const fakeUsers = generateFakeStudents(40)
-  for (const user of [...hardcodedSampleUsers, ...fakeUsers]) {
+  for (const user of [...hardcodedSampleUsers, ...hardcodedFakeUsers]) {
     const randomStudyTrack = randomItem(hardcodedStudyTracks)
     const randomCompetenceTrack = randomItem(hardcodedCompetenceTracks)
 
@@ -135,7 +134,7 @@ async function main() {
     }
   }
 
-  const user = [...hardcodedSampleUsers, ...fakeUsers]
+  const usersList = [...hardcodedSampleUsers, ...hardcodedFakeUsers]
   for (const project of [...hardcodedProjects]) {
     const { languages, projectPhases, ...data } = project
     try {
@@ -169,16 +168,16 @@ async function main() {
       console.error(`Failed to create course with name "${course.name}"`)
     }
   }
-  for (let i = 0; i < user.length; i++) {
+  for (let i = 0; i < usersList.length; i++) {
     const course = hardcodedCourse[i % 5]
     try {
       await client.coursesOnStudent.create({
         data: {
           courseId: course.id,
-          studentId: user[i].id,
+          studentId: usersList[i].id,
         },
       })
-      console.log(`Created "${user[i].email}" on "${course.id}"`)
+      console.log(`Created "${usersList[i].email}" on "${course.id}"`)
     } catch (err) {
       console.log(err)
       console.log(`Failed to create student on "${course.id}"`)
@@ -199,45 +198,36 @@ async function main() {
     }
   }
 
-  for (let i = 0; i < 16; i++) {
-    const memberPosition = hardcodedProjectPositions[i % 16]
-    const randomMember = user[i % 14]
+  for (const memberPosition of hardcodedProjectPositions) {
     try {
       await client.projectMemberPosition.create({
         data: {
           ...memberPosition,
-          userId: randomMember.id,
+          roles: {
+            createMany: {
+              data: memberPosition.roles.map((roleId) => ({ roleId })),
+            },
+          },
         },
       })
       console.log(
-        `Created "${memberPosition.id}" on project for "${randomMember.email}"`
+        `Created member position "${memberPosition.id}" on project for user "${memberPosition.userId}"`
       )
     } catch (err) {
       console.log(err)
       console.error(
-        `Failed to create "${memberPosition.id}" on project for "${randomMember.email}"`
+        `Failed to create member position "${memberPosition.id}" on project for user "${memberPosition.userId}"`
       )
     }
   }
 
-  for (const memberRole of [...hardcodedMemberRoles]) {
-    try {
-      await client.rolesOnProjectMembers.create({
-        data: memberRole,
-      })
-      console.log("Created role on project")
-    } catch (err) {
-      console.log(err)
-      console.error(`Failed to create role on project`)
-    }
-  }
   const statusTypes = [
     ApplicationStatus.OPEN,
     ApplicationStatus.ACCEPTED,
     ApplicationStatus.REJECTED,
   ]
   for (let i = 0; i < 12; i++) {
-    const randomUser = user[i]
+    const randomUser = usersList[i]
     const project = hardcodedProjects[i % 4]
     const role = hardcodedRoles[i % 4]
     const application = hardcodedProjectApplications[i % 3]
@@ -264,7 +254,7 @@ async function main() {
 
   for (let i = 0; i < 30; i++) {
     const userRole = hardcodedUserRoles[i % 4]
-    const randomUser = user[i % 26]
+    const randomUser = usersList[i % 26]
     let randomInterest = randomItem([true, false])
     try {
       await client.rolesOnUser.create({
@@ -283,7 +273,7 @@ async function main() {
 
   for (let i = 0; i < 30; i++) {
     const userSkill = hardcodedUserSkills[i % 4]
-    const randomUser = user[i % 26]
+    const randomUser = usersList[i % 26]
     let randomInterest = randomItem([true, false])
 
     try {
@@ -307,7 +297,7 @@ async function main() {
 
   for (let i = 0; i < 16; i++) {
     const playbookEntry = hardcodedPlayBookEntries[i % 7]
-    const randomUser = user[i]
+    const randomUser = usersList[i]
     let length = 0
     if (playbookEntry.internshipLength !== 0) {
       length = randomItem([7, 14])
@@ -347,8 +337,9 @@ async function main() {
       )
     }
   }
+  const workTypes = [WorkType.ONSITE, WorkType.REMOTE]
   for (let i = 0; i < 15; i++) {
-    const randomUser = user[i % 12]
+    const randomUser = usersList[i % 12]
     const project = hardcodedProjects[i % 4]
     const course = hardcodedCourse[i % 5]
     const entryNumberId = "Entry" + i
@@ -356,6 +347,7 @@ async function main() {
     let randomAcceptStatus = randomItem([true, false])
     let randomStatus = randomItem([true, false])
     const randomWeekNr = randomItem([40, 50, 51, 43, 35, 2])
+    const randomWorkType = randomItem(workTypes)
 
     let comment = ""
     if (!randomAcceptStatus) {
@@ -394,7 +386,7 @@ async function main() {
           userId: randomUser.id,
           courseId: course.id,
           weekId: entryNumberId,
-          remoteWork: randomStatus,
+          workType: randomWorkType,
           adminsComment: comment,
           roleId: randomRole.id,
         },
@@ -407,7 +399,7 @@ async function main() {
   }
 
   for (let i = 0; i < 15; i++) {
-    const randomUser = user[i]
+    const randomUser = usersList[i]
     const course = hardcodedCourse[i % 5]
     const project = hardcodedProjects[i % 4]
     const selfAssessment = hardcodedSelfAssessments[i % 2]
@@ -434,8 +426,8 @@ async function main() {
 
   for (let i = 0; i < 15; i++) {
     const peerAssessment = hardcodedPeerAssessments[i % 2]
-    const assesserId = user[i % 15]
-    const assessedId = user[(i + 1) % 7]
+    const assesserId = usersList[i % 15]
+    const assessedId = usersList[(i + 1) % 7]
     const assessmentId = peerAssessment.id + i
     const courseId = hardcodedCourse[(i + 1) % 4].id
     const projectId = hardcodedProjects[i % 4].id
@@ -461,7 +453,7 @@ async function main() {
 
   for (let i = 0; i < 15; i++) {
     const notification = hardcodedNotifications[i % 4]
-    const randomUser = user[i]
+    const randomUser = usersList[i]
     const noteId = "Notification " + i
     try {
       await client.notification.create({
@@ -501,7 +493,3 @@ main()
   .finally(async () => {
     await client.$disconnect()
   })
-
-function randomItem<T>(items: T[]) {
-  return items[Math.floor(Math.random() * items.length)]
-}

@@ -1,0 +1,12 @@
+### Get a single application by ID
+GET http://localhost:3001/api/v1/application/Application0
+
+### Create a new application on a project
+POST http://localhost:3001/api/v1/application/
+Content-Type: application/json
+
+{
+    "openPositionId": "projOne open back",
+    "priority": 2,
+    "body": "test"
+}

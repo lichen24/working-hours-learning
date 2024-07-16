@@ -1,295 +1,208 @@
-import client from "../../db/prisma"
-import { ProjectWorkValidator } from "./projectWork.validator"
-import { z } from "zod"
-import { Prisma } from "@prisma/client"
-import { RequestError } from "../../utils/errors"
 import { StatusCodes } from "http-status-codes"
+import { Prisma } from "@prisma/client"
+import client from "../../db/prisma"
+import { RequestError } from "../../utils/errors"
 
 /**
- * TODO: Refactor everything
- * TODO: Commenting
- * TODO: Fix error handling
- * TODO: use ID as params in routes when GET instead of body
+ * ! NEEDS REFACTORING
+ * TODO: REFACTOR
  */
 
-//Service for creating project work
-const create = async (
-  input: z.infer<typeof ProjectWorkValidator.createProjectWork>["body"],
-  id: string
-) => {
-  const week = await client.projectWork.create({
-    data: {
-      ...input,
-      userId: id,
-    },
-  })
-  if (!week) {
-    throw new RequestError(StatusCodes.CONFLICT, "Exists or bad query")
-  } else return week
+/**
+ * Function to create project work entry
+ *
+ * @param data - All necessary data to create project work entry
+ * @returns - Created project work entry object
+ *
+ * ! Need to add error handling
+ * ? Is the relation to work week project needed
+ * ? Does project week even need project?
+ * ? is it meant to be a single week where all work goes under? then automation for it?
+ */
+const create = async (data: Prisma.ProjectWorkUncheckedCreateInput) => {
+  return await client.projectWork.create({ data })
 }
 
+/**
+ * Function to update existing project work entry
+ *
+ * @param input - Update data: Start and end time, description, role and is the work remote
+ * @param where - ID of the project work entry
+ * @returns - Updated project work object
+ */
 const update = async (
-  data: z.infer<typeof ProjectWorkValidator.updateProjectWork>["body"]
+  input: Prisma.ProjectWorkUpdateInput,
+  where: Prisma.ProjectWorkWhereUniqueInput
 ) => {
-  const workUpdate = await client.projectWork.update({
-    where: { id: data.id },
-    data,
+  const existingWorkEntry = await client.projectWork.findUnique({
+    where,
   })
-  if (!workUpdate) {
-    throw new RequestError(StatusCodes.NOT_FOUND, "works not found")
+
+  if (!existingWorkEntry) {
+    throw new RequestError(StatusCodes.NOT_FOUND, "Work entry not found!")
   }
-  return workUpdate
+
+  return await client.projectWork.update({
+    where,
+    data: input,
+  })
 }
 
-const verify = async (
-  unique: Prisma.ProjectWorkWhereUniqueInput["id"],
-  data: z.infer<typeof ProjectWorkValidator.verifyProjectWork>["body"]
-) => {
-  const workUpdate = await client.projectWork.update({
-    where: { id: unique },
-    data,
-  })
-  if (!workUpdate) {
-    throw new RequestError(StatusCodes.NOT_FOUND, "work not found")
-  }
-  return workUpdate
-}
-
-//Service for getting existing project work
-const get = async (unique: Prisma.ProjectWorkWhereUniqueInput) => {
-  const work = await client.projectWork.findUnique({
-    where: unique,
-  })
-  return work
-}
-const getall = async (weekId: string) => {
-  return await client.projectWork.findMany({
-    where: { weekId: weekId },
-  })
-}
-//Gets users week
-const getUsersWeek = async (
-  userId: string,
-  input: z.infer<typeof ProjectWorkValidator.projectWorkWeekGet>["body"]
-) => {
-  const week = await client.projectWork.findMany({
-    where: { weekId: input.weekId, userId: userId },
-  })
-  if (!week) {
-    throw new RequestError(StatusCodes.NOT_FOUND, "Non-existent user or week")
-  } else {
-    return week
-  }
-}
-//Gets users course
-const getCourse = async (unique: Prisma.CourseWhereUniqueInput) => {
-  const course = await client.course.findUnique({
-    where: unique,
-  })
-  if (!course) {
-    throw new RequestError(StatusCodes.NOT_FOUND, "Foreign key error")
-  }
-  return course
-}
-//Gets users project
-const getProject = async (unique: Prisma.ProjectWhereUniqueInput) => {
-  const project = await client.project.findUnique({
-    where: unique,
-  })
-  if (!project) {
-    throw new RequestError(StatusCodes.NOT_FOUND, "Foreign key error")
-  }
-  return project
-}
-//Gets users week used for checking if exists the projectWeek could most likely be merged with getUsersWeek
-const getWeek = async (unique: Prisma.ProjectWeekWhereUniqueInput) => {
-  const project = await client.projectWeek.findUnique({
-    where: unique,
-  })
-  if (!project) {
-    throw new RequestError(StatusCodes.NOT_FOUND, "Foreign key error")
-  }
-  return project
-}
-//Get all hours done for course
-const getCourseAllHours = async (
-  userId: string,
-  data: z.infer<typeof ProjectWorkValidator.getFullCourse>["body"]
-) => {
-  const courseHours = await client.projectWork.findMany({
-    where: {
-      userId: userId,
-      courseId: data.courseId,
-    },
-  })
-  if (!courseHours) {
-    throw new RequestError(
-      StatusCodes.NOT_FOUND,
-      "No work done under user or wrong course"
-    )
-  } else {
-    return courseHours
-  }
-}
-
-const getProjectAllHours = async (
-  userId: string,
-  data: z.infer<typeof ProjectWorkValidator.getFullProject>["body"]
-) => {
-  const projectHours = await client.projectWork.findMany({
-    where: {
-      userId: userId,
-      courseId: data.projectId,
-    },
-  })
-  if (!projectHours) {
-    throw new RequestError(
-      StatusCodes.NOT_FOUND,
-      "No work done under user or wrong project"
-    )
-  } else {
-    return projectHours
-  }
-}
-//Delete work done for project
-const deleteProjectWork = async (
+/**
+ * Function for admin to approve project work entry
+ * Checks if the entry is denied that there has to be a comment
+ *
+ * @param input - Admin's comment and accepted
+ * @param unique  - Project work's ID from URL
+ * @returns - Updated project work object
+ */
+const updateProjectWorkAdmin = async (
+  input: Prisma.ProjectWorkUpdateInput,
   unique: Prisma.ProjectWorkWhereUniqueInput
 ) => {
-  const remove = await client.projectWork.findUnique({
+  const existingWorkEntry = client.projectWork.findUnique({
     where: unique,
   })
-  if (!remove) {
-    throw new RequestError(StatusCodes.NOT_FOUND, "Foreign key error")
-  } else {
-    return remove
+
+  if (!existingWorkEntry) {
+    throw new RequestError(
+      StatusCodes.NOT_FOUND,
+      "Project work entry not found with that ID!"
+    )
   }
+
+  if (!input.accepted && !input.adminsComment) {
+    throw new RequestError(
+      StatusCodes.BAD_REQUEST,
+      "Denied work entries need a comment!"
+    )
+  }
+
+  return await client.projectWork.update({
+    where: unique,
+    data: input,
+  })
 }
 
-const getRole = async (unique: Prisma.RoleWhereUniqueInput) => {
-  const Role = await client.role.findUnique({
+/**
+ * Function to delete project work entry
+ *
+ * @param unique - Project work's ID from URL params
+ * @returns - Deleted project work entry object
+ */
+const deleteProjectWorkEntry = async (
+  unique: Prisma.ProjectWorkWhereUniqueInput
+) => {
+  const existingWorkEntry = await client.projectWork.findUnique({
     where: unique,
   })
-  if (!Role) {
-    throw new RequestError(StatusCodes.NOT_FOUND, "Foreign key error")
-  } else {
-    return Role
-  }
-}
 
-const getInternship = async (unique: Prisma.CourseWhereUniqueInput) => {
-  const Internship = await client.course.findUnique({
+  if (!existingWorkEntry) {
+    throw new RequestError(StatusCodes.NOT_FOUND, "Work entry not found!")
+  }
+
+  return await client.projectWork.delete({
     where: unique,
   })
-  if (!Internship) {
-    throw new RequestError(StatusCodes.NOT_FOUND, "Foreign key error")
-  } else {
-    return Internship.isInternship
+}
+
+/**
+ * Function to get a single project work entry by it's ID
+ *
+ * @param unique - ID of the project work entry
+ * @returns - Project work entry object
+ */
+const getProjectWorkById = async (
+  unique: Prisma.ProjectWorkWhereUniqueInput
+) => {
+  const projectWorkEntry = await client.projectWork.findUnique({
+    where: unique,
+  })
+
+  if (!projectWorkEntry) {
+    throw new RequestError(
+      StatusCodes.NOT_FOUND,
+      "Project work entry with that ID not found!"
+    )
   }
+
+  return projectWorkEntry
 }
 
-const getRemoteHoursCourse = async (
-  userId: string,
-  data: z.infer<typeof ProjectWorkValidator.getFullCourse>["body"]
-) => {
-  const Hours = await client.projectWork.findMany({
-    where: {
-      userId: userId,
-      courseId: data.courseId,
-      remoteWork: true,
-    },
+/**
+ * Function to get project work by week's ID for currently logged in user
+ *
+ * @param input - Includes user's ID and week's ID
+ * @returns - An array of project work entry objects
+ */
+const getProjectWorkByWeekId = async (input: Prisma.ProjectWorkWhereInput) => {
+  const projectWorkEntries = await client.projectWork.findMany({
+    where: input,
   })
-  return Hours
+
+  if (!projectWorkEntries.length && !input.workType) {
+    throw new RequestError(
+      StatusCodes.NOT_FOUND,
+      "No project work entries not found!"
+    )
+  }
+
+  return projectWorkEntries
 }
 
-const getOnsiteHoursCourse = async (
-  userId: string,
-  data: z.infer<typeof ProjectWorkValidator.getFullCourse>["body"]
+/**
+ * Function to get all project work entries by course's ID and user's ID
+ *
+ * @param input - Includes user's ID and course's ID
+ * @returns - An array of project work entry objects
+ */
+const getProjectWorkByCourseId = async (
+  input: Prisma.ProjectWorkWhereInput
 ) => {
-  const Hours = await client.projectWork.findMany({
-    where: {
-      userId: userId,
-      courseId: data.courseId,
-      remoteWork: false,
-    },
+  const projectWorkEntries = await client.projectWork.findMany({
+    where: input,
   })
-  return Hours
+
+  if (!projectWorkEntries.length && !input.workType) {
+    throw new RequestError(
+      StatusCodes.NOT_FOUND,
+      "No project work entries found!"
+    )
+  }
+
+  return projectWorkEntries
 }
 
-const getRemoteHoursProject = async (
-  userId: string,
-  data: z.infer<typeof ProjectWorkValidator.getFullProject>["body"]
+/**
+ * Function to get project work by project's ID for currently logged in user
+ *
+ * @param input - Includes user's ID and project's ID
+ * @returns - An array of project work entry objects
+ */
+const getProjectWorkByProjectId = async (
+  input: Prisma.ProjectWorkWhereInput
 ) => {
-  const Hours = await client.projectWork.findMany({
-    where: {
-      userId: userId,
-      courseId: data.projectId,
-      remoteWork: false,
-    },
+  const projectWorkEntries = await client.projectWork.findMany({
+    where: input,
   })
-  return Hours
+
+  if (!projectWorkEntries.length && !input.workType) {
+    throw new RequestError(
+      StatusCodes.NOT_FOUND,
+      "No project work entries found!"
+    )
+  }
+
+  return projectWorkEntries
 }
 
-const getOnsiteHoursProject = async (
-  userId: string,
-  data: z.infer<typeof ProjectWorkValidator.getFullProject>["body"]
-) => {
-  const Hours = await client.projectWork.findMany({
-    where: {
-      userId: userId,
-      projectId: data.projectId,
-      remoteWork: true,
-    },
-  })
-  return Hours
-}
-
-const getRemoteHoursWeek = async (
-  userId: string,
-  data: z.infer<typeof ProjectWorkValidator.projectWorkWeekGet>["body"]
-) => {
-  const Hours = await client.projectWork.findMany({
-    where: {
-      userId: userId,
-      weekId: data.weekId,
-      remoteWork: true,
-    },
-  })
-  return Hours
-}
-const getOnsiteHoursWeek = async (
-  userId: string,
-  data: z.infer<typeof ProjectWorkValidator.projectWorkWeekGet>["body"]
-) => {
-  const Hours = await client.projectWork.findMany({
-    where: {
-      userId: userId,
-      weekId: data.weekId,
-      remoteWork: false,
-    },
-  })
-  return Hours
-}
-const projectWorkService = {
+export const projectWorkService = {
   create,
-  get,
   update,
-  getall,
-  verify,
-  getUsersWeek,
-  getProject,
-  getCourse,
-  getWeek,
-  getCourseAllHours,
-  deleteProjectWork,
-  getProjectAllHours,
-  getRole,
-  getInternship,
-  getRemoteHoursCourse,
-  getOnsiteHoursProject,
-  getOnsiteHoursWeek,
-  getRemoteHoursProject,
-  getRemoteHoursWeek,
-  getOnsiteHoursCourse,
+  updateProjectWorkAdmin,
+  deleteProjectWorkEntry,
+  getProjectWorkById,
+  getProjectWorkByWeekId,
+  getProjectWorkByCourseId,
+  getProjectWorkByProjectId,
 }
-
-export default projectWorkService

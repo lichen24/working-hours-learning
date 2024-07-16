@@ -1,81 +1,54 @@
-import { Privilege } from "@prisma/client"
 import { Request, Response } from "express"
 import { StatusCodes } from "http-status-codes"
 import { z } from "zod"
 import { RequestError } from "../../utils/errors"
-import { courseService } from "../course/course.service"
-import userService from "../users/user.service"
 import { applicationService } from "./application.service"
 import { applicationValidator } from "./application.validator"
 
-async function getApplication(req: Request, res: Response) {
-  const query = req.params as z.infer<
-    typeof applicationValidator.getApplicationValidation
+// Function to get application by it's ID as PM or higher permissions
+// Takes application's ID from URL parameters
+const getApplication = async (req: Request, res: Response) => {
+  const { id } = req.params as z.infer<
+    typeof applicationValidator.getApplicationValidator
   >["params"]
-  const user = await userService.get({ id: req.user!.userId })
 
-  if (!user) {
-    throw new RequestError(StatusCodes.BAD_REQUEST, "User not found.")
-  }
+  const application = await applicationService.getApplicationById({
+    id,
+  })
 
-  if (user.privilege === Privilege.STUDENT) {
-    throw new RequestError(
-      StatusCodes.FORBIDDEN,
-      "You do not have the privilege required to use this action."
-    )
-  }
-
-  const results = await applicationService.getApplicationById(
-    query.applicationId
-  )
-
-  res.json(results)
+  res.status(StatusCodes.OK).json(application)
 }
 
-async function createApplication(req: Request, res: Response) {
-  const {
-    openPositionId,
-    priority,
-    body: applicationContent,
-  } = req.body as z.infer<
-    typeof applicationValidator.createApplicationValidation
+// Function to create new application to project
+const createApplication = async (req: Request, res: Response) => {
+  const body = req.body as z.infer<
+    typeof applicationValidator.createApplicationValidator
   >["body"]
 
-  const positionsOpen =
-    await applicationService.getProjectPositionsOpenCount(openPositionId)
+  const positionsOpen = await applicationService.getProjectPositionsOpenCount({
+    id: body.openPositionId,
+  })
 
   if (positionsOpen === 0) {
     throw new RequestError(
       StatusCodes.BAD_REQUEST,
-      "There are no open positions for this role."
+      "There are no open positions for this role!"
     )
   }
 
-  const isUserInActiveCourse = await courseService.isUserInActiveCourse(
-    req.user!.userId
-  )
+  const openPositionOnProject = await applicationService.getOpenPositionById({
+    id: body.openPositionId,
+  })
 
-  if (!isUserInActiveCourse) {
-    throw new RequestError(
-      StatusCodes.BAD_REQUEST,
-      'Invalid "courseId". You must be in the course you are using as a reason to apply.'
-    )
-  }
-
-  const openPositionOnProject =
-    await applicationService.getOpenPositionById(openPositionId)
-
-  if (!openPositionOnProject) {
-    throw new RequestError(StatusCodes.NOT_FOUND, "Open position not found.")
-  }
-
-  await applicationService.createApplication({
+  const data = {
+    body: body.body,
+    priority: body.priority,
     projectId: openPositionOnProject.projectId,
     applicantId: req.user!.userId,
     roleId: openPositionOnProject.roleId,
-    priority,
-    body: applicationContent,
-  })
+  }
+
+  await applicationService.createApplication(data)
 
   res.sendStatus(StatusCodes.CREATED)
 }

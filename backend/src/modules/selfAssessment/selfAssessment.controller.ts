@@ -1,96 +1,132 @@
 import { Request, Response } from "express"
 import { z } from "zod"
-
 import { StatusCodes } from "http-status-codes"
 import userService from "../users/user.service"
 import { selfAssessmentService } from "./selfAssessment.service"
 import { selfAssessmentValidator } from "./selfAssessment.validator"
+import { courseService } from "../course/course.service"
 
-const getSelfAssessmentById = async (req: Request, res: Response) => {
-  const response = await selfAssessmentService.get({ id: req.params.id })
-
-  if (!response) {
-    return res
-      .status(StatusCodes.NOT_FOUND)
-      .send("The requested self assessment could not be found.")
-  }
-
-  res.json(response)
-}
-
-const getAllSelfAssessments = async (res: Response) => {
-  const response = await selfAssessmentService.getAll()
-
-  if (!response.length) {
-    return res
-      .status(StatusCodes.NOT_FOUND)
-      .send("No self assessment records were found.")
-  }
-
-  res.json(response)
-}
-
+/**
+ * Function to create a new self assessment
+ * Takes project's ID from URL parameters, uses user's highest priority course as courseId
+ *
+ * Responds with CREATED(201)
+ */
 const createNewSelfAssessment = async (req: Request, res: Response) => {
   const body = req.body as z.infer<
-    typeof selfAssessmentValidator.createSelfAssessment
+    typeof selfAssessmentValidator.createSelfAssessmentValidator
   >["body"]
+  const { projectId } = req.params as z.infer<
+    typeof selfAssessmentValidator.createSelfAssessmentValidator
+  >["params"]
 
-  await selfAssessmentService.create(body)
+  const highestPriorityCourse = await courseService.highestPriorityCourse({
+    studentId: req.user!.userId,
+  })
 
-  res
-    .status(StatusCodes.CREATED)
-    .send("Successfully created new self assessment.")
+  const data = {
+    ...body,
+    userId: req.user!.userId,
+    courseId: highestPriorityCourse.courseId,
+    projectId,
+  }
+
+  await selfAssessmentService.create(data)
+  res.sendStatus(StatusCodes.CREATED)
 }
 
+/**
+ * Function to get all self assessments
+ *
+ * Responds with OK(200) and a json which has an array of self assessment objects
+ */
+const getAllSelfAssessments = async (req: Request, res: Response) => {
+  const selfAssessments = await selfAssessmentService.getAll()
+  res.status(StatusCodes.OK).json(selfAssessments)
+}
+
+/**
+ * Function to get self assessment by its ID
+ *
+ * Responds with OK(200) and a json which has a self assessment object
+ */
+const getSelfAssessmentById = async (req: Request, res: Response) => {
+  const { id } = req.params as z.infer<
+    typeof selfAssessmentValidator.getSelfAssessmentValidator
+  >["params"]
+
+  const selfAssessment = await selfAssessmentService.getById({ id })
+  res.status(StatusCodes.OK).json(selfAssessment)
+}
+
+/**
+ * Function to get all self assessments by user's ID
+ * Takes user's ID from URL parameters
+ *
+ * Responds with OK(200) and a json which has an array of self assessment objects
+ */
 const getSelfAssessmentsByUserId = async (req: Request, res: Response) => {
-  const response = await selfAssessmentService.getByUserId(req.params.id)
+  const { userId } = req.params as z.infer<
+    typeof selfAssessmentValidator.getSelfAssessmentByUserIdValidator
+  >["params"]
 
-  if (!response.length) {
-    return res
-      .status(StatusCodes.NOT_FOUND)
-      .send("No self assessments were found for the requested user.")
-  }
-
-  res.json(response)
+  const selfAssessments = await selfAssessmentService.getByUserId({
+    userId,
+  })
+  res.status(StatusCodes.OK).json(selfAssessments)
 }
 
+/**
+ * Function to get self assessments by course's ID
+ * Takes course's ID from URL parameters
+ *
+ * Responds with OK(200) and a json which has an array of self assessment objects
+ */
 const getSelfAssessmentsByCourseId = async (req: Request, res: Response) => {
-  const response = await selfAssessmentService.getByCourseId(req.params.id)
+  const { courseId } = req.params as z.infer<
+    typeof selfAssessmentValidator.getSelfAssessmentByCourseIdValidator
+  >["params"]
 
-  if (!response.length) {
-    return res
-      .status(StatusCodes.NOT_FOUND)
-      .send("No self assessments were found for the requested course.")
-  }
-
-  res.json(response)
+  const selfAssessments = await selfAssessmentService.getByCourseId({
+    courseId,
+  })
+  res.status(StatusCodes.OK).json(selfAssessments)
 }
 
+/**
+ * Function to get self assessments by project's ID
+ * Takes project's ID from URL parameters
+ *
+ * Responds with OK(200) and a json which has an array of self assessment objects
+ */
 const getSelfAssessmentsByProjectId = async (req: Request, res: Response) => {
-  const response = await selfAssessmentService.getByProjectId(req.params.id)
+  const { projectId } = req.params as z.infer<
+    typeof selfAssessmentValidator.getSelfAssessmentByProjectIdValidator
+  >["params"]
 
-  if (!response.length) {
-    return res
-      .status(StatusCodes.NOT_FOUND)
-      .send("No self assessments were found for the requested project.")
-  }
-
-  res.json(response)
+  const selfAssessments = await selfAssessmentService.getByProjectId({
+    projectId,
+  })
+  res.status(StatusCodes.OK).json(selfAssessments)
 }
 
+/**
+ * Function to calculate user's grade average for self assessments by course's ID
+ *
+ * Responds with OK(200) and a json which has user's average grade for self assessments on a course
+ * self assessment's ID, user's ID, course's ID, project's ID, average grade and student's name
+ */
 const calculateUsersGradesAverageOnCourseByCourseId = async (
   req: Request,
   res: Response
 ) => {
-  const selfAssessments = await selfAssessmentService.getByCourseId(
-    req.params.id
-  )
+  const { courseId } = req.params as z.infer<
+    typeof selfAssessmentValidator.getSelfAssessmentByCourseIdValidator
+  >["params"]
 
-  if (!selfAssessments.length) {
-    return res
-      .status(StatusCodes.NOT_FOUND)
-      .send("No self assessments were found for the requested course.")
-  }
+  const selfAssessments = await selfAssessmentService.getByCourseId({
+    courseId,
+  })
 
   // use userId's included in selfAssessments to find the corresponding user's data
   const usersData = await userService.getUsersSimple({
@@ -140,13 +176,13 @@ const calculateUsersGradesAverageOnCourseByCourseId = async (
     }
   )
 
-  res.json(selfAssessmentsGradesAveragePerUser)
+  res.status(StatusCodes.OK).json(selfAssessmentsGradesAveragePerUser)
 }
 
 export const selfAssessmentController = {
-  getSelfAssessmentById,
-  getAllSelfAssessments,
   createNewSelfAssessment,
+  getAllSelfAssessments,
+  getSelfAssessmentById,
   getSelfAssessmentsByUserId,
   getSelfAssessmentsByCourseId,
   getSelfAssessmentsByProjectId,

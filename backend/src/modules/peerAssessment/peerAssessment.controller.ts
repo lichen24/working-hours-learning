@@ -1,89 +1,120 @@
 import { Request, Response } from "express"
 import { z } from "zod"
-
 import { StatusCodes } from "http-status-codes"
 import userService from "../users/user.service"
 import { peerAssessmentService } from "./peerAssessment.service"
 import { peerAssessmentValidator } from "./peerAssessment.validator"
+import { courseService } from "../course/course.service"
 
-const getPeerAssessmentById = async (req: Request, res: Response) => {
-  const response = await peerAssessmentService.get({ id: req.params.id })
-
-  if (!response) {
-    return res
-      .status(StatusCodes.NOT_FOUND)
-      .send("The requested peer assessment could not be found.")
-  }
-
-  res.json(response)
-}
-
-const getAllPeerAssessments = async (res: Response) => {
-  const response = await peerAssessmentService.getAll()
-
-  if (!response.length) {
-    return res
-      .status(StatusCodes.NOT_FOUND)
-      .send("No peer assessment records were found.")
-  }
-
-  res.json(response)
-}
-
+/**
+ * Function to create a new peer assessment
+ * Takes project's ID and assessed's ID from URL parameters
+ *
+ * Responds with CREATED(201)
+ */
 const createNewPeerAssessment = async (req: Request, res: Response) => {
   const body = req.body as z.infer<
-    typeof peerAssessmentValidator.createPeerAssessment
+    typeof peerAssessmentValidator.createPeerAssessmentValidator
   >["body"]
+  const params = req.params as z.infer<
+    typeof peerAssessmentValidator.createPeerAssessmentValidator
+  >["params"]
 
-  if (body.assessedId == body.assesserId) {
-    res
-      .status(StatusCodes.NOT_FOUND)
-      .send("You cannot create peer assessments for yourself.")
+  const highestPriorityCourse = await courseService.highestPriorityCourse({
+    studentId: req.user!.userId,
+  })
+
+  const data = {
+    ...body,
+    assesserId: req.user!.userId,
+    courseId: highestPriorityCourse.courseId,
+    projectId: params.projectId,
+    assessedId: params.assessedId,
   }
 
-  await peerAssessmentService.create(body)
-  res
-    .status(StatusCodes.CREATED)
-    .send("Successfully created new peer assessment.")
+  await peerAssessmentService.create(data)
+  res.sendStatus(StatusCodes.CREATED)
 }
 
+/**
+ * Function to get all peer assessments
+ *
+ * Responds with OK(200) and a json which has an array of peer assessment objects
+ */
+const getAllPeerAssessments = async (req: Request, res: Response) => {
+  const peerAssessments = await peerAssessmentService.getAll()
+
+  res.status(StatusCodes.OK).json(peerAssessments)
+}
+
+/**
+ * Function to get peer assessment by it's ID
+ * Takes ID from URL parameters
+ *
+ * Responds with OK(200) and a json which has an peer assessment object
+ */
+const getPeerAssessmentById = async (req: Request, res: Response) => {
+  const { id } = req.params as z.infer<
+    typeof peerAssessmentValidator.getPeerAssessmentByIdValidator
+  >["params"]
+
+  const peerAssessment = await peerAssessmentService.getById({ id })
+  res.status(StatusCodes.OK).json(peerAssessment)
+}
+
+/**
+ * Function to get peer assessments by assesser's ID
+ * Takes assesser's ID from URL parameters
+ *
+ * Responds with OK(200) and a json which has an array of peer assessment objects
+ */
 const getPeerAssessmentsByAssesserId = async (req: Request, res: Response) => {
-  const response = await peerAssessmentService.getByAssesserId(req.params.id)
+  const { userId } = req.params as z.infer<
+    typeof peerAssessmentValidator.getPeerAssessmentByUserIdValidator
+  >["params"]
 
-  if (!response.length) {
-    return res
-      .status(StatusCodes.NOT_FOUND)
-      .send("No peer assessments were found for the requested assesser.")
-  }
-
-  res.json(response)
+  const peerAssessments = await peerAssessmentService.getByAssesserId({
+    assesserId: userId,
+  })
+  res.status(StatusCodes.OK).json(peerAssessments)
 }
 
+/**
+ * Function to get peer assessments by assessed's ID
+ * Takes assessed's ID from URL parameters
+ *
+ * Responds with OK(200) and a json which has an array of peer assessment objects
+ */
 const getPeerAssessmentsByAssessedId = async (req: Request, res: Response) => {
-  const response = await peerAssessmentService.getByAssessedId(req.params.id)
+  const { userId } = req.params as z.infer<
+    typeof peerAssessmentValidator.getPeerAssessmentByUserIdValidator
+  >["params"]
 
-  if (!response.length) {
-    return res
-      .status(StatusCodes.NOT_FOUND)
-      .send("No peer assessments were found for the requested assessed.")
-  }
-
-  res.json(response)
+  const peerAssessments = await peerAssessmentService.getByAssessedId({
+    assessedId: userId,
+  })
+  res.status(StatusCodes.OK).json(peerAssessments)
 }
 
+/**
+ * Function to calculate peer assessment's average grades for each peer assessment by course's ID
+ * Takes course's ID from URL parameters
+ *
+ * Responds with OK(200)
+ * and json which has an array of peer assessment objects with calculated average grade
+ * and assesser's and assessed's names
+ */
 const calculateUsersGradesAverageOnCourseByCourseId = async (
   req: Request,
   res: Response
 ) => {
-  const peerAssessments = await peerAssessmentService.getByCourseId(
-    req.params.id
-  )
+  const { courseId } = req.params as z.infer<
+    typeof peerAssessmentValidator.getPeerAssessmentByCourseIdValidator
+  >["params"]
 
-  if (!peerAssessments.length) {
-    return res
-      .status(StatusCodes.NOT_FOUND)
-      .send("No peer assessments were found for the requested course.")
-  }
+  const peerAssessments = await peerAssessmentService.getByCourseId({
+    courseId,
+  })
 
   // use userId's (assessedId) included in peerAssessments to find the corresponding user's data
   const usersData = await userService.getUsersSimple({
@@ -135,12 +166,12 @@ const calculateUsersGradesAverageOnCourseByCourseId = async (
     }
   )
 
-  res.json(peerAssessmentsGradesAveragePerUser)
+  res.status(StatusCodes.OK).json(peerAssessmentsGradesAveragePerUser)
 }
 export const peerAssessmentController = {
-  getPeerAssessmentById,
-  getAllPeerAssessments,
   createNewPeerAssessment,
+  getAllPeerAssessments,
+  getPeerAssessmentById,
   getPeerAssessmentsByAssesserId,
   getPeerAssessmentsByAssessedId,
   calculateUsersGradesAverageOnCourseByCourseId,

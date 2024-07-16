@@ -1,48 +1,27 @@
-# Courses Module
+# X module
 
-`/api/v1/course`
+`/api/v1/X`
 
-## List Courses
+## List all X
 
 **Endpoint:** `GET /`
 
-Description: Retrieves a list of all available courses.
+**Path parameters:**
+
+**Description:**
 
 **Response:**
 
-- 500 Internal Server Error
-- 200 OK
-
-## Get Course by ID
-
-**Endpoint:** `GET /:courseId`
-
-**Path Parameters:**
-
-- `courseId`: The unique identifier of the user (UUID)
-
-**Response:**
-
-- 500 Internal Server Error
-- 404 Not Found
-- 200 OK
-
-## Add New Course
-
-**Endpoint:** `POST /`
-
-**Body:**
+**Body response:**
 
 ```typescript
-{
-  name: string
-  isActive: boolean
-}
+
 ```
 
-Description: Creates a new course with the specified name.
+**Zod schema:**
 
-**Responses:**
+```typescript
 
-- 500 Internal Server Error
-- 201 Created
+```
+
+### Submodules

@@ -13,6 +13,14 @@ bookingRouter.get(
   bookingController.getBookings
 )
 
+// Get a booking by Id
+bookingRouter.get(
+  "/by-booking/:bookingId",
+  authMiddleware.verifyOrThrow,
+  validator(bookingValidator.getBookingByIdValidator),
+  bookingController.getBookingById
+)
+
 // Get all bookings by the reserved item/space/computer
 bookingRouter.get(
   "/by-reservable/:reservableId",
@@ -27,14 +35,6 @@ bookingRouter.get(
   authMiddleware.verifyOrThrow,
   validator(bookingValidator.getBookingsByUserIdValidator),
   bookingController.getBookingsByUserId
-)
-
-// Get a booking by Id
-bookingRouter.get(
-  "/by-booking/:bookingId",
-  authMiddleware.verifyOrThrow,
-  validator(bookingValidator.getBookingByIdValidator),
-  bookingController.getBooking
 )
 
 // Create a booking

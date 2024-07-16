@@ -1,35 +1,86 @@
 import { Prisma, ReservableType } from "@prisma/client"
+import { StatusCodes } from "http-status-codes"
 import client from "../../../db/prisma"
+import { RequestError } from "../../../utils/errors"
 
-const create = async (input: Prisma.ReservableCreateInput) => {
-  return await client.reservable.create({ data: input })
-}
-
-const update = async (
-  unique: Prisma.ReservableWhereUniqueInput,
-  update: Prisma.ReservableCreateInput
-) => {
-  return await client.reservable.update({
-    where: unique,
-    data: update,
-  })
-}
-
-const remove = async (id: string) => {
-  await client.reservable.delete({
-    where: { id },
-  })
-}
-
-const getById = async (id: string) => {
-  return await client.reservable.findUnique({
-    where: { id },
-  })
-}
-
+// Function to get all reservables
 const getAll = async (reservableType?: ReservableType) => {
   return await client.reservable.findMany({
     where: { type: reservableType },
+  })
+}
+
+// Function to get reservable by its ID
+const getById = async (unique: Prisma.ReservableWhereUniqueInput) => {
+  const existingReservable = await client.reservable.findUnique({
+    where: unique,
+  })
+
+  if (!existingReservable) {
+    throw new RequestError(
+      StatusCodes.NOT_FOUND,
+      "Reservable with that ID not found!"
+    )
+  }
+  return existingReservable
+}
+
+// Create a new reservable item
+const create = async (input: Prisma.ReservableCreateInput) => {
+  const existingReservable = await client.reservable.findFirst({
+    where: { name: input.name },
+  })
+
+  if (existingReservable) {
+    throw new RequestError(
+      StatusCodes.BAD_REQUEST,
+      "There is a reservable with that name already!"
+    )
+  }
+  return await client.reservable.create({ data: input })
+}
+
+// Function to update a reservable by its ID
+const update = async (
+  unique: Prisma.ReservableWhereUniqueInput,
+  input: Prisma.ReservableUpdateInput
+) => {
+  const existingReservable = await client.reservable.findUnique({
+    where: unique,
+  })
+
+  if (!existingReservable) {
+    throw new RequestError(
+      StatusCodes.NOT_FOUND,
+      "Reservable with that ID not found!"
+    )
+  }
+
+  return await client.reservable.update({
+    where: unique,
+    data: input,
+  })
+}
+
+/**
+ * Function to delete a reservable by its ID
+ *
+ * @param unique - ID of the reservable
+ */
+const remove = async (unique: Prisma.ReservableWhereUniqueInput) => {
+  const existingReservable = await client.reservable.findUnique({
+    where: unique,
+  })
+
+  if (!existingReservable) {
+    throw new RequestError(
+      StatusCodes.NOT_FOUND,
+      "Reservable with that ID not found!"
+    )
+  }
+
+  await client.reservable.delete({
+    where: unique,
   })
 }
 
@@ -37,6 +88,6 @@ export const reservableService = {
   create,
   update,
   remove,
-  getById,
   getAll,
+  getById,
 }
