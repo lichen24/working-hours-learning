@@ -61,7 +61,7 @@ Breaking changes should be indicated by an `!` before the `:` in the subject lin
 - Use "change", not "changed" or "changes"
   - Think `This commit will...` or `This commit should`
   - Do **not** write this part in the commit though
-- Don't capitalize the first letter
+- **Don't** capitalize the first letter
 - There should be no (`.`) at the end
 
 ## Body
@@ -88,16 +88,16 @@ This site contains more information about conventional commits:
 
 ## Examples
 
-**Bad examples:**
+**Bad examples:**  
 ![Bad example 1](./img/bad_1.png)  
-![Bad example 2](./img/bad_2.png)
-![Bad example 3](./img/bad_3.png)
+![Bad example 2](./img/bad_2.png)  
+![Bad example 3](./img/bad_3.png)  
 
 **Good examples:**
 
 ![Good example 1](./img/good_1.png)  
-![Good example 2](./img/good_2.png)
-![Good example 3](./img/good_3.png)
+![Good example 2](./img/good_2.png)  
+![Good example 3](./img/good_3.png)  
 
 ---
 

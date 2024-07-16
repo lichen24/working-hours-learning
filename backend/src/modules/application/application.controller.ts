@@ -5,15 +5,15 @@ import { RequestError } from "../../utils/errors"
 import { applicationService } from "./application.service"
 import { applicationValidator } from "./application.validator"
 
-// Function to get application by it's ID as PM or higher permissions
+// Function to get application by it's ID
 // Takes application's ID from URL parameters
 const getApplication = async (req: Request, res: Response) => {
-  const { id } = req.params as z.infer<
+  const { applicationId } = req.params as z.infer<
     typeof applicationValidator.getApplicationValidator
   >["params"]
 
   const application = await applicationService.getApplicationById({
-    id,
+    id: applicationId,
   })
 
   res.status(StatusCodes.OK).json(application)
@@ -53,7 +53,34 @@ const createApplication = async (req: Request, res: Response) => {
   res.sendStatus(StatusCodes.CREATED)
 }
 
+// Function to update application by its ID
+// Takes application's ID from URL parameters
+const updateApplication = async (req: Request, res: Response) => {
+  const { applicationId } = req.params as z.infer<
+    typeof applicationValidator.updateApplicationValidator
+  >["params"]
+  const body = req.body as z.infer<
+    typeof applicationValidator.updateApplicationValidator
+  >["body"]
+
+  await applicationService.updateApplicationById({ id: applicationId }, body)
+  res.sendStatus(StatusCodes.OK)
+}
+
+// Delete application by its ID
+// Takes application's ID from URL parameters
+const deleteApplication = async (req: Request, res: Response) => {
+  const { applicationId } = req.params as z.infer<
+    typeof applicationValidator.getApplicationValidator
+  >["params"]
+
+  await applicationService.deleteApplicationById({ id: applicationId })
+  res.sendStatus(StatusCodes.OK)
+}
+
 export const applicationController = {
-  createApplication,
   getApplication,
+  createApplication,
+  updateApplication,
+  deleteApplication,
 }

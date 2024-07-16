@@ -2,7 +2,7 @@ import { z } from "zod"
 
 const getApplicationValidator = z.object({
   params: z.object({
-    id: z.string(),
+    applicationId: z.string(),
   }),
 })
 
@@ -19,7 +19,23 @@ const createApplicationValidator = z.object({
   }),
 })
 
+const updateApplicationValidator = z.object({
+  body: z.object({
+    priority: z
+      .number()
+      .min(0, '"priority" must be greater than or equal to 0')
+      .max(2, '"priority" must be less than or equal to 2'),
+    body: z
+      .string()
+      .max(150, '"body" must be less than or equal to 150 characters'),
+  }),
+  params: z.object({
+    applicationId: z.string(),
+  }),
+})
+
 export const applicationValidator = {
-  createApplicationValidator,
   getApplicationValidator,
+  createApplicationValidator,
+  updateApplicationValidator,
 }
