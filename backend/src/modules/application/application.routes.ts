@@ -9,24 +9,7 @@ export const applicationRouter = express.Router()
 
 // Get project application by id
 applicationRouter.get(
-  "/:applicationId",
-  authMiddleware.verifyOrThrow,
-  permissionMiddleware.isPM,
-  validator(applicationValidator.getApplicationValidator),
-  applicationController.getApplicationById
-)
-
-// Create a new application for a project
-applicationRouter.post(
-  "/",
-  authMiddleware.verifyOrThrow,
-  validator(applicationValidator.createApplicationValidator),
-  applicationController.createApplication
-)
-
-// Update an application by its ID
-applicationRouter.put(
-  "/:applicationId",
+  "/:id",
   authMiddleware.verifyOrThrow,
   validator(applicationValidator.updateApplicationValidator),
   applicationController.updateApplicationById
@@ -38,4 +21,12 @@ applicationRouter.delete(
   authMiddleware.verifyOrThrow,
   validator(applicationValidator.getApplicationValidator),
   applicationController.deleteApplicationById
+)
+
+// Create a new application for a project
+applicationRouter.post(
+  "/",
+  authMiddleware.verifyOrThrow,
+  validator(applicationValidator.createApplicationValidator),
+  applicationController.createApplication
 )

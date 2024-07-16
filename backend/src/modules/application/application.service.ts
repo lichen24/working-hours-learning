@@ -4,12 +4,7 @@ import client from "../../db/prisma"
 import { RequestError } from "../../utils/errors"
 import { courseService } from "../course/course.service"
 
-/**
- * Function to get application by it's ID
- *
- * @param unique - Application's ID
- * @returns - Application object
- */
+// Function to get application by it's ID
 const getApplicationById = async (
   unique: Prisma.ApplicationsOnProjectWhereUniqueInput
 ) => {
@@ -50,11 +45,7 @@ const getApplicationById = async (
   return application
 }
 
-/**
- * Function to get the count of open positions in a project for a specific role
- *
- * Returns a number of how many positions there are open for a role
- */
+// Function to get the count of open positions in a project for a specific role
 const getProjectPositionsOpenCount = async (
   unique: Prisma.OpenPositionsOnProjectWhereUniqueInput
 ) => {
@@ -68,7 +59,7 @@ const getProjectPositionsOpenCount = async (
       },
     }
   )
-
+  console.log(openPositionsOnProject)
   if (!openPositionsOnProject) {
     throw new RequestError(StatusCodes.NOT_FOUND, "Open position not found.")
   }
@@ -106,12 +97,7 @@ const getProjectPositionsOpenCount = async (
   return result
 }
 
-/**
- * Function to get open position by it's ID
- *
- * @param unique - Open position's ID
- * @returns - An open position object
- */
+// Function to get open position by it's ID
 const getOpenPositionById = async (
   unique: Prisma.OpenPositionsOnProjectWhereUniqueInput
 ) => {
@@ -126,11 +112,7 @@ const getOpenPositionById = async (
   return openPositionOnProject
 }
 
-/**
- * Function to create a new application
- *
- * @param input - Includes applications body, priority number, project's ID, Applicant's ID (userId) and role's ID
- */
+// Function to create a new application
 const createApplication = async (
   input: Prisma.ApplicationsOnProjectUncheckedCreateInput
 ) => {
@@ -174,53 +156,9 @@ const createApplication = async (
   })
 }
 
-// Function to update an application by its ID
-const updateApplication = async (
-  unique: Prisma.ApplicationsOnProjectWhereUniqueInput,
-  input: Prisma.ApplicationsOnProjectUpdateInput
-) => {
-  const existingApplication = await client.applicationsOnProject.findUnique({
-    where: unique,
-  })
-
-  if (!existingApplication) {
-    throw new RequestError(
-      StatusCodes.NOT_FOUND,
-      "Application with that ID not found!"
-    )
-  }
-
-  await client.applicationsOnProject.update({
-    where: unique,
-    data: input,
-  })
-}
-
-// Function to delete an application by its ID
-const deleteApplication = async (
-  unique: Prisma.ApplicationsOnProjectWhereUniqueInput
-) => {
-  const existingApplication = await client.applicationsOnProject.findUnique({
-    where: unique,
-  })
-
-  if (!existingApplication) {
-    throw new RequestError(
-      StatusCodes.NOT_FOUND,
-      "Application with that ID not found!"
-    )
-  }
-
-  await client.applicationsOnProject.delete({
-    where: unique,
-  })
-}
-
 export const applicationService = {
   getApplicationById,
   getProjectPositionsOpenCount,
   getOpenPositionById,
   createApplication,
-  updateApplication,
-  deleteApplication,
 }

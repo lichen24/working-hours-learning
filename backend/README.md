@@ -55,25 +55,33 @@ All the documentation folder which contains all of the files below can be found 
 
 3. [**Style guide**](./docs/getting_started/style_guide.md#backend-style-guide)
 
-   - [Naming](./docs/getting_started/style_guide.md#naming-conventions)
+   - [General](./docs/getting_started/style_guide.md#general)
+   - [Naming conventions](./docs/getting_started/style_guide.md#naming-conventions)
    - [Commenting](./docs/getting_started/style_guide.md#commenting)
    - [Importing](./docs/getting_started/style_guide.md#import-organization-not-necessary)
+   - [Named exports](./docs/getting_started/style_guide.md#named-exports)
+   - [Functions](./docs/getting_started/style_guide.md#functions)
    - [Error handling](./docs/getting_started/style_guide.md#error-handling)
+     - [Example](./docs/getting_started/style_guide.md#example-of-use)
    - [Route testing](./docs/getting_started/style_guide.md#route-testing-and-validation)
    - [Version control](./docs/getting_started/style_guide.md#version-control-and-collaboration)
-   - [Best practices](./docs/getting_started/style_guide.md#best-practices)
    - [Schema guide](./docs/getting_started/style_guide.md#schema-guide)
+     - [Prisma schema](./docs/getting_started/style_guide.md#prisma-schema)
+     - [Prisma migrations](./docs/getting_started/style_guide.md#prisma-migrations)
 
 4. [**Creating modules guide**](./docs/creating_modules/creating_modules.md#creating-modules)
 
    - [Folder structure](./docs/creating_modules/creating_modules.md#folder-structure)
    - [Creating routes](./docs/creating_modules/creating_modules.md#creating-backend-routes)
-     - [Controller](./docs/creating_modules/controller.md)
-     - [Routes](./docs/creating_modules/routes.md)
-     - [Service](./docs/creating_modules/service.md)
-     - [Validator](./docs/creating_modules/validator.md)
-     - [Utils](./docs/creating_modules/utils.md)
-   - [Documentation files](./docs/creating_modules/creating_modules.md#documentation-file-structure)
+     - [Controller](./docs/creating_modules/routes_info/controller.md)
+     - [Routes](./docs/creating_modules/routes_info/routes.md)
+     - [Service](./docs/creating_modules/routes_info/service.md)
+     - [Validator](./docs/creating_modules/routes_info/validator.md)
+     - [Utils](./docs/creating_modules/routes_info/utils.md)
+   - [File structure](./docs/creating_modules/creating_modules.md#route-structure-in-files)
+     - [Example](./docs/creating_modules/creating_modules.md#example)
+   - [Documentation files](./docs/creating_modules/module_documentation_guide.md#documentation-file-structure)
+     - [Template](./docs/creating_modules/module_doc_template.md)
 
 5. **Miscellaneous**
 

@@ -1,8 +1,8 @@
-# Project Module
+# Project module
 
 `/api/v1/project`
 
-## List Projects
+## List all projects
 
 **Endpoint:** `GET /`
 
@@ -13,7 +13,7 @@
 - 500 Internal Server Error
 - 200 OK
 
-**Body Response:**
+**Body response:**
 
 - Response will always return an array (if no errors occur)
 
@@ -27,21 +27,15 @@ interface Project {
   name: string
   description: string
   isUnderNDA: boolean
-  languages: string[] // Languages in readable format
+  languages: string[]
 
   // Members
-  projectMembers: ProjectMember[]
+  projectMembers: ProjectMember[
+```
 
-  // Opens positions and skills
-  openPositionsOnProject: OpenPositionsOnProject[]
-  skillsInProject: string[]
+This has been split due to `projectMembers` containing a list of `ProjectMember` objects.
 
-  // Dates
-  startDate: string // ISO date in string format
-  endDate: string // ISO date in string format
-  projectPhases: ProjectPhase[]
-}
-
+```tsx
 interface ProjectMember {
   id: string
   firstName: string
@@ -52,6 +46,20 @@ interface ProjectMember {
   status: ProjectMemberStatus
   joinedAt: string // ISO date in string format
   leftAt: string // ISO date in string format
+}
+```
+
+```tsx
+  ]
+
+  // Opens positions and skills
+  openPositionsOnProject: OpenPositionsOnProject[]
+  skillsInProject: string[]
+
+  // Dates
+  startDate: string // ISO date in string format
+  endDate: string // ISO date in string format
+  projectPhases: ProjectPhase[]
 }
 
 interface OpenPositionOnProject {
@@ -77,15 +85,15 @@ enum ProjectMemberStatus {
 }
 ```
 
-## Get Project by ID
+## Get project by ID
 
 **Endpoint:** `GET /:projectId`
 
-**Path Parameters:**
+**Path parameters:**
 
 - `projectId`: The unique identifier of the project (UUID)
 
-**Response Body:**
+**Response body:**
 
 ```typescript
 // Response will be a single project
@@ -151,7 +159,7 @@ enum ProjectMemberStatus {
 - 404 Not Found
 - 200 OK
 
-## Add New Project
+## Add new project
 
 **Endpoint:** `POST /`
 

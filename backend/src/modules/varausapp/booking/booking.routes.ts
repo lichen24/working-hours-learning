@@ -6,23 +6,6 @@ import { bookingValidator } from "./booking.validator"
 
 export const bookingRouter = express.Router()
 
-// Create a booking
-bookingRouter.post(
-  "/:reservableId",
-  authMiddleware.verifyOrThrow,
-  validator(bookingValidator.createBookingValidator),
-  bookingController.createBooking
-)
-
-// Delete a booking
-// This route has permission check in controller.
-bookingRouter.delete(
-  "/:bookingId",
-  authMiddleware.verifyOrThrow,
-  validator(bookingValidator.deleteBookingValidator),
-  bookingController.deleteBooking
-)
-
 // Get all bookings
 bookingRouter.get(
   "/all",
@@ -52,4 +35,21 @@ bookingRouter.get(
   authMiddleware.verifyOrThrow,
   validator(bookingValidator.getBookingsByUserIdValidator),
   bookingController.getBookingsByUserId
+)
+
+// Create a booking
+bookingRouter.post(
+  "/:reservableId",
+  authMiddleware.verifyOrThrow,
+  validator(bookingValidator.createBookingValidator),
+  bookingController.createBooking
+)
+
+// Delete a booking
+// This route has permission check in controller.
+bookingRouter.delete(
+  "/:bookingId",
+  authMiddleware.verifyOrThrow,
+  validator(bookingValidator.deleteBookingValidator),
+  bookingController.deleteBooking
 )

@@ -2,54 +2,64 @@
 
 While working on `Project Gate 2.0`, you are **required** to follow this style guide and follow general coding principles. Everything mentioned below has been agreed upon with the team that started the project. This guide is here to make sure the code quality in every file is up to the standards we are looking for in `Project Gate 2.0`.
 
-TypeScript familiarity mention Docs something
+## Table of content
+
+- [General](#general)
+- [Naming conventions](#naming-conventions)
+- [Commenting](#commenting)
+- [Importing](#import-organization)
+- [Named exports](#named-exports)
+- [Functions](#functions)
+- [Error handling](#error-handling)
+  - [Example](#example-of-use)
+- [If statements](#if-statements)
+- [Route testing](#route-testing-and-validation)
+- [Version control](#version-control-and-collaboration)
+- [Schema guide](#schema-guide)
+  - [Prisma schema](#prisma-schema)
+  - [Prisma migrations](#prisma-migrations)
 
 ## General
 
 - Fix issues promptly and contact other team members if you are unable to do so yourself.
 - Be accountable for mistakes you have made.
-- You are **required** `Prettier` to maintain consistent code formatting.
-  - Add format on save guide
-- You are **required** `ESLint` to enforce code quality and consistency.
+- `Prettier` extension is **required** for maintaining consistent code format.
+  - Enable `format on save` from the editor settings.
+    - A detailed setup guide [here](https://www.alphr.com/auto-format-vs-code/)
+- The use of `ESLint` extension is **required**. This enforces code quality and consistency.
   - **DO NOT** disable `ESLint` in **ANY WAY**
   - `ESLint` errors need to be fixed before you commit anything
-- Optional extension BetterComments
-
-## Named exports
-
-**Never** export default
-
-```tsx
-export default yadayda()
-```
-
-## Functions
-
-Use arrow functions
-
-```tsx
-const asd = async () => {
-  something
-}
-```
+- `BetterComments` is an optional extension that helps make certain comments stand out more. For example adding `TODO` at the start of the comment will recolor the comment.
 
 ## Naming conventions
 
 - Variables and Functions: Use camelCase.
+- Always use `const`, if necessary use `let`. **Avoid** the use of `var`
 
 ```typescript
 const courseId = z.string()
-const userId = z.string()
+let hello = "Hi"
 ```
 
-- Always use `const`, if necessary use `let`. **Avoid** the use of `var`
+- Validators are named based on their purpose and have to contain `Validator` at the end.
 
-  - `const` is used for variables that are immutable (not modifiable)
+  - Example:
 
-- createUserValidator for Validators. Validator after every validator.
+  ```tsx
+  const createUserValidator = z.object({
+    body: z.object({
+      firstName,
+      lastName,
+      email,
+      password,
+      enrollmentYear: enrollmentYearValidator,
+      studyTrackId: z.string(),
+      competenceTrackId: z.string(),
+    }),
+  })
+  ```
 
-- Controller functions should contain specifics in names. BY_ID, GETALL_peerassessments
-  - Service without
+- Functions in `controller` and `service` have to contain specifics in their names, eg. `getUser`, `deleteUser`, `getProjectByUserId`. Names cannot be only `get`, `create`, etc.
 
 ## Commenting
 
@@ -73,14 +83,12 @@ const userId = z.string()
 /**
  *
  */
-const asd = async () => {
-  something
-}
+export const braaaains = () => {}
 ```
 
 ## Import organization
 
-Add guide for setting format on save and shortcut shift-alt-o
+`VSCode` has a shortcut for this action. By pressing `Shift-Alt-O`, the imports will be organized in the following order.
 
 - Imports: Organize imports in the following sequence:
   1. Node.js built-in modules
@@ -93,6 +101,47 @@ import express from "express" // Third-party
 import { getUserById } from "./services/userService" // Internal
 ```
 
+There is also the possibility of enabling organization on save.
+
+You need to open the user preferences JSON.
+
+- Windows / Linux: `Ctrl + Shift + P`
+- Mac: `Command + Shift + P`
+
+And search for `Preferences: Open User Settings (JSON)`
+
+You need to put this in you configuration:
+
+```json
+"editor.codeActionsOnSave": {
+    "source.organizeImports": true,
+}
+```
+
+## Named exports
+
+Don't use `export default` on this project. It has been decided that `exports` have been used inconsistently and we want the code to be consistent. `Export default` my break naming when importing.
+
+```tsx
+// Do this
+export const bar = () => {}
+```
+
+```tsx
+// Do not do this
+const foo = () => {}
+
+export default foo
+```
+
+## Functions
+
+We are using only arrow functions for code consistency.
+
+```tsx
+const foo = () => {}
+```
+
 ## Error handling
 
 - We do not use `try-catch` blocks for error handling. This is done in the background. Instead we use status codes defined in [errors.ts](../../src/utils/errors.ts) while handling errors.
@@ -103,26 +152,40 @@ import { getUserById } from "./services/userService" // Internal
   import { RequestError } from "../../utils/errors"
   ```
 
-- Provide descriptive error messages, unless it may pose as a security risk.
+- Provide descriptive error messages, unless it may pose a security risk.
 
-### Example of use (find better example)
+### Example of use
 
 ```typescript
-if (!user) {
-  throw new RequestError(StatusCodes.BAD_REQUEST, "User not found.")
-}
+const create = async (input: Prisma.PeerAssessmentUncheckedCreateInput) => {
+  if (input.assessorId === input.assessedId) {
+    throw new RequestError(
+      StatusCodes.BAD_REQUEST,
+      "You cannot peer assess yourself!"
+    )
+  }
 
-if (user.privilege === Privilege.STUDENT) {
-  throw new RequestError(
-    StatusCodes.FORBIDDEN,
-    "You do not have the privilege required to use this action." // <- This is a descriptive error message>
-  )
-}
+  const existingPeerAssessment = await client.peerAssessment.findMany({
+    where: { assessedId: input.assessedId, assessorId: input.assessorId },
+  })
+
+  if (existingPeerAssessment.length > 0) {
+    throw new RequestError(
+      StatusCodes.BAD_REQUEST,
+      "You have already assessed this person!"
+    )
+  }
 ```
 
 ## If statements
 
-- Use brackets with if statements, unless you instantly return and it fits on one line.
+- For code consistency use brackets with if statements
+
+```typescript
+if (condition) {
+  // if-statement
+}
+```
 
 ## Route testing and validation
 
@@ -141,17 +204,42 @@ Cookie: auth-token=TOKEN_HERE
 - Request Validation: Validate incoming requests using Zod.
 
 ```typescript
-const updateProjectValidator = z.object({
+const createProjectValidator = z.object({
   body: z.object({
     name: z.string().min(2).max(40),
     description: z.string().min(0).max(150),
-    scope: z.enum(["INTERNAL", "EXTERNAL"]),
-    managerId: z.string().optional(),
-    ownerId: z.string(),
-    status: z.enum(["OPEN", "ONGOING", "COMPLETED"]),
+    isUnderNDA: z.boolean(),
+    type: z.enum([ProjectType.INTERNAL, ProjectType.EXTERNAL]),
+    status: z.enum([
+      ProjectStatus.UPCOMING,
+      ProjectStatus.ONGOING,
+      ProjectStatus.COMPLETED,
+    ]),
+    startDate: z.string().datetime(),
+    endDate: z.string().datetime(),
     languages: z.string().min(2).max(2).array(),
   }),
-  Add Params and query
+})
+
+const startNewPhaseValidator = z.object({
+  body: z.object({
+    startDate: z.string().datetime(),
+  }),
+  params: z.object({
+    id: z.string(),
+  }),
+})
+
+const getAllProjectsValidator = z.object({
+  query: z.object({
+    status: z
+      .enum([
+        ProjectStatus.UPCOMING,
+        ProjectStatus.ONGOING,
+        ProjectStatus.COMPLETED,
+      ])
+      .optional(),
+  }),
 })
 ```
 
@@ -164,7 +252,7 @@ const updateProjectValidator = z.object({
 - Code reviews will be conducted when enough new functions have been accomplished.
 
   - Ideally made every other week.
-  - Code reviews are done by experienced team members decided inside the team or an external experienced person.
+  - Code reviews are done by experienced team members decided inside the team or by an external experienced person.
 
 - Follow our `conventional commits` guide for proper commit styling.
 

@@ -3,6 +3,29 @@ import { StatusCodes } from "http-status-codes"
 import client from "../../../db/prisma"
 import { RequestError } from "../../../utils/errors"
 
+// Function to get all reservables
+const getAll = async (reservableType?: ReservableType) => {
+  return await client.reservable.findMany({
+    where: { type: reservableType },
+  })
+}
+
+// Function to get reservable by its ID
+const getById = async (unique: Prisma.ReservableWhereUniqueInput) => {
+  const existingReservable = await client.reservable.findUnique({
+    where: unique,
+  })
+
+  if (!existingReservable) {
+    throw new RequestError(
+      StatusCodes.NOT_FOUND,
+      "Reservable with that ID not found!"
+    )
+  }
+  return existingReservable
+}
+
+// Create a new reservable item
 const create = async (input: Prisma.ReservableCreateInput) => {
   const existingReservable = await client.reservable.findFirst({
     where: { name: input.name },
@@ -17,13 +40,7 @@ const create = async (input: Prisma.ReservableCreateInput) => {
   return await client.reservable.create({ data: input })
 }
 
-/**
- * Function to update a reservable by its ID
- *
- * @param unique - ID of the reservable
- * @param input - Data for the fields that is updated
- * @returns - Updated reservable object
- */
+// Function to update a reservable by its ID
 const update = async (
   unique: Prisma.ReservableWhereUniqueInput,
   input: Prisma.ReservableUpdateInput
@@ -65,38 +82,6 @@ const remove = async (unique: Prisma.ReservableWhereUniqueInput) => {
   await client.reservable.delete({
     where: unique,
   })
-}
-
-/**
- * Function to get all reservables
- *
- * @param reservableType
- * @returns - An array of reservable objects
- */
-const getAll = async (reservableType?: ReservableType) => {
-  return await client.reservable.findMany({
-    where: { type: reservableType },
-  })
-}
-
-/**
- * Function to get reservable by its ID
- *
- * @param unique - ID of the reservable
- * @returns - A reservable object
- */
-const getById = async (unique: Prisma.ReservableWhereUniqueInput) => {
-  const existingReservable = await client.reservable.findUnique({
-    where: unique,
-  })
-
-  if (!existingReservable) {
-    throw new RequestError(
-      StatusCodes.NOT_FOUND,
-      "Reservable with that ID not found!"
-    )
-  }
-  return existingReservable
 }
 
 export const reservableService = {

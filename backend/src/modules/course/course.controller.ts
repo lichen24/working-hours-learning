@@ -5,6 +5,31 @@ import { courseService } from "./course.service"
 import { courseValidator } from "./course.validator"
 
 /**
+ * Function to get all courses
+ *
+ * Responds with OK(200) and a json which has an array of course objects
+ */
+const getAllCourses = async (req: Request, res: Response) => {
+  const courses = await courseService.getAll()
+  res.status(StatusCodes.OK).json(courses)
+}
+
+/**
+ * Function to get course by it's ID
+ * Takes course's ID from URL parameters
+ *
+ * Responds with OK(200) and a json which has a course object
+ */
+const getCourseById = async (req: Request, res: Response) => {
+  const { id } = req.params as z.infer<
+    typeof courseValidator.getCourseValidator
+  >["params"]
+
+  const course = await courseService.getById({ id })
+  res.status(StatusCodes.OK).json(course)
+}
+
+/**
  * Function to create a new course
  *
  * Responds with CREATED(201)
@@ -49,31 +74,6 @@ const deleteCourse = async (req: Request, res: Response) => {
 
   await courseService.deleteCourse({ id })
   res.sendStatus(StatusCodes.OK)
-}
-
-/**
- * Function to get all courses
- *
- * Responds with OK(200) and a json which has an array of course objects
- */
-const getAllCourses = async (req: Request, res: Response) => {
-  const courses = await courseService.getAll()
-  res.status(StatusCodes.OK).json(courses)
-}
-
-/**
- * Function to get course by it's ID
- * Takes course's ID from URL parameters
- *
- * Responds with OK(200) and a json which has a course object
- */
-const getCourseById = async (req: Request, res: Response) => {
-  const { id } = req.params as z.infer<
-    typeof courseValidator.getCourseValidator
-  >["params"]
-
-  const course = await courseService.getById({ id })
-  res.status(StatusCodes.OK).json(course)
 }
 
 export const courseController = {

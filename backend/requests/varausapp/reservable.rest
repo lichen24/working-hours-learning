@@ -1,0 +1,33 @@
+### These may not work properly currently as there is UUID validation for IDs
+
+### Get all reservable items on Varausapp
+GET http://localhost:3001/api/v1/varausapp/reservable/all
+
+### Get a reservable by reservable ID
+GET http://localhost:3001/api/v1/varausapp/reservable/1e994d32-b6a1-4109-ae1f-76bea599bf29
+
+### Create a new reservable
+POST http://localhost:3001/api/v1/varausapp/reservable/
+Content-Type: application/json
+
+{
+    "name": "Test",
+    "location": "Test",
+    "type": "Item",
+    "isEnabled": true
+}
+
+### Update existing reservable by its ID
+PUT http://localhost:3001/api/v1/varausapp/reservable/a93d181d-8347-43ac-b3b9-55187568983b
+Content-Type: application/json
+
+{
+    "name": "Test 2",
+    "location": "Test",
+    "type": "Item",
+    "isEnabled": false
+}
+
+### Delete a reservable by reservable ID
+DELETE http://localhost:3001/api/v1/varausapp/reservable/a93d181d-8347-43ac-b3b9-55187568983b
+Content-Type: application/json
