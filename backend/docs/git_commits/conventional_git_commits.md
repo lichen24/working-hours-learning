@@ -61,7 +61,7 @@ Breaking changes should be indicated by an `!` before the `:` in the subject lin
 - Use "change", not "changed" or "changes"
   - Think `This commit will...` or `This commit should`
   - Do **not** write this part in the commit though
-- Don't capitalize the first letter
+- **Don't** capitalize the first letter
 - There should be no (`.`) at the end
 
 ## Body
