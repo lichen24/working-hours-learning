@@ -110,10 +110,8 @@ This site contains more information about conventional commits:
 ---
 
     feat!: remove ticket list endpoint
-
----
-
-    BREAKING CHANGES: ticket endpoints no longer supports list all entities.
+    
+    BREAKING CHANGES: ticket endpoints no longer supports list all entities
 
 ---
 
