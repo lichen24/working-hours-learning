@@ -19,7 +19,6 @@ const getApplicationById = async (
     include: {
       applicant: {
         select: {
-          id: true,
           firstName: true,
           lastName: true,
           email: true,
@@ -28,13 +27,11 @@ const getApplicationById = async (
       },
       project: {
         select: {
-          id: true,
           name: true,
         },
       },
       role: {
         select: {
-          id: true,
           name: true,
         },
       },
