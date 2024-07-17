@@ -7,10 +7,6 @@ import { courseService } from "../course/course.service"
 // Function to get all applications
 const getAllApplications = async () => {
   const applications = await client.applicationsOnProject.findMany()
-
-  if (!applications.length) {
-    throw new RequestError(StatusCodes.NOT_FOUND, "Applications not found!")
-  }
   return applications
 }
 
