@@ -6,6 +6,12 @@ const getApplicationValidator = z.object({
   }),
 })
 
+const getApplicationByProjectId = z.object({
+  params: z.object({
+    projectId: z.string(),
+  }),
+})
+
 const createApplicationValidator = z.object({
   body: z.object({
     openPositionId: z.string(),
@@ -36,6 +42,7 @@ const updateApplicationValidator = z.object({
 
 export const applicationValidator = {
   getApplicationValidator,
+  getApplicationByProjectId,
   createApplicationValidator,
   updateApplicationValidator,
 }

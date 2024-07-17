@@ -51,6 +51,17 @@ const getApplicationById = async (
   return application
 }
 
+// Function to get applications by project's ID
+const getApplicationsByProjectId = async (
+  input: Prisma.ApplicationsOnProjectWhereInput
+) => {
+  const applications = await client.applicationsOnProject.findMany({
+    where: input,
+  })
+
+  return applications
+}
+
 // Function to get the count of open positions in a project for a specific role
 const getProjectPositionsOpenCount = async (
   unique: Prisma.OpenPositionsOnProjectWhereUniqueInput
@@ -207,6 +218,7 @@ const deleteApplicationById = async (
 export const applicationService = {
   getAllApplications,
   getApplicationById,
+  getApplicationsByProjectId,
   getProjectPositionsOpenCount,
   getOpenPositionById,
   createApplication,
