@@ -3,10 +3,13 @@ import { StatusCodes } from "http-status-codes"
 import client from "../../db/prisma"
 import { RequestError } from "../../utils/errors"
 import { courseService } from "../course/course.service"
+import { applicationUtils } from "./application.utils"
 
 // Function to get all applications
 const getAllApplications = async () => {
-  const applications = await client.applicationsOnProject.findMany()
+  const applications = await client.applicationsOnProject.findMany({
+    select: applicationUtils.applicationSelectInput,
+  })
   return applications
 }
 
@@ -16,26 +19,7 @@ const getApplicationById = async (
 ) => {
   const application = await client.applicationsOnProject.findUnique({
     where: unique,
-    include: {
-      applicant: {
-        select: {
-          firstName: true,
-          lastName: true,
-          email: true,
-          studentProfile: true,
-        },
-      },
-      project: {
-        select: {
-          name: true,
-        },
-      },
-      role: {
-        select: {
-          name: true,
-        },
-      },
-    },
+    select: applicationUtils.applicationSelectInput,
   })
 
   if (!application) {
@@ -54,26 +38,7 @@ const getApplicationsByProjectId = async (
 ) => {
   const applications = await client.applicationsOnProject.findMany({
     where: input,
-    include: {
-      applicant: {
-        select: {
-          firstName: true,
-          lastName: true,
-          email: true,
-          studentProfile: true,
-        },
-      },
-      project: {
-        select: {
-          name: true,
-        },
-      },
-      role: {
-        select: {
-          name: true,
-        },
-      },
-    },
+    select: applicationUtils.applicationSelectInput,
   })
 
   return applications
