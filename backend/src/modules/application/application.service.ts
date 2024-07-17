@@ -57,6 +57,26 @@ const getApplicationsByProjectId = async (
 ) => {
   const applications = await client.applicationsOnProject.findMany({
     where: input,
+    include: {
+      applicant: {
+        select: {
+          firstName: true,
+          lastName: true,
+          email: true,
+          studentProfile: true,
+        },
+      },
+      project: {
+        select: {
+          name: true,
+        },
+      },
+      role: {
+        select: {
+          name: true,
+        },
+      },
+    },
   })
 
   return applications
