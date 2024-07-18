@@ -1,0 +1,49 @@
+### get all events
+GET http://localhost:3001/api/v1/project-work/Work0
+
+
+### get all events
+GET http://localhost:3001/api/v1/project-work/week/Entry5
+
+
+### get all events
+GET http://localhost:3001/api/v1/project-work/week/Entry5/onsite
+
+
+### create an event
+POST http://localhost:3001/api/v1/project-work
+Content-Type: application/json
+
+{
+    "weekId": "Entry5",
+    "courseId": "intern",
+    "projectId": "ProjectTwo",
+    "workType": "REMOTE",
+    "workDescription": "I have worked",
+    "startTime": "2023-11-21T00:00:00Z",
+    "endTime": "2024-11-21T00:00:00Z",
+    "roleId": "frontend"
+}
+
+
+### update an event
+PUT http://localhost:3001/api/v1/project-work/Work6
+Content-Type: application/json
+
+{
+    "startTime": "2023-11-21T00:00:00Z",
+    "endTime": "2024-11-21T00:00:00Z"
+}
+
+
+### update an event
+PUT http://localhost:3001/api/v1/project-work/admin/Work6
+Content-Type: application/json
+
+{
+    "accepted": true
+}
+
+
+### delete an event
+DELETE http://localhost:3001/api/v1/project-work/Work5

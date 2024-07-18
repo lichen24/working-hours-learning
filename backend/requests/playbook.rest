@@ -1,0 +1,35 @@
+### Get all playbooks
+GET http://localhost:3001/api/v1/playbook
+
+### Create a new playbook entry
+POST http://localhost:3001/api/v1/playbook
+Content-Type: application/json
+
+{
+    "accepted": false
+}
+
+
+### Update playbook as admin
+PUT http://localhost:3001/api/v1/playbook/studentAutumn11
+Content-Type: application/json
+
+{
+    "internshipLength": 14
+}
+
+
+### Delete a playbook by its ID
+DELETE http://localhost:3001/api/v1/playbook/studentAutumn11
+
+
+### Get a playbook by its ID
+GET http://localhost:3001/api/v1/playbook/studentAutumn4
+
+
+### Get a playbook by student's ID
+GET http://localhost:3001/api/v1/playbook/student/superAdmin
+
+
+### Get a playbook by course's ID
+GET http://localhost:3001/api/v1/playbook/course/ICT
