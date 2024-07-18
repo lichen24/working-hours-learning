@@ -7,6 +7,16 @@ import { authMiddleware } from "../../middleware/auth"
 
 export const competenceTrackRouter = express.Router()
 
+// Get all competence tracks
+competenceTrackRouter.get("/", competenceTrackController.getAllCompetenceTracks)
+
+//Get competence track by it's ID
+competenceTrackRouter.get(
+  "/:competencetrackid",
+  validator(competenceTrackValidator.getCompetenceTrackValidator),
+  competenceTrackController.getCompetenceTrackById
+)
+
 // Create a new competence track
 competenceTrackRouter.post(
   "/",
@@ -18,28 +28,9 @@ competenceTrackRouter.post(
 
 //Update existing competence track by it's ID
 competenceTrackRouter.put(
-  "/:id",
+  "/:competencetrackid",
   authMiddleware.verifyOrThrow,
   permissionMiddleware.isTeacher,
   validator(competenceTrackValidator.updateCompetenceTrackValidator),
   competenceTrackController.updateCompetenceTrack
-)
-
-//Delete competence track by it's ID
-competenceTrackRouter.delete(
-  "/:id",
-  authMiddleware.verifyOrThrow,
-  permissionMiddleware.isTeacher,
-  validator(competenceTrackValidator.getCompetenceTrackValidator),
-  competenceTrackController.deleteCompetenceTrack
-)
-
-// Get all competence tracks
-competenceTrackRouter.get("/", competenceTrackController.getAllCompetenceTracks)
-
-//Get competence track by it's ID
-competenceTrackRouter.get(
-  "/:id",
-  validator(competenceTrackValidator.getCompetenceTrackValidator),
-  competenceTrackController.getCompetenceTrackById
 )
