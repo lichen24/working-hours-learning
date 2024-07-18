@@ -27,6 +27,21 @@ const password = z
     message: "Password must contain at least one special character.",
   })
 
+const getUserValidator = z.object({
+  query: z.object({
+    type: z.enum(["FULL", "SIMPLE"]).default("FULL"),
+  }),
+  params: z.object({
+    userId: z.string().optional(),
+  }),
+})
+
+const getUserByIdValidator = z.object({
+  params: z.object({
+    userId: z.string(),
+  }),
+})
+
 const createUserValidator = z.object({
   body: z.object({
     firstName,
@@ -46,27 +61,15 @@ const updateUserValidator = z.object({
     email: email.optional(),
     password: password.optional(),
     bio: z.string().max(500).optional(),
+    discordUsername: z.string().optional(),
+    linkedInLink: z.string().optional(),
+    isAvailable: z.boolean().optional(),
   }),
 })
 
 const confirmUserEmailValidator = z.object({
   query: z.object({
     token: z.string(),
-    userId: z.string(),
-  }),
-})
-
-const getUserValidator = z.object({
-  query: z.object({
-    type: z.enum(["FULL", "SIMPLE"]).default("FULL"),
-  }),
-  params: z.object({
-    userId: z.string().optional(),
-  }),
-})
-
-const getUserByIdValidator = z.object({
-  params: z.object({
     userId: z.string(),
   }),
 })
