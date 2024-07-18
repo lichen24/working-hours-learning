@@ -108,7 +108,4 @@ const sizes = {
   },
 }
 
-export default defineMultiStyleConfig({
-  baseStyle,
-  sizes
-})
+export const Modal = defineMultiStyleConfig({ baseStyle, sizes })
