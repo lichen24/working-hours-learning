@@ -1,0 +1,33 @@
+### Get all courses
+GET http://localhost:3001/api/v1/course
+
+### Create a new course
+POST http://localhost:3001/api/v1/course
+Content-Type: application/json
+
+{
+    "name": "Technical Sales",
+    "isActive": false,
+    "isInternship": false,
+    "requiredHours": 128
+}
+
+
+### Update a course as a teacher by it's ID
+PUT http://localhost:3001/api/v1/course/ICT
+Content-Type: application/json
+
+{
+    "name": "ICT Projects",
+    "isActive": false,
+    "isInternship": false,
+    "requiredHours": 130
+}
+
+
+### Delete course as a teacher by it's ID
+DELETE http://localhost:3001/api/v1/course/ICT
+
+
+### Get course by it's ID
+GET http://localhost:3001/api/v1/course/ICT

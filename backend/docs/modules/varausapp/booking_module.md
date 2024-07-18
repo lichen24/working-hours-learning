@@ -284,6 +284,8 @@ const createBookingValidator = z.object({
 
 ## Delete a booking
 
+**Permissions:** Booking creator or Admin
+
 **Endpoint:** `DELETE /:bookingId`
 
 **Path Parameters:**

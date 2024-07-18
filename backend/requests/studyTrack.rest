@@ -1,0 +1,10 @@
+### get all events
+GET http://localhost:3001/api/v1/study-tracks
+
+### create an event
+POST http://localhost:3001/api/v1/study-tracks
+Content-Type: application/json
+
+{
+    "name": "PINFOS21"
+}

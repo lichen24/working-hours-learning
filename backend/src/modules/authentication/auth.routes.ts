@@ -4,15 +4,15 @@ import { authController } from "./auth.controller"
 
 export const authRouter = express.Router()
 
-// Login route
-authRouter.post("/login", authController.loginRoute)
-
 // Authentication check route, also returns user data
 authRouter.get(
   "/heartbeat",
   authMiddleware.verifyOrThrow,
   authController.heartbeatRoute
 )
+
+// Login route
+authRouter.post("/login", authController.loginRoute)
 
 // Logout route
 // It clears the auth token cookie.

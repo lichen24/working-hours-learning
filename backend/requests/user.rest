@@ -1,0 +1,59 @@
+### Get user by user's ID
+GET http://localhost:3001/api/v1/user/superAdmin
+
+
+### Get user's profile image
+GET http://localhost:3001/api/v1/user/image/superAdmin
+
+
+### Create a new user aka. register
+POST http://localhost:3001/api/v1/user/
+Content-Type: application/json
+
+{
+    "firstName" : "my",
+    "lastName" : "admin",
+    "email" : "my.admin@turkuamk.fi",
+    "password" : "Password1!",
+    "enrollmentYear" : 2023,
+    "studyTrackId": "PINFOS",
+    "competenceTrackId": "SEPM"
+}
+
+
+### Update user
+PUT http://localhost:3001/api/v1/user/update
+Content-Type: application/json
+
+{
+    "firstName": "my",
+    "lastName": "admin",
+    "email": "my.admin@turkuamk.fi",
+    "password": "Password1!"
+}
+
+
+### Email confirmation route
+PUT http://localhost:3001/api/v1/user/confirm-email
+Content-Type: application/json
+
+{
+    "token": "123token123",
+    "userId": "superAdmin"
+}
+
+### Delete user
+DELETE http://localhost:3001/api/v1/user/delete/superAdmin
+
+
+### Get user's profile
+GET http://localhost:3001/api/v1/user/student-profile/superAdmin
+
+
+### Edit user profile
+PUT http://localhost:3001/api/v1/user/student-profile/superAdmin
+Content-Type: application/json
+
+{
+    "enrollmentYear": 2023
+}

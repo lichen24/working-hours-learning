@@ -5,6 +5,7 @@ import { JWT_EXPIRES_IN_MS } from "../../utils/jwt"
 import userService from "../users/user.service"
 import { userUtils } from "../users/user.utils"
 import { authService } from "./auth.service"
+import { courseService } from "../course/course.service"
 
 const loginRoute = async (req: Request, res: Response) => {
   if (!req.body.email || !req.body.password) {
@@ -34,8 +35,16 @@ const heartbeatRoute = async (req: Request, res: Response) => {
   if (!user) {
     throw new RequestError(StatusCodes.NOT_FOUND, "User not found")
   }
-
-  res.status(StatusCodes.OK).send(userUtils.userSimpleResponseMap(user))
+  const coursesOnStudent = await courseService.getCoursesByUserId({
+    studentId: user.id,
+  })
+  const course = coursesOnStudent.find(
+    (courseOnStudent) =>
+      courseOnStudent.course.isActive && courseOnStudent.course.isInternship
+  )
+  res
+    .status(StatusCodes.OK)
+    .send(userUtils.userSimpleResponseMap(user, !!course))
 }
 
 const logoutRoute = async (req: Request, res: Response) => {

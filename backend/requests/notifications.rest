@@ -1,0 +1,11 @@
+### Get all notifications for logged in user
+GET http://localhost:3001/api/v1/notifications
+
+### Create a notification
+POST http://localhost:3001/api/v1/notifications
+Content-Type: application/json
+
+{
+    "title": "Notification 5",
+    "content" : "This is the content of notification 5."
+}

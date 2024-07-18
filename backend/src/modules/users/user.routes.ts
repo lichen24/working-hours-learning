@@ -1,4 +1,4 @@
-import express from "express"
+  import express from "express"
 import { authMiddleware } from "../../middleware/auth"
 import validator from "../../middleware/validator"
 import { studentProfileRouter } from "./studentProfile/studentProfile.router"

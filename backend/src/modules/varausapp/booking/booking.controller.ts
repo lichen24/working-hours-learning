@@ -7,22 +7,13 @@ import { permissionMap } from "../../../utils/permission"
 import { bookingService } from "./booking.service"
 import { bookingValidator } from "./booking.validator"
 
-/**
- * Function to get all bookings
- *
- * Responds with OK(200) and a json which has an array of booking objects
- */
+// Function to get all bookings
 const getBookings = async (req: Request, res: Response) => {
   const bookings = await bookingService.getAll()
   res.status(StatusCodes.OK).json(bookings)
 }
 
-/**
- * Function to get booking by it's ID
- * Takes booking's ID from URL parameters
- *
- * Responds with OK(200) and a json which has a booking object
- */
+// Function to get booking by it's ID
 const getBookingById = async (req: Request, res: Response) => {
   const { bookingId } = req.params as z.infer<
     typeof bookingValidator.getBookingByIdValidator
@@ -32,12 +23,7 @@ const getBookingById = async (req: Request, res: Response) => {
   res.status(StatusCodes.OK).json(booking)
 }
 
-/**
- * Function to get bookings by reservable's ID (Devices, couches)
- * Takes reservable's ID from URL parameters
- *
- * Responds with OK(200) and a json which has an array of booking objects
- */
+// Function to get bookings by reservable's ID (Devices, couches)
 const getBookingsByReservableId = async (req: Request, res: Response) => {
   const { reservableId } = req.params as z.infer<
     typeof bookingValidator.getBookingsByReservableIdValidator
@@ -47,12 +33,7 @@ const getBookingsByReservableId = async (req: Request, res: Response) => {
   res.status(StatusCodes.OK).json(bookings)
 }
 
-/**
- * Function to get bookings by user's ID
- * Takes user's ID from URL parameters
- *
- * Responds with OK(200) and a json which has an array of booking objects
- */
+// Function to get bookings by user's ID
 const getBookingsByUserId = async (req: Request, res: Response) => {
   const { userId } = req.params as z.infer<
     typeof bookingValidator.getBookingsByUserIdValidator
@@ -63,12 +44,7 @@ const getBookingsByUserId = async (req: Request, res: Response) => {
   res.status(StatusCodes.OK).json(bookings)
 }
 
-/**
- * Function to create a new booking
- * Takes reservable's ID from URL parameters
- *
- * Responds with OK(200) and a json object of the reservation
- */
+// Function to create a new booking
 const createBooking = async (req: Request, res: Response) => {
   const { reservableId } = req.params as z.infer<
     typeof bookingValidator.createBookingValidator
@@ -85,13 +61,8 @@ const createBooking = async (req: Request, res: Response) => {
 
   res.status(StatusCodes.OK).json(reservation)
 }
-/**
- * Function to delete a booking by it's ID
- * Takes booking's ID from URL parameters
- * Checks that the user is either the booker or an admin
- *
- * Responds with OK(200)
- */
+// Function to delete a booking by it's ID
+// Checks that the user is either the booker or an admin
 const deleteBooking = async (req: Request, res: Response) => {
   const { bookingId } = req.params as z.infer<
     typeof bookingValidator.deleteBookingValidator
@@ -103,7 +74,10 @@ const deleteBooking = async (req: Request, res: Response) => {
     booking.userId != req.user!.userId &&
     !permissionMap[Privilege.ADMIN].includes(req.user!.privilege)
   ) {
-    throw new RequestError(StatusCodes.UNAUTHORIZED, "Unauthorized")
+    throw new RequestError(
+      StatusCodes.FORBIDDEN,
+      "Forbidden, you must be the creator or an admin."
+    )
   }
 
   await bookingService.remove({ id: bookingId })

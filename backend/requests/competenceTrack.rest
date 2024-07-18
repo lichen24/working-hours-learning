@@ -1,0 +1,21 @@
+### Get all competence tracks
+GET http://localhost:3001/api/v1/competence-tracks
+
+### Get competence track by it's ID
+GET http://localhost:3001/api/v1/competence-tracks/deai
+
+### Create a new competence track
+POST http://localhost:3001/api/v1/competence-tracks
+Content-Type: application/json
+
+{
+ "name": "DEAI3"
+}
+
+### Update existing competence track by it's ID
+PUT http://localhost:3001/api/v1/competence-tracks/deai
+Content-Type: application/json
+
+{
+    "name": "DEAI2"
+}
