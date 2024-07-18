@@ -1,0 +1,15 @@
+### Get all skills
+GET http://localhost:3001/api/v1/skills
+
+
+### create a skill
+POST http://localhost:3001/api/v1/skills
+Content-Type: application/json
+
+{
+    "name": "Programming"
+}
+
+
+### delete a skill
+DELETE http://localhost:3001/api/v1/skills/2295d55f-0c69-48dd-91ea-80c8621a2c5b

@@ -13,7 +13,7 @@ GET http://localhost:3001/api/v1/varausapp/booking/by-reservable/f4a9014a-5a4a-4
 GET http://localhost:3001/api/v1/varausapp/booking/by-user/07d67052-1c71-45f0-9f90-2b9366450b6a
 
 ### Create a new booking, ID in url is reservable ID
-POST http://localhost:3001/api/v1/varausapp/booking/f4a9014a-5a4a-4d17-b1fa-9a04f3385f55
+POST http://localhost:3001/api/v1/varausapp/booking/
 Content-Type: application/json
 
 {

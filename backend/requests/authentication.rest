@@ -8,10 +8,10 @@ POST http://localhost:3001/api/v1/auth/login HTTP/1.1
 Content-Type: application/json
 
 {
-  "email": "admin@turkuamk.fi",
+  "email": "superadmin@turkuamk.fi",
   "password": "password"
 }
-
+  
 ### Logout request
 
 DELETE http://localhost:3001/api/v1/auth/logout HTTP/1.1

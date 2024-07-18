@@ -1,0 +1,35 @@
+### Get all peer assessments
+GET http://localhost:3001/api/v1/peer-assessments
+
+### Get peer assessment by it's ID
+GET http://localhost:3001/api/v1/peer-assessments/peerassessment 10
+
+
+### Get all peer assessment by specific assesser's ID
+GET http://localhost:3001/api/v1/peer-assessments/assesser/admin
+
+
+### Get all peer assessments by specific assessed's ID
+GET http://localhost:3001/api/v1/peer-assessments/assessed/admin
+
+
+### Get the average peer assessment grades of a specific course
+GET http://localhost:3001/api/v1/peer-assessments/course/ICT/grades-average
+
+
+### Create a new peer assessment
+POST http://localhost:3001/api/v1/peer-assessments/ProjectOne/admin
+Content-Type: application/json
+
+{
+    "positiveText": "This peer shows great leadership potential.",
+    "negativeText": "Bad text",
+    "freeWord": "A pleasure to work with.",
+    "activeGrade": 4,
+    "attendanceGrade": 4,
+    "performanceGrade": 5,
+    "technicalGrade": 3,
+    "softSkillsGrade": 2,
+    "describeGrade": 4,
+    "workAgainGrade": 4
+}

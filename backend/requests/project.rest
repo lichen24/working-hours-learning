@@ -1,0 +1,33 @@
+### Create a new project
+POST http://localhost:3001/api/v1/project
+Content-Type: application/json
+
+{
+    "name": "Cataclysm",
+    "description": "Paulatim amissio vado decipio aro utique. Basium reiciendis vapulus tabgo. Theatrum cariosus defendo adflicto odio sunt caelum trucido solvo.",
+    "isUnderNDA": true,
+    "type": "INTERNAL",
+    "status": "ONGOING",
+    "startDate": "2023-11-21T00:00:00Z",
+    "endDate": "2024-11-21T00:00:00Z",
+    "languages": ["fi"]
+}
+
+### Create a new phase for a project
+POST http://localhost:3001/api/v1/ProjectOne/start-new-phase
+Content-Type: application/json
+
+{
+    "startDate": "2023-11-21T00:00:00Z"
+}
+
+### Get all projects
+GET http://localhost:3001/api/v1/project
+
+
+### Get a project by its ID
+GET http://localhost:3001/api/v1/project/ProjectOne
+
+
+### Get a projects by user's ID
+GET http://localhost:3001/api/v1/project/user/admin
