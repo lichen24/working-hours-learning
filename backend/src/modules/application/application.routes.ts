@@ -1,10 +1,19 @@
 import express from "express"
 import { authMiddleware } from "../../middleware/auth"
+import { permissionMiddleware } from "../../middleware/permission"
 import validator from "../../middleware/validator"
 import { applicationController } from "./application.controller"
 import { applicationValidator } from "./application.validator"
 
 export const applicationRouter = express.Router()
+
+// Function to get all applications
+applicationRouter.get(
+  "/",
+  authMiddleware.verifyOrThrow,
+  permissionMiddleware.isAdmin,
+  applicationController.getAllApplications
+)
 
 // Get project application by id
 applicationRouter.get(
@@ -12,6 +21,15 @@ applicationRouter.get(
   authMiddleware.verifyOrThrow,
   validator(applicationValidator.getApplicationValidator),
   applicationController.getApplication
+)
+
+// Get application by project's ID
+applicationRouter.get(
+  "/project/:projectId",
+  authMiddleware.verifyOrThrow,
+  permissionMiddleware.isPM,
+  validator(applicationValidator.getApplicationByProjectId),
+  applicationController.getApplicationsByProjectId
 )
 
 // Create a new application for a project

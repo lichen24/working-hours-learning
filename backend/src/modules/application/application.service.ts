@@ -3,6 +3,15 @@ import { StatusCodes } from "http-status-codes"
 import client from "../../db/prisma"
 import { RequestError } from "../../utils/errors"
 import { courseService } from "../course/course.service"
+import { applicationUtils } from "./application.utils"
+
+// Function to get all applications
+const getAllApplications = async () => {
+  const applications = await client.applicationsOnProject.findMany({
+    select: applicationUtils.applicationSelectInput,
+  })
+  return applications
+}
 
 // Function to get application by it's ID
 const getApplicationById = async (
@@ -10,29 +19,7 @@ const getApplicationById = async (
 ) => {
   const application = await client.applicationsOnProject.findUnique({
     where: unique,
-    include: {
-      applicant: {
-        select: {
-          id: true,
-          firstName: true,
-          lastName: true,
-          email: true,
-          studentProfile: true,
-        },
-      },
-      project: {
-        select: {
-          id: true,
-          name: true,
-        },
-      },
-      role: {
-        select: {
-          id: true,
-          name: true,
-        },
-      },
-    },
+    select: applicationUtils.applicationSelectInput,
   })
 
   if (!application) {
@@ -43,6 +30,18 @@ const getApplicationById = async (
   }
 
   return application
+}
+
+// Function to get applications by project's ID
+const getApplicationsByProjectId = async (
+  input: Prisma.ApplicationsOnProjectWhereInput
+) => {
+  const applications = await client.applicationsOnProject.findMany({
+    where: input,
+    select: applicationUtils.applicationSelectInput,
+  })
+
+  return applications
 }
 
 // Function to get the count of open positions in a project for a specific role
@@ -199,7 +198,9 @@ const deleteApplicationById = async (
 }
 
 export const applicationService = {
+  getAllApplications,
   getApplicationById,
+  getApplicationsByProjectId,
   getProjectPositionsOpenCount,
   getOpenPositionById,
   createApplication,
