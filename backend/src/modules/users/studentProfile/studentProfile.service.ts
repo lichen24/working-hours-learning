@@ -1,14 +1,26 @@
-import { Prisma, StudentProfile } from "@prisma/client"
+import { Prisma } from "@prisma/client"
+import { StatusCodes } from "http-status-codes"
 import client from "../../../db/prisma"
 import { RequestError } from "../../../utils/errors"
-import { StatusCodes } from "http-status-codes"
 
-/**
- * Function to update user's student profile
- *
- * @param unique - Student profile's ID (matches user's ID)
- * @param input - Study track, competence track and enrollment year
- */
+// Function to get student profile by user's ID
+const getStudentProfileByUserId = async (
+  unique: Prisma.StudentProfileWhereUniqueInput
+) => {
+  const studentProfile = await client.studentProfile.findUnique({
+    where: unique,
+  })
+
+  if (!studentProfile) {
+    throw new RequestError(
+      StatusCodes.NOT_FOUND,
+      "Student profile not found for this user!"
+    )
+  }
+  return studentProfile
+}
+
+// Function to update user's student profile
 const updateStudentProfile = async (
   unique: Prisma.StudentProfileWhereUniqueInput,
   input: Prisma.StudentProfileUpdateInput
@@ -30,29 +42,7 @@ const updateStudentProfile = async (
   })
 }
 
-/**
- * Function to get student profile by user's ID
- *
- * @param unique - user's ID
- * @returns - A student profile object
- */
-const getStudentProfileByUserId = async (
-  unique: Prisma.StudentProfileWhereUniqueInput
-) => {
-  const studentProfile = await client.studentProfile.findUnique({
-    where: unique,
-  })
-
-  if (!studentProfile) {
-    throw new RequestError(
-      StatusCodes.NOT_FOUND,
-      "Student profile not found for this user!"
-    )
-  }
-  return studentProfile
-}
-
 export const studentProfileService = {
-  updateStudentProfile,
   getStudentProfileByUserId,
+  updateStudentProfile,
 }

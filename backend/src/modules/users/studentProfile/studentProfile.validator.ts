@@ -1,6 +1,12 @@
 import { z } from "zod"
 import { userValidator } from "../user.validator"
 
+const getStudentProfileByUserIdValidator = z.object({
+  params: z.object({
+    userId: z.string(),
+  }),
+})
+
 const updateStudentProfileValidator = z.object({
   body: z.object({
     studyTrackId: z.string().optional(),
@@ -12,13 +18,7 @@ const updateStudentProfileValidator = z.object({
   }),
 })
 
-const getStudentProfileByUserIdValidator = z.object({
-  params: z.object({
-    userId: z.string(),
-  }),
-})
-
 export const studentProfileValidator = {
-  updateStudentProfileValidator,
   getStudentProfileByUserIdValidator,
+  updateStudentProfileValidator,
 }
