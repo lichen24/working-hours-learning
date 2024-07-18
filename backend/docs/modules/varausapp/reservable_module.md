@@ -108,6 +108,8 @@ const getReservableValidator = z.object({
 
 **Endpoint:** `POST /`
 
+**Permissions:** Admin and up
+
 **Body:**
 
 ```typescript
@@ -158,6 +160,8 @@ const createReservableValidator = z.object({
 ## Update reservable
 
 **Endpoint:** `PUT /:reservableId`
+
+**Permissions:** Admin and up
 
 **Path Parameters:**
 
@@ -216,6 +220,8 @@ const updateReservableValidator = z.object({
 ## Delete reservable
 
 **Endpoint:** `POST /:reservableId`
+
+**Permissions:** Admin and up
 
 **Path Parameters:**
 
