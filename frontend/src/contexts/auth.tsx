@@ -1,8 +1,8 @@
 import { createContext, useState, useEffect } from "react"
 
-import { heartbeat, login, logout } from "../services/apiServices"
-import { User } from "../types/Auth"
-import { Loading } from "../components/Loading"
+import { heartbeat, login, logout } from "../services/api-services"
+import { User } from "../types/auth"
+import { Loading } from "../components/loading"
 
 export interface AuthContext {
   user: User | null

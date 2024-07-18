@@ -2,9 +2,9 @@ import { Outlet, createRootRouteWithContext } from "@tanstack/react-router"
 import { TanStackRouterDevtools } from "@tanstack/router-devtools"
 import { Flex, Heading } from "@chakra-ui/react"
 
-import { Navbar } from "../components/navbar/Navbar"
-import { Footer } from "../components/Footer"
-import { PageContainer } from "../components/PageContainer"
+import { Navbar } from "../components/navbar/navbar"
+import { Footer } from "../components/footer"
+import { PageContainer } from "../components/page-container"
 import { AuthContext } from "../contexts/auth"
 
 interface RouteContext {

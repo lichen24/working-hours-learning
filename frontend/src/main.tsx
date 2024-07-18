@@ -7,7 +7,7 @@ import { routeTree } from "./routeTree.gen"
 import "./index.css"
 import theme from "./theme"
 import { AuthProvider } from "./contexts/auth"
-import { useAuth } from "./hooks/useAuth"
+import { useAuth } from "./hooks/use-auth"
 
 const router = createRouter({
   routeTree,

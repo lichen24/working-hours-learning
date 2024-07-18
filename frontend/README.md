@@ -15,8 +15,8 @@ Welcome to the frontend for the Project Gate 2.0 project!
 
 First off be sure to read the style guide and git commits documentation:
 
-- [Style guide](./docs/style_guide/style_guide.md)
-- [Git commit documentation](./docs/git_commits/conventional_git_commits.md)
+- [Style guide](./docs/style-guide/style-guide.md)
+- [Git commit documentation](./docs/git-commits/conventional-git-commits.md)
 
 Also be sure to familiarize yourself with the technologies used and how to use them.
 
@@ -76,23 +76,23 @@ To get the project up and running, follow these steps:
 Below you can find documentation as important as this README.md.
 **READ** the documentation carefully and be sure to ask any questions if they arise.
 
-[**Git commit documentation**](./docs/git_commits/conventional_git_commits.md)
+[**Git commit documentation**](./docs/git-commits/conventional-git-commits.md)
 
-- [The documentation](./docs/git_commits/conventional_git_commits.md)
-- [Conventional commits extension](./docs/git_commits/conventional_commits_extension.md#conventional-commits-extension)
-  - [Install](./docs/git_commits/conventional_commits_extension.md#install)
-  - [Getting familiar](./docs/git_commits/conventional_commits_extension.md#getting-familiar-with-the-extension)
-  - [Use of the extension](./docs/git_commits/conventional_commits_extension.md#use-of-conventional-commits-guide)
+- [The documentation](./docs/git-commits/conventional-git-commits.md)
+- [Conventional commits extension](./docs/git-commits/conventional-commits-extension.md#conventional-commits-extension)
+  - [Install](./docs/git-commits/conventional-commits-extension.md#install)
+  - [Getting familiar](./docs/git-commits/conventional-commits-extension.md#getting-familiar-with-the-extension)
+  - [Use of the extension](./docs/git-commits/conventional-commits-extension.md#use-of-conventional-commits-guide)
 
-[**Style guide**](./docs/style_guide/style_guide.md)
+[**Style guide**](./docs/style-guide/style-guide.md)
 
-- [Naming](./docs/style_guide/style_guide.md#naming-conventions)
-- [Commenting](./docs/style_guide/style_guide.md#commenting)
-- [Importing](./docs/style_guide/style_guide.md#import-organization-not-necessary)
-- [Error handling](./docs/style_guide/style_guide.md#error-handling)
-- [Route testing](./docs/style_guide/style_guide.md#route-testing-and-validation)
-- [Version control](./docs/style_guide/style_guide.md#version-control-and-collaboration)
-- [Best practices](./docs/style_guide/style_guide.md#best-practices)
-- [Schema guide](./docs/style_guide/style_guide.md#schema-guide)
+- [Naming](./docs/style-guide/style-guide.md#naming-conventions)
+- [Commenting](./docs/style-guide/style-guide.md#commenting)
+- [Importing](./docs/style-guide/style-guide.md#import-organization-not-necessary)
+- [Error handling](./docs/style-guide/style-guide.md#error-handling)
+- [Route testing](./docs/style-guide/style-guide.md#route-testing-and-validation)
+- [Version control](./docs/style-guide/style-guide.md#version-control-and-collaboration)
+- [Best practices](./docs/style-guide/style-guide.md#best-practices)
+- [Schema guide](./docs/style-guide/style-guide.md#schema-guide)
 
 ## **Good luck!**

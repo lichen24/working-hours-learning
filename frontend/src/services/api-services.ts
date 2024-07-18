@@ -1,0 +1,72 @@
+import { User } from "../types/auth"
+import { Profile } from "../types/profile"
+import { Project } from "../types/project"
+import { API } from "./config"
+
+export const fetchProjects = async () => {
+  const response = await API<Project[]>("/api/v1/project")
+    .then(({ data }) => {
+      return data
+    })
+    .catch(() => {
+      throw new Error("Failed to fetch projects.")
+    })
+
+  return response
+}
+
+export const fetchProjectById = async (projectId: string) => {
+  const response = await API<Project>(`/api/v1/project/${projectId}`)
+    .then(({ data }) => {
+      return data
+    })
+    .catch(() => {
+      throw new Error(`Failed to fetch project by project id: ${projectId}`)
+    })
+
+  return response
+}
+
+export const fetchProfile = async (id: string) => {
+  const response = await API<Profile>(`/api/v1/user/${id}`)
+    .then(({ data }) => {
+      return data
+    })
+    .catch(() => {
+      throw new Error(`Failed to fetch user by id: ${id}`)
+    })
+
+  return response
+}
+
+export const login = async (email: string, password: string) => {
+  await API.post("/api/v1/auth/login", {
+    email,
+    password,
+  }).catch(() => {
+    console.error("Failed to login")
+    return null
+  })
+
+  const response = await heartbeat()
+  return response
+}
+
+export const logout = async () => {
+  await API.delete<boolean>("/api/v1/auth/logout").catch(() => {
+    console.error("Failed to logout")
+  })
+}
+
+export const heartbeat = async () => {
+  const response = await API<User>("/api/v1/auth/heartbeat")
+    .then(({ data }) => {
+      return data
+    })
+    .catch(() => {
+      console.error("Failed to get heartbeat")
+      return null
+    })
+
+  return response
+}
