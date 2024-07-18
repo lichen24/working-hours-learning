@@ -23,7 +23,7 @@ const login = async (email: string, password: string) => {
   }
 
   if (!user.isEmailConfirmed) {
-    throw new RequestError(StatusCodes.FORBIDDEN, "Email not confirmed")
+    throw new RequestError(StatusCodes.UNAUTHORIZED, "Email not confirmed")
   }
 
   const passwordIsCorrect = await bcrypt.compare(password, user.password)
