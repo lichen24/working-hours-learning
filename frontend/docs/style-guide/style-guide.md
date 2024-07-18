@@ -11,9 +11,9 @@ This guide is for a tech stack that uses
 ## Table of content
 
 - [Introduction](#Introduction)
-  - [Notice!](#notice)
-  - [Format On Save](#format-on-save)
-  - [Import Organization](#import-organization)
+- [Format On Save](#format-on-save)
+- [Import Organization](#import-organization)
+- [Component code formatting](#component-code-formatting)
 - [Comments](#commenting)
 - [Project Structure](#project-structure)
 - [Naming conventions](#naming-conventions)
@@ -55,7 +55,7 @@ If you need more assistance here is a [better guide](https://www.alphr.com/auto-
 
 ## Import organization
 
-_This is not required as it does not change anything functionally. It is just for visual clarity._
+-This is not required as it does not change anything functionally. It is just for visual clarity.-
 
 - Imports: Organize imports in the following sequence:
   1. Node.js built-in modules
@@ -83,6 +83,30 @@ You need to put this in you configuration:
 "editor.codeActionsOnSave": {
     "source.organizeImports": true,
 }
+```
+
+## Component code formatting
+
+Prettier will handle most of the code formatting for you. Additionally, in components, you should add an empty line between two components if they are at the same level and one of them is longer than one line.
+
+```tsx
+<>
+  <Flex>
+    <Button>Button 1</Button>
+    <Button>Button 2</Button>
+    <Button>Button 3</Button>
+  </Flex>
+
+  <Flex>
+    <Box position={"absolute"} bg={"blue"} h={"full"} w={"200px"}>
+      Box 1
+    </Box>
+
+    <Box position={"absolute"} bg={"red"} h={"full"} w={"200px"}>
+      Box 2
+    </Box>
+  </Flex>
+</>
 ```
 
 ## Project Structure
