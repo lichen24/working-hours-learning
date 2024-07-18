@@ -35,7 +35,9 @@ const heartbeatRoute = async (req: Request, res: Response) => {
   if (!user) {
     throw new RequestError(StatusCodes.NOT_FOUND, "User not found")
   }
-  const coursesOnStudent = await courseService.getCoursesByUserId(user.id)
+  const coursesOnStudent = await courseService.getCoursesByUserId({
+    studentId: user.id,
+  })
   const course = coursesOnStudent.find(
     (courseOnStudent) =>
       courseOnStudent.course.isActive && courseOnStudent.course.isInternship
