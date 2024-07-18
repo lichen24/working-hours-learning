@@ -16,6 +16,7 @@ applicationRouter.get(
 )
 
 // Get project application by id
+// TODO: Check that person matches the applicant unless the person is PM, admin or teacher
 applicationRouter.get(
   "/:applicationId",
   authMiddleware.verifyOrThrow,
@@ -24,6 +25,7 @@ applicationRouter.get(
 )
 
 // Get application by project's ID
+// TODO: Check that PM is on the project
 applicationRouter.get(
   "/project/:projectId",
   authMiddleware.verifyOrThrow,
@@ -41,6 +43,7 @@ applicationRouter.post(
 )
 
 // Update an application by its ID
+// TODO: Check that person matches the applicant
 applicationRouter.put(
   "/:applicationId",
   authMiddleware.verifyOrThrow,
@@ -49,6 +52,7 @@ applicationRouter.put(
 )
 
 // Delete an application by its ID
+// TODO: Check that person matches the applicant
 applicationRouter.delete(
   "/:applicationId",
   authMiddleware.verifyOrThrow,

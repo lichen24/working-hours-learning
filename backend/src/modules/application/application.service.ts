@@ -58,7 +58,7 @@ const getProjectPositionsOpenCount = async (
       },
     }
   )
-  console.log(openPositionsOnProject)
+
   if (!openPositionsOnProject) {
     throw new RequestError(StatusCodes.NOT_FOUND, "Open position not found.")
   }

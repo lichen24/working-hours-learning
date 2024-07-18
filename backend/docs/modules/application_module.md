@@ -13,25 +13,16 @@
 ```typescript
 interface Application {
   id: string
-  priority: number (1-3)
-  body: string
   status: ApplicationStatus
+  body: string
+  priority: number (1-3)
   appliedAt: Date
-  applicantId: string // remove after fixing include
-  projectId: string // remove after fixing include
-  roleId: string
   applicant: {
     id: string
     firstName: string
     lastName: string
     email: string
-    studentProfile: {
-      id: string
-      hasGraduated: Boolean
-      enrollmentYear: number
-      studyTrackId: string
-      competenceTrackId: string
-    }
+    bio: string
   }
   project: {
     id: string
