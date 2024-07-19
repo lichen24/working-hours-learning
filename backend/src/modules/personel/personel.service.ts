@@ -10,10 +10,24 @@ const getPersonel = async () => {
     },
   })
 
-  const admins = await client.user.findMany({
-    select: personelUtils.userPersonelSelect,
+  const admins = await client.managementOnUser.findMany({
     where: {
-      privilege: Privilege.ADMIN,
+      OR: [
+        {
+          endAt: {
+            gt: new Date(),
+          },
+        },
+        {
+          endAt: null,
+        },
+      ],
+    },
+    select: {
+      user: {
+        select: personelUtils.userPersonelSelect,
+      },
+      title: true,
     },
   })
 
@@ -50,15 +64,18 @@ const getPersonel = async () => {
 
   const response = {
     [PersonelRole.TEACHER]: teachers,
-    [PersonelRole.ADMIN]: admins,
+    [PersonelRole.ADMIN]: admins.map((admin) => ({
+      ...admin.user,
+      title: admin.title,
+    })),
     [PersonelRole.QA]: qa,
     [PersonelRole.SOME]: some,
 
     // This data is fetched from projects, not users
     [PersonelRole.PM]: getUsersFromRoles(RoleType.PM),
-    [PersonelRole.DEVELOPER]: getUsersFromRoles(RoleType.MENTOR),
-    [PersonelRole.DESIGNER]: getUsersFromRoles(RoleType.DEVELOPER),
-    [PersonelRole.MENTOR]: getUsersFromRoles(RoleType.DESIGNER),
+    [PersonelRole.DEVELOPER]: getUsersFromRoles(RoleType.DEVELOPER),
+    [PersonelRole.DESIGNER]: getUsersFromRoles(RoleType.DESIGNER),
+    [PersonelRole.MENTOR]: getUsersFromRoles(RoleType.MENTOR),
   }
 
   return response
