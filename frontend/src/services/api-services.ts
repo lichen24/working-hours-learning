@@ -70,3 +70,10 @@ export const heartbeat = async () => {
 
   return response
 }
+
+import {staffsData} from "./dummyData/staffs"
+export const fetchStaff = async () => {
+  console.log("Fetching staffs")
+
+  return staffsData
+}
