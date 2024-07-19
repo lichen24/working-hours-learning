@@ -66,7 +66,7 @@ const getPersonel = async () => {
     [PersonelRole.TEACHER]: teachers,
     [PersonelRole.ADMIN]: admins.map((admin) => ({
       ...admin.user,
-      title: admin.title,
+      jobTitle: admin.title,
     })),
     [PersonelRole.QA]: qa,
     [PersonelRole.SOME]: some,
