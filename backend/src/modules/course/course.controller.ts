@@ -12,11 +12,11 @@ const getAllCourses = async (req: Request, res: Response) => {
 
 // Function to get course by it's ID
 const getCourseById = async (req: Request, res: Response) => {
-  const { id } = req.params as z.infer<
+  const { courseId } = req.params as z.infer<
     typeof courseValidator.getCourseValidator
   >["params"]
 
-  const course = await courseService.getById({ id })
+  const course = await courseService.getById({ id: courseId })
   res.status(StatusCodes.OK).json(course)
 }
 
@@ -35,21 +35,21 @@ const updateCourse = async (req: Request, res: Response) => {
   const body = req.body as z.infer<
     typeof courseValidator.updateCourseValidator
   >["body"]
-  const { id } = req.params as z.infer<
+  const { courseId } = req.params as z.infer<
     typeof courseValidator.updateCourseValidator
   >["params"]
 
-  await courseService.update({ id }, body)
+  await courseService.update({ id: courseId }, body)
   res.sendStatus(StatusCodes.OK)
 }
 
 // Function to delete a course by it's ID as a teacher
 const deleteCourse = async (req: Request, res: Response) => {
-  const { id } = req.params as z.infer<
+  const { courseId } = req.params as z.infer<
     typeof courseValidator.getCourseValidator
   >["params"]
 
-  await courseService.deleteCourse({ id })
+  await courseService.deleteCourse({ id: courseId })
   res.sendStatus(StatusCodes.OK)
 }
 

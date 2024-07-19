@@ -17,13 +17,13 @@ const updateCourseValidator = z.object({
     requiredHours: z.number(),
   }),
   params: z.object({
-    id: z.string(),
+    courseId: z.string(),
   }),
 })
 
 const getCourseValidator = z.object({
   params: z.object({
-    id: z.string(),
+    courseId: z.string(),
   }),
 })
 
