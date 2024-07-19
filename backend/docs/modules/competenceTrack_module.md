@@ -11,7 +11,7 @@
 **Body response:**
 
 ```typescript
-interface competenceTrack {
+interface CompetenceTrack {
   id: string
   name: string
 }
@@ -36,14 +36,14 @@ const getCompetenceTrackValidator = z.object({
 
 ## Get a competence track by ID
 
-**Endpoint:** `GET /:id`
+**Endpoint:** `GET /:competencetrackid`
 
 **Description:** Fetches all existing competence tracks
 
 **Body response:**
 
 ```typescript
-interface competenceTrack {
+interface CompetenceTrack {
   id: string
   name: string
 }
@@ -64,4 +64,74 @@ const getCompetenceTrackValidator = z.object({
 - 500 Internal Server Error
 - 404 Not Found
   - Competence track with that ID not found
+- 200 OK
+
+## Create a new competence track
+
+**Endpoint:** `POST /`
+
+**Permissions:** Admin and up
+
+**Description:** Creates a new competence track
+
+**Body response:**
+
+```typescript
+interface CompetenceTrack {
+  name: string
+}
+```
+
+**Zod schema:**
+
+```typescript
+const createCompetenceTrackValidator = z.object({
+  body: z.object({
+    name: z.string().min(1),
+  }),
+})
+```
+
+**Response:**
+
+- 500 Internal Server Error
+- 403 Forbidden
+  - Invalid token
+- 400 Bad Request
+  - Competence track with that name already exists
+- 201 Created
+
+## Update an existing competence track
+
+**Endpoint:** `PUT /:competencetrackid`
+
+**Permissions:** Teacher and up
+
+**Description:** Updates an existing competence track by it's ID
+
+**Body response:**
+
+```typescript
+interface CompetenceTrack {
+  name: string
+}
+```
+
+**Zod schema:**
+
+```typescript
+const createCompetenceTrackValidator = z.object({
+  body: z.object({
+    name: z.string().min(1),
+  }),
+})
+```
+
+**Response:**
+
+- 500 Internal Server Error
+- 403 Forbidden
+  - Invalid token
+- 404 Not Found
+  - Competence track with that ID does not exist
 - 200 OK
