@@ -7,6 +7,16 @@ import { permissionMiddleware } from "../../middleware/permission"
 
 export const courseRouter = express.Router()
 
+// Get all courses
+courseRouter.get("/", courseController.getAllCourses)
+
+// Get course by it's ID
+courseRouter.get(
+  "/:id",
+  validator(courseValidator.getCourseValidator),
+  courseController.getCourseById
+)
+
 // Create a new course
 courseRouter.post(
   "/",
@@ -32,14 +42,4 @@ courseRouter.delete(
   permissionMiddleware.isAdmin,
   validator(courseValidator.getCourseValidator),
   courseController.deleteCourse
-)
-
-// Get all courses
-courseRouter.get("/", courseController.getAllCourses)
-
-// Get course by it's ID
-courseRouter.get(
-  "/:id",
-  validator(courseValidator.getCourseValidator),
-  courseController.getCourseById
 )

@@ -4,22 +4,13 @@ import { z } from "zod"
 import { courseService } from "./course.service"
 import { courseValidator } from "./course.validator"
 
-/**
- * Function to get all courses
- *
- * Responds with OK(200) and a json which has an array of course objects
- */
+// Function to get all courses
 const getAllCourses = async (req: Request, res: Response) => {
   const courses = await courseService.getAll()
   res.status(StatusCodes.OK).json(courses)
 }
 
-/**
- * Function to get course by it's ID
- * Takes course's ID from URL parameters
- *
- * Responds with OK(200) and a json which has a course object
- */
+// Function to get course by it's ID
 const getCourseById = async (req: Request, res: Response) => {
   const { id } = req.params as z.infer<
     typeof courseValidator.getCourseValidator
@@ -29,11 +20,7 @@ const getCourseById = async (req: Request, res: Response) => {
   res.status(StatusCodes.OK).json(course)
 }
 
-/**
- * Function to create a new course
- *
- * Responds with CREATED(201)
- */
+// Function to create a new course
 const createCourse = async (req: Request, res: Response) => {
   const body = req.body as z.infer<
     typeof courseValidator.createCourseValidator
@@ -43,12 +30,7 @@ const createCourse = async (req: Request, res: Response) => {
   res.sendStatus(StatusCodes.CREATED)
 }
 
-/**
- * Function to update course as a teacher by it's ID
- * Takes ID of the course from URL parameters
- *
- * Responds with OK(200)
- */
+// Function to update course as a teacher by it's ID
 const updateCourse = async (req: Request, res: Response) => {
   const body = req.body as z.infer<
     typeof courseValidator.updateCourseValidator
@@ -61,12 +43,7 @@ const updateCourse = async (req: Request, res: Response) => {
   res.sendStatus(StatusCodes.OK)
 }
 
-/**
- * Function to delete a course by it's ID as a teacher
- * Takes ID for URL parameters
- *
- * Responds with OK(200)
- */
+// Function to delete a course by it's ID as a teacher
 const deleteCourse = async (req: Request, res: Response) => {
   const { id } = req.params as z.infer<
     typeof courseValidator.getCourseValidator

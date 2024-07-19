@@ -58,7 +58,6 @@ const getRequiredHours = async (unique: Prisma.CourseWhereUniqueInput) => {
 }
 
 // Function to check if a user is enrolled in an active course
-// Returns true/false if the user is on an active course
 const isUserInActiveCourse = async (
   unique: Prisma.CoursesOnStudentWhereInput
 ): Promise<boolean> => {
