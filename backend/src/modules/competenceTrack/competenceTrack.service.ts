@@ -60,7 +60,7 @@ const update = async (
   if (!competenceTrack) {
     throw new RequestError(
       StatusCodes.NOT_FOUND,
-      "Competence track with that ID not found!"
+      "Competence track with that ID does not exist!"
     )
   }
 

@@ -1,6 +1,9 @@
 ### Get all courses
 GET http://localhost:3001/api/v1/course
 
+### Get course by it's ID
+GET http://localhost:3001/api/v1/course/ICT
+
 ### Create a new course
 POST http://localhost:3001/api/v1/course
 Content-Type: application/json
@@ -27,7 +30,3 @@ Content-Type: application/json
 
 ### Delete course as a teacher by it's ID
 DELETE http://localhost:3001/api/v1/course/ICT
-
-
-### Get course by it's ID
-GET http://localhost:3001/api/v1/course/ICT

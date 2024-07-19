@@ -4,7 +4,11 @@
 
 ## List all applications
 
-**Endpoint:** `GET /:id`
+**Endpoint:** `GET /:applicationId`
+
+**Path Parameters:**
+
+- `applicationId`: Unique identifier for an application
 
 **Description:** Retrieves a single application
 

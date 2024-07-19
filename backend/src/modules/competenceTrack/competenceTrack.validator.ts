@@ -2,7 +2,7 @@ import { z } from "zod"
 
 const getCompetenceTrackValidator = z.object({
   params: z.object({
-    competencetrackid: z.string(),
+    competenceTrackId: z.string(),
   }),
 })
 
@@ -17,7 +17,7 @@ const updateCompetenceTrackValidator = z.object({
     name: z.string().min(1),
   }),
   params: z.object({
-    competencetrackid: z.string(),
+    competenceTrackId: z.string(),
   }),
 })
 
