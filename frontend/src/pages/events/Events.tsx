@@ -11,6 +11,18 @@ export const Events = () => {
   return (
     <PageContainer>
       <HeroImage img={projectsPageHero} />
+      <Heading
+        // position="absolute"
+        top="50%"
+        left="50%"
+        transform="translate(-100%, -230%)"
+        color="white"
+        // fontSize="0px"
+        p={4}
+        borderRadius="md"
+      >
+        Social and Events
+      </Heading>
       <>
         <Box display="flex-wrap" mr="auto" ml="175px" mt="20px">
           <Heading size="lg" mb={4}>
@@ -36,7 +48,7 @@ export const Events = () => {
         <Box mt="20px" display="flex" justifyContent="center" gap="40px">
           {/* <FacebookCard
 
-          /> */}
+/> */}
           <InstagramCard />
           <InstagramCard />
           <OthersCard />
