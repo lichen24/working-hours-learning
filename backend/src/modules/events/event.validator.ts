@@ -36,13 +36,13 @@ const updateEventValidator = z.object({
     endDate: z.string().datetime().optional(),
   }),
   params: z.object({
-    id: z.string(),
+    eventId: z.string(),
   }),
 })
 
 const deleteEventValidator = z.object({
   params: z.object({
-    id: z.string(),
+    eventId: z.string(),
   }),
 })
 
