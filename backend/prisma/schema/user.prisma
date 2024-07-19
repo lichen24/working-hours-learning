@@ -15,7 +15,6 @@ model User {
     linkedInLink    String?
 
     // Misc
-    jobTitle    String?
     bio         String?   @db.VarChar(500)
     isAvailable Boolean   @default(false)
     privilege   Privilege @default(STUDENT)
@@ -39,6 +38,7 @@ model User {
     playBookEntrys   PlayBookEntry[]
     booking          Booking[]
     notification     Notification[]
+    management       ManagementOnUser[]
 
     @@map("users")
 }
