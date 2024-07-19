@@ -36,7 +36,7 @@ const getCompetenceTrackValidator = z.object({
 
 ## Get a competence track by ID
 
-**Endpoint:** `GET /:competencetrackid`
+**Endpoint:** `GET /:competenceTrackId`
 
 **Description:** Fetches all existing competence tracks
 
@@ -103,7 +103,7 @@ const createCompetenceTrackValidator = z.object({
 
 ## Update an existing competence track
 
-**Endpoint:** `PUT /:competencetrackid`
+**Endpoint:** `PUT /:competenceTrackId`
 
 **Permissions:** Teacher and up
 
