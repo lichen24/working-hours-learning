@@ -38,7 +38,11 @@ const getCompetenceTrackValidator = z.object({
 
 **Endpoint:** `GET /:competenceTrackId`
 
-**Description:** Fetches all existing competence tracks
+**Path Parameters:**
+
+- `competenceTrackId`: Unique identifier for a competence track
+
+**Description:** Fetches a single competence track by ID
 
 **Body response:**
 
@@ -106,6 +110,10 @@ const createCompetenceTrackValidator = z.object({
 **Endpoint:** `PUT /:competenceTrackId`
 
 **Permissions:** Teacher and up
+
+**Path Parameters:**
+
+- `competenceTrackId`: Unique identifier for a competence track
 
 **Description:** Updates an existing competence track by it's ID
 

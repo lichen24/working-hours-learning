@@ -42,6 +42,10 @@ const getCourseValidator = z.object({
 
 **Endpoint:** `GET /:courseId`
 
+**Path Parameters:**
+
+- `courseId`: Unique identifier for a competence track
+
 **Description:** Get a course by ID
 
 **Body response:**
@@ -119,6 +123,10 @@ const createCourseValidator = z.object({
 
 **Permissions:** Teacher and SuperAdmin
 
+**Path Parameters:**
+
+- `courseId`: Unique identifier for a competence track
+
 **Description:** Update a course's details by course ID
 
 **Body response:**
@@ -160,6 +168,10 @@ const updateCourseValidator = z.object({
 **Endpoint:** `DELETE /:courseId`
 
 **Permissions:** Teacher and SuperAdmin
+
+**Path Parameters:**
+
+- `courseId`: Unique identifier for a competence track
 
 **Description:** Delete a course by it's ID
 
