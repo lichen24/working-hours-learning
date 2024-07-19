@@ -6,6 +6,7 @@ import {
   hardcodedCourse,
   hardcodedEvents,
   hardcodedFakeUsers,
+  hardcodedManagementTeam,
   hardcodedNotifications,
   hardcodedOpenPositions,
   hardcodedPeerAssessments,
@@ -131,6 +132,21 @@ async function main() {
       console.log(`Created user with email "${user.email}"`)
     } catch (err) {
       console.error(`Failed to create user with email "${user.email}"`)
+    }
+  }
+
+  for (const management of hardcodedManagementTeam) {
+    try {
+      await client.managementOnUser.create({
+        data: management,
+      })
+      console.log(
+        `Added user with email "${management.userId}" to management team (${management.title})`
+      )
+    } catch (err) {
+      console.error(
+        `Failed to add ${management.userId} to the management team (${management.title})`
+      )
     }
   }
 

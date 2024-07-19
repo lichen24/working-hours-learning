@@ -4,6 +4,7 @@ import {
   ApplicationsOnProject,
   Course,
   EventType,
+  ManagementOnUser,
   OpenPositionsOnProject,
   PeerAssessment,
   Prisma,
@@ -27,7 +28,8 @@ import { randomItem } from "./utils"
 
 const PASSWORD = bcrypt.hashSync("password", 10)
 
-export type CreateUserSeed = User
+export type CreateUserSeed = Omit<User, "updatedAt">
+export type CreateManagementOnUserSeed = ManagementOnUser
 export type CreateOpenPositionSeed = OpenPositionsOnProject
 export type CreateMemberPositionSeed = ProjectMemberPosition & {
   roles: string[]
@@ -178,6 +180,16 @@ export const hardcodedSampleUsers: CreateUserSeed[] = [
     isAvailable: true,
     discordUsername: "teacher#1234",
     linkedInLink: "https://www.linkedin.com/",
+  },
+]
+
+export const hardcodedManagementTeam: CreateManagementOnUserSeed[] = [
+  {
+    id: "management_01",
+    title: "CEO",
+    startAt: new Date("2020-01-01"),
+    endAt: null,
+    userId: "admin",
   },
 ]
 
