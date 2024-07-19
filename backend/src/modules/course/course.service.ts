@@ -17,7 +17,7 @@ const getById = async (unique: Prisma.CourseWhereUniqueInput) => {
   const course = await client.course.findUnique({ where: unique })
 
   if (!course) {
-    throw new RequestError(StatusCodes.NOT_FOUND, "course not found")
+    throw new RequestError(StatusCodes.NOT_FOUND, "Course not found")
   }
   return course
 }
