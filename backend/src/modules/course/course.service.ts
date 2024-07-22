@@ -17,7 +17,7 @@ const getById = async (unique: Prisma.CourseWhereUniqueInput) => {
   const course = await client.course.findUnique({ where: unique })
 
   if (!course) {
-    throw new RequestError(StatusCodes.NOT_FOUND, "course not found")
+    throw new RequestError(StatusCodes.NOT_FOUND, "Course not found")
   }
   return course
 }
@@ -58,7 +58,6 @@ const getRequiredHours = async (unique: Prisma.CourseWhereUniqueInput) => {
 }
 
 // Function to check if a user is enrolled in an active course
-// Returns true/false if the user is on an active course
 const isUserInActiveCourse = async (
   unique: Prisma.CoursesOnStudentWhereInput
 ): Promise<boolean> => {

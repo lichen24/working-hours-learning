@@ -12,12 +12,12 @@ const getAllCompetenceTracks = async (req: Request, res: Response) => {
 
 // Function to get competence track by it's ID
 const getCompetenceTrackById = async (req: Request, res: Response) => {
-  const { competencetrackid } = req.params as z.infer<
+  const { competenceTrackId } = req.params as z.infer<
     typeof competenceTrackValidator.getCompetenceTrackValidator
   >["params"]
 
   const competenceTrack = await competenceTrackService.getById({
-    id: competencetrackid,
+    id: competenceTrackId,
   })
   res.status(StatusCodes.OK).json(competenceTrack)
 }
@@ -38,11 +38,11 @@ const updateCompetenceTrack = async (req: Request, res: Response) => {
     typeof competenceTrackValidator.updateCompetenceTrackValidator
   >["body"]
 
-  const { competencetrackid } = req.params as z.infer<
+  const { competenceTrackId } = req.params as z.infer<
     typeof competenceTrackValidator.updateCompetenceTrackValidator
   >["params"]
 
-  await competenceTrackService.update({ id: competencetrackid }, body)
+  await competenceTrackService.update({ id: competenceTrackId }, body)
   res.sendStatus(StatusCodes.OK)
 }
 

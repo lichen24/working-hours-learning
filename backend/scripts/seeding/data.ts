@@ -4,6 +4,7 @@ import {
   ApplicationsOnProject,
   Course,
   EventType,
+  ManagementOnUser,
   OpenPositionsOnProject,
   PeerAssessment,
   Prisma,
@@ -14,6 +15,7 @@ import {
   ProjectType,
   ProjectWeek,
   ProjectWork,
+  RoleType,
   RolesOnProjectMembers,
   SelfAssessment,
   Semester,
@@ -26,7 +28,8 @@ import { randomItem } from "./utils"
 
 const PASSWORD = bcrypt.hashSync("password", 10)
 
-export type CreateUserSeed = User
+export type CreateUserSeed = Omit<User, "updatedAt">
+export type CreateManagementOnUserSeed = ManagementOnUser
 export type CreateOpenPositionSeed = OpenPositionsOnProject
 export type CreateMemberPositionSeed = ProjectMemberPosition & {
   roles: string[]
@@ -180,6 +183,16 @@ export const hardcodedSampleUsers: CreateUserSeed[] = [
   },
 ]
 
+export const hardcodedManagementTeam: CreateManagementOnUserSeed[] = [
+  {
+    id: "management_01",
+    title: "CEO",
+    startAt: new Date("2020-01-01"),
+    endAt: null,
+    userId: "admin",
+  },
+]
+
 export const hardcodedProjects: CreateProjectSeed[] = [
   {
     id: "ProjectOne",
@@ -274,10 +287,10 @@ export const hardcodedCompetenceTracks = [
 ]
 
 export const hardcodedRoles = [
-  { id: "manager", name: "Project Manager" },
-  { id: "frontend", name: "Frontend Developer" },
-  { id: "backend", name: "Backend Developer" },
-  { id: "designer", name: "UI/UX Designer" },
+  { id: "manager", name: "Project Manager", type: RoleType.PM },
+  { id: "frontend", name: "Frontend Developer", type: RoleType.DEVELOPER },
+  { id: "backend", name: "Backend Developer", type: RoleType.DEVELOPER },
+  { id: "designer", name: "UI/UX Designer", type: RoleType.DESIGNER },
 ]
 
 export const hardcodedSkills = [

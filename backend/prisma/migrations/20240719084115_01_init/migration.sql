@@ -127,6 +127,18 @@ CREATE TABLE `languages_on_projects` (
 ) DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
 
 -- CreateTable
+CREATE TABLE `management_on_user` (
+    `id` VARCHAR(191) NOT NULL,
+    `title` VARCHAR(191) NOT NULL,
+    `startAt` DATETIME(3) NOT NULL DEFAULT CURRENT_TIMESTAMP(3),
+    `endAt` DATETIME(3) NULL,
+    `userId` VARCHAR(191) NOT NULL,
+
+    UNIQUE INDEX `management_on_user_userId_key`(`userId`),
+    PRIMARY KEY (`id`)
+) DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+
+-- CreateTable
 CREATE TABLE `notifications` (
     `id` VARCHAR(191) NOT NULL,
     `title` VARCHAR(40) NOT NULL,
@@ -196,6 +208,7 @@ CREATE TABLE `skills` (
 CREATE TABLE `roles` (
     `id` VARCHAR(191) NOT NULL,
     `name` VARCHAR(50) NOT NULL,
+    `type` ENUM('PM', 'DEVELOPER', 'DESIGNER', 'MENTOR') NOT NULL,
 
     PRIMARY KEY (`id`)
 ) DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
@@ -248,6 +261,7 @@ CREATE TABLE `users` (
     `bio` VARCHAR(500) NULL,
     `isAvailable` BOOLEAN NOT NULL DEFAULT false,
     `privilege` ENUM('ADMIN', 'STUDENT', 'SOME', 'QA', 'PM', 'TEACHER') NOT NULL DEFAULT 'STUDENT',
+    `updatedAt` DATETIME(3) NOT NULL,
     `lastLogin` DATETIME(3) NOT NULL DEFAULT CURRENT_TIMESTAMP(3),
 
     UNIQUE INDEX `users_email_key`(`email`),
@@ -411,6 +425,9 @@ ALTER TABLE `languages_on_projects` ADD CONSTRAINT `languages_on_projects_lang_f
 
 -- AddForeignKey
 ALTER TABLE `languages_on_projects` ADD CONSTRAINT `languages_on_projects_projectId_fkey` FOREIGN KEY (`projectId`) REFERENCES `projects`(`id`) ON DELETE RESTRICT ON UPDATE CASCADE;
+
+-- AddForeignKey
+ALTER TABLE `management_on_user` ADD CONSTRAINT `management_on_user_userId_fkey` FOREIGN KEY (`userId`) REFERENCES `users`(`id`) ON DELETE RESTRICT ON UPDATE CASCADE;
 
 -- AddForeignKey
 ALTER TABLE `notifications` ADD CONSTRAINT `notifications_userId_fkey` FOREIGN KEY (`userId`) REFERENCES `users`(`id`) ON DELETE SET NULL ON UPDATE CASCADE;

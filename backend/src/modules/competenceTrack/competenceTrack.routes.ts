@@ -12,7 +12,7 @@ competenceTrackRouter.get("/", competenceTrackController.getAllCompetenceTracks)
 
 //Get competence track by it's ID
 competenceTrackRouter.get(
-  "/:competencetrackid",
+  "/:competenceTrackId",
   validator(competenceTrackValidator.getCompetenceTrackValidator),
   competenceTrackController.getCompetenceTrackById
 )
@@ -28,7 +28,7 @@ competenceTrackRouter.post(
 
 //Update existing competence track by it's ID
 competenceTrackRouter.put(
-  "/:competencetrackid",
+  "/:competenceTrackId",
   authMiddleware.verifyOrThrow,
   permissionMiddleware.isTeacher,
   validator(competenceTrackValidator.updateCompetenceTrackValidator),

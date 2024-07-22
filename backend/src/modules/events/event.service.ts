@@ -3,21 +3,21 @@ import client from "../../db/prisma"
 import { RequestError } from "../../utils/errors"
 import { StatusCodes } from "http-status-codes"
 
-/**
- * Function to create an event
- *
- * @param input - title, description, type, location and start date (end date optional)
- */
+// Function to get all events
+const getAllEvents = async () => {
+  const events = await client.event.findMany()
+  if (!events.length) {
+    throw new RequestError(StatusCodes.NOT_FOUND, "No events found!")
+  }
+  return events
+}
+
+// Function to create an event
 const create = async (input: Prisma.EventCreateInput) => {
   await client.event.create({ data: input })
 }
 
-/**
- * Function to update an event
- *
- * @param unique - ID of the event
- * @param input - All the same data as in create but as optional
- */
+// Function to update an event
 const update = async (
   unique: Prisma.EventWhereUniqueInput,
   input: Prisma.EventUpdateInput
@@ -39,11 +39,7 @@ const update = async (
   })
 }
 
-/**
- * Function to delete an event
- *
- * @param unique - ID of the event
- */
+// Function to delete an event
 const deleteEvent = async (unique: Prisma.EventWhereUniqueInput) => {
   const event = await client.event.findUnique({
     where: unique,
@@ -58,19 +54,6 @@ const deleteEvent = async (unique: Prisma.EventWhereUniqueInput) => {
   await client.event.delete({
     where: unique,
   })
-}
-
-/**
- * Function to get all events
- *
- * @returns - An array of event objects
- */
-const getAllEvents = async () => {
-  const events = await client.event.findMany()
-  if (!events.length) {
-    throw new RequestError(StatusCodes.NOT_FOUND, "No events found!")
-  }
-  return events
 }
 
 export const eventService = {

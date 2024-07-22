@@ -1,4 +1,3 @@
-
 /**
  * This function is used to get the current week's number
  * ? Library to do this?
