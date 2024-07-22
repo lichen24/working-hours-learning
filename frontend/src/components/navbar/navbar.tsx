@@ -1,39 +1,44 @@
 import {
-  Button,
   Box,
+  Button,
+  Drawer,
+  DrawerBody,
+  DrawerCloseButton,
+  DrawerContent,
+  DrawerHeader,
+  DrawerOverlay,
   Flex,
-  Spacer,
+  Image,
   Menu,
   MenuButton,
-  MenuList,
-  MenuItem,
   MenuGroup,
+  MenuItem,
+  MenuList,
   Show,
-  Drawer,
-  DrawerOverlay,
-  DrawerContent,
-  DrawerCloseButton,
-  DrawerHeader,
-  DrawerBody,
-  useDisclosure,
+  Spacer,
+  Switch,
   Text,
+  useDisclosure,
   useMediaQuery,
 } from "@chakra-ui/react"
-import { FontAwesomeIcon } from "@fortawesome/react-fontawesome"
 import {
-  faSignOutAlt,
-  faCaretDown,
   faBars,
+  faCaretDown,
+  faSignOutAlt,
   faUser,
 } from "@fortawesome/free-solid-svg-icons"
+import { FontAwesomeIcon } from "@fortawesome/react-fontawesome"
 import { Link, useRouter } from "@tanstack/react-router"
-
-import { NavbarRoutes } from "./navbar-routes"
+import { useState } from "react"
 import { useAuth } from "../../hooks/use-auth"
+import { NavbarRoutes } from "./navbar-routes"
 
 export const Navbar = () => {
   const { user, signOut } = useAuth()
   const router = useRouter()
+
+  // TODO - only for debug
+  const [available, setAvailable] = useState(true)
 
   // Drawer attributes
   const menuDrawerBreakpointWidth: number = 1050
@@ -43,9 +48,7 @@ export const Navbar = () => {
   )
 
   // don't show navbar on login page
-  if (window.location.pathname.startsWith("/login")) {
-    return null
-  }
+  if (window.location.pathname.startsWith("/login")) return null
 
   return (
     <Box
@@ -68,14 +71,18 @@ export const Navbar = () => {
             </Text>
           </Link>
         </Flex>
+
         <Spacer />
+
         {/* Navigation links - on large screens */}
         <Show breakpoint={`(min-width: ${menuDrawerBreakpointWidth}px)`}>
           <Flex gap={"35px"}>
             <NavbarRoutes />
           </Flex>
         </Show>
+
         <Spacer />
+
         {/* User menu always and hamburger menu on small screens */}
         <Flex gap="8px" alignItems="center">
           {/* User dropdown menu */}
@@ -91,19 +98,51 @@ export const Navbar = () => {
               _hover={{ bg: "gray.100" }}
             >
               <Flex alignItems="center" gap={2}>
-                <FontAwesomeIcon icon={faUser} size="lg" />
+                {user?.profilePicture ? (
+                  <Image
+                    src={user?.profilePicture}
+                    borderRadius="full"
+                    boxSize="40px"
+                  />
+                ) : (
+                  <FontAwesomeIcon icon={faUser} size="lg" />
+                )}
+
                 {/* sm screens - show user name inside of the menu to save space. */}
                 {isLargerThanMenuDrawerBreakpointWidth && (
-                  <Text>{`${user?.firstName} ${user?.lastName}`}</Text>
+                  <Flex dir="column">
+                    <Text>{`${user?.firstName} ${user?.lastName}`}</Text>
+                    <Text
+                      position={"absolute"}
+                      top={"33px"}
+                      left={0}
+                      w={"100%"}
+                      color={available ? "firma.main" : "firma.orange"}
+                      fontSize={"14px"}
+                      fontWeight={400}
+                    >
+                      {available ? "Available" : "Unvailable"}
+                    </Text>
+                  </Flex>
                 )}
               </Flex>
             </MenuButton>
+
             <MenuList>
               {!isLargerThanMenuDrawerBreakpointWidth && (
                 <MenuGroup
                   title={`${user?.firstName} ${user?.lastName}`}
                 ></MenuGroup>
               )}
+
+              <Flex align={"center"} mx={"12px"} my={"6px"}>
+                <Text mr={"10px"}>Available for a new project:</Text>
+                <Switch
+                  defaultChecked={available}
+                  onChange={() => setAvailable(!available)}
+                />
+              </Flex>
+
               {user?.id && (
                 <Link
                   to={"/profile/$profileId"}
@@ -114,6 +153,7 @@ export const Navbar = () => {
                   <MenuItem>My Profile</MenuItem>
                 </Link>
               )}
+
               <MenuItem
                 onClick={async () => {
                   await signOut()
@@ -126,6 +166,7 @@ export const Navbar = () => {
               </MenuItem>
             </MenuList>
           </Menu>
+
           {/* Hamburger menu on small screens */}
           <Show breakpoint={`(max-width: ${menuDrawerBreakpointWidth - 1}px)`}>
             <Button
@@ -137,6 +178,7 @@ export const Navbar = () => {
             >
               <FontAwesomeIcon icon={faBars} size="2xl" />
             </Button>
+
             <Drawer
               isOpen={isOpen}
               placement="right"
@@ -144,8 +186,10 @@ export const Navbar = () => {
               onClose={onClose}
             >
               <DrawerOverlay />
+
               <DrawerContent>
                 <DrawerCloseButton size={"lg"} />
+
                 <DrawerHeader>
                   <Link to="/">
                     <Text fontSize="33px" fontWeight="800" color={"firma.main"}>
@@ -153,6 +197,7 @@ export const Navbar = () => {
                     </Text>
                   </Link>
                 </DrawerHeader>
+
                 <DrawerBody onClick={onClose}>
                   <Flex flexDirection="column" gap="18px">
                     <NavbarRoutes />
