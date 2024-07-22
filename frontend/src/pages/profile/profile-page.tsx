@@ -20,6 +20,7 @@ import { Route } from "../../routes/_auth/profile.$profileId"
 
 import profileAvatar from "../../assets/profile-avatar.png"
 import defaultProfileBg from "../../assets/default-profile-bg.png"
+import { BsEnvelope, BsBook, BsMortarboard, BsEyeSlash } from "react-icons/bs"
 
 const IconText = ({ children }: React.PropsWithChildren) => {
   return (
@@ -81,7 +82,7 @@ export const Profile = () => {
               mt={"20px"}
               wrap={"wrap"}
             >
-              <IconText>
+              <IconText icon={BsEnvelope}>
                 <Icon />
                 <Text
                   _hover={{
@@ -92,7 +93,7 @@ export const Profile = () => {
                   <a href={`mailto:${profile.email}`}>{profile.email}</a>
                 </Text>
               </IconText>
-              <IconText>
+              <IconText icon={BsBook}>
                 <Icon />
                 <Text>
                   {/* FIXME: add track suffix. examples: O, I, H, - PTIVIS23O, PTIVIS23I, PTIVIS23H */}
@@ -100,14 +101,14 @@ export const Profile = () => {
                   {`${profile.studentProfile?.studyTrack}${String(profile.studentProfile?.enrollmentYear).slice(2)}`}
                 </Text>
               </IconText>
-              <IconText>
+              <IconText icon={BsMortarboard}>
                 <Icon />
                 <Text>
                   Graduated:{" "}
                   {profile.studentProfile?.hasGraduated ? "Yes" : "No"}
                 </Text>
               </IconText>
-              <IconText>
+              <IconText icon={BsEyeSlash}>
                 <Icon />
                 <Text>Available: {profile.isAvailable ? "Yes" : "No"}</Text>
               </IconText>

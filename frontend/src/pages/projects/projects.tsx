@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react"
-import { Heading, Flex, Text } from "@chakra-ui/react"
+import { Heading, Flex, Text, Switch, Icon } from "@chakra-ui/react"
 import { Link } from "@tanstack/react-router"
 import { PageContainer } from "../../components/page-container.tsx"
 import { HeroImage } from "../../components/hero-image.tsx"
@@ -8,7 +8,7 @@ import { ProjectContainer } from "./components/project-container.tsx"
 import { searchAlgorithm3000 } from "./components/search-algorithm-3000.tsx"
 import { Project } from "../../types/project.ts"
 import { Route } from "../../routes/_auth/projects/index.tsx"
-
+import { BsCalendar } from "react-icons/bs"
 import projectsPageHero from "../../assets/projects-page-hero.png"
 
 export const Projects = () => {
@@ -19,6 +19,7 @@ export const Projects = () => {
   const [memberName, setMemberName] = useState<string>("")
   // Only these one are matching to the filtering values
   const [projectsShown, setProjectShown] = useState<Project[]>([])
+  const [isAvailable, setIsAvailable] = useState<boolean>(false)
 
   // Filter the projects
   useEffect(() => {
@@ -31,14 +32,22 @@ export const Projects = () => {
     setProjectShown(projectsToShow)
   }, [nameSearchValue, projects, sortingValues, setMemberName])
 
+  // TODO: Add connection to Application Deadline backend when it is ready to fetch the data
+  // Toggle project availability
+  const toggleAvailability = () => {
+    setIsAvailable(!isAvailable)
+  }
+
   return (
     <PageContainer>
       <HeroImage img={projectsPageHero} />
+
       <SearchAndFilterElement
         sortingValues={sortingValues}
         setSortingValues={setSortingValues}
         setNameSearchValue={setNameSearchValue}
       />
+
       <Flex
         direction={"column"}
         textAlign={"left"}
@@ -48,28 +57,59 @@ export const Projects = () => {
         top={"-180px"} // 'SearchAndFilterElement' is moved on top of the hero image - this has to follow :)
       >
         <Heading lineHeight={"84px"}>Find Projects</Heading>
+
         <Flex justifyContent={"space-between"} mb={"10px"}>
           <Text color={"firma.shade"}>
             You can find all of theFIRMA projects here.
           </Text>
-          {/* projectsThoseAreShown / projects */}
-          {(sortingValues.length || nameSearchValue) && (
-            <Text color={"firma.shade"}>
-              {projectsShown.length} of {projects.length} Projects Shown
-            </Text>
-          )}
-        </Flex>
-        {projectsShown.map((project) => {
-          return (
-            <Link
-              key={project.id}
-              to={"/projects/$projectId"}
-              params={{ projectId: project.id }}
+
+          <Flex direction="column" alignItems="flex-end">
+            <Flex
+              alignItems="center"
+              justifyContent="flex-end"
+              width="100%"
+              mt={"8px"}
             >
-              <ProjectContainer project={project} memberName={memberName} />
-            </Link>
-          )
-        })}
+              <Text mr={"10px"} fontWeight={700} fontSize={"23px"}>
+                Project Availability:
+              </Text>
+              <Switch
+                size="lg"
+                colorScheme="green"
+                isChecked={isAvailable}
+                onChange={toggleAvailability}
+              />
+            </Flex>
+            <Flex
+              alignItems="center"
+              mt={"5px"}
+              justifyContent="flex-end"
+              width="100%"
+            >
+              <Icon as={BsCalendar} color="red.500" mr={"2px"} />
+              <Text color="red.500" fontWeight={700}>
+                Application Deadline: 26-07-2024
+              </Text>
+            </Flex>
+          </Flex>
+        </Flex>
+
+        {/* projectsThoseAreShown / projects */}
+        {(sortingValues.length || nameSearchValue) && (
+          <Text color={"firma.shade"}>
+            {projectsShown.length} of {projects.length} Projects Shown
+          </Text>
+        )}
+
+        {projectsShown.map((project) => (
+          <Link
+            key={project.id}
+            to={"/projects/$projectId"}
+            params={{ projectId: project.id }}
+          >
+            <ProjectContainer project={project} memberName={memberName} />
+          </Link>
+        ))}
       </Flex>
     </PageContainer>
   )

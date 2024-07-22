@@ -9,7 +9,6 @@ import {
   MenuOptionGroup,
 } from "@chakra-ui/react"
 import { ChevronDownIcon } from "@chakra-ui/icons"
-
 import { IconBox } from "../../../components/icon-box"
 
 interface FilterProps {

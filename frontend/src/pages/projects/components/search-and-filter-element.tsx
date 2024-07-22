@@ -7,7 +7,6 @@ import {
   Spacer,
   Hide,
 } from "@chakra-ui/react"
-
 import { SearchBar } from "./search-bar"
 import { Filter } from "./filter"
 import { SortingValueElement } from "./sorting-value-element"
@@ -19,6 +18,7 @@ import {
   roles,
   technologies,
 } from "../../../config/constants"
+import { BsGear, BsList, BsPeople, BsCode } from "react-icons/bs"
 
 interface SearchAndFilterElementProps {
   sortingValues: string[]
@@ -45,7 +45,7 @@ export const SearchAndFilterElement = ({
   const ProjectStatus = () => {
     return (
       <Filter
-        icon={<Icon />}
+        icon={<BsGear />}
         label={"Project Status"}
         content={{
           "Project Status": projectStatuses,
@@ -61,7 +61,7 @@ export const SearchAndFilterElement = ({
   const ProjectType = () => {
     return (
       <Filter
-        icon={<Icon />}
+        icon={<BsList />}
         label={"Project Type"}
         content={{
           "Project Type": projectTypes,
@@ -77,7 +77,7 @@ export const SearchAndFilterElement = ({
   const Roles = () => {
     return (
       <Filter
-        icon={<Icon />}
+        icon={<BsPeople />}
         label={"Roles"}
         content={{
           "Roles In Open Positions": roles,
@@ -92,7 +92,7 @@ export const SearchAndFilterElement = ({
   const Technology = () => {
     return (
       <Filter
-        icon={<Icon />}
+        icon={<BsCode />}
         label={"Technologies"}
         content={{
           Technologies: technologies,

@@ -1,5 +1,4 @@
 import { Box, Text, Flex, Spacer, Divider, Center } from "@chakra-ui/react"
-
 import { Tag } from "../../../components/tag"
 import { Project, ProjectMember } from "../../../types/project"
 
