@@ -1,4 +1,4 @@
-# X module
+# Notifications module
 
 `/api/v1/notifications`
 
