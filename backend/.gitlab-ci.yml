@@ -8,25 +8,16 @@ build-job:       # This job runs in the build stage, which runs first.
   services:
     - docker:20.10.16-dind
   variables:
-<<<<<<< HEAD
-    IMAGE_TAG: $CI_REGISTRY_IMAGE:$CI_COMMIT_REF_SLUG
-  script:
-=======
     IMAGE_TAG: $CI_REGISTRY_IMAGE:$CI_COMMIT_BRANCH
     DOCKER_DRIVER: overlay2
   script:
     - echo $IMAGE_TAG
->>>>>>> ad3a623 (build: setup gitlab pipeline for building and deploying)
     - docker build -t $IMAGE_TAG .
     - docker push $IMAGE_TAG
   only:
     - main
     - dev
-<<<<<<< HEAD
-    - triggers
-=======
     - jaro-dev
->>>>>>> ad3a623 (build: setup gitlab pipeline for building and deploying)
 
 deploy-job:      # This job runs in the deploy stage.
   stage: deploy  # It only runs when *both* jobs in the test stage complete successfully.
@@ -45,8 +36,4 @@ deploy-job:      # This job runs in the deploy stage.
   only:
     - main
     - dev
-<<<<<<< HEAD
-    - triggers
-=======
     - jaro-dev
->>>>>>> ad3a623 (build: setup gitlab pipeline for building and deploying)
