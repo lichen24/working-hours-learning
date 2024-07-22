@@ -36,7 +36,7 @@ export const StaffCard = ({ staff }: { staff: StaffProfile }) => {
     >
       <Image
         src={imageUrl}
-        h="180"
+        h="180px"
         borderRadius="100%"
         objectFit="cover"
         objectPosition="0 0"
