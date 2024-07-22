@@ -1,17 +1,17 @@
-# Project Gate 2.0 🤯
+# Project Gate 2.0
 
 Welcome to the frontend for the Project Gate 2.0 project!
 
 ## Technologies used
 
-- <a href="https://18.react.dev/">React v18</a>
-- <a href="https://www.typescriptlang.org/docs/">TypeScript</a>
-- <a href="https://eslint.org">ESLint</a>
-- <a href="https://prettier.io/">Prettier</a>
-- <a href="https://v2.chakra-ui.com/">ChakraUI</a>
-- <a href="https://tanstack.com/router/latest">TanStack Router</a>
+- [React v18](https://18.react.dev/)
+- [TypeScript](https://www.typescriptlang.org/docs/)
+- [ESLint](https://eslint.org)
+- [Prettier](https://prettier.io/)
+- [ChakraUI](https://v2.chakra-ui.com/)
+- [TanStack Router](https://tanstack.com/router/latest)
 
-## Getting Started 🚀
+## Getting Started
 
 First off be sure to read the style guide and git commits documentation:
 
@@ -20,56 +20,127 @@ First off be sure to read the style guide and git commits documentation:
 
 Also be sure to familiarize yourself with the technologies used and how to use them.
 
-To get the project up and running, follow these steps:
+To get started with the project, follow these steps:
 
-1. Set up your coding environment by cloning the repository and installing dependencies:
+1. Familiarize yourself with the technologies used and how to use them.
+2. Read this README file thoroughly.
+3. Set up your coding environment by cloning the repository and installing dependencies:
 
-   ```bash
-   git clone git@git.dc.turkuamk.fi:cataclysm/pg2.0-frontend.git
-   ```
+```bash
+git clone git@git.dc.turkuamk.fi:cataclysm/pg2.0-frontend.git
 
-   **If that doesn't work, try this:**
+# If that doesn't work, try this:
+git clone https://git.dc.turkuamk.fi/cataclysm/pg2.0-frontend.git
 
-   ```bash
-   git clone https://git.dc.turkuamk.fi/cataclysm/pg2.0-frontend.git pg2.0-frontend
-   ```
+cd pg2.0-frontend
 
-2. Change the current working directory to the frontend directory:
+npm install
+```
 
-   ```bash
-   cd pg2.0-frontend
-   ```
+Run the React app on your machine:
 
-3. Create a .env file with data from example.env
+```bash
+npm run dev
+```
 
-   ```bash
-   cp example.env .env
-   ```
+### Running ESLint
 
-4. Clone the backend and run it.
+To run ESLint, you have two options:
 
-   - TBD: Waiting on Backend documentation to be ready.
+1. (Recommended) Install the ESLint extension on VSCode and follow the recommended settings.
+2. Run the following command:
 
-5. Run the React app on your machine:
+```bash
+npm run lint
+```
 
-   ```bash
-   npm run dev
-   ```
+### Running Prettier
+
+To run Prettier, you have two options:
+
+1. (Recommended) Install the Prettier extension on VS Code and configure it to format the code on save. Here is a guide on how to do it. [How to Use Prettier in Visual Studio Code](https://www.freecodecamp.org/news/how-to-use-prettier-in-visual-studio-code/)
+2. Run the following command:
+
+```bash
+npm run prettier
+```
+
+## Our Coding Rules
+
+### Git
+
+- Do not code in the `main` or `dev` branch!
+- Make sure you have your own branch and code in there:
+
+```bash
+git checkout -b dev-yourName
+
+git push -u origin dev-yourName
+```
+
+Branches:
+
+- `main` is protected. Only the git owner(s) can merge there. The code in `main` should always be error-free.
+- Everyone can merge in `dev`.
+- Every developer has their own branch.
+
+### General
+
+- Use camelCase for variable naming.
+- No semicolons.
+- Try to keep files shorter than 200 lines.
+- Do not create separate .css files. Instead, add your CSS code inside the React components.
+- Test page: You can see the firma colors and buttons at (baseurl)/test.
+- Utilize [ChakraUI Components](https://v2.chakra-ui.com/docs/components).
+
+Example:
+
+```jsx
+import { Button, Flex } from '@chakra-ui/react'
+
+return (
+  <Flex h="100vh" w="full">
+    <Button>Make Mommy Proud!</Button>
+  </Flex>
+)
+```
 
 ## Folder Structure
 
-- `/src`
-  - `/assets` Contains all images and fonts.
-  - `/components` Global components that can be used in multiple pages. Includes navbar and footer.
-  - `/pages` Each page (route in navbar) has its own folder here. Inside that folder, you'll find a `pageName.tsx` file and a `/components` folder. Split your code into smaller components for better readability.
-  - `/routes` Read [docs/routing.md](/docs/routing.md) for more information.
-  - `/theme` Custom ChakraUI theme. Styles for components like Button can be found here.
-  - `/services` All API calls should be made here. Consider moving the use of dummyData to this folder as well.
-  - `/config` Contains project-specific configurations, such as technologies and project roles.
-  - `/utils` Utility functions, such as user authentication.
-  - `/types` Commonly used, and lengthy props can be defined here to simplify the code.
-  - `main.tsx`
-  - `index.css` (should be avoided)
+The folder structure of the project is as follows:
+
+```
+src
+├── assets: All images and fonts
+├── components: Global components for multiple pages (e.g., navbar, footer)
+├── pages: Each route has its own folder with a pageName.tsx file and components folder
+├── routes: Routing configuration, see docs/routing.md
+├── theme: Custom ChakraUI theme, see docs/theme.md
+├── services: All API calls, see docs/api.md
+├── config: Configurations for technologies and project roles
+├── utils: Utility functions (e.g., user authentication)
+├── types: Commonly used types and interfaces
+├── main.tsx: Application entry point
+├── index.css: Global styles (use sparingly)
+└── routeTree.gen.ts: Generated routing structure
+```
+
+## Contribution Guidelines
+
+- Ensure your code is well-documented.
+- Follow the coding rules mentioned above.
+- Submit pull requests for review before merging.
+- Write meaningful commit messages.
+- Update this README file if you make changes to the project structure or setup.
+
+## Troubleshooting
+
+If you encounter any issues, try the following steps:
+
+1. Ensure all dependencies are installed by running `npm install`.
+2. Check for any linting errors with `npm run lint`.
+3. Review the console for any error messages and search for solutions online.
+4. If issues persist, consult the project maintainers.
 
 ## Table of content
 
@@ -95,4 +166,18 @@ Below you can find documentation as important as this README.md.
 - [Best practices](./docs/style-guide/style-guide.md#best-practices)
 - [Schema guide](./docs/style-guide/style-guide.md#schema-guide)
 
-## **Good luck!**
+**Guiding Pictures:**
+
+- [Tag](./docs/guide-pictures/img/Tag.png)
+- [IconBox](./docs/guide-pictures/img/IconBox.png)
+- [HeroImage](./docs/guide-pictures/img/HeroImage.png)
+
+## Additional Documentation
+
+- [Architecture](./docs/architecture.md)
+- [Structure](./docs/structure.md)
+- [Components](./docs/components.md)
+- [Routing](./docs/routing.md)
+- [Theme](./docs/theme.md)
+
+## Please ensure this file is up-to-date
