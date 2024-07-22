@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react"
-import { StaffProfileWithRole } from "../../../types/StaffProps"
+import { StaffProfileWithRole } from "../../../types/staff"
 
 export const useFilteredStaff = (
   staff: StaffProfileWithRole,

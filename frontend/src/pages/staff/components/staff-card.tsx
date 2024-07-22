@@ -1,6 +1,6 @@
 import { Text, Flex, Image, Link } from "@chakra-ui/react"
 import { useEffect, useState } from "react"
-import { StaffProfile } from "../../../types/StaffProps"
+import { StaffProfile } from "../../../types/staff"
 import defaultAvatar from "../../../assets/staffAvatar1.png"
 
 export const StaffCard = ({ staff }: { staff: StaffProfile }) => {

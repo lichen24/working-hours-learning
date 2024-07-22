@@ -7,8 +7,8 @@ import {
   TabPanel,
   TabIndicator,
 } from "@chakra-ui/react"
-import { StaffProfileWithRole } from "../../../types/StaffProps"
-import { StaffCard } from "./StaffCard"
+import { StaffProfileWithRole } from "../../../types/staff"
+import { StaffCard } from "./staff-card"
 
 export const StaffContainer = ({
   staff,

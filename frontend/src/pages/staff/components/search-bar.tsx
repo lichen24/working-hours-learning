@@ -3,15 +3,12 @@ import { Input, Button, IconButton, Flex, Text } from "@chakra-ui/react"
 import { SearchIcon, RepeatIcon } from "@chakra-ui/icons"
 import { IconBox } from "../../../components/icon-box"
 
-interface SearchBarProps {
+interface Props {
   setSortingValues: (value: string[]) => void
   setNameSearchValue: (value: string) => void
 }
 
-export const SearchBar = ({
-  setSortingValues,
-  setNameSearchValue,
-}: SearchBarProps) => {
+export const SearchBar = ({ setSortingValues, setNameSearchValue }: Props) => {
   const inputRef = useRef<HTMLInputElement>(null)
 
   const handleSubmit = (event: React.FormEvent<HTMLDivElement>) => {

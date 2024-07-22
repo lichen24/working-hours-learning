@@ -2,14 +2,14 @@ import { Heading, Flex, Text } from "@chakra-ui/react"
 import { PageContainer } from "../../components/page-container"
 import { HeroImage } from "../../components/hero-image"
 import projectsPageHero from "../../assets/projects-page-hero.png"
-import { SearchBar } from "./components/SearchBar"
-import { StaffContainer } from "./components/StaffContainer"
+import { SearchBar } from "./components/search-bar"
+import { StaffContainer } from "./components/staff-container"
 import { useEffect, useState } from "react"
 import { Route } from "../../routes/_auth/staff/index.lazy"
-import { StaffProfileWithRole } from "../../types/StaffProps"
-import { useFilteredStaff } from "./components/useFilteredStaff"
+import { StaffProfileWithRole } from "../../types/staff"
+import { useFilteredStaff } from "./components/search-staffs"
 
-export default function Staff() {
+export const Staff = () => {
   const staff = Route.useLoaderData<StaffProfileWithRole>()
   const [, setSortingValues] = useState<string[]>([])
   const [nameSearchValue, setNameSearchValue] = useState<string>("")
