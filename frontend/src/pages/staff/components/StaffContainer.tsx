@@ -41,7 +41,7 @@ export const StaffContainer = ({
       w={{ sm: "80%", md: "80%" }}
       position="relative"
       direction="column"
-      top="-7em"
+      top="-120px"
       border="1px"
       borderColor={"#CCCCCC"}
     >
