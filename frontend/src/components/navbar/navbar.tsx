@@ -93,7 +93,7 @@ export const Navbar = () => {
               color={"black"}
               bg={"transparent"}
               border={"none"}
-              px="16px"
+              px={"4px"}
               h="48px"
               _hover={{ bg: "gray.100" }}
             >
