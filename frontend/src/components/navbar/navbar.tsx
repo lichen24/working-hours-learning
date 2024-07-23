@@ -32,6 +32,7 @@ import { Link, useRouter } from "@tanstack/react-router"
 import { useState } from "react"
 import { useAuth } from "../../hooks/use-auth"
 import { NavbarRoutes } from "./navbar-routes"
+import { NotificationMenu } from "./notification-menu"
 
 export const Navbar = () => {
   const { user, signOut } = useAuth()
@@ -71,17 +72,16 @@ export const Navbar = () => {
             </Text>
           </Link>
         </Flex>
-
         <Spacer />
-
         {/* Navigation links - on large screens */}
         <Show breakpoint={`(min-width: ${menuDrawerBreakpointWidth}px)`}>
           <Flex gap={"35px"}>
             <NavbarRoutes />
           </Flex>
         </Show>
-
         <Spacer />
+
+        <NotificationMenu />
 
         {/* User menu always and hamburger menu on small screens */}
         <Flex gap="8px" alignItems="center">
@@ -98,9 +98,9 @@ export const Navbar = () => {
               _hover={{ bg: "gray.100" }}
             >
               <Flex alignItems="center" gap={2}>
-                {user?.profilePicture ? (
+                {user?.profileImage ? (
                   <Image
-                    src={user?.profilePicture}
+                    src={user?.profileImage}
                     borderRadius="full"
                     boxSize="40px"
                   />
