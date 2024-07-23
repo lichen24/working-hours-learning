@@ -11,6 +11,11 @@ import {
 import { useEffect, useState } from "react"
 import { fetchNotifications } from "../../services/api-services"
 import { Notification } from "../../types/notification"
+import {
+  dateAndTimeFormat,
+  dateFormat,
+  dayAndMonthFormat,
+} from "../../utils/date-utils"
 
 export const NotificationMenu = () => {
   const [notifications, setNotifications] = useState<Notification[]>([])
@@ -66,7 +71,9 @@ export const NotificationMenu = () => {
           <Flex key={notification.id} direction={"column"} wrap={"wrap"}>
             <Text>{notification.title}</Text>
             <Text>{notification.content}</Text>
-            {/* <Text>{notification.createdAt}</Text> */}
+            <Text>{dateFormat(notification.createdAt)}</Text>
+            <Text>{dateAndTimeFormat(notification.createdAt)}</Text>
+            <Text>{dayAndMonthFormat(notification.createdAt)}</Text>
           </Flex>
         ))}
       </MenuList>
