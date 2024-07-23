@@ -124,10 +124,10 @@ const deleteUser = async (req: Request, res: Response) => {
 }
 
 export const userController = {
+  getUser,
+  getUserProfileImage,
   createUser,
   updateUser,
   confirmUserEmail,
   deleteUser,
-  getUser,
-  getUserProfileImage,
 }

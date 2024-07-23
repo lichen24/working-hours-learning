@@ -75,10 +75,10 @@ const confirmUserEmailValidator = z.object({
 })
 
 export const userValidator = {
-  createUserValidator,
-  updateUserValidator,
-  confirmUserEmailValidator,
   getUserValidator,
   getUserByIdValidator,
   enrollmentYearValidator,
+  createUserValidator,
+  updateUserValidator,
+  confirmUserEmailValidator,
 }
