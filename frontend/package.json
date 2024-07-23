@@ -21,7 +21,8 @@
     "axios": "^1.7.2",
     "framer-motion": "^11.2.2",
     "react": "^18.2.0",
-    "react-dom": "^18.2.0"
+    "react-dom": "^18.2.0",
+    "react-icons": "^5.2.1"
   },
   "devDependencies": {
     "@tanstack/router-devtools": "^1.32.12",
