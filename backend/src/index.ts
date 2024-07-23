@@ -11,7 +11,7 @@ import { courseRouter } from "./modules/course/course.routes"
 import { eventRouter } from "./modules/events/event.routes"
 import { notificationRouter } from "./modules/notifications/notification.routes"
 import { peerAssessmentRouter } from "./modules/peerAssessment/peerAssessment.routes"
-import { personelRouter } from "./modules/personel/personel.routes"
+import { personnelRouter } from "./modules/personnel/personnel.routes"
 import { playbookRouter } from "./modules/playbook/playbook.routes"
 import { projectRouter } from "./modules/project/project.routes"
 import { projectWeekRouter } from "./modules/projectWeek/projectWeek.routes"
@@ -51,7 +51,7 @@ apiRouter.use("/study-tracks", studyTrackRouter)
 apiRouter.use("/competence-tracks", competenceTrackRouter)
 apiRouter.use("/events", eventRouter)
 apiRouter.use("/notifications", notificationRouter)
-apiRouter.use("/personel", personelRouter)
+apiRouter.use("/personnel", personnelRouter)
 
 apiRouter.use("/varausapp", varausAppRouter)
 

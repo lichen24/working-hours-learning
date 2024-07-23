@@ -1,10 +1,10 @@
 import { Privilege, RoleType } from "@prisma/client"
 import client from "../../db/prisma"
-import { PersonelRole, personelUtils } from "./personel.utils"
+import { PersonnelRole, personnelUtils } from "./personnel.utils"
 
-const getPersonel = async () => {
+const getPersonnel = async () => {
   const teachers = await client.user.findMany({
-    select: personelUtils.userPersonelSelect,
+    select: personnelUtils.userPersonnelSelect,
     where: {
       privilege: Privilege.TEACHER,
     },
@@ -25,21 +25,21 @@ const getPersonel = async () => {
     },
     select: {
       user: {
-        select: personelUtils.userPersonelSelect,
+        select: personnelUtils.userPersonnelSelect,
       },
       title: true,
     },
   })
 
   const qa = await client.user.findMany({
-    select: personelUtils.userPersonelSelect,
+    select: personnelUtils.userPersonnelSelect,
     where: {
       privilege: Privilege.QA,
     },
   })
 
   const some = await client.user.findMany({
-    select: personelUtils.userPersonelSelect,
+    select: personnelUtils.userPersonnelSelect,
     where: {
       privilege: Privilege.SOME,
     },
@@ -53,7 +53,7 @@ const getPersonel = async () => {
           leftAt: null,
         },
       },
-      select: personelUtils.rolesOnProjectMembersSelectInput,
+      select: personnelUtils.rolesOnProjectMembersSelectInput,
     })
 
   const getUsersFromRoles = (roleType: RoleType) => {
@@ -63,24 +63,24 @@ const getPersonel = async () => {
   }
 
   const response = {
-    [PersonelRole.TEACHER]: teachers,
-    [PersonelRole.ADMIN]: admins.map((admin) => ({
+    [PersonnelRole.TEACHER]: teachers,
+    [PersonnelRole.ADMIN]: admins.map((admin) => ({
       ...admin.user,
       jobTitle: admin.title,
     })),
-    [PersonelRole.QA]: qa,
-    [PersonelRole.SOME]: some,
+    [PersonnelRole.QA]: qa,
+    [PersonnelRole.SOME]: some,
 
     // This data is fetched from projects, not users
-    [PersonelRole.PM]: getUsersFromRoles(RoleType.PM),
-    [PersonelRole.DEVELOPER]: getUsersFromRoles(RoleType.DEVELOPER),
-    [PersonelRole.DESIGNER]: getUsersFromRoles(RoleType.DESIGNER),
-    [PersonelRole.MENTOR]: getUsersFromRoles(RoleType.MENTOR),
+    [PersonnelRole.PM]: getUsersFromRoles(RoleType.PM),
+    [PersonnelRole.DEVELOPER]: getUsersFromRoles(RoleType.DEVELOPER),
+    [PersonnelRole.DESIGNER]: getUsersFromRoles(RoleType.DESIGNER),
+    [PersonnelRole.MENTOR]: getUsersFromRoles(RoleType.MENTOR),
   }
 
   return response
 }
 
-export const personelService = {
-  getPersonel,
+export const personnelService = {
+  getPersonnel,
 }

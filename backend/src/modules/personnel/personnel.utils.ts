@@ -1,6 +1,6 @@
 import { Prisma } from "@prisma/client"
 
-export enum PersonelRole {
+export enum PersonnelRole {
   TEACHER = "TEACHER",
   ADMIN = "ADMIN",
   PM = "PM",
@@ -11,7 +11,7 @@ export enum PersonelRole {
   SOME = "SOME",
 }
 
-const userPersonelSelect = Prisma.validator<Prisma.UserSelect>()({
+const userPersonnelSelect = Prisma.validator<Prisma.UserSelect>()({
   id: true,
   firstName: true,
   lastName: true,
@@ -25,7 +25,7 @@ const rolesOnProjectMembersSelectInput =
     projectMember: {
       select: {
         user: {
-          select: userPersonelSelect,
+          select: userPersonnelSelect,
         },
       },
     },
@@ -37,7 +37,7 @@ const rolesOnProjectMembersSelectInput =
     },
   })
 
-export const personelUtils = {
+export const personnelUtils = {
   rolesOnProjectMembersSelectInput,
-  userPersonelSelect,
+  userPersonnelSelect,
 }
