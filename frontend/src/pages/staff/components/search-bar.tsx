@@ -4,11 +4,10 @@ import { SearchIcon, RepeatIcon } from "@chakra-ui/icons"
 import { IconBox } from "../../../components/icon-box"
 
 interface Props {
-  setSortingValues: (value: string[]) => void
   setNameSearchValue: (value: string) => void
 }
 
-export const SearchBar = ({ setSortingValues, setNameSearchValue }: Props) => {
+export const SearchBar = ({ setNameSearchValue }: Props) => {
   const inputRef = useRef<HTMLInputElement>(null)
 
   const handleSubmit = (event: React.FormEvent<HTMLDivElement>) => {
@@ -28,7 +27,6 @@ export const SearchBar = ({ setSortingValues, setNameSearchValue }: Props) => {
   // The clear all button - left side of 'Search' button
   const clearAllValues = () => {
     setNameSearchValue("")
-    setSortingValues([])
     if (inputRef.current) {
       inputRef.current.value = ""
     }

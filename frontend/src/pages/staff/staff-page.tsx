@@ -11,7 +11,6 @@ import { useFilteredStaff } from "./components/search-staffs"
 
 export const Staff = () => {
   const staff = Route.useLoaderData<StaffProfileWithRole>()
-  const [, setSortingValues] = useState<string[]>([])
   const [nameSearchValue, setNameSearchValue] = useState<string>("")
   const [activeIndexTab, setActiveIndexTab] = useState(0)
   const [searchPerformed, setSearchPerformed] = useState(false)
@@ -60,10 +59,7 @@ export const Staff = () => {
         position="relative"
         top="-150px"
       >
-        <SearchBar
-          setSortingValues={setSortingValues}
-          setNameSearchValue={setNameSearchValue}
-        ></SearchBar>
+        <SearchBar setNameSearchValue={setNameSearchValue}></SearchBar>
       </Flex>
 
       <Flex
