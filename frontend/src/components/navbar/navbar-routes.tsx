@@ -1,11 +1,18 @@
-import { Link } from "@tanstack/react-router"
 import { Box, Flex, Text } from "@chakra-ui/react"
+import { Link } from "@tanstack/react-router"
 
-const createLinkElement = (to: string, label: string) => {
-  // TODO: make projects/$projectId show to be active as well
-  // 'to' needs to be at the start of the current path
-  // underline for active links
-  const isActive: boolean = window.location.pathname.startsWith(to)
+interface Props {
+  to: string
+  label: string
+}
+
+const LinkElement = ({ to, label }: Props) => {
+  let isActive: boolean
+  if (label === "Home") {
+    isActive = window.location.pathname === to
+  } else {
+    isActive = window.location.pathname.startsWith(to)
+  }
 
   return (
     <Flex direction={"column"} align={"center"}>
@@ -17,6 +24,8 @@ const createLinkElement = (to: string, label: string) => {
           {label}
         </Text>
       </Link>
+
+      {/* Blue underline under active link */}
       {isActive && (
         <Box
           bg={"firma.main"}
@@ -33,11 +42,11 @@ const createLinkElement = (to: string, label: string) => {
 export const NavbarRoutes = () => {
   return (
     <>
-      {createLinkElement("/projects", "Projects")}
-      {createLinkElement("/workingHours", "Working Hours")}
-      {createLinkElement("/playbooks", "Playbooks")}
-      {createLinkElement("/events", "Social & Events")}
-      {createLinkElement("/staff", "Staff")}
+      <LinkElement to={"/"} label={"Home"} />
+      <LinkElement to={"/projects"} label={"Projects"} />
+      <LinkElement to={"/staff"} label={"Staff"} />
+      <LinkElement to={"/events"} label={"Social & Events"} />
+      <LinkElement to={"/working-hours"} label={"Working Hours"} />
     </>
   )
 }
