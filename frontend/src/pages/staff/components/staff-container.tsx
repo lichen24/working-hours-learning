@@ -72,8 +72,8 @@ export const StaffContainer = ({
                   h="22px"
                   justifyContent="center"
                   textAlign="center"
-                  paddingTop="2px"
-                  marginLeft="5px"
+                  pt="2px"
+                  ml="5px"
                   fontSize="11px"
                 >
                   {staff[role as keyof StaffProfileWithRole].length}
@@ -91,15 +91,10 @@ export const StaffContainer = ({
         />
         <TabPanels color="black">
           {filteredCategories.map(({ role }, index) => (
-            <TabPanel
-              key={index}
-              paddingLeft="10px"
-              paddingRight="10px"
-              paddingTop="20px"
-            >
+            <TabPanel key={index} pl="10px" pr="10px" pt="20px">
               <Flex
                 flexWrap="wrap"
-                margin="0px"
+                m="0px"
                 display="flex"
                 justifyContent="center"
               >
