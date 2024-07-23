@@ -50,7 +50,7 @@ export const Staff = () => {
       <Flex
         bg="white"
         borderRadius="40px"
-        padding="20px"
+        p="20px"
         mt="20px"
         mb="20px"
         w="80%"
