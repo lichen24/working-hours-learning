@@ -24,7 +24,7 @@ export const Tag = ({ text, category }: TagProps) => {
       }
       break
 
-    case "projectStatus":
+    case "status":
       bg = "transparent"
       switch (text.toLowerCase()) {
         case "ongoing":
