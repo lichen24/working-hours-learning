@@ -184,21 +184,15 @@ export const Profile = () => {
               </TabPanel>
 
               <TabPanel>
-                {/* FIXME: add */}
-                <CurrentProjects currentProjects={[]} />
-                {/* <CurrentProjects currentProjects={profile.currentProjects} /> */}
+                <CurrentProjects />
               </TabPanel>
 
               <TabPanel>
-                {/* FIXME: add */}
-                <ProjectHistory projectHistory={[]} />
-                {/* <ProjectHistory projectHistory={profile.projectHistory} /> */}
+                <ProjectHistory />
               </TabPanel>
 
               <TabPanel>
-                {/* FIXME: add */}
-                <OpenApplications openApplications={[]} />
-                {/* <OpenApplications openApplications={profile.openApplications} /> */}
+                <OpenApplications />
               </TabPanel>
             </TabPanels>
           </Tabs>
