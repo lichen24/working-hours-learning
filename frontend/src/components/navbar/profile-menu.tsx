@@ -4,7 +4,6 @@ import {
   Image,
   Menu,
   MenuButton,
-  MenuGroup,
   MenuItem,
   MenuList,
   Spacer,
@@ -21,16 +20,11 @@ import { Link, useRouter } from "@tanstack/react-router"
 import { useAuth } from "../../hooks/use-auth"
 
 interface Props {
-  isLargerThanMenuDrawerBreakpointWidth: boolean
   available: boolean
   setAvailable: (available: boolean) => void
 }
 
-export const ProfileMenu = ({
-  isLargerThanMenuDrawerBreakpointWidth,
-  available,
-  setAvailable,
-}: Props) => {
+export const ProfileMenu = ({ available, setAvailable }: Props) => {
   const router = useRouter()
   const { user, signOut } = useAuth()
 
@@ -57,31 +51,24 @@ export const ProfileMenu = ({
             <FontAwesomeIcon icon={faUser} size="lg" />
           )}
 
-          {/* sm screens - show user name inside of the menu to save space. */}
-          {isLargerThanMenuDrawerBreakpointWidth && (
-            <Flex dir="column">
-              <Text>{`${user?.firstName} ${user?.lastName}`}</Text>
-              <Text
-                position={"absolute"}
-                top={"33px"}
-                w={"calc(100% - 40px - 24px)"}
-                align={"center"}
-                color={available ? "firma.main" : "firma.orange"}
-                fontSize={"14px"}
-                fontWeight={400}
-              >
-                {available ? "Available" : "Unvailable"}
-              </Text>
-            </Flex>
-          )}
+          <Flex dir="column">
+            <Text>{`${user?.firstName} ${user?.lastName}`}</Text>
+            <Text
+              position={"absolute"}
+              top={"33px"}
+              w={"calc(100% - 40px - 24px)"}
+              align={"center"}
+              color={available ? "firma.main" : "firma.orange"}
+              fontSize={"14px"}
+              fontWeight={400}
+            >
+              {available ? "Available" : "Unvailable"}
+            </Text>
+          </Flex>
         </Flex>
       </MenuButton>
 
       <MenuList>
-        {!isLargerThanMenuDrawerBreakpointWidth && (
-          <MenuGroup title={`${user?.firstName} ${user?.lastName}`}></MenuGroup>
-        )}
-
         <Flex align={"center"} mx={"12px"} pb={"16px"}>
           <Text mr={"10px"}>Available for a new project:</Text>
           <Switch
