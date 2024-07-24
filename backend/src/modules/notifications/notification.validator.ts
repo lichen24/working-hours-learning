@@ -1,5 +1,11 @@
 import { z } from "zod"
 
+const getNotificationValidator = z.object({
+  params: z.object({
+    notificationId: z.string(),
+  }),
+})
+
 const createNotificationValidator = z.object({
   body: z.object({
     title: z.string(),
@@ -9,5 +15,6 @@ const createNotificationValidator = z.object({
 })
 
 export const notificationValidator = {
+  getNotificationValidator,
   createNotificationValidator,
 }

@@ -20,3 +20,11 @@ notificationRouter.post(
   validator(notificationValidator.createNotificationValidator),
   notificationController.createNotification
 )
+
+// Delete a notification
+notificationRouter.delete(
+  "/:notificationId",
+  authMiddleware.verifyOrThrow,
+  validator(notificationValidator.getNotificationValidator),
+  notificationController.deleteNotification
+)

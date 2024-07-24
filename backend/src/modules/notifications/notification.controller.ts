@@ -23,7 +23,17 @@ const createNotification = async (req: Request, res: Response) => {
   res.sendStatus(StatusCodes.CREATED)
 }
 
+// Function to delete a notification by its ID
+const deleteNotification = async (req: Request, res: Response) => {
+  const { notificationId } = req.params as z.infer<
+    typeof notificationValidator.getNotificationValidator
+  >["params"]
+  await notificationService.deleteNotificationById({ id: notificationId })
+  res.sendStatus(StatusCodes.OK)
+}
+
 export const notificationController = {
   getNotificationForUser,
   createNotification,
+  deleteNotification,
 }

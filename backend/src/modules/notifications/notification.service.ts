@@ -1,5 +1,7 @@
 import { Prisma } from "@prisma/client"
+import { StatusCodes } from "http-status-codes"
 import client from "../../db/prisma"
+import { RequestError } from "../../utils/errors"
 
 // Function to get notifications meant for all users
 const getGlobalNotifications = async () => {
@@ -35,8 +37,27 @@ const createNotification = async (input: Prisma.NotificationCreateInput) => {
   })
 }
 
+// Function to delete a notification by its ID
+const deleteNotificationById = async (
+  unique: Prisma.NotificationWhereUniqueInput
+) => {
+  const existingNotification = await client.notification.findUnique({
+    where: unique,
+  })
+
+  if (!existingNotification) {
+    throw new RequestError(
+      StatusCodes.NOT_FOUND,
+      "Notification with that ID not found!"
+    )
+  }
+
+  await client.notification.delete({ where: unique })
+}
+
 export const notificationService = {
   getGlobalNotifications,
   getNotificationsByUserId,
   createNotification,
+  deleteNotificationById,
 }
