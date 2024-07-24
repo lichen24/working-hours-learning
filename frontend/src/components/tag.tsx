@@ -35,7 +35,7 @@ export const Tag = ({ text, category }: TagProps) => {
           borderColor = "#DE9E21"
           color = "#DE9E21"
           break
-        case "finished":
+        case "completed":
           borderColor = "#FD4646"
           color = "#FD4646"
           break
