@@ -1,6 +1,30 @@
 import { ProjectStatus, ProjectType } from "@prisma/client"
 import { z } from "zod"
 
+const getAllProjectsValidator = z.object({
+  query: z.object({
+    status: z
+      .enum([
+        ProjectStatus.UPCOMING,
+        ProjectStatus.ONGOING,
+        ProjectStatus.COMPLETED,
+      ])
+      .optional(),
+  }),
+})
+
+const getProjectByIdValidator = z.object({
+  params: z.object({
+    id: z.string(),
+  }),
+})
+
+const getProjectByUserIdValidator = z.object({
+  params: z.object({
+    userId: z.string(),
+  }),
+})
+
 const createProjectValidator = z.object({
   body: z.object({
     name: z.string().min(2).max(40),
@@ -27,34 +51,10 @@ const startNewPhaseValidator = z.object({
   }),
 })
 
-const getAllProjectsValidator = z.object({
-  query: z.object({
-    status: z
-      .enum([
-        ProjectStatus.UPCOMING,
-        ProjectStatus.ONGOING,
-        ProjectStatus.COMPLETED,
-      ])
-      .optional(),
-  }),
-})
-
-const getProjectByIdValidator = z.object({
-  params: z.object({
-    id: z.string(),
-  }),
-})
-
-const getProjectByUserIdValidator = z.object({
-  params: z.object({
-    userId: z.string(),
-  }),
-})
-
 export const projectValidator = {
-  createProjectValidator,
-  startNewPhaseValidator,
   getAllProjectsValidator,
   getProjectByIdValidator,
   getProjectByUserIdValidator,
+  createProjectValidator,
+  startNewPhaseValidator,
 }

@@ -7,24 +7,6 @@ import { projectValidator } from "./project.validator"
 
 export const projectRouter = express.Router()
 
-// Create a new project
-projectRouter.post(
-  "/",
-  authMiddleware.verifyOrThrow,
-  permissionMiddleware.isAdmin,
-  validator(projectValidator.createProjectValidator),
-  projectController.createProject
-)
-
-// Create a new phase for a project
-projectRouter.post(
-  "/:id/start-new-phase",
-  authMiddleware.verifyOrThrow,
-  permissionMiddleware.isAdmin,
-  validator(projectValidator.startNewPhaseValidator),
-  projectController.startNewPhase
-)
-
 // Get all projects
 projectRouter.get(
   "/",
@@ -47,4 +29,22 @@ projectRouter.get(
   authMiddleware.verifyOrThrow,
   validator(projectValidator.getProjectByUserIdValidator),
   projectController.getProjectsByUserId
+)
+
+// Create a new project
+projectRouter.post(
+  "/",
+  authMiddleware.verifyOrThrow,
+  permissionMiddleware.isAdmin,
+  validator(projectValidator.createProjectValidator),
+  projectController.createProject
+)
+
+// Create a new phase for a project
+projectRouter.post(
+  "/:id/start-new-phase",
+  authMiddleware.verifyOrThrow,
+  permissionMiddleware.isAdmin,
+  validator(projectValidator.startNewPhaseValidator),
+  projectController.startNewPhase
 )

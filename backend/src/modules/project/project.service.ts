@@ -96,10 +96,10 @@ const deleteProject = async (unique: Prisma.ProjectWhereUniqueInput) => {
 }
 
 export const projectService = {
-  createProject,
-  startNewPhase,
-  deleteProject,
   getAllProjects,
   getProjectById,
   getProjectByUserId,
+  createProject,
+  startNewPhase,
+  deleteProject,
 }
