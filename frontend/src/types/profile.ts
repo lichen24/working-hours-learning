@@ -49,14 +49,18 @@ export interface Profile {
   lastName: string
   email: string
 
+  // Socials
+  discordUserName: string | null
+  linkedInLink: string | null
+
+  // Misc
+  isAvailable: boolean
+  privilege: Privilege
+  lastLogin: string // ISO date string
+
   // Profile
   bio: string | null
   profileImage: string
-
-  // Misc
-  privilege: Privilege
-  lastLogin: string // ISO date string
-  isAvailable: boolean
 
   // Roles and skills
   roles: RoleOnUser[]
