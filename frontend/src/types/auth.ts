@@ -11,6 +11,7 @@ export interface User {
   // Misc
   privilege: Privilege
   lastLogin: string // ISO date string
+  isIntern: boolean
 
   // Student profile
   studentProfile: StudentProfile | null
