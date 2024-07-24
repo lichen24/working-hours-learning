@@ -10,7 +10,6 @@ import {
 import { Link } from "@tanstack/react-router"
 import { useEffect, useState } from "react"
 import defaultProfileBg from "../../assets/default-profile-bg.png"
-import profileAvatar from "../../assets/profile-avatar.png"
 import { PageContainer } from "../../components/page-container"
 import { Route } from "../../routes/_auth/profile.$profileId/edit"
 import { Information } from "./components/information"
@@ -105,7 +104,7 @@ export const EditProfile = () => {
         >
           <Flex flexShrink={0} position={"relative"}>
             <Image
-              src={profileAvatar}
+              src={profile.profileImage}
               alt={name}
               h={{ sm: "100px", md: "150px" }}
             />
