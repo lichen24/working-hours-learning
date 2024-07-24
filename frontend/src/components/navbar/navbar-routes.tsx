@@ -1,12 +1,12 @@
 import { Box, Flex, Text } from "@chakra-ui/react"
 import { Link } from "@tanstack/react-router"
 
-interface Props {
+interface LinkElementProps {
   to: string
   label: string
 }
 
-const LinkElement = ({ to, label }: Props) => {
+const LinkElement = ({ to, label }: LinkElementProps) => {
   let isActive: boolean
   if (label === "Home") {
     isActive = window.location.pathname === to
@@ -39,14 +39,18 @@ const LinkElement = ({ to, label }: Props) => {
   )
 }
 
-export const NavbarRoutes = () => {
+interface Props {
+  direction?: "row" | "column"
+}
+
+export const NavbarRoutes = ({ direction = "row" }: Props) => {
   return (
-    <>
+    <Flex gap={"35px"} direction={direction}>
       <LinkElement to={"/"} label={"Home"} />
       <LinkElement to={"/projects"} label={"Projects"} />
       <LinkElement to={"/staff"} label={"Staff"} />
       <LinkElement to={"/events"} label={"Social & Events"} />
       <LinkElement to={"/working-hours"} label={"Working Hours"} />
-    </>
+    </Flex>
   )
 }

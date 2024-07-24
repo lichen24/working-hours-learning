@@ -1,4 +1,4 @@
-import { Box, Flex, Show, Spacer, Text, useMediaQuery } from "@chakra-ui/react"
+import { Flex, Spacer, Text, useMediaQuery } from "@chakra-ui/react"
 import { Link } from "@tanstack/react-router"
 import { useState } from "react"
 import { HamburgerMenu } from "./hamburger-menu"
@@ -20,18 +20,22 @@ export const Navbar = () => {
   if (window.location.pathname.startsWith("/login")) return null
 
   return (
-    <Box
-      bg="firma.whiteBg"
+    <Flex
       h="80px"
-      display="flex"
+      w="100%"
+      bg="firma.whiteBg"
+      borderBottom="1px solid #E2E8F0"
       justifyContent="center"
       alignItems="center"
-      w="100%"
-      borderBottom="1px solid #E2E8F0"
       zIndex={1000}
       overflow={"hidden"}
     >
-      <Flex maxW="1280px" w="100%" px="40px" alignItems="center">
+      <Flex
+        maxW="1280px"
+        w="100%"
+        px={isLargerThanMenuDrawerBreakpointWidth ? "40px" : "10px"}
+        alignItems="center"
+      >
         {/* Logo */}
         <Flex gap="8px" justifyContent="center" alignItems="center">
           <Link to="/">
@@ -43,29 +47,23 @@ export const Navbar = () => {
 
         <Spacer />
 
-        {/* Navigation links - on large screens */}
-        <Show breakpoint={`(min-width: ${menuDrawerBreakpointWidth}px)`}>
-          <Flex gap={"35px"}>
-            <NavbarRoutes />
-          </Flex>
-        </Show>
+        {/* Navigation links – on large screens */}
+        {isLargerThanMenuDrawerBreakpointWidth && <NavbarRoutes />}
+
         <Spacer />
 
         <NotificationMenu />
 
-        {/* User menu always and hamburger menu on small screens */}
-        <Flex gap="8px" alignItems="center">
-          {/* User dropdown menu */}
-          {isLargerThanMenuDrawerBreakpointWidth && (
-            <ProfileMenu available={available} setAvailable={setAvailable} />
-          )}
+        {/* Profile dropdown menu – on large screens */}
+        {isLargerThanMenuDrawerBreakpointWidth && (
+          <ProfileMenu available={available} setAvailable={setAvailable} />
+        )}
 
-          {/* Hamburger menu on small screens */}
-          <Show breakpoint={`(max-width: ${menuDrawerBreakpointWidth - 1}px)`}>
-            <HamburgerMenu />
-          </Show>
-        </Flex>
+        {/* Hamburger menu – on small screens */}
+        {!isLargerThanMenuDrawerBreakpointWidth && (
+          <HamburgerMenu available={available} setAvailable={setAvailable} />
+        )}
       </Flex>
-    </Box>
+    </Flex>
   )
 }
