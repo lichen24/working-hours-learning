@@ -52,6 +52,18 @@ export const fetchNotifications = async (): Promise<Notification[]> => {
   return response
 }
 
+export const fetchCurrentProjects = async () => {
+  const response = await API<Project[]>("/api/v1/project/user/student")
+    .then(({ data }) => {
+      return data
+    })
+    .catch(() => {
+      throw new Error("Failed to fetch current projects.")
+    })
+
+  return response
+}
+
 export const login = async (email: string, password: string) => {
   await API.post("/api/v1/auth/login", {
     email,

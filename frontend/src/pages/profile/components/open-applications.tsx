@@ -1,31 +1,45 @@
+import { DeleteIcon, EditIcon } from "@chakra-ui/icons"
 import {
   Flex,
-  Text,
-  TableContainer,
+  IconButton,
   Table,
-  Thead,
-  Tr,
-  Th,
+  TableContainer,
   Tbody,
   Td,
-  IconButton,
+  Text,
+  Th,
+  Thead,
+  Tr,
 } from "@chakra-ui/react"
-import { EditIcon, DeleteIcon } from "@chakra-ui/icons"
 import { Link } from "@tanstack/react-router"
-
-import { OpenApplication } from "../../../types/profile"
+import { useEffect, useState } from "react"
 import { Tag } from "../../../components/tag"
 
-export const OpenApplications = ({
-  openApplications,
-}: {
-  openApplications: OpenApplication[]
-}) => {
+export const OpenApplications = () => {
   const border = "1px solid #E9ECEF"
+  const [openApplications, setOpenApplications] = useState([])
+
+  const getData = () => {
+    // const data = await fetchOpenApplications()
+    setOpenApplications([]) // TODO - after backend is ready
+  }
+
+  useEffect(() => {
+    getData()
+  }, [])
+
+  if (!openApplications.length) {
+    return (
+      <Text mt={"10px"} color={"#8385A4"}>
+        No open applications.
+      </Text>
+    )
+  }
 
   return (
     <Flex direction={"column"} pt={"20px"}>
       <Text color={"firma.shade"}>OPEN APPLICATIONS</Text>
+
       <TableContainer mt={"10px"}>
         <Table size={"sm"}>
           <Thead>
@@ -36,6 +50,7 @@ export const OpenApplications = ({
               <Th border={border}>Action</Th>
             </Tr>
           </Thead>
+
           <Tbody>
             {openApplications.map(({ id, appliedDate, projectName, role }) => {
               return (
@@ -48,10 +63,13 @@ export const OpenApplications = ({
                       {projectName}
                     </Link>
                   </Td>
+
                   <Td border={border}>{role}</Td>
+
                   <Td w={"125px"}>
                     <Tag text={appliedDate} />
                   </Td>
+
                   <Td border={border} w={"125px"}>
                     <IconButton
                       aria-label={"Modify Application"}
@@ -65,6 +83,7 @@ export const OpenApplications = ({
                         color: "white",
                       }}
                     />
+
                     <IconButton
                       aria-label={"Delete Application"}
                       icon={<DeleteIcon />}

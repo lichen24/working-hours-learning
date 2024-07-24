@@ -1,29 +1,43 @@
 import {
   Flex,
-  Text,
-  TableContainer,
   Table,
-  Thead,
-  Tr,
-  Th,
+  TableContainer,
   Tbody,
   Td,
+  Text,
+  Th,
+  Thead,
+  Tr,
 } from "@chakra-ui/react"
 import { Link } from "@tanstack/react-router"
-
+import { useEffect, useState } from "react"
 import { Tag } from "../../../components/tag"
-import { ProjectHistory as _ProjectHistory } from "../../../types/profile"
 
-export const ProjectHistory = ({
-  projectHistory,
-}: {
-  projectHistory: _ProjectHistory[]
-}) => {
+export const ProjectHistory = () => {
   const border = "1px solid #E9ECEF"
+  const [projectHistory, setProjectHistory] = useState([])
+
+  const getData = () => {
+    // const data = await fetchProjectHistory()
+    setProjectHistory([]) // TODO - after backend is ready
+  }
+
+  useEffect(() => {
+    getData()
+  }, [])
+
+  if (!projectHistory.length) {
+    return (
+      <Text mt={"10px"} color={"#8385A4"}>
+        No project history.
+      </Text>
+    )
+  }
 
   return (
     <Flex direction={"column"} pt={"20px"}>
       <Text color={"firma.shade"}>PROJECT HISTORY</Text>
+
       <TableContainer mt={"10px"}>
         <Table size={"sm"}>
           <Thead>
@@ -34,6 +48,7 @@ export const ProjectHistory = ({
               <Th border={border}>End Date</Th>
             </Tr>
           </Thead>
+
           <Tbody>
             {projectHistory.map(
               ({ id, projectName, role, startDate, endDate }) => {
@@ -47,10 +62,13 @@ export const ProjectHistory = ({
                         {projectName}
                       </Link>
                     </Td>
+
                     <Td border={border}>{role}</Td>
+
                     <Td w={"125px"}>
                       <Tag text={startDate} />
                     </Td>
+
                     <Td w={"125px"} border={border}>
                       <Tag text={endDate} />
                     </Td>
