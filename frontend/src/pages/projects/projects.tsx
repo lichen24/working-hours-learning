@@ -28,9 +28,14 @@ export const Projects = () => {
       projects,
       sortingValues,
       setMemberName
-    )
+    ).filter((project) => {
+      if (isAvailable) {
+        return project.status === "COMPLETED"
+      }
+      return true
+    })
     setProjectShown(projectsToShow)
-  }, [nameSearchValue, projects, sortingValues, setMemberName])
+  }, [nameSearchValue, projects, sortingValues, setMemberName, isAvailable])
 
   // TODO: Add connection to Application Deadline backend when it is ready to fetch the data
   // Toggle project availability
@@ -56,19 +61,20 @@ export const Projects = () => {
         position={"relative"}
         top={"-180px"} // 'SearchAndFilterElement' is moved on top of the hero image - this has to follow :)
       >
-        <Heading lineHeight={"84px"}>Find Projects</Heading>
+        <Flex justifyContent="space-between" alignItems="flex-start" mb={"4px"}>
+          <Flex direction="column">
+            <Heading lineHeight="84px">Find Projects</Heading>
+            <Text color="firma.shade">
+              You can find all of theFIRMA projects here.
+            </Text>
+          </Flex>
 
-        <Flex justifyContent={"space-between"} mb={"10px"}>
-          <Text color={"firma.shade"}>
-            You can find all of theFIRMA projects here.
-          </Text>
-
-          <Flex direction="column" alignItems="flex-end">
+          <Flex direction="column" alignItems="flex-end" mt={10}>
             <Flex
               alignItems="center"
               justifyContent="flex-end"
               width="100%"
-              mt={"8px"}
+              mb={"2px"}
             >
               <Text mr={"10px"} fontWeight={700} fontSize={"23px"}>
                 Project Availability:
