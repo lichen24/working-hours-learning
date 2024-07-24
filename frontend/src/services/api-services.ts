@@ -31,6 +31,7 @@ export const fetchProjectById = async (projectId: string) => {
 export const fetchProfile = async (id: string) => {
   const response = await API<Profile>(`/api/v1/user/${id}`)
     .then(({ data }) => {
+      console.log(data)
       return data
     })
     .catch(() => {
