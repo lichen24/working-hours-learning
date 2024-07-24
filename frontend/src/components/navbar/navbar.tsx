@@ -8,36 +8,21 @@ import {
   DrawerHeader,
   DrawerOverlay,
   Flex,
-  Image,
-  Menu,
-  MenuButton,
-  MenuGroup,
-  MenuItem,
-  MenuList,
   Show,
   Spacer,
-  Switch,
   Text,
   useDisclosure,
   useMediaQuery,
 } from "@chakra-ui/react"
-import {
-  faBars,
-  faCaretDown,
-  faSignOutAlt,
-  faUser,
-} from "@fortawesome/free-solid-svg-icons"
+import { faBars } from "@fortawesome/free-solid-svg-icons"
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome"
-import { Link, useRouter } from "@tanstack/react-router"
+import { Link } from "@tanstack/react-router"
 import { useState } from "react"
-import { useAuth } from "../../hooks/use-auth"
 import { NavbarRoutes } from "./navbar-routes"
 import { NotificationMenu } from "./notification-menu"
+import { ProfileMenu } from "./profile-menu"
 
 export const Navbar = () => {
-  const { user, signOut } = useAuth()
-  const router = useRouter()
-
   // TODO - only for debug
   const [available, setAvailable] = useState(true)
 
@@ -86,86 +71,13 @@ export const Navbar = () => {
         {/* User menu always and hamburger menu on small screens */}
         <Flex gap="8px" alignItems="center">
           {/* User dropdown menu */}
-          <Menu>
-            <MenuButton
-              as={Button}
-              rightIcon={<FontAwesomeIcon icon={faCaretDown} />}
-              color={"black"}
-              bg={"transparent"}
-              border={"none"}
-              px={"4px"}
-              h="48px"
-              _hover={{ bg: "gray.100" }}
-            >
-              <Flex alignItems="center" gap={2}>
-                {user?.profileImage ? (
-                  <Image
-                    src={user?.profileImage}
-                    borderRadius="full"
-                    boxSize="40px"
-                  />
-                ) : (
-                  <FontAwesomeIcon icon={faUser} size="lg" />
-                )}
-
-                {/* sm screens - show user name inside of the menu to save space. */}
-                {isLargerThanMenuDrawerBreakpointWidth && (
-                  <Flex dir="column">
-                    <Text>{`${user?.firstName} ${user?.lastName}`}</Text>
-                    <Text
-                      position={"absolute"}
-                      top={"33px"}
-                      left={0}
-                      w={"100%"}
-                      color={available ? "firma.main" : "firma.orange"}
-                      fontSize={"14px"}
-                      fontWeight={400}
-                    >
-                      {available ? "Available" : "Unvailable"}
-                    </Text>
-                  </Flex>
-                )}
-              </Flex>
-            </MenuButton>
-
-            <MenuList>
-              {!isLargerThanMenuDrawerBreakpointWidth && (
-                <MenuGroup
-                  title={`${user?.firstName} ${user?.lastName}`}
-                ></MenuGroup>
-              )}
-
-              <Flex align={"center"} mx={"12px"} my={"6px"}>
-                <Text mr={"10px"}>Available for a new project:</Text>
-                <Switch
-                  defaultChecked={available}
-                  onChange={() => setAvailable(!available)}
-                />
-              </Flex>
-
-              {user?.id && (
-                <Link
-                  to={"/profile/$profileId"}
-                  params={{
-                    profileId: user.id,
-                  }}
-                >
-                  <MenuItem>My Profile</MenuItem>
-                </Link>
-              )}
-
-              <MenuItem
-                onClick={async () => {
-                  await signOut()
-                  router.invalidate()
-                }}
-              >
-                Logout
-                <Spacer />
-                <FontAwesomeIcon icon={faSignOutAlt} />
-              </MenuItem>
-            </MenuList>
-          </Menu>
+          <ProfileMenu
+            available={available}
+            setAvailable={setAvailable}
+            isLargerThanMenuDrawerBreakpointWidth={
+              isLargerThanMenuDrawerBreakpointWidth
+            }
+          />
 
           {/* Hamburger menu on small screens */}
           <Show breakpoint={`(max-width: ${menuDrawerBreakpointWidth - 1}px)`}>
