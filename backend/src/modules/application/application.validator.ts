@@ -1,8 +1,24 @@
+import { ApplicationStatus } from "@prisma/client"
 import { z } from "zod"
 
 const getApplicationValidator = z.object({
   params: z.object({
     applicationId: z.string(),
+  }),
+})
+
+const getApplicationsByUserIdValidator = z.object({
+  params: z.object({
+    userId: z.string(),
+  }),
+  query: z.object({
+    status: z
+      .enum([
+        ApplicationStatus.OPEN,
+        ApplicationStatus.ACCEPTED,
+        ApplicationStatus.REJECTED,
+      ])
+      .optional(),
   }),
 })
 
@@ -42,6 +58,7 @@ const updateApplicationValidator = z.object({
 
 export const applicationValidator = {
   getApplicationValidator,
+  getApplicationsByUserIdValidator,
   getApplicationByProjectId,
   createApplicationValidator,
   updateApplicationValidator,

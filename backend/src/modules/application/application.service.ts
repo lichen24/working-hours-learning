@@ -13,6 +13,17 @@ const getAllApplications = async () => {
   return applications
 }
 
+// Function to get all applications by user's ID
+const getApplicationsByUserId = async (
+  input: Prisma.ApplicationsOnProjectWhereInput
+) => {
+  const applications = await client.applicationsOnProject.findMany({
+    where: input,
+    select: applicationUtils.applicationSelectInput,
+  })
+  return applications
+}
+
 // Function to get application by it's ID
 const getApplicationById = async (
   unique: Prisma.ApplicationsOnProjectWhereUniqueInput
@@ -199,6 +210,7 @@ const deleteApplicationById = async (
 
 export const applicationService = {
   getAllApplications,
+  getApplicationsByUserId,
   getApplicationById,
   getApplicationsByProjectId,
   getProjectPositionsOpenCount,

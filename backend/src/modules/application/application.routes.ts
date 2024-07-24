@@ -15,6 +15,14 @@ applicationRouter.get(
   applicationController.getAllApplications
 )
 
+// Function to get all applications by user's ID
+applicationRouter.get(
+  "/user/:userId",
+  authMiddleware.verifyOrThrow,
+  validator(applicationValidator.getApplicationsByUserIdValidator),
+  applicationController.getApplicationsByUserId
+)
+
 // Get project application by id
 // TODO: Check that person matches the applicant unless the person is PM, admin or teacher
 applicationRouter.get(
