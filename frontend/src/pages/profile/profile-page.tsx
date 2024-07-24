@@ -12,7 +12,6 @@ import {
 } from "@chakra-ui/react"
 import { useEffect } from "react"
 import defaultProfileBg from "../../assets/default-profile-bg.png"
-import profileAvatar from "../../assets/profile-avatar.png"
 import { PageContainer } from "../../components/page-container"
 import { Route } from "../../routes/_auth/profile.$profileId"
 import { Biography } from "./components/biography"
@@ -59,8 +58,12 @@ export const Profile = () => {
           align={"center"}
         >
           <Image
-            src={profileAvatar}
-            alt={name}
+            src={profile.profileImage}
+            bg={"white"}
+            borderRadius={"full"}
+            border={"4px solid"}
+            borderColor={"firma.whiteBg"}
+            alt={name + " profile picture"}
             h={{ sm: "100px", md: "150px" }}
           />
 
