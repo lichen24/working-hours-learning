@@ -31,6 +31,14 @@ projectRouter.get(
   projectController.getProjectsByUserId
 )
 
+// Get project history by user's ID
+projectRouter.get(
+  "/user/:userId/history",
+  authMiddleware.verifyOrThrow,
+  validator(projectValidator.getProjectByUserIdValidator),
+  projectController.getProjectHistoryByUserId
+)
+
 // Create a new project
 projectRouter.post(
   "/",

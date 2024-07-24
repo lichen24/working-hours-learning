@@ -38,6 +38,18 @@ const getProjectsByUserId = async (req: Request, res: Response) => {
   res.status(StatusCodes.OK).json(mappedProjects)
 }
 
+// Function to get project history by user's ID
+const getProjectHistoryByUserId = async (req: Request, res: Response) => {
+  const { userId } = req.params as z.infer<
+    typeof projectValidator.getProjectByUserIdValidator
+  >["params"]
+
+  const projects = await projectService.getProjectHistoryByUserId({ userId })
+  const mappedProjects = projects.map(
+    userProjectsUtils.userProjectHistoryResponseMap
+  )
+  res.status(StatusCodes.OK).json(mappedProjects)
+}
 // Function to create a new project
 const createProject = async (req: Request, res: Response) => {
   const body = req.body as z.infer<
@@ -84,6 +96,7 @@ export const projectController = {
   getAllProjects,
   getProjectById,
   getProjectsByUserId,
+  getProjectHistoryByUserId,
   createProject,
   startNewPhase,
 }
