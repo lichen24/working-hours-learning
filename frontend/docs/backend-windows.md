@@ -1,91 +1,35 @@
-## Running Backend on Windows
+# Setting up backend on Windows
 
-### Prerequisites
+1. Before everything else make sure you have an SQL database installed on your machine. The recommended database to use is `MariaDB`, but in the end it's up to your own preference, as long as the database is SQL.
 
-- Node.js: Ensure you have Node.js 20.9.0 installed.
-- SQL Database: Install an SQL database on your computer. MariaDB is recommended, but MySQL can also be used.
+   Here are some possible SQL databases you can use:
 
-### Steps
+   - [MariaDB](https://mariadb.org/download/)
+   - [MySQL](https://dev.mysql.com/downloads/installer/)
 
-1. Clone the Repository
+   Harder to learn and set up but visually clearer:
 
-   - Open Git Bash and run the following commands to clone the repository and navigate into the backend directory:
+   - [XAMPP](https://www.apachefriends.org/index.html)
 
-   ```bash
-   git clone https://git.dc.turkuamk.fi/cataclysm/pg2.0-backend.git
-   cd pg2.0-backend
-   ```
+   ⚠️ **Note**: While installing `XAMPP` uncheck everything else except `XAMPP` and `phpMyAdmin`. Those extras are not required for this project.
 
-2. Install MariaDB
+2. Now you can start setting up your `Git` branch.
 
-   - Download and install MariaDB from the official website.
-   - Follow the installation instructions and set up a root user with a password.
+   - Name your branch `firstname-dev`.
 
-3. Run the Setup Script
+     - This is not a normally used practice, but because this is a school project it will make it easier for project members to stay up to date on other members' work.
 
-   - Make sure to run the setup script using Git Bash:
-   - Make the setup script executable if needed:
+   - Open **GitBash** and run the commands below to clone the `GitLab` repository to your machine.
 
    ```bash
-   chmod +x setup.sh
+   git clone https://git.dc.turkuamk.fi/cataclysm/pg2.0-backend.git # Clone this repository
+   cd pg2.0-backend # Go into the backend directory
    ```
 
-   - Run the setup script:
+3. Once you have successfully cloned the repository and navigated to the backend directory you will need to run `./setup.sh` shell script.
 
-   ```bash
-   ./setup.sh {YOUR DATABASE URL HERE}
-   ```
+   - Make sure you have **GitBash** open and that you are in the correct directory, which is `pg2.0-backend`.
+   - Run `./setup.sh mysql username:password@localhost:3306/projectgate` command in the **GitBash**.
+     - **Note**: Change `username` and `password` to match the ones used while installing the database.
 
-   - Example of a database URL: `mysql://username:password@localhost:3306/database_name`
-   - Leave the JWT passkey empty when prompted to avoid issues.
-   - The setup script must be run in Git Bash.
-
-4. Start the Backend Server
-
-   - To start the backend server, run one of the following commands in Git Bash:
-   - For development:
-
-   ```bash
-   npm run dev
-   ```
-
-   - For production:
-
-   ```bash
-   npm start
-   ```
-
-## NPM Scripts
-
-Here are some useful npm scripts for development and maintenance:
-
-- `npm run dev`: Run the development version using Nodemon.
-- `npm start`: Run the production build.
-- `npm run build`: Compile TypeScript into JavaScript.
-- `npm run test`: Run unit tests.
-- `npm run prettier`: Run Prettier for code formatting.
-
-### Database Scripts
-
-- `npx prisma migrate`: Apply database schema changes.
-- `npx prisma generate`: Regenerate the Prisma client after making changes to the schema.
-- `npm run seed:up`: Seed the database with pre-generated data.
-- `npm run seed:down`: Remove seeded data from the database.
-
-### Troubleshooting
-
-If you encounter issues with the database connection, ensure your database URL is correct and the database server is running.
-
-For MariaDB, if you don't know your root password or it does not work, you can reset it by running:
-
-```bash
-sudo mysql
-```
-
-Then enter the following commands:
-
-```bash
-ALTER USER 'root'@'localhost' IDENTIFIED BY 'newrootpassword';
-```
-
-Replace `newrootpassword` with the password you wish to use. Type `quit;` to exit.
+⚠️ **IMPORTANT**: When the console asks you about a `JWT` passkey, leave it empty or the database will not function properly.
