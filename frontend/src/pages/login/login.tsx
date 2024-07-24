@@ -12,7 +12,7 @@ export const Login = () => {
       <Button
         onClick={async () => {
           await signIn("some@edu.turkuamk.fi", "password")
-          router.invalidate()
+          await router.invalidate()
         }}
       >
         Login - DEBUG BTN

@@ -157,7 +157,7 @@ export const Navbar = () => {
               <MenuItem
                 onClick={async () => {
                   await signOut()
-                  router.invalidate()
+                  await router.invalidate()
                 }}
               >
                 Logout
