@@ -43,7 +43,6 @@ export const fetchProfile = async (id: string) => {
 export const fetchNotifications = async (): Promise<Notification[]> => {
   const response = await API<Notification[]>("/api/v1/notifications")
     .then(({ data }) => {
-      console.log(data)
       return data
     })
     .catch(() => {
