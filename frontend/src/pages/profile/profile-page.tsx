@@ -4,7 +4,6 @@ import {
   Image,
   Flex,
   Text,
-  Icon,
   Tab,
   TabList,
   Tabs,
@@ -20,11 +19,18 @@ import { Route } from "../../routes/_auth/profile.$profileId"
 
 import profileAvatar from "../../assets/profile-avatar.png"
 import defaultProfileBg from "../../assets/default-profile-bg.png"
-import { BsEnvelope, BsBook, BsMortarboard, BsEyeSlash } from "react-icons/bs"
+import { BsEnvelope, BsBook, BsMortarboard, BsEye } from "react-icons/bs"
 
-const IconText = ({ children }: React.PropsWithChildren) => {
+const IconText = ({
+  children,
+  icon: IconComponent,
+}: {
+  children: React.ReactNode
+  icon: React.ElementType
+}) => {
   return (
     <Flex align={"center"} gap={2} flexShrink={0} mr={"20px"}>
+      <IconComponent />
       {children}
     </Flex>
   )
@@ -83,7 +89,6 @@ export const Profile = () => {
               wrap={"wrap"}
             >
               <IconText icon={BsEnvelope}>
-                <Icon />
                 <Text
                   _hover={{
                     color: "firma.text",
@@ -94,7 +99,6 @@ export const Profile = () => {
                 </Text>
               </IconText>
               <IconText icon={BsBook}>
-                <Icon />
                 <Text>
                   {/* FIXME: add track suffix. examples: O, I, H, - PTIVIS23O, PTIVIS23I, PTIVIS23H */}
                   Class:{" "}
@@ -102,14 +106,12 @@ export const Profile = () => {
                 </Text>
               </IconText>
               <IconText icon={BsMortarboard}>
-                <Icon />
                 <Text>
                   Graduated:{" "}
                   {profile.studentProfile?.hasGraduated ? "Yes" : "No"}
                 </Text>
               </IconText>
-              <IconText icon={BsEyeSlash}>
-                <Icon />
+              <IconText icon={BsEye}>
                 <Text>Available: {profile.isAvailable ? "Yes" : "No"}</Text>
               </IconText>
             </Flex>
