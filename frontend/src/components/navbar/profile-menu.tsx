@@ -43,7 +43,7 @@ export const ProfileMenu = ({
         bg={"transparent"}
         border={"none"}
         px={"4px"}
-        h="48px"
+        h={"48px"}
         _hover={{ bg: "gray.100" }}
       >
         <Flex alignItems="center" gap={2}>
@@ -64,8 +64,8 @@ export const ProfileMenu = ({
               <Text
                 position={"absolute"}
                 top={"33px"}
-                left={0}
-                w={"100%"}
+                w={"calc(100% - 40px - 24px)"}
+                align={"center"}
                 color={available ? "firma.main" : "firma.orange"}
                 fontSize={"14px"}
                 fontWeight={400}
@@ -82,7 +82,7 @@ export const ProfileMenu = ({
           <MenuGroup title={`${user?.firstName} ${user?.lastName}`}></MenuGroup>
         )}
 
-        <Flex align={"center"} mx={"12px"} my={"6px"}>
+        <Flex align={"center"} mx={"12px"} pb={"16px"}>
           <Text mr={"10px"}>Available for a new project:</Text>
           <Switch
             defaultChecked={available}
