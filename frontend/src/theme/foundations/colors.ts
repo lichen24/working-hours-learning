@@ -47,5 +47,6 @@ export const colors = {
     text: "#2B2E48",
     shade: "#8385A4",
     whiteBg: "#f5f5f5",
+    divider: "#E9ECEF",
   },
 }

@@ -14,6 +14,7 @@ const baseStyle = definePartsStyle({
     // this will style the MenuList component
     py: "4",
     borderRadius: "xl",
+    boxShadow: "md",
     border: "none",
     bg: "white",
   },

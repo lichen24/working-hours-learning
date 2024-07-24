@@ -1,6 +1,7 @@
 import { BellIcon } from "@chakra-ui/icons" // TODO - replace with our icon
 import {
   Box,
+  Divider,
   Flex,
   IconButton,
   Menu,
@@ -11,11 +12,7 @@ import {
 import { useEffect, useState } from "react"
 import { fetchNotifications } from "../../services/api-services"
 import { Notification } from "../../types/notification"
-import {
-  dateAndTimeFormat,
-  dateFormat,
-  dayAndMonthFormat,
-} from "../../utils/date-utils"
+import { dateFormat } from "../../utils/date-utils"
 
 export const NotificationMenu = () => {
   const [notifications, setNotifications] = useState<Notification[]>([])
@@ -66,15 +63,39 @@ export const NotificationMenu = () => {
         <BellIcon />
       </MenuButton>
 
-      <MenuList>
+      <MenuList w={"400px"}>
+        <Flex justify={"space-between"}>
+          <Text fontSize={"18px"} fontWeight={600} px={"14px"} pb={"10px"}>
+            Notifications
+          </Text>
+
+          <Text px={"14px"} pb={"10px"} color={"firma.main"} fontWeight={600}>
+            Mark all as read
+          </Text>
+        </Flex>
+
+        <Divider />
+
         {notifications.map((notification) => (
-          <Flex key={notification.id} direction={"column"} wrap={"wrap"}>
-            <Text>{notification.title}</Text>
-            <Text>{notification.content}</Text>
-            <Text>{dateFormat(notification.createdAt)}</Text>
-            <Text>{dateAndTimeFormat(notification.createdAt)}</Text>
-            <Text>{dayAndMonthFormat(notification.createdAt)}</Text>
-          </Flex>
+          <>
+            <Flex
+              key={notification.id}
+              direction={"column"}
+              px={"14px"}
+              py={"5px"}
+              borderLeft={notification.isRead ? "none" : "4px solid #6473FF"}
+              pl={notification.isRead ? "18px" : "14px"}
+              _hover={{ bg: "gray.100", cursor: "pointer" }}
+            >
+              <Text fontWeight={500}>
+                {notification.title} - {notification.content}
+              </Text>
+
+              <Text>{dateFormat(notification.createdAt)}</Text>
+            </Flex>
+
+            <Divider borderColor={"#E9ECEF"} />
+          </>
         ))}
       </MenuList>
     </Menu>
