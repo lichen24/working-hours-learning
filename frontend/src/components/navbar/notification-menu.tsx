@@ -1,7 +1,6 @@
 import { BellIcon } from "@chakra-ui/icons" // TODO - replace with our icon
 import {
   Box,
-  Divider,
   Flex,
   IconButton,
   Menu,
@@ -31,7 +30,7 @@ export const NotificationMenu = () => {
   }, [])
 
   return (
-    <Menu>
+    <Menu isLazy>
       <MenuButton
         as={IconButton}
         aria-label="Notification Menu"
@@ -64,7 +63,11 @@ export const NotificationMenu = () => {
       </MenuButton>
 
       <MenuList w={"400px"}>
-        <Flex justify={"space-between"}>
+        <Flex
+          justify={"space-between"}
+          boxShadow={"0px 2px 0px #E9ECEF"}
+          mb={"2px"}
+        >
           <Text fontSize={"18px"} fontWeight={600} px={"14px"} pb={"10px"}>
             Notifications
           </Text>
@@ -74,8 +77,6 @@ export const NotificationMenu = () => {
           </Text>
         </Flex>
 
-        <Divider />
-
         {notifications.map((notification) => (
           <>
             <Flex
@@ -83,6 +84,7 @@ export const NotificationMenu = () => {
               direction={"column"}
               px={"14px"}
               py={"5px"}
+              borderBottom="2px solid #E9ECEF"
               borderLeft={notification.isRead ? "none" : "4px solid #6473FF"}
               pl={notification.isRead ? "18px" : "14px"}
               _hover={{ bg: "gray.100", cursor: "pointer" }}
@@ -91,10 +93,12 @@ export const NotificationMenu = () => {
                 {notification.title} - {notification.content}
               </Text>
 
-              <Text>{dateFormat(notification.createdAt)}</Text>
+              <Text fontSize={"14px"}>
+                {dateFormat(notification.createdAt)}
+              </Text>
             </Flex>
 
-            <Divider borderColor={"#E9ECEF"} />
+            {/* <Divider borderColor={"#E9ECEF"} /> */}
           </>
         ))}
       </MenuList>
