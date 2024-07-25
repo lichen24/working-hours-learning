@@ -65,7 +65,7 @@ export const Projects = () => {
             )}
           </Flex>
 
-          <Flex direction="column" alignItems="flex-end" mt={10}>
+          <Flex direction="column" alignItems="flex-end" mt={"10px"}>
             <Flex
               alignItems="center"
               justifyContent="flex-end"
