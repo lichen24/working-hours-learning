@@ -55,22 +55,22 @@ export const Projects = () => {
 
             {/* projectsThoseAreShown / projects */}
             {sortingValues.length || nameSearchValue ? (
-              <Text color={"firma.shade"} align="center">
+              <Text color={"firma.shade"}>
                 {projectsShown.length} of {projects.length} projects shown
               </Text>
             ) : (
-              <Text color="firma.shade" align="center">
+              <Text color="firma.shade">
                 You can find all of theFIRMA projects here.
               </Text>
             )}
           </Flex>
 
-          <Flex direction="column" alignItems="flex-end" mt={"10px"}>
+          <Flex direction="column">
             <Flex
               alignItems="center"
               justifyContent="flex-end"
-              width="100%"
-              mb={"2px"}
+              w="100%"
+              h={"84px"}
             >
               <Text mr={"10px"} fontWeight={500} fontSize={"20px"}>
                 Available for a new project:
@@ -79,16 +79,11 @@ export const Projects = () => {
               <Switch size="lg" />
             </Flex>
 
-            <Flex
-              align="center"
-              mt={"5px"}
-              justifyContent="flex-end"
-              width="100%"
-            >
-              <Icon as={BsCalendar} color="red.500" mr={"4px"} />
+            <Flex align="center" justifyContent="flex-end" w="100%">
+              <Icon as={BsCalendar} color="firma.red" mr={"4px"} />
 
               {/* TODO once data is in backend */}
-              <Text color="red.500">Application Deadline: TODO</Text>
+              <Text color="firma.red">Application Deadline: TODO</Text>
             </Flex>
           </Flex>
         </Flex>
