@@ -18,6 +18,7 @@ import { CurrentProjects } from "./components/current-projects"
 import { OpenApplications } from "./components/open-applications"
 
 import { BsBook, BsEnvelope, BsEye, BsMortarboard } from "react-icons/bs"
+import { ProjectHistory } from "./components/project-history"
 
 const IconText = ({
   children,
