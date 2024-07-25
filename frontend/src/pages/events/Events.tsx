@@ -24,8 +24,8 @@ export const Events = () => {
         Social and Events
       </Heading>
       <>
-        <Box display="flex-wrap" mr="auto" ml="175px" mt="20px">
-          <Heading size="lg" mb={4}>
+        <Box display="flex-wrap" mr="auto" ml="175px" mt="-40px">
+          <Heading size="lg" mb={3}>
             Events
           </Heading>
           <Text mb={5}>
@@ -45,10 +45,14 @@ export const Events = () => {
             Lorem ipsum dolor, sit amet consectetur adipisicing elit.
           </Text>
         </Box>
-        <Box mt="20px" display="flex" justifyContent="center" gap="40px">
-          {/* <FacebookCard
-
-/> */}
+        <Box
+          mt="20px"
+          display="flex"
+          justifyContent="center"
+          gap="20px"
+          flexWrap="wrap"
+        >
+          {/* <FacebookCard/> */}
           <InstagramCard />
           <InstagramCard />
           <OthersCard />

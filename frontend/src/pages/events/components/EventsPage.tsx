@@ -45,7 +45,7 @@ export const EventsPage = () => {
             Past Events
           </Tab>
         </TabList>
-        <TabPanels>
+        <TabPanels minWidth="1400px">
           <TabPanel>
             <Flex wrap="wrap" justify="space-between">
               <EventCard />
@@ -73,6 +73,11 @@ export const EventsPage = () => {
             </Flex>
           </TabPanel>
           <TabPanel>
+            {/* <Flex wrap="wrap" justify="space-between">
+              <EventCard />
+              <EventCard />
+              <EventCard />
+            </Flex> */}
             <Text>Hello</Text>
           </TabPanel>
         </TabPanels>
