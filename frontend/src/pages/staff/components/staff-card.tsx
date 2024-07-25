@@ -1,5 +1,6 @@
-import { Box, Image, Text } from "@chakra-ui/react"
+import { Box, Flex, Image, Text } from "@chakra-ui/react"
 import { Link } from "@tanstack/react-router"
+import { BsDiscord, BsLinkedin } from "react-icons/bs"
 import { StaffProfile } from "../../../types/staff"
 
 interface Props {
@@ -26,20 +27,28 @@ export const StaffCard = ({ profile }: Props) => {
         </Text>
       </Link>
 
-      <Text fontSize="14px" color="firma.shade">
-        Email
-      </Text>
+      <Flex align={"center"} gap={2} justify={"center"}>
+        <Text fontSize="14px" color="firma.shade">
+          {profile.email}
+        </Text>
+      </Flex>
 
       {profile.discordUsername && (
-        <Text fontSize="14px" color="firma.shade">
-          Discord
-        </Text>
+        <Flex align={"center"} gap={2} justify={"center"}>
+          <BsDiscord />
+          <Text fontSize="14px" color="firma.shade">
+            {profile.discordUsername}
+          </Text>
+        </Flex>
       )}
 
       {profile.linkedInLink && (
-        <Text fontSize="14px" color="firma.shade">
-          LinkedIn
-        </Text>
+        <Flex align={"center"} gap={2} justify={"center"}>
+          <BsLinkedin />
+          <Text fontSize="14px" color="firma.shade">
+            {profile.linkedInLink}
+          </Text>
+        </Flex>
       )}
     </Box>
   )

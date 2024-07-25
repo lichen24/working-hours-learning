@@ -1,4 +1,3 @@
-import { BellIcon } from "@chakra-ui/icons" // TODO - replace with our icon
 import {
   Box,
   Flex,
@@ -9,6 +8,7 @@ import {
   Text,
 } from "@chakra-ui/react"
 import { useEffect, useState } from "react"
+import { BsBell } from "react-icons/bs"
 import { fetchNotifications } from "../../services/api-services"
 import { Notification } from "../../types/notification"
 import { dateFormat } from "../../utils/date-utils"
@@ -23,6 +23,7 @@ export const NotificationMenu = () => {
     setUnreadNotifications(
       data.filter((notification) => !notification.isRead).length
     )
+    console.log(unreadNotifications)
   }
 
   useEffect(() => {
@@ -31,36 +32,36 @@ export const NotificationMenu = () => {
 
   return (
     <Menu isLazy>
-      <MenuButton
-        as={IconButton}
-        aria-label="Notification Menu"
-        bg={"transparent"}
-        border={"none"}
-        color={"black"}
-        size={"lg"}
-        _hover={{ bg: "gray.100" }}
-      >
-        {/* Unread notifications number icon */}
+      <Box position={"relative"}>
+        <MenuButton
+          as={IconButton}
+          aria-label="Notification Menu"
+          bg={"transparent"}
+          border={"none"}
+          color={"black"}
+          size={"lg"}
+          _hover={{ bg: "gray.100" }}
+          fontSize={"20px"}
+          icon={<BsBell />}
+        />
         {unreadNotifications > 0 && (
           <Box
             position={"absolute"}
             h={"25px"}
             w={"25px"}
-            top={"-4px"}
-            right={"-4px"}
+            top={"-3px"}
+            right={"-2px"}
             borderRadius={"full"}
-            justifyContent={"center"}
-            alignContent={"center"}
             fontSize={"15px"}
             bg={"firma.main"}
             color={"white"}
+            textAlign={"center"}
+            alignContent={"center"}
           >
             {unreadNotifications}
           </Box>
         )}
-
-        <BellIcon />
-      </MenuButton>
+      </Box>
 
       <MenuList w={"400px"}>
         <Flex
