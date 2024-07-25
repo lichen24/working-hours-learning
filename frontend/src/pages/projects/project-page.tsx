@@ -1,13 +1,12 @@
-import { useEffect } from "react"
 import { Button, Divider, Flex, Spacer, Text } from "@chakra-ui/react"
 import { Link } from "@tanstack/react-router"
+import { useEffect } from "react"
+import { BsCalendar, BsChevronRight } from "react-icons/bs"
 import { PageContainer } from "../../components/page-container"
 import { Tag } from "../../components/tag"
-import { CreateTable } from "./components/create-table"
-import { firstLetterToCapital } from "../../utils/first-letter-to-capital"
-import { BsCalendar, BsChevronRight } from "react-icons/bs"
 import { Route } from "../../routes/_auth/projects/$projectId"
 import { Project } from "../../types/project"
+import { CreateTable } from "./components/create-table"
 
 export const ProjectPage = () => {
   const project = Route.useLoaderData()
@@ -18,7 +17,7 @@ export const ProjectPage = () => {
 
   // Function to handle the application logic
   const handleApplyPosition = (project: Project) => {
-    alert(`Applied to position in project: ${project.projectName}`)
+    alert(`Applied to position in project: ${project.name}`)
     // TODO: application logic, e.g., API call
   }
 

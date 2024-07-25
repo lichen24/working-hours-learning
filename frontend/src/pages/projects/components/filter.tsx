@@ -1,17 +1,17 @@
+import { ChevronDownIcon } from "@chakra-ui/icons"
 import {
-  Flex,
-  Text,
   Button,
+  Flex,
   Menu,
   MenuButton,
-  MenuList,
   MenuItemOption,
+  MenuList,
   MenuOptionGroup,
+  Text,
 } from "@chakra-ui/react"
-import { ChevronDownIcon } from "@chakra-ui/icons"
 import { IconBox } from "../../../components/icon-box"
 
-interface FilterProps {
+interface Props {
   icon: React.ReactNode
   label: string
   content: {
@@ -29,7 +29,7 @@ export const Filter = ({
   closeOnSelect,
   sortingValues,
   setSortingValues,
-}: FilterProps) => {
+}: Props) => {
   // TODO: Fix bug that closes the menu when clicking on values
   // This will check if the value is already a sorting value
   // remove it, if it is

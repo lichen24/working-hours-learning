@@ -1,26 +1,18 @@
+import { Center, Divider, Flex, Heading, Hide, Spacer } from "@chakra-ui/react"
+import { BsCode, BsGear, BsList, BsPeople } from "react-icons/bs"
 import {
-  Divider,
-  Flex,
-  Icon,
-  Center,
-  Heading,
-  Spacer,
-  Hide,
-} from "@chakra-ui/react"
-import { SearchBar } from "./search-bar"
-import { Filter } from "./filter"
-import { SortingValueElement } from "./sorting-value-element"
-import {
-  projectStatuses,
-  positions,
-  projectTypes,
   languages,
+  positions,
+  projectStatuses,
+  projectTypes,
   roles,
   technologies,
 } from "../../../config/constants"
-import { BsGear, BsList, BsPeople, BsCode } from "react-icons/bs"
+import { Filter } from "./filter"
+import { SearchBar } from "./search-bar"
+import { SortingValueElement } from "./sorting-value-element"
 
-interface SearchAndFilterElementProps {
+interface Props {
   sortingValues: string[]
   setSortingValues: (values: string[]) => void
   setNameSearchValue: (value: string) => void
@@ -33,7 +25,7 @@ export const SearchAndFilterElement = ({
   sortingValues,
   setSortingValues,
   setNameSearchValue,
-}: SearchAndFilterElementProps) => {
+}: Props) => {
   const VerticalDivider = () => {
     return (
       <Center>

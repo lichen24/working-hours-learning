@@ -1,14 +1,13 @@
-import { Box, Text, Flex, Spacer, Divider, Center } from "@chakra-ui/react"
+import { Box, Center, Divider, Flex, Spacer, Text } from "@chakra-ui/react"
 import { Tag } from "../../../components/tag"
 import { Project, ProjectMember } from "../../../types/project"
 
-export const ProjectContainer = ({
-  project,
-  memberName,
-}: {
+interface Props {
   project: Project
-  memberName: string
-}) => {
+  memberName?: string
+}
+
+export const ProjectContainer = ({ project, memberName }: Props) => {
   const ProjectManager = () => {
     // This will check if there are any projectMembers in the project
     // If there is a project manager
