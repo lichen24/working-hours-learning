@@ -61,7 +61,7 @@ export const CreateTable = ({
           <Button
             onClick={() => setShowCurrent(true)}
             bg={showCurrent ? "firma.blue" : "gray.100"}
-            color={showCurrent ? "white" : "black"}
+            color={showCurrent ? "firma.white" : "firma.black"}
             border={"1px solid firma.main"}
             ml={"15px"}
             _hover={{ bg: showCurrent ? "firma.blue" : "gray.200" }}
@@ -71,7 +71,7 @@ export const CreateTable = ({
           <Button
             onClick={() => setShowCurrent(false)}
             bg={!showCurrent ? "firma.blue" : "gray.100"}
-            color={!showCurrent ? "white" : "black"}
+            color={!showCurrent ? "firma.white" : "firma.black"}
             border={"1px solid firma.main"}
             ml={"5px"}
             _hover={{ bg: !showCurrent ? "firma.blue" : "gray.200" }}
@@ -100,7 +100,7 @@ export const CreateTable = ({
                 )
                 .map(({ userId, firstName, lastName, roles, status }) => {
                   return (
-                    <Tr key={userId} bg={"white"} border={border}>
+                    <Tr key={userId} bg={"firma.white"} border={border}>
                       <Td _hover={{ color: "firma.main" }} h={"65px"}>
                         <Link
                           to={"/profile/$profileId"}
@@ -181,7 +181,7 @@ export const CreateTable = ({
             <Tbody>
               {(data as OpenPosition[]).map(({ count, role, skills }) => {
                 return (
-                  <Tr key={role} bg={"white"}>
+                  <Tr key={role} bg={"firma.white"}>
                     <Td>{role}</Td>
                     <Td border={border}>
                       <Flex wrap={"wrap"} left={"-10px"} position={"relative"}>
