@@ -64,6 +64,18 @@ export const fetchCurrentProjects = async () => {
   return response
 }
 
+export const fetchStaff = async () => {
+  const response = await API<Profile[]>("/api/v1/personnel")
+    .then(({ data }) => {
+      return data
+    })
+    .catch(() => {
+      throw new Error("Failed to fetch staff.")
+    })
+
+  return response
+}
+
 export const login = async (email: string, password: string) => {
   await API.post("/api/v1/auth/login", {
     email,
@@ -94,11 +106,4 @@ export const heartbeat = async () => {
     })
 
   return response
-}
-
-import {staffsData} from "./dummyData/staffs"
-export const fetchStaff = async () => {
-  console.log("Fetching staffs")
-
-  return staffsData
 }
