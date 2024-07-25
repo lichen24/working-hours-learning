@@ -1,9 +1,13 @@
-import { Text, Flex, Image, Link } from "@chakra-ui/react"
+import { Flex, Image, Link, Text } from "@chakra-ui/react"
 import { useEffect, useState } from "react"
-import { StaffProfile } from "../../../types/staff"
 import defaultAvatar from "../../../assets/staffAvatar1.png"
+import { StaffProfile } from "../../../types/staff"
 
-export const StaffCard = ({ staff }: { staff: StaffProfile }) => {
+interface Props {
+  staff: StaffProfile
+}
+
+export const StaffCard = ({ staff }: Props) => {
   const [imageUrl, setImageUrl] = useState<string>(defaultAvatar)
 
   useEffect(() => {
@@ -27,8 +31,7 @@ export const StaffCard = ({ staff }: { staff: StaffProfile }) => {
     <Flex
       w="180px"
       h="300px"
-      ml="16px"
-      mr="16px"
+      mx="16px"
       mb="15px"
       borderRadius="0px"
       direction="column"

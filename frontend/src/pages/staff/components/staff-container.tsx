@@ -1,26 +1,28 @@
 import {
   Flex,
-  Tabs,
-  TabList,
-  TabPanels,
   Tab,
-  TabPanel,
   TabIndicator,
+  TabList,
+  TabPanel,
+  TabPanels,
+  Tabs,
 } from "@chakra-ui/react"
 import { StaffProfileWithRole } from "../../../types/staff"
 import { StaffCard } from "./staff-card"
+
+interface Props {
+  staff: StaffProfileWithRole
+  activeIndexTab: number
+  setActiveIndexTab: (index: number) => void
+  hasSearched: boolean
+}
 
 export const StaffContainer = ({
   staff,
   activeIndexTab,
   setActiveIndexTab,
   hasSearched,
-}: {
-  staff: StaffProfileWithRole
-  activeIndexTab: number
-  setActiveIndexTab: (index: number) => void
-  hasSearched: boolean
-}) => {
+}: Props) => {
   const categories = [
     { label: "theFIRMA Teachers", role: "teachers" },
     { label: "Project Managers", role: "projectManager" },
