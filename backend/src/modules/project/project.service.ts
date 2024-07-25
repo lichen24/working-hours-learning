@@ -6,6 +6,8 @@ import { RequestError } from "../../utils/errors"
 import { projectUtils } from "./responseUtils/project.utils"
 import { userProjectsUtils } from "./responseUtils/userProjects.utils"
 
+export type LangCode = typeof languageMap
+
 //Function to get all projects
 const getAllProjects = async (query?: Prisma.ProjectWhereInput) => {
   return await client.project.findMany({
@@ -50,7 +52,25 @@ const getProjectByUserId = async (
   return projects
 }
 
-export type LangCode = typeof languageMap
+// Function to get project history by user's ID
+const getProjectHistoryByUserId = async (
+  input: Prisma.ProjectMemberPositionWhereInput
+) => {
+  const projects = await client.project.findMany({
+    where: {
+      projectPhases: {
+        some: {
+          projectMembers: {
+            some: { userId: input.userId, leftAt: { not: null } },
+          },
+        },
+      },
+    },
+    select: userProjectsUtils.userProjectSelectInput,
+  })
+
+  return projects
+}
 
 //Function to create a new project
 const createProject = async (data: Prisma.ProjectCreateInput) => {
@@ -96,10 +116,11 @@ const deleteProject = async (unique: Prisma.ProjectWhereUniqueInput) => {
 }
 
 export const projectService = {
-  createProject,
-  startNewPhase,
-  deleteProject,
   getAllProjects,
   getProjectById,
   getProjectByUserId,
+  getProjectHistoryByUserId,
+  createProject,
+  startNewPhase,
+  deleteProject,
 }

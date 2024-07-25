@@ -83,9 +83,51 @@ const userProjectResponseMap = (project: PrismaProjectPayload) => {
   }
 }
 
+const userProjectHistoryResponseMap = (project: PrismaProjectPayload) => {
+  const projectPhases = project.projectPhases.find((phase) =>
+    phase.projectMembers.some(
+      (member) => member.user.id === member.user.id && member.leftAt
+    )
+  )
+  if (!projectPhases) {
+    return
+  }
+  return {
+    // Basic information
+    id: project.id,
+    name: project.name,
+    description: project.description,
+    type: project.type,
+    status: project.status,
+    isUnderNDA: project.isUnderNDA,
+
+    languages: project.languages.map((language) => language.language),
+
+    // Members
+    projectMembers: projectPhases.projectMembers.map((member) => ({
+      userId: member.user.id,
+      firstName: member.user.firstName,
+      lastName: member.user.lastName,
+      email: member.user.email,
+      roles: member.roles.map(({ role }) => role.name),
+
+      status: member.leftAt
+        ? ProjectMemberStatus.INACTIVE
+        : ProjectMemberStatus.ACTIVE,
+      joinedAt: member.joinedAt,
+      leftAt: member.leftAt,
+    })),
+
+    // Dates
+    startDate: project.startDate,
+    endDate: project.endDate,
+  }
+}
+
 export const userProjectsUtils = {
   userProjectSelectInput,
   userProjectResponseMap,
+  userProjectHistoryResponseMap,
 }
 
 export enum ProjectMemberStatus {

@@ -11,6 +11,24 @@ const getAllApplications = async (req: Request, res: Response) => {
   res.status(StatusCodes.OK).json(applications)
 }
 
+// Function to get all applications by user's ID
+const getApplicationsByUserId = async (req: Request, res: Response) => {
+  const { userId } = req.params as z.infer<
+    typeof applicationValidator.getApplicationsByUserIdValidator
+  >["params"]
+
+  const { status } = req.query as z.infer<
+    typeof applicationValidator.getApplicationsByUserIdValidator
+  >["query"]
+
+  const applications = await applicationService.getApplicationsByUserId({
+    applicantId: userId,
+    status,
+  })
+
+  res.status(StatusCodes.OK).json(applications)
+}
+
 // Function to get application by its ID
 // Takes application's ID from URL parameters
 const getApplication = async (req: Request, res: Response) => {
@@ -100,6 +118,7 @@ const deleteApplication = async (req: Request, res: Response) => {
 
 export const applicationController = {
   getAllApplications,
+  getApplicationsByUserId,
   getApplication,
   getApplicationsByProjectId,
   createApplication,
