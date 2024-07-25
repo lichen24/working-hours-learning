@@ -1,8 +1,8 @@
-import { createContext, useState, useEffect } from "react"
+import { createContext, useEffect, useState } from "react"
 
+import { Loading } from "../components/loading"
 import { heartbeat, login, logout } from "../services/api-services"
 import { User } from "../types/auth"
-import { Loading } from "../components/loading"
 
 export interface AuthContext {
   user: User | null
@@ -13,7 +13,11 @@ export interface AuthContext {
 
 export const AuthContext = createContext<AuthContext | null>(null)
 
-export const AuthProvider = ({ children }: React.PropsWithChildren) => {
+interface Props {
+  children: React.ReactNode
+}
+
+export const AuthProvider = ({ children }: Props) => {
   const [user, setUser] = useState<User | null>(null)
   const [isLoading, setIsLoading] = useState<boolean>(true)
 
@@ -46,6 +50,7 @@ export const AuthProvider = ({ children }: React.PropsWithChildren) => {
     }
 
     console.error("Failed to sign in")
+
     return false
   }
 
@@ -62,6 +67,7 @@ export const AuthProvider = ({ children }: React.PropsWithChildren) => {
     }
 
     console.error("Failed to sign out")
+
     return false
   }
 

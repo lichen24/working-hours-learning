@@ -1,6 +1,5 @@
-import { Flex, Button } from "@chakra-ui/react"
+import { Button, Flex } from "@chakra-ui/react"
 import { useRouter } from "@tanstack/react-router"
-
 import { useAuth } from "../../hooks/use-auth"
 
 export const Login = () => {

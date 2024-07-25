@@ -30,9 +30,12 @@ export const ProjectPage = () => {
         >
           Projects
         </Link>
+
         <BsChevronRight size={16} />
+
         <Text pl={"10px"}>{project.name}</Text>
       </Flex>
+
       <Flex
         border={"1px solid #E9ECEF"}
         w={"80%"}
@@ -51,6 +54,7 @@ export const ProjectPage = () => {
           <Text fontSize={"36px"} fontWeight={700} p={"10px"}>
             {project.name}
           </Text>
+
           <Flex align={"center"}>
             <Tag text={project.status} category={"status"} />
             {project.status.toLowerCase() === "ongoing" && (
@@ -65,12 +69,14 @@ export const ProjectPage = () => {
             )}
           </Flex>
         </Flex>
+
         {/* product owner, project manager, dates */}
         <Flex align={"center"} w={"100%"} wrap={"wrap"} p={"20px"} pt={0}>
           <Flex shrink={0}>
             <Text color={"firma.shade"} pr={2}>
               Product Owner:
             </Text>
+
             {/* FIXME: add product owner once it's made */}
             {/* <Text pr={4}>
               {typeof project.productOwner === "object"
@@ -78,10 +84,12 @@ export const ProjectPage = () => {
                 : "-"}
             </Text> */}
           </Flex>
+
           <Flex shrink={0}>
             <Text color={"firma.shade"} pr={2}>
               Project manager:
             </Text>
+
             {project.projectMembers.length ? (
               project.projectMembers.map(
                 ({ userId, roles, status, firstName, lastName }) => {
@@ -103,30 +111,38 @@ export const ProjectPage = () => {
               <Text>-</Text>
             )}
           </Flex>
+
           <Spacer />
+
           <Flex align={"center"} wrap={"wrap"} py={1}>
             {project.startDate && (
               <>
                 <BsCalendar color={"firma.shade"} size={16} />
+
                 <Text color={"firma.shade"} px={2}>
                   Start:
                 </Text>
+
                 <Text
                   pr={4}
                 >{`${new Date(project.startDate).toDateString()}`}</Text>
               </>
             )}
+
             {project.endDate && (
               <>
                 <BsCalendar color={"firma.shade"} size={16} />
+
                 <Text color={"firma.shade"} px={2}>
                   End:
                 </Text>
+
                 <Text
                   pr={4}
                 >{`${new Date(project.endDate).toDateString()}`}</Text>
               </>
             )}
+
             {/* FIXME: add deadline once it's been decided on */}
             {/* {project.endDate && (
               <>
@@ -140,26 +156,33 @@ export const ProjectPage = () => {
             )} */}
           </Flex>
         </Flex>
+
         <Divider />
+
         {/* From description to project status */}
         <Flex direction={"column"} w={"full"} p={"20px"}>
           <Text color={"firma.shade"} py={"5px"}>
             DESCRIPTION
           </Text>
+
           <Text fontWeight={500}>
             {project.description ?? "Coming soon..."}
           </Text>
+
           <Text color={"firma.shade"} pt={"10px"} py={"5px"} mt={"20px"}>
             LANGUAGE
           </Text>
+
           <Text fontWeight={500}>
             {project.languages.length
               ? project.languages.map(({ name }) => name).join(", ")
               : "Not yet specified"}
           </Text>
+
           <Text color={"firma.shade"} pt={"10px"} py={"5px"} mt={"20px"}>
             TECHNOLOGIES
           </Text>
+
           <Flex wrap={"wrap"} left={"-10px"} position={"relative"}>
             {project.skillsInProject.length ? (
               project.skillsInProject.map((technology) => {
@@ -169,19 +192,24 @@ export const ProjectPage = () => {
               <Text ml={"10px"}>Not yet selected</Text>
             )}
           </Flex>
+
           <Text color={"firma.shade"} pt={"10px"} py={"5px"} mt={"20px"}>
             PROJECT TYPE
           </Text>
+
           <Flex wrap={"wrap"} left={"-10px"} position={"relative"}>
             <Tag text={project.type ?? ""} />
           </Flex>
+
           <Divider pt={"30px"} />
+
           {/* Tables */}
           <CreateTable
             data={project.projectMembers}
             topicTitle={"PROJECT MEMBERS"}
             text={""}
           />
+
           <CreateTable
             data={project.openPositionsOnProject}
             topicTitle={"OPEN POSITIONS"}

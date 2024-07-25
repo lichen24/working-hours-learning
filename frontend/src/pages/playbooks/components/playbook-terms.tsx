@@ -1,16 +1,19 @@
-import { useState, useEffect } from "react"
-import { Box, Center, Button, Container, useToast } from "@chakra-ui/react"
-
-import { ResponsiveTable } from "./responsive-table"
+import { Box, Button, Center, Container, useToast } from "@chakra-ui/react"
+import { useEffect, useState } from "react"
 import {
+  finalSection,
   firmaPractices,
   hourTracking,
   learningGoals,
   workPlacement,
-  finalSection,
 } from "./playbook-data"
+import { ResponsiveTable } from "./responsive-table"
 
-export const PlaybookTerms = ({ status }: { status: string }) => {
+interface Props {
+  status: string
+}
+
+export const PlaybookTerms = ({ status }: Props) => {
   const [checkedRows, setCheckedRows] = useState<{ [key: string]: boolean }>({})
   const [submitted, setSubmitted] = useState(false)
   const toast = useToast()
@@ -58,7 +61,7 @@ export const PlaybookTerms = ({ status }: { status: string }) => {
       setCheckedRows(newCheckedRows)
     }
   }
-  // DEBUG CHECK ENDS HERE
+  // ---  DEBUG CHECK ALL ENDS HERE ---
 
   const handleCheckboxChange = (number: string, checked: boolean) => {
     setCheckedRows((prev) => ({
@@ -108,6 +111,7 @@ export const PlaybookTerms = ({ status }: { status: string }) => {
           handleCheckboxChange={handleCheckboxChange}
           submitted={submitted}
         />
+
         <ResponsiveTable
           heading={hourTracking.heading}
           rows={hourTracking.rows}
@@ -115,6 +119,7 @@ export const PlaybookTerms = ({ status }: { status: string }) => {
           handleCheckboxChange={handleCheckboxChange}
           submitted={submitted}
         />
+
         <ResponsiveTable
           heading={learningGoals.heading}
           rows={learningGoals.rows}
@@ -122,6 +127,7 @@ export const PlaybookTerms = ({ status }: { status: string }) => {
           handleCheckboxChange={handleCheckboxChange}
           submitted={submitted}
         />
+
         {status.toLowerCase() === "intern" && (
           <ResponsiveTable
             heading={workPlacement.heading}
@@ -131,6 +137,7 @@ export const PlaybookTerms = ({ status }: { status: string }) => {
             submitted={submitted}
           />
         )}
+
         <ResponsiveTable
           heading={finalSection(status).heading}
           rows={finalSection(status).rows}
@@ -138,6 +145,7 @@ export const PlaybookTerms = ({ status }: { status: string }) => {
           handleCheckboxChange={handleCheckboxChange}
           submitted={submitted}
         />
+
         <Center mt={4}>
           <Button colorScheme="firma.main" onClick={handleSubmit} m="50px">
             Submit

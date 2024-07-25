@@ -1,8 +1,8 @@
 import {
-  projectStatuses,
-  positions,
-  projectTypes,
   languages,
+  positions,
+  projectStatuses,
+  projectTypes,
   roles,
   technologies,
 } from "../../../config/constants"
@@ -13,7 +13,7 @@ export const searchAlgorithm3000 = (
   projects: Project[],
   sortingValues: string[],
   setMemberName: (value: string) => void
-) => {
+): Project[] => {
   let projectsToShow = projects
 
   // Remove all of the highlighted names
@@ -29,6 +29,7 @@ export const searchAlgorithm3000 = (
       projectsToShow = projects.filter(({ projectMembers }) =>
         projectMembers.some(({ firstName, lastName }) => {
           const name = `${firstName} ${lastName}`
+
           return name.toLowerCase().startsWith(nameSearchValue.toLowerCase())
         })
       )
@@ -101,6 +102,7 @@ export const searchAlgorithm3000 = (
           isProjectToShow = true
         }
       })
+
       return isProjectToShow
     })
   }

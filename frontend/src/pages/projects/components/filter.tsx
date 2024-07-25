@@ -57,6 +57,7 @@ export const Filter = ({
       >
         {label}
       </Text>
+
       <Menu closeOnSelect={closeOnSelect} isLazy lazyBehavior="keepMounted">
         <MenuButton
           as={Button}
@@ -73,6 +74,7 @@ export const Filter = ({
         >
           Select
         </MenuButton>
+
         <MenuList>
           {Object.keys(content).map((subtitle) => {
             return (

@@ -1,6 +1,10 @@
 import { Box, Flex, Text } from "@chakra-ui/react"
 
-export const ColorPalette = ({ color }: { color: string }) => {
+interface Props {
+  color: string
+}
+
+export const ColorPalette = ({ color }: Props) => {
   return (
     <Flex direction={"column"} p={5}>
       <Text>{color}</Text>

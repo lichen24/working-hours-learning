@@ -1,9 +1,9 @@
+import { Container, Divider, Heading, Text } from "@chakra-ui/react"
 import { useState } from "react"
-import { Container, Heading, Text, Divider } from "@chakra-ui/react"
 
+import { firstLetterToCapital } from "../../utils/first-letter-to-capital"
 import { PlaybookTerms } from "./components/playbook-terms"
 import { StatusSelection } from "./components/status-selection"
-import { firstLetterToCapital } from "../../utils/first-letter-to-capital"
 
 export const Playbooks = () => {
   const [status, setStatus] = useState<string | null>(null)
@@ -17,6 +17,7 @@ export const Playbooks = () => {
       <Heading as="h1" mb={6}>
         Playbook – Spring 2024
       </Heading>
+
       {!status ? (
         <StatusSelection onSelectStatus={handleStatusSelect} />
       ) : (
@@ -29,14 +30,18 @@ export const Playbooks = () => {
           >
             Status: {firstLetterToCapital(status)}
           </Heading>
+
           <Text fontSize={["md", "lg"]} color="firma.shade" mb={4}>
             INSTRUCTIONS
           </Text>
+
           <Text mb={4}>
             Tick all boxes after reading through all sections of the playbook
             and click on submit.
           </Text>
+
           <Divider borderColor="firma.shade" mb={6} />
+
           <PlaybookTerms status={status} />
         </Container>
       )}

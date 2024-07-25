@@ -1,5 +1,4 @@
 import { createFileRoute } from "@tanstack/react-router"
-
 import { ProjectPage } from "../../../pages/projects/project-page"
 import { fetchProjectById } from "../../../services/api-services"
 

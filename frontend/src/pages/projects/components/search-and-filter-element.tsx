@@ -107,6 +107,7 @@ export const SearchAndFilterElement = ({
       <Heading color="white" mt="20px" mb="20px">
         Projects
       </Heading>
+
       <Flex
         bg="white"
         borderRadius="40px"
@@ -122,7 +123,9 @@ export const SearchAndFilterElement = ({
           setNameSearchValue={setNameSearchValue}
         />
         <Divider pt="10px" />
+
         <Spacer pt="10px" />
+
         <Flex
           direction="row"
           w={"100%"}
@@ -132,19 +135,26 @@ export const SearchAndFilterElement = ({
         >
           <Flex direction="row" flexGrow={1} justifyContent={"space-between"}>
             <ProjectStatus />
+
             <VerticalDivider />
+
             <ProjectType />
+
             <Hide breakpoint="(max-width: 950px)">
               <VerticalDivider />
             </Hide>
           </Flex>
+
           <Flex direction="row" flexGrow={1} justifyContent={"space-between"}>
             <Roles />
+
             <VerticalDivider />
+
             <Technology />
           </Flex>
         </Flex>
       </Flex>
+
       <SortingValueElement
         sortingValues={sortingValues}
         setSortingValues={setSortingValues}

@@ -10,23 +10,21 @@ import {
   Text,
 } from "@chakra-ui/react"
 import { useEffect } from "react"
+import { BsBook, BsEnvelope, BsEye, BsMortarboard } from "react-icons/bs"
 import defaultProfileBg from "../../assets/default-profile-bg.png"
 import { PageContainer } from "../../components/page-container"
 import { Route } from "../../routes/_auth/profile.$profileId"
 import { Biography } from "./components/biography"
 import { CurrentProjects } from "./components/current-projects"
 import { OpenApplications } from "./components/open-applications"
-
-import { BsBook, BsEnvelope, BsEye, BsMortarboard } from "react-icons/bs"
 import { ProjectHistory } from "./components/project-history"
 
-const IconText = ({
-  children,
-  icon: IconComponent,
-}: {
+interface IconTextProps {
   children: React.ReactNode
   icon: React.ElementType
-}) => {
+}
+
+const IconText = ({ children, icon: IconComponent }: IconTextProps) => {
   return (
     <Flex align={"center"} gap={2} flexShrink={0} mr={"20px"}>
       <IconComponent />
@@ -105,6 +103,7 @@ export const Profile = () => {
                   <a href={`mailto:${profile.email}`}>{profile.email}</a>
                 </Text>
               </IconText>
+
               <IconText icon={BsBook}>
                 <Text>
                   {/* FIXME: add track suffix. examples: O, I, H, - PTIVIS23O, PTIVIS23I, PTIVIS23H */}
@@ -112,12 +111,14 @@ export const Profile = () => {
                   {`${profile.studentProfile?.studyTrack}${String(profile.studentProfile?.enrollmentYear).slice(2)}`}
                 </Text>
               </IconText>
+
               <IconText icon={BsMortarboard}>
                 <Text>
                   Graduated:{" "}
                   {profile.studentProfile?.hasGraduated ? "Yes" : "No"}
                 </Text>
               </IconText>
+
               <IconText icon={BsEye}>
                 <Text>Available: {profile.isAvailable ? "Yes" : "No"}</Text>
               </IconText>
@@ -142,6 +143,7 @@ export const Profile = () => {
               >
                 Biography
               </Tab>
+
               <Tab
                 _selected={{
                   color: "firma.main",

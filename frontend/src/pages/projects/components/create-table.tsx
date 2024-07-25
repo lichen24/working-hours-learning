@@ -27,6 +27,7 @@ const NoData = ({ topicTitle, text }: NoDataProps) => {
       <Text color={"firma.shade"} py={"10px"}>
         {topicTitle}
       </Text>
+
       <Text fontWeight={500}>{text}</Text>
     </Flex>
   )
@@ -93,6 +94,7 @@ export const CreateTable = ({
                 <Th w={"200px"}>Name</Th>
                 <Th border={border}>Role</Th>
                 <Th w={"152px"}>Status</Th>
+
                 <Th border={border} w={"152px"}>
                   Peer Assessment
                 </Th>
@@ -181,6 +183,7 @@ export const CreateTable = ({
               <Tr bg={"#F8F9FA"} color={"#8385A4"} border={border} h={"40px"}>
                 <Th w={"200px"}>Role</Th>
                 <Th border={border}>Skills</Th>
+
                 <Th border={border} w={"152px"}>
                   Open Positions
                 </Th>

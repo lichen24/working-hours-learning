@@ -1,14 +1,14 @@
 import {
+  Box,
+  Checkbox,
+  Heading,
   Table,
   TableContainer,
-  Thead,
   Tbody,
-  Tr,
-  Th,
   Td,
-  Checkbox,
-  Box,
-  Heading,
+  Th,
+  Thead,
+  Tr,
 } from "@chakra-ui/react"
 
 interface TableRow {
@@ -17,7 +17,7 @@ interface TableRow {
   agree: boolean
 }
 
-interface ResponsiveTableProps {
+interface Props {
   heading: string
   rows: TableRow[]
   checkedRows: { [key: string]: boolean }
@@ -31,12 +31,13 @@ export const ResponsiveTable = ({
   checkedRows,
   handleCheckboxChange,
   submitted,
-}: ResponsiveTableProps) => {
+}: Props) => {
   return (
     <Box mb={6}>
       <Heading size="md" color="firma.shade" p="20px">
         {heading}
       </Heading>
+
       <TableContainer
         borderRadius="md"
         border="1px"
@@ -55,6 +56,7 @@ export const ResponsiveTable = ({
               >
                 Number
               </Th>
+
               <Th
                 border="1px"
                 borderColor="gray.300"
@@ -63,6 +65,7 @@ export const ResponsiveTable = ({
               >
                 Description
               </Th>
+
               <Th
                 border="1px"
                 borderColor="gray.300"
@@ -73,6 +76,7 @@ export const ResponsiveTable = ({
               </Th>
             </Tr>
           </Thead>
+
           <Tbody>
             {rows.map(({ number, description }, index) => {
               return (
@@ -93,6 +97,7 @@ export const ResponsiveTable = ({
                   >
                     {number}
                   </Td>
+
                   <Td
                     border="1px"
                     borderColor="gray.300"

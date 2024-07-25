@@ -1,18 +1,18 @@
-import { Flex, Button } from "@chakra-ui/react"
-import { SmallCloseIcon, DeleteIcon } from "@chakra-ui/icons"
+import { DeleteIcon, SmallCloseIcon } from "@chakra-ui/icons"
+import { Button, Flex } from "@chakra-ui/react"
 
-export interface SortingValueProps {
+export interface Props {
   sortingValues: string[]
   setSortingValues: (values: string[]) => void
 }
 
 export const SortingValueElement = ({
+  sortingValues,
+  setSortingValues,
+}: Props) => {
   // This is will create an empty Flex for potential sorting values
   // That way all other content does not move when sorting values are added.
 
-  sortingValues,
-  setSortingValues,
-}: SortingValueProps) => {
   const removeValue = (value: string) => {
     setSortingValues(sortingValues.filter((item) => item !== value))
   }
@@ -30,6 +30,7 @@ export const SortingValueElement = ({
           Remove All
         </Button>
       )}
+
       {sortingValues.map((value) => {
         return (
           <Button

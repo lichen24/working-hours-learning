@@ -1,16 +1,18 @@
 import { Image } from "@chakra-ui/react"
 
-export const HeroImage = ({ img }: { img: string }) => {
+interface Props {
+  img: string
+}
+
+export const HeroImage = ({ img }: Props) => {
   return (
     <Image
       src={img}
-      alt="Projects page hero image"
+      alt="Hero image"
       zIndex={-1}
-      style={{
-        width: "100%",
-        minHeight: "200px",
-        objectFit: "cover",
-      }}
+      width="full"
+      minHeight="200px"
+      objectFit="cover"
     />
   )
 }

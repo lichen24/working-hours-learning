@@ -1,6 +1,5 @@
 import { EmailIcon, InfoIcon, PhoneIcon } from "@chakra-ui/icons"
 import { Box, Flex, Icon, Link, Text } from "@chakra-ui/react"
-
 import footerthefirma from "../assets/footer-thefirma.png"
 import footerturkuamk from "../assets/footer-turkuamk.png"
 

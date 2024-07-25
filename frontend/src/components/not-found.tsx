@@ -1,9 +1,8 @@
 import { Flex, Heading } from "@chakra-ui/react"
 import { useRouter } from "@tanstack/react-router"
-
-import { PageContainer } from "./page-container"
-import { useAuth } from "../hooks/use-auth"
 import { useEffect } from "react"
+import { useAuth } from "../hooks/use-auth"
+import { PageContainer } from "./page-container"
 
 export const NotFound = () => {
   const router = useRouter()
@@ -21,13 +20,11 @@ export const NotFound = () => {
   return (
     <PageContainer>
       <Flex
-        h={"100vh"}
-        justify={"center"}
-        align={"center"}
-        flexDirection={"column"}
-        gap={8}
+        height="calc(100vh - 80px)"
+        justifyContent="center"
+        alignItems="center"
       >
-        <Heading>404 - Haettua sivua ei löydetty</Heading>
+        <Heading>404 - Page Not Found</Heading>
       </Flex>
     </PageContainer>
   )

@@ -1,6 +1,10 @@
 import { Flex, useMediaQuery } from "@chakra-ui/react"
 
-export const PageContainer = ({ children }: React.PropsWithChildren) => {
+interface Props {
+  children: React.ReactNode
+}
+
+export const PageContainer = ({ children }: Props) => {
   // On large screens add margins to center the content
   const breakpointWidth: number = 1520
   const mediaQuery: string = `(min-width: ${breakpointWidth}px)`

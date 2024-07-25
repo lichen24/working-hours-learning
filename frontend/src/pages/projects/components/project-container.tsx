@@ -48,6 +48,7 @@ export const ProjectContainer = ({ project, memberName }: Props) => {
           <Text m={"10px"} fontWeight={700} borderBottom={"2px solid #6473FF"}>
             {member.firstName} {member.lastName}
           </Text>
+
           {member.roles.map((role) => member.roles && <Tag text={role} />)}
           <Tag
             text={`+${project.projectMembers.length}`}
@@ -63,9 +64,11 @@ export const ProjectContainer = ({ project, memberName }: Props) => {
           <Text color={"firma.shade"} m={"10px"}>
             {firstName} {lastName}
           </Text>
+
           {roles.map((role) => {
             return <Tag key={role} text={role} />
           })}
+
           {numberOfParticipants > 1 && (
             <Tag
               text={`+${numberOfParticipants - 1}`}
@@ -81,12 +84,14 @@ export const ProjectContainer = ({ project, memberName }: Props) => {
         <Text color={"firma.shade"} m={"10px"}>
           {`${project.projectMembers[0].firstName} ${project.projectMembers[0].lastName}`}
         </Text>
+
         {numberOfParticipants > 1 && (
           <Tag
             text={`+${numberOfParticipants - 1}`}
             category={"projectMembersNumber"}
           />
         )}
+
         {/* FIXME: decide what to do with this.
                    currently only shows the role of the first 
                    member in projectMembers */}
@@ -119,13 +124,17 @@ export const ProjectContainer = ({ project, memberName }: Props) => {
         >
           {project.name}
         </Text>
+
         <Tag text={project.type} category={"projectType"} />
+
         <Spacer />
+
         <Tag text={project.status} category={"projectStatus"} />
         {project.openPositionsOnProject.some(({ count }) => count > 0) && (
           <Tag text="Open positions" category={"positions"} />
         )}
       </Flex>
+
       {/* Description */}
       <Text
         fontSize={"16px"}
@@ -138,6 +147,7 @@ export const ProjectContainer = ({ project, memberName }: Props) => {
       >
         {project.description}
       </Text>
+
       {/* Languages, projectMembers, and technologies */}
       <Flex direction={"column"} wrap={"wrap"}>
         <Flex>
@@ -145,26 +155,32 @@ export const ProjectContainer = ({ project, memberName }: Props) => {
             <Text fontWeight={600} m={"10px"} mb={0}>
               Language
             </Text>
+
             <Text color={"firma.shade"} m={"10px"}>
               {project.languages.length
                 ? project.languages.map(({ name }) => name).join(", ")
                 : "No language specified"}
             </Text>
           </Flex>
+
           <Center>
             <Divider orientation={"vertical"} h={"50%"} />
           </Center>
+
           <Flex direction={"column"} ml={"40px"}>
             <Text fontWeight={600} m={"10px"} mb={0}>
               Participants
             </Text>
+
             <ProjectManager />
           </Flex>
         </Flex>
+
         <Flex direction={"column"}>
           <Text fontWeight={600} m={"10px"} mb={0}>
             Technologies
           </Text>
+
           <Text color={"firma.shade"} m={"10px"}>
             {project.skillsInProject.length
               ? project.skillsInProject.join("・")

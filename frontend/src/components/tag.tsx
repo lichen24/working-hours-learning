@@ -1,11 +1,11 @@
 import { Box } from "@chakra-ui/react"
 
-interface TagProps {
+interface Props {
   text: string
   category?: string
 }
 
-export const Tag = ({ text, category }: TagProps) => {
+export const Tag = ({ text, category }: Props) => {
   let bg = "#F8F9FA"
   let borderColor = "#E9ECEF"
   let color = "firma.text"
