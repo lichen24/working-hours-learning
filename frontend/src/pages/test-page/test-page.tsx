@@ -20,7 +20,7 @@ export const TestPage = () => {
       </Flex>
       <Divider pt={10} />
       <Flex pt={5}>
-        <ColorPalette color="firma.main" />
+        <ColorPalette color="c" />
         <ColorPalette color="firma.orange" />
         <ColorPalette color="firma.green" />
         <ColorPalette color="firma.red" />
