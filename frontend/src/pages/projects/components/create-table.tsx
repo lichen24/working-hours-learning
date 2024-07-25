@@ -1,29 +1,27 @@
 import {
-  Flex,
-  Text,
-  Table,
-  Thead,
-  Tbody,
-  Tr,
-  Th,
-  Td,
-  TableContainer,
   Button,
+  Flex,
+  Table,
+  TableContainer,
+  Tbody,
+  Td,
+  Text,
+  Th,
+  Thead,
+  Tr,
 } from "@chakra-ui/react"
 import { Link } from "@tanstack/react-router"
+import { useState } from "react"
 import { Tag } from "../../../components/tag"
 import { OpenPosition, ProjectMember } from "../../../types/project"
 import { firstLetterToCapital } from "../../../utils/first-letter-to-capital"
-import { useState } from "react"
 
-interface Props {
-  data: any
+interface NoDataProps {
   topicTitle: string
   text: string
-  handleApplyPosition?: () => void
 }
 
-const NoData = ({ topicTitle, text }: { topicTitle: string; text: string }) => {
+const NoData = ({ topicTitle, text }: NoDataProps) => {
   return (
     <Flex direction={"column"}>
       <Text color={"firma.shade"} py={"10px"}>
@@ -33,17 +31,23 @@ const NoData = ({ topicTitle, text }: { topicTitle: string; text: string }) => {
     </Flex>
   )
 }
+interface Props {
+  data: any
+  topicTitle: string
+  text: string
+  handleApplyPosition?: () => void
+}
 
 export const CreateTable = ({
   data,
   topicTitle,
   handleApplyPosition,
 }: Props) => {
-  // tried to do a theme for tables but it didn't work...
+  // TODO - create theme for tables
   const border = "1px solid #E9ECEF"
   const [showCurrent, setShowCurrent] = useState(true)
 
-  // Make Assess button unclickable if the user is not a member
+  // Make Assess button un-clickable if the user is not a member
   // TODO: when user info is available
   const isMember = true
 
@@ -58,6 +62,7 @@ export const CreateTable = ({
           <Text color={"firma.shade"} py={"25px"}>
             {topicTitle}
           </Text>
+
           <Button
             onClick={() => setShowCurrent(true)}
             bg={showCurrent ? "firma.blue" : "gray.100"}
@@ -68,6 +73,7 @@ export const CreateTable = ({
           >
             Current
           </Button>
+
           <Button
             onClick={() => setShowCurrent(false)}
             bg={!showCurrent ? "firma.blue" : "gray.100"}
@@ -79,6 +85,7 @@ export const CreateTable = ({
             Former
           </Button>
         </Flex>
+
         <TableContainer>
           <Table size={"sm"}>
             <Thead>
@@ -91,6 +98,7 @@ export const CreateTable = ({
                 </Th>
               </Tr>
             </Thead>
+
             <Tbody>
               {(data as ProjectMember[])
                 .filter((member) =>
@@ -109,6 +117,7 @@ export const CreateTable = ({
                           {firstName} {lastName}
                         </Link>
                       </Td>
+
                       <Td border={border}>
                         <Flex wrap={"wrap"}>
                           {roles.map((role) => {
@@ -116,6 +125,7 @@ export const CreateTable = ({
                           })}
                         </Flex>
                       </Td>
+
                       <Td
                         color={
                           status.toLowerCase() === "active"
@@ -164,6 +174,7 @@ export const CreateTable = ({
         <Text color={"firma.shade"} py={"10px"}>
           {topicTitle}
         </Text>
+
         <TableContainer>
           <Table whiteSpace={"wrap"} size={"sm"}>
             <Thead>
@@ -173,11 +184,13 @@ export const CreateTable = ({
                 <Th border={border} w={"152px"}>
                   Open Positions
                 </Th>
+
                 <Th border={border} w={"152px"}>
                   Apply
                 </Th>
               </Tr>
             </Thead>
+
             <Tbody>
               {(data as OpenPosition[]).map(({ count, role, skills }) => {
                 return (
@@ -190,9 +203,11 @@ export const CreateTable = ({
                         })}
                       </Flex>
                     </Td>
+
                     <Td border={border} textAlign={"center"} fontWeight={600}>
                       {count}
                     </Td>
+
                     <Td border={border}>
                       <Button onClick={handleApplyPosition}>Apply</Button>
                     </Td>
