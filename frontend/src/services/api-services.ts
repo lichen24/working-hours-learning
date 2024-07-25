@@ -1,4 +1,5 @@
 import { User } from "../types/auth"
+import { Notification } from "../types/notification"
 import { Profile } from "../types/profile"
 import { Project } from "../types/project"
 import { API } from "./config"
@@ -34,6 +35,30 @@ export const fetchProfile = async (id: string) => {
     })
     .catch(() => {
       throw new Error(`Failed to fetch user by id: ${id}`)
+    })
+
+  return response
+}
+
+export const fetchNotifications = async (): Promise<Notification[]> => {
+  const response = await API<Notification[]>("/api/v1/notifications")
+    .then(({ data }) => {
+      return data
+    })
+    .catch(() => {
+      throw new Error("Failed to fetch notifications.")
+    })
+
+  return response
+}
+
+export const fetchCurrentProjects = async () => {
+  const response = await API<Project[]>("/api/v1/project/user/student")
+    .then(({ data }) => {
+      return data
+    })
+    .catch(() => {
+      throw new Error("Failed to fetch current projects.")
     })
 
   return response

@@ -1,29 +1,44 @@
 import {
   Flex,
-  Text,
-  TableContainer,
   Table,
-  Thead,
-  Tr,
-  Th,
+  TableContainer,
   Tbody,
   Td,
+  Text,
+  Th,
+  Thead,
+  Tr,
 } from "@chakra-ui/react"
 import { Link } from "@tanstack/react-router"
-
+import { useEffect, useState } from "react"
 import { Tag } from "../../../components/tag"
-import { CurrentProject } from "../../../types/profile"
 
-export const CurrentProjects = ({
-  currentProjects,
-}: {
-  currentProjects: CurrentProject[]
-}) => {
+export const CurrentProjects = () => {
+  const [currentProjects, setCurrentProjects] = useState([])
+
+  const getData = async () => {
+    // const data = await fetchCurrentProjects()
+    setCurrentProjects([]) // TODO - after backend is ready
+  }
+
+  useEffect(() => {
+    getData()
+  }, [])
+
   const border = "1px solid #E9ECEF"
+
+  if (!currentProjects.length) {
+    return (
+      <Text mt={"10px"} color={"#8385A4"}>
+        No current projects.
+      </Text>
+    )
+  }
 
   return (
     <Flex direction={"column"} pt={"20px"}>
       <Text color={"firma.shade"}>CURRENT PROJECTS</Text>
+
       <TableContainer mt={"10px"}>
         <Table size={"sm"}>
           <Thead>
@@ -33,6 +48,7 @@ export const CurrentProjects = ({
               <Th>Start Date</Th>
             </Tr>
           </Thead>
+
           <Tbody>
             {currentProjects.map(({ id, projectName, role, startDate }) => {
               return (
@@ -45,7 +61,9 @@ export const CurrentProjects = ({
                       {projectName}
                     </Link>
                   </Td>
+
                   <Td border={border}>{role}</Td>
+
                   <Td w={"125px"}>
                     <Flex wrap={"wrap"} align={"center"}>
                       <Tag text={startDate} />

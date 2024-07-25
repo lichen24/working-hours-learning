@@ -1,20 +1,18 @@
-import { useEffect, useState } from "react"
-import {
-  Heading,
-  Image,
-  Flex,
-  Text,
-  IconButton,
-  Button,
-} from "@chakra-ui/react"
 import { ChevronRightIcon, EditIcon } from "@chakra-ui/icons"
+import {
+  Button,
+  Flex,
+  Heading,
+  IconButton,
+  Image,
+  Text,
+} from "@chakra-ui/react"
 import { Link } from "@tanstack/react-router"
-import { PageContainer } from "../../components/page-container"
-import { Information } from "./components/information"
-import { Route } from "../../routes/_auth/profile.$profileId/edit"
-
+import { useEffect, useState } from "react"
 import defaultProfileBg from "../../assets/default-profile-bg.png"
-import profileAvatar from "../../assets/profile-avatar.png"
+import { PageContainer } from "../../components/page-container"
+import { Route } from "../../routes/_auth/profile.$profileId/edit"
+import { Information } from "./components/information"
 
 export const EditProfile = () => {
   const profile = Route.useLoaderData()
@@ -39,20 +37,19 @@ export const EditProfile = () => {
     profileData.email = (
       document.getElementById("Email") as HTMLInputElement
     ).value
-    profileData.class = (
-      document.getElementById("Class Name") as HTMLInputElement
-    ).value
-    profileData.aboutMe = (
+    if (profileData.studentProfile) {
+      profileData.studentProfile.competenceTrack = (
+        document.getElementById("Class Name") as HTMLInputElement
+      ).value
+      profileData.studentProfile.hasGraduated = (
+        document.getElementById("Graduated") as HTMLInputElement
+      ).checked
+    }
+    profileData.bio = (
       document.getElementById("About Me") as HTMLInputElement
     ).value
-    profileData.graduated = (
-      document.getElementById("Graduated") as HTMLInputElement
-    ).checked
-    profileData.available = (
+    profileData.isAvailable = (
       document.getElementById("Available For a New Project") as HTMLInputElement
-    ).checked
-    profileData.visiableInStaffPage = (
-      document.getElementById("Visiable on Staff Page") as HTMLInputElement
     ).checked
 
     setProfileData(profileData)
@@ -69,9 +66,12 @@ export const EditProfile = () => {
         >
           Profile
         </Link>
+
         <ChevronRightIcon boxSize={4} />
+
         <Text pl={"10px"}>Edit Profile</Text>
       </Flex>
+
       <Flex
         w={{ sm: "100%", md: "80%" }}
         border={"1px solid #E9ECEF"}
@@ -83,6 +83,7 @@ export const EditProfile = () => {
       >
         <Flex minH={"150px"} maxH={"250px"} position={"relative"}>
           <Image src={defaultProfileBg} alt={name} />
+
           <IconButton
             aria-label="Change profile background"
             icon={<EditIcon />}
@@ -93,6 +94,7 @@ export const EditProfile = () => {
             variant={"white"}
           />
         </Flex>
+
         {/* Profile img, name, and other info */}
         <Flex
           w={{ sm: "90%", md: "85%" }}
@@ -102,10 +104,11 @@ export const EditProfile = () => {
         >
           <Flex flexShrink={0} position={"relative"}>
             <Image
-              src={profileAvatar}
+              src={profile.profileImage}
               alt={name}
               h={{ sm: "100px", md: "150px" }}
             />
+
             <IconButton
               aria-label="Change profile picture"
               icon={<EditIcon />}
@@ -116,6 +119,7 @@ export const EditProfile = () => {
               variant={"white"}
             />
           </Flex>
+
           <Flex direction={"column"} ml={"20px"} h={"90px"} w={"full"}>
             {/* Make sure the white text is visible */}
             <Flex>
@@ -130,6 +134,7 @@ export const EditProfile = () => {
             </Flex>
           </Flex>
         </Flex>
+
         <form
           onSubmit={(e) => {
             e.preventDefault()
@@ -137,12 +142,14 @@ export const EditProfile = () => {
           }}
         >
           <Information profile={profile} />
+
           <Flex justifyContent={"center"} gap={"10px"} mb={"10px"}>
             <Link to={"/profile/$profileId"} params={{ profileId: profile.id }}>
               <Button type={"reset"} variant={"white"} w={"100px"}>
                 Cancel
               </Button>
             </Link>
+
             <Button type={"submit"} w={"100px"}>
               Save
             </Button>

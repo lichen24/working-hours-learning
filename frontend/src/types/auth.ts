@@ -6,7 +6,7 @@ export interface User {
   email: string
 
   // Profile
-  profilePicture: string
+  profileImage: string
 
   // Misc
   privilege: Privilege

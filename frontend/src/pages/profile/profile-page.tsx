@@ -1,25 +1,23 @@
-import { useEffect } from "react"
 import {
+  Flex,
   Heading,
   Image,
-  Flex,
-  Text,
   Tab,
   TabList,
-  Tabs,
-  TabPanels,
   TabPanel,
+  TabPanels,
+  Tabs,
+  Text,
 } from "@chakra-ui/react"
-import { PageContainer } from "../../components/page-container"
-import { Biography } from "./components/biography"
-import { ProjectHistory } from "./components/project-history"
-import { OpenApplications } from "./components/open-applications"
-import { CurrentProjects } from "./components/current-projects"
-import { Route } from "../../routes/_auth/profile.$profileId"
-
-import profileAvatar from "../../assets/profile-avatar.png"
+import { useEffect } from "react"
 import defaultProfileBg from "../../assets/default-profile-bg.png"
-import { BsEnvelope, BsBook, BsMortarboard, BsEye } from "react-icons/bs"
+import { PageContainer } from "../../components/page-container"
+import { Route } from "../../routes/_auth/profile.$profileId"
+import { Biography } from "./components/biography"
+import { CurrentProjects } from "./components/current-projects"
+import { OpenApplications } from "./components/open-applications"
+
+import { BsBook, BsEnvelope, BsEye, BsMortarboard } from "react-icons/bs"
 
 const IconText = ({
   children,
@@ -54,10 +52,12 @@ export const Profile = () => {
         direction={"column"}
         alignItems={"center"}
         mt={"50px"}
+        boxShadow={"sm"}
       >
         <Flex minH={"150px"} maxH={"250px"}>
           <Image src={defaultProfileBg} alt={name} />{" "}
         </Flex>
+
         {/* Profile img, name, and other info */}
         <Flex
           w={{ sm: "90%", md: "85%" }}
@@ -66,10 +66,15 @@ export const Profile = () => {
           align={"center"}
         >
           <Image
-            src={profileAvatar}
-            alt={name}
+            src={profile.profileImage}
+            bg={"white"}
+            borderRadius={"full"}
+            border={"4px solid"}
+            borderColor={"firma.whiteBg"}
+            alt={name + " profile picture"}
             h={{ sm: "100px", md: "150px" }}
           />
+
           <Flex direction={"column"} ml={"20px"} h={"90px"} w={"full"}>
             {/* Make sure the white text is visible */}
             <Flex>
@@ -82,6 +87,7 @@ export const Profile = () => {
                 {name}
               </Heading>
             </Flex>
+
             <Flex
               color={"firma.shade"}
               align={"center"}
@@ -117,6 +123,7 @@ export const Profile = () => {
             </Flex>
           </Flex>
         </Flex>
+
         {/* Tabs */}
         <Flex
           w={{ sm: "90%", md: "85%" }}
@@ -142,6 +149,7 @@ export const Profile = () => {
               >
                 Current Projects
               </Tab>
+
               <Tab
                 _selected={{
                   color: "firma.main",
@@ -150,6 +158,7 @@ export const Profile = () => {
               >
                 Project History
               </Tab>
+
               <Tab
                 _selected={{
                   color: "firma.main",
@@ -159,6 +168,7 @@ export const Profile = () => {
                 Open Applications
               </Tab>
             </TabList>
+
             <TabPanels>
               <TabPanel>
                 <Biography
@@ -169,17 +179,17 @@ export const Profile = () => {
                   skills={profile.skills}
                 />
               </TabPanel>
+
               <TabPanel>
-                {/* FIXME: add */}
-                <CurrentProjects currentProjects={profile.currentProjects} />
+                <CurrentProjects />
               </TabPanel>
+
               <TabPanel>
-                {/* FIXME: add */}
-                <ProjectHistory projectHistory={profile.projectHistory} />
+                <ProjectHistory />
               </TabPanel>
+
               <TabPanel>
-                {/* FIXME: add */}
-                <OpenApplications openApplications={profile.openApplications} />
+                <OpenApplications />
               </TabPanel>
             </TabPanels>
           </Tabs>
