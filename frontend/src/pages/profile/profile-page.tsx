@@ -45,6 +45,7 @@ export const Profile = () => {
         direction={"column"}
         alignItems={"center"}
         mt={"50px"}
+        boxShadow={"sm"}
       >
         <Flex minH={"150px"} maxH={"250px"}>
           <Image src={defaultProfileBg} alt={name} />{" "}
