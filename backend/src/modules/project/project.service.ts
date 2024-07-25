@@ -1,7 +1,7 @@
 import { Prisma } from "@prisma/client"
 import { StatusCodes } from "http-status-codes"
 import { languageMap } from "../../db/languages"
-import client from "../../db/prisma"
+import { client } from "../../db/prisma"
 import { RequestError } from "../../utils/errors"
 import { projectUtils } from "./responseUtils/project.utils"
 import { userProjectsUtils } from "./responseUtils/userProjects.utils"

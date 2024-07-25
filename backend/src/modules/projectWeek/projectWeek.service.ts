@@ -1,6 +1,6 @@
-import { StatusCodes } from "http-status-codes"
 import { Prisma } from "@prisma/client"
-import client from "../../db/prisma"
+import { StatusCodes } from "http-status-codes"
+import { client } from "../../db/prisma"
 import { RequestError } from "../../utils/errors"
 import { getCurrentWeekNumber } from "./projectWeek.utils"
 

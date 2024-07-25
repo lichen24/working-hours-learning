@@ -7,7 +7,7 @@ In `service` the most important imports are tables and client from `Prisma`, `St
 ```typescript
 import { StatusCodes } from "http-status-codes"
 import { Prisma } from "@prisma/client"
-import client from "../../db/prisma"
+import { client } from "../../db/prisma"
 import { RequestError } from "../../utils/errors"
 
 /**

@@ -1,5 +1,5 @@
 import { Privilege, RoleType } from "@prisma/client"
-import client from "../../db/prisma"
+import { client } from "../../db/prisma"
 import { PersonnelRole, personnelUtils } from "./personnel.utils"
 
 const getPersonnel = async () => {

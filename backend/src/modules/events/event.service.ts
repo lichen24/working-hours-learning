@@ -1,7 +1,7 @@
 import { Prisma } from "@prisma/client"
-import client from "../../db/prisma"
-import { RequestError } from "../../utils/errors"
 import { StatusCodes } from "http-status-codes"
+import { client } from "../../db/prisma"
+import { RequestError } from "../../utils/errors"
 
 // Function to get all events
 const getAllEvents = async () => {

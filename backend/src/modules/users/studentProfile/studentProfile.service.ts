@@ -1,6 +1,6 @@
 import { Prisma } from "@prisma/client"
 import { StatusCodes } from "http-status-codes"
-import client from "../../../db/prisma"
+import { client } from "../../../db/prisma"
 import { RequestError } from "../../../utils/errors"
 
 // Function to get student profile by user's ID

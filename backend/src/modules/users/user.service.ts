@@ -3,7 +3,7 @@ import bcrypt from "bcrypt"
 import crypto from "crypto"
 import { StatusCodes } from "http-status-codes"
 import path from "path"
-import client from "../../db/prisma"
+import { client } from "../../db/prisma"
 import { emailUtils } from "../../utils/email"
 import env from "../../utils/env"
 import { RequestError } from "../../utils/errors"
@@ -39,7 +39,7 @@ const getUser = async (unique: Prisma.UserWhereUniqueInput) => {
     where: unique,
     select: userUtils.userSelectInput,
   })
-  
+
   if (!user) {
     throw new RequestError(StatusCodes.NOT_FOUND, "User not found!")
   }
@@ -62,7 +62,7 @@ const getUserSimple = async (unique: Prisma.UserWhereUniqueInput) => {
     where: unique,
     select: userUtils.userSimpleSelectInput,
   })
-  
+
   if (!user) {
     throw new RequestError(StatusCodes.NOT_FOUND, "User not found")
   }
@@ -80,7 +80,7 @@ const getUsersSimple = async (input: Prisma.UserWhereInput) => {
 
 /**
  * ! This is a placeholder, waits for profile picture implementation, needs refactoring
-*/
+ */
 const getUserLogo = async (unique: Prisma.UserWhereUniqueInput) => {
   const user = await client.user.findUnique({
     where: unique,
@@ -88,7 +88,7 @@ const getUserLogo = async (unique: Prisma.UserWhereUniqueInput) => {
       id: true,
     },
   })
-  
+
   if (!user) {
     throw new RequestError(StatusCodes.NOT_FOUND, "User not found")
   }

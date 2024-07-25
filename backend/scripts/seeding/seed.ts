@@ -1,6 +1,6 @@
 import { ApplicationStatus, WorkType } from "@prisma/client"
 import { languageMap } from "../../src/db/languages"
-import client from "../../src/db/prisma"
+import { client } from "../../src/db/prisma"
 import {
   hardcodedCompetenceTracks,
   hardcodedCourse,

@@ -1,6 +1,6 @@
 import { Prisma } from "@prisma/client"
 import { StatusCodes } from "http-status-codes"
-import client from "../../db/prisma"
+import { client } from "../../db/prisma"
 import { RequestError } from "../../utils/errors"
 
 // Function to get notifications meant for all users

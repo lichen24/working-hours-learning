@@ -1,7 +1,7 @@
 import { Prisma, ReservableType } from "@prisma/client"
 import { StatusCodes } from "http-status-codes"
 import cron from "node-cron"
-import client from "../../../db/prisma"
+import { client } from "../../../db/prisma"
 import { RequestError } from "../../../utils/errors"
 
 // Function to get all bookings
