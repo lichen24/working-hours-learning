@@ -1,61 +1,46 @@
-import { Flex, Image, Link, Text } from "@chakra-ui/react"
-import { useEffect, useState } from "react"
-import defaultAvatar from "../../../assets/staffAvatar1.png"
+import { Box, Image, Text } from "@chakra-ui/react"
+import { Link } from "@tanstack/react-router"
 import { StaffProfile } from "../../../types/staff"
 
 interface Props {
-  staff: StaffProfile
+  profile: StaffProfile
 }
 
-export const StaffCard = ({ staff }: Props) => {
-  const [imageUrl, setImageUrl] = useState<string>(defaultAvatar)
-
-  useEffect(() => {
-    const loadImage = async () => {
-      if (staff.profilePicture) {
-        try {
-          const img = await import(`${staff.profilePicture}`)
-          setImageUrl(img.default)
-        } catch (error) {
-          setImageUrl(defaultAvatar)
-        }
-      } else {
-        setImageUrl(defaultAvatar)
-      }
-    }
-
-    loadImage()
-  }, [staff.profilePicture])
-
+export const StaffCard = ({ profile }: Props) => {
   return (
-    <Flex
-      w="180px"
-      h="300px"
-      mx="16px"
-      mb="15px"
-      borderRadius="0px"
-      direction="column"
-      textAlign="center"
-    >
-      <Image
-        src={imageUrl}
-        h="180px"
-        borderRadius="100%"
-        objectFit="cover"
-        objectPosition="0 0"
-      ></Image>
-      <Text marginTop="10px">
-        {staff.lastName} {staff.firstName}
+    <Box w="180px" h={"261px"} mx="30px" my={"15px"} textAlign="center">
+      <Link to={"/profile/$profileId"} params={{ profileId: profile.id }}>
+        <Image
+          src={`http://localhost:3001/api/v1/user/image/${profile.id}`} // TODO - when backend is ready
+          h="140px"
+          w="140px"
+          bg={"white"}
+          borderRadius="full"
+          border={"1px"}
+          borderColor={"#CCCCCC"}
+          mx={"auto"}
+        />
+
+        <Text marginTop="10px">
+          {profile.lastName} {profile.firstName}
+        </Text>
+      </Link>
+
+      <Text fontSize="14px" color="firma.shade">
+        Email
       </Text>
-      <Link fontSize="14px" color="firma.shade">
-        {staff.email}
-      </Link>
-      <Link fontSize="14px" color="firma.shade">
-        {staff.discord}
-      </Link>
-      <Link fontSize="14px" color="firma.shade">
-        {staff.linkedIn}
-      </Link>
-    </Flex>
+
+      {profile.discordUsername && (
+        <Text fontSize="14px" color="firma.shade">
+          Discord
+        </Text>
+      )}
+
+      {profile.linkedInLink && (
+        <Text fontSize="14px" color="firma.shade">
+          LinkedIn
+        </Text>
+      )}
+    </Box>
   )
 }

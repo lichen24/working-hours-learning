@@ -6,6 +6,7 @@ import { IconButton } from "./components/iconButton"
 import { Menu } from "./components/menu"
 import { Modal } from "./components/modal"
 import { Popover } from "./components/popover"
+import { Tabs } from "./components/tabs"
 import { colors } from "./foundations/colors"
 import { fonts } from "./foundations/fonts"
 import { radii } from "./foundations/radii"
@@ -24,6 +25,7 @@ const overrides = {
     Modal,
     Popover,
     Menu,
+    Tabs,
   },
 }
 

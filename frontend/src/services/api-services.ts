@@ -2,6 +2,7 @@ import { User } from "../types/auth"
 import { Notification } from "../types/notification"
 import { Profile } from "../types/profile"
 import { Project } from "../types/project"
+import { Staff } from "../types/staff"
 import { API } from "./config"
 
 export const fetchProjects = async () => {
@@ -65,7 +66,7 @@ export const fetchCurrentProjects = async () => {
 }
 
 export const fetchStaff = async () => {
-  const response = await API<Profile[]>("/api/v1/personnel")
+  const response = await API<Staff>("/api/v1/personnel")
     .then(({ data }) => {
       return data
     })

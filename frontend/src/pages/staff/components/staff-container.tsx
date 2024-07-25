@@ -1,113 +1,108 @@
 import {
   Flex,
   Tab,
-  TabIndicator,
   TabList,
   TabPanel,
   TabPanels,
   Tabs,
+  Text,
 } from "@chakra-ui/react"
-import { StaffProfileWithRole } from "../../../types/staff"
+import { Staff } from "../../../types/staff"
 import { StaffCard } from "./staff-card"
 
 interface Props {
-  staff: StaffProfileWithRole
-  activeIndexTab: number
-  setActiveIndexTab: (index: number) => void
-  hasSearched: boolean
+  staff: Staff
+  nameSearchValue: string
 }
 
-export const StaffContainer = ({
-  staff,
-  activeIndexTab,
-  setActiveIndexTab,
-  hasSearched,
-}: Props) => {
-  const categories = [
-    { label: "theFIRMA Teachers", role: "teachers" },
-    { label: "Project Managers", role: "projectManager" },
-    { label: "Developers", role: "developers" },
-    { label: "Designers", role: "designers" },
-    { label: "Mentors", role: "mentors" },
-  ]
-
-  //An array that just includes only tabs with staff members
-  const filteredCategories = categories.filter(
-    ({ role }) => staff[role as keyof StaffProfileWithRole]?.length > 0
-  )
+export const StaffContainer = ({ staff, nameSearchValue }: Props) => {
+  if (!staff) {
+    return <Text>No staff found</Text>
+  }
 
   return (
-    <Flex
-      mt="20px"
-      mb="20px"
-      w={{ sm: "80%", md: "80%" }}
-      position="relative"
-      direction="column"
-      top="-120px"
-      border="1px"
-      borderColor={"#CCCCCC"}
-    >
-      <Tabs
-        position="relative"
-        variant="unstyled"
-        index={activeIndexTab}
-        onChange={setActiveIndexTab}
-      >
-        <TabList mt="10px" borderBottom="1px" borderColor="#CCCCCC">
-          {filteredCategories.map(({ label, role }, index) => (
-            <Tab
-              key={label}
-              fontSize={{ sm: "9px", md: "16px" }}
-              fontWeight="500"
-              _selected={{ color: "firma.main" }}
-              pb="15px"
-            >
-              {label}
-              {hasSearched && (
-                <Flex
-                  borderRadius="100%"
-                  borderColor="black"
-                  borderWidth={activeIndexTab === index ? "0px" : "1px"}
-                  bg={activeIndexTab === index ? "firma.main" : ""}
-                  color={activeIndexTab === index ? "white" : "black"}
-                  w="22px"
-                  h="22px"
-                  justifyContent="center"
-                  textAlign="center"
-                  pt="2px"
-                  ml="5px"
-                  fontSize="11px"
-                >
-                  {staff[role as keyof StaffProfileWithRole].length}
-                </Flex>
-              )}
-            </Tab>
-          ))}
+    <Flex border={"1px"} borderColor={"#CCCCCC"} boxShadow={"sm"}>
+      <Tabs w={"100%"}>
+        <TabList lineHeight={"40px"}>
+          <Tab>The FIRMA Teachers</Tab>
+          <Tab>Project Managers</Tab>
+          <Tab>Developers</Tab>
+          <Tab>Designers</Tab>
+          <Tab>Mentors</Tab>
+          <Tab>QA</Tab>
+          <Tab>Some</Tab>
         </TabList>
-        <TabIndicator
-          mt="-1.5px"
-          h="1px"
-          bg="firma.main"
-          borderRadius="1px"
-          tabIndex={activeIndexTab}
-        />
-        <TabPanels color="black">
-          {filteredCategories.map(({ role }, index) => (
-            <TabPanel key={index} pl="10px" pr="10px" pt="20px">
-              <Flex
-                flexWrap="wrap"
-                m="0px"
-                display="flex"
-                justifyContent="center"
-              >
-                {staff[role as keyof StaffProfileWithRole].map(
-                  (filteredStaff) => (
-                    <StaffCard key={filteredStaff.id} staff={filteredStaff} />
-                  )
-                )}
-              </Flex>
-            </TabPanel>
-          ))}
+
+        <TabPanels>
+          <TabPanel>
+            {staff.TEACHER.length === 0 ? (
+              <Text>No teachers found</Text>
+            ) : (
+              staff.TEACHER.map((profile) => (
+                <StaffCard key={profile.id + "teacher"} profile={profile} />
+              ))
+            )}
+          </TabPanel>
+
+          <TabPanel>
+            {staff.PM.length === 0 ? (
+              <Text>No project managers found</Text>
+            ) : (
+              staff.PM.map((profile) => (
+                <StaffCard key={profile.id + "pm"} profile={profile} />
+              ))
+            )}
+          </TabPanel>
+
+          <TabPanel>
+            {staff.DEVELOPER.length === 0 ? (
+              <Text>No developers found</Text>
+            ) : (
+              staff.DEVELOPER.map((profile) => (
+                <StaffCard key={profile.id + "dev"} profile={profile} />
+              ))
+            )}
+          </TabPanel>
+
+          <TabPanel>
+            {staff.DESIGNER.length === 0 ? (
+              <Text>No designers found</Text>
+            ) : (
+              staff.DESIGNER.map((profile) => (
+                <StaffCard key={profile.id + "designer"} profile={profile} />
+              ))
+            )}
+          </TabPanel>
+
+          <TabPanel>
+            {staff.MENTOR.length === 0 ? (
+              <Text>No mentors found</Text>
+            ) : (
+              staff.MENTOR.map((profile) => (
+                <StaffCard key={profile.id + "mentor"} profile={profile} />
+              ))
+            )}
+          </TabPanel>
+
+          <TabPanel>
+            {staff.QA.length === 0 ? (
+              <Text>No QA found</Text>
+            ) : (
+              staff.QA.map((profile) => (
+                <StaffCard key={profile.id + "qa"} profile={profile} />
+              ))
+            )}
+          </TabPanel>
+
+          <TabPanel>
+            {staff.SOME.length === 0 ? (
+              <Text>No some found</Text>
+            ) : (
+              staff.SOME.map((profile) => (
+                <StaffCard key={profile.id + "some"} profile={profile} />
+              ))
+            )}
+          </TabPanel>
         </TabPanels>
       </Tabs>
     </Flex>

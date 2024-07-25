@@ -1,39 +1,19 @@
 import { Flex, Heading, Text } from "@chakra-ui/react"
-import { useEffect, useState } from "react"
+import { useState } from "react"
 import projectsPageHero from "../../assets/projects-page-hero.png"
 import { HeroImage } from "../../components/hero-image"
 import { PageContainer } from "../../components/page-container"
-import { Route } from "../../routes/_auth/staff/index.lazy"
-import { StaffProfileWithRole } from "../../types/staff"
+import { Route } from "../../routes/_auth/staff"
 import { SearchBar } from "./components/search-bar"
-import { useFilteredStaff } from "./components/search-staffs"
 import { StaffContainer } from "./components/staff-container"
 
 export const Staff = () => {
-  const staff = Route.useLoaderData<StaffProfileWithRole>()
+  const staff = Route.useLoaderData() // Type: Staff renamed to StaffTypes
   const [nameSearchValue, setNameSearchValue] = useState<string>("")
-  const [activeIndexTab, setActiveIndexTab] = useState(0)
-  const [searchPerformed, setSearchPerformed] = useState(false)
-  const { staffShowing, staffCount } = useFilteredStaff(staff, nameSearchValue)
-  const [hasSearched, setHasSearched] = useState(false)
-
-  //use to reset tab index to 0 so alway show the first tab after search
-  useEffect(() => {
-    if (nameSearchValue && !searchPerformed) {
-      setActiveIndexTab(0)
-      setSearchPerformed(true)
-      setHasSearched(true)
-    }
-  }),
-    [nameSearchValue, searchPerformed]
-  useEffect(() => {
-    setSearchPerformed(false)
-    setHasSearched(false)
-  }, [nameSearchValue])
 
   return (
     <PageContainer>
-      <HeroImage img={projectsPageHero}></HeroImage>
+      <HeroImage img={projectsPageHero} />
 
       <Flex
         direction="column"
@@ -43,7 +23,7 @@ export const Staff = () => {
         maxW="80%"
       >
         <Heading color="white" mt="20px" mb="20px">
-          Staffs
+          Staff
         </Heading>
       </Flex>
 
@@ -58,52 +38,18 @@ export const Staff = () => {
         position="relative"
         top="-150px"
       >
-        <SearchBar setNameSearchValue={setNameSearchValue}></SearchBar>
+        <SearchBar setNameSearchValue={setNameSearchValue} />
       </Flex>
 
-      <Flex
-        mt="20px"
-        mb="20px"
-        w="80%"
-        position="relative"
-        direction="column"
-        top="-100px"
-      >
-        <Heading>Staff Members</Heading>
-        <Text
-          color="firma.shade"
-          fontSize="14px"
-          lineHeight="24px"
-          fontWeight="500"
-        >
+      <Flex position="relative" top="-120px" w="80%" direction="column">
+        <Heading lineHeight={"64px"}>Staff Members</Heading>
+
+        <Text color="firma.shade" fontSize="14px" fontWeight="500" mb={"20px"}>
           Here are all the wonderful staff in theFIRMA
         </Text>
-        {nameSearchValue && (
-          <>
-            <Text mt="10px" fontSize="16px" fontWeight="bold">
-              {staffCount} staff found:
-            </Text>
-            <Text
-              color="firma.shade"
-              fontSize="14px"
-              lineHeight="24px"
-              fontWeight="500"
-            >
-              {staffShowing.teachers.length} Teachers,
-              {staffShowing.projectManager.length} Project Managers,
-              {staffShowing.developers.length} Developers,
-              {staffShowing.designers.length} Designers,
-              {staffShowing.mentors.length} Mentors
-            </Text>
-          </>
-        )}
+
+        <StaffContainer staff={staff} nameSearchValue={nameSearchValue} />
       </Flex>
-      <StaffContainer
-        staff={staffShowing}
-        activeIndexTab={activeIndexTab}
-        setActiveIndexTab={setActiveIndexTab}
-        hasSearched={hasSearched}
-      />
     </PageContainer>
   )
 }

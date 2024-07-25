@@ -15,6 +15,7 @@ import { createFileRoute } from '@tanstack/react-router'
 import { Route as rootRoute } from './routes/__root'
 import { Route as LoginImport } from './routes/login'
 import { Route as AuthImport } from './routes/_auth'
+import { Route as AuthStaffIndexImport } from './routes/_auth/staff/index'
 import { Route as AuthProjectsIndexImport } from './routes/_auth/projects/index'
 import { Route as AuthProjectsProjectIdImport } from './routes/_auth/projects/$projectId'
 import { Route as AuthProfileProfileIdIndexImport } from './routes/_auth/profile.$profileId/index'
@@ -27,7 +28,6 @@ const AuthWorkingHoursIndexLazyImport = createFileRoute(
   '/_auth/working-hours/',
 )()
 const AuthTestIndexLazyImport = createFileRoute('/_auth/test/')()
-const AuthStaffIndexLazyImport = createFileRoute('/_auth/staff/')()
 const AuthPlaybooksIndexLazyImport = createFileRoute('/_auth/playbooks/')()
 const AuthEventsIndexLazyImport = createFileRoute('/_auth/events/')()
 
@@ -62,13 +62,6 @@ const AuthTestIndexLazyRoute = AuthTestIndexLazyImport.update({
   import('./routes/_auth/test/index.lazy').then((d) => d.Route),
 )
 
-const AuthStaffIndexLazyRoute = AuthStaffIndexLazyImport.update({
-  path: '/staff/',
-  getParentRoute: () => AuthRoute,
-} as any).lazy(() =>
-  import('./routes/_auth/staff/index.lazy').then((d) => d.Route),
-)
-
 const AuthPlaybooksIndexLazyRoute = AuthPlaybooksIndexLazyImport.update({
   path: '/playbooks/',
   getParentRoute: () => AuthRoute,
@@ -82,6 +75,11 @@ const AuthEventsIndexLazyRoute = AuthEventsIndexLazyImport.update({
 } as any).lazy(() =>
   import('./routes/_auth/events/index.lazy').then((d) => d.Route),
 )
+
+const AuthStaffIndexRoute = AuthStaffIndexImport.update({
+  path: '/staff/',
+  getParentRoute: () => AuthRoute,
+} as any)
 
 const AuthProjectsIndexRoute = AuthProjectsIndexImport.update({
   path: '/projects/',
@@ -142,6 +140,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthProjectsIndexImport
       parentRoute: typeof AuthImport
     }
+    '/_auth/staff/': {
+      id: '/_auth/staff/'
+      path: '/staff'
+      fullPath: '/staff'
+      preLoaderRoute: typeof AuthStaffIndexImport
+      parentRoute: typeof AuthImport
+    }
     '/_auth/events/': {
       id: '/_auth/events/'
       path: '/events'
@@ -154,13 +159,6 @@ declare module '@tanstack/react-router' {
       path: '/playbooks'
       fullPath: '/playbooks'
       preLoaderRoute: typeof AuthPlaybooksIndexLazyImport
-      parentRoute: typeof AuthImport
-    }
-    '/_auth/staff/': {
-      id: '/_auth/staff/'
-      path: '/staff'
-      fullPath: '/staff'
-      preLoaderRoute: typeof AuthStaffIndexLazyImport
       parentRoute: typeof AuthImport
     }
     '/_auth/test/': {
@@ -201,9 +199,9 @@ export const routeTree = rootRoute.addChildren({
     AuthIndexLazyRoute,
     AuthProjectsProjectIdRoute,
     AuthProjectsIndexRoute,
+    AuthStaffIndexRoute,
     AuthEventsIndexLazyRoute,
     AuthPlaybooksIndexLazyRoute,
-    AuthStaffIndexLazyRoute,
     AuthTestIndexLazyRoute,
     AuthWorkingHoursIndexLazyRoute,
     AuthProfileProfileIdEditRoute,
@@ -230,9 +228,9 @@ export const routeTree = rootRoute.addChildren({
         "/_auth/",
         "/_auth/projects/$projectId",
         "/_auth/projects/",
+        "/_auth/staff/",
         "/_auth/events/",
         "/_auth/playbooks/",
-        "/_auth/staff/",
         "/_auth/test/",
         "/_auth/working-hours/",
         "/_auth/profile/$profileId/edit",
@@ -254,16 +252,16 @@ export const routeTree = rootRoute.addChildren({
       "filePath": "_auth/projects/index.tsx",
       "parent": "/_auth"
     },
+    "/_auth/staff/": {
+      "filePath": "_auth/staff/index.tsx",
+      "parent": "/_auth"
+    },
     "/_auth/events/": {
       "filePath": "_auth/events/index.lazy.tsx",
       "parent": "/_auth"
     },
     "/_auth/playbooks/": {
       "filePath": "_auth/playbooks/index.lazy.tsx",
-      "parent": "/_auth"
-    },
-    "/_auth/staff/": {
-      "filePath": "_auth/staff/index.lazy.tsx",
       "parent": "/_auth"
     },
     "/_auth/test/": {

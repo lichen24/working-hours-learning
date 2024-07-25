@@ -1,19 +1,19 @@
+export interface Staff {
+  TEACHER: StaffProfile[]
+  DESIGNER: StaffProfile[]
+  DEVELOPER: StaffProfile[]
+  MENTOR: StaffProfile[]
+  PM: StaffProfile[]
+  QA: StaffProfile[]
+  SOME: StaffProfile[]
+  ADMIN: StaffProfile[]
+}
+
 export interface StaffProfile {
   id: string
   firstName: string
   lastName: string
   email: string
-  discord?: string
-  linkedIn?: string
-  profilePicture: string
-}
-
-export interface StaffProfileWithRole {
-  teachers: StaffProfile[]
-  projectManager: StaffProfile[]
-  designers: StaffProfile[]
-  developers: StaffProfile[]
-  mentors: StaffProfile[]
-  qa: StaffProfile[]
-  some: StaffProfile[]
+  discordUsername?: string
+  linkedInLink?: string
 }
