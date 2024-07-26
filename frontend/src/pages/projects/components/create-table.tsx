@@ -11,82 +11,40 @@ import {
   Tr,
 } from "@chakra-ui/react"
 import { Link } from "@tanstack/react-router"
-import { useState } from "react"
 import { Tag } from "../../../components/tag"
 import { OpenPosition, ProjectMember } from "../../../types/project"
 import { firstLetterToCapital } from "../../../utils/first-letter-to-capital"
 
-interface NoDataProps {
-  topicTitle: string
-  text: string
-}
-
-const NoData = ({ topicTitle, text }: NoDataProps) => {
-  return (
-    <Flex direction={"column"}>
-      <Text color={"firma.shade"} py={"10px"}>
-        {topicTitle}
-      </Text>
-
-      <Text fontWeight={500}>{text}</Text>
-    </Flex>
-  )
-}
 interface Props {
   data: any
   topicTitle: string
-  text: string
   handleApplyPosition?: () => void
+  isMember?: boolean
 }
 
 export const CreateTable = ({
   data,
   topicTitle,
   handleApplyPosition,
+  isMember = false,
 }: Props) => {
-  // TODO - create theme for tables
-  const border = "1px solid #E9ECEF"
-  const [showCurrent, setShowCurrent] = useState(true)
+  /*
+    Project members table
 
-  // Make Assess button un-clickable if the user is not a member
-  // TODO: when user info is available
-  const isMember = true
+    or 
+
+    Open positions table
+  */
+
+  const border = "1px solid #E9ECEF" // TODO - create theme for tables
 
   if (topicTitle.toLowerCase() === "project members") {
     if (!data.length) {
-      return <NoData topicTitle={topicTitle} text="No members" />
+      return <Text fontWeight={500}>No project members</Text>
     }
 
     return (
       <Flex direction={"column"} w={"full"} pt={"20px"}>
-        <Flex align={"center"}>
-          <Text color={"firma.shade"} py={"25px"}>
-            {topicTitle}
-          </Text>
-
-          <Button
-            onClick={() => setShowCurrent(true)}
-            bg={showCurrent ? "firma.blue" : "gray.100"}
-            color={showCurrent ? "white" : "black"}
-            border={"1px solid firma.main"}
-            ml={"15px"}
-            _hover={{ bg: showCurrent ? "firma.blue" : "gray.200" }}
-          >
-            Current
-          </Button>
-
-          <Button
-            onClick={() => setShowCurrent(false)}
-            bg={!showCurrent ? "firma.blue" : "gray.100"}
-            color={!showCurrent ? "white" : "black"}
-            border={"1px solid firma.main"}
-            ml={"5px"}
-            _hover={{ bg: !showCurrent ? "firma.blue" : "gray.200" }}
-          >
-            Former
-          </Button>
-        </Flex>
-
         <TableContainer>
           <Table size={"sm"}>
             <Thead>
@@ -95,20 +53,17 @@ export const CreateTable = ({
                 <Th border={border}>Role</Th>
                 <Th w={"152px"}>Status</Th>
 
-                <Th border={border} w={"152px"}>
-                  Peer Assessment
-                </Th>
+                {isMember && (
+                  <Th border={border} w={"152px"}>
+                    Peer Assessment
+                  </Th>
+                )}
               </Tr>
             </Thead>
 
             <Tbody>
-              {(data as ProjectMember[])
-                .filter((member) =>
-                  showCurrent
-                    ? member.status.toLowerCase() === "active"
-                    : member.status.toLowerCase() !== "active"
-                )
-                .map(({ userId, firstName, lastName, roles, status }) => {
+              {(data as ProjectMember[]).map(
+                ({ userId, firstName, lastName, roles, status }) => {
                   return (
                     <Tr key={userId} bg={"white"} border={border}>
                       <Td _hover={{ color: "firma.main" }} h={"65px"}>
@@ -138,29 +93,16 @@ export const CreateTable = ({
                       >
                         {firstLetterToCapital(status)}
                       </Td>
-                      {isMember ? (
+
+                      {isMember && (
                         <Td>
                           <Button>Assess</Button>
-                        </Td>
-                      ) : (
-                        <Td>
-                          <Button
-                            bg={"#F8F9FA"}
-                            color={"firma.shade"}
-                            border={"1px solid white"}
-                            _hover={{
-                              bg: "#F8F9FA",
-                              color: "firma.shade",
-                              cursor: "default",
-                            }}
-                          >
-                            Assess
-                          </Button>
                         </Td>
                       )}
                     </Tr>
                   )
-                })}
+                }
+              )}
             </Tbody>
           </Table>
         </TableContainer>
@@ -168,7 +110,7 @@ export const CreateTable = ({
     )
   } else if (topicTitle.toLowerCase() === "open positions") {
     if (!data.length) {
-      return <NoData topicTitle={topicTitle} text="No open positions" />
+      return null
     }
 
     return (

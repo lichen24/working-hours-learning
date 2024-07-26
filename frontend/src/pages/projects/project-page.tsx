@@ -1,25 +1,27 @@
 import { Button, Divider, Flex, Spacer, Text } from "@chakra-ui/react"
 import { Link } from "@tanstack/react-router"
-import { useEffect } from "react"
+import { useEffect, useState } from "react"
 import { BsCalendar, BsChevronRight } from "react-icons/bs"
 import { PageContainer } from "../../components/page-container"
 import { Tag } from "../../components/tag"
+import { useAuth } from "../../hooks/use-auth"
 import { Route } from "../../routes/_auth/projects/$projectId"
-import { Project } from "../../types/project"
+import { dateFormat } from "../../utils/date-utils"
 import { CreateTable } from "./components/create-table"
 
 export const ProjectPage = () => {
   const project = Route.useLoaderData()
 
+  const [currentProjectMembers, setCurrentProjectMembers] = useState(true)
+
+  const { user } = useAuth()
+  const isMember = project.projectMembers.some(
+    ({ userId }) => userId === user?.id
+  )
+
   useEffect(() => {
     window.scrollTo(0, 0)
   }, [])
-
-  // Function to handle the application logic
-  const handleApplyPosition = (project: Project) => {
-    alert(`Applied to position in project: ${project.name}`)
-    // TODO: application logic, e.g., API call
-  }
 
   return (
     <PageContainer>
@@ -43,7 +45,7 @@ export const ProjectPage = () => {
         direction={"column"}
         p={"10px"}
       >
-        {/* Project name and status */}
+        {/* Project name, status and apply position btn? */}
         <Flex
           align={"center"}
           justifyContent={"space-between"}
@@ -57,15 +59,9 @@ export const ProjectPage = () => {
 
           <Flex align={"center"}>
             <Tag text={project.status} category={"status"} />
+
             {project.status.toLowerCase() === "ongoing" && (
-              <Button
-                bg="firma.blue"
-                color="white"
-                onClick={() => handleApplyPosition(project)}
-                ml={4}
-              >
-                Apply Position
-              </Button>
+              <Button ml={4}>Apply Position</Button>
             )}
           </Flex>
         </Flex>
@@ -90,6 +86,7 @@ export const ProjectPage = () => {
               Project manager:
             </Text>
 
+            {/* Get active pm */}
             {project.projectMembers.length ? (
               project.projectMembers.map(
                 ({ userId, roles, status, firstName, lastName }) => {
@@ -114,46 +111,31 @@ export const ProjectPage = () => {
 
           <Spacer />
 
+          {/* Start and end dates */}
           <Flex align={"center"} wrap={"wrap"} py={1}>
             {project.startDate && (
               <>
-                <BsCalendar color={"firma.shade"} size={16} />
+                <BsCalendar color={"#8385A4"} size={16} />
 
                 <Text color={"firma.shade"} px={2}>
                   Start:
                 </Text>
 
-                <Text
-                  pr={4}
-                >{`${new Date(project.startDate).toDateString()}`}</Text>
+                <Text pr={4}>{dateFormat(project.startDate)}</Text>
               </>
             )}
 
             {project.endDate && (
               <>
-                <BsCalendar color={"firma.shade"} size={16} />
+                <BsCalendar color={"#8385A4"} size={16} />
 
                 <Text color={"firma.shade"} px={2}>
                   End:
                 </Text>
 
-                <Text
-                  pr={4}
-                >{`${new Date(project.endDate).toDateString()}`}</Text>
+                <Text pr={4}>{dateFormat(project.endDate)}</Text>
               </>
             )}
-
-            {/* FIXME: add deadline once it's been decided on */}
-            {/* {project.endDate && (
-              <>
-                <Flex shrink={0} align={"center"}>
-                  <BsCalendar color={"#EA3C3C"} size={16} />
-                  <Text color={"#EA3C3C"} px={2}>
-                    Deadline: {`${new Date(project.endDate).toDateString()}`}
-                  </Text>
-                </Flex>
-              </>
-            )} */}
           </Flex>
         </Flex>
 
@@ -203,17 +185,46 @@ export const ProjectPage = () => {
 
           <Divider pt={"30px"} />
 
+          <Flex align={"center"}>
+            <Text color={"firma.shade"} py={"25px"}>
+              PROJECT MEMBERS
+            </Text>
+
+            <Button
+              ml={"15px"}
+              variant={currentProjectMembers ? undefined : "white"}
+              onClick={() => setCurrentProjectMembers(true)}
+            >
+              Current
+            </Button>
+
+            <Button
+              ml={"5px"}
+              variant={currentProjectMembers ? "white" : undefined}
+              onClick={() => setCurrentProjectMembers(false)}
+            >
+              Former
+            </Button>
+          </Flex>
+
           {/* Tables */}
-          <CreateTable
-            data={project.projectMembers}
-            topicTitle={"PROJECT MEMBERS"}
-            text={""}
-          />
+          {currentProjectMembers ? (
+            <CreateTable
+              data={project.projectMembers}
+              topicTitle={"PROJECT MEMBERS"}
+              isMember={isMember}
+            />
+          ) : (
+            <CreateTable
+              data={[]}
+              topicTitle={"PROJECT MEMBERS"}
+              isMember={isMember}
+            />
+          )}
 
           <CreateTable
             data={project.openPositionsOnProject}
             topicTitle={"OPEN POSITIONS"}
-            text={""}
           />
         </Flex>
       </Flex>
