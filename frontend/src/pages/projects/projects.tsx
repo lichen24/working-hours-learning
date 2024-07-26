@@ -15,8 +15,8 @@ export const Projects = () => {
   const projects = Route.useLoaderData()
 
   const [sortingValues, setSortingValues] = useState<string[]>([])
-  const [nameSearchValue, setNameSearchValue] = useState<string>("")
-  const [memberName, setMemberName] = useState<string>("")
+  const [nameSearchValue, setNameSearchValue] = useState("")
+  const [memberName, setMemberName] = useState("")
   // Only these one are matching to the filtering values
   const [projectsShown, setProjectShown] = useState<Project[]>([])
 
@@ -49,10 +49,26 @@ export const Projects = () => {
         position={"relative"}
         top={"-180px"} // 'SearchAndFilterElement' is moved on top of the hero image - this has to follow :)
       >
-        <Flex justifyContent="space-between" alignItems="flex-start" mb={"4px"}>
-          <Flex direction="column">
-            <Heading lineHeight="84px">Find Projects</Heading>
+        <Flex direction={"column"}>
+          <Flex align={"baseline"} justify={"space-between"} wrap={"wrap"}>
+            <Heading pr={"20px"}>Find Projects</Heading>
 
+            <Flex alignItems="center" h={"84px"} gap={2}>
+              <Text fontWeight={500} fontSize={"18px"}>
+                Available for a new project:
+              </Text>
+
+              <Switch size="md" />
+            </Flex>
+          </Flex>
+
+          <Flex
+            align={"center"}
+            justify={"space-between"}
+            wrap={"wrap"}
+            pb={"10px"}
+            gap={4}
+          >
             {/* projectsThoseAreShown / projects */}
             {sortingValues.length || nameSearchValue ? (
               <Text color={"firma.shade"}>
@@ -63,23 +79,8 @@ export const Projects = () => {
                 You can find all of theFIRMA projects here.
               </Text>
             )}
-          </Flex>
 
-          <Flex direction="column">
-            <Flex
-              alignItems="center"
-              justifyContent="flex-end"
-              w="100%"
-              h={"84px"}
-            >
-              <Text mr={"10px"} fontWeight={500} fontSize={"20px"}>
-                Available for a new project:
-              </Text>
-
-              <Switch size="lg" />
-            </Flex>
-
-            <Flex align="center" justifyContent="flex-end" w="100%">
+            <Flex align="center">
               <Icon as={BsCalendar} color="firma.red" mr={"4px"} />
 
               {/* TODO once data is in backend */}
