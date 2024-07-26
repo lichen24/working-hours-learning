@@ -23,7 +23,6 @@ export const NotificationMenu = () => {
     setUnreadNotifications(
       data.filter((notification) => !notification.isRead).length
     )
-    console.log(unreadNotifications)
   }
 
   useEffect(() => {
