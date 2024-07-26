@@ -1,5 +1,6 @@
 import {
   Box,
+  Divider,
   Flex,
   IconButton,
   Menu,
@@ -43,6 +44,7 @@ export const NotificationMenu = () => {
           fontSize={"20px"}
           icon={<BsBell />}
         />
+
         {unreadNotifications > 0 && (
           <Box
             position={"absolute"}
@@ -77,24 +79,34 @@ export const NotificationMenu = () => {
           </Text>
         </Flex>
 
-        {notifications.map((notification) => (
-          <Flex
-            key={notification.id}
-            direction={"column"}
-            px={"14px"}
-            py={"5px"}
-            borderBottom="2px solid #E9ECEF"
-            borderLeft={notification.isRead ? "none" : "4px solid #6473FF"}
-            pl={notification.isRead ? "18px" : "14px"}
-            _hover={{ bg: "gray.100", cursor: "pointer" }}
-          >
-            <Text fontWeight={500}>
-              {notification.title} - {notification.content}
-            </Text>
+        <Flex maxH={"300px"} overflowY={"scroll"} direction={"column"}>
+          {notifications.map((notification) => (
+            <Flex key={notification.id} direction={"column"}>
+              <Flex
+                direction={"column"}
+                px={"14px"}
+                py={"5px"}
+                borderLeft={notification.isRead ? "none" : "4px solid #6473FF"}
+                pl={notification.isRead ? "18px" : "14px"}
+                bg={notification.isRead ? "white" : "#6473FF20"}
+                _hover={{
+                  boxShadow: "0px 0px 4px #6473FF50",
+                  cursor: "pointer",
+                }}
+              >
+                <Text fontWeight={500}>
+                  {notification.title} - {notification.content}
+                </Text>
 
-            <Text fontSize={"14px"}>{dateFormat(notification.createdAt)}</Text>
-          </Flex>
-        ))}
+                <Text fontSize={"14px"}>
+                  {dateFormat(notification.createdAt)}
+                </Text>
+              </Flex>
+
+              <Divider borderColor={"firma.shade"} />
+            </Flex>
+          ))}
+        </Flex>
       </MenuList>
     </Menu>
   )
