@@ -6,6 +6,9 @@ import { Staff } from "../types/staff"
 import { API } from "./config"
 
 export const fetchProjects = async () => {
+  // !DEBUG - Add a delay of 10 seconds
+  // await new Promise((resolve) => setTimeout(resolve, 10000))
+
   const response = await API<Project[]>("/api/v1/project")
     .then(({ data }) => {
       return data
