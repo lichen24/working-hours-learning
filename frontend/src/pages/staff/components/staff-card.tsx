@@ -22,22 +22,37 @@ export const StaffCard = ({ profile }: Props) => {
           mx={"auto"}
         />
 
-        <Text marginTop="10px">
+        <Text marginTop="10px" fontWeight={600} textDecor={""}>
           {profile.lastName} {profile.firstName}
         </Text>
       </Link>
 
       <Flex align={"center"} gap={2} justify={"center"}>
         <Text fontSize="14px" color="firma.shade">
-          {profile.email}
+          {/* {profile.email} */}
+          @edu.turkuamk.fi
         </Text>
       </Flex>
 
-      {profile.discordUsername && (
+      <Flex
+        align={"center"}
+        justify={"center"}
+        gap={3}
+        fontSize={"18px"}
+        mt={"4px"}
+      >
+        {/* <BsAt fontSize={"24px"} /> */}
+        <BsDiscord style={{ marginRight: "4px" }} />
+        <BsLinkedin />
+      </Flex>
+
+      {/* These are commented out since the final design hasn't been accepted yet */}
+
+      {/* {profile.discordUsername && (
         <Flex align={"center"} gap={2} justify={"center"}>
           <BsDiscord />
           <Text fontSize="14px" color="firma.shade">
-            {profile.discordUsername}
+            Discord
           </Text>
         </Flex>
       )}
@@ -46,10 +61,10 @@ export const StaffCard = ({ profile }: Props) => {
         <Flex align={"center"} gap={2} justify={"center"}>
           <BsLinkedin />
           <Text fontSize="14px" color="firma.shade">
-            {profile.linkedInLink}
+            LinkedIn
           </Text>
         </Flex>
-      )}
+      )} */}
     </Box>
   )
 }
