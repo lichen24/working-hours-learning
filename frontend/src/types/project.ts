@@ -9,6 +9,14 @@ export interface ProjectMember {
   leftAt: Date
 }
 
+interface ProjectPhase {
+  id: string
+  phase: number
+  startDate: Date | null
+  endDate: Date | null
+  projectId: string
+}
+
 export interface OpenPosition {
   role: string
   skills: string[]
@@ -24,15 +32,14 @@ export interface Project {
   id: string
   name: string
   description: string
-  type: string
-  status: string
+  type: "INTERNAL" | "EXTERNAL"
+  status: "UPCOMING" | "ONGOING" | "COMPLETED"
   languages: Language[]
   projectMembers: ProjectMember[]
   isUnderNDA: boolean
-  openPositions: "Open positions" | "No open positions"
   openPositionsOnProject: OpenPosition[]
   skillsInProject: string[]
   startDate: Date
   endDate: Date
-  projectPhases: string[]
+  projectPhases: ProjectPhase[]
 }

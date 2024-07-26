@@ -11,9 +11,7 @@ import { CreateTable } from "./components/create-table"
 
 export const ProjectPage = () => {
   const project = Route.useLoaderData()
-
   const [currentProjectMembers, setCurrentProjectMembers] = useState(true)
-
   const { user } = useAuth()
   const isMember = project.projectMembers.some(
     ({ userId }) => userId === user?.id
@@ -60,9 +58,10 @@ export const ProjectPage = () => {
           <Flex align={"center"}>
             <Tag text={project.status} category={"status"} />
 
-            {project.status.toLowerCase() === "ongoing" && (
-              <Button ml={4}>Apply Position</Button>
-            )}
+            {project.status !== "COMPLETED" &&
+              project.openPositionsOnProject.length > 0 && (
+                <Button ml={4}>Apply Position</Button>
+              )}
           </Flex>
         </Flex>
 
@@ -185,13 +184,12 @@ export const ProjectPage = () => {
 
           <Divider pt={"30px"} />
 
-          <Flex align={"center"}>
-            <Text color={"firma.shade"} py={"25px"}>
-              PROJECT MEMBERS
-            </Text>
+          <Flex align={"center"} mt={"20px"}>
+            <Text color={"firma.shade"}>PROJECT MEMBERS</Text>
 
             <Button
               ml={"15px"}
+              size={"sm"}
               variant={currentProjectMembers ? undefined : "white"}
               onClick={() => setCurrentProjectMembers(true)}
             >
@@ -200,6 +198,7 @@ export const ProjectPage = () => {
 
             <Button
               ml={"5px"}
+              size={"sm"}
               variant={currentProjectMembers ? "white" : undefined}
               onClick={() => setCurrentProjectMembers(false)}
             >

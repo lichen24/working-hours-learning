@@ -13,21 +13,14 @@ import {
 import { Link } from "@tanstack/react-router"
 import { Tag } from "../../../components/tag"
 import { OpenPosition, ProjectMember } from "../../../types/project"
-import { firstLetterToCapital } from "../../../utils/first-letter-to-capital"
 
 interface Props {
   data: any
   topicTitle: string
-  handleApplyPosition?: () => void
   isMember?: boolean
 }
 
-export const CreateTable = ({
-  data,
-  topicTitle,
-  handleApplyPosition,
-  isMember = false,
-}: Props) => {
+export const CreateTable = ({ data, topicTitle, isMember = false }: Props) => {
   /*
     Project members table
 
@@ -40,7 +33,11 @@ export const CreateTable = ({
 
   if (topicTitle.toLowerCase() === "project members") {
     if (!data.length) {
-      return <Text fontWeight={500}>No project members</Text>
+      return (
+        <Text fontWeight={500} mt={"10px"}>
+          No members
+        </Text>
+      )
     }
 
     return (
@@ -51,7 +48,6 @@ export const CreateTable = ({
               <Tr bg={"#F8F9FA"} color={"#8385A4"} border={border} h={"40px"}>
                 <Th w={"200px"}>Name</Th>
                 <Th border={border}>Role</Th>
-                <Th w={"152px"}>Status</Th>
 
                 {isMember && (
                   <Th border={border} w={"152px"}>
@@ -63,7 +59,7 @@ export const CreateTable = ({
 
             <Tbody>
               {(data as ProjectMember[]).map(
-                ({ userId, firstName, lastName, roles, status }) => {
+                ({ userId, firstName, lastName, roles }) => {
                   return (
                     <Tr key={userId} bg={"white"} border={border}>
                       <Td _hover={{ color: "firma.main" }} h={"65px"}>
@@ -75,23 +71,12 @@ export const CreateTable = ({
                         </Link>
                       </Td>
 
-                      <Td border={border}>
+                      <Td border={border} left={"-10px"} position={"relative"}>
                         <Flex wrap={"wrap"}>
                           {roles.map((role) => {
                             return <Tag key={role} text={role} />
                           })}
                         </Flex>
-                      </Td>
-
-                      <Td
-                        color={
-                          status.toLowerCase() === "active"
-                            ? "firma.green"
-                            : "firma.red"
-                        }
-                        border={border}
-                      >
-                        {firstLetterToCapital(status)}
                       </Td>
 
                       {isMember && (
@@ -124,14 +109,11 @@ export const CreateTable = ({
             <Thead>
               <Tr bg={"#F8F9FA"} color={"#8385A4"} border={border} h={"40px"}>
                 <Th w={"200px"}>Role</Th>
+
                 <Th border={border}>Skills</Th>
 
                 <Th border={border} w={"152px"}>
                   Open Positions
-                </Th>
-
-                <Th border={border} w={"152px"}>
-                  Apply
                 </Th>
               </Tr>
             </Thead>
@@ -141,6 +123,7 @@ export const CreateTable = ({
                 return (
                   <Tr key={role} bg={"white"}>
                     <Td>{role}</Td>
+
                     <Td border={border}>
                       <Flex wrap={"wrap"} left={"-10px"} position={"relative"}>
                         {skills.map((skill: string) => {
@@ -151,10 +134,6 @@ export const CreateTable = ({
 
                     <Td border={border} textAlign={"center"} fontWeight={600}>
                       {count}
-                    </Td>
-
-                    <Td border={border}>
-                      <Button onClick={handleApplyPosition}>Apply</Button>
                     </Td>
                   </Tr>
                 )
