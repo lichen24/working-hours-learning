@@ -1,11 +1,20 @@
-import { Flex } from "@chakra-ui/react"
-import { faCircleNotch } from "@fortawesome/free-solid-svg-icons"
-import { FontAwesomeIcon } from "@fortawesome/react-fontawesome"
+import { Flex, Spinner } from "@chakra-ui/react"
 
 export const Loading = () => {
   return (
-    <Flex alignItems={"center"} justifyContent={"center"} height={"100vh"}>
-      <FontAwesomeIcon icon={faCircleNotch} size="2xl" spin />
+    <Flex
+      alignItems={"center"}
+      justifyContent={"center"}
+      h={"calc(100vh - 80px)"}
+      w={"full"}
+    >
+      <Spinner
+        size={"xl"}
+        thickness="5px"
+        speed={"1s"}
+        color={"firma.main"}
+        emptyColor={"#6473FF30"}
+      />
     </Flex>
   )
 }
