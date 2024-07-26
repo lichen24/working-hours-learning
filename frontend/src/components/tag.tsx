@@ -1,4 +1,5 @@
 import { Box } from "@chakra-ui/react"
+import { capitalize } from "../utils/text-utils"
 
 interface Props {
   text: string
@@ -24,7 +25,7 @@ export const Tag = ({ text, category }: Props) => {
       }
       break
 
-    case "status":
+    case "projectStatus":
       bg = "transparent"
       switch (text.toLowerCase()) {
         case "ongoing":
@@ -80,7 +81,7 @@ export const Tag = ({ text, category }: Props) => {
       w={"fit-content"}
       whiteSpace="nowrap"
     >
-      {text}
+      {capitalize(text)}
     </Box>
   )
 }

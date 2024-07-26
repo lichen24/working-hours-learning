@@ -1,7 +1,6 @@
 import { Container, Divider, Heading, Text } from "@chakra-ui/react"
 import { useState } from "react"
-
-import { firstLetterToCapital } from "../../utils/first-letter-to-capital"
+import { capitalize } from "../../utils/text-utils"
 import { PlaybookTerms } from "./components/playbook-terms"
 import { StatusSelection } from "./components/status-selection"
 
@@ -28,7 +27,7 @@ export const Playbooks = () => {
             mb={8}
             textAlign="right"
           >
-            Status: {firstLetterToCapital(status)}
+            Status: {capitalize(status)}
           </Heading>
 
           <Text fontSize={["md", "lg"]} color="firma.shade" mb={4}>
