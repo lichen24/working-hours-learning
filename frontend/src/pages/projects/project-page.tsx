@@ -56,7 +56,7 @@ export const ProjectPage = () => {
           </Text>
 
           <Flex align={"center"}>
-            <Tag text={project.status} category={"status"} />
+            <Tag text={project.status} category={"projectStatus"} />
 
             {project.status !== "COMPLETED" &&
               project.openPositionsOnProject.length > 0 && (
