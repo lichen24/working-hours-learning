@@ -7,7 +7,7 @@ Also after modification check that everything is still working as expected.
 (Mostly that the UI is still looking pretty)
 */
 
-export const projectStatuses = ["Ongoing", "Upcoming", "Finished"]
+export const projectStatuses = ["Ongoing", "Upcoming", "Completed"]
 
 export const positions = ["Open positions", "No open positions"]
 
