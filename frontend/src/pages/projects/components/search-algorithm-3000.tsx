@@ -9,9 +9,9 @@ import {
 import { Project } from "../../../types/project"
 
 export const searchAlgorithm3000 = (
-  nameSearchValue: string,
   projects: Project[],
   sortingValues: string[],
+  nameSearchValue: string,
   setMemberName: (value: string) => void
 ): Project[] => {
   let projectsToShow = projects
@@ -19,11 +19,12 @@ export const searchAlgorithm3000 = (
   // Remove all of the highlighted names
   setMemberName("")
 
-  // Filter by project name
+  // --- Filter by project name ---
   if (nameSearchValue) {
     projectsToShow = projectsToShow.filter(({ name }) =>
       name.toLowerCase().includes(nameSearchValue.toLowerCase())
     )
+
     // If no project names are found, search by projectMembers names
     if (!projectsToShow.length) {
       projectsToShow = projects.filter(({ projectMembers }) =>
@@ -33,6 +34,7 @@ export const searchAlgorithm3000 = (
           return name.toLowerCase().startsWith(nameSearchValue.toLowerCase())
         })
       )
+
       // Highlight the name of the member
       if (nameSearchValue.length > 2) {
         setMemberName(nameSearchValue)
@@ -40,7 +42,7 @@ export const searchAlgorithm3000 = (
     }
   }
 
-  // Filter by sorting values
+  // --- Filter by sorting values ---
   if (sortingValues.length) {
     sortingValues.forEach((value) => {
       if (projectStatuses.includes(value)) {
@@ -50,14 +52,13 @@ export const searchAlgorithm3000 = (
       }
 
       if (positions.includes(value)) {
-        projectsToShow = projectsToShow.filter((project) => {
-          const positions = project.openPositionsOnProject.some(
-            ({ count }) => count > 0
-          )
-            ? "Open positions"
-            : "No open positions"
-          positions.toLowerCase() === value.toLowerCase()
-        })
+        projectsToShow = projectsToShow.filter(
+          (project) =>
+            (project.openPositionsOnProject.length > 0 &&
+              value === "Open positions") ||
+            (project.openPositionsOnProject.length === 0 &&
+              value === "No open positions")
+        )
       }
 
       if (projectTypes.includes(value)) {

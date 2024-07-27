@@ -23,9 +23,9 @@ export const Projects = () => {
   // Filter the projects
   useEffect(() => {
     const projectsToShow = searchAlgorithm3000(
-      nameSearchValue,
       projects,
       sortingValues,
+      nameSearchValue,
       setMemberName
     )
     setProjectShown(projectsToShow)
