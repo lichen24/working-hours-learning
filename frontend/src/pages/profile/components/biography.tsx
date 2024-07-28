@@ -12,6 +12,11 @@ interface Props {
 }
 
 export const Biography = ({ profileId, bio, roles, skills }: Props) => {
+  const interestedRoles = roles.filter((role) => role.isInterested)
+  const notInterestedRoles = roles.filter((role) => !role.isInterested)
+  const mySkills = skills.filter((skill) => !skill.wantToLearn)
+  const skillsToLearn = skills.filter((skill) => skill.wantToLearn)
+
   return (
     <Flex direction={"column"} pt={"20px"}>
       <Text color={"firma.shade"}>ABOUT ME</Text>
@@ -22,17 +27,21 @@ export const Biography = ({ profileId, bio, roles, skills }: Props) => {
         <Flex direction={"column"}>
           <Text color={"firma.shade"}>INTERESTED IN ROLES</Text>
 
-          <Flex
-            direction={"column"}
-            left={"-10px"}
-            position={"relative"}
-            mt={"10px"}
-          >
-            {roles.map(
-              ({ name, isInterested }) =>
-                isInterested && <Tag key={name} text={name} />
-            )}
-          </Flex>
+          {interestedRoles.length > 0 ? (
+            <Flex
+              direction={"column"}
+              left={"-10px"}
+              position={"relative"}
+              mt={"10px"}
+            >
+              {roles.map(
+                ({ name, isInterested }) =>
+                  isInterested && <Tag key={name} text={name} />
+              )}
+            </Flex>
+          ) : (
+            <Text mt={"20px"}>No roles added.</Text>
+          )}
         </Flex>
 
         <Center>
@@ -42,12 +51,21 @@ export const Biography = ({ profileId, bio, roles, skills }: Props) => {
         <Flex direction={"column"}>
           <Text color={"firma.shade"}>NOT INTERESTED IN ROLES</Text>
 
-          <Flex wrap={"wrap"} left={"-10px"} position={"relative"} mt={"10px"}>
-            {roles.map(
-              ({ name, isInterested }) =>
-                !isInterested && <Tag key={name} text={name} />
-            )}
-          </Flex>
+          {notInterestedRoles.length > 0 ? (
+            <Flex
+              wrap={"wrap"}
+              left={"-10px"}
+              position={"relative"}
+              mt={"10px"}
+            >
+              {roles.map(
+                ({ name, isInterested }) =>
+                  !isInterested && <Tag key={name} text={name} />
+              )}
+            </Flex>
+          ) : (
+            <Text mt={"20px"}>No roles added.</Text>
+          )}
         </Flex>
       </Flex>
 
@@ -56,26 +74,36 @@ export const Biography = ({ profileId, bio, roles, skills }: Props) => {
       </Text>
 
       <Flex wrap={"wrap"} left={"-10px"} position={"relative"} mt={"10px"}>
-        <Flex wrap={"wrap"}>
-          {skills.map(({ name, wantToLearn }) => {
-            if (!wantToLearn) {
-              return <Tag key={name} text={name} />
-            }
-          })}
-        </Flex>
+        {mySkills.length > 0 ? (
+          <Flex wrap={"wrap"}>
+            {skills.map(({ name, wantToLearn }) => {
+              if (!wantToLearn) {
+                return <Tag key={name} text={name} />
+              }
+            })}
+          </Flex>
+        ) : (
+          <Text ml={"10px"} mt={"10px"}>
+            No skills added.
+          </Text>
+        )}
       </Flex>
 
       <Text color={"firma.shade"} mt={"20px"}>
         SKILLS I WOULD LIKE TO LEARN
       </Text>
 
-      <Flex justifyContent={"space-between"} mt={"10px"}>
-        <Flex wrap={"wrap"} left={"-10px"} position={"relative"}>
-          {skills.map(
-            ({ name, wantToLearn }) =>
-              wantToLearn && <Tag key={name} text={name} />
-          )}
-        </Flex>
+      <Flex justifyContent={"space-between"} mt={"20px"}>
+        {skillsToLearn.length > 0 ? (
+          <Flex wrap={"wrap"} left={"-10px"} position={"relative"}>
+            {skills.map(
+              ({ name, wantToLearn }) =>
+                wantToLearn && <Tag key={name} text={name} />
+            )}
+          </Flex>
+        ) : (
+          <Text>No skills added.</Text>
+        )}
 
         <Link to={"/profile/$profileId/edit"} params={{ profileId }}>
           <Button rightIcon={<EditIcon />} mt={"auto"}>
