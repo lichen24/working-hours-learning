@@ -1,12 +1,5 @@
-import { ChevronRightIcon, EditIcon } from "@chakra-ui/icons"
-import {
-  Button,
-  Flex,
-  Heading,
-  IconButton,
-  Image,
-  Text,
-} from "@chakra-ui/react"
+import { ChevronRightIcon } from "@chakra-ui/icons"
+import { Button, Flex, Heading, Image, Text } from "@chakra-ui/react"
 import { Link } from "@tanstack/react-router"
 import { useEffect, useState } from "react"
 import defaultProfileBg from "../../assets/default-profile-bg.png"
@@ -16,9 +9,7 @@ import { Information } from "./components/information"
 
 export const EditProfile = () => {
   const profile = Route.useLoaderData()
-
   const name = `${profile.firstName} ${profile.lastName}`
-
   const [profileData, setProfileData] = useState(profile)
 
   useEffect(() => {
@@ -84,7 +75,8 @@ export const EditProfile = () => {
         <Flex minH={"150px"} maxH={"250px"} position={"relative"}>
           <Image src={defaultProfileBg} alt={name} />
 
-          <IconButton
+          {/* Change profile background - for later versions */}
+          {/* <IconButton
             aria-label="Change profile background"
             icon={<EditIcon />}
             position={"absolute"}
@@ -92,7 +84,7 @@ export const EditProfile = () => {
             bottom={"5px"}
             mt={"100px"}
             variant={"white"}
-          />
+          /> */}
         </Flex>
 
         {/* Profile img, name, and other info */}
@@ -105,11 +97,16 @@ export const EditProfile = () => {
           <Flex flexShrink={0} position={"relative"}>
             <Image
               src={profile.profileImage}
-              alt={name}
+              bg={"white"}
+              borderRadius={"full"}
+              border={"4px solid"}
+              borderColor={"firma.whiteBg"}
+              alt={name + " profile picture"}
               h={{ sm: "100px", md: "150px" }}
             />
 
-            <IconButton
+            {/* Change profile picture - for later versions */}
+            {/* <IconButton
               aria-label="Change profile picture"
               icon={<EditIcon />}
               position={"absolute"}
@@ -117,7 +114,7 @@ export const EditProfile = () => {
               bottom={0}
               mt={"100px"}
               variant={"white"}
-            />
+            /> */}
           </Flex>
 
           <Flex direction={"column"} ml={"20px"} h={"90px"} w={"full"}>

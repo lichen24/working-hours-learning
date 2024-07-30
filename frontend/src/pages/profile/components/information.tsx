@@ -1,30 +1,44 @@
 import {
-  Checkbox,
+  Button,
   Flex,
   Heading,
-  Icon,
   Input,
   InputGroup,
   InputLeftElement,
+  Menu,
+  MenuButton,
+  MenuItem,
+  MenuList,
+  Switch,
   Text,
   Textarea,
 } from "@chakra-ui/react"
+import {
+  BsBackpack,
+  BsBook,
+  BsCalendar,
+  BsChevronDown,
+  BsEnvelope,
+  BsPerson,
+} from "react-icons/bs"
+import { IconBox } from "../../../components/icon-box"
 import { Profile } from "../../../types/profile"
 
 interface InputElementProps {
   text: string
   value: string
   type?: string
+  icon: React.ReactNode
 }
 
-const InputElement = ({ text, value, type }: InputElementProps) => {
+const InputElement = ({ text, value, type, icon }: InputElementProps) => {
   return (
-    <Flex direction={"column"} mr={"20px"} mt={"10px"}>
-      <Text>{text}</Text>
+    <Flex direction={"column"} mt={"10px"} mr={"15px"}>
+      <Text fontSize={"15px"}>{text}</Text>
 
       <InputGroup>
-        <InputLeftElement pointerEvents="none">
-          <Icon color="gray.300" />
+        <InputLeftElement pointerEvents="none" h={"50px"} pl={"15px"}>
+          {icon}
         </InputLeftElement>
 
         <Input
@@ -33,9 +47,11 @@ const InputElement = ({ text, value, type }: InputElementProps) => {
           placeholder={`Enter ${text}`}
           bg={"#F8F9FA"}
           border={"1px solid #E9ECEF"}
-          borderRadius={"20px"}
+          borderRadius={"full"}
           defaultValue={value}
-          w={"320px"}
+          pl={"45px"}
+          w={"326px"}
+          h={"50px"}
           required
         />
       </InputGroup>
@@ -43,42 +59,46 @@ const InputElement = ({ text, value, type }: InputElementProps) => {
   )
 }
 
-interface CheckboxElementProps {
-  text: string
-  value: any
+interface MenuWithIconProps {
+  icon: React.ReactNode
+  title: string
 }
 
-const CheckboxElement = ({ text, value }: CheckboxElementProps) => {
+const MenuWithIcon = ({ icon, title }: MenuWithIconProps) => {
   return (
-    <Flex
-      align={"center"}
-      gap={2}
-      bg={"#F8F9FA"}
-      border={"1px solid #E9ECEF"}
-      borderRadius={"20px"}
-      px={"12px"}
-      py={"7px"}
-      mr={"20px"}
-      mt={"10px"}
-      w={"280px"}
-    >
-      <Icon color="gray.300" />
+    <Flex mt={"22.5px"} mr={"15px"}>
+      <Menu>
+        <IconBox icon={icon} size={"50px"} />
 
-      <Text pl={"4px"}>{text}</Text>
+        <MenuButton
+          as={Button}
+          rightIcon={<BsChevronDown />}
+          variant={"white"}
+          bg={"transparent"}
+          border={"none"}
+          color={"firma.text"}
+          w={"260px"}
+          h={"50px"}
+          textAlign={"left"}
+          _hover={{ boxShadow: "none" }}
+        >
+          <Text
+            color={"firma.shade"}
+            fontSize={"15px"}
+            position={"relative"}
+            top={"-5px"}
+          >
+            {title}
+          </Text>
+          get values from backend
+        </MenuButton>
 
-      <Checkbox
-        id={text}
-        size={"lg"}
-        bg={"shade.100"}
-        ml={"auto"}
-        _checked={{
-          "& .chakra-checkbox__control": {
-            background: "firma.main",
-            borderColor: "firma.main",
-          },
-        }}
-        defaultChecked={Boolean(value)}
-      />
+        <MenuList>
+          <MenuItem>Track 1</MenuItem>
+          <MenuItem>Track 2</MenuItem>
+          <MenuItem>Track 3</MenuItem>
+        </MenuList>
+      </Menu>
     </Flex>
   )
 }
@@ -96,32 +116,40 @@ export const Information = ({ profile }: Props) => {
       gap={"20px"}
       px={"30px"}
     >
+      <Flex alignItems="center" gap={2}>
+        <Text>Available for a new project:</Text>
+
+        <Switch size="md" value={profile.isAvailable.toString()} />
+      </Flex>
+
       <Heading size={"md"}>Information</Heading>
 
       {/* Text Inputs */}
-      <Flex wrap={"wrap"}>
-        <InputElement text={"First Name"} value={profile.firstName} />
-
-        <InputElement text={"Last Name"} value={profile.lastName} />
-
-        <InputElement text={"Email"} value={profile.email} type={"email"} />
-
+      <Flex wrap={"wrap"} align={"center"}>
         <InputElement
-          text={"Class Name"}
-          value={profile.studentProfile?.studyTrack || ""}
+          text={"First Name"}
+          value={profile.firstName}
+          icon={<BsPerson />}
         />
-      </Flex>
-
-      {/* Checkboxes */}
-      <Flex wrap={"wrap"}>
-        <CheckboxElement
-          text={"Available For a New Project"}
-          value={profile.isAvailable}
+        <InputElement
+          text={"Last Name"}
+          value={profile.lastName}
+          icon={<BsPerson />}
+        />
+        <InputElement
+          text={"Email"}
+          value={profile.email}
+          type={"email"}
+          icon={<BsEnvelope />}
         />
 
-        <CheckboxElement
-          text={"Graduated"}
-          value={profile.studentProfile?.hasGraduated}
+        <MenuWithIcon icon={<BsBackpack />} title={"Competence Track"} />
+
+        <MenuWithIcon icon={<BsBook />} title={"Study Track"} />
+
+        <MenuWithIcon
+          icon={<BsCalendar />}
+          title={"Year of Starting Studies"}
         />
       </Flex>
 
