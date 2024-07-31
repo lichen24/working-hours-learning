@@ -1,0 +1,2 @@
+### Get a list of all personnel
+GET http://localhost:3001/api/v1/personnel
