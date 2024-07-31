@@ -2,7 +2,7 @@
 GET http://localhost:3001/api/v1/peer-assessments
 
 ### Get peer assessment by it's ID
-GET http://localhost:3001/api/v1/peer-assessments/peerassessment 10
+GET http://localhost:3001/api/v1/peer-assessments/peerassessment10
 
 
 ### Get all peer assessment by specific assesser's ID
