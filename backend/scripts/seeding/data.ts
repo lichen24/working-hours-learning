@@ -709,7 +709,7 @@ export const hardcodedSelfAssessments: CreateSelfAssessmentSeed[] = [
 
 export const hardcodedPeerAssessments: CreatePeerAssessmentSeed[] = [
   {
-    id: "peerassessment ",
+    id: "peerassessment",
     assesserId: uuid(),
     assessedId: uuid(),
     courseId: hardcodedCourse[3].id,
@@ -727,7 +727,7 @@ export const hardcodedPeerAssessments: CreatePeerAssessmentSeed[] = [
     freeWord: "",
   },
   {
-    id: "peerassessment ",
+    id: "peerassessment",
     assesserId: uuid(),
     assessedId: uuid(),
     courseId: hardcodedCourse[1].id,
