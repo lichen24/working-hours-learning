@@ -10,8 +10,6 @@
 
 **Description:**
 
-**Response:**
-
 **Body response:**
 
 ```typescript
@@ -23,5 +21,12 @@
 ```typescript
 
 ```
+
+**Response:**
+
+- 500 Internal Server Error
+- 401 Unauthorized
+  - Not logged in
+- 201 Created or 200 OK
 
 ### Submodules
