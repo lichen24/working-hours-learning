@@ -63,3 +63,32 @@ const createNotificationValidator = z.object({
 - 401 Unauthorized
   - Not logged in
 - 201 Created
+
+## Delete a notification
+
+**Endpoint:** `DELETE /:notificationId`
+
+**Path parameters:**
+
+- `notificationId`: Unique identifier for a notification
+
+**Description:** Deletes an existing notification by using ID
+
+**Zod schema:**
+
+```typescript
+const getNotificationValidator = z.object({
+  params: z.object({
+    notificationId: z.string(),
+  }),
+})
+```
+
+**Response:**
+
+- 500 Internal Server Error
+- 404 Not Found
+  - Notification with that ID not found
+- 401 Unauthorized
+  - Not logged in
+- 200 OK

@@ -468,13 +468,14 @@ async function main() {
   }
 
   for (let i = 0; i < 15; i++) {
-    const notification = hardcodedNotifications[i % 4]
+    const notification = hardcodedNotifications[i % 2]
     const randomUser = usersList[i]
-    const noteId = "Notification " + i
+    const noteId = "Notification" + i
     try {
       await client.notification.create({
         data: {
           ...notification,
+          title: noteId,
           id: noteId,
           userId: randomUser.id,
         },
