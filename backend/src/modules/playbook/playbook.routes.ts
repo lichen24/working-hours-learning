@@ -7,6 +7,8 @@ import { permissionMiddleware } from "../../middleware/permission"
 
 export const playbookRouter = express.Router()
 
+// TODO: Change list into GET
+
 // Get all playbooks
 playbookRouter.get(
   "/",
@@ -33,6 +35,7 @@ playbookRouter.get(
 )
 
 // Get a playbook by course's ID
+// TODO: This needs admin+ permission?
 playbookRouter.get(
   "/course/:courseId",
   authMiddleware.verifyOrThrow,

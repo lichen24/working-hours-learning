@@ -64,14 +64,14 @@ const create = async (input: Prisma.PlayBookEntryUncheckedCreateInput) => {
   if (existingPlaybook.length > 0) {
     throw new RequestError(
       StatusCodes.CONFLICT,
-      "This student has already returned playbook in this semester!"
+      "Playbook has already been returned!"
     )
   }
 
   if (!input.accepted) {
     throw new RequestError(
       StatusCodes.BAD_REQUEST,
-      "Playbook hasn't been filled!(Accepted)"
+      "Playbook hasn't been fully filled!"
     )
   }
 
@@ -79,16 +79,13 @@ const create = async (input: Prisma.PlayBookEntryUncheckedCreateInput) => {
     if (![0, 7, 14].includes(input.internshipLength as number)) {
       throw new RequestError(
         StatusCodes.BAD_REQUEST,
-        "Internship's length must be 0, 7 or 14 weeks."
+        "Internship length must be selected"
       )
     }
   }
 
   if (input.internshipLength && !input.isIntern) {
-    throw new RequestError(
-      StatusCodes.BAD_REQUEST,
-      "Student is not an intern so no internship length allowed!"
-    )
+    throw new RequestError(StatusCodes.BAD_REQUEST, "Not an intern!")
   }
 
   return await client.playBookEntry.create({
@@ -106,10 +103,7 @@ const update = async (
   })
 
   if (!playbook) {
-    throw new RequestError(
-      StatusCodes.NOT_FOUND,
-      "Playbook entry with this ID not found!"
-    )
+    throw new RequestError(StatusCodes.NOT_FOUND, "Playbook entry not found!")
   }
 
   return await client.playBookEntry.update({
