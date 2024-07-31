@@ -1,5 +1,7 @@
 # Event module
 
+By default user needs to be logged in to access anything other than `Login`, `Register` and `Forgot password`.
+
 `/api/v1/events`
 
 ## List all events
@@ -38,6 +40,8 @@ enum EventTypes {
 - 500 Internal Server Error
 - 404 Not Found
   - No events found
+- 401 Unauthorized
+  - Not logged in
 - 200 OK
 
 ## Create a new event
@@ -72,6 +76,8 @@ const createEventValidator = z.object({
 **Response:**
 
 - 500 Internal Server Error
+- 401 Unauthorized
+  - Not logged in
 - 201 Created
 
 ## Update an event
@@ -117,6 +123,8 @@ const updateEventValidator = z.object({
 - 500 Internal Server Error
 - 404 Not Found
   - Event with that ID not found
+- 401 Unauthorized
+  - Not logged in
 - 200 OK
 
 ## Delete an event
@@ -146,4 +154,6 @@ const deleteEventValidator = z.object({
 - 500 Internal Server Error
 - 404 Not Found
   - Event with that ID not found
+- 401 Unauthorized
+  - Not logged in
 - 200 OK

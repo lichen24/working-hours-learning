@@ -1,5 +1,7 @@
 # Notifications module
 
+By default user needs to be logged in to access anything other than `Login`, `Register` and `Forgot password`.
+
 `/api/v1/notifications`
 
 ## List all notifications

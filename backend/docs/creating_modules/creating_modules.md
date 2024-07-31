@@ -20,6 +20,8 @@ The following image is a good example on how to set up backend folder structure.
 
 These files create and handle the connections, data handling and data modifications between database and frontend.
 
+By default the user needs to be logged in to access anything else other than login and register pages.
+
 Use `unauthorized` when a user can also access and `forbidden` when its only related to `access rights`.
 
 Below are links to guides for creating each file.

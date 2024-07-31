@@ -1,5 +1,7 @@
 # Competence track module
 
+By default user needs to be logged in to access anything other than `Login`, `Register` and `Forgot password`.
+
 `/api/v1/competence-tracks`
 
 ## List all competence tracks
@@ -32,6 +34,8 @@ const getCompetenceTrackValidator = z.object({
 - 500 Internal Server Error
 - 404 Not Found
   - No competence tracks found
+- 401 Unauthorized
+  - Not logged in
 - 200 OK
 
 ## Get a competence track by ID
@@ -68,6 +72,8 @@ const getCompetenceTrackValidator = z.object({
 - 500 Internal Server Error
 - 404 Not Found
   - Competence track with that ID not found
+- 401 Unauthorized
+  - Not logged in
 - 200 OK
 
 ## Create a new competence track
@@ -101,6 +107,8 @@ const createCompetenceTrackValidator = z.object({
 - 500 Internal Server Error
 - 403 Forbidden
   - Invalid token
+- 401 Unauthorized
+  - Not logged in
 - 400 Bad Request
   - Competence track with that name already exists
 - 201 Created
@@ -138,8 +146,10 @@ const createCompetenceTrackValidator = z.object({
 **Response:**
 
 - 500 Internal Server Error
-- 403 Forbidden
-  - Invalid token
 - 404 Not Found
   - Competence track with that ID does not exist
+- 403 Forbidden
+  - Invalid token
+- 401 Unauthorized
+  - Not logged in
 - 200 OK

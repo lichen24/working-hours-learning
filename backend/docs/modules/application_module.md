@@ -1,5 +1,7 @@
 # Application module
 
+By default user needs to be logged in to access anything other than `Login`, `Register` and `Forgot password`.
+
 `/api/v1/application`
 
 ## List all applications
@@ -64,6 +66,8 @@ const getApplicationValidator = z.object({
   - Application with that ID not found
 - 403 Forbidden
   - Invalid token
+- 401 Unauthorized
+  - Not logged in
 - 400 Bad Request // Once the proper validation has been implemented
   - Request validation failed
 - 200 OK
@@ -143,6 +147,8 @@ const createApplicationValidator = z.object({
   - Open position not found
 - 403 Forbidden
   - Invalid token
+- 401 Unauthorized
+  - Not logged in
 - 400 Bad Request
   - You must be on a course to apply to projects
 - 200 OK

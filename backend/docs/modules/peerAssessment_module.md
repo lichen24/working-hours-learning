@@ -1,5 +1,7 @@
 # Peer assessment module
 
+By default user needs to be logged in to access anything other than `Login`, `Register` and `Forgot password`.
+
 Assesser should be changed into assessor everywhere at some point in time.
 
 `/api/v1/peer-assessments`
@@ -41,6 +43,8 @@ interface PeerAssessment {
   - Peer assessments not found
 - 403 Forbidden
   - Invalid token
+- 401 Unauthorized
+  - Not logged in
 - 200 OK
 
 ## Get peer assessment by assessment ID
@@ -94,6 +98,8 @@ const getPeerAssessmentByUserIdValidator = z.object({
   - Peer assessment with this ID not found
 - 403 Forbidden
   - Invalid token
+- 401 Unauthorized
+  - Not logged in
 - 200 OK
 
 ## List of peer assessments by assessor ID
@@ -147,6 +153,8 @@ const getPeerAssessmentByUserIdValidator = z.object({
   - Peer assessments not found with this assessor ID
 - 403 Forbidden
   - Invalid token
+- 401 Unauthorized
+  - Not logged in
 - 200 OK
 
 ## List of peer assessments by assessee ID
@@ -200,6 +208,8 @@ const getPeerAssessmentByUserIdValidator = z.object({
   - Peer assessments not found with this assessee's ID
 - 403 Forbidden
   - Invalid token
+- 401 Unauthorized
+  - Not logged in
 - 200 OK
 
 ## Get the average peer assessment grades for a specific course
@@ -245,6 +255,8 @@ const getPeerAssessmentByCourseIdValidator = z.object({
   - Peer assessments for this course not found
 - 403 Forbidden
   - Invalid token
+- 401 Unauthorized
+  - Not logged in
 - 200 OK
 
 ## Create a new peer assessment
@@ -303,6 +315,8 @@ const createPeerAssessmentValidator = z.object({
 - 500 Internal Server Error
 - 404 Not Found
   - Peer assessments not found with this assessee's ID
+- 401 Unauthorized
+  - Not logged in
 - 400 Bad Request
   - You cannot assess yourself
   - You have already assessed this person

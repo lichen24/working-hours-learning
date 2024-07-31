@@ -1,5 +1,7 @@
 # Course module
 
+By default user needs to be logged in to access anything other than `Login`, `Register` and `Forgot password`.
+
 `/api/v1/course`
 
 ## List all courses
@@ -36,6 +38,8 @@ const getCourseValidator = z.object({
 - 500 Internal Server Error
 - 404 Not Found
   - No courses found
+- 401 Unauthorized
+  - Not logged in
 - 200 OK
 
 ## Get a single course
@@ -76,6 +80,8 @@ const getCourseValidator = z.object({
 - 500 Internal Server Error
 - 404 Not Found
   - Course not found
+- 401 Unauthorized
+  - Not logged in
 - 200 OK
 
 ## Create a new course
@@ -113,6 +119,8 @@ const createCourseValidator = z.object({
 **Response:**
 
 - 500 Internal Server Error
+- 401 Unauthorized
+  - Not logged in
 - 400 Bad Request
   - Course with that name already exists
 - 201 Created
@@ -161,6 +169,8 @@ const updateCourseValidator = z.object({
 - 500 Internal Server Error
 - 404 Not Found
   - Course with that ID not found
+- 401 Unauthorized
+  - Not logged in
 - 200 OK
 
 ## Delete a course
@@ -190,4 +200,6 @@ const getCourseValidator = z.object({
 - 500 Internal Server Error
 - 404 Not Found
   - No course found with that ID
+- 401 Unauthorized
+  - Not logged in
 - 200 OK
