@@ -7,32 +7,6 @@ import { permissionMiddleware } from "../../middleware/permission"
 
 export const playbookRouter = express.Router()
 
-// Create a new playbook entry
-playbookRouter.post(
-  "/",
-  authMiddleware.verifyOrThrow,
-  validator(playbookValidator.createPlaybookValidator),
-  playbookController.createNewPlaybookEntry
-)
-
-// Update playbook as admin
-playbookRouter.put(
-  "/:id",
-  authMiddleware.verifyOrThrow,
-  permissionMiddleware.isAdmin,
-  validator(playbookValidator.updatePlaybookByIdValidator),
-  playbookController.updatePlaybookById
-)
-
-// Delete a playbook by its ID
-playbookRouter.delete(
-  "/:id",
-  authMiddleware.verifyOrThrow,
-  permissionMiddleware.isAdmin,
-  validator(playbookValidator.getPlaybookByIdValidator),
-  playbookController.deletePlaybookById
-)
-
 // Get all playbooks
 playbookRouter.get(
   "/",
@@ -43,7 +17,7 @@ playbookRouter.get(
 
 // Get a playbook by its ID
 playbookRouter.get(
-  "/:id",
+  "/:playbookId",
   authMiddleware.verifyOrThrow,
   validator(playbookValidator.getPlaybookByIdValidator),
   playbookController.listOnePlaybookById
@@ -64,4 +38,30 @@ playbookRouter.get(
   authMiddleware.verifyOrThrow,
   validator(playbookValidator.getPlaybookByCourseIdValidator),
   playbookController.listPlayBooksByCourseId
+)
+
+// Create a new playbook entry
+playbookRouter.post(
+  "/",
+  authMiddleware.verifyOrThrow,
+  validator(playbookValidator.createPlaybookValidator),
+  playbookController.createNewPlaybookEntry
+)
+
+// Update playbook as admin
+playbookRouter.put(
+  "/:playbookId",
+  authMiddleware.verifyOrThrow,
+  permissionMiddleware.isAdmin,
+  validator(playbookValidator.updatePlaybookByIdValidator),
+  playbookController.updatePlaybookById
+)
+
+// Delete a playbook by its ID
+playbookRouter.delete(
+  "/:playbookId",
+  authMiddleware.verifyOrThrow,
+  permissionMiddleware.isAdmin,
+  validator(playbookValidator.getPlaybookByIdValidator),
+  playbookController.deletePlaybookById
 )

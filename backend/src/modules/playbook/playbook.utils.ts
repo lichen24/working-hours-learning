@@ -1,11 +1,6 @@
 import { Semester } from "@prisma/client"
 
-/**
- * Function that determines the current semester based on provided month
- *
- * @returns - The current semester: SPRING for january to April, SUMMER for May to August and AUTUMN for September to December
- */
-
+// Function that determines the current semester based on provided month
 const getSemesterFromMonth = (): Semester => {
   const currentMonth = new Date().getMonth() + 1
 

@@ -3,12 +3,56 @@ import { StatusCodes } from "http-status-codes"
 import { client } from "../../db/prisma"
 import { RequestError } from "../../utils/errors"
 
-/**
- * Function to create a new playbook entry
- *
- * @param input - id, semester, isIntern, accepted, courseId, studentId and createdAt
- * @returns created playbook entry object
- */
+// Function for getting all playbooks
+const getAll = async () => {
+  const playbooks = await client.playBookEntry.findMany()
+
+  if (!playbooks.length) {
+    throw new RequestError(StatusCodes.NOT_FOUND, "No playbook entries found!")
+  }
+  return playbooks
+}
+
+// Function to fetch playbook by its ID
+const getById = async (unique: Prisma.PlayBookEntryWhereUniqueInput) => {
+  const playbook = await client.playBookEntry.findUnique({
+    where: unique,
+  })
+
+  if (!playbook) {
+    throw new RequestError(
+      StatusCodes.NOT_FOUND,
+      "No playbook entry with this ID"
+    )
+  }
+  return playbook
+}
+
+// Function to fetch playbook entry with student's ID
+const getByStudentId = async (input: Prisma.PlayBookEntryWhereInput) => {
+  const playbook = await client.playBookEntry.findMany({
+    where: input,
+  })
+
+  if (!playbook.length) {
+    throw new RequestError(StatusCodes.NOT_FOUND, "Playbook entry not found")
+  }
+  return playbook
+}
+
+// Function to fetch playbook entry with course's ID
+const getByCourseId = async (input: Prisma.PlayBookEntryWhereInput) => {
+  const playbook = await client.playBookEntry.findMany({
+    where: input,
+  })
+
+  if (!playbook.length) {
+    throw new RequestError(StatusCodes.NOT_FOUND, "Playbook entry not found")
+  }
+  return playbook
+}
+
+// Function to create a new playbook entry
 const create = async (input: Prisma.PlayBookEntryUncheckedCreateInput) => {
   const existingPlaybook = await client.playBookEntry.findMany({
     where: {
@@ -52,13 +96,7 @@ const create = async (input: Prisma.PlayBookEntryUncheckedCreateInput) => {
   })
 }
 
-/**
- * Function to update playbook entry object so admin can change internship's length
- *
- * @param input - Internship's length from body
- * @param unique  - Playbook's ID
- * @returns - Updated playbook entry object
- */
+// Function to update playbook entry object so admin can change internship's length
 const update = async (
   input: Prisma.PlayBookEntryUpdateInput,
   unique: Prisma.PlayBookEntryWhereUniqueInput
@@ -80,11 +118,7 @@ const update = async (
   })
 }
 
-/**
- * Used to delete playbooks by their ID
- *
- * @param unique - Playbook's ID
- */
+// Used to delete playbooks by their ID
 const deleteById = async (unique: Prisma.PlayBookEntryWhereUniqueInput) => {
   const playbook = await client.playBookEntry.findUnique({
     where: unique,
@@ -96,74 +130,6 @@ const deleteById = async (unique: Prisma.PlayBookEntryWhereUniqueInput) => {
   await client.playBookEntry.delete({
     where: unique,
   })
-}
-
-/**
- * Function for getting all playbooks
- *
- * @returns all playbook entries
- */
-const getAll = async () => {
-  const playbooks = await client.playBookEntry.findMany()
-
-  if (!playbooks.length) {
-    throw new RequestError(StatusCodes.NOT_FOUND, "No playbook entries found!")
-  }
-  return playbooks
-}
-
-/**
- * Function to fetch playbook by its ID
- *
- * @param unique - playbook's ID
- * @returns a playbook
- */
-const getById = async (unique: Prisma.PlayBookEntryWhereUniqueInput) => {
-  const playbook = await client.playBookEntry.findUnique({
-    where: unique,
-  })
-
-  if (!playbook) {
-    throw new RequestError(
-      StatusCodes.NOT_FOUND,
-      "No playbook entry with this ID"
-    )
-  }
-  return playbook
-}
-
-/**
- * Function to fetch playbook entry with student's ID
- *
- * @param input- Student's ID
- * @returns playbook entries for the specific student
- */
-const getByStudentId = async (input: Prisma.PlayBookEntryWhereInput) => {
-  const playbook = await client.playBookEntry.findMany({
-    where: input,
-  })
-
-  if (!playbook.length) {
-    throw new RequestError(StatusCodes.NOT_FOUND, "Playbook entry not found")
-  }
-  return playbook
-}
-
-/**
- * Function to fetch playbook entry with course's ID
- *
- * @param input - Course's ID
- * @returns playbook entries for the specific course
- */
-const getByCourseId = async (input: Prisma.PlayBookEntryWhereInput) => {
-  const playbook = await client.playBookEntry.findMany({
-    where: input,
-  })
-
-  if (!playbook.length) {
-    throw new RequestError(StatusCodes.NOT_FOUND, "Playbook entry not found")
-  }
-  return playbook
 }
 
 export const playbookService = {
