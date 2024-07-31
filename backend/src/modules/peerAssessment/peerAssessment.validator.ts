@@ -1,5 +1,23 @@
 import { z } from "zod"
 
+const getPeerAssessmentByIdValidator = z.object({
+  params: z.object({
+    assessmentId: z.string(),
+  }),
+})
+
+const getPeerAssessmentByUserIdValidator = z.object({
+  params: z.object({
+    userId: z.string(),
+  }),
+})
+
+const getPeerAssessmentByCourseIdValidator = z.object({
+  params: z.object({
+    courseId: z.string(),
+  }),
+})
+
 const createPeerAssessmentValidator = z.object({
   body: z.object({
     positiveText: z.string(),
@@ -16,24 +34,6 @@ const createPeerAssessmentValidator = z.object({
   params: z.object({
     projectId: z.string(),
     assessedId: z.string(),
-  }),
-})
-
-const getPeerAssessmentByIdValidator = z.object({
-  params: z.object({
-    id: z.string(),
-  }),
-})
-
-const getPeerAssessmentByUserIdValidator = z.object({
-  params: z.object({
-    userId: z.string(),
-  }),
-})
-
-const getPeerAssessmentByCourseIdValidator = z.object({
-  params: z.object({
-    courseId: z.string(),
   }),
 })
 

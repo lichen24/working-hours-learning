@@ -7,13 +7,7 @@ import { peerAssessmentValidator } from "./peerAssessment.validator"
 
 export const peerAssessmentRouter = express.Router()
 
-// Create a new peer assessment
-peerAssessmentRouter.post(
-  "/:projectId/:assessedId",
-  authMiddleware.verifyOrThrow,
-  validator(peerAssessmentValidator.createPeerAssessmentValidator),
-  peerAssessmentController.createNewPeerAssessment
-)
+// TODO: Peer assessment averages by year, role, study track, other?
 
 // Get all peer assessments
 peerAssessmentRouter.get(
@@ -25,7 +19,7 @@ peerAssessmentRouter.get(
 
 // Get peer assessment by it's ID
 peerAssessmentRouter.get(
-  "/:id",
+  "/:assessmentId",
   authMiddleware.verifyOrThrow,
   permissionMiddleware.isTeacher,
   validator(peerAssessmentValidator.getPeerAssessmentByIdValidator),
@@ -57,4 +51,12 @@ peerAssessmentRouter.get(
   permissionMiddleware.isTeacher,
   validator(peerAssessmentValidator.getPeerAssessmentByCourseIdValidator),
   peerAssessmentController.calculateUsersGradesAverageOnCourseByCourseId
+)
+
+// Create a new peer assessment
+peerAssessmentRouter.post(
+  "/:projectId/:assessedId",
+  authMiddleware.verifyOrThrow,
+  validator(peerAssessmentValidator.createPeerAssessmentValidator),
+  peerAssessmentController.createNewPeerAssessment
 )

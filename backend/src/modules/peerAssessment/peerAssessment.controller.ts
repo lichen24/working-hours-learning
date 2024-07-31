@@ -6,68 +6,26 @@ import { peerAssessmentService } from "./peerAssessment.service"
 import { peerAssessmentValidator } from "./peerAssessment.validator"
 import { courseService } from "../course/course.service"
 
-/**
- * Function to create a new peer assessment
- * Takes project's ID and assessed's ID from URL parameters
- *
- * Responds with CREATED(201)
- */
-const createNewPeerAssessment = async (req: Request, res: Response) => {
-  const body = req.body as z.infer<
-    typeof peerAssessmentValidator.createPeerAssessmentValidator
-  >["body"]
-  const params = req.params as z.infer<
-    typeof peerAssessmentValidator.createPeerAssessmentValidator
-  >["params"]
-
-  const highestPriorityCourse = await courseService.highestPriorityCourse({
-    studentId: req.user!.userId,
-  })
-
-  const data = {
-    ...body,
-    assesserId: req.user!.userId,
-    courseId: highestPriorityCourse.courseId,
-    projectId: params.projectId,
-    assessedId: params.assessedId,
-  }
-
-  await peerAssessmentService.create(data)
-  res.sendStatus(StatusCodes.CREATED)
-}
-
-/**
- * Function to get all peer assessments
- *
- * Responds with OK(200) and a json which has an array of peer assessment objects
- */
+// Function to get all peer assessments
 const getAllPeerAssessments = async (req: Request, res: Response) => {
   const peerAssessments = await peerAssessmentService.getAll()
 
   res.status(StatusCodes.OK).json(peerAssessments)
 }
 
-/**
- * Function to get peer assessment by it's ID
- * Takes ID from URL parameters
- *
- * Responds with OK(200) and a json which has an peer assessment object
- */
+// Function to get peer assessment by it's ID
 const getPeerAssessmentById = async (req: Request, res: Response) => {
-  const { id } = req.params as z.infer<
+  const { assessmentId } = req.params as z.infer<
     typeof peerAssessmentValidator.getPeerAssessmentByIdValidator
   >["params"]
 
-  const peerAssessment = await peerAssessmentService.getById({ id })
+  const peerAssessment = await peerAssessmentService.getById({
+    id: assessmentId,
+  })
   res.status(StatusCodes.OK).json(peerAssessment)
 }
 
-/**
- * Function to get peer assessments by assesser's ID
- * Takes assesser's ID from URL parameters
- *
- * Responds with OK(200) and a json which has an array of peer assessment objects
- */
+// Function to get peer assessments by assesser's ID
 const getPeerAssessmentsByAssesserId = async (req: Request, res: Response) => {
   const { userId } = req.params as z.infer<
     typeof peerAssessmentValidator.getPeerAssessmentByUserIdValidator
@@ -79,12 +37,7 @@ const getPeerAssessmentsByAssesserId = async (req: Request, res: Response) => {
   res.status(StatusCodes.OK).json(peerAssessments)
 }
 
-/**
- * Function to get peer assessments by assessed's ID
- * Takes assessed's ID from URL parameters
- *
- * Responds with OK(200) and a json which has an array of peer assessment objects
- */
+// Function to get peer assessments by assessed's ID
 const getPeerAssessmentsByAssessedId = async (req: Request, res: Response) => {
   const { userId } = req.params as z.infer<
     typeof peerAssessmentValidator.getPeerAssessmentByUserIdValidator
@@ -96,14 +49,7 @@ const getPeerAssessmentsByAssessedId = async (req: Request, res: Response) => {
   res.status(StatusCodes.OK).json(peerAssessments)
 }
 
-/**
- * Function to calculate peer assessment's average grades for each peer assessment by course's ID
- * Takes course's ID from URL parameters
- *
- * Responds with OK(200)
- * and json which has an array of peer assessment objects with calculated average grade
- * and assesser's and assessed's names
- */
+// Function to calculate peer assessment's average grades for each peer assessment by course's ID
 const calculateUsersGradesAverageOnCourseByCourseId = async (
   req: Request,
   res: Response
@@ -168,6 +114,32 @@ const calculateUsersGradesAverageOnCourseByCourseId = async (
 
   res.status(StatusCodes.OK).json(peerAssessmentsGradesAveragePerUser)
 }
+
+// Function to create a new peer assessment
+const createNewPeerAssessment = async (req: Request, res: Response) => {
+  const body = req.body as z.infer<
+    typeof peerAssessmentValidator.createPeerAssessmentValidator
+  >["body"]
+  const params = req.params as z.infer<
+    typeof peerAssessmentValidator.createPeerAssessmentValidator
+  >["params"]
+
+  const highestPriorityCourse = await courseService.highestPriorityCourse({
+    studentId: req.user!.userId,
+  })
+
+  const data = {
+    ...body,
+    assesserId: req.user!.userId,
+    courseId: highestPriorityCourse.courseId,
+    projectId: params.projectId,
+    assessedId: params.assessedId,
+  }
+
+  await peerAssessmentService.create(data)
+  res.sendStatus(StatusCodes.CREATED)
+}
+
 export const peerAssessmentController = {
   createNewPeerAssessment,
   getAllPeerAssessments,
