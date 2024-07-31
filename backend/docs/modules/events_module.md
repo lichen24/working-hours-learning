@@ -127,6 +127,8 @@ const updateEventValidator = z.object({
 
 - `eventId`: Unique identifier for an event
 
+**Permissions**: SoMe, Admin, Teacher, SuperAdmin
+
 **Description:** Delete an existing event by event ID
 
 **Zod schema:**
