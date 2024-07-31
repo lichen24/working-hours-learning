@@ -177,6 +177,31 @@ export const Information = ({ profile }: Props) => {
         </Flex>
       </Flex>
       {/* Select Roles Section */}
+
+      <Flex direction={"column"} mt={"20px"} w={"672px"}>
+        <Text fontSize={"15px"} mt={"20px"}>
+          Interested In Roles
+        </Text>
+
+        <Menu>
+          <MenuButton
+            as={Button}
+            rightIcon={<BsChevronDown />}
+            bg={"white"}
+            borderColor={"#E9ECEF"}
+            color={"firma.text"}
+            _hover={{ boxShadow: "none" }}
+          >
+            select
+          </MenuButton>
+
+          <MenuList>
+            <MenuItem>Role 1</MenuItem>
+            <MenuItem>Role 2</MenuItem>
+            <MenuItem>Role 3</MenuItem>
+          </MenuList>
+        </Menu>
+      </Flex>
     </Flex>
   )
 }
