@@ -8,6 +8,8 @@
 
 **Path parameters:**
 
+**Permissions:**
+
 **Description:**
 
 **Body response:**
