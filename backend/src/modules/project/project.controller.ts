@@ -19,11 +19,11 @@ const getAllProjects = async (req: Request, res: Response) => {
 
 // Get project by ID
 const getProjectById = async (req: Request, res: Response) => {
-  const { id } = req.params as z.infer<
+  const { projectId } = req.params as z.infer<
     typeof projectValidator.getProjectByIdValidator
   >["params"]
 
-  const project = await projectService.getProjectById({ id })
+  const project = await projectService.getProjectById({ id: projectId })
   res.status(StatusCodes.OK).json(projectUtils.projectResponseMap(project))
 }
 
@@ -83,11 +83,11 @@ const startNewPhase = async (req: Request, res: Response) => {
     typeof projectValidator.startNewPhaseValidator
   >["body"]
 
-  const { id } = req.params as z.infer<
+  const { projectId } = req.params as z.infer<
     typeof projectValidator.startNewPhaseValidator
   >["params"]
 
-  await projectService.startNewPhase(id, startDate)
+  await projectService.startNewPhase(projectId, startDate)
 
   res.sendStatus(StatusCodes.OK)
 }

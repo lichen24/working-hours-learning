@@ -17,7 +17,7 @@ projectRouter.get(
 
 // Get a project by its ID
 projectRouter.get(
-  "/:id",
+  "/:projectId",
   authMiddleware.verifyOrThrow,
   validator(projectValidator.getProjectByIdValidator),
   projectController.getProjectById
@@ -50,7 +50,7 @@ projectRouter.post(
 
 // Create a new phase for a project
 projectRouter.post(
-  "/:id/start-new-phase",
+  "/:projectId/start-new-phase",
   authMiddleware.verifyOrThrow,
   permissionMiddleware.isAdmin,
   validator(projectValidator.startNewPhaseValidator),

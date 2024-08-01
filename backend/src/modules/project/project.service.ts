@@ -24,10 +24,7 @@ const getProjectById = async (unique: Prisma.ProjectWhereUniqueInput) => {
   })
 
   if (!project) {
-    throw new RequestError(
-      StatusCodes.NOT_FOUND,
-      "Project with that ID not found!"
-    )
+    throw new RequestError(StatusCodes.NOT_FOUND, "Project not found!")
   }
   return project
 }

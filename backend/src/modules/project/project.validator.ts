@@ -15,7 +15,7 @@ const getAllProjectsValidator = z.object({
 
 const getProjectByIdValidator = z.object({
   params: z.object({
-    id: z.string(),
+    projectId: z.string(),
   }),
 })
 
@@ -47,7 +47,7 @@ const startNewPhaseValidator = z.object({
     startDate: z.string().datetime(),
   }),
   params: z.object({
-    id: z.string(),
+    projectId: z.string(),
   }),
 })
 
