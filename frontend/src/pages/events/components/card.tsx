@@ -24,7 +24,7 @@ export const Card = () => {
         Lorem ipsum dolor sit amet, consectetur adipiscing elit. Officiis
         recusandae maxime repellendus totam aliquam repellat iure sapiente
         voluptatum sed, voluptas quas error quibusdam distinctio quis deleniti
-        odio quisquam saepe commodi
+        odio quisquam saepe commodi?
       </Text>
       <Box>
         <Text>Time: 09:20pm</Text>
