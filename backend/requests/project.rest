@@ -1,3 +1,17 @@
+### Get all projects
+GET http://localhost:3001/api/v1/project
+
+
+### Get a project by its ID
+GET http://localhost:3001/api/v1/project/ProjectOne
+
+
+### Get a projects by user's ID
+GET http://localhost:3001/api/v1/project/user/student
+
+### Get a projects history by user ID
+GET http://localhost:3001/api/v1/project/user/student/history
+
 ### Create a new project
 POST http://localhost:3001/api/v1/project
 Content-Type: application/json
@@ -14,20 +28,9 @@ Content-Type: application/json
 }
 
 ### Create a new phase for a project
-POST http://localhost:3001/api/v1/ProjectOne/start-new-phase
+POST http://localhost:3001/api/v1/project/ProjectFour/start-new-phase
 Content-Type: application/json
 
 {
-    "startDate": "2023-11-21T00:00:00Z"
+    "startDate": "2023-11-23T00:00:00Z"
 }
-
-### Get all projects
-GET http://localhost:3001/api/v1/project
-
-
-### Get a project by its ID
-GET http://localhost:3001/api/v1/project/ProjectOne
-
-
-### Get a projects by user's ID
-GET http://localhost:3001/api/v1/project/user/admin
