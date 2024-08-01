@@ -1,27 +1,27 @@
-### Get all peer assessments
+### Get all self assessments
 GET http://localhost:3001/api/v1/self-assessments
 
-### Get peer assessment by it's ID
+### Get self assessment by it's ID
 GET http://localhost:3001/api/v1/self-assessments/selfassessment 10
 
 
-### Get all peer assessment by specific assesser's ID
+### Get all self assessment by user ID
 GET http://localhost:3001/api/v1/self-assessments/user/admin
 
 
-### Get all peer assessments by specific assessed's ID
+### Get all self assessments on a course
 GET http://localhost:3001/api/v1/self-assessments/course/ICT
 
 
-### Get all peer assessments by specific assessed's ID
+### Get all self assessments for a project
 GET http://localhost:3001/api/v1/self-assessments/project/ProjectOne
 
 
-### Get the average peer assessment grades of a specific course
+### Get the average self assessment grades of a specific course
 GET http://localhost:3001/api/v1/self-assessments/course/ICT/grades-average
 
 
-### Create a new peer assessment
+### Create a new self assessment
 POST http://localhost:3001/api/v1/self-assessments/ProjectTwo/
 Content-Type: application/json
 
