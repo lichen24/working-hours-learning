@@ -15,6 +15,8 @@ By default user needs to be logged in to access anything other than `Login`, `Re
 **Body response:**
 
 ```typescript
+const body: Playbook[]
+
 interface Playbook {
   id: string
   semester: SEMESTER[]
@@ -113,6 +115,8 @@ const getPlaybookByIdValidator = z.object({
 **Body response:**
 
 ```typescript
+const body: Playbook[]
+
 interface Playbook {
   id: string
   semester: SEMESTER[]
@@ -165,6 +169,8 @@ const getPlaybookByStudentIdValidator = z.object({
 **Body response:**
 
 ```typescript
+const body: Playbook[]
+
 interface Playbook {
   id: string
   semester: SEMESTER[]

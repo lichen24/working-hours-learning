@@ -11,6 +11,8 @@
 **Body response:**
 
 ```typescript
+const body: Personnel{}
+
 interface Personnel {
     TEACHER[]: User{}
     ADMIN[]: User{}

@@ -6,6 +6,58 @@ By default user needs to be logged in to access anything other than `Login`, `Re
 
 ## List all applications
 
+**Endpoint:** `GET /`
+
+**Permissions:** Admin, Teacher, SuperAdmin
+
+**Description:** Fetches a list of all applications
+
+**Body response:**
+
+```typescript
+const body: Application[]
+
+interface Application {
+  id: string
+  status: ApplicationStatus
+  body: string
+  priority: number
+  appliedAt: Date
+  applicant: {
+    id: string
+    firstName: string
+    lastName: string
+    email: string
+    bio: string
+  }
+  project: {
+    id: string
+    name: string
+  }
+  role: {
+    id: string
+    name: string
+  }
+}
+```
+
+```typescript
+enum ApplicationStatus {
+  OPEN = "OPEN",
+  REJECTED = "REJECTED",
+  ACCEPTED = "ACCEPTED",
+}
+```
+
+**Response:**
+
+- 500 Internal Server Error
+- 401 Unauthorized
+  - Not logged in
+- 200 OK
+
+## Fetch an application by ID
+
 **Endpoint:** `GET /:applicationId`
 
 **Path Parameters:**
@@ -21,7 +73,7 @@ interface Application {
   id: string
   status: ApplicationStatus
   body: string
-  priority: number (1-3)
+  priority: number
   appliedAt: Date
   applicant: {
     id: string
@@ -78,13 +130,13 @@ const getApplicationValidator = z.object({
 
 **Description:** Creates a new application on a project
 
-**Body Response:**
+**Body:**
 
 ```typescript
 interface Application {
   openPositionId: string
   id: string
-  priority: number (1-3)
+  priority: number
   body: string
   status: ApplicationStatus
   appliedAt: Date

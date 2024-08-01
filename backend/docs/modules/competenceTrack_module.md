@@ -13,6 +13,8 @@ By default user needs to be logged in to access anything other than `Login`, `Re
 **Body response:**
 
 ```typescript
+const body: CompetenceTrack[]
+
 interface CompetenceTrack {
   id: string
   name: string
@@ -84,7 +86,7 @@ const getCompetenceTrackValidator = z.object({
 
 **Description:** Creates a new competence track
 
-**Body response:**
+**Body:**
 
 ```typescript
 interface CompetenceTrack {

@@ -17,6 +17,8 @@ Assesser should be changed into assessor everywhere at some point in time.
 **Body response:**
 
 ```typescript
+const body: PeerAssessment[]
+
 interface PeerAssessment {
   id: string
   assesserId: string
@@ -117,6 +119,8 @@ const getPeerAssessmentByUserIdValidator = z.object({
 **Body response:**
 
 ```typescript
+const body: PeerAssessment[]
+
 interface PeerAssessment {
   id: string
   assesserId: string
@@ -172,6 +176,8 @@ const getPeerAssessmentByUserIdValidator = z.object({
 **Body response:**
 
 ```typescript
+const body: PeerAssessment[]
+
 interface PeerAssessment {
   id: string
   assesserId: string
@@ -227,7 +233,9 @@ const getPeerAssessmentByUserIdValidator = z.object({
 **Body response:**
 
 ```typescript
-interface Body {
+const body: GradesAverage[]
+
+interface GradesAverage {
   peerAssessmentId: string
   assesserId: string
   assessedId: string

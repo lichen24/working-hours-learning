@@ -13,6 +13,8 @@ By default user needs to be logged in to access anything other than `Login`, `Re
 **Body response:**
 
 ```typescript
+const body: Course[]
+
 interface Course {
   id: string
   name: string
