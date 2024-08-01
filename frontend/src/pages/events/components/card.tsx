@@ -1,6 +1,6 @@
 import { Heading, Box, Text, Image } from "@chakra-ui/react"
 
-export const Card = () => {
+export const EventCard = () => {
   return (
     <Box
       p={5}
