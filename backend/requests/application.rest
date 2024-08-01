@@ -1,3 +1,6 @@
+### Get all applications
+GET http://localhost:3001/api/v1/application
+
 ### Get a single application by ID
 GET http://localhost:3001/api/v1/application/Application0
 
