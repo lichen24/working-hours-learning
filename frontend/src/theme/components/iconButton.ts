@@ -1,6 +1,6 @@
 import { defineStyleConfig } from "@chakra-ui/react"
 
-export default defineStyleConfig({
+export const IconButton = defineStyleConfig({
   baseStyle: {
     borderRadius: "full",
     backgroundColor: "firma.main",

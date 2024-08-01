@@ -1,24 +1,29 @@
-# Project Gate 2.0 🤯
+# Project Gate 2.0
 
 Welcome to the frontend for the Project Gate 2.0 project!
 
 ## Technologies used
 
-- <a href="https://legacy.reactjs.org/">React v18</a>
-- <a href="https://www.typescriptlang.org/docs/">TypeScript</a>
-- <a href="https://eslint.org">ESLint</a>
-- <a href="https://prettier.io/">Prettier</a>
-- <a href="https://v2.chakra-ui.com/">ChakraUI</a>
-- <a href="https://tanstack.com/router/latest">TanStack Router</a>
+- [React v18](https://18.react.dev/)
+- [TypeScript](https://www.typescriptlang.org/docs/)
+- [ESLint](https://eslint.org)
+- [Prettier](https://prettier.io/)
+- [ChakraUI](https://v2.chakra-ui.com/)
+- [TanStack Router](https://tanstack.com/router/latest)
 
-## Getting Started 🚀
+## Getting Started
+
+First off be sure to read the style guide and git commits documentation:
+
+- [Style guide](./docs/style-guide/style-guide.md)
+- [Git commit documentation](./docs/git-commits/conventional-git-commits.md)
+
+Also be sure to familiarize yourself with the technologies used and how to use them.
 
 To get started with the project, follow these steps:
 
 1. Familiarize yourself with the technologies used and how to use them.
-
 2. Read this README file thoroughly.
-
 3. Set up your coding environment by cloning the repository and installing dependencies:
 
 ```bash
@@ -32,7 +37,7 @@ cd pg2.0-frontend
 npm install
 ```
 
-4. Run the React app on your machine:
+Run the React app on your machine:
 
 ```bash
 npm run dev
@@ -42,11 +47,8 @@ npm run dev
 
 To run ESLint, you have two options:
 
-> Highly recommended:
->
-> 1. Install the ESLint extension on VS Code and follow the recommended settings.
-
-2.  Run the following command:
+1. (Recommended) Install the ESLint extension on VSCode and follow the recommended settings.
+2. Run the following command:
 
 ```bash
 npm run lint
@@ -56,11 +58,8 @@ npm run lint
 
 To run Prettier, you have two options:
 
-> Highly recommended:
->
-> 1. Install the Prettier extension on VS Code and configure it to format the code on save. [Here is a guide on how to do it](https://www.freecodecamp.org/news/how-to-use-prettier-in-visual-studio-code/).
-
-2.  Run the following command:
+1. (Recommended) Install the Prettier extension on VS Code and configure it to format the code on save. Here is a guide on how to do it. [How to Use Prettier in Visual Studio Code](https://www.freecodecamp.org/news/how-to-use-prettier-in-visual-studio-code/)
+2. Run the following command:
 
 ```bash
 npm run prettier
@@ -70,8 +69,7 @@ npm run prettier
 
 ### Git
 
-- Do not code in the main or dev branch!
-
+- Do not code in the `main` or `dev` branch!
 - Make sure you have your own branch and code in there:
 
 ```bash
@@ -80,66 +78,106 @@ git checkout -b dev-yourName
 git push -u origin dev-yourName
 ```
 
-- Branches:
+Branches:
 
-  - main: It is protected. Only the git owner(s) can merge there. The code in main should always be error-free.
-
-  - dev: Everyone can merge there.
-  - Every developer has their own branch.
+- `main` is protected. Only the git owner(s) can merge there. The code in `main` should always be error-free.
+- Everyone can merge in `dev`.
+- Every developer has their own branch.
 
 ### General
 
 - Use camelCase for variable naming.
-
-- No semicolons;
-
+- No semicolons.
 - Try to keep files shorter than 200 lines.
+- Do not create separate .css files. Instead, add your CSS code inside the React components.
+- Test page: You can see the firma colors and buttons at (baseurl)/test.
+- Utilize [ChakraUI Components](https://v2.chakra-ui.com/docs/components).
 
-- Utilize <a href="https://v2.chakra-ui.com/docs/components">ChakraUI components.</a> For example:
+Example:
 
 ```jsx
-import { Button } from "@chakra-ui/react"
+import { Button, Flex } from '@chakra-ui/react'
 
 return (
   <Flex h="100vh" w="full">
     <Button>Make Mommy Proud!</Button>
   </Flex>
 )
-
-// And not like this:
-return (
-  <div height="100vh" width="100%">
-    <button>Make Mommy Sad :(</button>
-  </div>
-)
 ```
-
-- No not create separate .css files. Instead, add your CSS code inside the React components.
-
-- Test page: You can see the firma colors and buttons at `(baseurl)/test`.
 
 ## Folder Structure
 
-- `/src`
+The folder structure of the project is as follows:
 
-  - `/assets` Contains all images and fonts.
+```
+src
+├── assets: All images and fonts
+├── components: Global components for multiple pages (e.g., navbar, footer)
+├── pages: Each route has its own folder with a pageName.tsx file and components folder
+├── routes: Routing configuration, see docs/routing.md
+├── theme: Custom ChakraUI theme, see docs/theme.md
+├── services: All API calls, see docs/api.md
+├── config: Configurations for technologies and project roles
+├── utils: Utility functions (e.g., user authentication)
+├── types: Commonly used types and interfaces
+├── main.tsx: Application entry point
+├── index.css: Global styles (use sparingly)
+└── routeTree.gen.ts: Generated routing structure
+```
 
-  - `/components` Global components that can be used in multiple pages. Includes navbar and footer.
+## Contribution Guidelines
 
-  - `/pages` Each page (route in navbar) has its own folder here. Inside that folder, you'll find a `pageName.tsx` file and a `/components` folder. Split your code into smaller components for better readability.
+- Ensure your code is well-documented.
+- Follow the coding rules mentioned above.
+- Submit pull requests for review before merging.
+- Write meaningful commit messages.
+- Update this README file if you make changes to the project structure or setup.
 
-  - `/routes` Read [docs/routing.md](/docs/routing.md) for more information.
+## Troubleshooting
 
-  - `/theme` Custom ChakraUI theme. Styles for components like Button can be found here.
-  - `/services` All API calls should be made here. Consider moving the use of dummyData to this folder as well.
+If you encounter any issues, try the following steps:
 
-  - `/config` Contains project-specific configurations, such as technologies and project roles.
+1. Ensure all dependencies are installed by running `npm install`.
+2. Check for any linting errors with `npm run lint`.
+3. Review the console for any error messages and search for solutions online.
+4. If issues persist, consult the project maintainers.
 
-  - `/utils` Utility functions, such as user authentication.
+## Table of content
 
-  - `/types` Commonly used and lengthy props can be defined here to simplify the code.
+Below you can find documentation as important as this README.md.
+**READ** the documentation carefully and be sure to ask any questions if they arise.
 
-  - `main.tsx`
-  - `index.css` (should be avoided)
+[**Git commit documentation**](./docs/git-commits/conventional-git-commits.md)
 
-## Please ensure this file is up-to-date 😎 🎸 🤘
+- [The documentation](./docs/git-commits/conventional-git-commits.md)
+- [Conventional commits extension](./docs/git-commits/conventional-commits-extension.md#conventional-commits-extension)
+  - [Install](./docs/git-commits/conventional-commits-extension.md#install)
+  - [Getting familiar](./docs/git-commits/conventional-commits-extension.md#getting-familiar-with-the-extension)
+  - [Use of the extension](./docs/git-commits/conventional-commits-extension.md#use-of-conventional-commits-guide)
+
+[**Style guide**](./docs/style-guide/style-guide.md)
+
+- [Naming](./docs/style-guide/style-guide.md#naming-conventions)
+- [Commenting](./docs/style-guide/style-guide.md#commenting)
+- [Importing](./docs/style-guide/style-guide.md#import-organization-not-necessary)
+- [Error handling](./docs/style-guide/style-guide.md#error-handling)
+- [Route testing](./docs/style-guide/style-guide.md#route-testing-and-validation)
+- [Version control](./docs/style-guide/style-guide.md#version-control-and-collaboration)
+- [Best practices](./docs/style-guide/style-guide.md#best-practices)
+- [Schema guide](./docs/style-guide/style-guide.md#schema-guide)
+
+**Guiding Pictures:**
+
+- [Tag](./docs/guide-pictures/img/Tag.png)
+- [IconBox](./docs/guide-pictures/img/IconBox.png)
+- [HeroImage](./docs/guide-pictures/img/HeroImage.png)
+
+## Additional Documentation
+
+- [Architecture](./docs/architecture.md)
+- [Structure](./docs/structure.md)
+- [Components](./docs/components.md)
+- [Routing](./docs/routing.md)
+- [Theme](./docs/theme.md)
+
+## Please ensure this file is up-to-date

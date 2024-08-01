@@ -1,25 +1,15 @@
-import { createRootRoute, Outlet, redirect } from "@tanstack/react-router"
-import Navbar from "../components/navbar/Navbar"
-import Footer from "../components/Footer"
+import { Outlet, createRootRouteWithContext } from "@tanstack/react-router"
 import { TanStackRouterDevtools } from "@tanstack/router-devtools"
-import PageContainer from "../components/PageContainer"
-import { Flex, Heading } from "@chakra-ui/react"
-import { isAuthenticated } from "../utils/auth"
+import { Footer } from "../components/footer"
+import { Navbar } from "../components/navbar/navbar"
+import { NotFound } from "../components/not-found"
+import { AuthContext } from "../contexts/auth"
+interface RouteContext {
+  auth: AuthContext
+}
 
-export const Route = createRootRoute({
-  notFoundComponent: () => (
-    <PageContainer>
-      <Flex h={"80vh"} align={"center"}>
-        <Heading>Page Not Found :(</Heading>
-      </Flex>
-    </PageContainer>
-  ),
-  beforeLoad: async () => {
-    if (!isAuthenticated()) {
-      console.log("User is not authenticated")
-      throw redirect({ to: "/login" })
-    }
-  },
+export const Route = createRootRouteWithContext<RouteContext>()({
+  notFoundComponent: NotFound,
   component: () => (
     <>
       <Navbar />

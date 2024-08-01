@@ -14,86 +14,102 @@ import { createFileRoute } from '@tanstack/react-router'
 
 import { Route as rootRoute } from './routes/__root'
 import { Route as LoginImport } from './routes/login'
-import { Route as ProjectsIndexImport } from './routes/projects/index'
-import { Route as ProjectsProjectIdImport } from './routes/projects/$projectId'
-import { Route as ProfileProfileIdIndexImport } from './routes/profile.$profileId/index'
-import { Route as ProfileProfileIdEditImport } from './routes/profile.$profileId/edit'
+import { Route as AuthImport } from './routes/_auth'
+import { Route as AuthStaffIndexImport } from './routes/_auth/staff/index'
+import { Route as AuthProjectsIndexImport } from './routes/_auth/projects/index'
+import { Route as AuthProjectsProjectIdImport } from './routes/_auth/projects/$projectId'
+import { Route as AuthProfileProfileIdIndexImport } from './routes/_auth/profile.$profileId/index'
+import { Route as AuthProfileProfileIdEditImport } from './routes/_auth/profile.$profileId/edit'
 
 // Create Virtual Routes
 
-const WorkingHoursLazyImport = createFileRoute('/workingHours')()
-const TestLazyImport = createFileRoute('/test')()
-const StaffLazyImport = createFileRoute('/staff')()
-const PlaybooksLazyImport = createFileRoute('/playbooks')()
-const EventsLazyImport = createFileRoute('/events')()
-const IndexLazyImport = createFileRoute('/')()
+const AuthIndexLazyImport = createFileRoute('/_auth/')()
+const AuthWorkingHoursIndexLazyImport = createFileRoute(
+  '/_auth/working-hours/',
+)()
+const AuthTestIndexLazyImport = createFileRoute('/_auth/test/')()
+const AuthPlaybooksIndexLazyImport = createFileRoute('/_auth/playbooks/')()
+const AuthEventsIndexLazyImport = createFileRoute('/_auth/events/')()
 
 // Create/Update Routes
-
-const WorkingHoursLazyRoute = WorkingHoursLazyImport.update({
-  path: '/workingHours',
-  getParentRoute: () => rootRoute,
-} as any).lazy(() => import('./routes/workingHours.lazy').then((d) => d.Route))
-
-const TestLazyRoute = TestLazyImport.update({
-  path: '/test',
-  getParentRoute: () => rootRoute,
-} as any).lazy(() => import('./routes/test.lazy').then((d) => d.Route))
-
-const StaffLazyRoute = StaffLazyImport.update({
-  path: '/staff',
-  getParentRoute: () => rootRoute,
-} as any).lazy(() => import('./routes/staff.lazy').then((d) => d.Route))
-
-const PlaybooksLazyRoute = PlaybooksLazyImport.update({
-  path: '/playbooks',
-  getParentRoute: () => rootRoute,
-} as any).lazy(() => import('./routes/playbooks.lazy').then((d) => d.Route))
-
-const EventsLazyRoute = EventsLazyImport.update({
-  path: '/events',
-  getParentRoute: () => rootRoute,
-} as any).lazy(() => import('./routes/events.lazy').then((d) => d.Route))
 
 const LoginRoute = LoginImport.update({
   path: '/login',
   getParentRoute: () => rootRoute,
 } as any)
 
-const IndexLazyRoute = IndexLazyImport.update({
+const AuthRoute = AuthImport.update({
+  id: '/_auth',
+  getParentRoute: () => rootRoute,
+} as any)
+
+const AuthIndexLazyRoute = AuthIndexLazyImport.update({
   path: '/',
-  getParentRoute: () => rootRoute,
-} as any).lazy(() => import('./routes/index.lazy').then((d) => d.Route))
+  getParentRoute: () => AuthRoute,
+} as any).lazy(() => import('./routes/_auth/index.lazy').then((d) => d.Route))
 
-const ProjectsIndexRoute = ProjectsIndexImport.update({
+const AuthWorkingHoursIndexLazyRoute = AuthWorkingHoursIndexLazyImport.update({
+  path: '/working-hours/',
+  getParentRoute: () => AuthRoute,
+} as any).lazy(() =>
+  import('./routes/_auth/working-hours/index.lazy').then((d) => d.Route),
+)
+
+const AuthTestIndexLazyRoute = AuthTestIndexLazyImport.update({
+  path: '/test/',
+  getParentRoute: () => AuthRoute,
+} as any).lazy(() =>
+  import('./routes/_auth/test/index.lazy').then((d) => d.Route),
+)
+
+const AuthPlaybooksIndexLazyRoute = AuthPlaybooksIndexLazyImport.update({
+  path: '/playbooks/',
+  getParentRoute: () => AuthRoute,
+} as any).lazy(() =>
+  import('./routes/_auth/playbooks/index.lazy').then((d) => d.Route),
+)
+
+const AuthEventsIndexLazyRoute = AuthEventsIndexLazyImport.update({
+  path: '/events/',
+  getParentRoute: () => AuthRoute,
+} as any).lazy(() =>
+  import('./routes/_auth/events/index.lazy').then((d) => d.Route),
+)
+
+const AuthStaffIndexRoute = AuthStaffIndexImport.update({
+  path: '/staff/',
+  getParentRoute: () => AuthRoute,
+} as any)
+
+const AuthProjectsIndexRoute = AuthProjectsIndexImport.update({
   path: '/projects/',
-  getParentRoute: () => rootRoute,
+  getParentRoute: () => AuthRoute,
 } as any)
 
-const ProjectsProjectIdRoute = ProjectsProjectIdImport.update({
+const AuthProjectsProjectIdRoute = AuthProjectsProjectIdImport.update({
   path: '/projects/$projectId',
-  getParentRoute: () => rootRoute,
+  getParentRoute: () => AuthRoute,
 } as any)
 
-const ProfileProfileIdIndexRoute = ProfileProfileIdIndexImport.update({
+const AuthProfileProfileIdIndexRoute = AuthProfileProfileIdIndexImport.update({
   path: '/profile/$profileId/',
-  getParentRoute: () => rootRoute,
+  getParentRoute: () => AuthRoute,
 } as any)
 
-const ProfileProfileIdEditRoute = ProfileProfileIdEditImport.update({
+const AuthProfileProfileIdEditRoute = AuthProfileProfileIdEditImport.update({
   path: '/profile/$profileId/edit',
-  getParentRoute: () => rootRoute,
+  getParentRoute: () => AuthRoute,
 } as any)
 
 // Populate the FileRoutesByPath interface
 
 declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
-    '/': {
-      id: '/'
-      path: '/'
-      fullPath: '/'
-      preLoaderRoute: typeof IndexLazyImport
+    '/_auth': {
+      id: '/_auth'
+      path: ''
+      fullPath: ''
+      preLoaderRoute: typeof AuthImport
       parentRoute: typeof rootRoute
     }
     '/login': {
@@ -103,68 +119,75 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof LoginImport
       parentRoute: typeof rootRoute
     }
-    '/events': {
-      id: '/events'
-      path: '/events'
-      fullPath: '/events'
-      preLoaderRoute: typeof EventsLazyImport
-      parentRoute: typeof rootRoute
+    '/_auth/': {
+      id: '/_auth/'
+      path: '/'
+      fullPath: '/'
+      preLoaderRoute: typeof AuthIndexLazyImport
+      parentRoute: typeof AuthImport
     }
-    '/playbooks': {
-      id: '/playbooks'
-      path: '/playbooks'
-      fullPath: '/playbooks'
-      preLoaderRoute: typeof PlaybooksLazyImport
-      parentRoute: typeof rootRoute
-    }
-    '/staff': {
-      id: '/staff'
-      path: '/staff'
-      fullPath: '/staff'
-      preLoaderRoute: typeof StaffLazyImport
-      parentRoute: typeof rootRoute
-    }
-    '/test': {
-      id: '/test'
-      path: '/test'
-      fullPath: '/test'
-      preLoaderRoute: typeof TestLazyImport
-      parentRoute: typeof rootRoute
-    }
-    '/workingHours': {
-      id: '/workingHours'
-      path: '/workingHours'
-      fullPath: '/workingHours'
-      preLoaderRoute: typeof WorkingHoursLazyImport
-      parentRoute: typeof rootRoute
-    }
-    '/projects/$projectId': {
-      id: '/projects/$projectId'
+    '/_auth/projects/$projectId': {
+      id: '/_auth/projects/$projectId'
       path: '/projects/$projectId'
       fullPath: '/projects/$projectId'
-      preLoaderRoute: typeof ProjectsProjectIdImport
-      parentRoute: typeof rootRoute
+      preLoaderRoute: typeof AuthProjectsProjectIdImport
+      parentRoute: typeof AuthImport
     }
-    '/projects/': {
-      id: '/projects/'
+    '/_auth/projects/': {
+      id: '/_auth/projects/'
       path: '/projects'
       fullPath: '/projects'
-      preLoaderRoute: typeof ProjectsIndexImport
-      parentRoute: typeof rootRoute
+      preLoaderRoute: typeof AuthProjectsIndexImport
+      parentRoute: typeof AuthImport
     }
-    '/profile/$profileId/edit': {
-      id: '/profile/$profileId/edit'
+    '/_auth/staff/': {
+      id: '/_auth/staff/'
+      path: '/staff'
+      fullPath: '/staff'
+      preLoaderRoute: typeof AuthStaffIndexImport
+      parentRoute: typeof AuthImport
+    }
+    '/_auth/events/': {
+      id: '/_auth/events/'
+      path: '/events'
+      fullPath: '/events'
+      preLoaderRoute: typeof AuthEventsIndexLazyImport
+      parentRoute: typeof AuthImport
+    }
+    '/_auth/playbooks/': {
+      id: '/_auth/playbooks/'
+      path: '/playbooks'
+      fullPath: '/playbooks'
+      preLoaderRoute: typeof AuthPlaybooksIndexLazyImport
+      parentRoute: typeof AuthImport
+    }
+    '/_auth/test/': {
+      id: '/_auth/test/'
+      path: '/test'
+      fullPath: '/test'
+      preLoaderRoute: typeof AuthTestIndexLazyImport
+      parentRoute: typeof AuthImport
+    }
+    '/_auth/working-hours/': {
+      id: '/_auth/working-hours/'
+      path: '/working-hours'
+      fullPath: '/working-hours'
+      preLoaderRoute: typeof AuthWorkingHoursIndexLazyImport
+      parentRoute: typeof AuthImport
+    }
+    '/_auth/profile/$profileId/edit': {
+      id: '/_auth/profile/$profileId/edit'
       path: '/profile/$profileId/edit'
       fullPath: '/profile/$profileId/edit'
-      preLoaderRoute: typeof ProfileProfileIdEditImport
-      parentRoute: typeof rootRoute
+      preLoaderRoute: typeof AuthProfileProfileIdEditImport
+      parentRoute: typeof AuthImport
     }
-    '/profile/$profileId/': {
-      id: '/profile/$profileId/'
+    '/_auth/profile/$profileId/': {
+      id: '/_auth/profile/$profileId/'
       path: '/profile/$profileId'
       fullPath: '/profile/$profileId'
-      preLoaderRoute: typeof ProfileProfileIdIndexImport
-      parentRoute: typeof rootRoute
+      preLoaderRoute: typeof AuthProfileProfileIdIndexImport
+      parentRoute: typeof AuthImport
     }
   }
 }
@@ -172,17 +195,91 @@ declare module '@tanstack/react-router' {
 // Create and export the route tree
 
 export const routeTree = rootRoute.addChildren({
-  IndexLazyRoute,
+  AuthRoute: AuthRoute.addChildren({
+    AuthIndexLazyRoute,
+    AuthProjectsProjectIdRoute,
+    AuthProjectsIndexRoute,
+    AuthStaffIndexRoute,
+    AuthEventsIndexLazyRoute,
+    AuthPlaybooksIndexLazyRoute,
+    AuthTestIndexLazyRoute,
+    AuthWorkingHoursIndexLazyRoute,
+    AuthProfileProfileIdEditRoute,
+    AuthProfileProfileIdIndexRoute,
+  }),
   LoginRoute,
-  EventsLazyRoute,
-  PlaybooksLazyRoute,
-  StaffLazyRoute,
-  TestLazyRoute,
-  WorkingHoursLazyRoute,
-  ProjectsProjectIdRoute,
-  ProjectsIndexRoute,
-  ProfileProfileIdEditRoute,
-  ProfileProfileIdIndexRoute,
 })
 
 /* prettier-ignore-end */
+
+/* ROUTE_MANIFEST_START
+{
+  "routes": {
+    "__root__": {
+      "filePath": "__root.tsx",
+      "children": [
+        "/_auth",
+        "/login"
+      ]
+    },
+    "/_auth": {
+      "filePath": "_auth.tsx",
+      "children": [
+        "/_auth/",
+        "/_auth/projects/$projectId",
+        "/_auth/projects/",
+        "/_auth/staff/",
+        "/_auth/events/",
+        "/_auth/playbooks/",
+        "/_auth/test/",
+        "/_auth/working-hours/",
+        "/_auth/profile/$profileId/edit",
+        "/_auth/profile/$profileId/"
+      ]
+    },
+    "/login": {
+      "filePath": "login.tsx"
+    },
+    "/_auth/": {
+      "filePath": "_auth/index.lazy.tsx",
+      "parent": "/_auth"
+    },
+    "/_auth/projects/$projectId": {
+      "filePath": "_auth/projects/$projectId.tsx",
+      "parent": "/_auth"
+    },
+    "/_auth/projects/": {
+      "filePath": "_auth/projects/index.tsx",
+      "parent": "/_auth"
+    },
+    "/_auth/staff/": {
+      "filePath": "_auth/staff/index.tsx",
+      "parent": "/_auth"
+    },
+    "/_auth/events/": {
+      "filePath": "_auth/events/index.lazy.tsx",
+      "parent": "/_auth"
+    },
+    "/_auth/playbooks/": {
+      "filePath": "_auth/playbooks/index.lazy.tsx",
+      "parent": "/_auth"
+    },
+    "/_auth/test/": {
+      "filePath": "_auth/test/index.lazy.tsx",
+      "parent": "/_auth"
+    },
+    "/_auth/working-hours/": {
+      "filePath": "_auth/working-hours/index.lazy.tsx",
+      "parent": "/_auth"
+    },
+    "/_auth/profile/$profileId/edit": {
+      "filePath": "_auth/profile.$profileId/edit.tsx",
+      "parent": "/_auth"
+    },
+    "/_auth/profile/$profileId/": {
+      "filePath": "_auth/profile.$profileId/index.tsx",
+      "parent": "/_auth"
+    }
+  }
+}
+ROUTE_MANIFEST_END */

@@ -1,6 +1,6 @@
 import { defineStyleConfig } from "@chakra-ui/react"
 
-export default defineStyleConfig({
+export const Button = defineStyleConfig({
   baseStyle: {
     borderRadius: "full",
     backgroundColor: "firma.main",
@@ -9,9 +9,7 @@ export default defineStyleConfig({
     margin: "4px",
     border: "1px solid #6473FF",
     _hover: {
-      backgroundColor: "white",
-      color: "firma.main",
-      border: "1px solid #6473FF",
+      boxShadow: "0px 4px 4px #6473FF50",
     },
   },
   defaultProps: {
@@ -43,9 +41,7 @@ export default defineStyleConfig({
       color: "firma.main",
       border: "1px solid #6473FF",
       _hover: {
-        bg: "firma.main",
-        color: "white",
-        border: "1px solid #6473FF",
+        boxShadow: "0px 4px 4px #6473FF50",
       },
     },
     gentleWhite: {

@@ -1,0 +1,55 @@
+import { Flex, Heading, Text } from "@chakra-ui/react"
+import { useState } from "react"
+import projectsPageHero from "../../assets/projects-page-hero.png"
+import { HeroImage } from "../../components/hero-image"
+import { PageContainer } from "../../components/page-container"
+import { Route } from "../../routes/_auth/staff"
+import { SearchBar } from "./components/search-bar"
+import { StaffContainer } from "./components/staff-container"
+
+export const Staff = () => {
+  const staff = Route.useLoaderData() // Type: Staff renamed to StaffTypes
+  const [nameSearchValue, setNameSearchValue] = useState<string>("")
+
+  return (
+    <PageContainer>
+      <HeroImage img={projectsPageHero} />
+
+      <Flex
+        direction="column"
+        top="-150px"
+        position="relative"
+        w="80%"
+        maxW="80%"
+      >
+        <Heading color="white" mt="20px" mb="20px">
+          Staff
+        </Heading>
+      </Flex>
+
+      <Flex
+        bg="white"
+        borderRadius="40px"
+        p="20px"
+        my="20px"
+        w="80%"
+        direction="column"
+        shadow="0px 2px 2px rgba(0, 0, 0, 0.15)"
+        position="relative"
+        top="-150px"
+      >
+        <SearchBar setNameSearchValue={setNameSearchValue} />
+      </Flex>
+
+      <Flex position="relative" top="-120px" w="80%" direction="column">
+        <Heading lineHeight={"64px"}>Staff Members</Heading>
+
+        <Text color="firma.shade" fontSize="14px" fontWeight="500" mb={"20px"}>
+          Here are all the wonderful staff in theFIRMA
+        </Text>
+
+        <StaffContainer staff={staff} nameSearchValue={nameSearchValue} />
+      </Flex>
+    </PageContainer>
+  )
+}
