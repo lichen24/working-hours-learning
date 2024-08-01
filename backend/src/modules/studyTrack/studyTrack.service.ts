@@ -3,11 +3,17 @@ import { StatusCodes } from "http-status-codes"
 import { client } from "../../db/prisma"
 import { RequestError } from "../../utils/errors"
 
-/**
- * Function to create a new study track
- *
- * @param input - Name of the study track
- */
+// Function to get all study tracks
+const getAll = async () => {
+  const studyTracks = await client.studyTrack.findMany()
+
+  if (!studyTracks.length) {
+    throw new RequestError(StatusCodes.NOT_FOUND, "Study tracks not found!")
+  }
+  return studyTracks
+}
+
+// Function to create a new study track
 const create = async (input: Prisma.StudyTrackUncheckedCreateInput) => {
   const existingStudyTrack = await client.studyTrack.findUnique({
     where: { name: input.name },
@@ -23,20 +29,6 @@ const create = async (input: Prisma.StudyTrackUncheckedCreateInput) => {
   await client.studyTrack.create({
     data: input,
   })
-}
-
-/**
- * Function to get all study tracks
- *
- * @returns - An array of study track objects
- */
-const getAll = async () => {
-  const studyTracks = await client.studyTrack.findMany()
-
-  if (!studyTracks.length) {
-    throw new RequestError(StatusCodes.NOT_FOUND, "Study tracks not found!")
-  }
-  return studyTracks
 }
 
 export const studyTrackService = {

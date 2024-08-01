@@ -7,6 +7,9 @@ import { studyTrackValidator } from "./studyTrack.validator"
 
 export const studyTrackRouter = express.Router()
 
+// Get all study tracks
+studyTrackRouter.get("/", studyTrackController.getStudyTracks)
+
 // Create a new study track
 studyTrackRouter.post(
   "/",
@@ -15,6 +18,3 @@ studyTrackRouter.post(
   validator(studyTrackValidator.createStudyTrackValidator),
   studyTrackController.createNewStudyTrack
 )
-
-// Get all study tracks
-studyTrackRouter.get("/", studyTrackController.getStudyTracks)
