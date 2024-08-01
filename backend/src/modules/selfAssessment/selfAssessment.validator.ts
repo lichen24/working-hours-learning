@@ -1,5 +1,29 @@
 import { z } from "zod"
 
+const getSelfAssessmentValidator = z.object({
+  params: z.object({
+    selfAssessmentId: z.string(),
+  }),
+})
+
+const getSelfAssessmentByUserIdValidator = z.object({
+  params: z.object({
+    userId: z.string(),
+  }),
+})
+
+const getSelfAssessmentByCourseIdValidator = z.object({
+  params: z.object({
+    courseId: z.string(),
+  }),
+})
+
+const getSelfAssessmentByProjectIdValidator = z.object({
+  params: z.object({
+    projectId: z.string(),
+  }),
+})
+
 const createSelfAssessmentValidator = z.object({
   body: z.object({
     aboutText: z.string(),
@@ -19,30 +43,6 @@ const createSelfAssessmentValidator = z.object({
     overallText: z.string(),
     freeWord: z.string().nullish(),
   }),
-  params: z.object({
-    projectId: z.string(),
-  }),
-})
-
-const getSelfAssessmentValidator = z.object({
-  params: z.object({
-    id: z.string(),
-  }),
-})
-
-const getSelfAssessmentByUserIdValidator = z.object({
-  params: z.object({
-    userId: z.string(),
-  }),
-})
-
-const getSelfAssessmentByCourseIdValidator = z.object({
-  params: z.object({
-    courseId: z.string(),
-  }),
-})
-
-const getSelfAssessmentByProjectIdValidator = z.object({
   params: z.object({
     projectId: z.string(),
   }),

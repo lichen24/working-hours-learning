@@ -7,14 +7,6 @@ import { selfAssessmentValidator } from "./selfAssessment.validator"
 
 export const selfAssessmentRouter = express.Router()
 
-// Create a new self assessment
-selfAssessmentRouter.post(
-  "/:projectId",
-  authMiddleware.verifyOrThrow,
-  validator(selfAssessmentValidator.createSelfAssessmentValidator),
-  selfAssessmentController.createNewSelfAssessment
-)
-
 // Get all self assessments
 selfAssessmentRouter.get(
   "/",
@@ -25,7 +17,7 @@ selfAssessmentRouter.get(
 
 // Get self assessment by ID
 selfAssessmentRouter.get(
-  "/:id",
+  "/:selfAssessmentId",
   authMiddleware.verifyOrThrow,
   permissionMiddleware.isTeacher,
   validator(selfAssessmentValidator.getSelfAssessmentValidator),
@@ -66,4 +58,12 @@ selfAssessmentRouter.get(
   permissionMiddleware.isTeacher,
   validator(selfAssessmentValidator.getSelfAssessmentByCourseIdValidator),
   selfAssessmentController.calculateUsersGradesAverageOnCourseByCourseId
+)
+
+// Create a new self assessment
+selfAssessmentRouter.post(
+  "/:projectId",
+  authMiddleware.verifyOrThrow,
+  validator(selfAssessmentValidator.createSelfAssessmentValidator),
+  selfAssessmentController.createNewSelfAssessment
 )
