@@ -7,6 +7,9 @@ import { skillValidator } from "./skill.validator"
 
 export const skillRouter = express.Router()
 
+// Get all skills
+skillRouter.get("/", authMiddleware.verifyOrThrow, skillController.getAllSkills)
+
 // Create a new skill
 skillRouter.post(
   "/",
@@ -18,12 +21,9 @@ skillRouter.post(
 
 // Delete a skill
 skillRouter.delete(
-  "/:id",
+  "/:skillId",
   authMiddleware.verifyOrThrow,
   permissionMiddleware.isAdmin,
   validator(skillValidator.getSkillByIdValidator),
   skillController.deleteSkillById
 )
-
-// Get all skills
-skillRouter.get("/", authMiddleware.verifyOrThrow, skillController.getAllSkills)

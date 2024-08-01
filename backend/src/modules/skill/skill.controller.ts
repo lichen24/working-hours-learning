@@ -4,11 +4,13 @@ import { z } from "zod"
 import { skillService } from "./skill.service"
 import { skillValidator } from "./skill.validator"
 
-/**
- * Function to create a new skill
- *
- * Responds with CREATED(201)
- */
+// Function to get all skills
+const getAllSkills = async (req: Request, res: Response) => {
+  const skills = await skillService.getAllSkills()
+  res.status(StatusCodes.OK).json(skills)
+}
+
+// Function to create a new skill
 const createSkill = async (req: Request, res: Response) => {
   const body = req.body as z.infer<
     typeof skillValidator.createSkillValidator
@@ -18,29 +20,14 @@ const createSkill = async (req: Request, res: Response) => {
   res.sendStatus(StatusCodes.CREATED)
 }
 
-/**
- * Function to delete skill by its ID
- * Takes ID of the skill from URL parameters
- *
- * Responds with OK(200)
- */
+// Function to delete skill by its ID
 const deleteSkillById = async (req: Request, res: Response) => {
-  const { id } = req.params as z.infer<
+  const { skillId } = req.params as z.infer<
     typeof skillValidator.getSkillByIdValidator
   >["params"]
 
-  await skillService.deleteSkillById({ id })
+  await skillService.deleteSkillById({ id: skillId })
   res.sendStatus(StatusCodes.OK)
-}
-
-/**
- * Function to get all skills
- *
- * Responds with OK(200) and a json which has an array of skill objects
- */
-const getAllSkills = async (req: Request, res: Response) => {
-  const skills = await skillService.getAllSkills()
-  res.status(StatusCodes.OK).json(skills)
 }
 
 export const skillController = {

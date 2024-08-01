@@ -1,14 +1,14 @@
 import { z } from "zod"
 
-const createSkillValidator = z.object({
-  body: z.object({
-    name: z.string(),
+const getSkillByIdValidator = z.object({
+  params: z.object({
+    skillId: z.string(),
   }),
 })
 
-const getSkillByIdValidator = z.object({
-  params: z.object({
-    id: z.string(),
+const createSkillValidator = z.object({
+  body: z.object({
+    name: z.string(),
   }),
 })
 
