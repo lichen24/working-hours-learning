@@ -12,10 +12,7 @@ const getStudentProfileByUserId = async (
   })
 
   if (!studentProfile) {
-    throw new RequestError(
-      StatusCodes.NOT_FOUND,
-      "Student profile not found for this user!"
-    )
+    throw new RequestError(StatusCodes.NOT_FOUND, "Student profile not found!")
   }
   return studentProfile
 }
@@ -30,10 +27,7 @@ const updateStudentProfile = async (
   })
 
   if (!existingStudentProfile) {
-    throw new RequestError(
-      StatusCodes.NOT_FOUND,
-      "Student profile not found with this ID!"
-    )
+    throw new RequestError(StatusCodes.NOT_FOUND, "Student profile not found!")
   }
 
   await client.studentProfile.update({
