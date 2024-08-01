@@ -67,6 +67,8 @@ const createSkillValidator = z.object({
 **Response:**
 
 - 500 Internal Server Error
+- 403 Forbidden
+  - Invalid token
 - 401 Unauthorized
   - Not logged in
 - 400 Bad Request
@@ -100,6 +102,8 @@ const getSkillByIdValidator = z.object({
 - 500 Internal Server Error
 - 404 Not Found
   - Skill not found
+- 403 Forbidden
+  - Invalid token
 - 401 Unauthorized
   - Not logged in
 - 200 OK
