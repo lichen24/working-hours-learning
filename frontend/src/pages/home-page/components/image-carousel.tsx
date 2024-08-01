@@ -62,7 +62,7 @@ export const ImageCarousel = () => {
       }}
     >
       <Box ml="6em">
-        <Heading fontSize="50px" mb={4} color="white">
+        <Heading fontSize="50px" mb={3} color="white">
           {slides[currentSlide].title}
         </Heading>
         <Text fontSize="15px" mb={6} color="firma.shade" maxW="md">

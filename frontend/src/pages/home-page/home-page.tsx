@@ -35,7 +35,7 @@ export const HomePage = () => {
             commodi reprehenderit nobis? Qui inventore alias labore sunt
             odio.Lorem ipsum, dolor sit amet consectetur adipisicing elit. Iure
             vel commodi reprehenderit nobis? Qui inventore alias labore sunt
-            odio.
+            odio
           </Text>
         </Box>
         <Box

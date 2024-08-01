@@ -35,7 +35,7 @@ export const Links = ({ id, src, text, href }: LinksProps) => {
           width="100%"
           height="100%"
           borderColor="firma.main"
-          borderWidth={isHovering ? "4px" : "0px"}
+          borderWidth={isHovering ? "3px" : "0px"}
         >
           <Image src={src} width="100%" height="100%" objectFit="cover" />
           <Text
