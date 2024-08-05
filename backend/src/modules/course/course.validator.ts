@@ -6,6 +6,12 @@ const getCourseValidator = z.object({
   }),
 })
 
+const getCourseByUserIdValidator = z.object({
+  params: z.object({
+    userId: z.string(),
+  }),
+})
+
 const createCourseValidator = z.object({
   body: z.object({
     name: z.string({ message: "Course name cannot be empty" }),
@@ -31,4 +37,5 @@ export const courseValidator = {
   createCourseValidator,
   updateCourseValidator,
   getCourseValidator,
+  getCourseByUserIdValidator,
 }

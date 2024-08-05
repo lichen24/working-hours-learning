@@ -17,6 +17,14 @@ courseRouter.get(
   courseController.getCourseById
 )
 
+courseRouter.get(
+  "/user/:userId",
+  authMiddleware.verifyOrThrow,
+  permissionMiddleware.isAdmin,
+  validator(courseValidator.getCourseByUserIdValidator),
+  courseController.getCourseByUserId
+)
+
 // Create a new course
 courseRouter.post(
   "/",

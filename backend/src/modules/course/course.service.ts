@@ -26,7 +26,7 @@ const getById = async (unique: Prisma.CourseWhereUniqueInput) => {
 const getCoursesByUserId = async (input: Prisma.CoursesOnStudentWhereInput) => {
   const courses = await client.coursesOnStudent.findMany({
     where: input,
-    include: { course: true, student: true },
+    select: { course: true, student: true },
   })
 
   if (!courses.length) {
@@ -49,10 +49,7 @@ const getRequiredHours = async (unique: Prisma.CourseWhereUniqueInput) => {
   })
 
   if (!courseInfo) {
-    throw new RequestError(
-      StatusCodes.NOT_FOUND,
-      "No course with this ID found!"
-    )
+    throw new RequestError(StatusCodes.NOT_FOUND, "No course found!")
   }
   return courseInfo
 }
@@ -119,10 +116,7 @@ const update = async (
   })
 
   if (!course) {
-    throw new RequestError(
-      StatusCodes.NOT_FOUND,
-      "Course with that ID not found!"
-    )
+    throw new RequestError(StatusCodes.NOT_FOUND, "Course not found!")
   }
 
   await client.course.update({
@@ -138,10 +132,7 @@ const deleteCourse = async (unique: Prisma.CourseWhereUniqueInput) => {
   })
 
   if (!course) {
-    throw new RequestError(
-      StatusCodes.NOT_FOUND,
-      "No course found with that ID"
-    )
+    throw new RequestError(StatusCodes.NOT_FOUND, "No course found")
   }
 
   await client.course.delete({
