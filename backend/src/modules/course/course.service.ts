@@ -26,7 +26,7 @@ const getById = async (unique: Prisma.CourseWhereUniqueInput) => {
 const getCoursesByUserId = async (input: Prisma.CoursesOnStudentWhereInput) => {
   const courses = await client.coursesOnStudent.findMany({
     where: input,
-    select: { course: true, student: true },
+    select: { course: true },
   })
 
   if (!courses.length) {
