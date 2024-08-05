@@ -282,18 +282,21 @@ CREATE TABLE `student_profiles` (
 -- CreateTable
 CREATE TABLE `study_tracks` (
     `id` VARCHAR(191) NOT NULL,
-    `name` VARCHAR(191) NOT NULL,
+    `fullName` VARCHAR(191) NOT NULL,
+    `shortName` VARCHAR(191) NOT NULL,
 
-    UNIQUE INDEX `study_tracks_name_key`(`name`),
+    UNIQUE INDEX `study_tracks_shortName_key`(`shortName`),
     PRIMARY KEY (`id`)
 ) DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
 
 -- CreateTable
 CREATE TABLE `competence_tracks` (
     `id` VARCHAR(191) NOT NULL,
-    `name` VARCHAR(191) NOT NULL,
+    `fullName` VARCHAR(191) NOT NULL,
+    `shortName` VARCHAR(191) NOT NULL,
 
-    UNIQUE INDEX `competence_tracks_name_key`(`name`),
+    UNIQUE INDEX `competence_tracks_fullName_key`(`fullName`),
+    UNIQUE INDEX `competence_tracks_shortName_key`(`shortName`),
     PRIMARY KEY (`id`)
 ) DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
 
