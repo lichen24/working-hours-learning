@@ -31,10 +31,7 @@ const getById = async (unique: Prisma.BookingWhereUniqueInput) => {
   })
 
   if (!booking) {
-    throw new RequestError(
-      StatusCodes.NOT_FOUND,
-      "No booking with this ID found!"
-    )
+    throw new RequestError(StatusCodes.NOT_FOUND, "Booking not found!")
   }
   return booking
 }

@@ -1,7 +1,7 @@
 model PeerAssessment {
     id               String  @id @default(uuid())
-    assesser         User    @relation(name: "assesser", fields: [assesserId], references: [id])
-    assesserId       String
+    assessor         User    @relation(name: "assessor", fields: [assessorId], references: [id])
+    assessorId       String
     assessed         User    @relation(name: "assessed", fields: [assessedId], references: [id])
     assessedId       String
     course           Course  @relation(fields: [courseId], references: [id])

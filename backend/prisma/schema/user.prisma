@@ -31,7 +31,7 @@ model User {
     positions        ProjectMemberPosition[]
     applications     ApplicationsOnProject[]
     coursesOnStudent CoursesOnStudent[]
-    assesser         PeerAssessment[]        @relation("assesser")
+    assessor         PeerAssessment[]        @relation("assessor")
     assessed         PeerAssessment[]        @relation("assessed")
     selfAssessments  SelfAssessment[]
     projectWeeks     ProjectWeek[]

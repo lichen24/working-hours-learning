@@ -20,25 +20,19 @@ const getById = async (unique: Prisma.PeerAssessmentWhereUniqueInput) => {
   })
 
   if (!peerAssessment) {
-    throw new RequestError(
-      StatusCodes.NOT_FOUND,
-      "Peer assessment with this ID not found!"
-    )
+    throw new RequestError(StatusCodes.NOT_FOUND, "Peer assessment not found!")
   }
   return peerAssessment
 }
 
-// Function to get by peer assessment by assesser's ID
-const getByAssesserId = async (input: Prisma.PeerAssessmentWhereInput) => {
+// Function to get by peer assessment by assessor's ID
+const getByAssessorId = async (input: Prisma.PeerAssessmentWhereInput) => {
   const peerAssessments = await client.peerAssessment.findMany({
     where: input,
   })
 
   if (!peerAssessments.length) {
-    throw new RequestError(
-      StatusCodes.NOT_FOUND,
-      "Peer assessments not found with this assessor ID!"
-    )
+    throw new RequestError(StatusCodes.NOT_FOUND, "Peer assessments not found!")
   }
   return peerAssessments
 }
@@ -50,10 +44,7 @@ const getByAssessedId = async (input: Prisma.PeerAssessmentWhereInput) => {
   })
 
   if (!peerAssessments.length) {
-    throw new RequestError(
-      StatusCodes.NOT_FOUND,
-      "Peer assessments not found with this assessee's ID!"
-    )
+    throw new RequestError(StatusCodes.NOT_FOUND, "Peer assessments not found!")
   }
   return peerAssessments
 }
@@ -77,7 +68,7 @@ const getByCourseId = async (input: Prisma.PeerAssessmentWhereInput) => {
 // TODO: need to add check that the assessed is in the same project phase
 // TODO: need to add check that the student is on the project that is in URL
 const create = async (input: Prisma.PeerAssessmentUncheckedCreateInput) => {
-  if (input.assesserId === input.assessedId) {
+  if (input.assessorId === input.assessedId) {
     throw new RequestError(
       StatusCodes.BAD_REQUEST,
       "You cannot peer assess yourself!"
@@ -85,7 +76,7 @@ const create = async (input: Prisma.PeerAssessmentUncheckedCreateInput) => {
   }
 
   const existingPeerAssessment = await client.peerAssessment.findMany({
-    where: { assessedId: input.assessedId, assesserId: input.assesserId },
+    where: { assessedId: input.assessedId, assessorId: input.assessorId },
   })
 
   if (existingPeerAssessment.length > 0) {
@@ -104,7 +95,7 @@ export const peerAssessmentService = {
   create,
   getAll,
   getById,
-  getByAssesserId,
+  getByAssessorId,
   getByAssessedId,
   getByCourseId,
 }

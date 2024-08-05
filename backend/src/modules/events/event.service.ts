@@ -27,10 +27,7 @@ const update = async (
   })
 
   if (!event) {
-    throw new RequestError(
-      StatusCodes.NOT_FOUND,
-      "Event with that ID not found!"
-    )
+    throw new RequestError(StatusCodes.NOT_FOUND, "Event not found!")
   }
 
   await client.event.update({
@@ -45,10 +42,7 @@ const deleteEvent = async (unique: Prisma.EventWhereUniqueInput) => {
     where: unique,
   })
   if (!event) {
-    throw new RequestError(
-      StatusCodes.NOT_FOUND,
-      "Event with that ID not found!"
-    )
+    throw new RequestError(StatusCodes.NOT_FOUND, "Event not found!")
   }
 
   await client.event.delete({

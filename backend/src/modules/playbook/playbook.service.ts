@@ -20,10 +20,7 @@ const getById = async (unique: Prisma.PlayBookEntryWhereUniqueInput) => {
   })
 
   if (!playbook) {
-    throw new RequestError(
-      StatusCodes.NOT_FOUND,
-      "No playbook entry with this ID"
-    )
+    throw new RequestError(StatusCodes.NOT_FOUND, "Playbook entry not found")
   }
   return playbook
 }

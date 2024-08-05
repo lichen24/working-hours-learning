@@ -26,13 +26,13 @@ peerAssessmentRouter.get(
   peerAssessmentController.getPeerAssessmentById
 )
 
-// Get all peer assessment by specific assesser's ID
+// Get all peer assessment by specific assessor's ID
 peerAssessmentRouter.get(
-  "/assesser/:userId",
+  "/assessor/:userId",
   authMiddleware.verifyOrThrow,
   permissionMiddleware.isTeacher,
   validator(peerAssessmentValidator.getPeerAssessmentByUserIdValidator),
-  peerAssessmentController.getPeerAssessmentsByAssesserId
+  peerAssessmentController.getPeerAssessmentsByAssessorId
 )
 
 // Get all peer assessments by specific assessed's ID

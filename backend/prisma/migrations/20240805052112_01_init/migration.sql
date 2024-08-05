@@ -29,7 +29,7 @@ CREATE TABLE `projects_applications` (
 -- CreateTable
 CREATE TABLE `peer_assessments` (
     `id` VARCHAR(191) NOT NULL,
-    `assesserId` VARCHAR(191) NOT NULL,
+    `assessorId` VARCHAR(191) NOT NULL,
     `assessedId` VARCHAR(191) NOT NULL,
     `courseId` VARCHAR(191) NOT NULL,
     `projectId` VARCHAR(191) NOT NULL,
@@ -394,7 +394,7 @@ ALTER TABLE `projects_applications` ADD CONSTRAINT `projects_applications_projec
 ALTER TABLE `projects_applications` ADD CONSTRAINT `projects_applications_roleId_fkey` FOREIGN KEY (`roleId`) REFERENCES `roles`(`id`) ON DELETE RESTRICT ON UPDATE CASCADE;
 
 -- AddForeignKey
-ALTER TABLE `peer_assessments` ADD CONSTRAINT `peer_assessments_assesserId_fkey` FOREIGN KEY (`assesserId`) REFERENCES `users`(`id`) ON DELETE RESTRICT ON UPDATE CASCADE;
+ALTER TABLE `peer_assessments` ADD CONSTRAINT `peer_assessments_assessorId_fkey` FOREIGN KEY (`assessorId`) REFERENCES `users`(`id`) ON DELETE RESTRICT ON UPDATE CASCADE;
 
 -- AddForeignKey
 ALTER TABLE `peer_assessments` ADD CONSTRAINT `peer_assessments_assessedId_fkey` FOREIGN KEY (`assessedId`) REFERENCES `users`(`id`) ON DELETE RESTRICT ON UPDATE CASCADE;

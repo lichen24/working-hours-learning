@@ -33,10 +33,7 @@ const getByUserId = async (input: Prisma.SelfAssessmentWhereInput) => {
   })
 
   if (!selfAssessments.length) {
-    throw new RequestError(
-      StatusCodes.NOT_FOUND,
-      "Self assessments not found for this user!"
-    )
+    throw new RequestError(StatusCodes.NOT_FOUND, "Self assessments not found!")
   }
   return selfAssessments
 }

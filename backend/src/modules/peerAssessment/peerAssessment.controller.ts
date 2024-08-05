@@ -25,14 +25,14 @@ const getPeerAssessmentById = async (req: Request, res: Response) => {
   res.status(StatusCodes.OK).json(peerAssessment)
 }
 
-// Function to get peer assessments by assesser's ID
-const getPeerAssessmentsByAssesserId = async (req: Request, res: Response) => {
+// Function to get peer assessments by assessor's ID
+const getPeerAssessmentsByAssessorId = async (req: Request, res: Response) => {
   const { userId } = req.params as z.infer<
     typeof peerAssessmentValidator.getPeerAssessmentByUserIdValidator
   >["params"]
 
-  const peerAssessments = await peerAssessmentService.getByAssesserId({
-    assesserId: userId,
+  const peerAssessments = await peerAssessmentService.getByAssessorId({
+    assessorId: userId,
   })
   res.status(StatusCodes.OK).json(peerAssessments)
 }
@@ -101,12 +101,12 @@ const calculateUsersGradesAverageOnCourseByCourseId = async (
       // finally return each assessment with our new data
       return {
         peerAssessmentId: assessment.id,
-        assesserId: assessment.assesserId,
+        assessorId: assessment.assessorId,
         assessedId: assessment.assessedId,
         courseId: assessment.courseId,
         projectId: assessment.projectId,
         gradesAverage: gradesAverage.toFixed(2),
-        assesserStudentName: studentNames[assessment.assesserId],
+        assessorStudentName: studentNames[assessment.assessorId],
         assessedStudentName: studentNames[assessment.assessedId],
       }
     }
@@ -130,7 +130,7 @@ const createNewPeerAssessment = async (req: Request, res: Response) => {
 
   const data = {
     ...body,
-    assesserId: req.user!.userId,
+    assessorId: req.user!.userId,
     courseId: highestPriorityCourse.courseId,
     projectId: params.projectId,
     assessedId: params.assessedId,
@@ -144,7 +144,7 @@ export const peerAssessmentController = {
   createNewPeerAssessment,
   getAllPeerAssessments,
   getPeerAssessmentById,
-  getPeerAssessmentsByAssesserId,
+  getPeerAssessmentsByAssessorId,
   getPeerAssessmentsByAssessedId,
   calculateUsersGradesAverageOnCourseByCourseId,
 }

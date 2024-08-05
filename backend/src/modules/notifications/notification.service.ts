@@ -46,10 +46,7 @@ const deleteNotificationById = async (
   })
 
   if (!existingNotification) {
-    throw new RequestError(
-      StatusCodes.NOT_FOUND,
-      "Notification with that ID not found!"
-    )
+    throw new RequestError(StatusCodes.NOT_FOUND, "Notification not found!")
   }
 
   await client.notification.delete({ where: unique })

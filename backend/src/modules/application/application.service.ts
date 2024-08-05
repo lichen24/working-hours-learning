@@ -34,10 +34,7 @@ const getApplicationById = async (
   })
 
   if (!application) {
-    throw new RequestError(
-      StatusCodes.NOT_FOUND,
-      "Application with that ID not found!"
-    )
+    throw new RequestError(StatusCodes.NOT_FOUND, "Application not found!")
   }
 
   return application
@@ -176,10 +173,7 @@ const updateApplicationById = async (
   })
 
   if (!existingApplication) {
-    throw new RequestError(
-      StatusCodes.NOT_FOUND,
-      "Application with that ID not found!"
-    )
+    throw new RequestError(StatusCodes.NOT_FOUND, "Application not found!")
   }
 
   await client.applicationsOnProject.update({
@@ -197,10 +191,7 @@ const deleteApplicationById = async (
   })
 
   if (!existingApplication) {
-    throw new RequestError(
-      StatusCodes.NOT_FOUND,
-      "Application with that ID not found!"
-    )
+    throw new RequestError(StatusCodes.NOT_FOUND, "Application not found!")
   }
 
   await client.applicationsOnProject.delete({

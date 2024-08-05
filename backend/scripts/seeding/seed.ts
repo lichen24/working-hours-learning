@@ -185,7 +185,7 @@ async function main() {
     }
   }
   for (let i = 0; i < usersList.length; i++) {
-    const course = hardcodedCourse[i % 5]
+    const course = hardcodedCourse[i % 7]
     try {
       await client.coursesOnStudent.create({
         data: {
@@ -247,7 +247,7 @@ async function main() {
     const project = hardcodedProjects[i % 4]
     const role = hardcodedRoles[i % 4]
     const application = hardcodedProjectApplications[i % 3]
-    const applicationId = "Application" + i
+    const applicationId = "application_" + i
     const status = randomItem(statusTypes)
 
     try {
@@ -313,7 +313,7 @@ async function main() {
 
   for (let i = 0; i < 16; i++) {
     const playbookEntry = hardcodedPlayBookEntries[i % 7]
-    const randomUser = usersList[i]
+    const randomUser = usersList[i % 13]
     let length = 0
     if (playbookEntry.internshipLength !== 0) {
       length = randomItem([7, 14])
@@ -358,7 +358,7 @@ async function main() {
     const randomUser = usersList[i % 12]
     const project = hardcodedProjects[i % 4]
     const course = hardcodedCourse[i % 5]
-    const entryNumberId = "Entry" + i
+    const entryNumberId = "entry_" + i
     const projectWeek = hardcodedProjectWeeks[0]
     let randomAcceptStatus = randomItem([true, false])
     let randomStatus = randomItem([true, false])
@@ -371,7 +371,7 @@ async function main() {
     }
 
     const projectWork = hardcodedProjectWorks[0]
-    const workId = "Work" + i
+    const workId = "work_" + i
     const randomRole = hardcodedRoles[i % 4]
 
     try {
@@ -442,16 +442,16 @@ async function main() {
 
   for (let i = 0; i < 15; i++) {
     const peerAssessment = hardcodedPeerAssessments[i % 2]
-    const assesserId = usersList[i % 15]
+    const assessorId = usersList[i % 15]
     const assessedId = usersList[(i + 1) % 7]
-    const assessmentId = peerAssessment.id + i
+    const assessmentId = `${peerAssessment.id}_` + i
     const courseId = hardcodedCourse[(i + 1) % 4].id
     const projectId = hardcodedProjects[i % 4].id
     try {
       await client.peerAssessment.create({
         data: {
           ...peerAssessment,
-          assesserId: assesserId.id,
+          assessorId: assessorId.id,
           assessedId: assessedId.id,
           id: assessmentId,
           courseId: courseId,
@@ -470,7 +470,7 @@ async function main() {
   for (let i = 0; i < 15; i++) {
     const notification = hardcodedNotifications[i % 2]
     const randomUser = usersList[i]
-    const noteId = "Notification" + i
+    const noteId = "notification_" + i
     try {
       await client.notification.create({
         data: {

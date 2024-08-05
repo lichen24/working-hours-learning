@@ -21,10 +21,7 @@ const getById = async (unique: Prisma.CompetenceTrackWhereUniqueInput) => {
   })
 
   if (!competenceTrack) {
-    throw new RequestError(
-      StatusCodes.NOT_FOUND,
-      "Competence track with that ID not found!"
-    )
+    throw new RequestError(StatusCodes.NOT_FOUND, "Competence track not found!")
   }
 
   return competenceTrack
@@ -60,7 +57,7 @@ const update = async (
   if (!competenceTrack) {
     throw new RequestError(
       StatusCodes.NOT_FOUND,
-      "Competence track with that ID does not exist!"
+      "Competence track does not exist!"
     )
   }
 
