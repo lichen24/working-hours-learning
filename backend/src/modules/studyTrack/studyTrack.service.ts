@@ -13,10 +13,22 @@ const getAll = async () => {
   return studyTracks
 }
 
+// Function to get a single study track by ID
+const getStudyTrackById = async (unique: Prisma.StudyTrackWhereUniqueInput) => {
+  const studyTrack = await client.studyTrack.findUnique({
+    where: unique,
+  })
+
+  if (!studyTrack) {
+    throw new RequestError(StatusCodes.NOT_FOUND, "Study track not found!")
+  }
+  return studyTrack
+}
+
 // Function to create a new study track
 const create = async (input: Prisma.StudyTrackUncheckedCreateInput) => {
   const existingStudyTrack = await client.studyTrack.findUnique({
-    where: { name: input.name },
+    where: { fullName: input.fullName, shortName: input.shortName },
   })
 
   if (existingStudyTrack) {
@@ -31,7 +43,25 @@ const create = async (input: Prisma.StudyTrackUncheckedCreateInput) => {
   })
 }
 
+const deleteStudyTrackById = async (
+  unique: Prisma.StudyTrackWhereUniqueInput
+) => {
+  const existingStudyTrack = await client.studyTrack.findUnique({
+    where: unique,
+  })
+
+  if (!existingStudyTrack) {
+    throw new RequestError(StatusCodes.NOT_FOUND, "Study track not found!")
+  }
+
+  await client.studyTrack.delete({
+    where: unique,
+  })
+}
+
 export const studyTrackService = {
-  create,
   getAll,
+  getStudyTrackById,
+  create,
+  deleteStudyTrackById,
 }

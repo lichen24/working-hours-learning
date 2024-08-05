@@ -61,7 +61,8 @@ model StudentProfile {
 
 model StudyTrack {
     id             String           @id @default(uuid())
-    name           String           @unique
+    fullName       String
+    shortName      String           @unique
     studentProfile StudentProfile[]
 
     @@map("study_tracks")
@@ -69,7 +70,8 @@ model StudyTrack {
 
 model CompetenceTrack {
     id             String           @id @default(uuid())
-    name           String           @unique
+    fullName       String           @unique
+    shortName      String           @unique
     studentProfile StudentProfile[]
 
     @@map("competence_tracks")

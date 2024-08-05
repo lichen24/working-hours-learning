@@ -59,12 +59,12 @@ const userSelectInput = Prisma.validator<Prisma.UserSelect>()({
       enrollmentYear: true,
       studyTrack: {
         select: {
-          name: true,
+          fullName: true,
         },
       },
       competenceTrack: {
         select: {
-          name: true,
+          fullName: true,
         },
       },
     },
@@ -84,12 +84,12 @@ const userSimpleSelectInput = Prisma.validator<Prisma.UserSelect>()({
       enrollmentYear: true,
       studyTrack: {
         select: {
-          name: true,
+          fullName: true,
         },
       },
       competenceTrack: {
         select: {
-          name: true,
+          fullName: true,
         },
       },
     },
@@ -134,8 +134,8 @@ const userResponseMap = (user: PrismaUserPayload, isIntern: boolean) => {
     studentProfile: user.studentProfile && {
       hasGraduated: user.studentProfile.hasGraduated,
       enrollmentYear: user.studentProfile.enrollmentYear,
-      studyTrack: user.studentProfile.studyTrack.name,
-      competenceTrack: user.studentProfile.competenceTrack.name,
+      studyTrack: user.studentProfile.studyTrack.fullName,
+      competenceTrack: user.studentProfile.competenceTrack.fullName,
     },
   }
 }
@@ -163,8 +163,8 @@ const userSimpleResponseMap = (
     studentProfile: user.studentProfile && {
       hasGraduated: user.studentProfile.hasGraduated,
       enrollmentYear: user.studentProfile.enrollmentYear,
-      studyTrack: user.studentProfile.studyTrack.name,
-      competenceTrack: user.studentProfile.competenceTrack.name,
+      studyTrack: user.studentProfile.studyTrack.fullName,
+      competenceTrack: user.studentProfile.competenceTrack.fullName,
     },
   }
 }

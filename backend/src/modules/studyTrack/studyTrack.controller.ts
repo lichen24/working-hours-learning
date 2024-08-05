@@ -10,6 +10,18 @@ const getStudyTracks = async (req: Request, res: Response) => {
   res.status(StatusCodes.OK).json(studyTracks)
 }
 
+const getStudyTrackById = async (req: Request, res: Response) => {
+  const { studyTrackId } = req.params as z.infer<
+    typeof studyTrackValidator.getStudyTrackByIdValidator
+  >["params"]
+
+  const studyTrack = await studyTrackService.getStudyTrackById({
+    id: studyTrackId,
+  })
+
+  res.status(StatusCodes.OK).json(studyTrack)
+}
+
 // Function to create a new study track
 const createNewStudyTrack = async (req: Request, res: Response) => {
   const body = req.body as z.infer<
@@ -20,7 +32,19 @@ const createNewStudyTrack = async (req: Request, res: Response) => {
   res.sendStatus(StatusCodes.CREATED)
 }
 
+// Function to delete a study track
+const deleteStudyTrack = async (req: Request, res: Response) => {
+  const { studyTrackId } = req.params as z.infer<
+    typeof studyTrackValidator.getStudyTrackByIdValidator
+  >["params"]
+
+  await studyTrackService.deleteStudyTrackById({ id: studyTrackId })
+  res.sendStatus(StatusCodes.OK)
+}
+
 export const studyTrackController = {
-  createNewStudyTrack,
   getStudyTracks,
+  getStudyTrackById,
+  createNewStudyTrack,
+  deleteStudyTrack,
 }

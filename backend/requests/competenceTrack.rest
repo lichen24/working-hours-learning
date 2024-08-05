@@ -9,7 +9,8 @@ POST http://localhost:3001/api/v1/competence-tracks
 Content-Type: application/json
 
 {
- "name": "DEAI3"
+ "fullName": "Data Engineering and Artificial Intelligence",
+ "shortName": "K"
 }
 
 ### Update existing competence track by it's ID

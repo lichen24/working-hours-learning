@@ -61,10 +61,10 @@ async function main() {
       await client.studyTrack.create({
         data: studyTrack,
       })
-      console.log(`Created study track with name "${studyTrack.name}"`)
+      console.log(`Created study track with name "${studyTrack.fullName}"`)
     } catch (err) {
       console.error(
-        `Failed to create study track with name "${studyTrack.name}"`
+        `Failed to create study track with name "${studyTrack.fullName}"`
       )
     }
   }
@@ -75,11 +75,11 @@ async function main() {
         data: competenceTrack,
       })
       console.log(
-        `Created competence track with name "${competenceTrack.name}"`
+        `Created competence track with name "${competenceTrack.fullName}"`
       )
     } catch (err) {
       console.error(
-        `Failed to create competence track with name "${competenceTrack.name}"`
+        `Failed to create competence track with name "${competenceTrack.fullName}"`
       )
     }
   }

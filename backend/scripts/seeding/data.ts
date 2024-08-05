@@ -269,21 +269,31 @@ export const hardcodedProjects: CreateProjectSeed[] = [
 ]
 
 export const hardcodedStudyTracks = [
-  { id: "ptivis", name: "PTIVIS" },
-  { id: "ptiets", name: "PTIETS" },
-  { id: "tikos", name: "TIKOS" },
-  { id: "pinfos", name: "PINFOS" },
-  { id: "pinfok", name: "PINFOK" },
+  {
+    id: "ptivis",
+    shortName: "PTIVIS",
+    fullName: "Tieto- ja viestintätekniikka",
+  },
+  { id: "ptiets", shortName: "PTIETS", fullName: "Tietojenkäsittely" },
+  {
+    id: "pinfos",
+    shortName: "PINFOS",
+    fullName: "Information and communications technology",
+  },
+  {
+    id: "pinfok",
+    shortName: "PINFOK",
+    fullName: "Information and communications technology",
+  },
 ]
 
 export const hardcodedCompetenceTracks = [
-  { id: "sepm", name: "SEPM" },
-  { id: "gait", name: "GAIT" },
-  { id: "deai", name: "DEAI" },
-  { id: "embo", name: "EMBO" },
-  { id: "ehea", name: "EHEA" },
-  { id: "dncs", name: "DNCS" },
-  { id: "swis", name: "SWIS" },
+  { id: "sepm", fullName: "Software engineering", shortName: "O" },
+  { id: "gait", fullName: "Game technology", shortName: "P" },
+  { id: "deai", fullName: "Data engineering", shortName: "I" },
+  { id: "embo", fullName: "Embedded systems", shortName: "S" },
+  { id: "ehea", fullName: "Health technology", shortName: "H" },
+  { id: "dncs", fullName: "Cyber security", shortName: "T" },
 ]
 
 export const hardcodedRoles = [
