@@ -8,13 +8,15 @@ const getCompetenceTrackValidator = z.object({
 
 const createCompetenceTrackValidator = z.object({
   body: z.object({
-    name: z.string().min(1),
+    fullName: z.string().min(1),
+    shortName: z.string().min(1).max(2),
   }),
 })
 
 const updateCompetenceTrackValidator = z.object({
   body: z.object({
-    name: z.string().min(1),
+    fullName: z.string().min(1),
+    shortName: z.string().min(1).max(2),
   }),
   params: z.object({
     competenceTrackId: z.string(),

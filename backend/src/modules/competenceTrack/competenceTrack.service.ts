@@ -30,7 +30,7 @@ const getById = async (unique: Prisma.CompetenceTrackWhereUniqueInput) => {
 // Function to create a new competence track
 const create = async (input: Prisma.CompetenceTrackCreateInput) => {
   const existingCompetenceTrack = await client.competenceTrack.findUnique({
-    where: { name: input.name },
+    where: { fullName: input.fullName, shortName: input.shortName },
   })
 
   if (existingCompetenceTrack) {
