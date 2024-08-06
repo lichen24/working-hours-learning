@@ -1,10 +1,17 @@
-### get all events
+### Get all study tracks
 GET http://localhost:3001/api/v1/study-tracks
 
-### create an event
+### Get a study track by ID
+GET http://localhost:3001/api/v1/study-tracks/ptivis
+
+### Create a study track
 POST http://localhost:3001/api/v1/study-tracks
 Content-Type: application/json
 
 {
-    "name": "PINFOS21"
+    "fullName": "Something over here",
+    "shortName": "X"
 }
+
+### Delete an existing study track
+DELETE http://localhost:3001/api/v1/study-tracks/pinfos

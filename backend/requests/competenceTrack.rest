@@ -10,7 +10,7 @@ Content-Type: application/json
 
 {
  "fullName": "Data Engineering and Artificial Intelligence",
- "shortName": "K"
+ "shortName": "A"
 }
 
 ### Update existing competence track by it's ID
@@ -18,5 +18,10 @@ PUT http://localhost:3001/api/v1/competence-tracks/deai
 Content-Type: application/json
 
 {
-    "name": "DEAI2"
+    "fullName": "Cyber security",
+    "shortName": "X"
 }
+
+### Delete an existing competence track
+### Currently not functional: Need to handle studentProfile
+DELETE http://localhost:3001/api/v1/competence-tracks/deai

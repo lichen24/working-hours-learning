@@ -30,7 +30,15 @@ competenceTrackRouter.post(
 competenceTrackRouter.put(
   "/:competenceTrackId",
   authMiddleware.verifyOrThrow,
-  permissionMiddleware.isTeacher,
+  permissionMiddleware.isAdmin,
   validator(competenceTrackValidator.updateCompetenceTrackValidator),
   competenceTrackController.updateCompetenceTrack
+)
+
+competenceTrackRouter.delete(
+  "/:competenceTrackId",
+  authMiddleware.verifyOrThrow,
+  permissionMiddleware.isAdmin,
+  validator(competenceTrackValidator.getCompetenceTrackValidator),
+  competenceTrackController.deleteCompetenceTrack
 )

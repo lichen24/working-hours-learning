@@ -2,6 +2,7 @@ import { Prisma } from "@prisma/client"
 import { StatusCodes } from "http-status-codes"
 import { client } from "../../db/prisma"
 import { RequestError } from "../../utils/errors"
+import { PrismaClientKnownRequestError } from "@prisma/client/runtime/library"
 
 // Function to get all competence tracks
 const getAll = async () => {
@@ -29,7 +30,7 @@ const getById = async (unique: Prisma.CompetenceTrackWhereUniqueInput) => {
 
 // Function to create a new competence track
 const create = async (input: Prisma.CompetenceTrackCreateInput) => {
-  const existingCompetenceTrack = await client.competenceTrack.findUnique({
+  const existingCompetenceTrack = await client.competenceTrack.findMany({
     where: { fullName: input.fullName, shortName: input.shortName },
   })
 
@@ -50,20 +51,43 @@ const update = async (
   unique: Prisma.CompetenceTrackWhereUniqueInput,
   input: Prisma.CompetenceTrackUpdateInput
 ) => {
-  const competenceTrack = await client.competenceTrack.findUnique({
+  try {
+    await client.competenceTrack.update({
+      where: unique,
+      data: input,
+    })
+  } catch (error) {
+    if (error instanceof PrismaClientKnownRequestError) {
+      if (error.code == "P2002") {
+        throw new RequestError(
+          StatusCodes.NOT_FOUND,
+          "Competence track name already exists!"
+        )
+      }
+
+      if (error.code == "P2025") {
+        throw new RequestError(
+          StatusCodes.NOT_FOUND,
+          "Competence track does not exist!"
+        )
+      }
+
+      throw new RequestError(StatusCodes.INTERNAL_SERVER_ERROR, "Unknown error")
+    }
+  }
+}
+
+const deleteById = async (unique: Prisma.CompetenceTrackWhereUniqueInput) => {
+  const existingCompetenceTrack = await client.competenceTrack.findUnique({
     where: unique,
   })
 
-  if (!competenceTrack) {
-    throw new RequestError(
-      StatusCodes.NOT_FOUND,
-      "Competence track does not exist!"
-    )
+  if (!existingCompetenceTrack) {
+    throw new RequestError(StatusCodes.NOT_FOUND, "Competence track not found!")
   }
 
-  await client.competenceTrack.update({
+  await client.competenceTrack.delete({
     where: unique,
-    data: input,
   })
 }
 
@@ -72,4 +96,5 @@ export const competenceTrackService = {
   update,
   getAll,
   getById,
+  deleteById,
 }
