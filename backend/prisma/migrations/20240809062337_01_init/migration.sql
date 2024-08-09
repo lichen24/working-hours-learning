@@ -273,7 +273,7 @@ CREATE TABLE `student_profiles` (
     `id` VARCHAR(191) NOT NULL,
     `hasGraduated` BOOLEAN NOT NULL DEFAULT false,
     `enrollmentYear` YEAR NOT NULL,
-    `studyTrackId` VARCHAR(191) NOT NULL,
+    `studyTrackId` VARCHAR(191) NULL,
     `competenceTrackId` VARCHAR(191) NULL,
 
     PRIMARY KEY (`id`)
@@ -478,7 +478,7 @@ ALTER TABLE `users_roles` ADD CONSTRAINT `users_roles_roleId_fkey` FOREIGN KEY (
 ALTER TABLE `student_profiles` ADD CONSTRAINT `student_profiles_id_fkey` FOREIGN KEY (`id`) REFERENCES `users`(`id`) ON DELETE RESTRICT ON UPDATE CASCADE;
 
 -- AddForeignKey
-ALTER TABLE `student_profiles` ADD CONSTRAINT `student_profiles_studyTrackId_fkey` FOREIGN KEY (`studyTrackId`) REFERENCES `study_tracks`(`id`) ON DELETE RESTRICT ON UPDATE CASCADE;
+ALTER TABLE `student_profiles` ADD CONSTRAINT `student_profiles_studyTrackId_fkey` FOREIGN KEY (`studyTrackId`) REFERENCES `study_tracks`(`id`) ON DELETE SET NULL ON UPDATE CASCADE;
 
 -- AddForeignKey
 ALTER TABLE `student_profiles` ADD CONSTRAINT `student_profiles_competenceTrackId_fkey` FOREIGN KEY (`competenceTrackId`) REFERENCES `competence_tracks`(`id`) ON DELETE SET NULL ON UPDATE CASCADE;

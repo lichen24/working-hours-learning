@@ -50,11 +50,13 @@ model StudentProfile {
     hasGraduated            Boolean             @default(false)
     enrollmentYear          Int                 @db.Year
 
-    studyTrackId            String
-    studyTrack              StudyTrack          @relation(fields: [studyTrackId], references: [id])
+    studyTrackId            String?
+    studyTrack              StudyTrack?         @relation(fields: [studyTrackId], references: [id])
 
     competenceTrack         CompetenceTrack?    @relation(fields: [competenceTrackId], references: [id])
     competenceTrackId       String?
+
+    shortTrackName          String?
 
     @@map("student_profiles")
 }
