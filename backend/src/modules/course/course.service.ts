@@ -125,7 +125,7 @@ const update = async (
   })
 }
 
-// Function to delete course by it's ID as a teacher
+// Function to delete course by it's ID as an admin
 const deleteCourse = async (unique: Prisma.CourseWhereUniqueInput) => {
   const course = await client.course.findUnique({
     where: unique,

@@ -10,7 +10,7 @@ export const competenceTrackRouter = express.Router()
 // Get all competence tracks
 competenceTrackRouter.get("/", competenceTrackController.getAllCompetenceTracks)
 
-//Get competence track by it's ID
+//Get competence track by its ID
 competenceTrackRouter.get(
   "/:competenceTrackId",
   validator(competenceTrackValidator.getCompetenceTrackValidator),
@@ -26,7 +26,7 @@ competenceTrackRouter.post(
   competenceTrackController.createNewCompetenceTrack
 )
 
-//Update existing competence track by it's ID
+//Update existing competence track by its ID
 competenceTrackRouter.put(
   "/:competenceTrackId",
   authMiddleware.verifyOrThrow,
@@ -35,6 +35,7 @@ competenceTrackRouter.put(
   competenceTrackController.updateCompetenceTrack
 )
 
+// Delete an existing competence track by its ID
 competenceTrackRouter.delete(
   "/:competenceTrackId",
   authMiddleware.verifyOrThrow,

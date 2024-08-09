@@ -46,7 +46,7 @@ const create = async (input: Prisma.CompetenceTrackCreateInput) => {
   })
 }
 
-// Function to update the name of a competence track as admin by it's ID
+// Function to update the names of a competence track as admin by it's ID
 const update = async (
   unique: Prisma.CompetenceTrackWhereUniqueInput,
   input: Prisma.CompetenceTrackUpdateInput
@@ -77,6 +77,7 @@ const update = async (
   }
 }
 
+// Delete an existing competence track as admin by its ID
 const deleteById = async (
   unique: Prisma.CompetenceTrackWhereUniqueInput,
   studentProfile: Prisma.StudentProfileWhereInput

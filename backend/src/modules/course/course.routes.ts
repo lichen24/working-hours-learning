@@ -34,7 +34,7 @@ courseRouter.post(
   courseController.createCourse
 )
 
-// Update a course as a teacher by it's ID
+// Update a course as an admin by it's ID
 courseRouter.put(
   "/:courseId",
   authMiddleware.verifyOrThrow,
@@ -43,7 +43,7 @@ courseRouter.put(
   courseController.updateCourse
 )
 
-// Delete course as a teacher by it's ID
+// Delete course as an admin by it's ID
 courseRouter.delete(
   "/:courseId",
   authMiddleware.verifyOrThrow,

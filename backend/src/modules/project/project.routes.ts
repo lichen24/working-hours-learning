@@ -23,7 +23,7 @@ projectRouter.get(
   projectController.getProjectById
 )
 
-// Get a projects by user's ID
+// Get projects by user's ID
 projectRouter.get(
   "/user/:userId",
   authMiddleware.verifyOrThrow,

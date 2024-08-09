@@ -46,7 +46,7 @@ const updateCompetenceTrack = async (req: Request, res: Response) => {
   res.sendStatus(StatusCodes.OK)
 }
 
-// Function to delete an existing competence track
+// Function to delete an existing competence track as admin by its ID
 const deleteCompetenceTrack = async (req: Request, res: Response) => {
   const { competenceTrackId } = req.params as z.infer<
     typeof competenceTrackValidator.getCompetenceTrackValidator
