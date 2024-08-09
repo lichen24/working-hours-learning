@@ -43,8 +43,9 @@ const create = async (input: Prisma.StudyTrackUncheckedCreateInput) => {
   })
 }
 
-const deleteStudyTrackById = async (
-  unique: Prisma.StudyTrackWhereUniqueInput
+const deleteById = async (
+  unique: Prisma.StudyTrackWhereUniqueInput,
+  studentProfile: Prisma.StudentProfileWhereInput
 ) => {
   const existingStudyTrack = await client.studyTrack.findUnique({
     where: unique,
@@ -53,6 +54,11 @@ const deleteStudyTrackById = async (
   if (!existingStudyTrack) {
     throw new RequestError(StatusCodes.NOT_FOUND, "Study track not found!")
   }
+
+  await client.studentProfile.updateMany({
+    where: studentProfile,
+    data: { studyTrackId: null },
+  })
 
   await client.studyTrack.delete({
     where: unique,
@@ -63,5 +69,5 @@ export const studyTrackService = {
   getAll,
   getStudyTrackById,
   create,
-  deleteStudyTrackById,
+  deleteById,
 }

@@ -134,7 +134,7 @@ const userResponseMap = (user: PrismaUserPayload, isIntern: boolean) => {
     studentProfile: user.studentProfile && {
       hasGraduated: user.studentProfile.hasGraduated,
       enrollmentYear: user.studentProfile.enrollmentYear,
-      studyTrack: user.studentProfile.studyTrack.fullName,
+      studyTrack: user.studentProfile.studyTrack?.fullName,
       competenceTrack: user.studentProfile.competenceTrack?.fullName,
     },
   }
@@ -163,7 +163,7 @@ const userSimpleResponseMap = (
     studentProfile: user.studentProfile && {
       hasGraduated: user.studentProfile.hasGraduated,
       enrollmentYear: user.studentProfile.enrollmentYear,
-      studyTrack: user.studentProfile.studyTrack.fullName,
+      studyTrack: user.studentProfile.studyTrack?.fullName,
       competenceTrack: user.studentProfile.competenceTrack?.fullName,
     },
   }

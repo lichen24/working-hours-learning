@@ -38,7 +38,7 @@ const deleteStudyTrack = async (req: Request, res: Response) => {
     typeof studyTrackValidator.getStudyTrackByIdValidator
   >["params"]
 
-  await studyTrackService.deleteStudyTrackById({ id: studyTrackId })
+  await studyTrackService.deleteById({ id: studyTrackId }, { studyTrackId })
   res.sendStatus(StatusCodes.OK)
 }
 

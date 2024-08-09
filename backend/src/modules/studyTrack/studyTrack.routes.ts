@@ -22,7 +22,7 @@ studyTrackRouter.get(
 studyTrackRouter.post(
   "/",
   authMiddleware.verifyOrThrow,
-  permissionMiddleware.isTeacher,
+  permissionMiddleware.isAdmin,
   validator(studyTrackValidator.createStudyTrackValidator),
   studyTrackController.createNewStudyTrack
 )
@@ -32,7 +32,7 @@ studyTrackRouter.post(
 studyTrackRouter.delete(
   "/:studyTrackId",
   authMiddleware.verifyOrThrow,
-  permissionMiddleware.isTeacher,
+  permissionMiddleware.isAdmin,
   validator(studyTrackValidator.getStudyTrackByIdValidator),
   studyTrackController.deleteStudyTrack
 )
