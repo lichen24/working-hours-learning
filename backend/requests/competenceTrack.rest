@@ -23,5 +23,4 @@ Content-Type: application/json
 }
 
 ### Delete an existing competence track
-### Currently not functional: Need to handle studentProfile
 DELETE http://localhost:3001/api/v1/competence-tracks/deai

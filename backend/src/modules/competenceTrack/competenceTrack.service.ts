@@ -77,7 +77,10 @@ const update = async (
   }
 }
 
-const deleteById = async (unique: Prisma.CompetenceTrackWhereUniqueInput) => {
+const deleteById = async (
+  unique: Prisma.CompetenceTrackWhereUniqueInput,
+  studentProfile: Prisma.StudentProfileWhereInput
+) => {
   const existingCompetenceTrack = await client.competenceTrack.findUnique({
     where: unique,
   })
@@ -85,6 +88,11 @@ const deleteById = async (unique: Prisma.CompetenceTrackWhereUniqueInput) => {
   if (!existingCompetenceTrack) {
     throw new RequestError(StatusCodes.NOT_FOUND, "Competence track not found!")
   }
+
+  await client.studentProfile.updateMany({
+    where: studentProfile,
+    data: { competenceTrackId: null },
+  })
 
   await client.competenceTrack.delete({
     where: unique,

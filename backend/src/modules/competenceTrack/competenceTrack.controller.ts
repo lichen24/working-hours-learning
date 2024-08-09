@@ -52,7 +52,10 @@ const deleteCompetenceTrack = async (req: Request, res: Response) => {
     typeof competenceTrackValidator.getCompetenceTrackValidator
   >["params"]
 
-  await competenceTrackService.deleteById({ id: competenceTrackId })
+  await competenceTrackService.deleteById(
+    { id: competenceTrackId },
+    { competenceTrackId }
+  )
   res.sendStatus(StatusCodes.OK)
 }
 
