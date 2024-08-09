@@ -9,9 +9,9 @@ POST http://localhost:3001/api/v1/study-tracks
 Content-Type: application/json
 
 {
-    "fullName": "Something over here",
-    "shortName": "X"
+    "fullName": "tietojekäsittely",
+    "shortName": "ptiets"
 }
 
 ### Delete an existing study track
-DELETE http://localhost:3001/api/v1/study-tracks/pinfos
+DELETE http://localhost:3001/api/v1/study-tracks/pinfok

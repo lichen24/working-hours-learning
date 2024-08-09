@@ -1,9 +1,9 @@
 ### Get user by user's ID
-GET http://localhost:3001/api/v1/user/superAdmin
+GET http://localhost:3001/api/v1/user/super_admin
 
 
 ### Get user's profile image
-GET http://localhost:3001/api/v1/user/image/superAdmin
+GET http://localhost:3001/api/v1/user/image/super_admin
 
 
 ### Create a new user aka. register
@@ -43,18 +43,17 @@ Content-Type: application/json
 }
 
 ### Delete user
-DELETE http://localhost:3001/api/v1/user/delete/superAdmin
+DELETE http://localhost:3001/api/v1/user/delete/super_admin
 
 
 ### Get user's profile
-GET http://localhost:3001/api/v1/user/student-profile/superAdmin
+GET http://localhost:3001/api/v1/user/student-profile/super_admin
 
 
 ### Edit user profile
-PUT http://localhost:3001/api/v1/user/student-profile/superAdmin
+PUT http://localhost:3001/api/v1/user/student-profile/super_admin
 Content-Type: application/json
 
 {
-    "enrollmentYear": 2023,
-    "studyTrackId": "tikos"
+    "hasGraduated": false
 }

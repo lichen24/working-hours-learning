@@ -70,11 +70,22 @@ const isTeacher = (req: Request, res: Response, next: NextFunction) => {
   next()
 }
 
+const isSuperAdmin = (req: Request, res: Response, next: NextFunction) => {
+  const user = req.user
+
+  if (!permissionMap[Privilege.SUPERADMIN].includes(user!.privilege)) {
+    throw new RequestError(StatusCodes.FORBIDDEN, "Invalid token")
+  }
+
+  next()
+}
+
 export const permissionMiddleware = {
   isSome,
   isQA,
   isAdmin,
   isTeacher,
   isPM,
+  isSuperAdmin,
   hasPrivilege,
 }
