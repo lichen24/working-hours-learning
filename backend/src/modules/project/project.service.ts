@@ -10,10 +10,16 @@ export type LangCode = typeof languageMap
 
 //Function to get all projects
 const getAllProjects = async (query?: Prisma.ProjectWhereInput) => {
-  return await client.project.findMany({
+  const projects = await client.project.findMany({
     where: query,
     select: projectUtils.projectSelectInput,
   })
+
+  if (!projects.length) {
+    throw new RequestError(StatusCodes.NOT_FOUND, "No projects found!")
+  }
+
+  return projects
 }
 
 //Function to get project by its ID
@@ -30,6 +36,7 @@ const getProjectById = async (unique: Prisma.ProjectWhereUniqueInput) => {
 }
 
 //Function to get all projects by user's ID
+// TODO: Add check for user existing
 const getProjectByUserId = async (
   input: Prisma.ProjectMemberPositionWhereInput
 ) => {
@@ -45,6 +52,13 @@ const getProjectByUserId = async (
     },
     select: userProjectsUtils.userProjectSelectInput,
   })
+
+  if (!projects.length) {
+    throw new RequestError(
+      StatusCodes.NOT_FOUND,
+      "No projects found for the user!"
+    )
+  }
 
   return projects
 }
@@ -65,6 +79,10 @@ const getProjectHistoryByUserId = async (
     },
     select: userProjectsUtils.userProjectSelectInput,
   })
+
+  if (!projects.length) {
+    throw new RequestError(StatusCodes.NOT_FOUND, "No project history found!")
+  }
 
   return projects
 }

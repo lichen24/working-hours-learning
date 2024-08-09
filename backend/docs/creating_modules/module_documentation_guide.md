@@ -120,7 +120,7 @@ const schema = {
   status: z.enum(["OPEN", "ONGOING", "COMPLETED"]),
   startDate: z.string().datetime(),
   endDate: z.string().datetime(),
-  languages: z.string().min(2).max(2).array(), // [en , fi]
+  languages: z.string().min(3).max(3).array(), // [eng , fin, swe]
 }
 ```
 

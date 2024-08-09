@@ -24,7 +24,7 @@ Content-Type: application/json
     "status": "ONGOING",
     "startDate": "2023-11-21T00:00:00Z",
     "endDate": "2024-11-21T00:00:00Z",
-    "languages": ["fi"]
+    "languages": ["fin"]
 }
 
 ### Create a new phase for a project

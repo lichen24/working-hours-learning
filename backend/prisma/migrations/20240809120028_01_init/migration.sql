@@ -112,7 +112,7 @@ CREATE TABLE `events` (
 
 -- CreateTable
 CREATE TABLE `languages` (
-    `lang` VARCHAR(2) NOT NULL,
+    `lang` VARCHAR(3) NOT NULL,
     `name` VARCHAR(50) NOT NULL,
 
     PRIMARY KEY (`lang`)

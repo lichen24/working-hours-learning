@@ -224,7 +224,7 @@ export const hardcodedProjects: CreateProjectSeed[] = [
         startDate: new Date("2023-11-21"),
       },
     ],
-    languages: ["fi", "en"],
+    languages: ["fin", "eng"],
     isUnderNDA: false,
   },
   {
@@ -242,7 +242,7 @@ export const hardcodedProjects: CreateProjectSeed[] = [
         startDate: new Date("2024-01-21"),
       },
     ],
-    languages: ["fi", "en"],
+    languages: ["fin", "eng"],
     isUnderNDA: true,
   },
   {
@@ -260,7 +260,7 @@ export const hardcodedProjects: CreateProjectSeed[] = [
         startDate: new Date("2023-12-30"),
       },
     ],
-    languages: ["en"],
+    languages: ["eng"],
     isUnderNDA: false,
   },
   {
@@ -278,7 +278,7 @@ export const hardcodedProjects: CreateProjectSeed[] = [
         startDate: new Date("2023-12-30"),
       },
     ],
-    languages: ["fi"],
+    languages: ["fin"],
     isUnderNDA: false,
   },
 ]

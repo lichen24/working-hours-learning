@@ -440,7 +440,7 @@ const createProjectValidator = z.object({
     ]),
     startDate: z.string().datetime(),
     endDate: z.string().datetime(),
-    languages: z.string().min(2).max(2).array(),
+    languages: z.string().min(3).max(3).array(),
   }),
 })
 ```
