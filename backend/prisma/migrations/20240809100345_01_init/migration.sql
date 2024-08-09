@@ -260,7 +260,7 @@ CREATE TABLE `users` (
     `linkedInLink` VARCHAR(191) NULL,
     `bio` VARCHAR(500) NULL,
     `isAvailable` BOOLEAN NOT NULL DEFAULT false,
-    `privilege` ENUM('ADMIN', 'STUDENT', 'SOME', 'QA', 'PM', 'TEACHER') NOT NULL DEFAULT 'STUDENT',
+    `privilege` ENUM('ADMIN', 'STUDENT', 'SOME', 'QA', 'PM', 'TEACHER', 'SUPERADMIN') NOT NULL DEFAULT 'STUDENT',
     `updatedAt` DATETIME(3) NOT NULL,
     `lastLogin` DATETIME(3) NOT NULL DEFAULT CURRENT_TIMESTAMP(3),
 
@@ -275,6 +275,7 @@ CREATE TABLE `student_profiles` (
     `enrollmentYear` YEAR NOT NULL,
     `studyTrackId` VARCHAR(191) NULL,
     `competenceTrackId` VARCHAR(191) NULL,
+    `shortTrackName` VARCHAR(191) NULL,
 
     PRIMARY KEY (`id`)
 ) DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
