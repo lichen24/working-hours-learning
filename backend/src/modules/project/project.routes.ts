@@ -56,3 +56,20 @@ projectRouter.post(
   validator(projectValidator.startNewPhaseValidator),
   projectController.startNewPhase
 )
+
+// Update an existing project without changing language
+projectRouter.put(
+  "/:projectId",
+  authMiddleware.verifyOrThrow,
+  permissionMiddleware.isAdmin,
+  validator(projectValidator.updateProjectValidator),
+  projectController.updateProjectById
+)
+
+projectRouter.delete(
+  "/:projectId",
+  authMiddleware.verifyOrThrow,
+  permissionMiddleware.isAdmin,
+  validator(projectValidator.getProjectByIdValidator),
+  projectController.deleteProjectById
+)

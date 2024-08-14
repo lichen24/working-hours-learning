@@ -92,6 +92,33 @@ const startNewPhase = async (req: Request, res: Response) => {
   res.sendStatus(StatusCodes.OK)
 }
 
+// Function to update an existing project by project ID, without language
+const updateProjectById = async (req: Request, res: Response) => {
+  const body = req.body as z.infer<
+    typeof projectValidator.updateProjectValidator
+  >["body"]
+
+  const { projectId } = req.params as z.infer<
+    typeof projectValidator.updateProjectValidator
+  >["params"]
+
+  await projectService.updateProject({ id: projectId }, body)
+
+  res.sendStatus(StatusCodes.OK)
+}
+
+// Delete an existing project by it's ID
+// ! Does not work
+const deleteProjectById = async (req: Request, res: Response) => {
+  const { projectId } = req.params as z.infer<
+    typeof projectValidator.getProjectByIdValidator
+  >["params"]
+
+  await projectService.deleteProject({ id: projectId })
+
+  res.sendStatus(StatusCodes.OK)
+}
+
 export const projectController = {
   getAllProjects,
   getProjectById,
@@ -99,4 +126,6 @@ export const projectController = {
   getProjectHistoryByUserId,
   createProject,
   startNewPhase,
+  updateProjectById,
+  deleteProjectById,
 }

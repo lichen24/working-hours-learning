@@ -3,7 +3,7 @@ GET http://localhost:3001/api/v1/project
 
 
 ### Get a project by its ID
-GET http://localhost:3001/api/v1/project/ProjectOne
+GET http://localhost:3001/api/v1/project/project_one
 
 
 ### Get a projects by user's ID
@@ -28,9 +28,25 @@ Content-Type: application/json
 }
 
 ### Create a new phase for a project
-POST http://localhost:3001/api/v1/project/ProjectFour/start-new-phase
+POST http://localhost:3001/api/v1/project/project_four/start-new-phase
 Content-Type: application/json
 
 {
     "startDate": "2023-11-23T00:00:00Z"
 }
+
+### Update an existing project by ID
+PUT http://localhost:3001/api/v1/project/project_four
+Content-Type: application/json
+
+{
+    "name": "Clockwork",
+    "description": "Ipsum",
+    "type": "EXTERNAL",
+    "status": "COMPLETED",
+    "isUnderNDA": true
+}
+
+### Delete an existing project by it's ID
+### ! Does not work
+DELETE http://localhost:3001/api/v1/project/project_four

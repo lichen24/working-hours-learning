@@ -51,10 +51,32 @@ const startNewPhaseValidator = z.object({
   }),
 })
 
+const updateProjectValidator = z.object({
+  body: z.object({
+    name: z.string().min(2).max(40).optional(),
+    description: z.string().min(0).max(150).optional(),
+    isUnderNDA: z.boolean().optional(),
+    type: z.enum([ProjectType.INTERNAL, ProjectType.EXTERNAL]).optional(),
+    status: z
+      .enum([
+        ProjectStatus.UPCOMING,
+        ProjectStatus.ONGOING,
+        ProjectStatus.COMPLETED,
+      ])
+      .optional(),
+    startDate: z.string().datetime().optional(),
+    endDate: z.string().datetime().optional(),
+  }),
+  params: z.object({
+    projectId: z.string(),
+  }),
+})
+
 export const projectValidator = {
   getAllProjectsValidator,
   getProjectByIdValidator,
   getProjectByUserIdValidator,
   createProjectValidator,
   startNewPhaseValidator,
+  updateProjectValidator,
 }

@@ -1,4 +1,4 @@
-import { Prisma } from "@prisma/client"
+import { LanguagesOnProject, Prisma } from "@prisma/client"
 import { StatusCodes } from "http-status-codes"
 import { languageMap } from "../../db/languages"
 import { client } from "../../db/prisma"
@@ -125,8 +125,36 @@ const startNewPhase = async (id: string, startDate: string) => {
   })
 }
 
+// Function to update an existing project, without language
+const updateProject = async (
+  unique: Prisma.ProjectWhereUniqueInput,
+  input: Prisma.ProjectUpdateInput
+) => {
+  const project = await client.project.findUnique({
+    where: unique,
+  })
+
+  if (!project) {
+    throw new RequestError(StatusCodes.NOT_FOUND, "Project not found!")
+  }
+
+  await client.project.update({
+    where: unique,
+    data: input,
+  })
+}
+
 //Function to delete a project by it's ID
+// ! Does not work
 const deleteProject = async (unique: Prisma.ProjectWhereUniqueInput) => {
+  const project = await client.project.findUnique({
+    where: unique,
+  })
+
+  if (!project) {
+    throw new RequestError(StatusCodes.NOT_FOUND, "Project not found!")
+  }
+
   await client.project.delete({ where: unique })
 }
 
@@ -138,4 +166,5 @@ export const projectService = {
   createProject,
   startNewPhase,
   deleteProject,
+  updateProject,
 }
