@@ -2,10 +2,10 @@
 GET http://localhost:3001/api/v1/playbook
 
 ### Get a playbook by its ID
-GET http://localhost:3001/api/v1/playbook/studentAutumn4
+GET http://localhost:3001/api/v1/playbook/student_autumn_4
 
 ### Get a playbook by student's ID
-GET http://localhost:3001/api/v1/playbook/student/superAdmin
+GET http://localhost:3001/api/v1/playbook/student/super_admin
 
 ### Get playbooks by course's ID
 GET http://localhost:3001/api/v1/playbook/course/ICT
@@ -19,7 +19,7 @@ Content-Type: application/json
 }
 
 ### Update playbook as admin
-PUT http://localhost:3001/api/v1/playbook/studentAutumn11
+PUT http://localhost:3001/api/v1/playbook/student_autumn_11
 Content-Type: application/json
 
 {
@@ -27,4 +27,4 @@ Content-Type: application/json
 }
 
 ### Delete a playbook by its ID
-DELETE http://localhost:3001/api/v1/playbook/studentAutumn11
+DELETE http://localhost:3001/api/v1/playbook/student_autumn_11

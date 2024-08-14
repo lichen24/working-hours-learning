@@ -2,7 +2,7 @@
 GET http://localhost:3001/api/v1/application
 
 ### Get a single application by ID
-GET http://localhost:3001/api/v1/application/Application0
+GET http://localhost:3001/api/v1/application/application_0
 
 ### Create a new application on a project
 POST http://localhost:3001/api/v1/application/
@@ -13,3 +13,15 @@ Content-Type: application/json
     "priority": 2,
     "body": "test"
 }
+
+### Application update for user by application ID
+PUT http://localhost:3001/api/v1/application/application_6
+Content-Type: application/json
+
+{
+    "priority": 0,
+    "body": "Ipsum"
+}
+
+### Delete application for user by application ID
+DELETE http://localhost:3001/api/v1/application/

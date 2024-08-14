@@ -3,7 +3,7 @@ GET http://localhost:3001/api/v1/project-week/
 
 
 ### get all events
-GET http://localhost:3001/api/v1/project-week/user/superAdmin
+GET http://localhost:3001/api/v1/project-week/user/super_admin
 
 
 ### get all events
@@ -21,7 +21,7 @@ Content-Type: application/json
 
 
 ### update an event
-PUT http://localhost:3001/api/v1/project-week/week/Entry5
+PUT http://localhost:3001/api/v1/project-week/week/entry_5
 Content-Type: application/json
 
 {
@@ -30,7 +30,7 @@ Content-Type: application/json
 
 
 ### update an event
-PUT http://localhost:3001/api/v1/project-week/Entry5
+PUT http://localhost:3001/api/v1/project-week/entry_5
 Content-Type: application/json
 
 {

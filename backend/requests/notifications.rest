@@ -11,4 +11,4 @@ Content-Type: application/json
 }
 
 ### Delete a notification
-DELETE http://localhost:3001/api/v1/notifications/Notification0
+DELETE http://localhost:3001/api/v1/notifications/notification_0

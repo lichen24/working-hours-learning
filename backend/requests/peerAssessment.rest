@@ -18,7 +18,7 @@ GET http://localhost:3001/api/v1/peer-assessments/course/ICT/grades-average
 
 
 ### Create a new peer assessment
-POST http://localhost:3001/api/v1/peer-assessments/ProjectOne/admin
+POST http://localhost:3001/api/v1/peer-assessments/project_one/admin
 Content-Type: application/json
 
 {

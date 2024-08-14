@@ -318,7 +318,7 @@ async function main() {
     if (playbookEntry.internshipLength !== 0) {
       length = randomItem([7, 14])
     }
-    const playbookId = hardcodedPlayBookEntries[i % 7].id + i
+    const playbookId = hardcodedPlayBookEntries[i % 7].id + `_${i}`
 
     try {
       await client.playBookEntry.create({

@@ -15,7 +15,7 @@ Content-Type: application/json
 
 
 ### update an event
-PUT http://localhost:3001/api/v1/events/guestLecture
+PUT http://localhost:3001/api/v1/events/guest_lecture
 Content-Type: application/json
 
 {
@@ -24,4 +24,4 @@ Content-Type: application/json
 
 
 ### delete an event
-DELETE http://localhost:3001/api/v1/events/guestLecture
+DELETE http://localhost:3001/api/v1/events/guest_lecture
