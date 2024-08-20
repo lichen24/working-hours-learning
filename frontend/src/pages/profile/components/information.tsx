@@ -1,6 +1,8 @@
 import {
   Button,
   Flex,
+  FormControl,
+  FormLabel,
   Heading,
   Input,
   InputGroup,
@@ -13,6 +15,7 @@ import {
   Text,
   Textarea,
 } from "@chakra-ui/react"
+import { useState } from "react"
 import {
   BsBackpack,
   BsBook,
@@ -22,7 +25,9 @@ import {
   BsPerson,
 } from "react-icons/bs"
 import { IconBox } from "../../../components/icon-box"
+import { roles, technologies } from "../../../config/constants"
 import { Profile } from "../../../types/profile"
+import { MenuElement } from "./drop-down-menu-element"
 
 interface InputElementProps {
   text: string
@@ -108,6 +113,13 @@ interface Props {
 }
 
 export const Information = ({ profile }: Props) => {
+  const [selectedRoles, setSelectedRoles] = useState<string[]>([])
+  const [selectedNotInterestedRoles, setSelectedNotInterestedRoles] = useState<
+    string[]
+  >([])
+  const [selectedSkills, setSelectedSkills] = useState<string[]>([])
+  const [skillsToLearn, setSkillsToLearn] = useState<string[]>([])
+
   return (
     <Flex
       direction={"column"}
@@ -116,7 +128,7 @@ export const Information = ({ profile }: Props) => {
       gap={"20px"}
       px={"30px"}
     >
-      <Flex alignItems="center" gap={2}>
+      <Flex alignItems="center" gap={2} justifyContent="center">
         <Text>Available for a new project:</Text>
 
         <Switch size="md" value={profile.isAvailable.toString()} />
@@ -176,31 +188,67 @@ export const Information = ({ profile }: Props) => {
           />
         </Flex>
       </Flex>
+
       {/* Select Roles Section */}
+      <Flex direction={"row"}>
+        <Flex direction={"column"} mt={"20px"} flex={1}>
+          <FormControl>
+            <FormLabel fontSize={"15px"} mt={"20px"}>
+              Interested In Roles
+            </FormLabel>
 
-      <Flex direction={"column"} mt={"20px"} w={"672px"}>
-        <Text fontSize={"15px"} mt={"20px"}>
-          Interested In Roles
-        </Text>
+            <MenuElement
+              values={roles}
+              selectedItems={selectedRoles}
+              setSelectedItems={setSelectedRoles}
+            />
+          </FormControl>
+        </Flex>
 
-        <Menu>
-          <MenuButton
-            as={Button}
-            rightIcon={<BsChevronDown />}
-            bg={"white"}
-            borderColor={"#E9ECEF"}
-            color={"firma.text"}
-            _hover={{ boxShadow: "none" }}
-          >
-            select
-          </MenuButton>
+        <Flex direction={"column"} mt={"20px"} flex={1}>
+          <FormControl>
+            <FormLabel fontSize={"15px"} mt={"20px"}>
+              Not Interested In Roles
+            </FormLabel>
 
-          <MenuList>
-            <MenuItem>Role 1</MenuItem>
-            <MenuItem>Role 2</MenuItem>
-            <MenuItem>Role 3</MenuItem>
-          </MenuList>
-        </Menu>
+            <MenuElement
+              values={roles}
+              selectedItems={selectedNotInterestedRoles}
+              setSelectedItems={setSelectedNotInterestedRoles}
+            />
+          </FormControl>
+        </Flex>
+      </Flex>
+
+      {/* Select Skills Section */}
+      <Flex direction={"row"}>
+        <Flex direction={"column"} mt={"20px"} flex={1}>
+          <FormControl>
+            <FormLabel fontSize={"15px"} mt={"20px"}>
+              My Skills
+            </FormLabel>
+
+            <MenuElement
+              values={technologies}
+              selectedItems={selectedSkills}
+              setSelectedItems={setSelectedSkills}
+            />
+          </FormControl>
+        </Flex>
+
+        <Flex direction={"column"} mt={"20px"} flex={1}>
+          <FormControl>
+            <FormLabel fontSize={"15px"} mt={"20px"}>
+              Skills I Would Like To Learn
+            </FormLabel>
+
+            <MenuElement
+              values={technologies}
+              selectedItems={skillsToLearn}
+              setSelectedItems={setSkillsToLearn}
+            />
+          </FormControl>
+        </Flex>
       </Flex>
     </Flex>
   )
