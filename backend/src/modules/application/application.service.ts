@@ -4,29 +4,56 @@ import { client } from "../../db/prisma"
 import { RequestError } from "../../utils/errors"
 import { courseService } from "../course/course.service"
 import { applicationUtils } from "./application.utils"
+import { JWTPayload } from "../../utils/jwt"
+import { permissionMap } from "../../utils/permission"
+import { Privilege } from "@prisma/client"
+import { projectService } from "../project/project.service"
 
 // Function to get all applications
 const getAllApplications = async () => {
   const applications = await client.applicationsOnProject.findMany({
     select: applicationUtils.applicationSelectInput,
   })
+
+  if (!applications.length) {
+    throw new RequestError(StatusCodes.NOT_FOUND, "No applications found!")
+  }
   return applications
 }
 
 // Function to get all applications by user's ID
 const getApplicationsByUserId = async (
-  input: Prisma.ApplicationsOnProjectWhereInput
+  input: Prisma.ApplicationsOnProjectWhereInput,
+  user: JWTPayload
 ) => {
   const applications = await client.applicationsOnProject.findMany({
     where: input,
     select: applicationUtils.applicationSelectInput,
   })
+
+  if (!applications.length) {
+    throw new RequestError(
+      StatusCodes.NOT_FOUND,
+      "No applications found for user!"
+    )
+  }
+
+  if (
+    input.applicantId !== user.userId &&
+    !permissionMap[Privilege.PM].includes(user.privilege)
+  ) {
+    throw new RequestError(
+      StatusCodes.FORBIDDEN,
+      "You must be the creator, manager or admin!"
+    )
+  }
   return applications
 }
 
 // Function to get application by it's ID
 const getApplicationById = async (
-  unique: Prisma.ApplicationsOnProjectWhereUniqueInput
+  unique: Prisma.ApplicationsOnProjectWhereUniqueInput,
+  user: JWTPayload
 ) => {
   const application = await client.applicationsOnProject.findUnique({
     where: unique,
@@ -37,22 +64,49 @@ const getApplicationById = async (
     throw new RequestError(StatusCodes.NOT_FOUND, "Application not found!")
   }
 
+  if (
+    application.applicant.id !== user.userId &&
+    !permissionMap[Privilege.PM].includes(user.privilege)
+  ) {
+    throw new RequestError(
+      StatusCodes.FORBIDDEN,
+      "You must be the creator, manager or admin!"
+    )
+  }
+
   return application
 }
 
 // Function to get applications by project's ID
 const getApplicationsByProjectId = async (
-  input: Prisma.ApplicationsOnProjectWhereInput
+  input: Prisma.ApplicationsOnProjectWhereInput,
+  user: JWTPayload
 ) => {
   const applications = await client.applicationsOnProject.findMany({
     where: input,
     select: applicationUtils.applicationSelectInput,
   })
 
+  const project = await projectService.getProjectById({
+    id: applications[0].project.id,
+  })
+
+  const onProject = await client.projectMemberPosition.findMany({
+    where: { userId: user.userId },
+  })
+
+  console.log(onProject, project)
+
+  if (!applications.length) {
+    throw new RequestError(StatusCodes.NOT_FOUND, "No applications found!")
+  }
+
   return applications
 }
 
 // Function to get the count of open positions in a project for a specific role
+// TODO: Need some refactoring as the counting does not work properly
+// TODO: Show open positions as object? role: count and total: count?
 const getProjectPositionsOpenCount = async (
   unique: Prisma.OpenPositionsOnProjectWhereUniqueInput
 ) => {
@@ -68,7 +122,7 @@ const getProjectPositionsOpenCount = async (
   )
 
   if (!openPositionsOnProject) {
-    throw new RequestError(StatusCodes.NOT_FOUND, "Open position not found.")
+    throw new RequestError(StatusCodes.NOT_FOUND, "Open position not found!")
   }
 
   const latestPhase = await client.projectPhase.findFirst({
@@ -166,7 +220,8 @@ const createApplication = async (
 // Function to update an application by its ID
 const updateApplicationById = async (
   unique: Prisma.ApplicationsOnProjectWhereUniqueInput,
-  input: Prisma.ApplicationsOnProjectUpdateInput
+  input: Prisma.ApplicationsOnProjectUpdateInput,
+  user: JWTPayload
 ) => {
   const existingApplication = await client.applicationsOnProject.findUnique({
     where: unique,
@@ -174,6 +229,16 @@ const updateApplicationById = async (
 
   if (!existingApplication) {
     throw new RequestError(StatusCodes.NOT_FOUND, "Application not found!")
+  }
+
+  if (
+    existingApplication.applicantId !== user.userId &&
+    !permissionMap[Privilege.PM].includes(user.privilege)
+  ) {
+    throw new RequestError(
+      StatusCodes.FORBIDDEN,
+      "You must be the creator, manager or admin!"
+    )
   }
 
   await client.applicationsOnProject.update({
@@ -184,7 +249,8 @@ const updateApplicationById = async (
 
 // Function to delete an application by its ID
 const deleteApplicationById = async (
-  unique: Prisma.ApplicationsOnProjectWhereUniqueInput
+  unique: Prisma.ApplicationsOnProjectWhereUniqueInput,
+  user: string
 ) => {
   const existingApplication = await client.applicationsOnProject.findUnique({
     where: unique,
@@ -192,6 +258,10 @@ const deleteApplicationById = async (
 
   if (!existingApplication) {
     throw new RequestError(StatusCodes.NOT_FOUND, "Application not found!")
+  }
+
+  if (existingApplication.applicantId !== user) {
+    throw new RequestError(StatusCodes.UNAUTHORIZED, "You must be the creator!")
   }
 
   await client.applicationsOnProject.delete({

@@ -60,7 +60,7 @@ const update = async (
     if (error instanceof PrismaClientKnownRequestError) {
       if (error.code == "P2002") {
         throw new RequestError(
-          StatusCodes.NOT_FOUND,
+          StatusCodes.BAD_REQUEST,
           "Competence track name already exists!"
         )
       }

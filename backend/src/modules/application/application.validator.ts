@@ -22,9 +22,15 @@ const getApplicationsByUserIdValidator = z.object({
   }),
 })
 
-const getApplicationByProjectId = z.object({
+const getApplicationByProjectIdValidator = z.object({
   params: z.object({
     projectId: z.string(),
+  }),
+})
+
+const getOpenPositionValidator = z.object({
+  params: z.object({
+    openPositionId: z.string(),
   }),
 })
 
@@ -46,10 +52,12 @@ const updateApplicationValidator = z.object({
     priority: z
       .number()
       .min(0, '"priority" must be greater than or equal to 0')
-      .max(2, '"priority" must be less than or equal to 2'),
+      .max(2, '"priority" must be less than or equal to 2')
+      .optional(),
     body: z
       .string()
-      .max(150, '"body" must be less than or equal to 150 characters'),
+      .max(150, '"body" must be less than or equal to 150 characters')
+      .optional(),
   }),
   params: z.object({
     applicationId: z.string(),
@@ -59,7 +67,8 @@ const updateApplicationValidator = z.object({
 export const applicationValidator = {
   getApplicationValidator,
   getApplicationsByUserIdValidator,
-  getApplicationByProjectId,
+  getApplicationByProjectIdValidator,
+  getOpenPositionValidator,
   createApplicationValidator,
   updateApplicationValidator,
 }

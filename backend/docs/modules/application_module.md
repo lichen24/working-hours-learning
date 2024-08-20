@@ -56,6 +56,83 @@ enum ApplicationStatus {
   - Not logged in
 - 200 OK
 
+## Fetch an application by user ID
+
+**Endpoint:** `GET /user/:userId`
+
+**Path Parameters:**
+
+- `:userId`: Unique identifier for a user
+
+**Description:** Retrieves all applications for a user
+
+**Body Response:**
+
+```typescript
+interface Application {
+  id: string
+  status: ApplicationStatus
+  body: string
+  priority: number
+  appliedAt: Date
+  applicant: {
+    id: string
+    firstName: string
+    lastName: string
+    email: string
+    bio: string
+  }
+  project: {
+    id: string
+    name: string
+  }
+  role: {
+    id: string
+    name: string
+    type: string
+  }
+}
+```
+
+```typescript
+enum ApplicationStatus {
+  OPEN = "OPEN",
+  REJECTED = "REJECTED",
+  ACCEPTED = "ACCEPTED",
+}
+```
+
+**Zod Schema:**
+
+```typescript
+const getApplicationsByUserIdValidator = z.object({
+  params: z.object({
+    userId: z.string(),
+  }),
+  query: z.object({
+    status: z
+      .enum([
+        ApplicationStatus.OPEN,
+        ApplicationStatus.ACCEPTED,
+        ApplicationStatus.REJECTED,
+      ])
+      .optional(),
+  }),
+})
+```
+
+**Response:**
+
+- 500 Internal Server Error
+- 404 Not Found
+  - No applications found for user!
+- 403 Forbidden
+  - Invalid token
+- 401 Unauthorized
+  - Not logged in
+  - Request validation failed
+- 200 OK
+
 ## Fetch an application by ID
 
 **Endpoint:** `GET /:applicationId`
@@ -115,12 +192,79 @@ const getApplicationValidator = z.object({
 
 - 500 Internal Server Error
 - 404 Not Found
-  - Application with that ID not found
+  - Application not found
 - 403 Forbidden
   - Invalid token
 - 401 Unauthorized
   - Not logged in
-- 400 Bad Request // Once the proper validation has been implemented
+  - Request validation failed
+- 200 OK
+
+## Fetch applications for a project
+
+**Endpoint:** `GET /project/:projectId`
+
+**Path Parameters:**
+
+- `:projectId`: Unique identifier for a project
+
+**Description:** Retrieves a list of applications for a project
+
+**Body Response:**
+
+```typescript
+interface Application {
+  id: string
+  status: ApplicationStatus
+  body: string
+  priority: number
+  appliedAt: Date
+  applicant: {
+    id: string
+    firstName: string
+    lastName: string
+    email: string
+    bio: string
+  }
+  project: {
+    id: string
+    name: string
+  }
+  role: {
+    id: string
+    name: string
+    type: string
+  }
+}
+```
+
+```typescript
+enum ApplicationStatus {
+  OPEN = "OPEN",
+  REJECTED = "REJECTED",
+  ACCEPTED = "ACCEPTED",
+}
+```
+
+**Zod Schema:**
+
+```typescript
+const getApplicationByProjectId = z.object({
+  params: z.object({
+    projectId: z.string(),
+  }),
+})
+```
+
+**Response:**
+
+- 500 Internal Server Error
+- 404 Not Found
+  - Project not found
+- 403 Forbidden
+  - Invalid token
+- 401 Unauthorized
+  - Not logged in
   - Request validation failed
 - 200 OK
 

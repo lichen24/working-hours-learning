@@ -21,10 +21,15 @@ const getApplicationsByUserId = async (req: Request, res: Response) => {
     typeof applicationValidator.getApplicationsByUserIdValidator
   >["query"]
 
-  const applications = await applicationService.getApplicationsByUserId({
-    applicantId: userId,
-    status,
-  })
+  const user = req.user!
+
+  const applications = await applicationService.getApplicationsByUserId(
+    {
+      applicantId: userId,
+      status,
+    },
+    user
+  )
 
   res.status(StatusCodes.OK).json(applications)
 }
@@ -36,9 +41,14 @@ const getApplication = async (req: Request, res: Response) => {
     typeof applicationValidator.getApplicationValidator
   >["params"]
 
-  const application = await applicationService.getApplicationById({
-    id: applicationId,
-  })
+  const user = req.user!
+
+  const application = await applicationService.getApplicationById(
+    {
+      id: applicationId,
+    },
+    user
+  )
 
   res.status(StatusCodes.OK).json(application)
 }
@@ -47,14 +57,45 @@ const getApplication = async (req: Request, res: Response) => {
 // Takes project's ID from URL parameters
 const getApplicationsByProjectId = async (req: Request, res: Response) => {
   const { projectId } = req.params as z.infer<
-    typeof applicationValidator.getApplicationByProjectId
+    typeof applicationValidator.getApplicationByProjectIdValidator
   >["params"]
 
-  const applications = await applicationService.getApplicationsByProjectId({
-    projectId,
+  const user = req.user!
+
+  const applications = await applicationService.getApplicationsByProjectId(
+    {
+      projectId,
+    },
+    user
+  )
+
+  res.status(StatusCodes.OK).json(applications)
+}
+
+// Get open positions on a project
+const getOpenPositionCount = async (req: Request, res: Response) => {
+  const { openPositionId } = req.params as z.infer<
+    typeof applicationValidator.getOpenPositionValidator
+  >["params"]
+
+  const applications = await applicationService.getProjectPositionsOpenCount({
+    id: openPositionId,
   })
 
   res.status(StatusCodes.OK).json(applications)
+}
+
+// Get a single open position data
+const getOpenPosition = async (req: Request, res: Response) => {
+  const { openPositionId } = req.params as z.infer<
+    typeof applicationValidator.getOpenPositionValidator
+  >["params"]
+
+  const openPosition = await applicationService.getOpenPositionById({
+    id: openPositionId,
+  })
+
+  res.status(StatusCodes.OK).json(openPosition)
 }
 
 // Function to create new application to project
@@ -101,7 +142,13 @@ const updateApplication = async (req: Request, res: Response) => {
     typeof applicationValidator.updateApplicationValidator
   >["body"]
 
-  await applicationService.updateApplicationById({ id: applicationId }, body)
+  const user = req.user!
+
+  await applicationService.updateApplicationById(
+    { id: applicationId },
+    body,
+    user
+  )
   res.sendStatus(StatusCodes.OK)
 }
 
@@ -112,7 +159,9 @@ const deleteApplication = async (req: Request, res: Response) => {
     typeof applicationValidator.getApplicationValidator
   >["params"]
 
-  await applicationService.deleteApplicationById({ id: applicationId })
+  const user = req.user!.userId
+
+  await applicationService.deleteApplicationById({ id: applicationId }, user)
   res.sendStatus(StatusCodes.OK)
 }
 
@@ -121,6 +170,8 @@ export const applicationController = {
   getApplicationsByUserId,
   getApplication,
   getApplicationsByProjectId,
+  getOpenPositionCount,
+  getOpenPosition,
   createApplication,
   updateApplication,
   deleteApplication,

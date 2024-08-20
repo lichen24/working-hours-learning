@@ -1,21 +1,33 @@
 ### Get all applications
 GET http://localhost:3001/api/v1/application
 
+### Get a users applications
+GET http://localhost:3001/api/v1/application/user/admin
+
 ### Get a single application by ID
-GET http://localhost:3001/api/v1/application/application_0
+GET http://localhost:3001/api/v1/application/application_2
+
+### Get applications for a project
+GET http://localhost:3001/api/v1/application/project/project_one
+
+### Get count of an open position
+GET http://localhost:3001/api/v1/application/open-positions/count/project_one_open_back
+
+### Get an open position
+GET http://localhost:3001/api/v1/application/open-positions/project_one_open_back
 
 ### Create a new application on a project
 POST http://localhost:3001/api/v1/application/
 Content-Type: application/json
 
 {
-    "openPositionId": "projOne open back",
+    "openPositionId": "project_one_open_back",
     "priority": 2,
     "body": "test"
 }
 
 ### Application update for user by application ID
-PUT http://localhost:3001/api/v1/application/application_6
+PUT http://localhost:3001/api/v1/application/application_3
 Content-Type: application/json
 
 {
@@ -24,4 +36,4 @@ Content-Type: application/json
 }
 
 ### Delete application for user by application ID
-DELETE http://localhost:3001/api/v1/application/
+DELETE http://localhost:3001/api/v1/application/application_2

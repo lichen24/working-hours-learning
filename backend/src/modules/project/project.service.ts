@@ -1,4 +1,4 @@
-import { LanguagesOnProject, Prisma } from "@prisma/client"
+import { Prisma } from "@prisma/client"
 import { StatusCodes } from "http-status-codes"
 import { languageMap } from "../../db/languages"
 import { client } from "../../db/prisma"
@@ -126,6 +126,7 @@ const startNewPhase = async (id: string, startDate: string) => {
 }
 
 // Function to update an existing project, without language
+// TODO: Add update language
 const updateProject = async (
   unique: Prisma.ProjectWhereUniqueInput,
   input: Prisma.ProjectUpdateInput
