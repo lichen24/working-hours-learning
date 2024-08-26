@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react"
 import { Box, Text, Button, Heading, Link } from "@chakra-ui/react"
-import homePage from "../../../assets/homePage.png"
+import homePage from "../../../assets/home-page.png"
 import media from "../../../assets/media.png"
 import game from "../../../assets/game.png"
 
@@ -9,7 +9,7 @@ const slides = [
     bgImage: homePage,
     title: "Welcome To Project Gate!",
     description:
-      "This website's goal is to make a common platform for project seekers and project owners.",
+      "This website's goal is to make a common platform for project seekers and project owners",
     href: "/projects",
   },
   {
@@ -23,7 +23,7 @@ const slides = [
     bgImage: game,
     title: "Welcome To Games!",
     description:
-      "This website's goal is to make a common platform for project seekers and project owners.",
+      "This website's goal is to make a common platform for project seekers and project owners",
     href: "/projects",
   },
 ]

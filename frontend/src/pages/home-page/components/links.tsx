@@ -24,7 +24,7 @@ export const Links = ({ id, src, text, href }: LinksProps) => {
       <Link
         href={href}
         key={id}
-        mx="10px"
+        mx="11px"
         flex="1"
         onMouseEnter={() => handleMouseEnter()}
         onMouseLeave={() => handleMouseLeave()}

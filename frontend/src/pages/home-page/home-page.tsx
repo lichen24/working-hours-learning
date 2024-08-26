@@ -32,7 +32,7 @@ export const HomePage = () => {
           </Heading>
           <Text fontSize="17px" my={6} color="firma.shade" maxW="md">
             Lorem ipsum, dolor sit amet consectetur adipisicing elit. Iure vel
-            commodi reprehenderit nobis? Qui inventore alias labore sunt
+            commodi reprehenderit nobis? Qi inventore alias labore sunt
             odio.Lorem ipsum, dolor sit amet consectetur adipisicing elit. Iure
             vel commodi reprehenderit nobis? Qui inventore alias labore sunt
             odio

@@ -1,5 +1,5 @@
 import { createLazyFileRoute } from "@tanstack/react-router"
-import { Events } from "../../../pages/events/event"
+import { Events } from "../../../pages/events/events"
 
 export const Route = createLazyFileRoute("/_auth/events/")({
   component: Events,
