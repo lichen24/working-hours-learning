@@ -5,21 +5,94 @@ import {
   Menu,
   MenuButton,
   MenuItem,
+  MenuItemOption,
   MenuList,
+  MenuOptionGroup,
+  Text,
 } from "@chakra-ui/react"
+import { Dispatch, SetStateAction, useState } from "react"
 import { BsChevronDown } from "react-icons/bs"
+import { IconBox } from "../../../components/icon-box"
+import { CompetenceTrack, Profile } from "../../../types/profile"
 
-export interface Props {
+interface MenuWithIconProps {
+  icon: React.ReactNode
+  title: string
+  defaultValue: string | undefined | number
+  menuOptions: CompetenceTrack[] | string[]
+}
+
+export const MenuWithIcon = ({
+  icon,
+  title,
+  defaultValue,
+  menuOptions,
+}: MenuWithIconProps) => {
+  const [value, setValue] = useState(defaultValue)
+
+  const isTrack = (item: CompetenceTrack | string): item is CompetenceTrack => {
+    return (item as CompetenceTrack).fullName !== undefined
+  }
+
+  return (
+    <Flex mt={"22.5px"} mr={"15px"}>
+      <Menu>
+        <IconBox icon={icon} size={"50px"} />
+
+        <MenuButton
+          as={Button}
+          rightIcon={<BsChevronDown />}
+          variant={"white"}
+          bg={"transparent"}
+          border={"none"}
+          color={"firma.text"}
+          w={"260px"}
+          h={"50px"}
+          textAlign={"left"}
+          _hover={{ boxShadow: "none" }}
+        >
+          <Text
+            color={"firma.shade"}
+            fontSize={"15px"}
+            position={"relative"}
+            top={"-5px"}
+          >
+            {title}
+          </Text>
+          <Text id={title} whiteSpace={"normal"} overflowWrap={"break-word"}>
+            {value}
+          </Text>
+        </MenuButton>
+
+        <MenuList>
+          {menuOptions.map((item, index) => {
+            return (
+              <MenuItem
+                key={index}
+                onClick={() => setValue(isTrack(item) ? item.fullName : item)}
+              >
+                {isTrack(item) ? `${item.fullName} (${item.shortName})` : item}
+              </MenuItem>
+            )
+          })}
+        </MenuList>
+      </Menu>
+    </Flex>
+  )
+}
+
+export interface MenuProps {
   selectedItems: string[]
-  setSelectedItems: (values: string[]) => void
+  setSelectedItems: Dispatch<SetStateAction<string[]>>
   values: string[]
+  profileData: Profile
 }
 
 export const MenuElement = ({
   values,
   selectedItems,
   setSelectedItems,
-}: Props) => {
+}: MenuProps) => {
   const removeItem = (value: string) => {
     setSelectedItems(selectedItems.filter((item) => item !== value))
   }
@@ -44,17 +117,23 @@ export const MenuElement = ({
           _hover={{ boxShadow: "none" }}
           width={"95%"}
         >
-          select
+          select...
         </MenuButton>
 
         <MenuList>
-          {values.map((value, index) => {
-            return (
-              <MenuItem key={index} onClick={() => handleMenuItemClick(value)}>
-                {value}
-              </MenuItem>
-            )
-          })}
+          <MenuOptionGroup type="checkbox" value={selectedItems}>
+            {values.map((value) => {
+              return (
+                <MenuItemOption
+                  value={value}
+                  key={value}
+                  onClick={() => handleMenuItemClick(value)}
+                >
+                  {value}
+                </MenuItemOption>
+              )
+            })}
+          </MenuOptionGroup>
         </MenuList>
       </Menu>
 

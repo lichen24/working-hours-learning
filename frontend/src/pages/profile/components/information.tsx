@@ -1,5 +1,4 @@
 import {
-  Button,
   Flex,
   FormControl,
   FormLabel,
@@ -7,27 +6,30 @@ import {
   Input,
   InputGroup,
   InputLeftElement,
-  Menu,
-  MenuButton,
-  MenuItem,
-  MenuList,
-  Switch,
   Text,
   Textarea,
 } from "@chakra-ui/react"
-import { useState } from "react"
+import { Dispatch, SetStateAction, useEffect, useState } from "react"
 import {
   BsBackpack,
   BsBook,
   BsCalendar,
-  BsChevronDown,
   BsEnvelope,
   BsPerson,
 } from "react-icons/bs"
-import { IconBox } from "../../../components/icon-box"
-import { roles, technologies } from "../../../config/constants"
-import { Profile } from "../../../types/profile"
-import { MenuElement } from "./drop-down-menu-element"
+import { roles } from "../../../config/constants"
+import {
+  fetchCompetenceTracks,
+  fetchSkills,
+  fetchStudyTracks,
+} from "../../../services/api-services"
+import {
+  CompetenceTrack,
+  Profile,
+  SkillOnUser,
+  StudyTrack,
+} from "../../../types/profile"
+import { MenuElement, MenuWithIcon } from "./drop-down-menu-element"
 
 interface InputElementProps {
   text: string
@@ -38,11 +40,11 @@ interface InputElementProps {
 
 const InputElement = ({ text, value, type, icon }: InputElementProps) => {
   return (
-    <Flex direction={"column"} mt={"10px"} mr={"15px"}>
+    <Flex direction={"column"} mt={"10px"} gap={2}>
       <Text fontSize={"15px"}>{text}</Text>
 
       <InputGroup>
-        <InputLeftElement pointerEvents="none" h={"50px"} pl={"15px"}>
+        <InputLeftElement pointerEvents="none" h={"50px"}>
           {icon}
         </InputLeftElement>
 
@@ -64,61 +66,106 @@ const InputElement = ({ text, value, type, icon }: InputElementProps) => {
   )
 }
 
-interface MenuWithIconProps {
-  icon: React.ReactNode
-  title: string
-}
-
-const MenuWithIcon = ({ icon, title }: MenuWithIconProps) => {
-  return (
-    <Flex mt={"22.5px"} mr={"15px"}>
-      <Menu>
-        <IconBox icon={icon} size={"50px"} />
-
-        <MenuButton
-          as={Button}
-          rightIcon={<BsChevronDown />}
-          variant={"white"}
-          bg={"transparent"}
-          border={"none"}
-          color={"firma.text"}
-          w={"260px"}
-          h={"50px"}
-          textAlign={"left"}
-          _hover={{ boxShadow: "none" }}
-        >
-          <Text
-            color={"firma.shade"}
-            fontSize={"15px"}
-            position={"relative"}
-            top={"-5px"}
-          >
-            {title}
-          </Text>
-          get values from backend
-        </MenuButton>
-
-        <MenuList>
-          <MenuItem>Track 1</MenuItem>
-          <MenuItem>Track 2</MenuItem>
-          <MenuItem>Track 3</MenuItem>
-        </MenuList>
-      </Menu>
-    </Flex>
-  )
-}
-
 interface Props {
   profile: Profile
+  setProfile: Dispatch<SetStateAction<Profile>>
 }
 
-export const Information = ({ profile }: Props) => {
-  const [selectedRoles, setSelectedRoles] = useState<string[]>([])
+export const Information = ({ profile, setProfile }: Props) => {
+  const [competenceTracks, setCompetenceTracks] = useState<CompetenceTrack[]>(
+    []
+  ) // competence tracks from backend
+  const [studyTracks, setStudyTracks] = useState<StudyTrack[]>([]) // study tracks from backend
+  const [skillList, setSkillList] = useState<SkillOnUser[]>([]) // contains skills from backend
+  const skillsAsString = skillList.map((s) => s.name)
+  const [selectedRoles, setSelectedRoles] = useState<string[]>(
+    profile.roles
+      .filter((r) => r.isInterested === true)
+      .map((role) => role.name)
+  ) // roles that the user has set as interesting
   const [selectedNotInterestedRoles, setSelectedNotInterestedRoles] = useState<
     string[]
-  >([])
-  const [selectedSkills, setSelectedSkills] = useState<string[]>([])
-  const [skillsToLearn, setSkillsToLearn] = useState<string[]>([])
+  >(
+    profile.roles
+      .filter((r) => r.isInterested === false)
+      .map((role) => role.name)
+  ) // roles the user has selected as not interesting
+  const [selectedSkills, setSelectedSkills] = useState<string[]>(
+    profile.skills
+      .filter((s) => s.wantToLearn === false)
+      .map((skill) => skill.name)
+  ) // skills the user has
+  const [skillsToLearn, setSkillsToLearn] = useState<string[]>(
+    profile.skills
+      .filter((s) => s.wantToLearn === true)
+      .map((skill) => skill.name)
+  ) // skills user has selected as would like to learn
+
+  const years: string[] = Array.from(
+    { length: 6 },
+    (_, i) => (new Date().getFullYear() - i) as unknown as string
+  )
+
+  useEffect(() => {
+    const fetchCompetenceTracksData = async () => {
+      const data = await fetchCompetenceTracks()
+      setCompetenceTracks(data)
+    }
+    const fetchStudyTracksData = async () => {
+      const data = await fetchStudyTracks()
+      setStudyTracks(data)
+    }
+
+    const fetchSkillList = async () => {
+      const data = await fetchSkills()
+      setSkillList(data)
+    }
+    fetchCompetenceTracksData()
+    fetchStudyTracksData()
+    fetchSkillList()
+  }, [])
+
+  useEffect(() => {
+    /* const updatedRoles: RoleOnUser[] = [
+      ...selectedRoles.map((name) => ({ id: name.toLowerCase, name: name, isInterested: true })),
+      ...selectedNotInterestedRoles.map((name) => ({
+        name,
+        isInterested: false,
+      })),
+    ] */
+    try {
+      const updatedSkills: SkillOnUser[] = [
+        ...selectedSkills.map((name) => {
+          const skill: SkillOnUser = skillList.filter(
+            (skillItem) => skillItem.name === name
+          )[0]
+          const result: SkillOnUser = {
+            id: skill.id,
+            name: skill.name,
+            wantToLearn: false,
+          }
+          return result
+        }),
+        ...skillsToLearn.map((name) => {
+          const skill: SkillOnUser = skillList.filter(
+            (skillItem) => skillItem.name === name
+          )[0]
+          const result: SkillOnUser = {
+            id: skill.id,
+            name: skill.name,
+            wantToLearn: false,
+          }
+          return result
+        }),
+      ]
+      profile.skills = updatedSkills
+      setProfile(profile)
+    } catch (error) {
+      console.log(error)
+    }
+
+    //profile.roles = updatedRoles
+  }, [selectedRoles, selectedNotInterestedRoles, selectedSkills, skillsToLearn])
 
   return (
     <Flex
@@ -128,16 +175,10 @@ export const Information = ({ profile }: Props) => {
       gap={"20px"}
       px={"30px"}
     >
-      <Flex alignItems="center" gap={2} justifyContent="center">
-        <Text>Available for a new project:</Text>
-
-        <Switch size="md" value={profile.isAvailable.toString()} />
-      </Flex>
-
       <Heading size={"md"}>Information</Heading>
 
       {/* Text Inputs */}
-      <Flex wrap={"wrap"} align={"center"}>
+      <Flex wrap={"wrap"} align={"center"} gap={2}>
         <InputElement
           text={"First Name"}
           value={profile.firstName}
@@ -155,13 +196,27 @@ export const Information = ({ profile }: Props) => {
           icon={<BsEnvelope />}
         />
 
-        <MenuWithIcon icon={<BsBackpack />} title={"Competence Track"} />
+        <MenuWithIcon
+          icon={<BsBackpack />}
+          title={"Competence Track"}
+          defaultValue={profile.studentProfile?.competenceTrack}
+          menuOptions={competenceTracks}
+        />
 
-        <MenuWithIcon icon={<BsBook />} title={"Study Track"} />
+        <MenuWithIcon
+          icon={<BsBook />}
+          title={"Study Track"}
+          defaultValue={profile.studentProfile?.studyTrack}
+          menuOptions={studyTracks}
+        />
 
         <MenuWithIcon
           icon={<BsCalendar />}
           title={"Year of Starting Studies"}
+          defaultValue={
+            profile.studentProfile?.enrollmentYear as unknown as string
+          }
+          menuOptions={years}
         />
       </Flex>
 
@@ -201,6 +256,7 @@ export const Information = ({ profile }: Props) => {
               values={roles}
               selectedItems={selectedRoles}
               setSelectedItems={setSelectedRoles}
+              profileData={profile}
             />
           </FormControl>
         </Flex>
@@ -215,6 +271,7 @@ export const Information = ({ profile }: Props) => {
               values={roles}
               selectedItems={selectedNotInterestedRoles}
               setSelectedItems={setSelectedNotInterestedRoles}
+              profileData={profile}
             />
           </FormControl>
         </Flex>
@@ -229,9 +286,10 @@ export const Information = ({ profile }: Props) => {
             </FormLabel>
 
             <MenuElement
-              values={technologies}
+              values={skillsAsString}
               selectedItems={selectedSkills}
               setSelectedItems={setSelectedSkills}
+              profileData={profile}
             />
           </FormControl>
         </Flex>
@@ -243,9 +301,10 @@ export const Information = ({ profile }: Props) => {
             </FormLabel>
 
             <MenuElement
-              values={technologies}
+              values={skillsAsString}
               selectedItems={skillsToLearn}
               setSelectedItems={setSkillsToLearn}
+              profileData={profile}
             />
           </FormControl>
         </Flex>

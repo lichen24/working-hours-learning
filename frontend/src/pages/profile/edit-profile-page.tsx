@@ -1,10 +1,11 @@
 import { ChevronRightIcon } from "@chakra-ui/icons"
-import { Button, Flex, Heading, Image, Text } from "@chakra-ui/react"
+import { Button, Flex, Heading, Image, Switch, Text } from "@chakra-ui/react"
 import { Link } from "@tanstack/react-router"
 import { useEffect, useState } from "react"
 import defaultProfileBg from "../../assets/default-profile-bg.png"
 import { PageContainer } from "../../components/page-container"
 import { Route } from "../../routes/_auth/profile.$profileId/edit"
+import { editProfile } from "../../services/api-services-post"
 import { Information } from "./components/information"
 
 export const EditProfile = () => {
@@ -30,21 +31,21 @@ export const EditProfile = () => {
     ).value
     if (profileData.studentProfile) {
       profileData.studentProfile.competenceTrack = (
-        document.getElementById("Class Name") as HTMLInputElement
-      ).value
-      profileData.studentProfile.hasGraduated = (
-        document.getElementById("Graduated") as HTMLInputElement
-      ).checked
+        document.getElementById("Competence Track") as HTMLElement
+      ).textContent as string
+      profileData.studentProfile.studyTrack = (
+        document.getElementById("Study Track") as HTMLElement
+      ).textContent as string
+      profileData.studentProfile.enrollmentYear = (
+        document.getElementById("Year of Starting Studies") as HTMLElement
+      ).textContent as unknown as number
     }
     profileData.bio = (
       document.getElementById("About Me") as HTMLInputElement
     ).value
-    profileData.isAvailable = (
-      document.getElementById("Available For a New Project") as HTMLInputElement
-    ).checked
 
     setProfileData(profileData)
-    console.log("Submitted: ", profileData)
+    editProfile(profileData)
   }
 
   return (
@@ -53,7 +54,7 @@ export const EditProfile = () => {
         <Link
           to={"/profile/$profileId"}
           params={{ profileId: profile.id }}
-          style={{ paddingRight: "10px", color: "#8385A4" }}
+          style={{ paddingRight: "1em", color: "#8385A4" }}
         >
           Profile
         </Link>
@@ -72,7 +73,7 @@ export const EditProfile = () => {
         mt={"20px"}
         position="relative"
       >
-        <Flex minH={"150px"} maxH={"250px"} position={"relative"}>
+        <Flex minH={"20vh"} maxH={"21vh"} position={"relative"}>
           <Image src={defaultProfileBg} alt={name} />
 
           {/* Change profile background - for later versions */}
@@ -90,7 +91,8 @@ export const EditProfile = () => {
         {/* Profile img, name, and other info */}
         <Flex
           w={{ sm: "90%", md: "85%" }}
-          top={{ sm: "-50px", md: "-75px" }}
+          h={{ base: "70px", sm: "80px", md: "120px", lg: "140px" }}
+          top={{ base: "-40px", sm: "-50px", md: "-75px", lg: "-80px" }}
           position={"relative"}
           align={"center"}
         >
@@ -102,7 +104,7 @@ export const EditProfile = () => {
               border={"4px solid"}
               borderColor={"firma.whiteBg"}
               alt={name + " profile picture"}
-              h={{ sm: "100px", md: "150px" }}
+              h={{ base: "70px", sm: "80px", md: "120px", lg: "140px" }}
             />
 
             {/* Change profile picture - for later versions */}
@@ -117,9 +119,9 @@ export const EditProfile = () => {
             /> */}
           </Flex>
 
-          <Flex direction={"column"} ml={"20px"} h={"90px"} w={"full"}>
+          <Flex direction={"column"} ml={"20px"} h={"100%"} w={"full"}>
             {/* Make sure the white text is visible */}
-            <Flex>
+            <Flex pt={"1vh"}>
               <Heading
                 color={"white"}
                 bg={"rgb(0,0,0,0.5)"}
@@ -128,6 +130,22 @@ export const EditProfile = () => {
               >
                 {name}
               </Heading>
+            </Flex>
+            <Flex
+              w={"100%"}
+              h={"10vh"}
+              gap={2}
+              justifyContent="center"
+              alignItems={"end"}
+            >
+              <Text>Available for a new project:</Text>
+
+              <Switch
+                size="md"
+                value={profile.isAvailable.toString()}
+                id="Available"
+                defaultChecked={profile.isAvailable}
+              />
             </Flex>
           </Flex>
         </Flex>
@@ -138,16 +156,16 @@ export const EditProfile = () => {
             handleSubmit()
           }}
         >
-          <Information profile={profile} />
+          <Information profile={profileData} setProfile={setProfileData} />
 
-          <Flex justifyContent={"center"} gap={"10px"} mb={"10px"}>
+          <Flex justifyContent={"center"} gap={"1em"} mb={"1em"}>
             <Link to={"/profile/$profileId"} params={{ profileId: profile.id }}>
-              <Button type={"reset"} variant={"white"} w={"100px"}>
+              <Button type={"reset"} variant={"white"} w={"5em"}>
                 Cancel
               </Button>
             </Link>
 
-            <Button type={"submit"} w={"100px"}>
+            <Button type={"submit"} w={"5em"}>
               Save
             </Button>
           </Flex>
