@@ -45,7 +45,12 @@ export const EditProfile = () => {
     ).value
 
     setProfileData(profileData)
-    editProfile(profileData)
+    const response = editProfile(profileData)
+
+    // Simulates getting the success code. TODO: actually send to backend
+    if (response) {
+      window.location.href = `/profile/${profile.id}`
+    }
   }
 
   return (
