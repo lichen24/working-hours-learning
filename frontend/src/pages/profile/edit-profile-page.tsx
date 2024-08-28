@@ -119,24 +119,25 @@ export const EditProfile = () => {
             /> */}
           </Flex>
 
-          <Flex direction={"column"} ml={"20px"} h={"100%"} w={"full"}>
+          <Flex direction={"column"} ml={"20px"} h={"80%"} w={"full"}>
             {/* Make sure the white text is visible */}
-            <Flex pt={"1vh"}>
+            <Flex justifyContent={"left"} alignItems={"end"} h={"50%"}>
               <Heading
                 color={"white"}
                 bg={"rgb(0,0,0,0.5)"}
                 boxShadow={"0px 0px 4px 4px rgba(0,0,0,0.5)"}
-                size={"lg"}
+                size={{ base: "md", md: "lg" }}
               >
                 {name}
               </Heading>
             </Flex>
             <Flex
               w={"100%"}
-              h={"10vh"}
+              justifyContent="left"
+              alignItems={"top"}
+              pt={"2%"}
+              h={"50%"}
               gap={2}
-              justifyContent="center"
-              alignItems={"end"}
             >
               <Text>Available for a new project:</Text>
 
