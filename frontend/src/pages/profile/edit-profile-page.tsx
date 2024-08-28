@@ -1,5 +1,13 @@
 import { ChevronRightIcon } from "@chakra-ui/icons"
-import { Button, Flex, Heading, Image, Switch, Text } from "@chakra-ui/react"
+import {
+  Button,
+  Flex,
+  Heading,
+  Image,
+  Switch,
+  Text,
+  useToast,
+} from "@chakra-ui/react"
 import { Link } from "@tanstack/react-router"
 import { useEffect, useState } from "react"
 import defaultProfileBg from "../../assets/default-profile-bg.png"
@@ -12,6 +20,7 @@ export const EditProfile = () => {
   const profile = Route.useLoaderData()
   const name = `${profile.firstName} ${profile.lastName}`
   const [profileData, setProfileData] = useState(profile)
+  const toast = useToast()
 
   useEffect(() => {
     window.scrollTo(0, 0)
@@ -45,11 +54,28 @@ export const EditProfile = () => {
     ).value
 
     setProfileData(profileData)
-    const response = editProfile(profileData)
+    const response: boolean = editProfile(profileData)
 
     // Simulates getting the success code. TODO: actually send to backend
     if (response) {
-      window.location.href = `/profile/${profile.id}`
+      toast({
+        title: "Profile Saved",
+        description: "Successfully saved your changes",
+        status: "success",
+        duration: 3000,
+        isClosable: true,
+      })
+      setTimeout(() => {
+        window.location.href = `/profile/${profile.id}`
+      }, 2000)
+    } else {
+      toast({
+        title: "Error",
+        description: "There was an error saving profile",
+        status: "error",
+        duration: 3000,
+        isClosable: true,
+      })
     }
   }
 
