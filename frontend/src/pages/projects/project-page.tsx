@@ -1,4 +1,13 @@
 import { Button, Divider, Flex, Spacer, Text } from "@chakra-ui/react"
+import {
+  Modal,
+  ModalOverlay,
+  ModalContent,
+  ModalHeader,
+  ModalFooter,
+  ModalBody,
+  ModalCloseButton,
+} from "@chakra-ui/react"
 import { Link } from "@tanstack/react-router"
 import { useEffect, useState } from "react"
 import { BsCalendar, BsChevronRight } from "react-icons/bs"
@@ -9,6 +18,8 @@ import { Route } from "../../routes/_auth/projects/$projectId"
 import { dateFormat } from "../../utils/date-utils"
 import { CreateTable } from "./components/create-table"
 
+import { ApplyPositionForm } from "./components/apply-position-form"
+
 export const ProjectPage = () => {
   const project = Route.useLoaderData()
   const [currentProjectMembers, setCurrentProjectMembers] = useState(true)
@@ -16,6 +27,13 @@ export const ProjectPage = () => {
   const isMember = project.projectMembers.some(
     ({ userId }) => userId === user?.id
   )
+
+  {
+    /*Create state to manage modal open/close state,Open modal function / close modal function ,to manage when Apply Position button is clicked */
+  }
+  const [isOpen, setIsOpen] = useState(false)
+  const openModal = () => setIsOpen(true)
+  const closeModal = () => setIsOpen(false)
 
   useEffect(() => {
     window.scrollTo(0, 0)
@@ -58,10 +76,39 @@ export const ProjectPage = () => {
           <Flex align={"center"}>
             <Tag text={project.status} category={"projectStatus"} />
 
+            {/* Check project status and number of open positions */}
             {project.status !== "COMPLETED" &&
               project.openPositionsOnProject.length > 0 && (
-                <Button ml={4}>Apply Position</Button>
+                // Create "Apply Position" button and call openModal function when clicked
+                <Button ml={4} onClick={openModal}>
+                  Apply Position
+                </Button>
               )}
+            {/* Starting create modal */}
+            <Modal isOpen={isOpen} onClose={closeModal}>
+              <ModalOverlay />
+              <ModalContent>
+                <ModalHeader>Apply for Possition</ModalHeader>
+                <ModalCloseButton />
+                <ModalBody>
+                  {/* Render ApplyPositionForm component inside modal body */}
+                  <ApplyPositionForm />
+                </ModalBody>
+                <ModalFooter>
+                  {/* Create close modal and submit modal button */}
+                  <Button
+                    type="submit"
+                    variant={"solid"}
+                    className="btn btn-secondary"
+                  >
+                    Submit
+                  </Button>
+                  <Button variant="solid" onClick={closeModal}>
+                    Cancel
+                  </Button>
+                </ModalFooter>
+              </ModalContent>
+            </Modal>
           </Flex>
         </Flex>
 
