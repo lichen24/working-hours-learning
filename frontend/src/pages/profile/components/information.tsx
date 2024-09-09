@@ -18,11 +18,7 @@ import {
   BsPerson,
 } from "react-icons/bs"
 import { roles } from "../../../config/constants"
-import {
-  fetchCompetenceTracks,
-  fetchSkills,
-  fetchStudyTracks,
-} from "../../../services/api-services"
+import { fetchSkills } from "../../../services/api-services"
 import {
   CompetenceTrack,
   Profile,
@@ -69,13 +65,16 @@ const InputElement = ({ text, value, type, icon }: InputElementProps) => {
 interface Props {
   profile: Profile
   setProfile: Dispatch<SetStateAction<Profile>>
+  studyTracks: StudyTrack[]
+  competenceTracks: CompetenceTrack[]
 }
 
-export const Information = ({ profile, setProfile }: Props) => {
-  const [competenceTracks, setCompetenceTracks] = useState<CompetenceTrack[]>(
-    []
-  ) // competence tracks from backend
-  const [studyTracks, setStudyTracks] = useState<StudyTrack[]>([]) // study tracks from backend
+export const Information = ({
+  profile,
+  setProfile,
+  studyTracks,
+  competenceTracks,
+}: Props) => {
   const [skillList, setSkillList] = useState<SkillOnUser[]>([]) // contains skills from backend
   const skillsAsString = skillList.map((s) => s.name)
   const [selectedRoles, setSelectedRoles] = useState<string[]>(
@@ -107,21 +106,10 @@ export const Information = ({ profile, setProfile }: Props) => {
   )
 
   useEffect(() => {
-    const fetchCompetenceTracksData = async () => {
-      const data = await fetchCompetenceTracks()
-      setCompetenceTracks(data)
-    }
-    const fetchStudyTracksData = async () => {
-      const data = await fetchStudyTracks()
-      setStudyTracks(data)
-    }
-
     const fetchSkillList = async () => {
       const data = await fetchSkills()
       setSkillList(data)
     }
-    fetchCompetenceTracksData()
-    fetchStudyTracksData()
     fetchSkillList()
   }, [])
 

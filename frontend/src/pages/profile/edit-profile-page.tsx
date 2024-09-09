@@ -13,7 +13,12 @@ import { useEffect, useState } from "react"
 import defaultProfileBg from "../../assets/default-profile-bg.png"
 import { PageContainer } from "../../components/page-container"
 import { Route } from "../../routes/_auth/profile.$profileId/edit"
+import {
+  fetchCompetenceTracks,
+  fetchStudyTracks,
+} from "../../services/api-services"
 import { editProfile } from "../../services/api-services-post"
+import { CompetenceTrack, StudyTrack } from "../../types/profile"
 import { Information } from "./components/information"
 
 export const EditProfile = () => {
@@ -21,10 +26,61 @@ export const EditProfile = () => {
   const name = `${profile.firstName} ${profile.lastName}`
   const [profileData, setProfileData] = useState(profile)
   const toast = useToast()
+  const [competenceTracks, setCompetenceTracks] = useState<CompetenceTrack[]>(
+    []
+  )
+  const [studyTracks, setStudyTracks] = useState<StudyTrack[]>([])
 
   useEffect(() => {
     window.scrollTo(0, 0)
+
+    try {
+      const fetchCompetenceTracksData = async () => {
+        const data = await fetchCompetenceTracks()
+        setCompetenceTracks(data)
+      }
+
+      const fetchStudyTracksData = async () => {
+        const data = await fetchStudyTracks()
+        setStudyTracks(data)
+      }
+
+      fetchCompetenceTracksData()
+      fetchStudyTracksData()
+    } catch (error) {
+      console.log(error)
+    }
   }, [])
+
+  // TODO: Save studenprofile and skill and role lists
+  const updateProfile = async (data: Object) => {
+    const basicProfile: boolean = await editProfile(data)
+    /* const studentProfile: boolean = await editStudentProfile(
+      profileData.id,
+      studentProfileData
+    ) */
+
+    if (basicProfile /* && studentProfile */) {
+      toast({
+        title: "Profile Saved",
+        description: "Successfully saved your changes",
+        status: "success",
+        duration: 3000,
+        isClosable: true,
+      })
+      setTimeout(() => {
+        window.location.href = `/profile/${profile.id}`
+      }, 1000)
+    } else {
+      toast({
+        title: "Error",
+        description: "There was an error saving profile",
+        status: "error",
+        duration: 3000,
+        isClosable: true,
+      })
+    }
+  }
 
   const handleSubmit = () => {
     // Handle form submission
@@ -54,29 +110,28 @@ export const EditProfile = () => {
     ).value
 
     setProfileData(profileData)
-    const response: boolean = editProfile(profileData)
-
-    // Simulates getting the success code. TODO: actually send to backend
-    if (response) {
-      toast({
-        title: "Profile Saved",
-        description: "Successfully saved your changes",
-        status: "success",
-        duration: 3000,
-        isClosable: true,
-      })
-      setTimeout(() => {
-        window.location.href = `/profile/${profile.id}`
-      }, 2000)
-    } else {
-      toast({
-        title: "Error",
-        description: "There was an error saving profile",
-        status: "error",
-        duration: 3000,
-        isClosable: true,
-      })
+    const data: Object = {
+      firstName: profileData.firstName,
+      lastName: profileData.lastName,
+      email: profileData.email,
+      bio: profileData.bio,
     }
+    // Save data of student profile, to be finished later
+    const studyTrack = studyTracks.find(
+      (track) => track.fullName === profileData.studentProfile?.studyTrack
+    )
+    const competenceTrack = competenceTracks.find(
+      (track) => track.fullName === profileData.studentProfile?.competenceTrack
+    )
+
+    const studentProfileData: Object = {
+      studyTrackId: studyTrack?.id,
+      competenceTrackId: competenceTrack?.id,
+      enrollmentYear: profileData.studentProfile?.enrollmentYear,
+    }
+    console.log(studentProfileData)
+
+    updateProfile(data)
   }
 
   return (
@@ -188,7 +243,12 @@ export const EditProfile = () => {
             handleSubmit()
           }}
         >
-          <Information profile={profileData} setProfile={setProfileData} />
+          <Information
+            profile={profileData}
+            setProfile={setProfileData}
+            studyTracks={studyTracks}
+            competenceTracks={competenceTracks}
+          />
 
           <Flex justifyContent={"center"} gap={"1em"} mb={"1em"}>
             <Link to={"/profile/$profileId"} params={{ profileId: profile.id }}>
