@@ -16,11 +16,26 @@ import { RequestError } from "../../utils/errors"
 import { applicationService } from "./application.service"
 import { applicationValidator } from "./application.validator"
 
-/**
- * Function to create new application to project
- *
- * Responds with CREATED(201)
- */
+// Function to get application by its ID
+// Takes application's ID from URL parameters
+const getApplication = async (req: Request, res: Response) => {
+  const { applicationId } = req.params as z.infer<
+    typeof applicationValidator.getApplicationValidator
+  >["params"]
+
+  const user = req.user!
+
+  const application = await applicationService.getApplicationById(
+    {
+      id: applicationId,
+    },
+    user
+  )
+
+  res.status(StatusCodes.OK).json(application)
+}
+
+// Function to create new application to project
 const createApplication = async (req: Request, res: Response) => {
   const body = req.body as z.infer<
     typeof applicationValidator.createApplicationValidator
@@ -52,24 +67,6 @@ const createApplication = async (req: Request, res: Response) => {
   await applicationService.createApplication(data)
 
   res.sendStatus(StatusCodes.CREATED)
-}
-
-/**
- * Function to get application by it's ID as PM or higher permissions
- * Takes application's ID from URL parameters
- *
- * Responds with OK(200) and a json object of the application
- */
-const getApplication = async (req: Request, res: Response) => {
-  const { id } = req.params as z.infer<
-    typeof applicationValidator.getApplicationValidator
-  >["params"]
-
-  const application = await applicationService.getApplicationById({
-    id,
-  })
-
-  res.status(StatusCodes.OK).json(application)
 }
 
 export const applicationController = {

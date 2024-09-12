@@ -10,14 +10,29 @@ import { Prisma } from "@prisma/client"
 import { client } from "../../db/prisma"
 import { RequestError } from "../../utils/errors"
 
-/**
- * Function to create a new course
- *
- * @param data - name, isActive, isInternship and required hours
- */
-const create = async (data: Prisma.CourseCreateInput) => {
+// Function to get all courses
+const getAll = async () => {
+  const courses = await client.course.findMany()
+  if (!courses.length) {
+    throw new RequestError(StatusCodes.NOT_FOUND, "No courses found!")
+  }
+  return courses
+}
+
+// Function to get course's by ID
+const getById = async (unique: Prisma.CourseWhereUniqueInput) => {
+  const course = await client.course.findUnique({ where: unique })
+
+  if (!course) {
+    throw new RequestError(StatusCodes.NOT_FOUND, "Course not found")
+  }
+  return course
+}
+
+// Function to create a new course
+const create = async (input: Prisma.CourseCreateInput) => {
   const existingCourse = await client.course.findUnique({
-    where: { name: data.name, isActive: data.isActive },
+    where: { name: input.name, isActive: input.isActive },
   })
 
   if (existingCourse) {
@@ -28,84 +43,41 @@ const create = async (data: Prisma.CourseCreateInput) => {
   }
 
   await client.course.create({
-    data,
+    data: input,
   })
 }
 
-/**
- * Function to update a course by it's ID
- *
- * @param unique - course's ID
- * @param data - name, isActive, requiredHours, isInternship
- */
+// Function to update a course by it's ID
 const update = async (
   unique: Prisma.CourseWhereUniqueInput,
-  data: Prisma.CourseUpdateInput
+  input: Prisma.CourseUpdateInput
 ) => {
   const course = await client.course.findUnique({
     where: unique,
   })
 
   if (!course) {
-    throw new RequestError(
-      StatusCodes.NOT_FOUND,
-      "Course with that ID not found!"
-    )
+    throw new RequestError(StatusCodes.NOT_FOUND, "Course not found!")
   }
 
   await client.course.update({
     where: unique,
-    data: data,
+    data: input,
   })
 }
 
-/**
- * Function to delete course by it's ID as a teacher
- *
- * @param unique - Course's ID
- */
+// Function to delete course by it's ID as an admin
 const deleteCourse = async (unique: Prisma.CourseWhereUniqueInput) => {
   const course = await client.course.findUnique({
     where: unique,
   })
 
   if (!course) {
-    throw new RequestError(
-      StatusCodes.NOT_FOUND,
-      "No course found with that ID"
-    )
+    throw new RequestError(StatusCodes.NOT_FOUND, "No course found")
   }
 
   await client.course.delete({
     where: unique,
   })
-}
-
-/**
- * Function to get all courses
- *
- * @returns - an array of course objects
- */
-const getAll = async () => {
-  const courses = await client.course.findMany()
-  if (!courses.length) {
-    throw new RequestError(StatusCodes.NOT_FOUND, "No courses found!")
-  }
-  return courses
-}
-
-/**
- * Function to get course's by ID
- *
- * @param unique - course's ID
- * @returns - a course object
- */
-const getById = async (unique: Prisma.CourseWhereUniqueInput) => {
-  const course = await client.course.findUnique({ where: unique })
-
-  if (!course) {
-    throw new RequestError(StatusCodes.NOT_FOUND, "course not found")
-  }
-  return course
 }
 ```

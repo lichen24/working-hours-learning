@@ -11,6 +11,12 @@ We are using `UUID (Universally Unique Identifiers)` as IDs. They are automatica
 ```typescript
 import { z } from "zod"
 
+const getCourseValidation = z.object({
+  params: z.object({
+    id: z.string(),
+  }),
+})
+
 const createCourseValidation = z.object({
   body: z.object({
     name: z.string({ message: "Course name cannot be empty" }),
@@ -27,12 +33,6 @@ const updateCourseValidation = z.object({
     isInternship: z.boolean().optional(),
     requiredHours: z.number(),
   }),
-  params: z.object({
-    id: z.string(),
-  }),
-})
-
-const getCourseValidation = z.object({
   params: z.object({
     id: z.string(),
   }),
