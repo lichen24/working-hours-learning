@@ -3,20 +3,11 @@ import {
   FormControl,
   FormLabel,
   Heading,
-  Input,
-  InputGroup,
-  InputLeftElement,
   Text,
   Textarea,
 } from "@chakra-ui/react"
 import { Dispatch, SetStateAction, useEffect, useState } from "react"
-import {
-  BsBackpack,
-  BsBook,
-  BsCalendar,
-  BsEnvelope,
-  BsPerson,
-} from "react-icons/bs"
+import { BsBackpack, BsBook, BsCalendar, BsPerson } from "react-icons/bs"
 import { roles } from "../../../config/constants"
 import { fetchSkills } from "../../../services/api-services"
 import {
@@ -26,41 +17,7 @@ import {
   StudyTrack,
 } from "../../../types/profile"
 import { MenuElement, MenuWithIcon } from "./drop-down-menu-element"
-
-interface InputElementProps {
-  text: string
-  value: string
-  type?: string
-  icon: React.ReactNode
-}
-
-const InputElement = ({ text, value, type, icon }: InputElementProps) => {
-  return (
-    <Flex direction={"column"} mt={"10px"} gap={2}>
-      <Text fontSize={"15px"}>{text}</Text>
-
-      <InputGroup>
-        <InputLeftElement pointerEvents="none" h={"50px"}>
-          {icon}
-        </InputLeftElement>
-
-        <Input
-          id={text}
-          type={type ?? "text"}
-          placeholder={`Enter ${text}`}
-          bg={"#F8F9FA"}
-          border={"1px solid #E9ECEF"}
-          borderRadius={"full"}
-          defaultValue={value}
-          pl={"45px"}
-          w={"326px"}
-          h={"50px"}
-          required
-        />
-      </InputGroup>
-    </Flex>
-  )
-}
+import { InputElement } from "./input-element"
 
 interface Props {
   profile: Profile
@@ -166,46 +123,42 @@ export const Information = ({
       <Heading size={"md"}>Information</Heading>
 
       {/* Text Inputs */}
-      <Flex wrap={"wrap"} align={"center"} gap={2}>
-        <InputElement
-          text={"First Name"}
-          value={profile.firstName}
-          icon={<BsPerson />}
-        />
-        <InputElement
-          text={"Last Name"}
-          value={profile.lastName}
-          icon={<BsPerson />}
-        />
-        <InputElement
-          text={"Email"}
-          value={profile.email}
-          type={"email"}
-          icon={<BsEnvelope />}
-        />
+      <Flex direction={"column"}>
+        <Flex wrap={"wrap"}>
+          <InputElement
+            text={"First Name"}
+            value={profile.firstName}
+            icon={<BsPerson />}
+          />
+          <InputElement
+            text={"Last Name"}
+            value={profile.lastName}
+            icon={<BsPerson />}
+          />
+        </Flex>
 
-        <MenuWithIcon
-          icon={<BsBackpack />}
-          title={"Competence Track"}
-          defaultValue={profile.studentProfile?.competenceTrack}
-          menuOptions={competenceTracks}
-        />
-
-        <MenuWithIcon
-          icon={<BsBook />}
-          title={"Study Track"}
-          defaultValue={profile.studentProfile?.studyTrack}
-          menuOptions={studyTracks}
-        />
-
-        <MenuWithIcon
-          icon={<BsCalendar />}
-          title={"Year of Starting Studies"}
-          defaultValue={
-            profile.studentProfile?.enrollmentYear as unknown as string
-          }
-          menuOptions={years}
-        />
+        <Flex wrap={"wrap"}>
+          <MenuWithIcon
+            icon={<BsBackpack />}
+            title={"Competence Track"}
+            defaultValue={profile.studentProfile?.competenceTrack}
+            menuOptions={competenceTracks}
+          />
+          <MenuWithIcon
+            icon={<BsBook />}
+            title={"Study Track"}
+            defaultValue={profile.studentProfile?.studyTrack}
+            menuOptions={studyTracks}
+          />
+          <MenuWithIcon
+            icon={<BsCalendar />}
+            title={"Year of Starting Studies"}
+            defaultValue={
+              profile.studentProfile?.enrollmentYear as unknown as string
+            }
+            menuOptions={years}
+          />
+        </Flex>
       </Flex>
 
       <Heading size={"md"} mt={"20px"}>

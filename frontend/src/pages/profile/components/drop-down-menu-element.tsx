@@ -35,9 +35,9 @@ export const MenuWithIcon = ({
   }
 
   return (
-    <Flex mt={"22.5px"} mr={"15px"}>
+    <Flex mt={"22.5px"} mr={"15px"} wrap={"wrap"}>
       <Menu>
-        <IconBox icon={icon} size={"50px"} />
+        <IconBox icon={icon} size={"45px"} />
 
         <MenuButton
           as={Button}
@@ -46,8 +46,8 @@ export const MenuWithIcon = ({
           bg={"transparent"}
           border={"none"}
           color={"firma.text"}
-          w={"260px"}
           h={"50px"}
+          w={"15rem"}
           textAlign={"left"}
           _hover={{ boxShadow: "none" }}
         >
@@ -59,7 +59,13 @@ export const MenuWithIcon = ({
           >
             {title}
           </Text>
-          <Text id={title} whiteSpace={"normal"} overflowWrap={"break-word"}>
+          <Text
+            id={title}
+            w={"100%"}
+            whiteSpace={"nowrap"}
+            overflow={"hidden"}
+            textOverflow={"ellipsis"}
+          >
             {value}
           </Text>
         </MenuButton>

@@ -70,7 +70,7 @@ export const EditProfile = () => {
       })
       setTimeout(() => {
         window.location.href = `/profile/${profile.id}`
-      }, 1000)
+      }, 1500)
     } else {
       toast({
         title: "Error",
@@ -88,12 +88,11 @@ export const EditProfile = () => {
     profileData.firstName = (
       document.getElementById("First Name") as HTMLInputElement
     ).value
+
     profileData.lastName = (
       document.getElementById("Last Name") as HTMLInputElement
     ).value
-    profileData.email = (
-      document.getElementById("Email") as HTMLInputElement
-    ).value
+
     if (profileData.studentProfile) {
       profileData.studentProfile.competenceTrack = (
         document.getElementById("Competence Track") as HTMLElement
@@ -105,6 +104,7 @@ export const EditProfile = () => {
         document.getElementById("Year of Starting Studies") as HTMLElement
       ).textContent as unknown as number
     }
+
     profileData.bio = (
       document.getElementById("About Me") as HTMLInputElement
     ).value
@@ -113,7 +113,6 @@ export const EditProfile = () => {
     const data: Object = {
       firstName: profileData.firstName,
       lastName: profileData.lastName,
-      email: profileData.email,
       bio: profileData.bio,
     }
     // Save data of student profile, to be finished later
@@ -155,7 +154,6 @@ export const EditProfile = () => {
         border={"1px solid #E9ECEF"}
         minH={"80vh"}
         direction={"column"}
-        alignItems={"center"}
         mt={"20px"}
         position="relative"
       >
@@ -181,6 +179,7 @@ export const EditProfile = () => {
           top={{ base: "-40px", sm: "-50px", md: "-75px", lg: "-80px" }}
           position={"relative"}
           align={"center"}
+          pl={"5rem"}
         >
           <Flex flexShrink={0} position={"relative"}>
             <Image
@@ -242,6 +241,7 @@ export const EditProfile = () => {
             e.preventDefault()
             handleSubmit()
           }}
+          style={{ maxWidth: "100%" }}
         >
           <Information
             profile={profileData}
