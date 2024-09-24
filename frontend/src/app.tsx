@@ -5,6 +5,7 @@ import { routeTree } from "./routeTree.gen"
 const router = createRouter({
   routeTree,
   defaultPreload: "intent",
+  defaultPreloadDelay: 200, // by default 50ms
   context: {
     auth: undefined!, // This will be set after we wrap the app in an AuthProvider
   },

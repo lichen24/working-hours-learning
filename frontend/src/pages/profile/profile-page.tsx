@@ -8,6 +8,9 @@ import {
   TabPanels,
   Tabs,
   Text,
+  Tooltip,
+  Wrap,
+  WrapItem,
 } from "@chakra-ui/react"
 import { useEffect } from "react"
 import { BsBook, BsEnvelope, BsEye, BsMortarboard } from "react-icons/bs"
@@ -20,15 +23,22 @@ import { OpenApplications } from "./components/open-applications"
 import { ProjectHistory } from "./components/project-history"
 
 interface IconTextProps {
-  children: React.ReactNode
+  text: string
   icon: React.ElementType
+  label: string
 }
 
-const IconText = ({ children, icon: IconComponent }: IconTextProps) => {
+const IconText = ({ text, icon: IconComponent, label }: IconTextProps) => {
   return (
     <Flex align={"center"} gap={2} flexShrink={0} mr={"20px"}>
       <IconComponent />
-      {children}
+      <Wrap>
+        <WrapItem>
+          <Tooltip label={label} hasArrow arrowSize={15}>
+            <Text>{text}</Text>
+          </Tooltip>
+        </WrapItem>
+      </Wrap>
     </Flex>
   )
 }
@@ -93,7 +103,8 @@ export const Profile = () => {
               mt={"20px"}
               wrap={"wrap"}
             >
-              <IconText icon={BsEnvelope}>
+              <Flex align={"center"} gap={2} flexShrink={0} mr={"20px"}>
+                <BsEnvelope />
                 <Text
                   _hover={{
                     color: "firma.text",
@@ -102,26 +113,25 @@ export const Profile = () => {
                 >
                   <a href={`mailto:${profile.email}`}>{profile.email}</a>
                 </Text>
-              </IconText>
+              </Flex>
 
-              <IconText icon={BsBook}>
-                <Text>
-                  {/* FIXME: add track suffix. examples: O, I, H, - PTIVIS23O, PTIVIS23I, PTIVIS23H */}
-                  Class:{" "}
-                  {`${profile.studentProfile?.studyTrack}${String(profile.studentProfile?.enrollmentYear).slice(2)}`}
-                </Text>
-              </IconText>
+              <IconText
+                text={`${profile.studentProfile?.studyTrack}${String(profile.studentProfile?.enrollmentYear).slice(2)}`}
+                icon={BsBook}
+                label={"Study track and enrollment year"}
+              />
 
-              <IconText icon={BsMortarboard}>
-                <Text>
-                  Graduated:{" "}
-                  {profile.studentProfile?.hasGraduated ? "Yes" : "No"}
-                </Text>
-              </IconText>
+              <IconText
+                text={profile.studentProfile?.hasGraduated ? "Yes" : "No"}
+                icon={BsMortarboard}
+                label={"Has graduated?"}
+              />
 
-              <IconText icon={BsEye}>
-                <Text>Available: {profile.isAvailable ? "Yes" : "No"}</Text>
-              </IconText>
+              <IconText
+                text={profile.isAvailable ? "Yes" : "No"}
+                icon={BsEye}
+                label={"Is available for a new project?"}
+              />
             </Flex>
           </Flex>
         </Flex>
