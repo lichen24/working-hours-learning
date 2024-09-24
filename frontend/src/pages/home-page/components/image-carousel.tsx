@@ -94,6 +94,7 @@ export const ImageCarousel = () => {
             mb={index !== slides.length - 1 ? "1rem" : "0"}
             transition="height 0.3s ease-in-out, background-color 0.3s ease-in-out"
             onClick={() => handleSlideChange(index)}
+            aria-label={`Navigate to ${slide.title} slide`}
           />
         ))}
         <Box
