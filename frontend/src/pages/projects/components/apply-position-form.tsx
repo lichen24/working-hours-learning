@@ -68,17 +68,14 @@ export const ApplyPositionForm = () => {
             <option value="medium">Medium</option>
             <option value="low">Low</option>
           </Select>
-          <Text fontSize="sm" color={useColorModeValue("gray.600", "gray.400")}>
+          <Text
+            sx={{ fontSize: "xs", fontStyle: "italic" }}
+            color={useColorModeValue("gray.600", "gray.400")}
+          >
             Wish priority is only available when you have been assigned to a
             course/internship. Profile updates enhance your application chances.
           </Text>
         </FormControl>
-        {/*<Flex justifyContent="flex-end" gap={2}>
-          <Button type="submit" variant={"solid"} className="btn btn-secondary">
-            Submit
-          </Button>
-          <Button variant="outline">Cancel</Button>
-        </Flex>*/}
       </Flex>
     </form>
   )

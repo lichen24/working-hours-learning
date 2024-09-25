@@ -79,7 +79,7 @@ export const ProjectPage = () => {
             {/* Check project status and number of open positions */}
             {project.status !== "COMPLETED" &&
               project.openPositionsOnProject.length > 0 && (
-                // Create "Apply Position" button and call openModal function when clicked
+                // Create "Apply Position" button and call openModal function when it's clicked
                 <Button ml={4} onClick={openModal}>
                   Apply Position
                 </Button>
@@ -96,15 +96,20 @@ export const ProjectPage = () => {
                 </ModalBody>
                 <ModalFooter>
                   {/* Create close modal and submit modal button */}
+
+                  <Button
+                    variant={currentProjectMembers ? "white" : undefined}
+                    onClick={closeModal}
+                  >
+                    Cancel
+                  </Button>
                   <Button
                     type="submit"
                     variant={"solid"}
                     className="btn btn-secondary"
+                    onClick={closeModal}
                   >
                     Submit
-                  </Button>
-                  <Button variant="solid" onClick={closeModal}>
-                    Cancel
                   </Button>
                 </ModalFooter>
               </ModalContent>
