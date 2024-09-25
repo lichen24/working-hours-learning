@@ -1,0 +1,14 @@
+{
+  "folders": [
+	{
+		"path": "."
+	},
+	{
+		"path": "../Nodejs"
+	},
+	{
+		"path": "../../pg2.0-frontend"
+	}
+],
+  "settings": {}
+}
