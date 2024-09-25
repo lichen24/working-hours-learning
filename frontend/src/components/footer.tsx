@@ -1,112 +1,113 @@
 import { EmailIcon, InfoIcon, PhoneIcon } from "@chakra-ui/icons"
-import { Box, Flex, Icon, Link, Text } from "@chakra-ui/react"
+import {
+  Box,
+  Flex,
+  Icon,
+  Image,
+  Link,
+  ListItem,
+  Text,
+  UnorderedList,
+} from "@chakra-ui/react"
 import footerthefirma from "../assets/footer-thefirma.png"
 import footerturkuamk from "../assets/footer-turkuamk.png"
 
 export const Footer = () => {
   return (
-    <Box bg="#0a0d26" color="#ffffff" py={12}>
-      <Box maxW="1200px" mx="auto" px={4}>
+    <Box bg="firma.footer" color="firma.shade" px={["8", "0"]}>
+      <Box maxWidth="1400px" width={["100%", "95%"]} m="auto" pt="12">
         <Flex
-          flexDirection={{ base: "column", md: "row" }}
-          gap={8}
+          alignItems="left"
           justifyContent="space-between"
-          alignItems="flex-start"
-          textAlign={{ base: "center", md: "left" }}
+          m="auto"
+          gap="5"
+          flexDirection={["column", "row"]}
+          flexWrap={["wrap", "nowrap"]}
         >
-          <Box flex={{ base: "0 0 100%", md: "1" }}>
-            <Link href="/" color="inherit" textDecoration="none">
-              <Text
-                fontFamily="Poppins, sans-serif"
-                fontSize="2xl"
-                fontWeight="bold"
-                color="firma.main"
-              >
+          <Box flexBasis="0" flexGrow={1.5}>
+            <Link href="/" textDecoration="none">
+              <Text color="firma.main" fontSize="33px" fontWeight="800" mb="3">
                 Project Gate
               </Text>
             </Link>
-            <Text mt={4} maxW="300px">
+            <Text lineHeight={8}>
               Lorem ipsum dolor sit amet, consectetur adipiscing elit.
-              Pellentesque pulvinar neque in justo finibus, vel mollis dui
+              Pellentesque pulvinar reque in justo finibus, vel molis dui
               sodales.
             </Text>
-            <Box mt={4}>
-              <Link
-                href="https://thefirma.fi/"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                <img src={footerthefirma} alt="theFIRMA logo" />
-              </Link>
-            </Box>
           </Box>
-          <Box flex="1">
-            <Text fontSize="lg" mb={4} fontWeight="bold">
+          <Box flexBasis="0" flexGrow={1}>
+            <Text color="white" mb="3" fontWeight="bold">
               Sitemap
             </Text>
-            <Text mb={2}>
-              <Link href="#" color="inherit">
-                Projects
-              </Link>
-            </Text>
-            <Text mb={2}>
-              <Link href="#" color="inherit">
-                Staff
-              </Link>
-            </Text>
-            <Text mb={2}>
-              <Link href="#" color="inherit">
-                Social Media and Events
-              </Link>
-            </Text>
-            <Text>
-              <Link href="#" color="inherit">
-                My Projects
-              </Link>
-            </Text>
+            <UnorderedList spacing={3} listStyleType="none" m={0}>
+              <ListItem>
+                <Link href="/projects"> Projects </Link>
+              </ListItem>
+              <ListItem>
+                <Link href="/staff"> Staff </Link>
+              </ListItem>
+              <ListItem>
+                <Link href="/events"> Social Media and Events </Link>
+              </ListItem>
+              <ListItem>
+                <Link href="/"> My Projects </Link>
+              </ListItem>
+            </UnorderedList>
           </Box>
-          <Box flex="1">
-            <Text fontSize="lg" mb={4} fontWeight="bold">
-              Contact Us
+          <Box flexBasis="0" flexGrow={1}>
+            <Text color="white" mb="3" fontWeight="bold">
+              Sitemap
             </Text>
-            <Text mb={2}>
-              <Icon as={PhoneIcon} mr={2} />
-              +358 44 9072080
+            <UnorderedList spacing={3} listStyleType="none" m={0}>
+              <ListItem>
+                <Link href="/"> Playbook </Link>
+              </ListItem>
+              <ListItem>
+                <Link href="/"> FAQS </Link>
+              </ListItem>
+            </UnorderedList>
+          </Box>
+          <Box flexBasis="0" flexGrow={1}>
+            <Text color="white" mb="3" fontWeight="bold">
+              Contact US
             </Text>
-            <Text mb={2}>
-              <Icon as={EmailIcon} mr={2} />
-              info@projectgate.com
-            </Text>
-            <Text mb={2}>
-              <Icon as={InfoIcon} mr={2} />
-              Joukahaisenkatu 3-5, 20520 Turku
-            </Text>
-            <Box mt={4}>
-              <Link
-                href="https://www.tuas.fi/en/"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                <img
-                  src={footerturkuamk}
-                  alt="Turku University of Applied Sciences logo"
-                />
-              </Link>
-            </Box>
+            <UnorderedList spacing={3} listStyleType="none" m={0}>
+              <ListItem>
+                <Icon as={PhoneIcon} mr={2} color="firma.main" /> +358 44
+                9072080
+              </ListItem>
+              <ListItem>
+                <Icon as={EmailIcon} mr={2} color="firma.main" />
+                info@projectgate.com
+              </ListItem>
+              <ListItem>
+                <Icon as={InfoIcon} mr={2} color="firma.main" /> Joukahaisenkatu
+                3-5, 20520 Turku
+              </ListItem>
+            </UnorderedList>
           </Box>
         </Flex>
-        <Box
-          borderTop="1px solid #8385a457"
-          mt={8}
-          py={4}
-          textAlign="center"
-          color="#8385a4"
-          opacity={0.6}
-          fontSize="14px"
-          lineHeight="21px"
-        >
-          ©Project Gate {new Date().getFullYear()}. All Rights reserved.
-        </Box>
+        <Flex justifyContent={"space-between"} mt={7}>
+          <Box mb={8} justifyContent={"flex-start"}>
+            <Link href="/">
+              <Image src={footerthefirma} alt="theFIRMA logo" />
+            </Link>
+          </Box>
+          <Box mb={8} justifyContent={"flex-end"}>
+            <Link href="https://www.tuas.fi/en/">
+              <Image
+                src={footerturkuamk}
+                alt="Turku University of Applied Sciences logo"
+              />
+            </Link>
+          </Box>
+        </Flex>
+        <Flex justifyContent="left" alignItems="center" borderTop="1px solid">
+          <Box>
+            <Text p={4}>© Project Gate. All rights reserved.</Text>
+          </Box>
+        </Flex>
       </Box>
     </Box>
   )
