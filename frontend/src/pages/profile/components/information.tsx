@@ -34,11 +34,13 @@ export const Information = ({
 }: Props) => {
   const [skillList, setSkillList] = useState<SkillOnUser[]>([]) // contains skills from backend
   const skillsAsString = skillList.map((s) => s.name)
+
   const [selectedRoles, setSelectedRoles] = useState<string[]>(
     profile.roles
       .filter((r) => r.isInterested === true)
       .map((role) => role.name)
   ) // roles that the user has set as interesting
+
   const [selectedNotInterestedRoles, setSelectedNotInterestedRoles] = useState<
     string[]
   >(
@@ -46,11 +48,13 @@ export const Information = ({
       .filter((r) => r.isInterested === false)
       .map((role) => role.name)
   ) // roles the user has selected as not interesting
+
   const [selectedSkills, setSelectedSkills] = useState<string[]>(
     profile.skills
       .filter((s) => s.wantToLearn === false)
       .map((skill) => skill.name)
   ) // skills the user has
+
   const [skillsToLearn, setSkillsToLearn] = useState<string[]>(
     profile.skills
       .filter((s) => s.wantToLearn === true)

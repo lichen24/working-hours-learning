@@ -1,16 +1,7 @@
 import { ChevronRightIcon } from "@chakra-ui/icons"
-import {
-  Button,
-  Flex,
-  Heading,
-  Image,
-  Switch,
-  Text,
-  useToast,
-} from "@chakra-ui/react"
+import { Button, Flex, Text, useToast } from "@chakra-ui/react"
 import { Link } from "@tanstack/react-router"
 import { useEffect, useState } from "react"
-import defaultProfileBg from "../../assets/default-profile-bg.png"
 import { PageContainer } from "../../components/page-container"
 import { Route } from "../../routes/_auth/profile.$profileId/edit"
 import {
@@ -20,10 +11,10 @@ import {
 import { editProfile } from "../../services/api-services-post"
 import { CompetenceTrack, StudyTrack } from "../../types/profile"
 import { Information } from "./components/information"
+import { ProfileBackground } from "./components/profile-background"
 
 export const EditProfile = () => {
   const profile = Route.useLoaderData()
-  const name = `${profile.firstName} ${profile.lastName}`
   const [profileData, setProfileData] = useState(profile)
   const toast = useToast()
   const [competenceTracks, setCompetenceTracks] = useState<CompetenceTrack[]>(
@@ -148,94 +139,15 @@ export const EditProfile = () => {
 
         <Text pl={"10px"}>Edit Profile</Text>
       </Flex>
-
+      <ProfileBackground profile={profile} />
       <Flex
         w={{ sm: "100%", md: "80%" }}
         border={"1px solid #E9ECEF"}
         minH={"80vh"}
         direction={"column"}
-        mt={"20px"}
+        mt={"150px"}
         position="relative"
       >
-        <Flex minH={"20vh"} maxH={"21vh"} position={"relative"}>
-          <Image src={defaultProfileBg} alt={name} />
-
-          {/* Change profile background - for later versions */}
-          {/* <IconButton
-            aria-label="Change profile background"
-            icon={<EditIcon />}
-            position={"absolute"}
-            right={"10px"}
-            bottom={"5px"}
-            mt={"100px"}
-            variant={"white"}
-          /> */}
-        </Flex>
-
-        {/* Profile img, name, and other info */}
-        <Flex
-          w={{ sm: "90%", md: "85%" }}
-          h={{ base: "70px", sm: "80px", md: "120px", lg: "140px" }}
-          top={{ base: "-40px", sm: "-50px", md: "-75px", lg: "-80px" }}
-          position={"relative"}
-          align={"center"}
-          pl={"5rem"}
-        >
-          <Flex flexShrink={0} position={"relative"}>
-            <Image
-              src={profile.profileImage}
-              bg={"white"}
-              borderRadius={"full"}
-              border={"4px solid"}
-              borderColor={"firma.whiteBg"}
-              alt={name + " profile picture"}
-              h={{ base: "70px", sm: "80px", md: "120px", lg: "140px" }}
-            />
-
-            {/* Change profile picture - for later versions */}
-            {/* <IconButton
-              aria-label="Change profile picture"
-              icon={<EditIcon />}
-              position={"absolute"}
-              right={0}
-              bottom={0}
-              mt={"100px"}
-              variant={"white"}
-            /> */}
-          </Flex>
-
-          <Flex direction={"column"} ml={"20px"} h={"80%"} w={"full"}>
-            {/* Make sure the white text is visible */}
-            <Flex justifyContent={"left"} alignItems={"end"} h={"50%"}>
-              <Heading
-                color={"white"}
-                bg={"rgb(0,0,0,0.5)"}
-                boxShadow={"0px 0px 4px 4px rgba(0,0,0,0.5)"}
-                size={{ base: "md", md: "lg" }}
-              >
-                {name}
-              </Heading>
-            </Flex>
-            <Flex
-              w={"100%"}
-              justifyContent="left"
-              alignItems={"top"}
-              pt={"2%"}
-              h={"50%"}
-              gap={2}
-            >
-              <Text>Available for a new project:</Text>
-
-              <Switch
-                size="md"
-                value={profile.isAvailable.toString()}
-                id="Available"
-                defaultChecked={profile.isAvailable}
-              />
-            </Flex>
-          </Flex>
-        </Flex>
-
         <form
           onSubmit={(e) => {
             e.preventDefault()
