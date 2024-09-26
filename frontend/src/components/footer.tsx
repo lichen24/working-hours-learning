@@ -33,7 +33,7 @@ export const Footer = () => {
                 Project Gate
               </Text>
             </Link>
-            <Text lineHeight={8}>
+            <Text lineHeight={8} maxWidth="400px">
               Lorem ipsum dolor sit amet, consectetur adipiscing elit.
               Pellentesque pulvinar reque in justo finibus, vel molis dui
               sodales.
@@ -108,7 +108,9 @@ export const Footer = () => {
         </Flex>
         <Flex justifyContent="left" alignItems="center" borderTop="1px solid">
           <Box>
-            <Text p={4}>© Project Gate. All rights reserved.</Text>
+            <Text p={4}>
+              © Project Gate {new Date().getFullYear()}. All rights reserved.
+            </Text>
           </Box>
         </Flex>
       </Box>
