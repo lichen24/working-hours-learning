@@ -20,6 +20,7 @@ export const EventsPage = () => {
   function handleCloseClick() {
     setIsOpen(false)
   }
+
   return (
     <Box p={5} width="100%" bgColor="gray.100">
       <Tabs>
@@ -45,9 +46,11 @@ export const EventsPage = () => {
             Past Events
           </Tab>
         </TabList>
-        <TabPanels minWidth="1400px">
+
+        {/* Remove minWidth, set width to 100%, and use Flex properties for responsiveness */}
+        <TabPanels width="100%">
           <TabPanel>
-            <Flex wrap="wrap" justify="space-between">
+            <Flex wrap="wrap" justify="center">
               <Card />
               <Card />
               <Card />
@@ -56,28 +59,23 @@ export const EventsPage = () => {
                   <Card />
                   <Card />
                   <Card />
-                  {/* <Card /> */}
                 </>
               )}
             </Flex>
-            <Flex justifyContent="flex-end" mt="15px">
+            <Box width="100%" mt="15px">
               <Text
                 fontWeight="600"
-                ml="1280px"
                 color="firma.main"
                 cursor="pointer"
+                textAlign="right" // Align text to the right
                 onClick={isOpen ? handleCloseClick : handleOpenClick}
               >
                 {isOpen ? "View less..." : "View more..."}
               </Text>
-            </Flex>
+            </Box>
           </TabPanel>
+
           <TabPanel>
-            {/* <Flex wrap="wrap" justify="space-between">
-              <EventCard />
-              <EventCard />
-              <EventCard />
-            </Flex> */}
             <Text>Hello</Text>
           </TabPanel>
         </TabPanels>

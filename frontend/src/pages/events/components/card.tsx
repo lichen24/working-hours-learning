@@ -4,7 +4,8 @@ export const Card = () => {
   return (
     <Box
       p={5}
-      width={{ base: "100%", md: "30%" }}
+      width={{ base: "100%", lg: "30%" }}
+      display="flex-wrap"
       bgColor="white"
       m="10px"
       borderRadius="md"
@@ -17,7 +18,7 @@ export const Card = () => {
           width="12"
           height="12"
           mr={3}
-        ></Image>
+        />
         <Heading size="md">Bread and Games</Heading>
       </Box>
       <Text mb={4}>
