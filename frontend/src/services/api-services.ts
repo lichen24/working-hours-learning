@@ -1,6 +1,11 @@
 import { User } from "../types/auth"
 import { Notification } from "../types/notification"
-import { Profile } from "../types/profile"
+import {
+  CompetenceTrack,
+  Profile,
+  SkillOnUser,
+  StudyTrack,
+} from "../types/profile"
 import { Project } from "../types/project"
 import { Staff } from "../types/staff"
 import { API } from "./config"
@@ -107,6 +112,42 @@ export const heartbeat = async () => {
     .catch(() => {
       console.error("Failed to get heartbeat")
       return null
+    })
+
+  return response
+}
+
+export const fetchCompetenceTracks = async () => {
+  const response = await API<CompetenceTrack[]>("/api/v1/competence-tracks")
+    .then(({ data }) => {
+      return data
+    })
+    .catch(() => {
+      throw new Error("Failed to fetch competence tracks.")
+    })
+
+  return response
+}
+
+export const fetchStudyTracks = async () => {
+  const response = await API<StudyTrack[]>("/api/v1/study-tracks")
+    .then(({ data }) => {
+      return data
+    })
+    .catch(() => {
+      throw new Error("Failed to fetch study tracks.")
+    })
+
+  return response
+}
+
+export const fetchSkills = async () => {
+  const response = await API<SkillOnUser[]>("/api/v1/skills")
+    .then(({ data }) => {
+      return data
+    })
+    .catch(() => {
+      throw new Error("Failed to fetch skills.")
     })
 
   return response

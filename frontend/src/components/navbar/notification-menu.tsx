@@ -80,7 +80,7 @@ export const NotificationMenu = () => {
         </Flex>
 
         <Flex maxH={"300px"} overflowY={"scroll"} direction={"column"}>
-          {notifications.map((notification) => (
+          {/* {notifications.map((notification) => (
             <Flex key={notification.id} direction={"column"}>
               <Flex
                 direction={"column"}
@@ -105,7 +105,7 @@ export const NotificationMenu = () => {
 
               <Divider borderColor={"firma.shade"} />
             </Flex>
-          ))}
+          ))} */}
         </Flex>
       </MenuList>
     </Menu>

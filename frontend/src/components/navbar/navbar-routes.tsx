@@ -1,5 +1,5 @@
 import { Box, Flex, Text } from "@chakra-ui/react"
-import { Link } from "@tanstack/react-router"
+import { Link, useLocation } from "@tanstack/react-router"
 
 interface LinkElementProps {
   to: string
@@ -7,11 +7,13 @@ interface LinkElementProps {
 }
 
 const LinkElement = ({ to, label }: LinkElementProps) => {
+  const location = useLocation()
   let isActive: boolean
+
   if (label === "Home") {
-    isActive = window.location.pathname === to
+    isActive = location.pathname === to
   } else {
-    isActive = window.location.pathname.startsWith(to)
+    isActive = location.pathname.startsWith(to)
   }
 
   return (
