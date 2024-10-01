@@ -2,12 +2,21 @@ import { Box, Flex, Image, Text } from "@chakra-ui/react"
 import { Link } from "@tanstack/react-router"
 import { BsDiscord, BsLinkedin } from "react-icons/bs"
 import { StaffProfile } from "../../../types/staff"
+import { useEffect } from "react"
 
 interface Props {
   profile: StaffProfile
 }
 
 export const StaffCard = ({ profile }: Props) => {
+  useEffect(() => {
+    const logProfile = () => {
+      console.log(profile)
+    }
+
+    logProfile()
+  }, [])
+
   return (
     <Box w="180px" h={"261px"} mx="30px" my={"15px"} textAlign="center">
       <Link to={"/profile/$profileId"} params={{ profileId: profile.id }}>
