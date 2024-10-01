@@ -7,7 +7,7 @@ import {
   Tabs,
   Text,
 } from "@chakra-ui/react"
-import { Staff } from "../../../types/staff"
+import { Staff, StaffProfile } from "../../../types/staff"
 import { StaffCard } from "./staff-card"
 
 interface Props {
@@ -18,6 +18,14 @@ interface Props {
 export const StaffContainer = ({ staff, nameSearchValue }: Props) => {
   if (!staff) {
     return <Text>No staff found</Text>
+  }
+
+  const filterByName = (profiles: StaffProfile[]) => {
+    return profiles.filter((profiles) =>
+      `${profiles.lastName} ${profiles.firstName} `
+        .toLowerCase()
+        .includes(nameSearchValue.toLowerCase())
+    )
   }
 
   return (
@@ -35,70 +43,79 @@ export const StaffContainer = ({ staff, nameSearchValue }: Props) => {
 
         <TabPanels>
           <TabPanel>
-            {staff.TEACHER.length === 0 ? (
+            {filterByName(staff.TEACHER).length === 0 ? (
               <Text>No teachers found</Text>
             ) : (
-              staff.TEACHER.map((profile) => (
-                <StaffCard key={profile.id + "teacher"} profile={profile} />
+              filterByName(staff.TEACHER).map((profile, index) => (
+                <StaffCard
+                  key={profile.id + "teacher" + index}
+                  profile={profile}
+                />
               ))
             )}
           </TabPanel>
 
           <TabPanel>
-            {staff.PM.length === 0 ? (
+            {filterByName(staff.PM).length === 0 ? (
               <Text>No project managers found</Text>
             ) : (
-              staff.PM.map((profile) => (
-                <StaffCard key={profile.id + "pm"} profile={profile} />
+              filterByName(staff.PM).map((profile, index) => (
+                <StaffCard key={profile.id + "pm" + index} profile={profile} />
               ))
             )}
           </TabPanel>
 
           <TabPanel>
-            {staff.DEVELOPER.length === 0 ? (
+            {filterByName(staff.DEVELOPER).length === 0 ? (
               <Text>No developers found</Text>
             ) : (
-              staff.DEVELOPER.map((profile) => (
-                <StaffCard key={profile.id + "dev"} profile={profile} />
+              filterByName(staff.DEVELOPER).map((profile, index) => (
+                <StaffCard key={profile.id + "dev" + index} profile={profile} />
               ))
             )}
           </TabPanel>
 
           <TabPanel>
-            {staff.DESIGNER.length === 0 ? (
+            {filterByName(staff.DESIGNER).length === 0 ? (
               <Text>No designers found</Text>
             ) : (
-              staff.DESIGNER.map((profile) => (
-                <StaffCard key={profile.id + "designer"} profile={profile} />
+              filterByName(staff.DESIGNER).map((profile, index) => (
+                <StaffCard
+                  key={profile.id + "designer" + index}
+                  profile={profile}
+                />
               ))
             )}
           </TabPanel>
 
           <TabPanel>
-            {staff.MENTOR.length === 0 ? (
+            {filterByName(staff.MENTOR).length === 0 ? (
               <Text>No mentors found</Text>
             ) : (
-              staff.MENTOR.map((profile) => (
-                <StaffCard key={profile.id + "mentor"} profile={profile} />
+              filterByName(staff.MENTOR).map((profile, index) => (
+                <StaffCard
+                  key={profile.id + "mentor" + index}
+                  profile={profile}
+                />
               ))
             )}
           </TabPanel>
 
           <TabPanel>
-            {staff.QA.length === 0 ? (
+            {filterByName(staff.QA).length === 0 ? (
               <Text>No QA found</Text>
             ) : (
-              staff.QA.map((profile) => (
-                <StaffCard key={profile.id + "qa"} profile={profile} />
+              filterByName(staff.QA).map((profile, index) => (
+                <StaffCard key={profile.id + "qa" + index} profile={profile} />
               ))
             )}
           </TabPanel>
 
           <TabPanel>
-            {staff.SOME.length === 0 ? (
+            {filterByName(staff.SOME).length === 0 ? (
               <Text>No some found</Text>
             ) : (
-              staff.SOME.map((profile) => (
+              filterByName(staff.SOME).map((profile) => (
                 <StaffCard key={profile.id + "some"} profile={profile} />
               ))
             )}
