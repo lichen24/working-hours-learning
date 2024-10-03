@@ -6,9 +6,11 @@ import {
   TabPanels,
   Tabs,
   Text,
+  useTabsContext,
 } from "@chakra-ui/react"
 import { Staff, StaffProfile } from "../../../types/staff"
 import { StaffCard } from "./staff-card"
+import { useState } from "react"
 
 interface Props {
   staff: Staff
@@ -22,17 +24,42 @@ export const StaffContainer = ({ staff, nameSearchValue }: Props) => {
 
   const filterByName = (profiles: StaffProfile[]) => {
     return profiles.filter((profiles) =>
-      `${profiles.lastName} ${profiles.firstName} `
+      `${profiles.lastName} ${profiles.firstName}`
         .toLowerCase()
         .includes(nameSearchValue.toLowerCase())
     )
   }
+  const [activeTabIndex, setActiveTabIndex] = useState(0)
 
   return (
     <Flex border={"1px"} borderColor={"#CCCCCC"} boxShadow={"sm"}>
-      <Tabs w={"100%"}>
+      <Tabs w={"100%"} onChange={(index) => setActiveTabIndex(index)}>
         <TabList lineHeight={"40px"}>
-          <Tab>The FIRMA Teachers</Tab>
+          <Tab>
+            The FIRMA Teachers{" "}
+            {nameSearchValue === "" ? (
+              <Flex></Flex>
+            ) : (
+              <Flex
+                bg={activeTabIndex == 0 ? "firma.main" : ""}
+                borderRadius={"100%"}
+                borderColor={"black"}
+                borderWidth={activeTabIndex == 0 ? "0px" : "1px"}
+                textColor={"black"}
+                textIndent={"5px"}
+                textAlign={"center"}
+                fontSize={"12"}
+                align={"center"}
+                mt={"3px"}
+                ml={"5px"}
+                pl={"1px"}
+                w={"20px"}
+                h={"20px"}
+              >
+                {filterByName(staff.TEACHER).length}
+              </Flex>
+            )}
+          </Tab>
           <Tab>Project Managers</Tab>
           <Tab>Developers</Tab>
           <Tab>Designers</Tab>
