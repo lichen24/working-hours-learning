@@ -2,10 +2,10 @@ import { Request, Response } from "express"
 import { StatusCodes } from "http-status-codes"
 import { RequestError } from "../../utils/errors"
 import { JWT_EXPIRES_IN_MS } from "../../utils/jwt"
+import { courseService } from "../course/course.service"
 import userService from "../users/user.service"
 import { userUtils } from "../users/user.utils"
 import { authService } from "./auth.service"
-import { courseService } from "../course/course.service"
 
 const loginRoute = async (req: Request, res: Response) => {
   if (!req.body.email || !req.body.password) {

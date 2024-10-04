@@ -23,6 +23,22 @@ const createNotification = async (req: Request, res: Response) => {
   res.sendStatus(StatusCodes.CREATED)
 }
 
+// Function to update all notifications of user
+const updateAllNotifications = async (req: Request, res: Response) => {
+  await notificationService.updateAllNotifications({ userId: req.user!.userId })
+  res.sendStatus(StatusCodes.OK)
+}
+
+// Function to update a notification by its ID
+const updateNotification = async (req: Request, res: Response) => {
+  const { notificationId } = req.params as z.infer<
+    typeof notificationValidator.getNotificationValidator
+  >["params"]
+  const userId = req.user!.userId
+  await notificationService.updateNotification({ id: notificationId, userId })
+  res.sendStatus(StatusCodes.OK)
+}
+
 // Function to delete a notification by its ID
 const deleteNotification = async (req: Request, res: Response) => {
   const { notificationId } = req.params as z.infer<
@@ -35,5 +51,7 @@ const deleteNotification = async (req: Request, res: Response) => {
 export const notificationController = {
   getNotificationForUser,
   createNotification,
+  updateNotification,
+  updateAllNotifications,
   deleteNotification,
 }
