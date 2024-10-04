@@ -59,172 +59,20 @@ export const StaffContainer = ({ staff, nameSearchValue }: Props) => {
         <TabList lineHeight={"40px"}>
           <Tab>
             The FIRMA Teachers{" "}
-            {nameSearchValue === "" ? (
-              <Flex></Flex>
-            ) : (
-              <Flex
-                bg={activeTabIndex == 0 ? "firma.main" : ""}
-                borderRadius={"100%"}
-                borderColor={"black"}
-                borderWidth={activeTabIndex == 0 ? "0px" : "1px"}
-                textColor={activeTabIndex == 0 ? "white" : "black"}
-                display={"flex"}
-                justifyContent={"center"}
-                fontSize={"12"}
-                align={"center"}
-                mt={"3px"}
-                ml={"5px"}
-                w={"20px"}
-                h={"20px"}
-              >
-                {filterByName(staff.TEACHER).length}
-              </Flex>
-            )}
+            {renderCountBadge(0, filterByName(staff.TEACHER))}
           </Tab>
           <Tab>
-            Project Managers{" "}
-            {nameSearchValue === "" ? (
-              <Flex></Flex>
-            ) : (
-              <Flex
-                bg={activeTabIndex == 1 ? "firma.main" : ""}
-                borderRadius={"100%"}
-                borderColor={"black"}
-                borderWidth={activeTabIndex == 1 ? "0px" : "1px"}
-                textColor={activeTabIndex == 1 ? "white" : "black"}
-                display={"flex"}
-                justifyContent={"center"}
-                fontSize={"12"}
-                align={"center"}
-                mt={"3px"}
-                ml={"5px"}
-                w={"20px"}
-                h={"20px"}
-              >
-                {filterByName(staff.PM).length}
-              </Flex>
-            )}
+            Project Managers {renderCountBadge(1, filterByName(staff.PM))}
           </Tab>
           <Tab>
-            Developers{" "}
-            {nameSearchValue === "" ? (
-              <Flex></Flex>
-            ) : (
-              <Flex
-                bg={activeTabIndex == 2 ? "firma.main" : ""}
-                borderRadius={"100%"}
-                borderColor={"black"}
-                borderWidth={activeTabIndex == 2 ? "0px" : "1px"}
-                textColor={activeTabIndex == 2 ? "white" : "black"}
-                display={"flex"}
-                justifyContent={"center"}
-                fontSize={"12"}
-                align={"center"}
-                mt={"3px"}
-                ml={"5px"}
-                w={"20px"}
-                h={"20px"}
-              >
-                {filterByName(staff.DEVELOPER).length}
-              </Flex>
-            )}
+            Developers {renderCountBadge(2, filterByName(staff.DEVELOPER))}
           </Tab>
           <Tab>
-            Designers{" "}
-            {nameSearchValue === "" ? (
-              <Flex></Flex>
-            ) : (
-              <Flex
-                bg={activeTabIndex == 3 ? "firma.main" : ""}
-                borderRadius={"100%"}
-                borderColor={"black"}
-                borderWidth={activeTabIndex == 3 ? "0px" : "1px"}
-                textColor={activeTabIndex == 3 ? "white" : "black"}
-                display={"flex"}
-                justifyContent={"center"}
-                fontSize={"12"}
-                align={"center"}
-                mt={"3px"}
-                ml={"5px"}
-                w={"20px"}
-                h={"20px"}
-              >
-                {filterByName(staff.DESIGNER).length}
-              </Flex>
-            )}
+            Designers {renderCountBadge(3, filterByName(staff.DESIGNER))}
           </Tab>
-          <Tab>
-            Mentors{" "}
-            {nameSearchValue === "" ? (
-              <Flex></Flex>
-            ) : (
-              <Flex
-                bg={activeTabIndex == 4 ? "firma.main" : ""}
-                borderRadius={"100%"}
-                borderColor={"black"}
-                borderWidth={activeTabIndex == 4 ? "0px" : "1px"}
-                textColor={activeTabIndex == 4 ? "white" : "black"}
-                display={"flex"}
-                justifyContent={"center"}
-                fontSize={"12"}
-                align={"center"}
-                mt={"3px"}
-                ml={"5px"}
-                w={"20px"}
-                h={"20px"}
-              >
-                {filterByName(staff.MENTOR).length}
-              </Flex>
-            )}
-          </Tab>
-          <Tab>
-            QA{" "}
-            {nameSearchValue === "" ? (
-              <Flex></Flex>
-            ) : (
-              <Flex
-                bg={activeTabIndex == 5 ? "firma.main" : ""}
-                borderRadius={"100%"}
-                borderColor={"black"}
-                borderWidth={activeTabIndex == 5 ? "0px" : "1px"}
-                textColor={activeTabIndex == 5 ? "white" : "black"}
-                display={"flex"}
-                justifyContent={"center"}
-                fontSize={"12"}
-                align={"center"}
-                mt={"3px"}
-                ml={"5px"}
-                w={"20px"}
-                h={"20px"}
-              >
-                {filterByName(staff.QA).length}
-              </Flex>
-            )}
-          </Tab>
-          <Tab>
-            Some{" "}
-            {nameSearchValue === "" ? (
-              <Flex></Flex>
-            ) : (
-              <Flex
-                bg={activeTabIndex == 6 ? "firma.main" : ""}
-                borderRadius={"100%"}
-                borderColor={"black"}
-                borderWidth={activeTabIndex == 6 ? "0px" : "1px"}
-                textColor={activeTabIndex == 6 ? "white" : "black"}
-                display={"flex"}
-                justifyContent={"center"}
-                fontSize={"12"}
-                align={"center"}
-                mt={"3px"}
-                ml={"5px"}
-                w={"20px"}
-                h={"20px"}
-              >
-                {filterByName(staff.SOME).length}
-              </Flex>
-            )}
-          </Tab>
+          <Tab>Mentors {renderCountBadge(4, filterByName(staff.MENTOR))}</Tab>
+          <Tab>QA {renderCountBadge(5, filterByName(staff.QA))}</Tab>
+          <Tab>Some {renderCountBadge(6, filterByName(staff.SOME))}</Tab>
         </TabList>
 
         <TabPanels>
