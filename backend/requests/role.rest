@@ -1,0 +1,27 @@
+##Get all roles
+GET http://localhost:3001/api/v1/role
+
+### Get role by Id
+GET http://localhost:3001/api/v1/role/backend
+
+### Create new role
+POST http://localhost:3001/api/v1/role/
+Content-Type: application/json
+
+{
+    "name": "asds",
+    "type": "PM"
+}
+
+### Update a role
+PUT http://localhost:3001/api/v1/role/2f772e5f-29aa-443b-a579-8231aea9f4e1
+Content-Type: application/json
+
+{
+    "name" : "New role",
+    "type" : "DEVELOPER"
+}
+
+### Delete role
+DELETE http://localhost:3001/api/v1/role/7b9cd158-661a-4097-b48f-d25f934fed71
+

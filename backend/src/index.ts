@@ -16,6 +16,7 @@ import { playbookRouter } from "./modules/playbook/playbook.routes"
 import { projectRouter } from "./modules/project/project.routes"
 import { projectWeekRouter } from "./modules/projectWeek/projectWeek.routes"
 import { projectWorkRouter } from "./modules/projectWork/projectWork.routes"
+import { roleRouter } from "./modules/role/role.routes"
 import { selfAssessmentRouter } from "./modules/selfAssessment/selfAssessment.routes"
 import { skillRouter } from "./modules/skill/skill.routes"
 import { studyTrackRouter } from "./modules/studyTrack/studyTrack.routes"
@@ -52,6 +53,7 @@ apiRouter.use("/competence-tracks", competenceTrackRouter)
 apiRouter.use("/events", eventRouter)
 apiRouter.use("/notifications", notificationRouter)
 apiRouter.use("/personnel", personnelRouter)
+apiRouter.use("/role", roleRouter)
 
 apiRouter.use("/varausapp", varausAppRouter)
 
