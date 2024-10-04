@@ -29,6 +29,29 @@ export const StaffContainer = ({ staff, nameSearchValue }: Props) => {
     )
   }
   const [activeTabIndex, setActiveTabIndex] = useState(0)
+  const renderCountBadge = (index: number, filteredList: StaffProfile[]) => {
+    return nameSearchValue === "" ? (
+      <Flex></Flex>
+    ) : (
+      <Flex
+        bg={activeTabIndex == index ? "firma.main" : ""}
+        borderRadius={"100%"}
+        borderColor={"black"}
+        borderWidth={activeTabIndex == index ? "0px" : "1px"}
+        textColor={activeTabIndex == index ? "white" : "black"}
+        display={"flex"}
+        justifyContent={"center"}
+        fontSize={"12"}
+        align={"center"}
+        mt={"3px"}
+        ml={"5px"}
+        w={"20px"}
+        h={"20px"}
+      >
+        {filteredList.length}
+      </Flex>
+    )
+  }
 
   return (
     <Flex border={"1px"} borderColor={"#CCCCCC"} boxShadow={"sm"}>
