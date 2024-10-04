@@ -21,6 +21,21 @@ notificationRouter.post(
   notificationController.createNotification
 )
 
+// Update all notifications
+notificationRouter.put(
+  "/",
+  authMiddleware.verifyOrThrow,
+  notificationController.updateAllNotifications
+)
+
+// Update a notification
+notificationRouter.put(
+  "/:notificationId",
+  authMiddleware.verifyOrThrow,
+  validator(notificationValidator.getNotificationValidator),
+  notificationController.updateNotification
+)
+
 // Delete a notification
 notificationRouter.delete(
   "/:notificationId",
