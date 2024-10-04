@@ -1,0 +1,65 @@
+import { Prisma } from "@prisma/client"
+import { StatusCodes } from "http-status-codes"
+import { client } from "../../db/prisma"
+import { RequestError } from "../../utils/errors"
+
+//Function to get all roles
+const getAllRoles = async () => {
+  const roles = await client.role.findMany()
+  if (!roles.length) {
+    throw new RequestError(StatusCodes.NOT_FOUND, " No roles found!")
+  }
+  return roles
+}
+
+// Function to get roles by ID
+const getRoleById = async (unique: Prisma.RoleWhereUniqueInput) => {
+  const getRole = await client.role.findUnique({ where: unique })
+  if (!getRole) {
+    throw new RequestError(StatusCodes.NOT_FOUND, " No role found!")
+  }
+  return getRole
+}
+
+//Create a role
+const createRole = async (input: Prisma.RoleCreateInput) => {
+  const existingRole = await client.role.findMany({
+    where: { name: input.name },
+  })
+  if (existingRole.length > 0) {
+    throw new RequestError(StatusCodes.CONFLICT, " Role already exists!")
+  }
+  await client.role.create({ data: input })
+}
+
+// Function to update role
+const updateRole = async (
+  unique: Prisma.RoleWhereUniqueInput,
+  input: Prisma.RoleUpdateInput
+) => {
+  const existingRole = await client.role.findUnique({ where: unique })
+  if (!existingRole) {
+    throw new RequestError(StatusCodes.NOT_FOUND, " No role found!")
+  }
+  await client.role.update({
+    where: unique,
+    data: input,
+  })
+}
+
+//Function to delete role
+const deleteRole = async (unique: Prisma.RoleWhereUniqueInput) => {
+  const role = await client.role.findUnique({ where: unique })
+  if (!role) {
+    throw new RequestError(StatusCodes.NOT_FOUND, "No role found!")
+  }
+  await client.role.delete({ where: unique })
+}
+
+export const roleService = {
+  getAllRoles,
+  getRoleById,
+  createRole,
+  updateRole,
+  deleteRole,
+}
