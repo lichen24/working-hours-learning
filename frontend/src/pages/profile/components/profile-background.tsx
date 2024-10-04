@@ -6,13 +6,14 @@ interface Props {
   profile: Profile
 }
 
+// Profile background picture, profile picture, name and available switch
 export const ProfileBackground = ({ profile }: Props) => {
   const name = `${profile.firstName} ${profile.lastName}`
 
   return (
-    <Flex position={"relative"}>
-      <Flex h={"150px"}>
-        <Image src={defaultProfileBg} alt={name} w={"100%"} />
+    <Flex direction={"column"} position={"relative"}>
+      <Flex h={"200px"}>
+        <Image src={defaultProfileBg} alt={name} />
 
         {/* Change profile background - for later versions */}
         {/* <IconButton
@@ -29,11 +30,11 @@ export const ProfileBackground = ({ profile }: Props) => {
       <Flex
         w={{ sm: "100%", md: "85%" }}
         align={"center"}
-        position={"absolute"}
-        top={"50%"}
-        left={"10%"}
+        pos={"absolute"}
+        left={"5%"}
+        top={"62%"}
       >
-        <Flex flexShrink={0} position={"relative"}>
+        <Flex flexShrink={0}>
           <Image
             src={profile.profileImage}
             bg={"white"}
