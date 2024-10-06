@@ -1,18 +1,6 @@
-import { EmailIcon } from "@chakra-ui/icons"
-import {
-  Box,
-  Text,
-  Flex,
-  Image,
-  Input,
-  Icon,
-  InputGroup,
-  InputLeftElement,
-  Heading,
-  Button,
-  Link,
-} from "@chakra-ui/react"
-// import forgotPasswordHero from "../../assets/forgot-password-hero.png"
+import { Box, Text, Flex, Image, Heading, Button, Link } from "@chakra-ui/react"
+import forgotPasswordHero from "../../assets/forgot-pass-hero.png"
+import { EmailInputField } from "./login/components/Email-input"
 
 export const ForgotPassword = () => {
   return (
@@ -25,8 +13,8 @@ export const ForgotPassword = () => {
           backgroundColor="grey"
         >
           <Image
-            //  src={forgotPasswordHero}
-            //  alt="Forgot password hero image"
+            src={forgotPasswordHero}
+            alt="Forgot password hero image"
             objectFit="cover"
             height="full"
           />
@@ -40,8 +28,6 @@ export const ForgotPassword = () => {
           border="#E9ECEF solid 1px"
           p="12"
           color="firma.shade"
-          lineHeight="24px"
-          objectFit="cover"
         >
           <Heading color="black">Welcome Back!</Heading>
           <Text mt="2">Enter your details to login succesfully</Text>
@@ -56,30 +42,10 @@ export const ForgotPassword = () => {
             </Text>
           </Text>
 
-          <InputGroup mt="2">
-            <InputLeftElement
-              pointerEvents="none"
-              color="gray.400"
-              height="100%"
-              display="flex"
-              justifyContent="center"
-              alignItems="center"
-              ml="2"
-            >
-              <Icon as={EmailIcon} />
-            </InputLeftElement>
-            <Input
-              placeholder="Enter yor school e-mail"
-              variant="filled"
-              bg="#F8F9FA"
-              borderRadius={"full"}
-              size="lg"
-              fontSize="16px"
-            />
-          </InputGroup>
+          <EmailInputField />
 
           <Button width="100%" mt="8" p="6">
-            Get Link
+            Get link
           </Button>
 
           <Text mt="4">
