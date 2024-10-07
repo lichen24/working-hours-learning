@@ -1,11 +1,14 @@
 import React from "react"
 import { InputProps } from "@chakra-ui/react"
+
 export interface Field {
   id: string
   label: string
   type: string
   placeholder: string
-  props?: Omit<InputProps, "type" | "placeholder">
+  value?: string
+  onChange?: (e: React.ChangeEvent<HTMLInputElement>) => void
+  props?: Omit<InputProps, "type" | "placeholder" | "value" | "onChange">
 }
 
 export interface LinkProps {

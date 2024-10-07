@@ -30,13 +30,10 @@ export const AuthForm = ({
   additionalLink,
   resetPasswordLink,
 }: AuthFormProps) => {
-  // TODO adjust min-width n min height after debugging
-  // TODO FIX ALT TEXT
-  // TODO double check styling from figma
+  // TODO PG SVG LOGO NEEDS FIXING
+  // TODO add 20x20 logos to email and password forms
   const [bigScreen] = useMediaQuery("(min-width: 1600px)")
-  console.log("Is da screen BIG?", bigScreen)
   const [smallScreen] = useMediaQuery("(max-width: 1600px)")
-  console.log("is da screen small?", smallScreen)
 
   return (
     <Flex w="100%" maxW="1920px" h="940px">
@@ -44,7 +41,10 @@ export const AuthForm = ({
         <Box display={{ base: "none", md: "block" }} w="50%" h="100%">
           <Image
             src={loginscreen}
-            alt="keksi joku hyvä alt teksti tähän."
+            alt="A person with their face obscured is sitting in front of a laptop with lines of code on the screen,
+            indicating they are programming. The environment suggests a modern 
+           office setting with reflections of code on the glass surface behind them. There is also a disposable coffee cup on the table,
+            adding to the work environment ambiance."
             w="100%"
             h="100%"
             objectFit="cover"
@@ -68,7 +68,7 @@ export const AuthForm = ({
           borderRadius="md"
           p={8}
         >
-          <VStack w="440px" spacing={6} align="stretch">
+          <VStack w="440px" spacing={4} align="stretch">
             <Heading alignSelf="center" color="#2B2E48">
               {title}
             </Heading>
@@ -93,14 +93,18 @@ export const AuthForm = ({
                     type={field.type}
                     placeholder={field.placeholder}
                     borderRadius="full"
+                    fontSize="16px"
+                    fontWeight="500"
                     backgroundColor="#E9ECEF"
+                    value={field.value}
+                    onChange={field.onChange}
                     {...field.props}
                   />
                   {field.id === "password" && resetPasswordLink && (
                     <HStack justify="flex-end" mt={1}>
                       <Link
-                        fontSize="sm"
-                        fontWeight="bold"
+                        fontSize="16px"
+                        fontWeight="600"
                         color="#6473FF"
                         href={resetPasswordLink.href}
                       >

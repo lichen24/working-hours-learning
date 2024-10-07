@@ -2,16 +2,42 @@ import { useRouter } from "@tanstack/react-router"
 import { useAuth } from "../../hooks/use-auth"
 import { AuthForm } from "./components/authTemplate"
 import { AuthFormProps } from "../../types/authForm"
-import { Flex, Button } from "@chakra-ui/react"
+import { Flex, Button, useToast } from "@chakra-ui/react"
+import { useState } from "react"
 
 export const Login = () => {
   const { signIn } = useAuth()
+  const toast = useToast()
   const router = useRouter()
-  // TODO LOGIC
+  const [email, setEmail] = useState("")
+  const [password, setPassword] = useState("")
 
-  const handleSubmit: AuthFormProps["onSubmit"] = (e) => {
+  const handleSubmit: AuthFormProps["onSubmit"] = async (e) => {
     e.preventDefault()
-    console.log("login submit")
+    try {
+      const success = await signIn(email, password)
+      if (success) {
+        console.log("SUCCESSS YASSSSS")
+        await router.invalidate()
+      } else {
+        toast({
+          title: "Login failed",
+          description: "Please double check your credentials and try again.",
+          status: "error",
+          duration: 9000,
+          isClosable: true,
+        })
+      }
+    } catch (error) {
+      console.error("Login failed:", error)
+      toast({
+        title: "Unexpected error",
+        description: "Something went wrong, please try again later.",
+        status: "error",
+        duration: 9000,
+        isClosable: true,
+      })
+    }
   }
 
   const authFormProps = {
@@ -23,12 +49,18 @@ export const Login = () => {
         label: "E-mail",
         type: "email",
         placeholder: "Enter your school e-mail",
+        value: email,
+        onChange: (e: React.ChangeEvent<HTMLInputElement>) =>
+          setEmail(e.target.value),
       },
       {
         id: "password",
         label: "Password",
         type: "password",
         placeholder: "Enter your password",
+        value: password,
+        onChange: (e: React.ChangeEvent<HTMLInputElement>) =>
+          setPassword(e.target.value),
       },
     ],
     submitButtonText: "Login",
@@ -43,7 +75,7 @@ export const Login = () => {
   return (
     <>
       <AuthForm {...authFormProps} />
-      <Flex w={"full"} h={"100vh"} justifyContent={"center"} align={"center"}>
+      <Flex w={"full"} justifyContent={"center"} align={"center"}>
         <Button
           onClick={async () => {
             await signIn("some@edu.turkuamk.fi", "password")
