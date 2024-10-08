@@ -1,25 +1,12 @@
-import { Box, Text, Flex, Image, Heading, Button, Link } from "@chakra-ui/react"
-import forgotPasswordHero from "../../assets/forgot-pass-hero.png"
-import { EmailInputField } from "./login/components/Email-input"
+import { Box, Text, Flex, Heading, Button, Link } from "@chakra-ui/react"
+import { EmailInputField } from "./login/components/email-input"
+import { ForgotPassHeroImg } from "./login/components/forgot-pass-heroimg"
 
 export const ForgotPassword = () => {
   return (
     <Box bg="white">
       <Flex justifyContent={"space-between"} height="100vh">
-        <Box
-          justifyContent={"flex-start"}
-          width="50vw"
-          overflow="hidden"
-          backgroundColor="grey"
-        >
-          <Image
-            src={forgotPasswordHero}
-            alt="Forgot password hero image"
-            objectFit="cover"
-            height="full"
-          />
-        </Box>
-
+        <ForgotPassHeroImg />
         <Box
           justifyContent={"flex-end"}
           alignContent="center"
