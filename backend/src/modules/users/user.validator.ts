@@ -2,7 +2,13 @@ import { z } from "zod"
 
 const firstName = z.string().min(1).max(50)
 const lastName = z.string().min(1).max(50)
-const email = z.string().email()
+const email = z
+  .string()
+  .email()
+  .refine(
+    (email) =>
+      email.endsWith("@edu.turkuamk.fi") || email.endsWith("@turkuamk.fi")
+  )
 const enrollmentYearValidator = z
   .number()
   // for e.g year must be 2023 - 8 so 2015
