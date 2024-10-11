@@ -1,6 +1,6 @@
 model OpenPositionsOnProject {
     id    String @id @default(uuid())
-    count Int    @db.TinyInt
+    count Int    @db.SmallInt
 
     projectId String
     roleId    String
@@ -22,7 +22,7 @@ enum ApplicationStatus {
 
 model ApplicationsOnProject {
     id       String            @id @default(uuid())
-    priority Int               @db.TinyInt
+    priority Int               @db.SmallInt
     body     String
     status   ApplicationStatus @default(OPEN)
 

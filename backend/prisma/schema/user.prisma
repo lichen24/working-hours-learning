@@ -1,62 +1,82 @@
 model User {
     // Basic info
-    id                      String           @id @default(uuid())
-    firstName               String
-    lastName                String
-    email                   String           @unique @db.VarChar(50)
-    password                String
+    id        String @id @default(uuid())
+    firstName String
+    lastName  String
+    email     String @unique @db.VarChar(50)
+    password  String
 
     // Email confirmation
-    isEmailConfirmed        Boolean          @default(false)
-    emailConfirmationToken  String?
+    isEmailConfirmed       Boolean @default(false)
+    emailConfirmationToken String?
 
     // Socials
-    discordUsername         String?
-    linkedInLink            String?
+    discordUsername String?
+    linkedInLink    String?
 
     // Misc
-    bio                     String?          @db.VarChar(500)
-    isAvailable             Boolean          @default(false)
-    privilege               Privilege        @default(STUDENT)
+    bio         String?   @db.VarChar(500)
+    isAvailable Boolean   @default(false)
+    privilege   Privilege @default(STUDENT)
 
-    updatedAt               DateTime         @updatedAt
-    lastLogin               DateTime         @default(now())
+    updatedAt DateTime @updatedAt
+    lastLogin DateTime @default(now())
 
     // Student profile
-    studentProfile          StudentProfile?  @relation()
+    studentProfile StudentProfile? @relation()
 
     // Relations
-    skills                  SkillsOnUser[]
-    roles                   RolesOnUser[]
-    positions               ProjectMemberPosition[]
-    applications            ApplicationsOnProject[]
-    coursesOnStudent        CoursesOnStudent[]
-    assessor                PeerAssessment[]   @relation("assessor")
-    assessed                PeerAssessment[]   @relation("assessed")
-    selfAssessments         SelfAssessment[]
-    projectWeeks            ProjectWeek[]
-    playBookEntrys          PlayBookEntry[]
-    booking                 Booking[]
-    notification            Notification[]
-    management              ManagementOnUser[]
+    skills                SkillsOnUser[]
+    roles                 RolesOnUser[]
+    positions             ProjectMemberPosition[]
+    applications          ApplicationsOnProject[]
+    coursesOnStudent      CoursesOnStudent[]
+    assessor              PeerAssessment[]        @relation("assessor")
+    assessed              PeerAssessment[]        @relation("assessed")
+    selfAssessments       SelfAssessment[]
+    projectWeeks          ProjectWeek[]
+    playBookEntrys        PlayBookEntry[]
+    booking               Booking[]
+    notification          Notification[]
+    management            ManagementOnUser[]
+    usersOnNDAProject     UsersOnNDAProject[]
+    userConfirmationToken UserConfirmationToken[]
+
+    userSettings UserSettings?
 
     @@map("users")
 }
 
+model UserConfirmationToken {
+    token String                    @id
+    type  UserConfirmationTokenType
+
+    userId String
+    user   User   @relation(fields: [userId], references: [id])
+
+    createdAt DateTime @default(now())
+    expiredAt DateTime
+
+    @@map("user_confirmation_tokens")
+}
+
+enum UserConfirmationTokenType {
+    FORGOT_PASSWORD
+    EMAIL_CONFIRMATION
+}
+
 model StudentProfile {
-    id                      String              @id @default(uuid())
-    user                    User                @relation(fields: [id], references: [id])
+    id   String @id @default(uuid())
+    user User   @relation(fields: [id], references: [id])
 
-    hasGraduated            Boolean             @default(false)
-    enrollmentYear          Int                 @db.Year
+    hasGraduated   Boolean @default(false)
+    enrollmentYear Int
 
-    studyTrackId            String?
-    studyTrack              StudyTrack?         @relation(fields: [studyTrackId], references: [id])
+    studyTrackId String?
+    studyTrack   StudyTrack? @relation(fields: [studyTrackId], references: [id])
 
-    competenceTrack         CompetenceTrack?    @relation(fields: [competenceTrackId], references: [id])
-    competenceTrackId       String?
-
-    shortTrackName          String?
+    competenceTrack   CompetenceTrack? @relation(fields: [competenceTrackId], references: [id])
+    competenceTrackId String?
 
     @@map("student_profiles")
 }

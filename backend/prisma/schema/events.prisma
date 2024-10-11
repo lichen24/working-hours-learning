@@ -3,9 +3,11 @@ model Event {
 
     title       String
     description String
-    type        EventType
 
-    location  String
+    eventType   EventType @relation(fields: [eventTypeId], references: [id])
+    eventTypeId String
+
+    location  String?
     startDate DateTime
     endDate   DateTime?
 
@@ -15,9 +17,15 @@ model Event {
     @@map("events")
 }
 
-enum EventType {
-    BREAD_AND_GAMES
-    TECH_CLUB
-    GUEST_LECTURE
-    WORKSHOP
+model EventType {
+    id String @id @default(uuid())
+
+    name  String
+
+    // NOTE: Not being used currenltly, so use a temp image for events
+    image String?
+
+    events Event[]
+
+    @@map("event_types")
 }

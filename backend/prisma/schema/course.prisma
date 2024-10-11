@@ -1,10 +1,12 @@
 model Course {
-    id               String             @id @default(uuid())
-    name             String             @unique
-    isActive         Boolean
-    isInternship     Boolean
-    priorityIndex    Int                @unique @default(autoincrement())
-    requiredHours    Int
+    id   String @id @default(uuid())
+    name String @unique
+
+    isActive      Boolean
+    isInternship  Boolean
+    priorityIndex Int     @unique @default(autoincrement())
+    requiredHours Int
+
     coursesOnStudent CoursesOnStudent[]
     peerAssessments  PeerAssessment[]
     selfAssessments  SelfAssessment[]
@@ -15,8 +17,9 @@ model Course {
 }
 
 model CoursesOnStudent {
-    courseId  String
-    course    Course @relation(fields: [courseId], references: [id])
+    courseId String
+    course   Course @relation(fields: [courseId], references: [id])
+
     studentId String
     student   User   @relation(fields: [studentId], references: [id])
 

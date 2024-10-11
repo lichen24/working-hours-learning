@@ -20,6 +20,7 @@ model Project {
     selfAssessments        SelfAssessment[]
     projectWorks           ProjectWork[]
     projectWeeks           ProjectWeek[]
+    UsersOnNDAProject      UsersOnNDAProject[]
 
     @@map("projects")
 }
@@ -76,4 +77,15 @@ model RolesOnProjectMembers {
 
     @@id([projectMemberId, roleId])
     @@map("projectMember_roles")
+}
+
+model UsersOnNDAProject {
+    userId    String
+    user      User    @relation(fields: [userId], references: [id])
+    
+    projectId String
+    project   Project @relation(fields: [projectId], references: [id])
+
+    @@id([userId, projectId])
+    @@map("users_on_nda_projects")
 }

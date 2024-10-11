@@ -1,51 +1,36 @@
 model PeerAssessment {
-    id               String  @id @default(uuid())
-    assessor         User    @relation(name: "assessor", fields: [assessorId], references: [id])
-    assessorId       String
-    assessed         User    @relation(name: "assessed", fields: [assessedId], references: [id])
-    assessedId       String
-    course           Course  @relation(fields: [courseId], references: [id])
-    courseId         String
-    project          Project @relation(fields: [projectId], references: [id])
-    projectId        String
-    activeGrade      Int
-    attendanceGrade  Int
-    performanceGrade Int
-    technicalGrade   Int
-    softSkillsGrade  Int
-    describeGrade    Int
-    positiveText     String
-    negativeText     String
-    workAgainGrade   Int
-    freeWord         String?
+    id         String  @id @default(uuid())
+    
+    assessor   User    @relation(name: "assessor", fields: [assessorId], references: [id])
+    assessorId String
+
+    assessed   User    @relation(name: "assessed", fields: [assessedId], references: [id])
+    assessedId String
+
+    course     Course  @relation(fields: [courseId], references: [id])
+    courseId   String
+
+    project    Project @relation(fields: [projectId], references: [id])
+    projectId  String
+
+    assesmentData Json
 
     @@map("peer_assessments")
 }
 
 model SelfAssessment {
-    id                 String  @id @default(uuid())
-    student            User    @relation(fields: [userId], references: [id])
-    userId             String
-    course             Course  @relation(fields: [courseId], references: [id])
-    courseId           String
-    project            Project @relation(fields: [projectId], references: [id])
-    projectId          String
-    aboutText          String
-    mainTaskText       String
-    outcomeText        String
-    goalsText          String
-    goalOneGrade       Int
-    elaborateOneText   String
-    goalTwoGrade       Int
-    elaborateTwoText   String
-    goalThreeGrade     Int
-    elaborateThreeText String
-    activityGrade      Int
-    timeGrade          Int
-    presenceGrade      Int
-    overallGrade       Int
-    overallText        String
-    freeWord           String?
+    id        String  @id @default(uuid())
+
+    student   User    @relation(fields: [userId], references: [id])
+    userId    String
+
+    course    Course  @relation(fields: [courseId], references: [id])
+    courseId  String
+
+    project   Project @relation(fields: [projectId], references: [id])
+    projectId String
+
+    assesmentData Json
 
     @@map("self_assessments")
 }
