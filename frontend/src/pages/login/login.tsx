@@ -1,9 +1,32 @@
 import { useRouter } from "@tanstack/react-router"
 import { useAuth } from "../../hooks/use-auth"
-import { AuthForm } from "./components/authTemplate"
-import { AuthFormProps } from "../../types/authForm"
-import { Flex, Button, useToast } from "@chakra-ui/react"
 import { useState } from "react"
+import loginscreen from "../../assets/loginscreen.png"
+import { LoginHeader } from "./components/loginHeader"
+import PGlogo from "../../assets/project-gate-full-logo.svg"
+import lock from "../../assets/lock.png"
+import sms from "../../assets/sms.png"
+import {
+  HStack,
+  Button,
+  Box,
+  Flex,
+  Center,
+  Image,
+  Text,
+  Tabs,
+  TabList,
+  Tab,
+  FormControl,
+  FormLabel,
+  Input,
+  VStack,
+  Link,
+  useMediaQuery,
+  useToast,
+  InputGroup,
+  InputLeftElement,
+} from "@chakra-ui/react"
 
 export const Login = () => {
   const { signIn } = useAuth()
@@ -11,78 +34,187 @@ export const Login = () => {
   const router = useRouter()
   const [email, setEmail] = useState("")
   const [password, setPassword] = useState("")
+  const [bigScreen] = useMediaQuery("(min-width: 1600px)")
+  const [smallScreen] = useMediaQuery("(max-width: 1600px)")
 
-  const handleSubmit: AuthFormProps["onSubmit"] = async (e) => {
-    e.preventDefault()
-    try {
-      const success = await signIn(email, password)
-      if (success) {
-        await router.invalidate()
-      } else {
-        toast({
-          title: "Login failed",
-          description: "Please double check your credentials and try again.",
-          status: "error",
-          duration: 9000,
-          isClosable: true,
-        })
-      }
-    } catch (error) {
-      toast({
-        title: "Unexpected error",
-        description: "Something went wrong, please try again later.",
-        status: "error",
-        duration: 9000,
-        isClosable: true,
-      })
-    }
-  }
-
-  const authFormProps = {
-    title: "Welcome Back!",
-    subtitle: "Enter your details to login successfully",
-    fields: [
-      {
-        id: "email",
-        label: "E-mail",
-        type: "email",
-        placeholder: "Enter your school e-mail",
-        value: email,
-        onChange: (e: React.ChangeEvent<HTMLInputElement>) =>
-          setEmail(e.target.value),
-      },
-      {
-        id: "password",
-        label: "Password",
-        type: "password",
-        placeholder: "Enter your password",
-        value: password,
-        onChange: (e: React.ChangeEvent<HTMLInputElement>) =>
-          setPassword(e.target.value),
-      },
-    ],
-    submitButtonText: "Login",
-    onSubmit: handleSubmit,
-    resetPasswordLink: { text: "Forgot Password?", href: "#" },
-    additionalLink: {
-      text: "Don't have an account? Register",
-      href: "#",
-    },
-  }
-  //DEBUG BUTTONI =>>
   return (
-    <>
-      <AuthForm {...authFormProps} />
-      <Flex w={"full"} justifyContent={"center"} align={"center"}>
-        <Button
-          onClick={async () => {
-            await signIn("some@edu.turkuamk.fi", "password")
-            await router.invalidate()
-          }}
+    <Flex w="100%" maxW="1920px" h="940px">
+      {bigScreen && (
+        <Box display={{ base: "none", md: "block" }} w="50%" h="100%">
+          <Image
+            src={loginscreen}
+            alt="A person with their face obscured is sitting in front of a laptop with lines of code on the screen,
+            indicating they are programming. The environment suggests a modern 
+            office setting with reflections of code on the glass surface behind them. There is also a disposable coffee cup on the table,
+            adding to the work environment ambiance."
+            w="100%"
+            h="100%"
+            objectFit="cover"
+          />
+        </Box>
+      )}
+      {smallScreen && (
+        <Box position="absolute" top="16px" left="16px">
+          <Image src={PGlogo} alt="Project Gate Logo" w="100%" />
+        </Box>
+      )}
+      <Center w={bigScreen ? "50%" : "100%"} h="100%">
+        <Box
+          w="520px"
+          h="auto"
+          minHeight="643px"
+          position="absolute"
+          top="148px"
+          pt="40px"
+          display="flex"
+          border="1px solid"
+          justifyContent="center"
+          borderColor="#E9ECEF"
         >
-          Login - DEBUG BTN
-        </Button>
-      </Flex>
-    </>
+          <Box
+            w="100%"
+            maxW="440px"
+            h="auto"
+            display="flex"
+            gap="40px"
+            flexDirection="column"
+            alignItems="center"
+          >
+            <LoginHeader />
+            <Tabs isFitted variant="line" minW="440px">
+              <TabList gap="8px">
+                <Tab fontWeight="600" fontSize="16px">
+                  Project Gate 2.0
+                </Tab>
+                <Tab fontWeight="600" fontSize="16px" color="#8385A4">
+                  Varaus App
+                </Tab>
+              </TabList>
+            </Tabs>
+
+            <VStack as="form" align="stretch" w="440px" h="234px">
+              <FormControl id="email">
+                <FormLabel>E-mail</FormLabel>
+                <InputGroup>
+                  <InputLeftElement
+                    pl="24px"
+                    h="56px"
+                    pointerEvents="none"
+                    children={<Image src={sms} alt="SMS icon" />}
+                  />
+                  <Input
+                    color="#8385A4"
+                    pl="48px"
+                    h="56px"
+                    type="email"
+                    placeholder="Enter your school e-mail"
+                    value={email}
+                    onChange={(e) => setEmail(e.target.value)}
+                    borderRadius="150px"
+                    fontSize="16px"
+                    fontWeight="500"
+                    backgroundColor="#E9ECEF"
+                    border="1px solid"
+                    borderColor="#F8F9FA"
+                    gap="12px"
+                    mb="16px"
+                  />
+                </InputGroup>
+              </FormControl>
+              <FormControl id="password">
+                <FormLabel>Password</FormLabel>
+                <InputGroup>
+                  <InputLeftElement
+                    pl="24px"
+                    h="56px"
+                    pointerEvents="none"
+                    children={<Image src={lock} alt="LOCK icon" />}
+                  />
+                  <Input
+                    color="#8385A4"
+                    pl="48px"
+                    h="56px"
+                    type="password"
+                    placeholder="Enter your password"
+                    value={password}
+                    onChange={(e) => setPassword(e.target.value)}
+                    borderRadius="150px"
+                    fontSize="16px"
+                    fontWeight="500"
+                    backgroundColor="#E9ECEF"
+                    border="1px solid"
+                    borderColor="#F8F9FA"
+                    gap="12px"
+                    mb="16px"
+                  />
+                </InputGroup>
+                <HStack justify="flex-end">
+                  <Link
+                    fontSize="16px"
+                    fontWeight="600"
+                    color="#6473FF"
+                    href="#"
+                  >
+                    Forgot Password
+                  </Link>
+                </HStack>
+              </FormControl>
+            </VStack>
+            <VStack>
+              <Button
+                w="440px"
+                fontSize="16px"
+                fontWeight="600"
+                h="56px"
+                borderRadius="110px"
+                type="button"
+                bg="#6473FF"
+                color="#E9ECEF"
+                onClick={async () => {
+                  try {
+                    const success = await signIn(email, password)
+                    if (success) {
+                      await router.invalidate()
+                    } else {
+                      toast({
+                        title: "Login failed",
+                        description:
+                          "Please double check your credentials and try again.",
+                        status: "error",
+                        duration: 9000,
+                        isClosable: true,
+                      })
+                    }
+                  } catch (error) {
+                    toast({
+                      title: "Unexpected error",
+                      description:
+                        "Something went wrong, please try again later.",
+                      status: "error",
+                      duration: 9000,
+                      isClosable: true,
+                    })
+                  }
+                }}
+              >
+                Login
+              </Button>
+              <Text
+                textAlign="center"
+                color="#8385A4"
+                fontWeight="500"
+                fontSize="16px"
+                mt="16px"
+              >
+                Don't have an account?{" "}
+                <Link fontWeight="500" color="#6473FF" href="#">
+                  Register
+                </Link>
+              </Text>
+            </VStack>
+          </Box>
+        </Box>
+      </Center>
+    </Flex>
   )
 }
