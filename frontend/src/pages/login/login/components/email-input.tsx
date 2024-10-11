@@ -16,7 +16,7 @@ export const EmailInputField = () => {
         <Icon as={EmailIcon} />
       </InputLeftElement>
       <Input
-        placeholder="Enter yor school e-mail"
+        placeholder="Enter your school e-mail"
         type="email"
         variant="filled"
         bg="#F8F9FA"
