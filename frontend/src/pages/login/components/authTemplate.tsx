@@ -30,7 +30,6 @@ export const AuthForm = ({
   additionalLink,
   resetPasswordLink,
 }: AuthFormProps) => {
-  // TODO PG SVG LOGO NEEDS FIXING
   // TODO add 20x20 logos to email and password forms
   const [bigScreen] = useMediaQuery("(min-width: 1600px)")
   const [smallScreen] = useMediaQuery("(max-width: 1600px)")
@@ -53,7 +52,7 @@ export const AuthForm = ({
       )}
       {smallScreen && (
         <Box position="absolute" top="16px" left="16px">
-          <Image src={logo} alt="Logo" w="100%" />
+          <Image src={logo} alt="Project Gate Logo" w="100%" />
         </Box>
       )}
       <Center w={bigScreen ? "50%" : "100%"} h="100%">

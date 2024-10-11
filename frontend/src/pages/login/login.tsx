@@ -17,7 +17,6 @@ export const Login = () => {
     try {
       const success = await signIn(email, password)
       if (success) {
-        console.log("SUCCESSS YASSSSS")
         await router.invalidate()
       } else {
         toast({
@@ -29,7 +28,6 @@ export const Login = () => {
         })
       }
     } catch (error) {
-      console.error("Login failed:", error)
       toast({
         title: "Unexpected error",
         description: "Something went wrong, please try again later.",
