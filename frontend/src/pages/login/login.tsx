@@ -211,6 +211,14 @@ export const Login = () => {
                   Register
                 </Link>
               </Text>
+              <Button
+                onClick={async () => {
+                  await signIn("some@edu.turkuamk.fi", "password")
+                  await router.invalidate()
+                }}
+              >
+                Login - DEBUG BTN
+              </Button>
             </VStack>
           </Box>
         </Box>
