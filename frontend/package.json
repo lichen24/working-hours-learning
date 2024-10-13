@@ -39,5 +39,12 @@
     "typescript": "^5.2.2",
     "vite": "^5.2.0",
     "vitest": "^1.6.0"
-  }
+  },
+  "description": "Welcome to the frontend for the Project Gate 2.0 project!",
+  "main": "index.js",
+  "directories": {
+    "doc": "docs"
+  },
+  "author": "",
+  "license": "ISC"
 }
