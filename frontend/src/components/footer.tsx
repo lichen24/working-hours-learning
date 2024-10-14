@@ -13,9 +13,6 @@ import footerthefirma from "../assets/footer-thefirma.png"
 import footerturkuamk from "../assets/footer-turkuamk.png"
 
 export const Footer = () => {
-  // don't show footer on forgot password page
-  if (window.location.pathname.endsWith("/forgot-password")) return null
-
   return (
     <Box bg="firma.footer" color="firma.shade" px={["8", "0"]}>
       <Box maxWidth="1400px" width={["100%", "95%"]} m="auto" pt="12">

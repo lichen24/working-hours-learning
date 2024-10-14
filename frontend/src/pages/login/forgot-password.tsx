@@ -1,28 +1,31 @@
 import { Box, Text, Flex, Heading, Button, Link } from "@chakra-ui/react"
-import { EmailInputField } from "./login/components/email-input"
-import { ForgotPassHeroImg } from "./login/components/forgot-pass-heroimg"
+import { EmailInputField } from "./components/email-input"
+import { ForgotPassImg } from "./components/forgot-pass-img"
 
 export const ForgotPassword = () => {
   return (
     <Box bg="white">
-      <Flex justifyContent={"space-between"} height="100vh">
-        <ForgotPassHeroImg />
-        <Box
-          justifyContent={"flex-end"}
-          alignContent="center"
-          textAlign="center"
-          margin="auto"
+      <Flex justifyContent="space-between">
+        <ForgotPassImg />
+
+        <Flex
           border="#E9ECEF solid 1px"
           p="12"
           color="firma.shade"
+          textAlign="center"
+          flexDir="column"
+          m="auto"
+          zIndex="1"
+          bg="white"
+          fontWeight="500"
         >
           <Heading color="black">Welcome Back!</Heading>
-          <Text mt="2">Enter your details to login succesfully</Text>
+          <Text mt="1">Enter your details to login succesfully</Text>
           <Text mt="8">
             Enter your registered email to get reset password link.
           </Text>
 
-          <Text textAlign="left" color="black" mt="4">
+          <Text textAlign="left" color="black" mt="8">
             E-mail
             <Text display="inline" color="firma.red">
               *
@@ -41,7 +44,7 @@ export const ForgotPassword = () => {
               Login
             </Link>
           </Text>
-        </Box>
+        </Flex>
       </Flex>
     </Box>
   )
