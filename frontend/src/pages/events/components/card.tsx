@@ -1,6 +1,13 @@
 import { Heading, Box, Text, Image } from "@chakra-ui/react"
-
-export const Card = () => {
+interface Event {
+  id: string
+  title: string
+  description: string
+  location: string
+  startDate: string
+  endDate: Date | null
+}
+export const Card = ({ event }: { event: Event }) => {
   return (
     <Box
       p={5}
@@ -19,18 +26,13 @@ export const Card = () => {
           height="12"
           mr={3}
         />
-        <Heading size="md">Bread and Games</Heading>
+        <Heading size="md">{event.title}</Heading>
       </Box>
-      <Text mb={4}>
-        Lorem ipsum dolor sit amet, consectetur adipiscing elit. Officiis
-        recusandae maxime repellendus totam aliquam repellat iure sapiente
-        voluptatum sed, voluptas quas error quibusdam distinctio quis deleniti
-        odio quisquam saepe commodi?
-      </Text>
+      <Text mb={4}>{event.description}</Text>
       <Box>
         <Text>Time: 09:20pm</Text>
-        <Text>Date: 01/07/2024, Monday</Text>
-        <Text>Location: Turku, Finland</Text>
+        <Text>Location: {event.location}</Text>
+        <Text>Date: {new Date(event.startDate).toLocaleDateString()}</Text>
       </Box>
     </Box>
   )
