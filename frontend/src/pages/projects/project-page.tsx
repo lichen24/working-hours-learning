@@ -1,4 +1,5 @@
 import { Button, Divider, Flex, Spacer, Text } from "@chakra-ui/react"
+import { useRef } from "react"
 import {
   Modal,
   ModalOverlay,
@@ -34,6 +35,15 @@ export const ProjectPage = () => {
   const [isOpen, setIsOpen] = useState(false)
   const openModal = () => setIsOpen(true)
   const closeModal = () => setIsOpen(false)
+
+  // Tạo ref để submit form từ nút "Submit"
+  const formRef = useRef<{ submitForm: () => void }>(null)
+  const [submitMessage, setSubmitMessage] = useState("")
+  const handleSubmit = () => {
+    if (formRef.current) {
+      formRef.current.submitForm()
+    }
+  }
 
   useEffect(() => {
     window.scrollTo(0, 0)
@@ -87,14 +97,28 @@ export const ProjectPage = () => {
             {/* Starting create modal */}
             <Modal isOpen={isOpen} onClose={closeModal}>
               <ModalOverlay />
-              <ModalContent>
-                <ModalHeader>Apply for Possition</ModalHeader>
+              <ModalContent borderRadius="8px">
+                <ModalHeader
+                  style={{
+                    font: "Poppins",
+                  }}
+                >
+                  Apply for position
+                </ModalHeader>
                 <ModalCloseButton />
                 <ModalBody>
                   {/* Render ApplyPositionForm component inside modal body */}
-                  <ApplyPositionForm />
+                  <ApplyPositionForm
+                    ref={formRef}
+                    onSubmitMessage={setSubmitMessage}
+                  />
+                  {submitMessage && (
+                    <Text color="green.500" mt={4}>
+                      {submitMessage}
+                    </Text>
+                  )}
                 </ModalBody>
-                <ModalFooter>
+                <ModalFooter /*justifyContent={"flex-start"}*/>
                   {/* Create close modal and submit modal button */}
 
                   <Button
@@ -106,8 +130,7 @@ export const ProjectPage = () => {
                   <Button
                     type="submit"
                     variant={"solid"}
-                    className="btn btn-secondary"
-                    onClick={closeModal}
+                    onClick={handleSubmit}
                   >
                     Submit
                   </Button>
