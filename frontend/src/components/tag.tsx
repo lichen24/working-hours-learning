@@ -1,5 +1,4 @@
 import { Box } from "@chakra-ui/react"
-import { capitalize } from "../utils/text-utils"
 
 interface Props {
   text: string
@@ -81,7 +80,7 @@ export const Tag = ({ text, category }: Props) => {
       w={"fit-content"}
       whiteSpace="nowrap"
     >
-      {capitalize(text)}
+      {text}
     </Box>
   )
 }

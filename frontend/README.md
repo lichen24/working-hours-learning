@@ -37,6 +37,12 @@ cd pg2.0-frontend
 npm install
 ```
 
+Create a file called .env in the root of your project with the following content: 
+
+```bash
+VITE_SERVER_BASE_URL=http://localhost:3001
+```
+
 Run the React app on your machine:
 
 ```bash
