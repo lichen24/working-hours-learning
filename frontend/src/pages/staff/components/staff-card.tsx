@@ -28,7 +28,15 @@ export const StaffCard = ({ profile }: Props) => {
       </Link>
 
       <Flex align={"center"} gap={2} justify={"center"}>
-        <Text fontSize="14px" color="firma.shade">
+        <Text
+          as={"a"}
+          href={`mailto:${profile.email}`}
+          target="_blank"
+          rel="noopener noreferrer"
+          fontSize={"14px"}
+          color={"firma.shade"}
+          _hover={{ textDecoration: "underline", cursor: "pointer" }}
+        >
           {profile.email}
         </Text>
       </Flex>
