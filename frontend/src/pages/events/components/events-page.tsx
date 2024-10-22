@@ -45,7 +45,7 @@ export const EventsPage = () => {
             Past Events
           </Tab>
         </TabList>
-        <TabPanels minWidth="1400px">
+        <TabPanels>
           <TabPanel>
             <Flex wrap="wrap" justify="space-between">
               <Card />
@@ -60,10 +60,9 @@ export const EventsPage = () => {
                 </>
               )}
             </Flex>
-            <Flex justifyContent="flex-end" mt="15px">
+            <Flex justifyContent="flex-end" mt="15px" width="100%">
               <Text
                 fontWeight="600"
-                ml="1280px"
                 color="firma.main"
                 cursor="pointer"
                 onClick={isOpen ? handleCloseClick : handleOpenClick}
