@@ -2,10 +2,10 @@ import {
   InputGroup,
   InputLeftElement,
   Input,
-  Icon,
+  Image,
   Box,
 } from "@chakra-ui/react"
-import { EmailIcon } from "@chakra-ui/icons"
+import sms from "../../../assets/sms.png"
 
 export const EmailInputField = () => {
   return (
@@ -13,27 +13,25 @@ export const EmailInputField = () => {
       <InputGroup width="100%">
         <InputLeftElement
           pointerEvents="none"
-          color="gray.400"
           height="100%"
           display="flex"
           justifyContent="center"
           alignItems="center"
           ml="3"
         >
-          <Icon as={EmailIcon} />
+          <Image src={sms} height="16px" />
         </InputLeftElement>
 
         <Input
           placeholder="Enter your school e-mail"
           type="email"
-          variant="filled"
+          fontWeight="500"
           bg="#F8F9FA"
           border="1px solid #E9ECEF"
           borderRadius="full"
           fontSize="16px"
-          height="50px"
-          size="lg"
-          mb="0.5"
+          height="56px"
+          pl="48px"
         />
       </InputGroup>
     </Box>

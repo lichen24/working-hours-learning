@@ -34,11 +34,11 @@ export const ForgotPassword = () => {
 
           <EmailInputField />
 
-          <Button width="100%" mt="8" p="6">
+          <Button width="100%" mt="10" p="6" h="56px" fontWeight="600">
             Get link
           </Button>
 
-          <Text mt="4">
+          <Text mt="6">
             Already have an account?{" "}
             <Link href="/login" color="firma.main" textDecor="underline">
               Login
