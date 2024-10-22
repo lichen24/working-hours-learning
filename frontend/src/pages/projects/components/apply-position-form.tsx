@@ -21,15 +21,15 @@ export const ApplyPositionForm = forwardRef<any, ApplyPositionFormProps>(
     const [application, setApplication] = useState("")
     const [priority, setPriority] = useState("")
 
-    // Đặt handleSubmit là một hàm async
+    // Make handleSubmit an async function
     const handleSubmit = async (event: React.FormEvent<HTMLFormElement>) => {
       event.preventDefault()
 
-      // Có thể sử dụng await ở đây nếu cần
-      await new Promise((resolve) => setTimeout(resolve, 1000)) // Giả lập thời gian chờ cho ví dụ
+      // Can use await here if needed
+      await new Promise((resolve) => setTimeout(resolve, 1))
 
       onSubmitMessage("Form submitted successfully!")
-      // Xử lý gửi form ở đây
+      // Process form submission here
       console.log("Position:", position)
       console.log("Application:", application)
       console.log("Priority:", priority)

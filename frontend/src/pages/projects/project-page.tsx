@@ -33,10 +33,13 @@ export const ProjectPage = () => {
     /*Create state to manage modal open/close state,Open modal function / close modal function ,to manage when Apply Position button is clicked */
   }
   const [isOpen, setIsOpen] = useState(false)
-  const openModal = () => setIsOpen(true)
+  const openModal = () => {
+    setIsOpen(true)
+    setSubmitMessage("") // Reset submitMessage when opening modal
+  }
   const closeModal = () => setIsOpen(false)
 
-  // Tạo ref để submit form từ nút "Submit"
+  // Create ref to submit form from "Submit" button
   const formRef = useRef<{ submitForm: () => void }>(null)
   const [submitMessage, setSubmitMessage] = useState("")
   const handleSubmit = () => {
