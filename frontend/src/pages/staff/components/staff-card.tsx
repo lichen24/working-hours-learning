@@ -60,7 +60,16 @@ export const StaffCard = ({ profile }: Props) => {
       )}
 
       {profile.linkedInLink && (
-        <Flex align={"center"} gap={2} justify={"center"}>
+        <Flex
+          as={"a"}
+          href={profile.linkedInLink}
+          target="_blank"
+          rel="noopener noreferrer"
+          align={"center"}
+          gap={2}
+          justify={"center"}
+          _hover={{ textDecoration: "underline", cursor: "pointer" }}
+        >
           <BsLinkedin />
           <Text fontSize="14px" color="firma.shade">
             {profile.linkedInLink}
