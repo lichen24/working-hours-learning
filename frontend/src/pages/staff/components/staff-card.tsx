@@ -42,7 +42,16 @@ export const StaffCard = ({ profile }: Props) => {
       </Flex>
 
       {profile.discordUsername && (
-        <Flex align={"center"} gap={2} justify={"center"}>
+        <Flex
+          as={"a"}
+          href={`https://discordapp.com/users/${profile.discordUsername}`}
+          target="_blank"
+          rel="noopener noreferrer"
+          align={"center"}
+          gap={2}
+          justify={"center"}
+          _hover={{ textDecoration: "underline", cursor: "pointer" }}
+        >
           <BsDiscord />
           <Text fontSize="14px" color="firma.shade">
             {profile.discordUsername}
