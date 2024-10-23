@@ -1,13 +1,17 @@
-import { Box, Flex, Image, Text } from "@chakra-ui/react"
+import { Box, Button, Flex, Image, Text, useClipboard } from "@chakra-ui/react"
 import { Link } from "@tanstack/react-router"
 import { BsDiscord, BsLinkedin } from "react-icons/bs"
+import { GoMail } from "react-icons/go"
 import { StaffProfile } from "../../../types/staff"
+import { useState } from "react"
 
 interface Props {
   profile: StaffProfile
 }
 
 export const StaffCard = ({ profile }: Props) => {
+  const { hasCopied, onCopy } = useClipboard(profile.email)
+  const [isHoveringEmail, setIsHoveringEmail] = useState(false)
   return (
     <Box w="180px" h={"261px"} mx="30px" my={"15px"} textAlign="center">
       <Link to={"/profile/$profileId"} params={{ profileId: profile.id }}>
@@ -27,7 +31,11 @@ export const StaffCard = ({ profile }: Props) => {
         </Text>
       </Link>
 
-      <Flex align={"center"} gap={2} justify={"center"}>
+      <Box
+        position="relative"
+        onMouseEnter={() => setIsHoveringEmail(true)}
+        onMouseLeave={() => setIsHoveringEmail(false)}
+      >
         <Text
           as={"a"}
           href={`mailto:${profile.email}`}
@@ -36,10 +44,69 @@ export const StaffCard = ({ profile }: Props) => {
           fontSize={"14px"}
           color={"firma.shade"}
           _hover={{ textDecoration: "underline", cursor: "pointer" }}
+          position="relative"
+          zIndex={1}
         >
-          {profile.email}
+          @turkuamk.fi
         </Text>
-      </Flex>
+
+        {isHoveringEmail && (
+          <Box
+            position="absolute"
+            top="-25px"
+            left="50%"
+            transform="translateX(-50%)"
+            zIndex={2}
+            bg="rgba(0, 0, 0, 0.8)"
+            p={2}
+            borderRadius="md"
+            shadow="md"
+            display="flex"
+            flexDirection="row"
+            alignItems="center"
+            gap={0}
+            h={"30px"}
+          >
+            <Button
+              aria-label="Copy Email"
+              size="sm"
+              onClick={onCopy}
+              variant={"ghost"}
+              pr={"8px"}
+              m={"0px"}
+              border={"0px"}
+              _hover={{}}
+              h={"30px"}
+            >
+              <Flex pr={"5px"} pt={"1px"}>
+                <GoMail color="white" size={"15px"} />
+              </Flex>
+              <Text fontSize="11px" color={"white"} display={"flex"}>
+                copy {profile.email}
+              </Text>
+            </Button>
+            <Button
+              as="a"
+              href={`mailto:${profile.email}`}
+              aria-label="Send Email"
+              size="sm"
+              variant={"ghost"}
+              pl={"8px"}
+              m={"0px"}
+              border={"0px"}
+              _hover={{}}
+              borderLeft={"1px"}
+              borderRadius={"0"}
+              borderColor={"gray"}
+              h={"30px"}
+            >
+              <Text fontSize="11px" color={"white"}>
+                Send Email
+              </Text>
+            </Button>
+          </Box>
+        )}
+      </Box>
 
       {profile.discordUsername && (
         <Flex
