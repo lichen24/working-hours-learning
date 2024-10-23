@@ -10,7 +10,7 @@ interface Props {
 }
 
 export const StaffCard = ({ profile }: Props) => {
-  const { hasCopied, onCopy } = useClipboard(profile.email)
+  const { onCopy } = useClipboard(profile.email)
   const [isHoveringEmail, setIsHoveringEmail] = useState(false)
   return (
     <Box w="180px" h={"261px"} mx="30px" my={"15px"} textAlign="center">
