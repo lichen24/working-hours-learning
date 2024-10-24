@@ -1,17 +1,30 @@
-import { Card } from "./card"
-import { useState } from "react"
 import {
   Box,
-  Text,
-  Tabs,
-  TabList,
-  TabPanels,
-  Tab,
-  TabPanel,
   Flex,
+  Tab,
+  TabList,
+  TabPanel,
+  TabPanels,
+  Tabs,
+  Text,
 } from "@chakra-ui/react"
+import axios from "axios"
+import { useEffect, useState } from "react"
+import { Card } from "./card"
+
+// Define the type for your event
+interface Event {
+  id: string
+  title: string
+  description: string
+  type: string
+  location: string
+  startDate: string
+  endDate: string
+}
 
 export const EventsPage = () => {
+  const [events, setEvents] = useState<Event[]>([])
   const [isOpen, setIsOpen] = useState(false)
 
   function handleOpenClick() {
@@ -20,6 +33,31 @@ export const EventsPage = () => {
   function handleCloseClick() {
     setIsOpen(false)
   }
+
+  useEffect(() => {
+    const fetchEvents = async () => {
+      try {
+        const response = await axios.get("http://localhost:3001/api/v1/events")
+        setEvents(response.data)
+      } catch (error) {
+        console.error("Error fetching events:", error)
+      }
+    }
+
+    fetchEvents()
+  }, [])
+
+  // Get the current date
+  const currentDate = new Date()
+
+  // Separate the events into upcoming and past
+  const upcomingEvents = events.filter(
+    (event) => new Date(event.startDate) >= currentDate
+  )
+  const pastEvents = events.filter(
+    (event) => new Date(event.endDate) < currentDate
+  )
+
   return (
     <Box p={5} width="100%" bgColor="gray.100">
       <Tabs>
@@ -47,17 +85,16 @@ export const EventsPage = () => {
         </TabList>
         <TabPanels>
           <TabPanel>
-            <Flex wrap="wrap" justify="space-between">
-              <Card />
-              <Card />
-              <Card />
-              {isOpen && (
-                <>
-                  <Card />
-                  <Card />
-                  <Card />
-                  {/* <Card /> */}
-                </>
+            <Flex wrap="wrap" justify="center">
+              {upcomingEvents.length > 0 ? (
+                upcomingEvents.map((event, index) => (
+                  <Card
+                    key={index}
+                    event={{ ...event, endDate: new Date(event.endDate) }}
+                  />
+                ))
+              ) : (
+                <Text>No upcoming events</Text>
               )}
             </Flex>
             <Flex justifyContent="flex-end" mt="15px" width="100%">
@@ -65,19 +102,55 @@ export const EventsPage = () => {
                 fontWeight="600"
                 color="firma.main"
                 cursor="pointer"
+                textAlign="right"
                 onClick={isOpen ? handleCloseClick : handleOpenClick}
               >
-                {isOpen ? "View less..." : "View more..."}
+                {upcomingEvents.length > 6 ? (
+                  isOpen ? (
+                    "View less..."
+                  ) : (
+                    "View more..."
+                  )
+                ) : (
+                  <Text></Text>
+                )}
               </Text>
             </Flex>
           </TabPanel>
+
+          {/* Past Events */}
           <TabPanel>
-            {/* <Flex wrap="wrap" justify="space-between">
-              <EventCard />
-              <EventCard />
-              <EventCard />
-            </Flex> */}
-            <Text>Hello</Text>
+            <Flex wrap="wrap" justify="center">
+              {pastEvents.length > 0 ? (
+                pastEvents.map((event, index) => (
+                  <Card
+                    key={index}
+                    event={{ ...event, endDate: new Date(event.endDate) }}
+                  />
+                ))
+              ) : (
+                <Text>No past events</Text>
+              )}
+            </Flex>
+            <Box width="100%" mt="15px">
+              <Text
+                fontWeight="600"
+                color="firma.main"
+                cursor="pointer"
+                textAlign="right"
+                onClick={isOpen ? handleCloseClick : handleOpenClick}
+              >
+                {pastEvents.length > 6 ? (
+                  isOpen ? (
+                    "View less..."
+                  ) : (
+                    "View more..."
+                  )
+                ) : (
+                  <Text></Text>
+                )}
+              </Text>
+            </Box>
           </TabPanel>
         </TabPanels>
       </Tabs>
