@@ -2,6 +2,9 @@
 
 `/api/v1/self-assessments`
 
+NOTE!
+!Doesn't work in current version. Needs to be re done after database update!
+
 ## List all self assessments
 
 **Endpoint:** `GET /`

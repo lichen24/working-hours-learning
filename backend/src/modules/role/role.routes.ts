@@ -35,6 +35,19 @@ roleRouter.put(
   validator(roleValidator.updateRoleValidator),
   roleController.updateRole
 )
+//add role on a user
+roleRouter.put(
+  "/:userId/add",
+  validator(roleValidator.addRoleOnUserValidator),
+  roleController.addRoleOnUser
+)
+
+//Remove role from user
+roleRouter.put(
+  "/:userId/remove",
+  validator(roleValidator.removeRoleOnUserValidator),
+  roleController.removeRoleOnUser
+)
 
 //Delete a role
 roleRouter.delete(

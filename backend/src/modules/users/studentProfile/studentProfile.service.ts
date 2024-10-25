@@ -3,8 +3,6 @@ import { StatusCodes } from "http-status-codes"
 import { client } from "../../../db/prisma"
 import { RequestError } from "../../../utils/errors"
 
-import { profileUtils } from "./studentProfile.utils"
-
 // Function to get student profile by user's ID
 const getStudentProfileByUserId = async (
   unique: Prisma.StudentProfileWhereUniqueInput
@@ -33,11 +31,12 @@ const updateStudentProfile = async (
     throw new RequestError(StatusCodes.NOT_FOUND, "Student profile not found!")
   }
 
-  const shortName = await profileUtils.generateShortName(existingStudentProfile)
+  //remove shortName, isn't required in the current database
+  // const shortName = await profileUtils.generateShortName(existingStudentProfile)
 
   await client.studentProfile.update({
     where: unique,
-    data: { ...input, shortTrackName: shortName },
+    data: { ...input },
   })
 }
 

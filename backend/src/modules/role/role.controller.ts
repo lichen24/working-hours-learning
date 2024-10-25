@@ -44,6 +44,41 @@ const updateRole = async (req: Request, res: Response) => {
   res.sendStatus(StatusCodes.OK)
 }
 
+// Update role on user
+const addRoleOnUser = async (req: Request, res: Response) => {
+  const { userId } = req.params as z.infer<
+    typeof roleValidator.addRoleOnUserValidator
+  >["params"]
+
+  const body = req.body as z.infer<
+    typeof roleValidator.addRoleOnUserValidator
+  >["body"]
+
+  await roleService.addRoleOnUser({ id: userId }, body, {
+    userId: userId,
+    roleId: body.role,
+  })
+  res.sendStatus(StatusCodes.OK)
+}
+
+// Remove role from user
+const removeRoleOnUser = async (req: Request, res: Response) => {
+  const { userId } = req.params as z.infer<
+    typeof roleValidator.removeRoleOnUserValidator
+  >["params"]
+
+  const body = req.body as z.infer<
+    typeof roleValidator.removeRoleOnUserValidator
+  >["body"]
+
+  await roleService.removeRoleOnUser(
+    { id: userId },
+    { userId: userId, roleId: body.role },
+    body
+  )
+  res.sendStatus(StatusCodes.OK)
+}
+
 //Delete a role by ID
 const deleteRole = async (req: Request, res: Response) => {
   const { roleId } = req.params as z.infer<
@@ -59,5 +94,7 @@ export const roleController = {
   getRole,
   createRole,
   updateRole,
+  addRoleOnUser,
+  removeRoleOnUser,
   deleteRole,
 }

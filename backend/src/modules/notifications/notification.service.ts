@@ -18,11 +18,6 @@ const getNotificationsByUserId = async (
     where: unique,
   })
 
-  await client.notification.updateMany({
-    where: { userId: unique.userId, isRead: false },
-    data: { isRead: true },
-  })
-
   const globalNotifications = await client.notification.findMany({
     where: { userId: null },
   })

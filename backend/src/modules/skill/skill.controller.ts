@@ -20,6 +20,38 @@ const createSkill = async (req: Request, res: Response) => {
   res.sendStatus(StatusCodes.CREATED)
 }
 
+// Funtion to add skill on a user
+const addSkillOnUser = async (req: Request, res: Response) => {
+  const { userId } = req.params as z.infer<
+    typeof skillValidator.addSkillOnUserValidator
+  >["params"]
+  const body = req.body as z.infer<
+    typeof skillValidator.addSkillOnUserValidator
+  >["body"]
+
+  await skillService.addSkillOnUser({ id: userId }, body, {
+    userId: userId,
+    skillId: body.skill,
+  })
+  res.sendStatus(StatusCodes.OK)
+}
+
+//Function to remove skill from user
+const removeSkillOnUser = async (req: Request, res: Response) => {
+  const params = req.params as z.infer<
+    typeof skillValidator.removeSkillOnUserValidator
+  >["params"]
+  const body = req.body as z.infer<
+    typeof skillValidator.removeSkillOnUserValidator
+  >["body"]
+
+  await skillService.removeSkillOnUser({
+    userId: params.userId,
+    skillId: body.skill,
+  })
+  res.sendStatus(StatusCodes.OK)
+}
+
 // Function to delete skill by its ID
 const deleteSkillById = async (req: Request, res: Response) => {
   const { skillId } = req.params as z.infer<
@@ -31,7 +63,9 @@ const deleteSkillById = async (req: Request, res: Response) => {
 }
 
 export const skillController = {
-  createSkill,
-  deleteSkillById,
   getAllSkills,
+  createSkill,
+  addSkillOnUser,
+  removeSkillOnUser,
+  deleteSkillById,
 }

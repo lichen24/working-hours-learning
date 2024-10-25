@@ -8,7 +8,7 @@ By default user needs to be logged in to access anything other than `Login`, `Re
 
 **Endpoint:** `GET /`
 
-**Description:** Retrieves all notifications for logged in user. Updates personal notifications isRead to true.
+**Description:** Retrieves all notifications for logged in user.
 
 **Body response:**
 

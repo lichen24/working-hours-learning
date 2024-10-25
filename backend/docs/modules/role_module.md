@@ -118,7 +118,7 @@ const updateRoleValidator = z.object({
   }),
   body: z.object({
     name: z.string(),
-    type: z.enum(["PM", "DEVELOPER", "DESIGNER", "MENTOR"]),
+    type: z.NativeEnum($Enums.RoleType),
   }),
 })
 ```
@@ -129,6 +129,73 @@ const updateRoleValidator = z.object({
 - 404 Not found
   - No role found!
 - 403 Forbidden
+- 401 Unauthorized
+  - Not logged in
+- 200 Ok
+
+## Add role for user
+
+**Endpoint:** `PUT /:userId/add`
+
+**Path Parameters:**
+
+- `userId`: Unique identigier for a user
+
+**Permissions:** User
+
+**Description:** Add a role to user or update isInterested
+
+**Zod schema:**
+
+```typescript
+const updateRoleValidator = z.object({
+  params: z.object({
+    userId: z.string(),
+  }),
+  body: z.object({
+    role: z.string(),
+    isInterested: z.boolean(),
+  }),
+})
+```
+
+**Response:**
+
+- 500 Internal Server Error
+- 401 Unauthorized
+  - Not logged in
+- 200 Ok
+
+## Remove role from user
+
+**Endpoint:** `PUT /:userId/remove`
+
+**Path Parameters:**
+
+- `userId`: Unique identigier for a user
+
+**Permissions:** User
+
+**Description:** remove a role from user
+
+**Zod schema:**
+
+```typescript
+const updateRoleValidator = z.object({
+  params: z.object({
+    userId: z.string(),
+  }),
+  body: z.object({
+    role: z.string(),
+  }),
+})
+```
+
+**Response:**
+
+- 500 Internal Server Error
+- 404 Not Found
+  - No role on user
 - 401 Unauthorized
   - Not logged in
 - 200 Ok

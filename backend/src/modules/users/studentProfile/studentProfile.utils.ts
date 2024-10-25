@@ -9,7 +9,8 @@ const profileSelectInput = Prisma.validator<Prisma.StudentProfileSelect>()({
   enrollmentYear: true,
   studyTrack: { select: { id: true, shortName: true } },
   competenceTrack: { select: { id: true, shortName: true } },
-  shortTrackName: true,
+  //Remove shortTrackName, isn't included in the current database
+  // shortTrackName: true,
 })
 
 const generateShortName = async (

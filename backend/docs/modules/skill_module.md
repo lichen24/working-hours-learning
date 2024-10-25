@@ -50,7 +50,8 @@ const getSkillByIdValidator = z.object({
 
 ```typescript
 interface Body {
-  name: string
+  name: string()
+  type: z.NativeEmus(SkillType)
 }
 ```
 
@@ -74,6 +75,73 @@ const createSkillValidator = z.object({
 - 400 Bad Request
   - Skill with that name already exists
 - 201 Created
+
+## Add a skill for user
+
+**Endpoint:** `PUT /:userId/add`
+
+**Path Parameters:**
+
+- `userId`: Unique identigier for a user
+
+**Permissions:** User
+
+**Description:** Add a skill to user or update wantToLearn
+
+**Zod schema:**
+
+```typescript
+const updateRoleValidator = z.object({
+  params: z.object({
+    userId: z.string(),
+  }),
+  body: z.object({
+    skill: z.string(),
+    wantToLearn: z.boolean(),
+  }),
+})
+```
+
+**Response:**
+
+- 500 Internal Server Error
+- 401 Unauthorized
+  - Not logged in
+- 200 Ok
+
+## Remove skill from user
+
+**Endpoint:** `PUT /:userId/remove`
+
+**Path Parameters:**
+
+- `userId`: Unique identigier for a user
+
+**Permissions:** User
+
+**Description:** Remove skill from user
+
+**Zod schema:**
+
+```typescript
+const updateRoleValidator = z.object({
+  params: z.object({
+    userId: z.string(),
+  }),
+  body: z.object({
+    skill: z.string(),
+  }),
+})
+```
+
+**Response:**
+
+- 500 Internal Server Error
+- 404 Not Found
+  - No skill on user
+- 401 Unauthorized
+  - Not logged in
+- 200 Ok
 
 ## Remove a skil
 
