@@ -2,6 +2,7 @@ import { Box, Button, Flex, Image, Text, useClipboard } from "@chakra-ui/react"
 import { Link } from "@tanstack/react-router"
 import { BsDiscord, BsLinkedin } from "react-icons/bs"
 import { GoMail } from "react-icons/go"
+import { BiMailSend } from "react-icons/bi"
 import { StaffProfile } from "../../../types/staff"
 import { useState } from "react"
 
@@ -46,12 +47,17 @@ export const StaffCard = ({ profile }: Props) => {
           _hover={{ textDecoration: "underline", cursor: "pointer" }}
           position="relative"
           zIndex={1}
+          display={"flex"}
+          justifyContent={"center"}
         >
-          @turkuamk.fi
+          <Flex pt={"5px"} pl={"5px"}>
+            <BiMailSend size={"15px"} color="#3399FF" />
+          </Flex>
+          @email.com
         </Text>
 
         {isHoveringEmail && (
-          <Box
+          <Flex
             position="absolute"
             top="-25px"
             left="50%"
@@ -104,7 +110,7 @@ export const StaffCard = ({ profile }: Props) => {
                 Send Email
               </Text>
             </Button>
-          </Box>
+          </Flex>
         )}
       </Box>
 
@@ -119,7 +125,7 @@ export const StaffCard = ({ profile }: Props) => {
           justify={"center"}
           _hover={{ textDecoration: "underline", cursor: "pointer" }}
         >
-          <BsDiscord />
+          <BsDiscord color="#5769EB" />
           <Text fontSize="14px" color="firma.shade">
             {profile.discordUsername}
           </Text>
@@ -137,7 +143,7 @@ export const StaffCard = ({ profile }: Props) => {
           justify={"center"}
           _hover={{ textDecoration: "underline", cursor: "pointer" }}
         >
-          <BsLinkedin />
+          <BsLinkedin size={"25px"} color="#0077B5" />
           <Text fontSize="14px" color="firma.shade">
             {profile.linkedInLink}
           </Text>
