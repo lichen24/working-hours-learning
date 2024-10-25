@@ -13,6 +13,7 @@ interface Props {
 export const StaffCard = ({ profile }: Props) => {
   const { onCopy } = useClipboard(profile.email)
   const [isHoveringEmail, setIsHoveringEmail] = useState(false)
+  const [isHoveringDiscord, setIsHoveringDiscord] = useState(false)
   return (
     <Box w="180px" h={"261px"} mx="30px" my={"15px"} textAlign="center">
       <Link to={"/profile/$profileId"} params={{ profileId: profile.id }}>
@@ -50,10 +51,10 @@ export const StaffCard = ({ profile }: Props) => {
           display={"flex"}
           justifyContent={"center"}
         >
-          <Flex pt={"5px"} pl={"5px"}>
+          <Flex pt={"5px"} pr={"5px"}>
             <BiMailSend size={"15px"} color="#3399FF" />
           </Flex>
-          @email.com
+          @Email
         </Text>
 
         {isHoveringEmail && (
@@ -115,21 +116,65 @@ export const StaffCard = ({ profile }: Props) => {
       </Box>
 
       {profile.discordUsername && (
-        <Flex
-          as={"a"}
-          href={`https://discordapp.com/users/${profile.discordUsername}`}
-          target="_blank"
-          rel="noopener noreferrer"
-          align={"center"}
-          gap={2}
-          justify={"center"}
-          _hover={{ textDecoration: "underline", cursor: "pointer" }}
+        <Box
+          position={"relative"}
+          onMouseEnter={() => setIsHoveringDiscord(true)}
+          onMouseLeave={() => setIsHoveringDiscord(false)}
         >
-          <BsDiscord color="#5769EB" />
-          <Text fontSize="14px" color="firma.shade">
-            {profile.discordUsername}
-          </Text>
-        </Flex>
+          <Flex
+            as={"a"}
+            href={`https://discordapp.com/users/${profile.discordUsername}`}
+            target="_blank"
+            rel="noopener noreferrer"
+            align={"center"}
+            gap={2}
+            justify={"center"}
+            _hover={{ textDecoration: "underline", cursor: "pointer" }}
+          >
+            <BsDiscord color="#5769EB" />
+            <Text fontSize="14px" color="firma.shade">
+              Discord
+            </Text>
+          </Flex>
+
+          {isHoveringDiscord && (
+            <Flex
+              position="absolute"
+              top="-25px"
+              left="50%"
+              transform="translateX(-50%)"
+              zIndex={2}
+              bg="rgba(0, 0, 0, 0.8)"
+              p={2}
+              borderRadius="md"
+              shadow="md"
+              display="flex"
+              flexDirection="row"
+              alignItems="center"
+              gap={0}
+              h={"30px"}
+            >
+              <Button
+                as="a"
+                href={`https://discordapp.com/users/${profile.discordUsername}`}
+                aria-label="Go to Discord Profile"
+                size="sm"
+                variant={"ghost"}
+                pl={"8px"}
+                m={"0px"}
+                border={"0px"}
+                borderRadius={"0"}
+                borderColor={"gray"}
+                _hover={{}}
+                h={"30px"}
+              >
+                <Text fontSize="11px" color={"white"}>
+                  {`https://discordapp.com/users/${profile.discordUsername}`}
+                </Text>
+              </Button>
+            </Flex>
+          )}
+        </Box>
       )}
 
       {profile.linkedInLink && (
