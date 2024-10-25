@@ -1,5 +1,8 @@
 # Peer assessment module
 
+NOTE!
+!Doesn't work in current version. Needs to be re done after database update!
+
 By default user needs to be logged in to access anything other than `Login`, `Register` and `Forgot password`.
 
 Assesser should be changed into assessor everywhere at some point in time.

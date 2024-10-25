@@ -18,6 +18,21 @@ skillRouter.post(
   validator(skillValidator.createSkillValidator),
   skillController.createSkill
 )
+//add skill on user
+skillRouter.put(
+  "/:userId/add",
+  authMiddleware.verifyOrThrow,
+  validator(skillValidator.addSkillOnUserValidator),
+  skillController.addSkillOnUser
+)
+
+//remove skill from user
+skillRouter.delete(
+  "/:userId/remove",
+  authMiddleware.verifyOrThrow,
+  validator(skillValidator.removeSkillOnUserValidator),
+  skillController.removeSkillOnUser
+)
 
 // Delete a skill
 skillRouter.delete(

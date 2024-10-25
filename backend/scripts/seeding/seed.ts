@@ -2,6 +2,7 @@ import { ApplicationStatus, WorkType } from "@prisma/client"
 import { languageMap } from "../../src/db/languages"
 import { client } from "../../src/db/prisma"
 import {
+  hardCodedEventType,
   hardcodedCompetenceTracks,
   hardcodedCourse,
   hardcodedEvents,
@@ -101,6 +102,7 @@ async function main() {
         data: {
           id: skill.id,
           name: skill.name,
+          type: skill.type,
           rolesOnSkills: {
             createMany: { data: skill.roles.map((roleId) => ({ roleId })) },
           },
@@ -428,6 +430,7 @@ async function main() {
           userId: randomUser.id,
           courseId: course.id,
           projectId: project.id,
+          assesmentData: [],
         },
       })
 
@@ -456,6 +459,7 @@ async function main() {
           id: assessmentId,
           courseId: courseId,
           projectId: projectId,
+          assesmentData: [],
         },
       })
 
@@ -489,11 +493,31 @@ async function main() {
     }
   }
 
+  for (const eventType of hardCodedEventType) {
+    try {
+      await client.eventType.create({
+        data: eventType,
+      })
+    } catch (err) {
+      console.log(err)
+      console.error("Failed to create event type with title")
+    }
+  }
+
   for (const event of hardcodedEvents) {
     try {
       await client.event.create({
-        data: event,
+        data: {
+          id: event.id,
+          title: event.title,
+          description: event.description,
+          eventTypeId: event.eventType.id,
+          location: event.location,
+          startDate: event.startDate,
+          endDate: event.endDate,
+        },
       })
+
       console.log(`Created event with title "${event.title}"`)
     } catch (err) {
       console.log(err)

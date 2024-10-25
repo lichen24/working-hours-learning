@@ -13,7 +13,7 @@ const getAllEvents = async () => {
 }
 
 // Function to create an event
-const create = async (input: Prisma.EventCreateInput) => {
+const create = async (input: Prisma.EventUncheckedCreateInput) => {
   await client.event.create({ data: input })
 }
 

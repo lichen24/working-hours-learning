@@ -29,7 +29,7 @@
 3. Once you have successfully cloned the repository and navigated to the backend directory you will need to run `./setup.sh` shell script.
 
    - Make sure you have **GitBash** open and that you are in the correct directory, which is `pg2.0-backend`.
-   - Run `./setup.sh mysql username:password@localhost:3306/projectgate` command in the **GitBash**.
+   - Run `./setup.sh postgresql username:password@localhost:5432/projectgate` command in the **GitBash**.
      - **Note**: Change `username` and `password` to match the ones used while installing the database.
 
 ⚠️ **IMPORTANT**: When the console asks you about a `JWT` passkey, leave it empty or the database will not function properly.

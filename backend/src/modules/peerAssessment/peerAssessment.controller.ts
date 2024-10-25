@@ -1,10 +1,10 @@
 import { Request, Response } from "express"
-import { z } from "zod"
 import { StatusCodes } from "http-status-codes"
+import { z } from "zod"
+import { courseService } from "../course/course.service"
 import userService from "../users/user.service"
 import { peerAssessmentService } from "./peerAssessment.service"
 import { peerAssessmentValidator } from "./peerAssessment.validator"
-import { courseService } from "../course/course.service"
 
 // Function to get all peer assessments
 const getAllPeerAssessments = async (req: Request, res: Response) => {
@@ -77,15 +77,7 @@ const calculateUsersGradesAverageOnCourseByCourseId = async (
 
   // NOTE: if grades change then this will have to be manually adjusted.
   // defining this so that we can index assessment grades without TS errors.
-  const grades = [
-    "activeGrade",
-    "attendanceGrade",
-    "performanceGrade",
-    "technicalGrade",
-    "softSkillsGrade",
-    "describeGrade",
-    "workAgainGrade",
-  ] as const
+  const grades = [] as const
 
   const peerAssessmentsGradesAveragePerUser = peerAssessments.map(
     (assessment) => {
@@ -134,6 +126,7 @@ const createNewPeerAssessment = async (req: Request, res: Response) => {
     courseId: highestPriorityCourse.courseId,
     projectId: params.projectId,
     assessedId: params.assessedId,
+    assesmentData: [],
   }
 
   await peerAssessmentService.create(data)

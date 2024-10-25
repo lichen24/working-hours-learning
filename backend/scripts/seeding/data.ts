@@ -1,5 +1,6 @@
 import { faker } from "@faker-js/faker"
 import {
+  $Enums,
   ApplicationStatus,
   ApplicationsOnProject,
   Course,
@@ -45,11 +46,16 @@ export type CreateProjectSeed = Project & {
   projectPhases: Prisma.ProjectPhaseCreateWithoutProjectInput[]
 }
 export type CreateCourseSeed = Course
+export type CreateEventTypeSeed = {
+  id: string
+  name: string
+  image: null
+}
 export type CreateEventSeed = {
   id: string
   title: string
   description: string
-  type: EventType
+  eventType: EventType
   location: string
   startDate: Date
   endDate: Date | null
@@ -202,6 +208,7 @@ export const hardcodedManagementTeam: CreateManagementOnUserSeed[] = [
   {
     id: "management_01",
     title: "CEO",
+    type: $Enums.ManagementOnUserType["CEO"],
     startAt: new Date("2020-01-01"),
     endAt: null,
     userId: "admin",
@@ -319,23 +326,46 @@ export const hardcodedRoles = [
 ]
 
 export const hardcodedSkills = [
-  { id: "leadership", name: "Leadership", roles: [hardcodedRoles[0].id] },
-  { id: "react", name: "React.js", roles: [hardcodedRoles[1].id] },
-  { id: "node", name: "Node.js", roles: [hardcodedRoles[2].id] },
-  { id: "java", name: "Java", roles: [hardcodedRoles[2].id] },
+  {
+    id: "leadership",
+    name: "Leadership",
+    type: $Enums.SkillType["SOFTSKILL"],
+    roles: [hardcodedRoles[0].id],
+  },
+  {
+    id: "react",
+    name: "React.js",
+    type: $Enums.SkillType["TECHNOLOGY"],
+    roles: [hardcodedRoles[1].id],
+  },
+  {
+    id: "node",
+    name: "Node.js",
+    type: $Enums.SkillType["TECHNOLOGY"],
+    roles: [hardcodedRoles[2].id],
+  },
+  {
+    id: "java",
+    name: "Java",
+    type: $Enums.SkillType["TECHNOLOGY"],
+    roles: [hardcodedRoles[2].id],
+  },
   {
     id: "javascript",
     name: "JavaScript",
+    type: $Enums.SkillType["TECHNOLOGY"],
     roles: [hardcodedRoles[1].id, hardcodedRoles[2].id],
   },
   {
     id: "typescript",
     name: "Typescript",
+    type: $Enums.SkillType["TECHNOLOGY"],
     roles: [hardcodedRoles[1].id, hardcodedRoles[2].id],
   },
   {
     id: "figma",
     name: "Figma",
+    type: $Enums.SkillType["TECHNOLOGY"],
     roles: [hardcodedRoles[3].id],
   },
 ]
@@ -693,58 +723,14 @@ export const hardcodedSelfAssessments: CreateSelfAssessmentSeed[] = [
     userId: uuid(),
     courseId: hardcodedCourse[0].id,
     projectId: hardcodedProjects[0].id,
-    aboutText: "I am a motivated and detail-oriented team player.",
-    mainTaskText: "My main tasks included research and data analysis.",
-    outcomeText:
-      "The outcome was a comprehensive report that contributed to the project's success.",
-    goalsText:
-      "My goals were to enhance my research skills and contribute meaningfully to the project.",
-    goalOneGrade: 4,
-    elaborateOneText:
-      "I conducted thorough research and analysis, providing valuable insights.",
-    goalTwoGrade: 3,
-    elaborateTwoText:
-      "I could improve my time management to allocate more time for critical tasks.",
-    goalThreeGrade: 5,
-    elaborateThreeText:
-      "I successfully collaborated with team members to achieve project milestones.",
-    activityGrade: 4,
-    timeGrade: 3,
-    presenceGrade: 5,
-    overallGrade: 4,
-    overallText:
-      "Overall, I am pleased with my contributions, but there is room for improvement in time management.",
-    freeWord:
-      "I am eager to continue learning and contributing to future projects.",
+    assesmentData: [],
   },
   {
     id: "self_assessment ",
     userId: uuid(),
     courseId: hardcodedCourse[1].id,
     projectId: hardcodedProjects[1].id,
-    aboutText: "I am a proactive team player with strong communication skills.",
-    mainTaskText: "I led the development of the project's frontend components.",
-    outcomeText:
-      "We successfully delivered a user-friendly interface that met all requirements.",
-    goalsText:
-      "My goal was to enhance my leadership skills and deliver a high-quality frontend solution.",
-    goalOneGrade: 5,
-    elaborateOneText:
-      "I effectively coordinated with backend developers and designers to ensure seamless integration.",
-    goalTwoGrade: 4,
-    elaborateTwoText:
-      "Improving my time management could have allowed me to implement additional features.",
-    goalThreeGrade: 5,
-    elaborateThreeText:
-      "I received positive feedback from team members for my collaborative approach.",
-    activityGrade: 5,
-    timeGrade: 4,
-    presenceGrade: 5,
-    overallGrade: 5,
-    overallText:
-      "I am proud of my achievements and look forward to leading more projects in the future.",
-    freeWord:
-      "It was a rewarding experience, and I am eager to contribute to upcoming challenges.",
+    assesmentData: [],
   },
 ]
 
@@ -755,17 +741,7 @@ export const hardcodedPeerAssessments: CreatePeerAssessmentSeed[] = [
     assessedId: uuid(),
     courseId: hardcodedCourse[3].id,
     projectId: hardcodedProjects[0].id,
-    activeGrade: 2,
-    attendanceGrade: 5,
-    performanceGrade: 5,
-    technicalGrade: 3,
-    softSkillsGrade: 1,
-    describeGrade: 4,
-    positiveText:
-      "This peer is highly motivated and contributes effectively to the team.",
-    negativeText: "Bad text",
-    workAgainGrade: 0,
-    freeWord: "",
+    assesmentData: [],
   },
   {
     id: "peer_assessment",
@@ -773,17 +749,14 @@ export const hardcodedPeerAssessments: CreatePeerAssessmentSeed[] = [
     assessedId: uuid(),
     courseId: hardcodedCourse[1].id,
     projectId: hardcodedProjects[1].id,
-    activeGrade: 2,
-    attendanceGrade: 1,
-    performanceGrade: 4,
-    technicalGrade: 3,
-    softSkillsGrade: 2,
-    describeGrade: 0,
-    positiveText: "This peer shows great leadership potential.",
-    negativeText: "Bad text",
-    workAgainGrade: 3,
-    freeWord: "A pleasure to work with.",
+    assesmentData: [],
   },
+]
+export const hardCodedEventType: CreateEventTypeSeed[] = [
+  { id: "BREAD-AND-GAMES", name: "BREAD-AND-GAMES", image: null },
+  { id: "TECH-CLUB", name: "TECH-CLUB", image: null },
+  { id: "GUEST-LECTURE", name: "GUEST-LECTURE", image: null },
+  { id: "WORKSHOP", name: "WORKSHOP", image: null },
 ]
 
 export const hardcodedEvents: CreateEventSeed[] = [
@@ -791,7 +764,7 @@ export const hardcodedEvents: CreateEventSeed[] = [
     id: "bread_games",
     title: "Annual Bread and Games Event",
     description: "Join us for a day of fun and games!",
-    type: EventType.BREAD_AND_GAMES,
+    eventType: hardCodedEventType[0],
     location: "City Park",
     startDate: new Date("2024-07-01"),
     endDate: new Date("2024-07-01"),
@@ -800,7 +773,7 @@ export const hardcodedEvents: CreateEventSeed[] = [
     id: "tech_club",
     title: "Tech Club Hackathon",
     description: "A weekend of coding and innovation.",
-    type: EventType.TECH_CLUB,
+    eventType: hardCodedEventType[1],
     location: "Tech Hub",
     startDate: new Date("2024-08-15"),
     endDate: new Date("2024-08-17"),
@@ -809,7 +782,7 @@ export const hardcodedEvents: CreateEventSeed[] = [
     id: "guest_lecture",
     title: "Guest Lecture: Modern Technologies",
     description: "Learn about the latest advancements in technology.",
-    type: EventType.GUEST_LECTURE,
+    eventType: hardCodedEventType[2],
     location: "University Auditorium",
     startDate: new Date("2024-09-10"),
     endDate: new Date("2024-09-10"),
@@ -818,7 +791,7 @@ export const hardcodedEvents: CreateEventSeed[] = [
     id: "workshop",
     title: "Workshop: Introduction to Web Development",
     description: "Hands-on learning experience on building websites.",
-    type: EventType.WORKSHOP,
+    eventType: hardCodedEventType[3],
     location: "Co-working Space",
     startDate: new Date("2024-10-05"),
     endDate: new Date("2024-10-06"),

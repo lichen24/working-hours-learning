@@ -10,6 +10,23 @@ Content-Type: application/json
     "name": "Programming"
 }
 
+### add skill for user
+PUT http://localhost:3001/api/v1/skills/admin/add
+Content-Type: application/json
+
+{
+    "skill": "leadership",
+    "wantToLearn": false
+}
+
+###remove skill from user
+DELETE http://localhost:3001/api/v1/skills/admin/remove
+Content-Type: application/json
+
+{
+    "skill": "leadership"
+}
+
 
 ### delete a skill
 DELETE http://localhost:3001/api/v1/skills/2295d55f-0c69-48dd-91ea-80c8621a2c5b

@@ -1,10 +1,10 @@
 import { Request, Response } from "express"
-import { z } from "zod"
 import { StatusCodes } from "http-status-codes"
+import { z } from "zod"
+import { courseService } from "../course/course.service"
 import userService from "../users/user.service"
 import { selfAssessmentService } from "./selfAssessment.service"
 import { selfAssessmentValidator } from "./selfAssessment.validator"
-import { courseService } from "../course/course.service"
 
 // Function to get all self assessments
 const getAllSelfAssessments = async (req: Request, res: Response) => {
@@ -88,15 +88,7 @@ const calculateUsersGradesAverageOnCourseByCourseId = async (
 
   // NOTE: if grades change then this will have to be manually adjusted.
   // defining this so that we can index assessment grades without TS errors.
-  const grades = [
-    "activityGrade",
-    "goalOneGrade",
-    "goalThreeGrade",
-    "goalTwoGrade",
-    "overallGrade",
-    "presenceGrade",
-    "timeGrade",
-  ] as const
+  const grades = [] as const
 
   const selfAssessmentsGradesAveragePerUser = selfAssessments.map(
     (assessment) => {
@@ -142,6 +134,7 @@ const createNewSelfAssessment = async (req: Request, res: Response) => {
     userId: req.user!.userId,
     courseId: highestPriorityCourse.courseId,
     projectId,
+    assesmentData: [],
   }
 
   await selfAssessmentService.create(data)

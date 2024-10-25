@@ -22,6 +22,23 @@ Content-Type: application/json
     "type" : "DEVELOPER"
 }
 
+### Add role on user
+PUT http://localhost:3001/api/v1/role/admin/add
+Content-Type: application/json
+
+{
+    "role": "backend",
+    "isInterested": true
+}
+
+### Remove role from user
+PUT http://localhost:3001/api/v1/role/admin/remove
+Content-Type: application/json
+
+{
+    "role":"backend"
+}
+
 ### Delete role
 DELETE http://localhost:3001/api/v1/role/7b9cd158-661a-4097-b48f-d25f934fed71
 
