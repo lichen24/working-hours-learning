@@ -14,6 +14,7 @@ export const StaffCard = ({ profile }: Props) => {
   const { onCopy } = useClipboard(profile.email)
   const [isHoveringEmail, setIsHoveringEmail] = useState(false)
   const [isHoveringDiscord, setIsHoveringDiscord] = useState(false)
+  const [isHoveringlinkedIn, setIsHoveringLinkedIn] = useState(false)
   return (
     <Box w="180px" h={"261px"} mx="30px" my={"15px"} textAlign="center">
       <Link to={"/profile/$profileId"} params={{ profileId: profile.id }}>
@@ -51,8 +52,8 @@ export const StaffCard = ({ profile }: Props) => {
           display={"flex"}
           justifyContent={"center"}
         >
-          <Flex pt={"5px"} pr={"5px"}>
-            <BiMailSend size={"15px"} color="#3399FF" />
+          <Flex pt={"3px"} pr={"6px"}>
+            <BiMailSend size={"18px"} color="#3399FF" />
           </Flex>
           @Email
         </Text>
@@ -178,21 +179,67 @@ export const StaffCard = ({ profile }: Props) => {
       )}
 
       {profile.linkedInLink && (
-        <Flex
-          as={"a"}
-          href={profile.linkedInLink}
-          target="_blank"
-          rel="noopener noreferrer"
-          align={"center"}
-          gap={2}
-          justify={"center"}
-          _hover={{ textDecoration: "underline", cursor: "pointer" }}
+        <Box
+          position={"relative"}
+          onMouseEnter={() => setIsHoveringLinkedIn(true)}
+          onMouseLeave={() => setIsHoveringLinkedIn(false)}
         >
-          <BsLinkedin size={"25px"} color="#0077B5" />
-          <Text fontSize="14px" color="firma.shade">
-            {profile.linkedInLink}
-          </Text>
-        </Flex>
+          <Flex
+            as={"a"}
+            href={profile.linkedInLink}
+            target="_blank"
+            rel="noopener noreferrer"
+            align={"center"}
+            gap={2}
+            justify={"center"}
+            _hover={{ textDecoration: "underline", cursor: "pointer" }}
+          >
+            <Flex pl={"4px"}>
+              <BsLinkedin size={"15px"} color="#0077B5" />
+            </Flex>
+            <Text fontSize="14px" color="firma.shade">
+              LinkedIn
+            </Text>
+          </Flex>
+
+          {isHoveringlinkedIn && (
+            <Flex
+              position="absolute"
+              top="-25px"
+              left="50%"
+              transform="translateX(-50%)"
+              zIndex={2}
+              bg="rgba(0, 0, 0, 0.8)"
+              p={2}
+              borderRadius="md"
+              shadow="md"
+              display="flex"
+              flexDirection="row"
+              alignItems="center"
+              gap={0}
+              h={"30px"}
+            >
+              <Button
+                as="a"
+                href={profile.linkedInLink}
+                aria-label="Go to Discord Profile"
+                size="sm"
+                variant={"ghost"}
+                pl={"8px"}
+                m={"0px"}
+                border={"0px"}
+                borderRadius={"0"}
+                borderColor={"gray"}
+                _hover={{}}
+                h={"30px"}
+              >
+                <Text fontSize="11px" color={"white"}>
+                  {profile.linkedInLink}
+                </Text>
+              </Button>
+            </Flex>
+          )}
+        </Box>
       )}
     </Box>
   )
