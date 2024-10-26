@@ -1,7 +1,9 @@
 import { Box, Text, Flex, Heading, Link, Button } from "@chakra-ui/react"
 import { ForgotPassImg } from "../login/components/forgot-pass-img"
-import { EmailInputField } from "../login/components/email-input"
-import { PasswordInputField } from "./components/password-input"
+import { InputField } from "./components/inputfield"
+import NameIcon from "../../assets/register-icon.png"
+import LockIcon from "../../assets/lock.png"
+import EmailIcon from "../../assets/sms.png"
 
 export const Register = () => {
   return (
@@ -17,31 +19,48 @@ export const Register = () => {
           flexDir="column"
           m="auto"
           fontWeight="500"
+          gap="3"
         >
           <Heading color="black">Welcome to Project Gate!</Heading>
-          <Text mt="1" mb="10">
-            Enter your details to register and continue with us
+          <Text mt="-2" mb="3">
+            Enter your details to register and continue with us.
           </Text>
 
-          {/* TODO: add input fields */}
-          <Flex justifyContent="space-between" width="100%" color="black">
-            <Text>First name</Text>¨<Text>Last name</Text>
+          <Flex justifyContent="space-between" width="100%" gap="5">
+            <InputField
+              label="First Name"
+              placeholder="First Name"
+              type="text"
+              icon={NameIcon}
+            />
+            <InputField
+              label="Last Name"
+              placeholder="Last Name"
+              type="text"
+              icon={NameIcon}
+            />
           </Flex>
 
-          <Text textAlign="left" color="black" mt="8">
-            E-mail
-          </Text>
-          <EmailInputField />
+          <InputField
+            label="E-mail"
+            placeholder="Enter your School e-mail"
+            type="email"
+            icon={EmailIcon}
+          />
 
-          <Text textAlign="left" color="black" mt="8">
-            Password
-          </Text>
-          <PasswordInputField />
+          <InputField
+            label="Password"
+            placeholder="Enter your password"
+            type="password"
+            icon={LockIcon}
+          />
 
-          <Text textAlign="left" color="black" mt="8">
-            Re-Password
-          </Text>
-          <PasswordInputField />
+          <InputField
+            label="Re-Password"
+            placeholder="Enter your password again"
+            type="password"
+            icon={LockIcon}
+          />
 
           {/* TODO: add dropdown menus */}
 
@@ -49,7 +68,7 @@ export const Register = () => {
             Register
           </Button>
 
-          <Text mt="6">
+          <Text mt="1">
             Already have an account?{" "}
             <Link href="/login" color="firma.main" textDecor="underline">
               Login

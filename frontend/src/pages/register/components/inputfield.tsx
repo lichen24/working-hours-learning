@@ -3,13 +3,24 @@ import {
   InputLeftElement,
   Input,
   Image,
+  Text,
   Box,
 } from "@chakra-ui/react"
-import lock from "../../../assets/lock.png"
 
-export const PasswordInputField = () => {
+interface Props {
+  placeholder: string
+  type: string
+  icon: any
+  label: string
+}
+
+export const InputField = ({ placeholder, type, icon, label }: Props) => {
   return (
     <Box mt="2">
+      <Text textAlign="left" color="#2B2E48" mb="2" fontSize="14">
+        {label}
+      </Text>
+
       <InputGroup width="100%">
         <InputLeftElement
           pointerEvents="none"
@@ -19,12 +30,12 @@ export const PasswordInputField = () => {
           alignItems="center"
           ml="3"
         >
-          <Image src={lock} height="16px" />
+          <Image src={icon} height="18px" />
         </InputLeftElement>
 
         <Input
-          placeholder="Enter your password"
-          type="password"
+          placeholder={placeholder}
+          type={type}
           fontWeight="500"
           bg="#F8F9FA"
           border="1px solid #E9ECEF"
