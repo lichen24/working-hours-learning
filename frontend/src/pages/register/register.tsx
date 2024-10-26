@@ -1,9 +1,15 @@
 import { Box, Text, Flex, Heading, Link, Button } from "@chakra-ui/react"
 import { ForgotPassImg } from "../login/components/forgot-pass-img"
 import { InputField } from "./components/inputfield"
+import { DropdownList } from "./components/dropdown-list"
 import NameIcon from "../../assets/register-icon.png"
 import LockIcon from "../../assets/lock.png"
 import EmailIcon from "../../assets/sms.png"
+import BookIcon from "../../assets/register-book.png"
+import CalendarIcon from "../../assets/register-calendar.png"
+import UserTagIcon from "../../assets/register-user-tag.png"
+
+// TODO: functionality :)
 
 export const Register = () => {
   return (
@@ -20,6 +26,7 @@ export const Register = () => {
           m="auto"
           fontWeight="500"
           gap="3"
+          transform="scale(0.9)"
         >
           <Heading color="black">Welcome to Project Gate!</Heading>
           <Text mt="-2" mb="3">
@@ -62,7 +69,12 @@ export const Register = () => {
             icon={LockIcon}
           />
 
-          {/* TODO: add dropdown menus */}
+          <DropdownList icon={BookIcon} heading="Competence Track" />
+          <DropdownList icon={UserTagIcon} heading="Class Code" />
+          <DropdownList
+            icon={CalendarIcon}
+            heading="Year of Starting Studies"
+          />
 
           <Button width="100%" mt="10" p="6" h="56px" fontWeight="600">
             Register
