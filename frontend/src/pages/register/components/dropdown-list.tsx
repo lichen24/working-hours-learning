@@ -10,15 +10,31 @@ import {
   MenuList,
 } from "@chakra-ui/react"
 import { BsChevronDown } from "react-icons/bs"
+import { CompetenceTrack } from "../../../types/register"
+import { useState } from "react"
 
 interface Props {
   icon: any
   heading: string
+  dropDownOptions: CompetenceTrack[] | string[]
 }
 
-// TODO: update selected item to form (now stuck on 'select...')
+export const DropdownList = ({ icon, heading, dropDownOptions }: Props) => {
+  const [value, setValue] = useState("Select...")
 
-export const DropdownList = ({ icon, heading }: Props): JSX.Element => {
+  const currentYear = new Date().getFullYear()
+  const pastYears = 8
+  const yearsArray = Array.from(
+    { length: pastYears },
+    (_, i) => currentYear - i - 1
+  )
+
+  const isCompetenceTrack = (
+    item: CompetenceTrack | string
+  ): item is CompetenceTrack => {
+    return (item as CompetenceTrack).fullName !== undefined
+  }
+
   return (
     <Flex mt="3">
       <Menu>
@@ -48,21 +64,42 @@ export const DropdownList = ({ icon, heading }: Props): JSX.Element => {
             <Text color="firma.shade" mb="1">
               {heading}
             </Text>
-
             <Flex
               width="100%"
               alignItems="center"
               justifyContent="space-between"
+              overflow="hidden"
             >
-              <Text fontSize="20px">Select...</Text>
+              <Box overflow="hidden" whiteSpace="nowrap">
+                <Text fontSize="20px" maxWidth="175px" isTruncated>
+                  {value}
+                </Text>
+              </Box>
               <BsChevronDown />
             </Flex>
           </MenuButton>
 
-          {/* TODO: bring items from database */}
           <MenuList>
-            <MenuItem>Option 1</MenuItem>
-            <MenuItem>Option 2</MenuItem>
+            {heading === "Year of Starting Studies"
+              ? yearsArray.map((year) => (
+                  <MenuItem key={year} onClick={() => setValue(String(year))}>
+                    {year}
+                  </MenuItem>
+                ))
+              : dropDownOptions.map((item, index) => {
+                  return (
+                    <MenuItem
+                      key={index}
+                      onClick={() =>
+                        setValue(isCompetenceTrack(item) ? item.fullName : item)
+                      }
+                    >
+                      {isCompetenceTrack(item)
+                        ? `${item.fullName} (${item.shortName})`
+                        : item}
+                    </MenuItem>
+                  )
+                })}
           </MenuList>
         </Flex>
       </Menu>

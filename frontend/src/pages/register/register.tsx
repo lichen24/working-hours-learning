@@ -8,10 +8,40 @@ import EmailIcon from "../../assets/sms.png"
 import BookIcon from "../../assets/register-book.png"
 import CalendarIcon from "../../assets/register-calendar.png"
 import UserTagIcon from "../../assets/register-user-tag.png"
+import { useEffect, useState } from "react"
+import { CompetenceTrack, StudyTrack } from "../../types/register"
+import {
+  fetchCompetenceTracks,
+  fetchStudyTracks,
+} from "../../services/api-services"
 
 // TODO: functionality :)
 
 export const Register = () => {
+  const [competenceTracks, setCompetenceTracks] = useState<CompetenceTrack[]>(
+    []
+  )
+  const [studyTracks, setStudyTracks] = useState<StudyTrack[]>([])
+
+  useEffect(() => {
+    try {
+      const fetchCompetenceTracksData = async () => {
+        const data = await fetchCompetenceTracks()
+        setCompetenceTracks(data)
+      }
+
+      const fetchStudyTracksData = async () => {
+        const data = await fetchStudyTracks()
+        setStudyTracks(data)
+      }
+
+      fetchCompetenceTracksData()
+      fetchStudyTracksData()
+    } catch (error) {
+      console.log(error)
+    }
+  }, [])
+
   return (
     <Box bg="white">
       <Flex justifyContent="space-between">
@@ -54,14 +84,12 @@ export const Register = () => {
             type="email"
             icon={EmailIcon}
           />
-
           <InputField
             label="Password"
             placeholder="Enter your password"
             type="password"
             icon={LockIcon}
           />
-
           <InputField
             label="Re-Password"
             placeholder="Enter your password again"
@@ -69,11 +97,20 @@ export const Register = () => {
             icon={LockIcon}
           />
 
-          <DropdownList icon={BookIcon} heading="Competence Track" />
-          <DropdownList icon={UserTagIcon} heading="Class Code" />
+          <DropdownList
+            icon={BookIcon}
+            heading="Competence Track"
+            dropDownOptions={competenceTracks}
+          />
+          <DropdownList
+            icon={UserTagIcon}
+            heading={"Class Code"}
+            dropDownOptions={studyTracks}
+          />
           <DropdownList
             icon={CalendarIcon}
-            heading="Year of Starting Studies"
+            heading={"Year of Starting Studies"}
+            dropDownOptions={[]}
           />
 
           <Button width="100%" mt="10" p="6" h="56px" fontWeight="600">
