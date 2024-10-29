@@ -1,7 +1,6 @@
 import React, { useState, forwardRef, useImperativeHandle } from "react"
-
 import {
-  //Button,
+  Button,
   Flex,
   FormControl,
   FormLabel,
@@ -14,32 +13,25 @@ import {
 interface ApplyPositionFormProps {
   onSubmitMessage: (message: string) => void
 }
-
-export const ApplyPositionForm = forwardRef<any, ApplyPositionFormProps>(
+export const ApplyPositionForm = forwardRef<unknown, ApplyPositionFormProps>(
   ({ onSubmitMessage }, ref) => {
-    const [position, setPosition] = useState("")
-    const [application, setApplication] = useState("")
-    const [priority, setPriority] = useState("")
+    const [position, setPosition] = useState<string>("")
+    const [application, setApplication] = useState<string>("")
+    const [priority, setPriority] = useState<string>("")
+    const [submitMessage, setSubmitMessage] = useState<string>("")
 
-    // Make handleSubmit an async function
-    const handleSubmit = async (event: React.FormEvent<HTMLFormElement>) => {
-      event.preventDefault()
+    const handleSubmit = async (event?: React.FormEvent<HTMLFormElement>) => {
+      if (event) event.preventDefault()
 
-      // Can use await here if needed
-      await new Promise((resolve) => setTimeout(resolve, 1))
-
-      onSubmitMessage("Form submitted successfully!")
-      // Process form submission here
-      console.log("Position:", position)
-      console.log("Application:", application)
-      console.log("Priority:", priority)
+      await new Promise((resolve) => setTimeout(resolve, 0))
+      const message = "Form submitted successfully!"
+      setSubmitMessage(message)
+      onSubmitMessage(message) // Gửi message ra ngoài
     }
+
     useImperativeHandle(ref, () => ({
       submitForm() {
-        const form = document.querySelector("form")
-        if (form) {
-          form.dispatchEvent(new Event("submit", { cancelable: true }))
-        }
+        handleSubmit()
       },
     }))
 
@@ -63,6 +55,7 @@ export const ApplyPositionForm = forwardRef<any, ApplyPositionFormProps>(
               <option value="position4">Project Manager</option>
             </Select>
           </FormControl>
+
           <FormControl height={"130px"}>
             <FormLabel htmlFor="application">
               Write your application <span style={{ color: "red" }}>*</span>
@@ -75,6 +68,7 @@ export const ApplyPositionForm = forwardRef<any, ApplyPositionFormProps>(
               placeholder="Write your application"
             />
           </FormControl>
+
           <FormControl height={"130px"}>
             <FormLabel htmlFor="priority">
               Select wish priority <span style={{ color: "red" }}>*</span>
@@ -87,7 +81,6 @@ export const ApplyPositionForm = forwardRef<any, ApplyPositionFormProps>(
             >
               <option value="">Select a priority</option>
               <option value="high">High</option>
-
               <option value="low">Low</option>
             </Select>
             <Text

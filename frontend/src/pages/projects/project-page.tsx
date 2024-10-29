@@ -1,5 +1,6 @@
 import { Button, Divider, Flex, Spacer, Text } from "@chakra-ui/react"
 import { useRef } from "react"
+
 import {
   Modal,
   ModalOverlay,
@@ -29,24 +30,15 @@ export const ProjectPage = () => {
     ({ userId }) => userId === user?.id
   )
 
-  {
-    /*Create state to manage modal open/close state,Open modal function / close modal function ,to manage when Apply Position button is clicked */
-  }
   const [isOpen, setIsOpen] = useState(false)
   const openModal = () => {
     setIsOpen(true)
-    setSubmitMessage("") // Reset submitMessage when opening modal
+    setSubmitMessage("") // Reset submitMessage khi mở modal
   }
   const closeModal = () => setIsOpen(false)
 
-  // Create ref to submit form from "Submit" button
   const formRef = useRef<{ submitForm: () => void }>(null)
-  const [submitMessage, setSubmitMessage] = useState("")
-  const handleSubmit = () => {
-    if (formRef.current) {
-      formRef.current.submitForm()
-    }
-  }
+  const [submitMessage, setSubmitMessage] = useState<string>("")
 
   useEffect(() => {
     window.scrollTo(0, 0)
@@ -61,9 +53,7 @@ export const ProjectPage = () => {
         >
           Projects
         </Link>
-
         <BsChevronRight size={16} />
-
         <Text pl={"10px"}>{project.name}</Text>
       </Flex>
 
@@ -74,7 +64,6 @@ export const ProjectPage = () => {
         direction={"column"}
         p={"10px"}
       >
-        {/* Project name, status and apply position btn? */}
         <Flex
           align={"center"}
           justifyContent={"space-between"}
@@ -89,28 +78,20 @@ export const ProjectPage = () => {
           <Flex align={"center"}>
             <Tag text={project.status} category={"projectStatus"} />
 
-            {/* Check project status and number of open positions */}
             {project.status !== "COMPLETED" &&
               project.openPositionsOnProject.length > 0 && (
-                // Create "Apply Position" button and call openModal function when it's clicked
                 <Button ml={4} onClick={openModal}>
                   Apply Position
                 </Button>
               )}
-            {/* Starting create modal */}
             <Modal isOpen={isOpen} onClose={closeModal}>
               <ModalOverlay />
               <ModalContent borderRadius="8px">
-                <ModalHeader
-                  style={{
-                    font: "Poppins",
-                  }}
-                >
+                <ModalHeader style={{ font: "Poppins" }}>
                   Apply for position
                 </ModalHeader>
                 <ModalCloseButton />
                 <ModalBody>
-                  {/* Render ApplyPositionForm component inside modal body */}
                   <ApplyPositionForm
                     ref={formRef}
                     onSubmitMessage={setSubmitMessage}
@@ -121,19 +102,19 @@ export const ProjectPage = () => {
                     </Text>
                   )}
                 </ModalBody>
-                <ModalFooter /*justifyContent={"flex-start"}*/>
-                  {/* Create close modal and submit modal button */}
-
+                <ModalFooter>
                   <Button
-                    variant={currentProjectMembers ? "white" : undefined}
-                    onClick={closeModal}
+                    variant={"white"}
+                    onClick={() => {
+                      setCurrentProjectMembers(true)
+                      closeModal()
+                    }}
                   >
                     Cancel
                   </Button>
                   <Button
                     type="submit"
-                    variant={"solid"}
-                    onClick={handleSubmit}
+                    onClick={() => formRef.current?.submitForm()}
                   >
                     Submit
                   </Button>
@@ -250,6 +231,8 @@ export const ProjectPage = () => {
             ) : (
               <Text ml={"10px"}>Not yet selected</Text>
             )}
+            ply position trong tsx Docker Image for Spring Boot Previous 30 Days
+            Nước Úc thuộc châu nào Angular Workspace Setup Guide
           </Flex>
 
           <Text color={"firma.shade"} pt={"10px"} py={"5px"} mt={"20px"}>
