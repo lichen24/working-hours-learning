@@ -23,6 +23,8 @@ import { Route as AuthProfileProfileIdEditImport } from './routes/_auth/profile.
 
 // Create Virtual Routes
 
+const ResetPasswordIndexLazyImport = createFileRoute('/reset-password/')()
+const ForgotPasswordIndexLazyImport = createFileRoute('/forgot-password/')()
 const AuthIndexLazyImport = createFileRoute('/_auth/')()
 const AuthWorkingHoursIndexLazyImport = createFileRoute(
   '/_auth/working-hours/',
@@ -42,6 +44,20 @@ const AuthRoute = AuthImport.update({
   id: '/_auth',
   getParentRoute: () => rootRoute,
 } as any)
+
+const ResetPasswordIndexLazyRoute = ResetPasswordIndexLazyImport.update({
+  path: '/reset-password/',
+  getParentRoute: () => rootRoute,
+} as any).lazy(() =>
+  import('./routes/reset-password/index.lazy').then((d) => d.Route),
+)
+
+const ForgotPasswordIndexLazyRoute = ForgotPasswordIndexLazyImport.update({
+  path: '/forgot-password/',
+  getParentRoute: () => rootRoute,
+} as any).lazy(() =>
+  import('./routes/forgot-password/index.lazy').then((d) => d.Route),
+)
 
 const AuthIndexLazyRoute = AuthIndexLazyImport.update({
   path: '/',
@@ -125,6 +141,20 @@ declare module '@tanstack/react-router' {
       fullPath: '/'
       preLoaderRoute: typeof AuthIndexLazyImport
       parentRoute: typeof AuthImport
+    }
+    '/forgot-password/': {
+      id: '/forgot-password/'
+      path: '/forgot-password'
+      fullPath: '/forgot-password'
+      preLoaderRoute: typeof ForgotPasswordIndexLazyImport
+      parentRoute: typeof rootRoute
+    }
+    '/reset-password/': {
+      id: '/reset-password/'
+      path: '/reset-password'
+      fullPath: '/reset-password'
+      preLoaderRoute: typeof ResetPasswordIndexLazyImport
+      parentRoute: typeof rootRoute
     }
     '/_auth/projects/$projectId': {
       id: '/_auth/projects/$projectId'
@@ -226,6 +256,8 @@ export interface FileRoutesByFullPath {
   '': typeof AuthRouteWithChildren
   '/login': typeof LoginRoute
   '/': typeof AuthIndexLazyRoute
+  '/forgot-password': typeof ForgotPasswordIndexLazyRoute
+  '/reset-password': typeof ResetPasswordIndexLazyRoute
   '/projects/$projectId': typeof AuthProjectsProjectIdRoute
   '/projects': typeof AuthProjectsIndexRoute
   '/staff': typeof AuthStaffIndexRoute
@@ -240,6 +272,8 @@ export interface FileRoutesByFullPath {
 export interface FileRoutesByTo {
   '/login': typeof LoginRoute
   '/': typeof AuthIndexLazyRoute
+  '/forgot-password': typeof ForgotPasswordIndexLazyRoute
+  '/reset-password': typeof ResetPasswordIndexLazyRoute
   '/projects/$projectId': typeof AuthProjectsProjectIdRoute
   '/projects': typeof AuthProjectsIndexRoute
   '/staff': typeof AuthStaffIndexRoute
@@ -256,6 +290,8 @@ export interface FileRoutesById {
   '/_auth': typeof AuthRouteWithChildren
   '/login': typeof LoginRoute
   '/_auth/': typeof AuthIndexLazyRoute
+  '/forgot-password/': typeof ForgotPasswordIndexLazyRoute
+  '/reset-password/': typeof ResetPasswordIndexLazyRoute
   '/_auth/projects/$projectId': typeof AuthProjectsProjectIdRoute
   '/_auth/projects/': typeof AuthProjectsIndexRoute
   '/_auth/staff/': typeof AuthStaffIndexRoute
@@ -273,6 +309,8 @@ export interface FileRouteTypes {
     | ''
     | '/login'
     | '/'
+    | '/forgot-password'
+    | '/reset-password'
     | '/projects/$projectId'
     | '/projects'
     | '/staff'
@@ -286,6 +324,8 @@ export interface FileRouteTypes {
   to:
     | '/login'
     | '/'
+    | '/forgot-password'
+    | '/reset-password'
     | '/projects/$projectId'
     | '/projects'
     | '/staff'
@@ -300,6 +340,8 @@ export interface FileRouteTypes {
     | '/_auth'
     | '/login'
     | '/_auth/'
+    | '/forgot-password/'
+    | '/reset-password/'
     | '/_auth/projects/$projectId'
     | '/_auth/projects/'
     | '/_auth/staff/'
@@ -315,11 +357,15 @@ export interface FileRouteTypes {
 export interface RootRouteChildren {
   AuthRoute: typeof AuthRouteWithChildren
   LoginRoute: typeof LoginRoute
+  ForgotPasswordIndexLazyRoute: typeof ForgotPasswordIndexLazyRoute
+  ResetPasswordIndexLazyRoute: typeof ResetPasswordIndexLazyRoute
 }
 
 const rootRouteChildren: RootRouteChildren = {
   AuthRoute: AuthRouteWithChildren,
   LoginRoute: LoginRoute,
+  ForgotPasswordIndexLazyRoute: ForgotPasswordIndexLazyRoute,
+  ResetPasswordIndexLazyRoute: ResetPasswordIndexLazyRoute,
 }
 
 export const routeTree = rootRoute
@@ -335,7 +381,9 @@ export const routeTree = rootRoute
       "filePath": "__root.tsx",
       "children": [
         "/_auth",
-        "/login"
+        "/login",
+        "/forgot-password/",
+        "/reset-password/"
       ]
     },
     "/_auth": {
@@ -359,6 +407,12 @@ export const routeTree = rootRoute
     "/_auth/": {
       "filePath": "_auth/index.lazy.tsx",
       "parent": "/_auth"
+    },
+    "/forgot-password/": {
+      "filePath": "forgot-password/index.lazy.tsx"
+    },
+    "/reset-password/": {
+      "filePath": "reset-password/index.lazy.tsx"
     },
     "/_auth/projects/$projectId": {
       "filePath": "_auth/projects/$projectId.tsx",

@@ -153,7 +153,7 @@ export const Login = () => {
                     fontSize="16px"
                     fontWeight="600"
                     color="#6473FF"
-                    href="#"
+                    href="/forgot-password"
                   >
                     Forgot Password
                   </Link>
