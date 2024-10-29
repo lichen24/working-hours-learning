@@ -56,3 +56,17 @@ userRouter.delete(
   validator(userValidator.getUserByIdValidator),
   userController.deleteUser
 )
+
+// Request password reset
+userRouter.post(
+  "/request-password-reset",
+  validator(userValidator.requestPasswordResetValidator),
+  userController.requestPasswordReset
+)
+
+// Reset password with token
+userRouter.post(
+  "/reset-password",
+  validator(userValidator.resetPasswordValidator),
+  userController.resetPassword
+)

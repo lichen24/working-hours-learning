@@ -194,6 +194,99 @@ const remove = async (unique: Prisma.UserWhereUniqueInput) => {
   })
 }
 
+// Password reset request function
+const requestPasswordReset = async (input: { email: string }) => {
+  try {
+    const user = await client.user.findUnique({
+      where: { email: input.email },
+    })
+    if (user) {
+      // Generate reset token and save it to user
+      const token = crypto.randomBytes(12).toString("hex")
+      const expiredAt = new Date(Date.now() + 900000) // Token is valid for 15mins starting when created.
+
+      await client.userConfirmationToken.create({
+        data: {
+          token,
+          type: "FORGOT_PASSWORD",
+          userId: user.id,
+          expiredAt,
+        },
+      })
+      // .env needs email configs done
+      const resetLink = `${process.env.BACKEND_HOST}/api/v1/user/reset-password?token=${token}`
+
+      await emailUtils.sendMail({
+        email: user.email,
+        subject: "Password reset request",
+        text: `Ola! It seems you dare to forget 
+      your password and now I need to do some magic tricks to make YOU able to
+      log back into all mighty Project Gate! Here is your reset link: ${resetLink}`,
+      })
+    }
+    return {
+      message: "If user exists, password reset link sent to email",
+    }
+  } catch (error) {
+    throw new RequestError(
+      StatusCodes.INTERNAL_SERVER_ERROR,
+      "An error occurred while requesting password reset."
+    )
+  }
+}
+
+// Function to verify reset token
+const verifyToken = async (token: string) => {
+  const resetToken = await client.userConfirmationToken.findFirst({
+    where: {
+      token,
+      type: "FORGOT_PASSWORD",
+      expiredAt: {
+        gt: new Date(),
+      },
+    },
+    include: {
+      user: true,
+    },
+  })
+  if (!resetToken) {
+    throw new RequestError(
+      StatusCodes.BAD_REQUEST,
+      "Invalid or expired reset token"
+    )
+  }
+  return resetToken.user
+}
+
+const resetPassword = async (token: string, newPassword: string) => {
+  const user = await verifyToken(token)
+
+  if (await userUtils.isCommonPassword(newPassword)) {
+    throw new RequestError(StatusCodes.BAD_REQUEST, "Password is too common")
+  }
+  const hash = await bcrypt.hash(newPassword, 10)
+
+  await client.user.update({
+    where: { id: user.id },
+    data: {
+      password: hash,
+    },
+  }),
+    await client.userConfirmationToken.delete({
+      where: { token },
+    })
+
+  await emailUtils.sendMail({
+    email: user.email,
+    subject: "Password been reset",
+    text: `Ola! It seems your password has been reset. 
+    Please contact someone if you didn't do this.
+
+    Best Regards, Project Gate BOT`,
+  })
+  return { message: "Password reset successful" }
+}
+
 const userService = {
   getAll,
   get,
@@ -207,6 +300,8 @@ const userService = {
   update,
   confirmUserEmail,
   remove,
+  requestPasswordReset,
+  resetPassword,
 }
 
 export default userService
