@@ -2,6 +2,7 @@ import { Prisma } from "@prisma/client"
 import { StatusCodes } from "http-status-codes"
 import { client } from "../../db/prisma"
 import { RequestError } from "../../utils/errors"
+import { updateSkillOnUser } from "./skill.types"
 
 // Function to get all skills
 const getAllSkills = async () => {
@@ -68,6 +69,52 @@ const addSkillOnUser = async (
 type removeSkillOnUser = {
   skill: string
 }
+//Function to delete skill from user
+const removeSkillOnUser = async (
+  userSkillId: Prisma.SkillsOnUserUserIdSkillIdCompoundUniqueInput
+) => {
+  const skillOnUser = await client.skillsOnUser.findUnique({
+    where: { userId_skillId: userSkillId },
+  })
+  if (!skillOnUser) {
+    throw new RequestError(StatusCodes.BAD_REQUEST, "No skill on user")
+  }
+  await client.skillsOnUser.delete({
+    where: { userId_skillId: userSkillId },
+  })
+}
+
+// Function to add skill on user
+const addSkillOnUser = async (
+  unique: Prisma.UserWhereUniqueInput,
+  input: updateSkillOnUser,
+  userSkillId: Prisma.SkillsOnUserUserIdSkillIdCompoundUniqueInput
+) => {
+  const existingSkillOnUser = await client.skillsOnUser.findUnique({
+    where: { userId_skillId: userSkillId },
+  })
+  if (existingSkillOnUser) {
+    await client.skillsOnUser.update({
+      where: { userId_skillId: userSkillId },
+      data: { wantToLearn: input.wantToLearn },
+    })
+  }
+  await client.user.update({
+    where: unique,
+    data: {
+      skills: {
+        connectOrCreate: {
+          where: { userId_skillId: userSkillId },
+          create: {
+            skillId: input.skill,
+            wantToLearn: input.wantToLearn,
+          },
+        },
+      },
+    },
+  })
+}
+
 //Function to delete skill from user
 const removeSkillOnUser = async (
   userSkillId: Prisma.SkillsOnUserUserIdSkillIdCompoundUniqueInput

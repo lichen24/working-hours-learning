@@ -1,6 +1,7 @@
 import { Request, Response } from "express"
 import { StatusCodes } from "http-status-codes"
 import { z } from "zod"
+import { RequestError } from "../../utils/errors"
 import { roleService } from "./role.service"
 import { roleValidator } from "./role.validator"
 
@@ -50,6 +51,10 @@ const addRoleOnUser = async (req: Request, res: Response) => {
     typeof roleValidator.addRoleOnUserValidator
   >["params"]
 
+  if ((await req.user?.userId) !== userId) {
+    throw new RequestError(StatusCodes.UNAUTHORIZED, " Not allowed")
+  }
+
   const body = req.body as z.infer<
     typeof roleValidator.addRoleOnUserValidator
   >["body"]
@@ -66,6 +71,10 @@ const removeRoleOnUser = async (req: Request, res: Response) => {
   const { userId } = req.params as z.infer<
     typeof roleValidator.removeRoleOnUserValidator
   >["params"]
+
+  if ((await req.user?.userId) !== userId) {
+    throw new RequestError(StatusCodes.UNAUTHORIZED, " Not allowed")
+  }
 
   const body = req.body as z.infer<
     typeof roleValidator.removeRoleOnUserValidator
