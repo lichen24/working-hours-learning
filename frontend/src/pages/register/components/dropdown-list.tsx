@@ -17,9 +17,15 @@ interface Props {
   icon: any
   heading: string
   dropDownOptions: CompetenceTrack[] | string[]
+  onChange: (value: string) => void
 }
 
-export const DropdownList = ({ icon, heading, dropDownOptions }: Props) => {
+export const DropdownList = ({
+  icon,
+  heading,
+  dropDownOptions,
+  onChange,
+}: Props) => {
   const [value, setValue] = useState("Select...")
 
   const currentYear = new Date().getFullYear()
@@ -82,7 +88,13 @@ export const DropdownList = ({ icon, heading, dropDownOptions }: Props) => {
           <MenuList>
             {heading === "Year of Starting Studies"
               ? yearsArray.map((year) => (
-                  <MenuItem key={year} onClick={() => setValue(String(year))}>
+                  <MenuItem
+                    key={year}
+                    onClick={() => {
+                      setValue(String(year))
+                      onChange(String(year))
+                    }}
+                  >
                     {year}
                   </MenuItem>
                 ))
@@ -90,9 +102,13 @@ export const DropdownList = ({ icon, heading, dropDownOptions }: Props) => {
                   return (
                     <MenuItem
                       key={index}
-                      onClick={() =>
-                        setValue(isCompetenceTrack(item) ? item.fullName : item)
-                      }
+                      onClick={() => {
+                        const selectedValue = isCompetenceTrack(item)
+                          ? item.fullName
+                          : item
+                        setValue(selectedValue)
+                        onChange(selectedValue)
+                      }}
                     >
                       {isCompetenceTrack(item)
                         ? `${item.fullName} (${item.shortName})`

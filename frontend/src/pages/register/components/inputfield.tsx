@@ -12,9 +12,18 @@ interface Props {
   type: string
   icon: any
   label: string
+  value: string
+  onChange: (e: React.ChangeEvent<HTMLInputElement>) => void
 }
 
-export const InputField = ({ placeholder, type, icon, label }: Props) => {
+export const InputField = ({
+  placeholder,
+  type,
+  icon,
+  label,
+  value,
+  onChange,
+}: Props) => {
   return (
     <Box mt="2">
       <Text textAlign="left" color="#2B2E48" mb="2" fontSize="14">
@@ -36,6 +45,8 @@ export const InputField = ({ placeholder, type, icon, label }: Props) => {
         <Input
           placeholder={placeholder}
           type={type}
+          value={value}
+          onChange={onChange}
           fontWeight="500"
           bg="#F8F9FA"
           border="1px solid #E9ECEF"

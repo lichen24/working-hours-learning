@@ -16,12 +16,24 @@ import {
 } from "../../services/api-services"
 
 // TODO: functionality :)
+// TODO: strong password check, email check, matching password check, no empty fields, ...
+// TODO: confirm email notification
 
 export const Register = () => {
+  const [firstName, setFirstName] = useState("")
+  const [lastName, setLastName] = useState("")
+  const [email, setEmail] = useState("")
+  const [password, setPassword] = useState("")
+  const [confirmPassword, setConfirmPassword] = useState("")
+
   const [competenceTracks, setCompetenceTracks] = useState<CompetenceTrack[]>(
     []
   )
   const [studyTracks, setStudyTracks] = useState<StudyTrack[]>([])
+
+  const [competenceTrack, setCompetenceTrack] = useState("")
+  const [studyTrack, setStudyTrack] = useState("")
+  const [startingYear, setStartingYear] = useState("")
 
   useEffect(() => {
     try {
@@ -41,6 +53,21 @@ export const Register = () => {
       console.log(error)
     }
   }, [])
+
+  const handleFormSubmit = (e: React.MouseEvent<HTMLButtonElement>) => {
+    e.preventDefault()
+
+    console.log("Form data", {
+      firstName,
+      lastName,
+      email,
+      password,
+      confirmPassword,
+      competenceTrack,
+      studyTrack,
+      startingYear,
+    })
+  }
 
   return (
     <Box bg="white">
@@ -69,12 +96,16 @@ export const Register = () => {
               placeholder="First Name"
               type="text"
               icon={NameIcon}
+              value={firstName}
+              onChange={(e) => setFirstName(e.target.value)}
             />
             <InputField
               label="Last Name"
               placeholder="Last Name"
               type="text"
               icon={NameIcon}
+              value={lastName}
+              onChange={(e) => setLastName(e.target.value)}
             />
           </Flex>
 
@@ -83,37 +114,53 @@ export const Register = () => {
             placeholder="Enter your School e-mail"
             type="email"
             icon={EmailIcon}
+            value={email}
+            onChange={(e) => setEmail(e.target.value)}
           />
           <InputField
             label="Password"
             placeholder="Enter your password"
             type="password"
             icon={LockIcon}
+            value={password}
+            onChange={(e) => setPassword(e.target.value)}
           />
           <InputField
             label="Re-Password"
             placeholder="Enter your password again"
             type="password"
             icon={LockIcon}
+            value={confirmPassword}
+            onChange={(e) => setConfirmPassword(e.target.value)}
           />
 
           <DropdownList
             icon={BookIcon}
             heading="Competence Track"
             dropDownOptions={competenceTracks}
+            onChange={(value) => setCompetenceTrack(value)}
           />
           <DropdownList
             icon={UserTagIcon}
             heading={"Class Code"}
             dropDownOptions={studyTracks}
+            onChange={(value) => setStudyTrack(value)}
           />
           <DropdownList
             icon={CalendarIcon}
             heading={"Year of Starting Studies"}
             dropDownOptions={[]}
+            onChange={(value) => setStartingYear(value)}
           />
 
-          <Button width="100%" mt="10" p="6" h="56px" fontWeight="600">
+          <Button
+            width="100%"
+            mt="10"
+            p="6"
+            h="56px"
+            fontWeight="600"
+            onClick={handleFormSubmit}
+          >
             Register
           </Button>
 
