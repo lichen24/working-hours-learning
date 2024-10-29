@@ -122,6 +122,29 @@ const deleteUser = async (req: Request, res: Response) => {
 
   res.sendStatus(StatusCodes.OK)
 }
+// Function to request password reset
+const requestPasswordReset = async (req: Request, res: Response) => {
+  const body = req.body as z.infer<
+    typeof userValidator.requestPasswordResetValidator
+  >["body"]
+
+  await userService.requestPasswordReset({
+    email: body.email,
+  })
+
+  res.sendStatus(StatusCodes.OK)
+}
+
+// Function to reset password with token
+const resetPassword = async (req: Request, res: Response) => {
+  const body = req.body as z.infer<
+    typeof userValidator.resetPasswordValidator
+  >["body"]
+
+  await userService.resetPassword(body.resetToken, body.newPassword)
+
+  res.sendStatus(StatusCodes.OK)
+}
 
 export const userController = {
   getUser,
@@ -130,4 +153,6 @@ export const userController = {
   updateUser,
   confirmUserEmail,
   deleteUser,
+  requestPasswordReset,
+  resetPassword,
 }

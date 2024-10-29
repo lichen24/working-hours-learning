@@ -80,6 +80,19 @@ const confirmUserEmailValidator = z.object({
   }),
 })
 
+const requestPasswordResetValidator = z.object({
+  body: z.object({
+    email: email,
+  }),
+})
+
+const resetPasswordValidator = z.object({
+  body: z.object({
+    resetToken: z.string().min(1, "Reset token is required"),
+    newPassword: password,
+  }),
+})
+
 export const userValidator = {
   getUserValidator,
   getUserByIdValidator,
@@ -87,4 +100,6 @@ export const userValidator = {
   createUserValidator,
   updateUserValidator,
   confirmUserEmailValidator,
+  requestPasswordResetValidator,
+  resetPasswordValidator,
 }

@@ -57,3 +57,20 @@ Content-Type: application/json
 {
     "hasGraduated": false
 }
+
+### Request password reset // Currently not functional
+
+POST http://localhost:3001/api/v1/user/request-password-reset
+Content-Type: application/json
+
+{
+    "email": "my.admin@turkuamk.fi"
+}
+### Reset password // Currently not functional
+POST http://localhost:3001/api/v1/user/reset-password
+Content-Type: application/json
+
+{
+    "resetToken": "fakeToken",
+    "newPassword": "Password1!"
+}
