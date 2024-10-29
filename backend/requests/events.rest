@@ -8,8 +8,8 @@ Content-Type: application/json
 {
     "title": "Nokia Hackathon",
     "description": "A weekend of coding and innovation.",
-    "type": "TECH_CLUB",
     "location": "EduCity",
+    "eventTypeId": "TECH-CLUB",
     "startDate": "2024-07-18T01:39:45Z"
 }
 
@@ -19,7 +19,7 @@ PUT http://localhost:3001/api/v1/events/guest_lecture
 Content-Type: application/json
 
 {
-    "type": "TECH_CLUB"
+    "eventTypeId": "BREAD-AND-GAMES"
 }
 
 

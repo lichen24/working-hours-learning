@@ -2,6 +2,7 @@ import { Prisma } from "@prisma/client"
 import { StatusCodes } from "http-status-codes"
 import { client } from "../../db/prisma"
 import { RequestError } from "../../utils/errors"
+import { removeRoleOnUser, updateRoleOnUser } from "./role.types"
 
 //Function to get all roles
 const getAllRoles = async () => {
@@ -85,6 +86,59 @@ const addRoleOnUser = async (
 
 type removeRoleOnUser = {
   role: string
+}
+
+// Function to remove role from user
+const removeRoleOnUser = async (
+  unique: Prisma.UserWhereUniqueInput,
+  roleUserId: Prisma.RolesOnUserUserIdRoleIdCompoundUniqueInput,
+  input: removeRoleOnUser
+) => {
+  const existingRoleOnUser = await client.rolesOnUser.findMany({
+    where: { roleId: input.role, userId: unique.id },
+  })
+  if (existingRoleOnUser.length === 0) {
+    throw new RequestError(StatusCodes.NOT_FOUND, "No role on user")
+  }
+  await client.user.update({
+    where: unique,
+    data: {
+      roles: {
+        delete: { userId_roleId: roleUserId },
+      },
+    },
+  })
+}
+
+//Function to update role on user
+const addRoleOnUser = async (
+  unique: Prisma.UserWhereUniqueInput,
+  input: updateRoleOnUser,
+  roleUserId: Prisma.RolesOnUserUserIdRoleIdCompoundUniqueInput
+) => {
+  const existingRoleOnUser = await client.rolesOnUser.findUnique({
+    where: { userId_roleId: roleUserId },
+  })
+  if (existingRoleOnUser) {
+    await client.rolesOnUser.update({
+      where: { userId_roleId: roleUserId },
+      data: { isInterested: input.isInterested },
+    })
+  }
+  await client.user.update({
+    where: unique,
+    data: {
+      roles: {
+        connectOrCreate: {
+          where: { userId_roleId: roleUserId },
+          create: {
+            roleId: input.role,
+            isInterested: input.isInterested,
+          },
+        },
+      },
+    },
+  })
 }
 
 // Function to remove role from user

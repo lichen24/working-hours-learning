@@ -1,17 +1,10 @@
 # Setting up backend on Windows
 
-1. Before everything else make sure you have an SQL database installed on your machine. The recommended database to use is `MariaDB`, but in the end it's up to your own preference, as long as the database is SQL.
+1. Before everything else make sure you have an PostgreSQL database installed on your machine. The recommended database to use is `PostgreSQL`, but in the end it's up to your own preference, as long as the database is SQL.
 
-   Here are some possible SQL databases you can use:
+   Here is the required database:
 
-   - [MariaDB](https://mariadb.org/download/)
-   - [MySQL](https://dev.mysql.com/downloads/installer/)
-
-   Harder to learn and set up but visually clearer:
-
-   - [XAMPP](https://www.apachefriends.org/index.html)
-
-   ⚠️ **Note**: While installing `XAMPP` uncheck everything else except `XAMPP` and `phpMyAdmin`. Those extras are not required for this project.
+   - [PostgreSQL](https://www.postgresql.org/download/)
 
 2. Now you can start setting up your `Git` branch.
 

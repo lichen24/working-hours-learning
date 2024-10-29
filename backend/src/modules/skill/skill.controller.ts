@@ -1,6 +1,7 @@
 import { Request, Response } from "express"
 import { StatusCodes } from "http-status-codes"
 import { z } from "zod"
+import { RequestError } from "../../utils/errors"
 import { skillService } from "./skill.service"
 import { skillValidator } from "./skill.validator"
 
@@ -25,6 +26,11 @@ const addSkillOnUser = async (req: Request, res: Response) => {
   const { userId } = req.params as z.infer<
     typeof skillValidator.addSkillOnUserValidator
   >["params"]
+
+  if ((await req.user?.userId) !== userId) {
+    throw new RequestError(StatusCodes.UNAUTHORIZED, " Not allowed")
+  }
+
   const body = req.body as z.infer<
     typeof skillValidator.addSkillOnUserValidator
   >["body"]
@@ -41,6 +47,11 @@ const removeSkillOnUser = async (req: Request, res: Response) => {
   const params = req.params as z.infer<
     typeof skillValidator.removeSkillOnUserValidator
   >["params"]
+
+  if ((await req.user?.userId) !== params.userId) {
+    throw new RequestError(StatusCodes.UNAUTHORIZED, " Not allowed")
+  }
+
   const body = req.body as z.infer<
     typeof skillValidator.removeSkillOnUserValidator
   >["body"]
