@@ -1,3 +1,4 @@
+import { Application } from "../types/project"
 import { API } from "./config"
 
 export const editProfile = async (data: Object): Promise<boolean> => {
@@ -18,5 +19,14 @@ export const editStudentProfile = async (
     return response.status === 200
   } catch (error) {
     return false
+  }
+}
+
+export const sendProjectApplication = async (data: Application) => {
+  try {
+    const response = await API.post(`/api/v1/application`, data)
+    return response.status
+  } catch (error) {
+    console.log(error)
   }
 }
