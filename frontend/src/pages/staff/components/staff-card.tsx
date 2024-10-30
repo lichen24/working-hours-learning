@@ -86,7 +86,7 @@ export const StaffCard = ({ profile }: Props) => {
               _hover={{}}
               h={"30px"}
             >
-              <Flex pr={"5px"} pt={"1px"}>
+              <Flex pt={"2px"}>
                 <GoMail color="white" size={"15px"} />
               </Flex>
               <Text fontSize="11px" color={"white"} display={"flex"}>
@@ -194,8 +194,8 @@ export const StaffCard = ({ profile }: Props) => {
             justify={"center"}
             _hover={{ textDecoration: "underline", cursor: "pointer" }}
           >
-            <Flex pl={"4px"}>
-              <BsLinkedin size={"15px"} color="#0077B5" />
+            <Flex pl={"5px"}>
+              <BsLinkedin size={"16px"} color="#0077B5" />
             </Flex>
             <Text fontSize="14px" color="firma.shade">
               LinkedIn
