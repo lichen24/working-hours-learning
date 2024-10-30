@@ -65,6 +65,7 @@ export const MenuWithIcon = ({
             whiteSpace={"nowrap"}
             overflow={"hidden"}
             textOverflow={"ellipsis"}
+            pb={"1rem"}
           >
             {value}
           </Text>

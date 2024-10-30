@@ -126,7 +126,7 @@ export const EditProfile = () => {
 
   return (
     <PageContainer>
-      <Flex align={"center"} w={"80%"} mt={"20px"}>
+      <Flex align={"center"} w={"80%"} my={"20px"}>
         <Link
           to={"/profile/$profileId"}
           params={{ profileId: profile.id }}
@@ -139,7 +139,11 @@ export const EditProfile = () => {
 
         <Text pl={"10px"}>Edit Profile</Text>
       </Flex>
-      <ProfileBackground profile={profile} />
+
+      <Flex w={{ sm: "100%", md: "80%" }}>
+        <ProfileBackground profile={profile} />
+      </Flex>
+
       <Flex
         w={{ sm: "100%", md: "80%" }}
         border={"1px solid #E9ECEF"}
