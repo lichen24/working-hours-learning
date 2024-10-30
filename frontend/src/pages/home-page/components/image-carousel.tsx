@@ -1,8 +1,8 @@
+import { Box, Button, Heading, Link, Text } from "@chakra-ui/react"
 import { useEffect, useState } from "react"
-import { Box, Text, Button, Heading, Link } from "@chakra-ui/react"
+import game from "../../../assets/game.png"
 import homePage from "../../../assets/home-page.png"
 import media from "../../../assets/media.png"
-import game from "../../../assets/game.png"
 
 const slides = [
   {
@@ -49,7 +49,7 @@ export const ImageCarousel = () => {
       display="flex"
       flexDirection="column"
       justifyContent="center"
-      height="100vh"
+      height="70vh"
       width="100%"
       bgColor="black"
       minWidth="320px"
@@ -57,9 +57,8 @@ export const ImageCarousel = () => {
       bgSize="cover"
       bgPosition="right"
       overflow="hidden"
-      style={{
-        backgroundImage: `linear-gradient(to right, black 30%, transparent 50%), url(${slides[currentSlide].bgImage})`,
-      }}
+      backgroundPosition="center"
+      backgroundImage={`linear-gradient(to right, black 30%, transparent 50%), url(${slides[currentSlide].bgImage})`}
     >
       <Box ml="6em">
         <Heading fontSize="50px" mb={3} color="white">
