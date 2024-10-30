@@ -1,4 +1,5 @@
 import React, { useState, forwardRef, useImperativeHandle } from "react"
+import axios from "axios" // Import axios
 import {
   Button,
   Flex,
@@ -22,11 +23,30 @@ export const ApplyPositionForm = forwardRef<unknown, ApplyPositionFormProps>(
 
     const handleSubmit = async (event?: React.FormEvent<HTMLFormElement>) => {
       if (event) event.preventDefault()
-
-      await new Promise((resolve) => setTimeout(resolve, 0))
+      /*await new Promise((resolve) => setTimeout(resolve, 0))
       const message = "Form submitted successfully!"
       setSubmitMessage(message)
-      onSubmitMessage(message) // Gửi message ra ngoài
+      onSubmitMessage(message)*/ // send message outside
+
+      try {
+        // Call API with position, application, priority data
+        const response = await axios.post(
+          "http://localhost:3001/api/v1/application",
+          {
+            position,
+            application,
+            priority,
+          }
+        )
+
+        // Handling responses from API
+        const message = response.data.message || "Form submitted successfully!"
+        setSubmitMessage(message)
+        onSubmitMessage(message) // Send message out
+      } catch (error) {
+        setSubmitMessage("Failed to submit application")
+        onSubmitMessage("Failed to submit application")
+      }
     }
 
     useImperativeHandle(ref, () => ({

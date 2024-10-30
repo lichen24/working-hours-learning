@@ -29,11 +29,14 @@ export const ProjectPage = () => {
   const isMember = project.projectMembers.some(
     ({ userId }) => userId === user?.id
   )
+  {
+    /*Create state to manage modal open/close state,Open modal function / close modal function ,to manage when Apply Position button is clicked */
+  }
 
   const [isOpen, setIsOpen] = useState(false)
   const openModal = () => {
     setIsOpen(true)
-    setSubmitMessage("") // Reset submitMessage khi mở modal
+    setSubmitMessage("") // Reset Message line when opening modal
   }
   const closeModal = () => setIsOpen(false)
 
@@ -96,6 +99,7 @@ export const ProjectPage = () => {
                     ref={formRef}
                     onSubmitMessage={setSubmitMessage}
                   />
+                  {/* print message line when submit button is clicked */}
                   {submitMessage && (
                     <Text color="green.500" mt={4}>
                       {submitMessage}
@@ -105,10 +109,11 @@ export const ProjectPage = () => {
                 <ModalFooter>
                   <Button
                     variant={"white"}
-                    onClick={() => {
+                    /*onClick={() => {
                       setCurrentProjectMembers(true)
                       closeModal()
-                    }}
+                    }}*/
+                    onClick={closeModal}
                   >
                     Cancel
                   </Button>
