@@ -42,6 +42,7 @@ const projectSelectInput = Prisma.validator<Prisma.ProjectSelect>()({
   },
   openPositionsOnProject: {
     select: {
+      id: true,
       count: true,
       role: {
         select: {
@@ -91,7 +92,8 @@ const projectResponseMap = (project: PrismaProjectPayload) => {
 
     // Opens positions and skills
     openPositionsOnProject: project.openPositionsOnProject.map(
-      ({ count, role }) => ({
+      ({ id, count, role }) => ({
+        id: id,
         role: role.name,
         skills: role.rolesOnSkills.map(({ skill }) => skill.name),
         count: count,
