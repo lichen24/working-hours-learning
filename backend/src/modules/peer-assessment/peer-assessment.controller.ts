@@ -3,8 +3,8 @@ import { StatusCodes } from "http-status-codes"
 import { z } from "zod"
 import { courseService } from "../course/course.service"
 import userService from "../users/user.service"
-import { peerAssessmentService } from "./peerAssessment.service"
-import { peerAssessmentValidator } from "./peerAssessment.validator"
+import { peerAssessmentService } from "./peer-assessment.service"
+import { peerAssessmentValidator } from "./peer-assessment.validator"
 
 // Function to get all peer assessments
 const getAllPeerAssessments = async (req: Request, res: Response) => {

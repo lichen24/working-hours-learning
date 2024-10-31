@@ -1,9 +1,9 @@
 import express from "express"
-import { competenceTrackController } from "./competenceTrack.controller"
-import validator from "../../middleware/validator"
-import { competenceTrackValidator } from "./competenceTrack.validator"
-import { permissionMiddleware } from "../../middleware/permission"
 import { authMiddleware } from "../../middleware/auth"
+import { permissionMiddleware } from "../../middleware/permission"
+import validator from "../../middleware/validator"
+import { competenceTrackController } from "./competence-track.controller"
+import { competenceTrackValidator } from "./competence-track.validator"
 
 export const competenceTrackRouter = express.Router()
 

@@ -2,7 +2,7 @@ import { Prisma } from "@prisma/client"
 import { StatusCodes } from "http-status-codes"
 import { client } from "../../db/prisma"
 import { RequestError } from "../../utils/errors"
-import { getCurrentWeekNumber } from "./projectWeek.utils"
+import { getCurrentWeekNumber } from "./project-week.utils"
 
 /**
  * ! NEEDS REFACTORING

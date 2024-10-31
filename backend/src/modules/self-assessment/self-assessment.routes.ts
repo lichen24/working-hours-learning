@@ -1,9 +1,9 @@
 import express from "express"
-import validator from "../../middleware/validator"
 import { authMiddleware } from "../../middleware/auth"
 import { permissionMiddleware } from "../../middleware/permission"
-import { selfAssessmentController } from "./selfAssessment.controller"
-import { selfAssessmentValidator } from "./selfAssessment.validator"
+import validator from "../../middleware/validator"
+import { selfAssessmentController } from "./self-assessment.controller"
+import { selfAssessmentValidator } from "./self-assessment.validator"
 
 export const selfAssessmentRouter = express.Router()
 

@@ -1,9 +1,9 @@
-import { StatusCodes } from "http-status-codes"
 import { Request, Response } from "express"
+import { StatusCodes } from "http-status-codes"
 import { z } from "zod"
-import { projectWeekService } from "./projectWeek.service"
-import { projectWeekValidator } from "./projectWeek.validator"
-import { getCurrentWeekNumber } from "./projectWeek.utils"
+import { projectWeekService } from "./project-week.service"
+import { getCurrentWeekNumber } from "./project-week.utils"
+import { projectWeekValidator } from "./project-week.validator"
 
 /**
  * ! NEEDS REFACTORING
