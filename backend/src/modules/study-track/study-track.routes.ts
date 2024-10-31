@@ -1,9 +1,9 @@
 import express from "express"
-import { studyTrackController } from "./studyTrack.controller"
 import { authMiddleware } from "../../middleware/auth"
 import { permissionMiddleware } from "../../middleware/permission"
 import validator from "../../middleware/validator"
-import { studyTrackValidator } from "./studyTrack.validator"
+import { studyTrackController } from "./study-track.controller"
+import { studyTrackValidator } from "./study-track.validator"
 
 export const studyTrackRouter = express.Router()
 

@@ -1,8 +1,8 @@
 import { Request, Response } from "express"
-import { z } from "zod"
 import { StatusCodes } from "http-status-codes"
-import { competenceTrackService } from "./competenceTrack.service"
-import { competenceTrackValidator } from "./competenceTrack.validator"
+import { z } from "zod"
+import { competenceTrackService } from "./competence-track.service"
+import { competenceTrackValidator } from "./competence-track.validator"
 
 // Function to get all competence tracks
 const getAllCompetenceTracks = async (req: Request, res: Response) => {
