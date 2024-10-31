@@ -1,8 +1,8 @@
 import { Request, Response } from "express"
 import { StatusCodes } from "http-status-codes"
 import { z } from "zod"
-import { studyTrackService } from "./studyTrack.service"
-import { studyTrackValidator } from "./studyTrack.validator"
+import { studyTrackService } from "./study-track.service"
+import { studyTrackValidator } from "./study-track.validator"
 
 // Function to get all study tracks
 const getStudyTracks = async (req: Request, res: Response) => {

@@ -3,8 +3,8 @@ import { StatusCodes } from "http-status-codes"
 import { z } from "zod"
 import { courseService } from "../course/course.service"
 import userService from "../users/user.service"
-import { selfAssessmentService } from "./selfAssessment.service"
-import { selfAssessmentValidator } from "./selfAssessment.validator"
+import { selfAssessmentService } from "./self-assessment.service"
+import { selfAssessmentValidator } from "./self-assessment.validator"
 
 // Function to get all self assessments
 const getAllSelfAssessments = async (req: Request, res: Response) => {
