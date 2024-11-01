@@ -1,7 +1,6 @@
 import React, { useState, forwardRef, useImperativeHandle } from "react"
-import axios from "axios" // Import axios
+
 import {
-  Button,
   Flex,
   FormControl,
   FormLabel,
@@ -12,67 +11,47 @@ import {
 } from "@chakra-ui/react"
 
 interface ApplyPositionFormProps {
-  onSubmitMessage: (message: string) => void
+  onSubmit: (
+    applicationText: string,
+    positionId: string,
+    priority: string
+  ) => void
+  openPositions: { id: string; role: string }[] // Change type depending on actual data structure of openPositions
 }
-export const ApplyPositionForm = forwardRef<unknown, ApplyPositionFormProps>(
-  ({ onSubmitMessage }, ref) => {
-    const [position, setPosition] = useState<string>("")
-    const [application, setApplication] = useState<string>("")
+
+export const ApplyPositionForm = forwardRef(
+  (props: ApplyPositionFormProps, ref) => {
+    const { onSubmit, openPositions } = props
+    const [positionId, setPositionId] = useState<string>("")
+    const [applicationtext, setApplication] = useState<string>("")
     const [priority, setPriority] = useState<string>("")
-    const [submitMessage, setSubmitMessage] = useState<string>("")
-
-    const handleSubmit = async (event?: React.FormEvent<HTMLFormElement>) => {
-      if (event) event.preventDefault()
-      /*await new Promise((resolve) => setTimeout(resolve, 0))
-      const message = "Form submitted successfully!"
-      setSubmitMessage(message)
-      onSubmitMessage(message)*/ // send message outside
-
-      try {
-        // Call API with position, application, priority data
-        const response = await axios.post(
-          "http://localhost:3001/api/v1/application",
-          {
-            position,
-            application,
-            priority,
-          }
-        )
-
-        // Handling responses from API
-        const message = response.data.message || "Form submitted successfully!"
-        setSubmitMessage(message)
-        onSubmitMessage(message) // Send message out
-      } catch (error) {
-        setSubmitMessage("Failed to submit application")
-        onSubmitMessage("Failed to submit application")
-      }
-    }
 
     useImperativeHandle(ref, () => ({
-      submitForm() {
-        handleSubmit()
-      },
+      submitForm: () => handleFormSubmit(),
     }))
+    const handleFormSubmit = () => {
+      onSubmit(applicationtext, positionId, priority)
+    }
 
     return (
-      <form style={{ font: "Poppins" }} onSubmit={handleSubmit}>
-        <Flex direction="column" lineHeight="1.5">
+      <form style={{ font: "Poppins" }} onSubmit={(e) => e.preventDefault()}>
+        <Flex direction="column" lineHeight="1.5" w="100%">
           <FormControl height={"91px"}>
             <FormLabel htmlFor="position">
               Select position <span style={{ color: "red" }}>*</span>
             </FormLabel>
             <Select
               id="position"
-              value={position}
+              value={positionId}
               style={{ borderRadius: "50px", backgroundColor: "#F8F9FA" }}
-              onChange={(e) => setPosition(e.target.value)}
+              onChange={(e) => setPositionId(e.target.value)}
             >
               <option value="">Select a position</option>
-              <option value="position1">Backend Developer</option>
-              <option value="position2">UI/UX Designer</option>
-              <option value="position3">Frontend Developer</option>
-              <option value="position4">Project Manager</option>
+              {openPositions.map((pos) => (
+                <option key={pos.id} value={pos.id}>
+                  {pos.role}
+                </option>
+              ))}
             </Select>
           </FormControl>
 
@@ -82,7 +61,7 @@ export const ApplyPositionForm = forwardRef<unknown, ApplyPositionFormProps>(
             </FormLabel>
             <Textarea
               id="application"
-              value={application}
+              value={applicationtext}
               style={{ borderRadius: "20px", backgroundColor: "#F8F9FA" }}
               onChange={(e) => setApplication(e.target.value)}
               placeholder="Write your application"
@@ -91,7 +70,7 @@ export const ApplyPositionForm = forwardRef<unknown, ApplyPositionFormProps>(
 
           <FormControl height={"130px"}>
             <FormLabel htmlFor="priority">
-              Select wish priority <span style={{ color: "red" }}>*</span>
+              Select priority <span style={{ color: "red" }}>*</span>
             </FormLabel>
             <Select
               id="priority"
@@ -101,6 +80,7 @@ export const ApplyPositionForm = forwardRef<unknown, ApplyPositionFormProps>(
             >
               <option value="">Select a priority</option>
               <option value="high">High</option>
+              <option value="medium">Medium</option>
               <option value="low">Low</option>
             </Select>
             <Text
