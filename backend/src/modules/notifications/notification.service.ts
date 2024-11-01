@@ -1,5 +1,6 @@
 import { Prisma } from "@prisma/client"
 import { StatusCodes } from "http-status-codes"
+import cron from "node-cron"
 import { client } from "../../db/prisma"
 import { RequestError } from "../../utils/errors"
 
@@ -59,6 +60,24 @@ const updateNotification = async (
     data: { isRead: true },
   })
 }
+
+//Function to delete notifications after 30 days
+const deleteOldNotifications = async () => {
+  const date = new Date()
+  date.setHours(0, 0, 0, 0)
+
+  const weekAgo = new Date(date)
+  weekAgo.setDate(date.getDate() - 30)
+  await client.notification.deleteMany({
+    where: { createdAt: { lt: weekAgo } },
+  })
+}
+
+//Delete old notifications every day at 4
+//Currently not active
+cron.schedule("* * * * *", deleteOldNotifications, {
+  timezone: "Europe/Helsinki",
+})
 
 // Function to delete a notification by its ID
 const deleteNotificationById = async (
