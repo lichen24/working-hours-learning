@@ -8,6 +8,7 @@ import { useAuth } from "../../hooks/use-auth"
 import { Route } from "../../routes/_auth/projects/$projectId"
 import { dateFormat } from "../../utils/date-utils"
 import { CreateTable } from "./components/create-table"
+import { Breadcrumbs } from "../../components/breadcrumbs"
 
 export const ProjectPage = () => {
   const project = Route.useLoaderData()
@@ -34,6 +35,10 @@ export const ProjectPage = () => {
         <BsChevronRight size={16} />
 
         <Text pl={"10px"}>{project.name}</Text>
+      </Flex>
+
+      <Flex align={"center"} w={"80%"} mt={"20px"}>
+        <Breadcrumbs></Breadcrumbs>
       </Flex>
 
       <Flex
