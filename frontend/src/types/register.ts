@@ -9,3 +9,13 @@ export interface StudyTrack {
   fullName: string
   shortName: string
 }
+
+export interface RegisterUser {
+  firstName: string
+  lastName: string
+  email: string
+  password: string
+  enrollmentYear: number
+  studyTrackId: string
+  competenceTrackId: string
+}

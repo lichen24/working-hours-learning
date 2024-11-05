@@ -1,23 +1,29 @@
-import { Box, Text, Flex, Heading, Link, Button } from "@chakra-ui/react"
+import { useState, useEffect } from "react"
+import {
+  Box,
+  Text,
+  Flex,
+  Heading,
+  Link,
+  Button,
+  useToast,
+} from "@chakra-ui/react"
+import { useRouter } from "@tanstack/react-router"
 import { ForgotPassImg } from "../login/components/forgot-pass-img"
-import { InputField } from "./components/inputfield"
-import { DropdownList } from "./components/dropdown-list"
+import { InputField } from "./components/input-field"
+import { DropdownList } from "./components/drop-down-list"
 import NameIcon from "../../assets/register-icon.png"
 import LockIcon from "../../assets/lock.png"
 import EmailIcon from "../../assets/sms.png"
 import BookIcon from "../../assets/register-book.png"
 import CalendarIcon from "../../assets/register-calendar.png"
 import UserTagIcon from "../../assets/register-user-tag.png"
-import { useEffect, useState } from "react"
-import { CompetenceTrack, StudyTrack } from "../../types/register"
+import { CompetenceTrack, StudyTrack, RegisterUser } from "../../types/register"
 import {
   fetchCompetenceTracks,
   fetchStudyTracks,
+  createUser,
 } from "../../services/api-services"
-
-// TODO: functionality :)
-// TODO: strong password check, email check, matching password check, no empty fields, ...
-// TODO: confirm email notification
 
 export const Register = () => {
   const [firstName, setFirstName] = useState("")
@@ -25,15 +31,16 @@ export const Register = () => {
   const [email, setEmail] = useState("")
   const [password, setPassword] = useState("")
   const [confirmPassword, setConfirmPassword] = useState("")
+  const [competenceTrackId, setCompetenceTrackId] = useState("")
+  const [studyTrackId, setStudyTrackId] = useState("")
+  const [enrollmentYear, setEnrollmentYear] = useState(0)
+  const toast = useToast()
+  const router = useRouter()
 
   const [competenceTracks, setCompetenceTracks] = useState<CompetenceTrack[]>(
     []
   )
   const [studyTracks, setStudyTracks] = useState<StudyTrack[]>([])
-
-  const [competenceTrack, setCompetenceTrack] = useState("")
-  const [studyTrack, setStudyTrack] = useState("")
-  const [startingYear, setStartingYear] = useState("")
 
   useEffect(() => {
     try {
@@ -54,21 +61,6 @@ export const Register = () => {
     }
   }, [])
 
-  const handleFormSubmit = (e: React.MouseEvent<HTMLButtonElement>) => {
-    e.preventDefault()
-
-    console.log("Form data", {
-      firstName,
-      lastName,
-      email,
-      password,
-      confirmPassword,
-      competenceTrack,
-      studyTrack,
-      startingYear,
-    })
-  }
-
   return (
     <Box bg="white">
       <Flex justifyContent="space-between">
@@ -84,6 +76,8 @@ export const Register = () => {
           fontWeight="500"
           gap="3"
           transform="scale(0.9)"
+          zIndex="1"
+          bg="white"
         >
           <Heading color="black">Welcome to Project Gate!</Heading>
           <Text mt="-2" mb="3">
@@ -138,19 +132,19 @@ export const Register = () => {
             icon={BookIcon}
             heading="Competence Track"
             dropDownOptions={competenceTracks}
-            onChange={(value) => setCompetenceTrack(value)}
+            onChange={(e) => setCompetenceTrackId(e.toString())}
           />
           <DropdownList
             icon={UserTagIcon}
             heading={"Class Code"}
             dropDownOptions={studyTracks}
-            onChange={(value) => setStudyTrack(value)}
+            onChange={(e) => setStudyTrackId(e.toString())}
           />
           <DropdownList
             icon={CalendarIcon}
             heading={"Year of Starting Studies"}
             dropDownOptions={[]}
-            onChange={(value) => setStartingYear(value)}
+            onChange={(e) => setEnrollmentYear(parseInt(e))}
           />
 
           <Button
@@ -159,7 +153,46 @@ export const Register = () => {
             p="6"
             h="56px"
             fontWeight="600"
-            onClick={handleFormSubmit}
+            onClick={async () => {
+              try {
+                const userData: RegisterUser = {
+                  firstName,
+                  lastName,
+                  email,
+                  password,
+                  studyTrackId,
+                  competenceTrackId,
+                  enrollmentYear,
+                }
+                const success = await createUser(userData)
+                if (success) {
+                  toast({
+                    title: "Success",
+                    description: "Successfully registered",
+                    status: "success",
+                    duration: 9000,
+                    isClosable: true,
+                  })
+                  router.navigate({ to: "/login" })
+                } else {
+                  toast({
+                    title: "Error",
+                    description: "There was an error registering",
+                    status: "error",
+                    duration: 9000,
+                    isClosable: true,
+                  })
+                }
+              } catch (error) {
+                toast({
+                  title: "Unexpected error",
+                  description: "Something went wrong, please try again later.",
+                  status: "error",
+                  duration: 9000,
+                  isClosable: true,
+                })
+              }
+            }}
           >
             Register
           </Button>

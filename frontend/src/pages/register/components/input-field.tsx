@@ -10,7 +10,7 @@ import {
 interface Props {
   placeholder: string
   type: string
-  icon: any
+  icon: string
   label: string
   value: string
   onChange: (e: React.ChangeEvent<HTMLInputElement>) => void

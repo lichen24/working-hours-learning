@@ -8,6 +8,7 @@ import {
 } from "../types/profile"
 import { Project } from "../types/project"
 import { Staff } from "../types/staff"
+import { RegisterUser } from "../types/register"
 import { API } from "./config"
 
 export const fetchProjects = async () => {
@@ -149,6 +150,15 @@ export const fetchSkills = async () => {
     .catch(() => {
       throw new Error("Failed to fetch skills.")
     })
+
+  return response
+}
+
+export const createUser = async (userData: RegisterUser) => {
+  const response = await API.post("/api/v1/user", userData).catch((error) => {
+    console.error("Failed to register", error)
+    return null
+  })
 
   return response
 }

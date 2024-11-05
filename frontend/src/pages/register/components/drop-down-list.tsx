@@ -14,7 +14,7 @@ import { CompetenceTrack } from "../../../types/register"
 import { useState } from "react"
 
 interface Props {
-  icon: any
+  icon: string
   heading: string
   dropDownOptions: CompetenceTrack[] | string[]
   onChange: (value: string) => void
@@ -32,7 +32,7 @@ export const DropdownList = ({
   const pastYears = 8
   const yearsArray = Array.from(
     { length: pastYears },
-    (_, i) => currentYear - i - 1
+    (_, i) => currentYear - i
   )
 
   const isCompetenceTrack = (
@@ -104,9 +104,12 @@ export const DropdownList = ({
                       key={index}
                       onClick={() => {
                         const selectedValue = isCompetenceTrack(item)
+                          ? item.id
+                          : item
+                        const displayValue = isCompetenceTrack(item)
                           ? item.fullName
                           : item
-                        setValue(selectedValue)
+                        setValue(displayValue)
                         onChange(selectedValue)
                       }}
                     >
