@@ -25,10 +25,11 @@ export const Breadcrumbs: React.FC = () => {
     const project = projects.find((project) => project.id === id)
     return project ? project.name : null
   }
+  const lastSegments = pathSegments.slice(-2)
 
   return (
     <Breadcrumb separator=">" aria-label="breadcrumb">
-      {pathSegments.map((segment, index) => {
+      {lastSegments.map((segment, index) => {
         const path = "/" + pathSegments.slice(0, index + 1).join("/")
         const projectName = getProjectNameById(segment)
 
