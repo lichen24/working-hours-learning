@@ -155,10 +155,11 @@ export const fetchSkills = async () => {
 }
 
 export const createUser = async (userData: RegisterUser) => {
-  const response = await API.post("/api/v1/user", userData).catch((error) => {
-    console.error("Failed to register", error)
-    return null
-  })
-
-  return response
+  try {
+    const response = await API.post("/api/v1/user", userData)
+    return response
+  } catch (error: any) {
+    console.error("Failed to register")
+    return error.response?.data?.error?.issues || null
+  }
 }

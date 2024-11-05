@@ -34,9 +34,11 @@ export const Register = () => {
   const [competenceTrackId, setCompetenceTrackId] = useState("")
   const [studyTrackId, setStudyTrackId] = useState("")
   const [enrollmentYear, setEnrollmentYear] = useState(0)
+
   const toast = useToast()
   const router = useRouter()
 
+  const [errorMessages, setErrorMessages] = useState<string[]>([])
   const [competenceTracks, setCompetenceTracks] = useState<CompetenceTrack[]>(
     []
   )
@@ -61,11 +63,48 @@ export const Register = () => {
     }
   }, [])
 
+  const handleRegister = async () => {
+    try {
+      const userData: RegisterUser = {
+        firstName,
+        lastName,
+        email,
+        password,
+        studyTrackId,
+        competenceTrackId,
+        enrollmentYear,
+      }
+      const issues = await createUser(userData)
+
+      if (Array.isArray(issues)) {
+        setErrorMessages(issues.map((issue: any) => issue.message))
+      } else {
+        setErrorMessages([])
+        toast({
+          title: "Success",
+          description: "Successfully registered",
+          status: "success",
+          duration: 9000,
+          isClosable: true,
+        })
+        router.navigate({ to: "/login" })
+      }
+    } catch {
+      setErrorMessages([])
+      toast({
+        title: "Unexpected error",
+        description: "Something went wrong, please try again later",
+        status: "error",
+        duration: 9000,
+        isClosable: true,
+      })
+    }
+  }
+
   return (
     <Box bg="white">
       <Flex justifyContent="space-between">
         <ForgotPassImg />
-
         <Flex
           border="#E9ECEF solid 1px"
           p="12"
@@ -83,6 +122,14 @@ export const Register = () => {
           <Text mt="-2" mb="3">
             Enter your details to register and continue with us.
           </Text>
+
+          {errorMessages.length > 0 && (
+            <Box color="firma.red" textAlign="left" bg="red.100" p="5">
+              {errorMessages.map((message) => (
+                <Text key={message}>{message}</Text>
+              ))}
+            </Box>
+          )}
 
           <Flex justifyContent="space-between" width="100%" gap="5">
             <InputField
@@ -136,13 +183,13 @@ export const Register = () => {
           />
           <DropdownList
             icon={UserTagIcon}
-            heading={"Class Code"}
+            heading="Class Code"
             dropDownOptions={studyTracks}
             onChange={(e) => setStudyTrackId(e.toString())}
           />
           <DropdownList
             icon={CalendarIcon}
-            heading={"Year of Starting Studies"}
+            heading="Year of Starting Studies"
             dropDownOptions={[]}
             onChange={(e) => setEnrollmentYear(parseInt(e))}
           />
@@ -153,46 +200,7 @@ export const Register = () => {
             p="6"
             h="56px"
             fontWeight="600"
-            onClick={async () => {
-              try {
-                const userData: RegisterUser = {
-                  firstName,
-                  lastName,
-                  email,
-                  password,
-                  studyTrackId,
-                  competenceTrackId,
-                  enrollmentYear,
-                }
-                const success = await createUser(userData)
-                if (success) {
-                  toast({
-                    title: "Success",
-                    description: "Successfully registered",
-                    status: "success",
-                    duration: 9000,
-                    isClosable: true,
-                  })
-                  router.navigate({ to: "/login" })
-                } else {
-                  toast({
-                    title: "Error",
-                    description: "There was an error registering",
-                    status: "error",
-                    duration: 9000,
-                    isClosable: true,
-                  })
-                }
-              } catch (error) {
-                toast({
-                  title: "Unexpected error",
-                  description: "Something went wrong, please try again later.",
-                  status: "error",
-                  duration: 9000,
-                  isClosable: true,
-                })
-              }
-            }}
+            onClick={handleRegister}
           >
             Register
           </Button>
