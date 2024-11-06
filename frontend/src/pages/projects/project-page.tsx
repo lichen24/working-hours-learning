@@ -28,7 +28,7 @@ export const ProjectPage = () => {
   const isMember = project.projectMembers.some(
     ({ userId }) => userId === user?.id
   )
-
+  console.log("Open Positions on Project:", project.openPositionsOnProject)
   const [isOpen, setIsOpen] = useState(false)
   const openModal = () => {
     setIsOpen(true)
@@ -46,8 +46,15 @@ export const ProjectPage = () => {
     priority: string
   ) => {
     // get available position from backend
-    const position = project.openPositionsOnProject[0]
+    //const position = project.openPositionsOnProject[0]
+    const position = project.openPositionsOnProject.find(
+      (pos) => pos.id === positionId
+    )
 
+    if (!position) {
+      setSubmitMessage("Position not found.")
+      return
+    }
     const data = {
       openPositionId: positionId,
       body: applicationText,

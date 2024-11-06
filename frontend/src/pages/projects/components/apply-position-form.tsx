@@ -23,14 +23,18 @@ export const ApplyPositionForm = forwardRef(
   (props: ApplyPositionFormProps, ref) => {
     const { onSubmit, openPositions } = props
     const [positionId, setPositionId] = useState<string>("")
-    const [applicationtext, setApplication] = useState<string>("")
+    const [applicationText, setApplication] = useState<string>("")
     const [priority, setPriority] = useState<string>("")
 
     useImperativeHandle(ref, () => ({
       submitForm: () => handleFormSubmit(),
     }))
     const handleFormSubmit = () => {
-      onSubmit(applicationtext, positionId, priority)
+      if (!positionId || !applicationText) {
+        alert("Please fill in all required fields.")
+        return
+      }
+      onSubmit(applicationText, positionId, priority)
     }
 
     return (
@@ -61,7 +65,7 @@ export const ApplyPositionForm = forwardRef(
             </FormLabel>
             <Textarea
               id="application"
-              value={applicationtext}
+              value={applicationText}
               style={{ borderRadius: "20px", backgroundColor: "#F8F9FA" }}
               onChange={(e) => setApplication(e.target.value)}
               placeholder="Write your application"
