@@ -6,11 +6,9 @@
 
    - [PostgreSQL](https://www.postgresql.org/download/)
 
-2. Now you can start setting up your `Git` branch.
+2. Now you can start setting up the project from `Git`.
 
-   - Name your branch `firstname-dev`.
-
-     - This is not a normally used practice, but because this is a school project it will make it easier for project members to stay up to date on other members' work.
+   - We are using [feature branches](../git/feature_branches.md).
 
    - Open **GitBash** and run the commands below to clone the `GitLab` repository to your machine.
 
