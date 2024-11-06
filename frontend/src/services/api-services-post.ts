@@ -48,7 +48,9 @@ export const addSkillForUser = async (userId: string, data: any) => {
 
 export const removeSkillFromUser = async (userId: string, data: any) => {
   try {
-    const response = await API.delete(`/api/v1/skills/${userId}/remove`, data)
+    const response = await API.delete(`/api/v1/skills/${userId}/remove`, {
+      data,
+    })
     return response.status
   } catch (error) {
     console.log(error)

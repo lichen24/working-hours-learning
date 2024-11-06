@@ -36,9 +36,6 @@ export const EditProfile = () => {
   }, [])
 
   const handleSubmit = async () => {
-    console.log(profileData)
-    console.log("initial profile", profile)
-
     const studyTrackId = studyTracks.filter(
       (track) => track.fullName === profileData.studentProfile?.studyTrack
     )[0].id
@@ -89,7 +86,7 @@ export const EditProfile = () => {
         isClosable: true,
       })
       setTimeout(() => {
-        //window.location.href = `/profile/${profile.id}`
+        window.location.href = `/profile/${profile.id}`
       }, 2500)
     } else {
       toast({
