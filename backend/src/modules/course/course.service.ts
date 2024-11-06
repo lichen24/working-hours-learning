@@ -29,12 +29,6 @@ const getCoursesByUserId = async (input: Prisma.CoursesOnStudentWhereInput) => {
     select: { course: true },
   })
 
-  if (!courses.length) {
-    throw new RequestError(
-      StatusCodes.NOT_FOUND,
-      "No courses found for this student!"
-    )
-  }
   return courses
 }
 
