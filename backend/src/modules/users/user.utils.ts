@@ -33,6 +33,7 @@ const userSelectInput = Prisma.validator<Prisma.UserSelect>()({
     select: {
       role: {
         select: {
+          id: true,
           name: true,
         },
       },
@@ -45,6 +46,7 @@ const userSelectInput = Prisma.validator<Prisma.UserSelect>()({
     select: {
       skill: {
         select: {
+          id: true,
           name: true,
         },
       },
@@ -120,12 +122,14 @@ const userResponseMap = (user: PrismaUserPayload, isIntern: boolean) => {
 
     // Roles
     roles: user.roles.map((role) => ({
+      id: role.role.id,
       name: role.role.name,
       isInterested: role.isInterested,
     })),
 
     // Skills
     skills: user.skills.map((skill) => ({
+      id: skill.skill.id,
       name: skill.skill.name,
       wantToLearn: skill.wantToLearn,
     })),

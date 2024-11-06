@@ -79,7 +79,7 @@ cp example.env .env
 
 Edit your `.env` file and update the DATABASE_URL:
 
-```
+```bash
 DATABASE_URL="postgresql://your_username:your_password@localhost:5432/projectgate"
 ```
 
@@ -102,7 +102,7 @@ npm run seed:up
 
 ## Troubleshooting
 
-#### Check PostgreSQL Status
+### Check PostgreSQL Status
 
 ```bash
 brew services list
