@@ -3,6 +3,7 @@ import { Notification } from "../types/notification"
 import {
   CompetenceTrack,
   Profile,
+  RoleOnUser,
   SkillOnUser,
   StudyTrack,
 } from "../types/profile"
@@ -148,6 +149,18 @@ export const fetchSkills = async () => {
     })
     .catch(() => {
       throw new Error("Failed to fetch skills.")
+    })
+
+  return response
+}
+
+export const fetchRoles = async () => {
+  const response = await API<RoleOnUser[]>("/api/v1/role")
+    .then(({ data }) => {
+      return data
+    })
+    .catch(() => {
+      throw new Error("Failed to fetch roles.")
     })
 
   return response
