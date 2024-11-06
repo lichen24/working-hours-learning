@@ -1,6 +1,5 @@
 import {
   Box,
-  Divider,
   Flex,
   IconButton,
   Menu,
@@ -12,7 +11,6 @@ import { useEffect, useState } from "react"
 import { BsBell } from "react-icons/bs"
 import { fetchNotifications } from "../../services/api-services"
 import { Notification } from "../../types/notification"
-import { dateFormat } from "../../utils/date-utils"
 
 export const NotificationMenu = () => {
   const [notifications, setNotifications] = useState<Notification[]>([])

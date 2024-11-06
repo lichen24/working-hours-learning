@@ -51,12 +51,9 @@ export const ProfileMenu = ({ available, setAvailable }: Props) => {
             <FontAwesomeIcon icon={faUser} size="lg" />
           )}
 
-          <Flex dir="column">
+          <Flex direction="column">
             <Text>{`${user?.firstName} ${user?.lastName}`}</Text>
             <Text
-              position={"absolute"}
-              top={"33px"}
-              w={"calc(100% - 40px - 24px)"}
               align={"center"}
               color={available ? "firma.main" : "firma.orange"}
               fontSize={"14px"}

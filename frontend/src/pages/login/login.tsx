@@ -1,32 +1,32 @@
-import { useRouter } from "@tanstack/react-router"
-import { useAuth } from "../../hooks/use-auth"
-import { useState } from "react"
-import loginscreen from "../../assets/loginscreen.png"
-import { LoginHeader } from "./components/loginHeader"
-import PGlogo from "../../assets/project-gate-full-logo.svg"
-import lock from "../../assets/lock.png"
-import sms from "../../assets/sms.png"
 import {
-  HStack,
-  Button,
   Box,
-  Flex,
+  Button,
   Center,
-  Image,
-  Text,
-  Tabs,
-  TabList,
-  Tab,
+  Flex,
   FormControl,
   FormLabel,
+  HStack,
+  Image,
   Input,
-  VStack,
-  Link,
-  useMediaQuery,
-  useToast,
   InputGroup,
   InputLeftElement,
+  Link,
+  Tab,
+  TabList,
+  Tabs,
+  Text,
+  useMediaQuery,
+  useToast,
+  VStack,
 } from "@chakra-ui/react"
+import { useRouter } from "@tanstack/react-router"
+import { FormEvent, useState } from "react"
+import lock from "../../assets/lock.png"
+import loginscreen from "../../assets/loginscreen.png"
+import PGlogo from "../../assets/project-gate-full-logo.svg"
+import sms from "../../assets/sms.png"
+import { useAuth } from "../../hooks/use-auth"
+import { LoginHeader } from "./components/loginHeader"
 
 export const Login = () => {
   const { signIn } = useAuth()
@@ -36,6 +36,33 @@ export const Login = () => {
   const [password, setPassword] = useState("")
   const [bigScreen] = useMediaQuery("(min-width: 1600px)")
   const [smallScreen] = useMediaQuery("(max-width: 1600px)")
+
+  const login = async (e: FormEvent<HTMLFormElement>) => {
+    e.preventDefault()
+
+    try {
+      const success = await signIn(email, password)
+      if (success) {
+        await router.invalidate()
+      } else {
+        toast({
+          title: "Login failed",
+          description: "Please double check your credentials and try again.",
+          status: "error",
+          duration: 9000,
+          isClosable: true,
+        })
+      }
+    } catch (error) {
+      toast({
+        title: "Unexpected error",
+        description: "Something went wrong, please try again later.",
+        status: "error",
+        duration: 9000,
+        isClosable: true,
+      })
+    }
+  }
 
   return (
     <Flex w="100%" maxW="1920px" h="940px">
@@ -91,135 +118,112 @@ export const Login = () => {
                 </Tab>
               </TabList>
             </Tabs>
+            <form onSubmit={login}>
+              <VStack align="stretch" w="440px" h="234px">
+                <FormControl id="email">
+                  <FormLabel>E-mail</FormLabel>
+                  <InputGroup>
+                    <InputLeftElement
+                      pl="24px"
+                      h="56px"
+                      pointerEvents="none"
+                      children={<Image src={sms} alt="SMS icon" />}
+                    />
+                    <Input
+                      color="#8385A4"
+                      pl="48px"
+                      h="56px"
+                      type="email"
+                      placeholder="Enter your school e-mail"
+                      value={email}
+                      onChange={(e) => setEmail(e.target.value)}
+                      borderRadius="150px"
+                      fontSize="16px"
+                      fontWeight="500"
+                      backgroundColor="#E9ECEF"
+                      border="1px solid"
+                      borderColor="#F8F9FA"
+                      gap="12px"
+                      mb="16px"
+                    />
+                  </InputGroup>
+                </FormControl>
+                <FormControl id="password">
+                  <FormLabel>Password</FormLabel>
+                  <InputGroup>
+                    <InputLeftElement
+                      pl="24px"
+                      h="56px"
+                      pointerEvents="none"
+                      children={<Image src={lock} alt="LOCK icon" />}
+                    />
+                    <Input
+                      color="#8385A4"
+                      pl="48px"
+                      h="56px"
+                      type="password"
+                      placeholder="Enter your password"
+                      value={password}
+                      onChange={(e) => setPassword(e.target.value)}
+                      borderRadius="150px"
+                      fontSize="16px"
+                      fontWeight="500"
+                      backgroundColor="#E9ECEF"
+                      border="1px solid"
+                      borderColor="#F8F9FA"
+                      gap="12px"
+                      mb="16px"
+                    />
+                  </InputGroup>
+                  <HStack justify="flex-end">
+                    <Link
+                      fontSize="16px"
+                      fontWeight="600"
+                      color="#6473FF"
+                      href="#"
+                    >
+                      Forgot Password
+                    </Link>
+                  </HStack>
+                </FormControl>
+              </VStack>
 
-            <VStack as="form" align="stretch" w="440px" h="234px">
-              <FormControl id="email">
-                <FormLabel>E-mail</FormLabel>
-                <InputGroup>
-                  <InputLeftElement
-                    pl="24px"
-                    h="56px"
-                    pointerEvents="none"
-                    children={<Image src={sms} alt="SMS icon" />}
-                  />
-                  <Input
-                    color="#8385A4"
-                    pl="48px"
-                    h="56px"
-                    type="email"
-                    placeholder="Enter your school e-mail"
-                    value={email}
-                    onChange={(e) => setEmail(e.target.value)}
-                    borderRadius="150px"
-                    fontSize="16px"
-                    fontWeight="500"
-                    backgroundColor="#E9ECEF"
-                    border="1px solid"
-                    borderColor="#F8F9FA"
-                    gap="12px"
-                    mb="16px"
-                  />
-                </InputGroup>
-              </FormControl>
-              <FormControl id="password">
-                <FormLabel>Password</FormLabel>
-                <InputGroup>
-                  <InputLeftElement
-                    pl="24px"
-                    h="56px"
-                    pointerEvents="none"
-                    children={<Image src={lock} alt="LOCK icon" />}
-                  />
-                  <Input
-                    color="#8385A4"
-                    pl="48px"
-                    h="56px"
-                    type="password"
-                    placeholder="Enter your password"
-                    value={password}
-                    onChange={(e) => setPassword(e.target.value)}
-                    borderRadius="150px"
-                    fontSize="16px"
-                    fontWeight="500"
-                    backgroundColor="#E9ECEF"
-                    border="1px solid"
-                    borderColor="#F8F9FA"
-                    gap="12px"
-                    mb="16px"
-                  />
-                </InputGroup>
-                <HStack justify="flex-end">
-                  <Link
-                    fontSize="16px"
-                    fontWeight="600"
-                    color="#6473FF"
-                    href="#"
-                  >
-                    Forgot Password
+              <VStack>
+                <Button
+                  w="440px"
+                  fontSize="16px"
+                  fontWeight="600"
+                  h="56px"
+                  borderRadius="110px"
+                  type="submit"
+                  bg="#6473FF"
+                  color="#E9ECEF"
+                >
+                  Login
+                </Button>
+                <Text
+                  textAlign="center"
+                  color="#8385A4"
+                  fontWeight="500"
+                  fontSize="16px"
+                  mt="16px"
+                >
+                  Don't have an account?{" "}
+                  <Link fontWeight="500" color="#6473FF" href="#">
+                    Register
                   </Link>
-                </HStack>
-              </FormControl>
-            </VStack>
-            <VStack>
-              <Button
-                w="440px"
-                fontSize="16px"
-                fontWeight="600"
-                h="56px"
-                borderRadius="110px"
-                type="button"
-                bg="#6473FF"
-                color="#E9ECEF"
-                onClick={async () => {
-                  try {
-                    const success = await signIn(email, password)
-                    if (success) {
-                      await router.invalidate()
-                    } else {
-                      toast({
-                        title: "Login failed",
-                        description:
-                          "Please double check your credentials and try again.",
-                        status: "error",
-                        duration: 9000,
-                        isClosable: true,
-                      })
-                    }
-                  } catch (error) {
-                    toast({
-                      title: "Unexpected error",
-                      description:
-                        "Something went wrong, please try again later.",
-                      status: "error",
-                      duration: 9000,
-                      isClosable: true,
-                    })
-                  }
-                }}
-              >
-                Login
-              </Button>
-              <Text
-                textAlign="center"
-                color="#8385A4"
-                fontWeight="500"
-                fontSize="16px"
-                mt="16px"
-              >
-                Don't have an account?{" "}
-                <Link fontWeight="500" color="#6473FF" href="#">
-                  Register
-                </Link>
-              </Text>
-              <Button
-                onClick={async () => {
-                  await signIn("some@edu.turkuamk.fi", "password")
-                  await router.invalidate()
-                }}
-              >
-                Login - DEBUG BTN
-              </Button>
-            </VStack>
+                </Text>
+                <Button
+                  type="button"
+                  onClick={async () => {
+                    await signIn("some@edu.turkuamk.fi", "password")
+                    await router.invalidate()
+                  }}
+                >
+                  Login - DEBUG BTN
+                </Button>
+              </VStack>
+            </form>
           </Box>
         </Box>
       </Center>
