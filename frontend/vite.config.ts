@@ -1,5 +1,6 @@
 import { TanStackRouterVite } from "@tanstack/router-vite-plugin"
 import react from "@vitejs/plugin-react"
+import path from "path"
 import { defineConfig } from "vite"
 import { dependencies } from "./package.json"
 
@@ -28,6 +29,11 @@ export default defineConfig({
     port: 3000,
     watch: {
       usePolling: true,
+    },
+  },
+  resolve: {
+    alias: {
+      "@": path.resolve(__dirname, "./src"),
     },
   },
   build: {
