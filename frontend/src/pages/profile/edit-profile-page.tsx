@@ -1,14 +1,12 @@
+import { competenceTrackServices } from "@/services/API/competence-track"
+import { studyTrackServices } from "@/services/API/study-track"
+import { userServices } from "@/services/API/user"
 import { ChevronRightIcon } from "@chakra-ui/icons"
 import { Button, Flex, Text, useToast } from "@chakra-ui/react"
 import { Link } from "@tanstack/react-router"
 import { useEffect, useState } from "react"
 import { PageContainer } from "../../components/page-container"
 import { Route } from "../../routes/_auth/profile.$profileId/edit"
-import {
-  fetchCompetenceTracks,
-  fetchStudyTracks,
-} from "../../services/api-services"
-import { editProfile } from "../../services/api-services-post"
 import { CompetenceTrack, StudyTrack } from "../../types/profile"
 import { Information } from "./components/information"
 import { ProfileBackground } from "./components/profile-background"
@@ -27,12 +25,12 @@ export const EditProfile = () => {
 
     try {
       const fetchCompetenceTracksData = async () => {
-        const data = await fetchCompetenceTracks()
+        const data = await competenceTrackServices.getCompetenceTrack()
         setCompetenceTracks(data)
       }
 
       const fetchStudyTracksData = async () => {
-        const data = await fetchStudyTracks()
+        const data = await studyTrackServices.getStudyTracks()
         setStudyTracks(data)
       }
 
@@ -45,7 +43,7 @@ export const EditProfile = () => {
 
   // TODO: Save studenprofile and skill and role lists
   const updateProfile = async (data: Object) => {
-    const basicProfile: boolean = await editProfile(data)
+    const basicProfile: boolean = await userServices.editProfile(data)
     /* const studentProfile: boolean = await editStudentProfile(
       profileData.id,
       studentProfileData

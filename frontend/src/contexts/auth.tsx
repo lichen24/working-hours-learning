@@ -1,7 +1,7 @@
 import { createContext, useEffect, useState } from "react"
 
+import { authServices } from "@/services/API/auth"
 import { Loading } from "../components/loading"
-import { heartbeat, login, logout } from "../services/api-services"
 import { User } from "../types/auth"
 
 export interface AuthContext {
@@ -24,11 +24,11 @@ export const AuthProvider = ({ children }: Props) => {
   useEffect(() => {
     const initialize = async () => {
       try {
-        const response = await heartbeat()
+        const response = await authServices.heartbeat()
         setUser(response)
       } catch {
         console.error("Failed to initialize auth")
-        await logout()
+        await authServices.logout()
         setUser(null)
       }
       setIsLoading(false)
@@ -39,11 +39,11 @@ export const AuthProvider = ({ children }: Props) => {
   const signIn = async (email: string, password: string) => {
     setIsLoading(true)
     try {
-      const user = await login(email, password)
+      const user = await authServices.login(email, password)
       setUser(user)
       if (user) return true
     } catch {
-      await logout()
+      await authServices.logout()
       setUser(null)
     } finally {
       setIsLoading(false)
@@ -57,7 +57,7 @@ export const AuthProvider = ({ children }: Props) => {
   const signOut = async () => {
     setIsLoading(true)
     try {
-      await logout()
+      await authServices.logout()
       setUser(null)
       return true
     } catch {
