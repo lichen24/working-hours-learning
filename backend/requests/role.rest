@@ -32,7 +32,7 @@ Content-Type: application/json
 }
 
 ### Remove role from user
-PUT http://localhost:3001/api/v1/role/admin/remove
+DELETE http://localhost:3001/api/v1/role/admin/remove
 Content-Type: application/json
 
 {

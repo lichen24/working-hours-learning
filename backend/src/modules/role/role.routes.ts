@@ -44,7 +44,7 @@ roleRouter.put(
 )
 
 //Remove role from user
-roleRouter.put(
+roleRouter.delete(
   "/:userId/remove",
   authMiddleware.verifyOrThrow,
   validator(roleValidator.removeRoleOnUserValidator),
