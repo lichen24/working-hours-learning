@@ -1,5 +1,5 @@
 import { Box, Button, Text } from "@chakra-ui/react"
-import { Link, useRouter } from "@tanstack/react-router"
+import { useRouter } from "@tanstack/react-router"
 import { useAuth } from "../../../hooks/use-auth"
 
 export const AdminPanel = () => {
