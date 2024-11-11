@@ -15,10 +15,12 @@ import { createFileRoute } from '@tanstack/react-router'
 import { Route as rootRoute } from './routes/__root'
 import { Route as LoginImport } from './routes/login'
 import { Route as ForgotPasswordImport } from './routes/forgot-password'
+import { Route as AdminImport } from './routes/admin'
 import { Route as AuthImport } from './routes/_auth'
 import { Route as AuthStaffIndexImport } from './routes/_auth/staff/index'
 import { Route as AuthProjectsIndexImport } from './routes/_auth/projects/index'
 import { Route as AuthProjectsProjectIdImport } from './routes/_auth/projects/$projectId'
+import { Route as AuthAdminDashboardImport } from './routes/_auth/admin/dashboard'
 import { Route as AuthProfileProfileIdIndexImport } from './routes/_auth/profile.$profileId/index'
 import { Route as AuthProfileProfileIdEditImport } from './routes/_auth/profile.$profileId/edit'
 
@@ -41,6 +43,11 @@ const LoginRoute = LoginImport.update({
 
 const ForgotPasswordRoute = ForgotPasswordImport.update({
   path: '/forgot-password',
+  getParentRoute: () => rootRoute,
+} as any)
+
+const AdminRoute = AdminImport.update({
+  path: '/admin',
   getParentRoute: () => rootRoute,
 } as any)
 
@@ -97,6 +104,11 @@ const AuthProjectsProjectIdRoute = AuthProjectsProjectIdImport.update({
   getParentRoute: () => AuthRoute,
 } as any)
 
+const AuthAdminDashboardRoute = AuthAdminDashboardImport.update({
+  path: '/admin/dashboard',
+  getParentRoute: () => AuthRoute,
+} as any)
+
 const AuthProfileProfileIdIndexRoute = AuthProfileProfileIdIndexImport.update({
   path: '/profile/$profileId/',
   getParentRoute: () => AuthRoute,
@@ -118,6 +130,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthImport
       parentRoute: typeof rootRoute
     }
+    '/admin': {
+      id: '/admin'
+      path: '/admin'
+      fullPath: '/admin'
+      preLoaderRoute: typeof AdminImport
+      parentRoute: typeof rootRoute
+    }
     '/forgot-password': {
       id: '/forgot-password'
       path: '/forgot-password'
@@ -137,6 +156,13 @@ declare module '@tanstack/react-router' {
       path: '/'
       fullPath: '/'
       preLoaderRoute: typeof AuthIndexLazyImport
+      parentRoute: typeof AuthImport
+    }
+    '/_auth/admin/dashboard': {
+      id: '/_auth/admin/dashboard'
+      path: '/admin/dashboard'
+      fullPath: '/admin/dashboard'
+      preLoaderRoute: typeof AuthAdminDashboardImport
       parentRoute: typeof AuthImport
     }
     '/_auth/projects/$projectId': {
@@ -207,145 +233,24 @@ declare module '@tanstack/react-router' {
 
 // Create and export the route tree
 
-interface AuthRouteChildren {
-  AuthIndexLazyRoute: typeof AuthIndexLazyRoute
-  AuthProjectsProjectIdRoute: typeof AuthProjectsProjectIdRoute
-  AuthProjectsIndexRoute: typeof AuthProjectsIndexRoute
-  AuthStaffIndexRoute: typeof AuthStaffIndexRoute
-  AuthEventsIndexLazyRoute: typeof AuthEventsIndexLazyRoute
-  AuthPlaybooksIndexLazyRoute: typeof AuthPlaybooksIndexLazyRoute
-  AuthTestIndexLazyRoute: typeof AuthTestIndexLazyRoute
-  AuthWorkingHoursIndexLazyRoute: typeof AuthWorkingHoursIndexLazyRoute
-  AuthProfileProfileIdEditRoute: typeof AuthProfileProfileIdEditRoute
-  AuthProfileProfileIdIndexRoute: typeof AuthProfileProfileIdIndexRoute
-}
-
-const AuthRouteChildren: AuthRouteChildren = {
-  AuthIndexLazyRoute: AuthIndexLazyRoute,
-  AuthProjectsProjectIdRoute: AuthProjectsProjectIdRoute,
-  AuthProjectsIndexRoute: AuthProjectsIndexRoute,
-  AuthStaffIndexRoute: AuthStaffIndexRoute,
-  AuthEventsIndexLazyRoute: AuthEventsIndexLazyRoute,
-  AuthPlaybooksIndexLazyRoute: AuthPlaybooksIndexLazyRoute,
-  AuthTestIndexLazyRoute: AuthTestIndexLazyRoute,
-  AuthWorkingHoursIndexLazyRoute: AuthWorkingHoursIndexLazyRoute,
-  AuthProfileProfileIdEditRoute: AuthProfileProfileIdEditRoute,
-  AuthProfileProfileIdIndexRoute: AuthProfileProfileIdIndexRoute,
-}
-
-const AuthRouteWithChildren = AuthRoute._addFileChildren(AuthRouteChildren)
-
-export interface FileRoutesByFullPath {
-  '': typeof AuthRouteWithChildren
-  '/forgot-password': typeof ForgotPasswordRoute
-  '/login': typeof LoginRoute
-  '/': typeof AuthIndexLazyRoute
-  '/projects/$projectId': typeof AuthProjectsProjectIdRoute
-  '/projects': typeof AuthProjectsIndexRoute
-  '/staff': typeof AuthStaffIndexRoute
-  '/events': typeof AuthEventsIndexLazyRoute
-  '/playbooks': typeof AuthPlaybooksIndexLazyRoute
-  '/test': typeof AuthTestIndexLazyRoute
-  '/working-hours': typeof AuthWorkingHoursIndexLazyRoute
-  '/profile/$profileId/edit': typeof AuthProfileProfileIdEditRoute
-  '/profile/$profileId': typeof AuthProfileProfileIdIndexRoute
-}
-
-export interface FileRoutesByTo {
-  '/forgot-password': typeof ForgotPasswordRoute
-  '/login': typeof LoginRoute
-  '/': typeof AuthIndexLazyRoute
-  '/projects/$projectId': typeof AuthProjectsProjectIdRoute
-  '/projects': typeof AuthProjectsIndexRoute
-  '/staff': typeof AuthStaffIndexRoute
-  '/events': typeof AuthEventsIndexLazyRoute
-  '/playbooks': typeof AuthPlaybooksIndexLazyRoute
-  '/test': typeof AuthTestIndexLazyRoute
-  '/working-hours': typeof AuthWorkingHoursIndexLazyRoute
-  '/profile/$profileId/edit': typeof AuthProfileProfileIdEditRoute
-  '/profile/$profileId': typeof AuthProfileProfileIdIndexRoute
-}
-
-export interface FileRoutesById {
-  __root__: typeof rootRoute
-  '/_auth': typeof AuthRouteWithChildren
-  '/forgot-password': typeof ForgotPasswordRoute
-  '/login': typeof LoginRoute
-  '/_auth/': typeof AuthIndexLazyRoute
-  '/_auth/projects/$projectId': typeof AuthProjectsProjectIdRoute
-  '/_auth/projects/': typeof AuthProjectsIndexRoute
-  '/_auth/staff/': typeof AuthStaffIndexRoute
-  '/_auth/events/': typeof AuthEventsIndexLazyRoute
-  '/_auth/playbooks/': typeof AuthPlaybooksIndexLazyRoute
-  '/_auth/test/': typeof AuthTestIndexLazyRoute
-  '/_auth/working-hours/': typeof AuthWorkingHoursIndexLazyRoute
-  '/_auth/profile/$profileId/edit': typeof AuthProfileProfileIdEditRoute
-  '/_auth/profile/$profileId/': typeof AuthProfileProfileIdIndexRoute
-}
-
-export interface FileRouteTypes {
-  fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths:
-    | ''
-    | '/forgot-password'
-    | '/login'
-    | '/'
-    | '/projects/$projectId'
-    | '/projects'
-    | '/staff'
-    | '/events'
-    | '/playbooks'
-    | '/test'
-    | '/working-hours'
-    | '/profile/$profileId/edit'
-    | '/profile/$profileId'
-  fileRoutesByTo: FileRoutesByTo
-  to:
-    | '/forgot-password'
-    | '/login'
-    | '/'
-    | '/projects/$projectId'
-    | '/projects'
-    | '/staff'
-    | '/events'
-    | '/playbooks'
-    | '/test'
-    | '/working-hours'
-    | '/profile/$profileId/edit'
-    | '/profile/$profileId'
-  id:
-    | '__root__'
-    | '/_auth'
-    | '/forgot-password'
-    | '/login'
-    | '/_auth/'
-    | '/_auth/projects/$projectId'
-    | '/_auth/projects/'
-    | '/_auth/staff/'
-    | '/_auth/events/'
-    | '/_auth/playbooks/'
-    | '/_auth/test/'
-    | '/_auth/working-hours/'
-    | '/_auth/profile/$profileId/edit'
-    | '/_auth/profile/$profileId/'
-  fileRoutesById: FileRoutesById
-}
-
-export interface RootRouteChildren {
-  AuthRoute: typeof AuthRouteWithChildren
-  ForgotPasswordRoute: typeof ForgotPasswordRoute
-  LoginRoute: typeof LoginRoute
-}
-
-const rootRouteChildren: RootRouteChildren = {
-  AuthRoute: AuthRouteWithChildren,
-  ForgotPasswordRoute: ForgotPasswordRoute,
-  LoginRoute: LoginRoute,
-}
-
-export const routeTree = rootRoute
-  ._addFileChildren(rootRouteChildren)
-  ._addFileTypes<FileRouteTypes>()
+export const routeTree = rootRoute.addChildren({
+  AuthRoute: AuthRoute.addChildren({
+    AuthIndexLazyRoute,
+    AuthAdminDashboardRoute,
+    AuthProjectsProjectIdRoute,
+    AuthProjectsIndexRoute,
+    AuthStaffIndexRoute,
+    AuthEventsIndexLazyRoute,
+    AuthPlaybooksIndexLazyRoute,
+    AuthTestIndexLazyRoute,
+    AuthWorkingHoursIndexLazyRoute,
+    AuthProfileProfileIdEditRoute,
+    AuthProfileProfileIdIndexRoute,
+  }),
+  AdminRoute,
+  ForgotPasswordRoute,
+  LoginRoute,
+})
 
 /* prettier-ignore-end */
 
@@ -356,6 +261,7 @@ export const routeTree = rootRoute
       "filePath": "__root.tsx",
       "children": [
         "/_auth",
+        "/admin",
         "/forgot-password",
         "/login"
       ]
@@ -364,6 +270,7 @@ export const routeTree = rootRoute
       "filePath": "_auth.tsx",
       "children": [
         "/_auth/",
+        "/_auth/admin/dashboard",
         "/_auth/projects/$projectId",
         "/_auth/projects/",
         "/_auth/staff/",
@@ -375,6 +282,9 @@ export const routeTree = rootRoute
         "/_auth/profile/$profileId/"
       ]
     },
+    "/admin": {
+      "filePath": "admin.tsx"
+    },
     "/forgot-password": {
       "filePath": "forgot-password.tsx"
     },
@@ -383,6 +293,10 @@ export const routeTree = rootRoute
     },
     "/_auth/": {
       "filePath": "_auth/index.lazy.tsx",
+      "parent": "/_auth"
+    },
+    "/_auth/admin/dashboard": {
+      "filePath": "_auth/admin/dashboard.tsx",
       "parent": "/_auth"
     },
     "/_auth/projects/$projectId": {
