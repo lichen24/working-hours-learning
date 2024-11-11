@@ -4,13 +4,28 @@ import { Footer } from "../components/footer"
 import { Navbar } from "../components/navbar/navbar"
 import { NotFound } from "../components/not-found"
 import { AuthContext } from "../contexts/auth"
+
 interface RouteContext {
   auth: AuthContext
 }
+{
+  /* TODO: Fix this, this is just for development. */
+}
+const RootComponent = () => {
+  const pathname = window.location.pathname
+  const adminRoute = pathname.startsWith("/admin")
 
-export const Route = createRootRouteWithContext<RouteContext>()({
-  notFoundComponent: NotFound,
-  component: () => (
+  if (adminRoute) {
+    return (
+      <>
+        <Outlet />
+        {/* TODO: Remove this before deployment */}
+        <TanStackRouterDevtools />
+      </>
+    )
+  }
+
+  return (
     <>
       <Navbar />
       <Outlet />
@@ -18,5 +33,10 @@ export const Route = createRootRouteWithContext<RouteContext>()({
       {/* TODO: Remove this before deployment */}
       <TanStackRouterDevtools />
     </>
-  ),
+  )
+}
+
+export const Route = createRootRouteWithContext<RouteContext>()({
+  notFoundComponent: NotFound,
+  component: RootComponent,
 })
