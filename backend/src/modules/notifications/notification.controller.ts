@@ -48,10 +48,21 @@ const deleteNotification = async (req: Request, res: Response) => {
   res.sendStatus(StatusCodes.OK)
 }
 
+//Function to delete multiple notifications by title
+const deleteMultipleNotifications = async (req: Request, res: Response) => {
+  const body = req.body as z.infer<
+    typeof notificationValidator.removeMultipleNotificationsValidator
+  >["body"]
+
+  await notificationService.deleteMultipleNotifications(body)
+  res.sendStatus(StatusCodes.OK)
+}
+
 export const notificationController = {
   getNotificationForUser,
   createNotification,
   updateNotification,
   updateAllNotifications,
   deleteNotification,
+  deleteMultipleNotifications,
 }

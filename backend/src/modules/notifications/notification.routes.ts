@@ -1,5 +1,6 @@
 import express from "express"
 import { authMiddleware } from "../../middleware/auth"
+import { permissionMiddleware } from "../../middleware/permission"
 import validator from "../../middleware/validator"
 import { notificationController } from "./notification.controller"
 import { notificationValidator } from "./notification.validator"
@@ -42,4 +43,13 @@ notificationRouter.delete(
   authMiddleware.verifyOrThrow,
   validator(notificationValidator.getNotificationValidator),
   notificationController.deleteNotification
+)
+
+//Delete multiple notifications
+notificationRouter.delete(
+  "/",
+  authMiddleware.verifyOrThrow,
+  permissionMiddleware.isAdmin,
+  validator(notificationValidator.removeMultipleNotificationsValidator),
+  notificationController.deleteMultipleNotifications
 )
