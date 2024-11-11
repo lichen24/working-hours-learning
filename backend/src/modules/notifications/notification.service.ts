@@ -94,6 +94,24 @@ const deleteNotificationById = async (
   await client.notification.delete({ where: unique })
 }
 
+// Function to delete multiple notifications by title
+const deleteMultipleNotifications = async (
+  input: Prisma.NotificationWhereInput
+) => {
+  const existingNotification = await client.notification.findMany({
+    where: { title: input.title },
+  })
+  if (existingNotification.length === 0) {
+    throw new RequestError(
+      StatusCodes.NOT_FOUND,
+      "Notification title not found!"
+    )
+  }
+  await client.notification.deleteMany({
+    where: { title: input.title },
+  })
+}
+
 export const notificationService = {
   getGlobalNotifications,
   getNotificationsByUserId,
@@ -101,4 +119,5 @@ export const notificationService = {
   updateNotification,
   updateAllNotifications,
   deleteNotificationById,
+  deleteMultipleNotifications,
 }

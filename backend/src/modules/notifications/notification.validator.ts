@@ -14,7 +14,14 @@ const createNotificationValidator = z.object({
   }),
 })
 
+const removeMultipleNotificationsValidator = z.object({
+  body: z.object({
+    title: z.string(),
+  }),
+})
+
 export const notificationValidator = {
   getNotificationValidator,
   createNotificationValidator,
+  removeMultipleNotificationsValidator,
 }

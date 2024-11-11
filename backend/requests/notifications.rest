@@ -12,3 +12,11 @@ Content-Type: application/json
 
 ### Delete a notification
 DELETE http://localhost:3001/api/v1/notifications/notification_0
+
+### Delete multiple notifications
+DELETE http://localhost:3001/api/v1/notifications
+Content-Type: application/json
+
+{
+    "title": "notification_5"
+}
