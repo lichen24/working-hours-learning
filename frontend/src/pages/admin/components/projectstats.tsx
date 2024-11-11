@@ -1,6 +1,6 @@
 import { Box, Grid, SimpleGrid, Text } from "@chakra-ui/react"
 import { useEffect, useState } from "react"
-import { fetchProjects } from "../../../services/api-services"
+import { projectServices } from "../../../services/API/project"
 
 interface ProjectStats {
   total: number
@@ -20,16 +20,18 @@ export const ProjectStatbox = () => {
   useEffect(() => {
     const getProjects = async () => {
       try {
-        const projects = await fetchProjects()
+        const projects = await projectServices.getProjects()
 
         setProjectStats({
           total: projects.length,
-          ongoing: projects.filter((project) => project.status === "ONGOING")
-            .length,
-          upcoming: projects.filter((project) => project.status === "UPCOMING")
-            .length,
+          ongoing: projects.filter(
+            (project: any) => project.status === "ONGOING"
+          ).length,
+          upcoming: projects.filter(
+            (project: any) => project.status === "UPCOMING"
+          ).length,
           completed: projects.filter(
-            (project) => project.status === "COMPLETED"
+            (project: any) => project.status === "COMPLETED"
           ).length,
         })
       } catch (error) {
