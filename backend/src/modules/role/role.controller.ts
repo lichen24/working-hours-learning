@@ -51,7 +51,7 @@ const addRoleOnUser = async (req: Request, res: Response) => {
     typeof roleValidator.addRoleOnUserValidator
   >["params"]
 
-  if ((await req.user?.userId) !== userId) {
+  if (req.user?.userId !== userId) {
     throw new RequestError(StatusCodes.UNAUTHORIZED, " Not allowed")
   }
 
@@ -68,23 +68,21 @@ const addRoleOnUser = async (req: Request, res: Response) => {
 
 // Remove role from user
 const removeRoleOnUser = async (req: Request, res: Response) => {
-  const { userId } = req.params as z.infer<
+  const params = req.params as z.infer<
     typeof roleValidator.removeRoleOnUserValidator
   >["params"]
 
-  if ((await req.user?.userId) !== userId) {
+  if (req.user?.userId !== params.userId) {
     throw new RequestError(StatusCodes.UNAUTHORIZED, " Not allowed")
   }
-
   const body = req.body as z.infer<
     typeof roleValidator.removeRoleOnUserValidator
   >["body"]
 
-  await roleService.removeRoleOnUser(
-    { id: userId },
-    { userId: userId, roleId: body.role },
-    body
-  )
+  await roleService.removeRoleOnUser({
+    userId: params.userId,
+    roleId: body.role,
+  })
   res.sendStatus(StatusCodes.OK)
 }
 

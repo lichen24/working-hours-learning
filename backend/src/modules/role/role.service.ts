@@ -2,7 +2,7 @@ import { Prisma } from "@prisma/client"
 import { StatusCodes } from "http-status-codes"
 import { client } from "../../db/prisma"
 import { RequestError } from "../../utils/errors"
-import { removeRoleOnUser, updateRoleOnUser } from "./role.types"
+import { updateRoleOnUser } from "./role.types"
 
 //Function to get all roles
 const getAllRoles = async () => {
@@ -81,23 +81,16 @@ const addRoleOnUser = async (
 
 // Function to remove role from user
 const removeRoleOnUser = async (
-  unique: Prisma.UserWhereUniqueInput,
-  roleUserId: Prisma.RolesOnUserUserIdRoleIdCompoundUniqueInput,
-  input: removeRoleOnUser
+  roleUserId: Prisma.RolesOnUserUserIdRoleIdCompoundUniqueInput
 ) => {
-  const existingRoleOnUser = await client.rolesOnUser.findMany({
-    where: { roleId: input.role, userId: unique.id },
+  const existingRoleOnUser = await client.rolesOnUser.findUnique({
+    where: { userId_roleId: roleUserId },
   })
-  if (existingRoleOnUser.length === 0) {
+  if (!existingRoleOnUser) {
     throw new RequestError(StatusCodes.NOT_FOUND, "No role on user")
   }
-  await client.user.update({
-    where: unique,
-    data: {
-      roles: {
-        delete: { userId_roleId: roleUserId },
-      },
-    },
+  await client.rolesOnUser.delete({
+    where: { userId_roleId: roleUserId },
   })
 }
 
