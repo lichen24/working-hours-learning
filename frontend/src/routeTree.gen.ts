@@ -15,7 +15,6 @@ import { createFileRoute } from '@tanstack/react-router'
 import { Route as rootRoute } from './routes/__root'
 import { Route as LoginImport } from './routes/login'
 import { Route as ForgotPasswordImport } from './routes/forgot-password'
-import { Route as AdminImport } from './routes/admin'
 import { Route as AuthImport } from './routes/_auth'
 import { Route as AuthStaffIndexImport } from './routes/_auth/staff/index'
 import { Route as AuthProjectsIndexImport } from './routes/_auth/projects/index'
@@ -43,11 +42,6 @@ const LoginRoute = LoginImport.update({
 
 const ForgotPasswordRoute = ForgotPasswordImport.update({
   path: '/forgot-password',
-  getParentRoute: () => rootRoute,
-} as any)
-
-const AdminRoute = AdminImport.update({
-  path: '/admin',
   getParentRoute: () => rootRoute,
 } as any)
 
@@ -128,13 +122,6 @@ declare module '@tanstack/react-router' {
       path: ''
       fullPath: ''
       preLoaderRoute: typeof AuthImport
-      parentRoute: typeof rootRoute
-    }
-    '/admin': {
-      id: '/admin'
-      path: '/admin'
-      fullPath: '/admin'
-      preLoaderRoute: typeof AdminImport
       parentRoute: typeof rootRoute
     }
     '/forgot-password': {
@@ -247,7 +234,6 @@ export const routeTree = rootRoute.addChildren({
     AuthProfileProfileIdEditRoute,
     AuthProfileProfileIdIndexRoute,
   }),
-  AdminRoute,
   ForgotPasswordRoute,
   LoginRoute,
 })
@@ -261,7 +247,6 @@ export const routeTree = rootRoute.addChildren({
       "filePath": "__root.tsx",
       "children": [
         "/_auth",
-        "/admin",
         "/forgot-password",
         "/login"
       ]
@@ -281,9 +266,6 @@ export const routeTree = rootRoute.addChildren({
         "/_auth/profile/$profileId/edit",
         "/_auth/profile/$profileId/"
       ]
-    },
-    "/admin": {
-      "filePath": "admin.tsx"
     },
     "/forgot-password": {
       "filePath": "forgot-password.tsx"
