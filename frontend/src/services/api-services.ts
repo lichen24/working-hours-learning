@@ -37,6 +37,18 @@ export const fetchProjectById = async (projectId: string) => {
   return response
 }
 
+export const fetchApplication = async (userId: string) => {
+  const response = await API(`/api/v1/application/user/${userId}`)
+    .then(({ data }) => {
+      return data
+    })
+    .catch(() => {
+      throw new Error(`Failed to fetch applications for user id: ${userId}`)
+    })
+
+  return response
+}
+
 export const fetchProfile = async (id: string) => {
   const response = await API<Profile>(`/api/v1/user/${id}`)
     .then(({ data }) => {

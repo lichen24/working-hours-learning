@@ -1,4 +1,4 @@
-import { Heading, Box, Text } from "@chakra-ui/react"
+import { Heading, Box, Text, Flex } from "@chakra-ui/react"
 import { PageContainer } from "../../components/page-container"
 import { HeroImage } from "../../components/hero-image"
 import projectsPageHero from "../../assets/projects-page-hero.png"
@@ -11,16 +11,17 @@ export const Events = () => {
   return (
     <PageContainer>
       <HeroImage img={projectsPageHero} />
-      <Box>
-        <Heading
-          transform="translate(-100%, -230%)"
-          color="white"
-          p={4}
-          borderRadius="md"
-        >
+      <Flex
+        direction="column"
+        top="-150px"
+        position="relative"
+        w="80%"
+        maxW="80%"
+      >
+        <Heading color="white" p={4} borderRadius="md">
           Social and Events
         </Heading>
-      </Box>
+      </Flex>
       <>
         <Box display="flex-wrap" mr="auto" ml="175px" mt="-40px">
           <Heading size="lg" mb={3}>
