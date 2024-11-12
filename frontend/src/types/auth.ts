@@ -30,5 +30,5 @@ export enum Privilege {
   SOME = "SOME",
   QA = "QA",
   PM = "PM",
-  SUPER_ADMIN = "SUPER_ADMIN",
+  SUPERADMIN = "SUPERADMIN",
 }
