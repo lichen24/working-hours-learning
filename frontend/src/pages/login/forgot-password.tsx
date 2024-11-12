@@ -1,14 +1,54 @@
 import { useState } from "react"
-import { Box, Text, Flex, Heading, Button, Link } from "@chakra-ui/react"
+import {
+  Box,
+  Text,
+  Flex,
+  Heading,
+  Button,
+  Link,
+  useToast,
+} from "@chakra-ui/react"
+import { useRouter } from "@tanstack/react-router"
 import { InputField } from "../register/components/input-field"
 import { ForgotPassImg } from "./components/forgot-pass-img"
 import EmailIcon from "../../assets/sms.png"
+import { forgotPassword } from "../../services/api-services"
 
 export const ForgotPassword = () => {
   const [email, setEmail] = useState("")
+  const toast = useToast()
+  const router = useRouter()
 
-  const handleForgotPass = () => {
-    console.log(email)
+  const handleForgotPass = async () => {
+    try {
+      const response = await forgotPassword(email)
+      if (response?.status === 200) {
+        toast({
+          title: "Success",
+          description: "Password reset link has been sent to your email",
+          status: "success",
+          duration: 9000,
+          isClosable: true,
+        })
+        router.navigate({ to: "/login" })
+      } else {
+        toast({
+          title: "Error",
+          description: "Please check that your email is correct and try again",
+          status: "error",
+          duration: 9000,
+          isClosable: true,
+        })
+      }
+    } catch {
+      toast({
+        title: "Error",
+        description: "Something went wrong, please try again later",
+        status: "error",
+        duration: 9000,
+        isClosable: true,
+      })
+    }
   }
 
   return (
@@ -33,15 +73,14 @@ export const ForgotPassword = () => {
             Enter your registered email to get reset password link.
           </Text>
 
-          <Text textAlign="left" color="black" mt="8" mb="-2">
-            E-mail
-            <Text display="inline" color="firma.red">
-              *
+          <Flex justifyContent="flex-start" mb="-2" mt="8">
+            <Text textAlign="left" color="black" mr="1px">
+              E-mail
             </Text>
-          </Text>
+            <Text color="firma.red">*</Text>
+          </Flex>
 
           <InputField
-            label=""
             placeholder="Enter your School e-mail"
             type="email"
             icon={EmailIcon}
@@ -60,7 +99,7 @@ export const ForgotPassword = () => {
             Get link
           </Button>
 
-          <Text mt="6">
+          <Text mt="4">
             Already have an account?{" "}
             <Link href="/login" color="firma.main" textDecor="underline">
               Login

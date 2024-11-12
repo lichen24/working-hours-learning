@@ -163,3 +163,15 @@ export const createUser = async (userData: RegisterUser) => {
     return error.response?.data?.error?.issues || null
   }
 }
+
+export const forgotPassword = async (email: string) => {
+  try {
+    const response = await API.post("/api/v1/user/request-password-reset", {
+      email,
+    })
+    return response
+  } catch (error) {
+    console.error("Failed to request password reset", error)
+    return null
+  }
+}

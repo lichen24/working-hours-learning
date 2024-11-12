@@ -11,7 +11,7 @@ interface Props {
   placeholder: string
   type: string
   icon: string
-  label: string
+  label?: string
   value: string
   onChange: (e: React.ChangeEvent<HTMLInputElement>) => void
 }
