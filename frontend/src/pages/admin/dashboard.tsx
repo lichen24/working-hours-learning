@@ -1,5 +1,5 @@
 import { Flex } from "@chakra-ui/react"
-import { AdminPanel } from "./components/adminpanel"
+import { AdminPanel } from "./components/AdminPanel"
 import { SearchBar } from "./components/searchbar"
 import { DashboardHeader } from "./components/dashboardheader"
 import { ProjectStatbox } from "./components/projectstats"
@@ -12,7 +12,6 @@ export const Dashboard = () => {
       <SearchBar />
       <DashboardHeader title="Overview" />
       <ProjectStatbox />
-      <StaffStats />
     </Flex>
   )
 }
