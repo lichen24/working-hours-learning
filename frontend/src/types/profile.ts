@@ -69,6 +69,7 @@ export interface Profile {
   isAvailable: boolean
   privilege: Privilege
   lastLogin: string // ISO date string
+  isIntern: boolean
 
   // Profile
   bio: string | null
