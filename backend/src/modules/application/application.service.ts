@@ -1,13 +1,12 @@
-import { Prisma } from "@prisma/client"
+import { Prisma, Privilege } from "@prisma/client"
 import { StatusCodes } from "http-status-codes"
 import { client } from "../../db/prisma"
 import { RequestError } from "../../utils/errors"
-import { courseService } from "../course/course.service"
-import { applicationUtils } from "./application.utils"
-import { JWTPayload } from "../../utils/jwt"
+import { JwtTokenPayload } from "../../utils/jwt"
 import { permissionMap } from "../../utils/permission"
-import { Privilege } from "@prisma/client"
+import { courseService } from "../course/course.service"
 import { projectService } from "../project/project.service"
+import { applicationUtils } from "./application.utils"
 
 // Function to get all applications
 const getAllApplications = async () => {
@@ -24,7 +23,7 @@ const getAllApplications = async () => {
 // Function to get all applications by user's ID
 const getApplicationsByUserId = async (
   input: Prisma.ApplicationsOnProjectWhereInput,
-  user: JWTPayload
+  user: JwtTokenPayload
 ) => {
   const applications = await client.applicationsOnProject.findMany({
     where: input,
@@ -53,7 +52,7 @@ const getApplicationsByUserId = async (
 // Function to get application by it's ID
 const getApplicationById = async (
   unique: Prisma.ApplicationsOnProjectWhereUniqueInput,
-  user: JWTPayload
+  user: JwtTokenPayload
 ) => {
   const application = await client.applicationsOnProject.findUnique({
     where: unique,
@@ -80,7 +79,7 @@ const getApplicationById = async (
 // Function to get applications by project's ID
 const getApplicationsByProjectId = async (
   input: Prisma.ApplicationsOnProjectWhereInput,
-  user: JWTPayload
+  user: JwtTokenPayload
 ) => {
   const applications = await client.applicationsOnProject.findMany({
     where: input,
@@ -221,7 +220,7 @@ const createApplication = async (
 const updateApplicationById = async (
   unique: Prisma.ApplicationsOnProjectWhereUniqueInput,
   input: Prisma.ApplicationsOnProjectUpdateInput,
-  user: JWTPayload
+  user: JwtTokenPayload
 ) => {
   const existingApplication = await client.applicationsOnProject.findUnique({
     where: unique,

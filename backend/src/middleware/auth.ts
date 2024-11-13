@@ -3,7 +3,13 @@ import { StatusCodes } from "http-status-codes"
 import jwt from "jsonwebtoken"
 import { client } from "../db/prisma"
 import { RequestError } from "../utils/errors"
-import { JWTPayload, JWT_ALG, JWT_ISSUER, JWT_PUBLIC_KEY } from "../utils/jwt"
+import {
+  JWT_ACCESS_TOKEN_COOKIE,
+  JWT_ACCESS_TOKEN_PUBLIC_KEY,
+  JWT_ALG,
+  JWT_ISSUER,
+  JwtTokenPayload,
+} from "../utils/jwt"
 
 /**
  * Verifies the access token and, if the token is valid, adds the authenticated
@@ -12,7 +18,7 @@ import { JWTPayload, JWT_ALG, JWT_ISSUER, JWT_PUBLIC_KEY } from "../utils/jwt"
  * If verification fails, continue handling the request without the req.user having been set.
  */
 function verifyAndContinue(req: Request, res: Response, next: NextFunction) {
-  const token = req.cookies["auth-token"]
+  const token = req.cookies[JWT_ACCESS_TOKEN_COOKIE]
 
   if (!token) {
     return next()
@@ -20,14 +26,14 @@ function verifyAndContinue(req: Request, res: Response, next: NextFunction) {
 
   jwt.verify(
     token,
-    JWT_PUBLIC_KEY,
+    JWT_ACCESS_TOKEN_PUBLIC_KEY,
     { algorithms: [JWT_ALG], issuer: JWT_ISSUER },
     (err, decoded) => {
       if (err || !decoded) {
         res.clearCookie("auth-token")
         return next()
       }
-      req.user = decoded as JWTPayload
+      req.user = decoded as JwtTokenPayload
 
       const user = client.user.findUnique({ where: { id: req.user.userId } })
       if (!user) {
@@ -41,7 +47,7 @@ function verifyAndContinue(req: Request, res: Response, next: NextFunction) {
 }
 
 function verifyOrThrow(req: Request, res: Response, next: NextFunction) {
-  const token = req.cookies["auth-token"]
+  const token = req.cookies[JWT_ACCESS_TOKEN_COOKIE]
 
   if (!token) {
     throw new RequestError(StatusCodes.UNAUTHORIZED, "Not logged in")
@@ -49,14 +55,14 @@ function verifyOrThrow(req: Request, res: Response, next: NextFunction) {
 
   jwt.verify(
     token,
-    JWT_PUBLIC_KEY,
+    JWT_ACCESS_TOKEN_PUBLIC_KEY,
     { algorithms: [JWT_ALG], issuer: JWT_ISSUER },
     (err, decoded) => {
       if (err || !decoded) {
         res.clearCookie("auth-token")
         throw new RequestError(StatusCodes.UNAUTHORIZED, "Invalid token")
       }
-      req.user = decoded as JWTPayload
+      req.user = decoded as JwtTokenPayload
 
       const user = client.user.findUnique({ where: { id: req.user.userId } })
       if (!user) {

@@ -80,6 +80,16 @@ CREATE TABLE "self_assessments" (
 );
 
 -- CreateTable
+CREATE TABLE "refresh-tokens" (
+    "token" TEXT NOT NULL,
+    "userId" TEXT,
+    "createdAt" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    "expiresAt" TIMESTAMP(3) NOT NULL,
+
+    CONSTRAINT "refresh-tokens_pkey" PRIMARY KEY ("token")
+);
+
+-- CreateTable
 CREATE TABLE "courses" (
     "id" TEXT NOT NULL,
     "name" TEXT NOT NULL,
@@ -527,6 +537,9 @@ ALTER TABLE "self_assessments" ADD CONSTRAINT "self_assessments_courseId_fkey" F
 
 -- AddForeignKey
 ALTER TABLE "self_assessments" ADD CONSTRAINT "self_assessments_projectId_fkey" FOREIGN KEY ("projectId") REFERENCES "projects"("id") ON DELETE RESTRICT ON UPDATE CASCADE;
+
+-- AddForeignKey
+ALTER TABLE "refresh-tokens" ADD CONSTRAINT "refresh-tokens_userId_fkey" FOREIGN KEY ("userId") REFERENCES "users"("id") ON DELETE SET NULL ON UPDATE CASCADE;
 
 -- AddForeignKey
 ALTER TABLE "course_students" ADD CONSTRAINT "course_students_courseId_fkey" FOREIGN KEY ("courseId") REFERENCES "courses"("id") ON DELETE RESTRICT ON UPDATE CASCADE;
