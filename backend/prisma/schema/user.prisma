@@ -41,6 +41,7 @@ model User {
     management            ManagementOnUser[]
     usersOnNDAProject     UsersOnNDAProject[]
     userConfirmationToken UserConfirmationToken[]
+    refreshToken RefreshToken[]
 
     userSettings UserSettings?
 

@@ -1,7 +1,12 @@
 import { Request, Response } from "express"
 import { StatusCodes } from "http-status-codes"
 import { RequestError } from "../../utils/errors"
-import { JWT_EXPIRES_IN_MS } from "../../utils/jwt"
+import {
+  JWT_ACCESS_TOKEN_COOKIE,
+  JWT_ACCESS_TOKEN_EXPIRES_IN,
+  JWT_REFRESH_TOKEN_COOKIE,
+  JWT_REFRESH_TOKEN_EXPIRES_IN,
+} from "../../utils/jwt"
 import { courseService } from "../course/course.service"
 import userService from "../users/user.service"
 import { userUtils } from "../users/user.utils"
@@ -15,14 +20,32 @@ const loginRoute = async (req: Request, res: Response) => {
     )
   }
 
-  const token = await authService.login(req.body.email, req.body.password)
+  const tokens = await authService.login(req.body.email, req.body.password)
 
   res
-    .cookie("auth-token", token, {
+    .cookie(JWT_ACCESS_TOKEN_COOKIE, tokens.accessToken, {
       httpOnly: true,
-      maxAge: JWT_EXPIRES_IN_MS,
+      maxAge: JWT_ACCESS_TOKEN_EXPIRES_IN,
     })
-    .sendStatus(StatusCodes.OK)
+    .cookie(JWT_REFRESH_TOKEN_COOKIE, tokens.refreshToken, {
+      httpOnly: true,
+      maxAge: JWT_REFRESH_TOKEN_EXPIRES_IN,
+    })
+    .status(StatusCodes.OK)
+    .send()
+}
+
+const refreshAccessToken = async (req: Request, res: Response) => {
+  const refreshTokenCookie = req.cookies[JWT_REFRESH_TOKEN_COOKIE]
+  const accessToken = await authService.refreshAccessToken(refreshTokenCookie)
+
+  res
+    .cookie(JWT_ACCESS_TOKEN_COOKIE, accessToken, {
+      httpOnly: true,
+      maxAge: JWT_ACCESS_TOKEN_EXPIRES_IN,
+    })
+    .status(StatusCodes.OK)
+    .json({ expiresIn: JWT_ACCESS_TOKEN_EXPIRES_IN - 1000 * 60 * 5 })
 }
 
 /**
@@ -48,11 +71,21 @@ const heartbeatRoute = async (req: Request, res: Response) => {
 }
 
 const logoutRoute = async (req: Request, res: Response) => {
-  res.clearCookie("auth-token").sendStatus(StatusCodes.OK)
+  if (req.user) {
+    const refreshTokenCookie = req.cookies[JWT_REFRESH_TOKEN_COOKIE]
+    await authService.logout(refreshTokenCookie)
+  }
+
+  res
+    .clearCookie(JWT_ACCESS_TOKEN_COOKIE)
+    .clearCookie(JWT_REFRESH_TOKEN_COOKIE)
+    .status(StatusCodes.OK)
+    .send()
 }
 
 export const authController = {
   loginRoute,
   heartbeatRoute,
+  refreshAccessToken,
   logoutRoute,
 }

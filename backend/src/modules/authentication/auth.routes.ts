@@ -11,11 +11,11 @@ authRouter.get(
   authController.heartbeatRoute
 )
 
+// Refresh token route
+authRouter.get("/refresh-access-token", authController.refreshAccessToken)
+
 // Login route
 authRouter.post("/login", authController.loginRoute)
 
 // Logout route
-// It clears the auth token cookie.
-// Using this is optional, but recommended.
-// This is because there might be changes to the authentication flow which may make this a required step
 authRouter.delete("/logout", authController.logoutRoute)
