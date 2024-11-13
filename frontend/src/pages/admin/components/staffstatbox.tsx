@@ -68,6 +68,19 @@ export const StaffStats = () => {
               borderRadius="8px"
               border={`1px solid ${box.borderColor}`}
             >
+              {/* PLACEHOLDER for dynamic data
+              <Text
+                position="absolute"
+                top="15px"
+                left="20px"
+                fontSize="24px"
+                fontWeight="500"
+                color={box.textColor}
+                fontStyle="Poppins"
+              >
+                {box.value}
+              </Text>
+              */}
               <Text
                 fontSize="16px"
                 color={box.textColor}

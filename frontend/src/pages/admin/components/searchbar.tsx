@@ -13,7 +13,7 @@ export const SearchBar = () => {
         bg="#FFFFFF"
         color="#747474"
         fontStyle="Poppins"
-        fontWeight="semibold"
+        fontWeight="500"
         fontSize="20px"
         placeholder="Search..."
         border="1px solid #E9ECEF"
