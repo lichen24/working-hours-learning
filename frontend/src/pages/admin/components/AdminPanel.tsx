@@ -12,6 +12,8 @@ export const AdminPanel = () => {
     "Projects", // Link to /admin/projects
     "Events & SoMe", // Link to /admin/events
     "Admin Settings", // Link to /admin/settings
+    "Resources", // link to admin/resources
+    "Working Hours", // Link to /admin/workinghours
   ]
 
   return (
