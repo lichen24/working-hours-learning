@@ -33,8 +33,24 @@ const heartbeat = async () => {
   return response
 }
 
+const refreshAccessToken = async () => {
+  const response = await API.get<{ expiresIn: number }>(
+    "/api/v1/auth/refresh-access-token"
+  )
+    .then(({ data }) => {
+      return data
+    })
+    .catch(() => {
+      console.error("Failed to refresh access token")
+      return null
+    })
+
+  return response
+}
+
 export const authServices = {
   login,
   logout,
   heartbeat,
+  refreshAccessToken,
 }
