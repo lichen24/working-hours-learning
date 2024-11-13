@@ -22,11 +22,25 @@ export const editStudentProfile = async (
   }
 }
 
+/*export const sendProjectApplication = async (data: Application) => {
+  try {
+    const response = await API.post(`/api/v1/application`, data)
+    return response.status
+  } catch (error: any) {
+    console.log(error)
+  }
+}*/
 export const sendProjectApplication = async (data: Application) => {
   try {
     const response = await API.post(`/api/v1/application`, data)
     return response.status
-  } catch (error) {
+  } catch (error: any) {
     console.log(error)
+    console.log("Error details: ", error.response?.data)
+    const errorMessage =
+      error.response?.data?.message ||
+      "An error occurred during the submission."
+    // Throw errors with detailed messages
+    throw new Error(`Failed to submit application: ${errorMessage}`)
   }
 }

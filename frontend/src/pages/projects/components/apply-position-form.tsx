@@ -1,4 +1,5 @@
-import React, { useState, forwardRef, useImperativeHandle } from "react"
+import { useState, forwardRef, useImperativeHandle } from "react"
+import { sendProjectApplication } from "../../../services/api-services-post"
 
 import {
   Flex,
@@ -8,38 +9,75 @@ import {
   Text,
   Textarea,
   useColorModeValue,
+  Alert,
+  AlertIcon,
+  Box,
 } from "@chakra-ui/react"
 
 interface ApplyPositionFormProps {
-  onSubmit: (
-    applicationText: string,
-    positionId: string,
-    priority: string
-  ) => void
-  openPositions: { id: string; role: string }[] // Change type depending on actual data structure of openPositions
+  openPositions: { id: string; role: string }[]
 }
 
 export const ApplyPositionForm = forwardRef(
   (props: ApplyPositionFormProps, ref) => {
-    const { onSubmit, openPositions } = props
+    const { openPositions } = props
     const [positionId, setPositionId] = useState<string>("")
     const [applicationText, setApplication] = useState<string>("")
     const [priority, setPriority] = useState<string>("")
+    const [errorMessage, setErrorMessage] = useState<string>("")
+    const [successMessage, setSuccessMessage] = useState<string>("")
 
+    // Exposes the submitForm function to parent component via ref
     useImperativeHandle(ref, () => ({
       submitForm: () => handleFormSubmit(),
     }))
-    const handleFormSubmit = () => {
+
+    // Handles form submission
+    const handleFormSubmit = async () => {
       if (!positionId || !applicationText) {
         alert("Please fill in all required fields.")
         return
       }
-      onSubmit(applicationText, positionId, priority)
+
+      // Finds the selected position in the list of open positions
+      const position = openPositions.find((pos) => pos.id === positionId)
+      if (!position) {
+        setErrorMessage("Position not found.")
+
+        return
+      }
+
+      // Prepares application data for API call
+      const data = {
+        openPositionId: positionId,
+        body: applicationText,
+        role: position.role,
+        priority: priority === "high" ? 2 : priority === "medium" ? 1 : 0,
+      }
+
+      try {
+        await sendProjectApplication(data) // Attempts to submit application via API
+        setSuccessMessage("Application submitted successfully!") // Sets success message if successful
+
+        setErrorMessage("")
+      } catch (error: any) {
+        setSuccessMessage("") // Clears success message on error
+
+        setErrorMessage(error.message) // Sets error message based on API response
+      }
     }
 
     return (
       <form style={{ font: "Poppins" }} onSubmit={(e) => e.preventDefault()}>
         <Flex direction="column" lineHeight="1.5" w="100%">
+          {(errorMessage || successMessage) && (
+            <Box mb={4}>
+              <Alert status={errorMessage ? "error" : "success"}>
+                <AlertIcon />
+                {errorMessage || successMessage}
+              </Alert>
+            </Box>
+          )}
           <FormControl height={"91px"}>
             <FormLabel htmlFor="position">
               Select position <span style={{ color: "red" }}>*</span>
