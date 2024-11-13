@@ -47,7 +47,7 @@ export const ApplyPositionForm = forwardRef(
         return
       }
 
-      // Prepares application data for API call
+      //Prepares application data for API call
       const data = {
         openPositionId: positionId,
         body: applicationText,
