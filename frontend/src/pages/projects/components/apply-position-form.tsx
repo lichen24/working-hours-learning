@@ -1,5 +1,5 @@
 import { useState, forwardRef, useImperativeHandle } from "react"
-import { sendProjectApplication } from "../../../services/api-services-post"
+import { sendProjectApplication } from "../../../services/API/project"
 
 import {
   Flex,
