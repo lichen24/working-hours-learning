@@ -4,6 +4,7 @@ import { SearchBar } from "./components/searchbar"
 import { DashboardHeader } from "./components/dashboardheader"
 import { ProjectStatbox } from "./components/projectstats"
 import { StaffStats } from "./components/staffstatbox"
+import { StudentAvailability } from "./components/projectAvailability"
 
 export const Dashboard = () => {
   return (
@@ -13,6 +14,7 @@ export const Dashboard = () => {
       <DashboardHeader title="Overview" />
       <ProjectStatbox />
       <StaffStats />
+      <StudentAvailability />
     </Flex>
   )
 }
