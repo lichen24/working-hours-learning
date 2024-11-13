@@ -35,7 +35,7 @@ export const ProjectStatbox = () => {
           ).length,
         })
       } catch (error) {
-        console.error("Failed to fetch projects:", error)
+        console.log("Failed to fetch projects:", error)
       }
     }
 
@@ -45,29 +45,34 @@ export const ProjectStatbox = () => {
   const boxOne = [
     {
       color: "#CCEDFF",
-      label: `Total Projects (${projectStats.total})`,
+      label: "Total Projects",
+      value: projectStats.total,
       textColor: "#34789E",
       borderColor: "#34789E",
     },
     {
       color: "#CCFFD4",
-      label: `Ongoing (${projectStats.ongoing})`,
+      label: "Ongoing",
+      value: projectStats.ongoing,
       textColor: "#2F953F",
       borderColor: "#2F953F",
     },
     {
       color: "#FFEECC",
-      label: `Upcoming (${projectStats.upcoming})`,
+      label: "Upcoming",
+      value: projectStats.upcoming,
       textColor: "#DE9E21",
       borderColor: "#DE9E21",
     },
     {
       color: "#6473FF",
-      label: `Completed (${projectStats.completed})`,
+      label: "Completed",
+      value: projectStats.completed,
       textColor: "#FFFFFF",
       borderColor: "#3A4BB5",
     },
   ]
+
   return (
     <Grid templateColumns="repeat(3, auto)">
       <Box
@@ -94,20 +99,33 @@ export const ProjectStatbox = () => {
         </Text>
 
         <SimpleGrid columns={4} spacing={1}>
-          {boxOne.map((box: any, index: number) => (
+          {boxOne.map((box, index) => (
             <Box
               key={index}
               w="147px"
               h="93px"
               bg={box.color}
-              display="flex"
-              justifyContent="center"
-              alignItems="flex-end"
-              padding="10px"
               borderRadius="8px"
               border={`1px solid ${box.borderColor}`}
+              position="relative"
+              p="10px"
             >
               <Text
+                position="absolute"
+                top="15px"
+                left="20px"
+                fontSize="24px"
+                fontWeight="600"
+                color={box.textColor}
+                fontStyle="Poppins"
+              >
+                {box.value}
+              </Text>
+
+              <Text
+                position="absolute"
+                bottom="10px"
+                left="20px"
                 fontSize="16px"
                 color={box.textColor}
                 fontWeight="500"

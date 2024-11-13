@@ -1,6 +1,6 @@
-import { Box, Button, Text } from "@chakra-ui/react"
 import { useRouter } from "@tanstack/react-router"
 import { useAuth } from "../../../hooks/use-auth"
+import { Box, Button, Text } from "@chakra-ui/react"
 
 export const AdminPanel = () => {
   const router = useRouter()
