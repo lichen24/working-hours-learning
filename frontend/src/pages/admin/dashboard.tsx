@@ -12,6 +12,7 @@ export const Dashboard = () => {
       <SearchBar />
       <DashboardHeader title="Overview" />
       <ProjectStatbox />
+      <StaffStats />
     </Flex>
   )
 }
