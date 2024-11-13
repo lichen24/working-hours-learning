@@ -1,9 +1,8 @@
-import { createFileRoute, redirect, Outlet } from "@tanstack/react-router"
-import { Navbar } from "../components/navbar/navbar"
-import { Footer } from "../components/footer"
+import { createFileRoute, redirect } from "@tanstack/react-router"
 import { Privilege } from "../types/auth"
 import { useAuth } from "../hooks/use-auth"
-import { Dashboard } from "@/pages/admin/dashboard"
+import { AdminLayout } from "@/Layouts/admin"
+import { StudentLayout } from "@/Layouts/student"
 
 export const Route = createFileRoute("/_auth")({
   beforeLoad: async ({ context }) => {
@@ -14,14 +13,8 @@ export const Route = createFileRoute("/_auth")({
   component: () => {
     const auth = useAuth()
     if (auth?.user?.privilege !== Privilege.SUPERADMIN) {
-      return (
-        <>
-          <Navbar />
-          <Outlet />
-          <Footer />
-        </>
-      )
+      return <StudentLayout />
     }
-    return <Dashboard />
+    return <AdminLayout />
   },
 })
