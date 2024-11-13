@@ -95,7 +95,7 @@ export const ProjectStatbox = () => {
           mb="10px"
           lineHeight="36px"
         >
-          Project Progress (2024)
+          Project Progress ({new Date().getFullYear()})
         </Text>
 
         <SimpleGrid columns={4} spacing={1}>
@@ -115,7 +115,7 @@ export const ProjectStatbox = () => {
                 top="15px"
                 left="20px"
                 fontSize="24px"
-                fontWeight="600"
+                fontWeight="500"
                 color={box.textColor}
                 fontStyle="Poppins"
               >
