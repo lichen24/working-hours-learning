@@ -30,7 +30,7 @@ export const AdminPanel = () => {
       </Text>
 
       <Button
-        position="absolute"
+        position="fixed"
         top="121px"
         left="20px"
         w="300px"
@@ -47,7 +47,7 @@ export const AdminPanel = () => {
       {dashboardSections.map((item, index) => (
         <Button
           key={item}
-          position="absolute"
+          position="fixed"
           top={`${121 + index * 57}px`}
           left="20px"
           w="300px"
@@ -64,7 +64,7 @@ export const AdminPanel = () => {
       ))}
 
       <Button
-        position="absolute"
+        position="fixed"
         bottom="65px"
         left="20px"
         w="300px"

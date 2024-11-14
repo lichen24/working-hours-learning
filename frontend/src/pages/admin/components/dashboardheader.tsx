@@ -6,7 +6,7 @@ interface DashboardHeaderProps {
 
 export const DashboardHeader = ({ title }: DashboardHeaderProps) => {
   return (
-    <Box position="absolute" top="121px" left="374px">
+    <Box>
       <Text
         color="#000000"
         fontStyle="Poppins"

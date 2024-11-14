@@ -1,44 +1,29 @@
-import { Box, SimpleGrid, Text, Grid } from "@chakra-ui/react"
-import { useEffect, useState } from "react"
+import { Box, Grid, Text, SimpleGrid } from "@chakra-ui/react"
 
-export const StaffStats = () => {
-  const statBoxes = [
+export const StudentAvailability = () => {
+  const statusBox = [
     {
-      label: "Total Interns",
-      color: "#CCEDFF",
-      textColor: "#34789E",
-      borderColor: "#34789E",
-    },
-    {
-      label: `Open Applications`,
+      label: "Available",
       color: "#CCFFD4",
       textColor: "#2F953F",
       borderColor: "#2F953F",
     },
     {
-      label: "Vacancies",
-      color: "#FFEECC",
-      textColor: "#DE9E21",
-      borderColor: "#DE9E21",
-    },
-    {
-      label: "BLANK CARD",
-      color: "#6473FF",
-      textColor: "#FFFFFF",
-      borderColor: "#6473FF",
+      label: "Unavailable",
+      color: "#F8C7DE",
+      textColor: "#A46281",
+      borderColor: "#A46281",
     },
   ]
-
   return (
-    <Grid templateColumns="repeat(3, auto)">
+    <Grid templateColumns="repeat(2, auto)">
       <Box
-        position="absolute"
-        w="664px"
+        w="339px"
         h="172px"
         bg="#F8F9FA"
         border="1px solid #EBEDF0"
-        top="405px"
-        left="357px"
+        top="193px"
+        left="1061px"
         borderRadius="8px"
         p="15px"
         ml="5px"
@@ -49,24 +34,27 @@ export const StaffStats = () => {
           color="#8385A4"
           fontWeight="500"
           mb="10px"
+          ml="15px"
           lineHeight="36px"
         >
-          Current Staff
+          Available for Projects
         </Text>
 
-        <SimpleGrid columns={4} spacing={1}>
-          {statBoxes.map((box, index) => (
+        <SimpleGrid columns={2} spacing={1}>
+          {statusBox.map((box, index) => (
             <Box
               key={index}
               w="147px"
               h="93px"
               bg={box.color}
-              display="flex"
+              display={"flex"}
               justifyContent="center"
               alignItems="flex-end"
-              padding="10px"
+              color={box.textColor}
+              border="1px solid"
+              borderColor={box.borderColor}
               borderRadius="8px"
-              border={`1px solid ${box.borderColor}`}
+              p="10px"
             >
               {/* PLACEHOLDER for dynamic data
               <Text
