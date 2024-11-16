@@ -19,8 +19,7 @@ import { Route } from "../../routes/_auth/projects/$projectId"
 import { dateFormat } from "../../utils/date-utils"
 import { CreateTable } from "./components/create-table"
 import { ApplyPositionForm } from "./components/apply-position-form"
-import { sendProjectApplication } from "../../services/api-services-post"
-
+import { projectServices } from "../../services/API/project.ts"
 export const ProjectPage = () => {
   const project = Route.useLoaderData()
   const [currentProjectMembers, setCurrentProjectMembers] = useState(true)
@@ -62,7 +61,7 @@ export const ProjectPage = () => {
       priority: priority === "high" ? 2 : priority === "medium" ? 1 : 0,
     }
 
-    sendProjectApplication(data)
+    projectServices.sendProjectApplication(data)
       .then(() => {
         setSubmitMessage("Application submitted successfully!")
       })

@@ -51,23 +51,49 @@ export const HomePage = () => {
                 id="myproject"
                 src={desk}
                 text="My Projects"
-                href="/projects"
+                href="/profile/student"
               />
             </Box>
-            <Box width={{ base: "100%", md: "30%" }} mb={{ base: 4, md: 0 }}>
+            <Box position="relative" width={{ base: "100%", md: "30%" }} mb={{ base: 4, md: 0 }}>
+            <Box
+                position="absolute"
+                top={0}
+                left={11}
+                width="100%"
+                height="100%"
+                bg="gray.700"
+                opacity={0.5}
+                zIndex={1}
+                borderRadius="md"
+              />
               <Links
                 id="varausapp"
                 src={people}
                 text="Varaus App"
-                href="/projects"
+                href="#"
+                position="relative"
+                zIndex={2}
               />
             </Box>
-            <Box width={{ base: "100%", md: "30%" }} mb={{ base: 4, md: 0 }}>
+            <Box position="relative" width={{ base: "100%", md: "30%" }} mb={{ base: 4, md: 0 }}>
+            <Box
+                position="absolute"
+                top={0}
+                left={11}
+                width="100%"
+                height="100%"
+                bg="gray.700"
+                opacity={0.5}
+                zIndex={1}
+                borderRadius="md"
+              />
               <Links
                 id="workinghourapp"
                 src={clock}
                 text="Working Hour App"
-                href="/workingHours"
+                href="#"
+                position="relative"
+                zIndex={2}
               />
             </Box>
           </Box>
