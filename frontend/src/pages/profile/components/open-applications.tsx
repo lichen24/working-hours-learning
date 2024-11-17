@@ -2,7 +2,6 @@ import { DeleteIcon, EditIcon } from "@chakra-ui/icons"
 import { Image, IconButton } from "@chakra-ui/react"
 import {
   Flex,
-  // IconButton,
   Table,
   TableContainer,
   Tbody,
@@ -14,10 +13,14 @@ import {
 import { Link } from "@tanstack/react-router"
 import { useEffect, useState } from "react"
 import { Route } from "../../../routes/_auth/profile.$profileId/index"
-import { fetchApplication } from "../../../services/api-services"
+import {
+  fetchApplication,
+  deleteApplication,
+} from "../../../services/api-services"
+import { EditApplicationPopup } from "./edit-application"
+import { DeleteConfirmationModal } from "./delete-confirmation-modal"
 import incorrect from "../../../assets/iconizer-close-circle.svg"
 import correct from "../../../assets/iconizer-correct.svg"
-// import correct from "../../../assets/correct.png"
 
 interface Application {
   id: string
@@ -47,6 +50,11 @@ export const OpenApplications = () => {
   const user = Route.useLoaderData()
   const border = "1px solid #E9ECEF"
   const [openApplications, setOpenApplications] = useState<Application[]>([])
+  const [isDeleteModalOpen, setDeleteModalOpen] = useState(false)
+  const [applicationDelete, setApplicationDelete] = useState<string | null>(
+    null
+  )
+  const [isEditModalOpen, setEditModalOpen] = useState(false)
 
   useEffect(() => {
     const loadApplications = async () => {
@@ -61,11 +69,29 @@ export const OpenApplications = () => {
     loadApplications()
   }, [user.id])
 
+  const handleDelete = (id: string) => {
+    setApplicationDelete(id)
+    setDeleteModalOpen(true)
+  }
+
+  const confirmDelete = async () => {
+    if (applicationDelete) {
+      try {
+        await deleteApplication(applicationDelete)
+        setOpenApplications((prev) =>
+          prev.filter((app) => app.id !== applicationDelete)
+        )
+      } catch (error) {
+        console.error("Failed to delete application:", error)
+      } finally {
+        setDeleteModalOpen(false)
+        setApplicationDelete(null)
+      }
+    }
+  }
+
   return (
     <Flex direction={"column"} pt={"20px"} width={"100%"}>
-      {/* <Text>{openApplications.length}</Text>
-      <Text>{user.id}</Text> */}
-
       <Text color={"firma.shade"}>OPEN APPLICATIONS</Text>
       <TableContainer mt={"15px"}>
         <Flex>
@@ -138,7 +164,7 @@ export const OpenApplications = () => {
                         to={`/projects/${project.id}`}
                         params={{ projectId: id }}
                       >
-                        {project.name}
+                        {project.name} {project.id}
                       </Link>
                     </Td>
                     <Td py="2" pl="2" fontSize="15px">
@@ -146,10 +172,10 @@ export const OpenApplications = () => {
                       {role.name}
                     </Td>
                     <Td border={border} py="2" pl="2">
-                      {status === "REJECTED" && (
+                      {/* {status === "REJECTED" && (
                         <Image src={incorrect} boxSize="20px" color="#EA3C3C" />
-                      )}
-                      {status === "OPEN" && (
+                      )} */}
+                      {status === "REJECTED" && (
                         <>
                           <IconButton
                             aria-label={"Modify Application"}
@@ -166,6 +192,7 @@ export const OpenApplications = () => {
                           <IconButton
                             aria-label={"Delete Application"}
                             icon={<DeleteIcon />}
+                            onClick={() => handleDelete(id)}
                             bg={"transparent"}
                             border={"none"}
                             color={"firma.red"}
@@ -188,6 +215,17 @@ export const OpenApplications = () => {
           </Table>
         </Flex>
       </TableContainer>
+      <DeleteConfirmationModal
+        isOpen={isDeleteModalOpen}
+        onClose={() => setDeleteModalOpen(false)}
+        onConfirm={confirmDelete}
+      />
+      {/* <EditApplicationPopup
+        isOpen={isEditModalOpen}
+        onClose={() => setEditModalOpen(false)}
+        application={applicationToEdit || {}}
+        onSave={saveApplicationChanges}
+      /> */}
     </Flex>
   )
 }
