@@ -159,8 +159,7 @@ export const createUser = async (userData: RegisterUser) => {
     const response = await API.post("/api/v1/user", userData)
     return response
   } catch (error: any) {
-    console.error("Failed to register")
-    return error.response?.data?.error?.issues || null
+    throw error.response
   }
 }
 

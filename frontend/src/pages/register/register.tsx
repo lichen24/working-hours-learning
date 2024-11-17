@@ -10,14 +10,7 @@ import {
 } from "@chakra-ui/react"
 import { useRouter } from "@tanstack/react-router"
 import { ForgotPassImg } from "../login/components/forgot-pass-img"
-import { InputField } from "./components/input-field"
-import { DropdownList } from "./components/drop-down-list"
-import NameIcon from "../../assets/register-icon.png"
-import LockIcon from "../../assets/lock.png"
-import EmailIcon from "../../assets/sms.png"
-import BookIcon from "../../assets/register-book.png"
-import CalendarIcon from "../../assets/register-calendar.png"
-import UserTagIcon from "../../assets/register-user-tag.png"
+import { FormContent } from "./components/form-content"
 import { CompetenceTrack, StudyTrack, RegisterUser } from "../../types/register"
 import {
   fetchCompetenceTracks,
@@ -34,15 +27,12 @@ export const Register = () => {
   const [competenceTrackId, setCompetenceTrackId] = useState("")
   const [studyTrackId, setStudyTrackId] = useState("")
   const [enrollmentYear, setEnrollmentYear] = useState(0)
-
-  const toast = useToast()
-  const router = useRouter()
-
-  const [errorMessages, setErrorMessages] = useState<string[]>([])
+  const [studyTracks, setStudyTracks] = useState<StudyTrack[]>([])
   const [competenceTracks, setCompetenceTracks] = useState<CompetenceTrack[]>(
     []
   )
-  const [studyTracks, setStudyTracks] = useState<StudyTrack[]>([])
+  const toast = useToast()
+  const router = useRouter()
 
   useEffect(() => {
     try {
@@ -64,6 +54,16 @@ export const Register = () => {
   }, [])
 
   const handleRegister = async () => {
+    if (password !== confirmPassword) {
+      toast({
+        title: "Error",
+        description: "Passwords do not match",
+        status: "error",
+        duration: 9000,
+        isClosable: true,
+      })
+      return
+    }
     try {
       const userData: RegisterUser = {
         firstName,
@@ -74,12 +74,9 @@ export const Register = () => {
         competenceTrackId,
         enrollmentYear,
       }
-      const issues = await createUser(userData)
+      const response = await createUser(userData)
 
-      if (Array.isArray(issues)) {
-        setErrorMessages(issues.map((issue: any) => issue.message))
-      } else {
-        setErrorMessages([])
+      if (response.status === 201) {
         toast({
           title: "Success",
           description: "Successfully registered",
@@ -89,15 +86,33 @@ export const Register = () => {
         })
         router.navigate({ to: "/login" })
       }
-    } catch {
-      setErrorMessages([])
-      toast({
-        title: "Unexpected error",
-        description: "Something went wrong, please try again later",
-        status: "error",
-        duration: 9000,
-        isClosable: true,
-      })
+    } catch (error: any) {
+      if (error?.status === 409) {
+        toast({
+          title: "Error",
+          description: "Email is already in use",
+          status: "error",
+          duration: 9000,
+          isClosable: true,
+        })
+      } else if (error?.status === 400) {
+        toast({
+          title: "Error",
+          description:
+            "Please make sure that all fields are filled correctly and try again.",
+          status: "error",
+          duration: 9000,
+          isClosable: true,
+        })
+      } else {
+        toast({
+          title: "Error",
+          description: "Something went wrong, please try again later",
+          status: "error",
+          duration: 9000,
+          isClosable: true,
+        })
+      }
     }
   }
 
@@ -123,75 +138,23 @@ export const Register = () => {
             Enter your details to register and continue with us.
           </Text>
 
-          {errorMessages.length > 0 && (
-            <Box color="firma.red" textAlign="left" bg="red.100" p="5">
-              {errorMessages.map((message) => (
-                <Text key={message}>{message}</Text>
-              ))}
-            </Box>
-          )}
-
-          <Flex justifyContent="space-between" width="100%" gap="5">
-            <InputField
-              label="First Name"
-              placeholder="First Name"
-              type="text"
-              icon={NameIcon}
-              value={firstName}
-              onChange={(e) => setFirstName(e.target.value)}
-            />
-            <InputField
-              label="Last Name"
-              placeholder="Last Name"
-              type="text"
-              icon={NameIcon}
-              value={lastName}
-              onChange={(e) => setLastName(e.target.value)}
-            />
-          </Flex>
-
-          <InputField
-            label="E-mail"
-            placeholder="Enter your School e-mail"
-            type="email"
-            icon={EmailIcon}
-            value={email}
-            onChange={(e) => setEmail(e.target.value)}
-          />
-          <InputField
-            label="Password"
-            placeholder="Enter your password"
-            type="password"
-            icon={LockIcon}
-            value={password}
-            onChange={(e) => setPassword(e.target.value)}
-          />
-          <InputField
-            label="Re-Password"
-            placeholder="Enter your password again"
-            type="password"
-            icon={LockIcon}
-            value={confirmPassword}
-            onChange={(e) => setConfirmPassword(e.target.value)}
-          />
-
-          <DropdownList
-            icon={BookIcon}
-            heading="Competence Track"
-            dropDownOptions={competenceTracks}
-            onChange={(e) => setCompetenceTrackId(e.toString())}
-          />
-          <DropdownList
-            icon={UserTagIcon}
-            heading="Class Code"
-            dropDownOptions={studyTracks}
-            onChange={(e) => setStudyTrackId(e.toString())}
-          />
-          <DropdownList
-            icon={CalendarIcon}
-            heading="Year of Starting Studies"
-            dropDownOptions={[]}
-            onChange={(e) => setEnrollmentYear(parseInt(e))}
+          <FormContent
+            firstName={firstName}
+            lastName={lastName}
+            email={email}
+            password={password}
+            confirmPassword={confirmPassword}
+            studyTracks={studyTracks}
+            competenceTracks={competenceTracks}
+            enrollmentYear={enrollmentYear}
+            setCompetenceTrackId={setCompetenceTrackId}
+            setStudyTrackId={setStudyTrackId}
+            setEnrollmentYear={setEnrollmentYear}
+            setFirstName={setFirstName}
+            setLastName={setLastName}
+            setEmail={setEmail}
+            setPassword={setPassword}
+            setConfirmPassword={setConfirmPassword}
           />
 
           <Button

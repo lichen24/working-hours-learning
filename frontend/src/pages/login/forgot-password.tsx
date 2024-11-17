@@ -34,7 +34,8 @@ export const ForgotPassword = () => {
       } else {
         toast({
           title: "Error",
-          description: "Please check that your email is correct and try again",
+          description:
+            "Please make sure that your email is correct and try again",
           status: "error",
           duration: 9000,
           isClosable: true,
