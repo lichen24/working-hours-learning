@@ -12,15 +12,7 @@ import { useEffect, useState } from "react"
 import { BsPerson } from "react-icons/bs"
 import { PageContainer } from "../../components/page-container"
 import { Route } from "../../routes/_auth/profile.$profileId/edit"
-import {
-  addRoleForUser,
-  addSkillForUser,
-  editProfile,
-  editStudentProfile,
-  removeRoleFromUser,
-  removeSkillFromUser,
-} from "../../services/api-services-post"
-import { InputElement } from "./components/input-element"
+import { editProfile } from "../../services/api-services-post"
 import { ProfileBackground } from "./components/profile-background"
 import { SelectRoles, SelectSkills } from "./components/roles-skills-section"
 import { StudentProfileSection } from "./components/student-profile-section"

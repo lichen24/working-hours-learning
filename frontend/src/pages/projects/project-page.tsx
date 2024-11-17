@@ -1,4 +1,14 @@
 import { Button, Divider, Flex, Spacer, Text } from "@chakra-ui/react"
+import { useRef } from "react"
+import {
+  Modal,
+  ModalOverlay,
+  ModalContent,
+  ModalHeader,
+  ModalFooter,
+  ModalBody,
+  ModalCloseButton,
+} from "@chakra-ui/react"
 import { Link } from "@tanstack/react-router"
 import { useEffect, useState } from "react"
 import { BsCalendar, BsChevronRight } from "react-icons/bs"
@@ -8,14 +18,22 @@ import { useAuth } from "../../hooks/use-auth"
 import { Route } from "../../routes/_auth/projects/$projectId"
 import { dateFormat } from "../../utils/date-utils"
 import { CreateTable } from "./components/create-table"
+import { ApplyPositionForm } from "./components/apply-position-form"
 
 export const ProjectPage = () => {
   const project = Route.useLoaderData()
   const [currentProjectMembers, setCurrentProjectMembers] = useState(true)
   const { user } = useAuth()
+  const [isOpen, setIsOpen] = useState(false)
+  const formRef = useRef<{ submitForm: () => void }>(null)
   const isMember = project.projectMembers.some(
     ({ userId }) => userId === user?.id
   )
+
+  const openModal = () => {
+    setIsOpen(true)
+  }
+  const closeModal = () => setIsOpen(false)
 
   useEffect(() => {
     window.scrollTo(0, 0)
@@ -30,9 +48,7 @@ export const ProjectPage = () => {
         >
           Projects
         </Link>
-
         <BsChevronRight size={16} />
-
         <Text pl={"10px"}>{project.name}</Text>
       </Flex>
 
@@ -43,7 +59,6 @@ export const ProjectPage = () => {
         direction={"column"}
         p={"10px"}
       >
-        {/* Project name, status and apply position btn? */}
         <Flex
           align={"center"}
           justifyContent={"space-between"}
@@ -58,10 +73,45 @@ export const ProjectPage = () => {
           <Flex align={"center"}>
             <Tag text={project.status} category={"projectStatus"} />
 
+            {/*Button and Modal for "Apply Position" functionality. 
+            Checks if the project is not completed and if there are open positions*/}
             {project.status !== "COMPLETED" &&
               project.openPositionsOnProject.length > 0 && (
-                <Button ml={4}>Apply Position</Button>
+                <Button ml={4} onClick={openModal}>
+                  {" "}
+                  {/*Opens the modal when "Apply Position" is clicked*/}
+                  Apply Position
+                </Button>
               )}
+
+            {/*Modal/popup window for applying to a position */}
+            <Modal isOpen={isOpen} onClose={closeModal}>
+              <ModalOverlay />
+              <ModalContent borderRadius="8px">
+                <ModalHeader style={{ font: "Poppins" }}>
+                  Apply for position
+                </ModalHeader>
+                <ModalCloseButton />
+                <ModalBody>
+                  <ApplyPositionForm
+                    ref={formRef} // Reference to trigger form submission
+                    openPositions={project.openPositionsOnProject} // Pass openPositions to the form
+                  />
+                </ModalBody>
+                <ModalFooter>
+                  <Button variant={"white"} onClick={closeModal}>
+                    Cancel
+                  </Button>
+                  <Button
+                    type="submit"
+                    // Calls form submission function from ApplyPositionForm
+                    onClick={() => formRef.current?.submitForm()}
+                  >
+                    Submit
+                  </Button>
+                </ModalFooter>
+              </ModalContent>
+            </Modal>
           </Flex>
         </Flex>
 
@@ -71,21 +121,13 @@ export const ProjectPage = () => {
             <Text color={"firma.shade"} pr={2}>
               Product Owner:
             </Text>
-
             {/* FIXME: add product owner once it's made */}
-            {/* <Text pr={4}>
-              {typeof project.productOwner === "object"
-                ? `${project.productOwner.firstName} ${project.productOwner.lastName}`
-                : "-"}
-            </Text> */}
           </Flex>
 
           <Flex shrink={0}>
             <Text color={"firma.shade"} pr={2}>
               Project manager:
             </Text>
-
-            {/* Get active pm */}
             {project.projectMembers.length ? (
               project.projectMembers.map(
                 ({ userId, roles, status, firstName, lastName }) => {
@@ -115,11 +157,9 @@ export const ProjectPage = () => {
             {project.startDate && (
               <>
                 <BsCalendar color={"#8385A4"} size={16} />
-
                 <Text color={"firma.shade"} px={2}>
                   Start:
                 </Text>
-
                 <Text pr={4}>{dateFormat(project.startDate)}</Text>
               </>
             )}
@@ -127,11 +167,9 @@ export const ProjectPage = () => {
             {project.endDate && (
               <>
                 <BsCalendar color={"#8385A4"} size={16} />
-
                 <Text color={"firma.shade"} px={2}>
                   End:
                 </Text>
-
                 <Text pr={4}>{dateFormat(project.endDate)}</Text>
               </>
             )}
@@ -145,7 +183,6 @@ export const ProjectPage = () => {
           <Text color={"firma.shade"} py={"5px"}>
             DESCRIPTION
           </Text>
-
           <Text fontWeight={500}>
             {project.description ?? "Coming soon..."}
           </Text>
@@ -153,7 +190,6 @@ export const ProjectPage = () => {
           <Text color={"firma.shade"} pt={"10px"} py={"5px"} mt={"20px"}>
             LANGUAGE
           </Text>
-
           <Text fontWeight={500}>
             {project.languages.length
               ? project.languages.map(({ name }) => name).join(", ")
@@ -163,7 +199,6 @@ export const ProjectPage = () => {
           <Text color={"firma.shade"} pt={"10px"} py={"5px"} mt={"20px"}>
             TECHNOLOGIES
           </Text>
-
           <Flex wrap={"wrap"} left={"-10px"} position={"relative"}>
             {project.skillsInProject.length ? (
               project.skillsInProject.map((technology) => {
@@ -177,16 +212,13 @@ export const ProjectPage = () => {
           <Text color={"firma.shade"} pt={"10px"} py={"5px"} mt={"20px"}>
             PROJECT TYPE
           </Text>
-
           <Flex wrap={"wrap"} left={"-10px"} position={"relative"}>
             <Tag text={project.type ?? ""} />
           </Flex>
 
           <Divider pt={"30px"} />
-
           <Flex align={"center"} mt={"20px"}>
             <Text color={"firma.shade"}>PROJECT MEMBERS</Text>
-
             <Button
               ml={"15px"}
               size={"sm"}
@@ -195,7 +227,6 @@ export const ProjectPage = () => {
             >
               Current
             </Button>
-
             <Button
               ml={"5px"}
               size={"sm"}
@@ -220,7 +251,6 @@ export const ProjectPage = () => {
               isMember={isMember}
             />
           )}
-
           <CreateTable
             data={project.openPositionsOnProject}
             topicTitle={"OPEN POSITIONS"}

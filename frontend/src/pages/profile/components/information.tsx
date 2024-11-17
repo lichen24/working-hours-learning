@@ -1,3 +1,4 @@
+import { skillServices } from "@/services/API/skills"
 import {
   Flex,
   FormControl,
@@ -9,7 +10,6 @@ import {
 import { Dispatch, SetStateAction, useEffect, useState } from "react"
 import { BsBackpack, BsBook, BsCalendar, BsPerson } from "react-icons/bs"
 import { roles } from "../../../config/constants"
-import { fetchSkills } from "../../../services/api-services"
 import {
   CompetenceTrack,
   Profile,
@@ -68,7 +68,7 @@ export const Information = ({
 
   useEffect(() => {
     const fetchSkillList = async () => {
-      const data = await fetchSkills()
+      const data = await skillServices.getSkills()
       setSkillList(data)
     }
     fetchSkillList()
