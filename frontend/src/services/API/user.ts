@@ -13,12 +13,12 @@ const getProfile = async (id: string) => {
   return response
 }
 
-const editProfile = async (data: Object): Promise<boolean> => {
+const editProfile = async (data: any) => {
   try {
     const response = await API.put(`/api/v1/user/update`, data)
-    return response.status === 200
-  } catch (error) {
-    return false
+    return response.status
+  } catch (error: any) {
+    console.log(error.message)
   }
 }
 

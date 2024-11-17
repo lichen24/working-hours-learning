@@ -1,3 +1,6 @@
+import { roleServices } from "@/services/API/roles"
+import { skillServices } from "@/services/API/skills"
+import { userServices } from "@/services/API/user"
 import { ChevronRightIcon } from "@chakra-ui/icons"
 import {
   Button,
@@ -12,7 +15,7 @@ import { useEffect, useState } from "react"
 import { BsPerson } from "react-icons/bs"
 import { PageContainer } from "../../components/page-container"
 import { Route } from "../../routes/_auth/profile.$profileId/edit"
-import { editProfile } from "../../services/api-services-post"
+import { InputElement } from "./components/input-element"
 import { ProfileBackground } from "./components/profile-background"
 import { SelectRoles, SelectSkills } from "./components/roles-skills-section"
 import { StudentProfileSection } from "./components/student-profile-section"
@@ -26,6 +29,33 @@ export const EditProfile = () => {
   useEffect(() => {
     window.scrollTo(0, 0)
   }, [])
+
+  const updateSkillsAndRoles = async () => {
+    await removeSkillsAndRoles()
+    await addSkillsAndRoles()
+  }
+
+  const removeSkillsAndRoles = async () => {
+    profile.roles.forEach(async (role) => {
+      await roleServices.removeRoleFromUser(profile.id, { role: role.id })
+    })
+
+    profile.skills.forEach(async (skill) => {
+      await skillServices.removeSkillFromUser(profile.id, { skill: skill.id })
+    })
+  }
+
+  const addSkillsAndRoles = async () => {
+    profileData.roles.forEach(async (role) => {
+      const roleData = { role: role.id, isInterested: role.isInterested }
+      await roleServices.addRoleForUser(profile.id, roleData)
+    })
+
+    profileData.skills.forEach(async (skill) => {
+      const skillData = { skill: skill.id, wantToLearn: skill.wantToLearn }
+      await skillServices.addSkillForUser(profile.id, skillData)
+    })
+  }
 
   const handleSubmit = async () => {
     const studyTrackId = studyTracks.filter(
@@ -42,34 +72,39 @@ export const EditProfile = () => {
       bio: profileData.bio,
     }
 
-    const student = {
+    const studentProfile = {
       studyTrackId: studyTrackId,
       competenceTrackId: competenceId,
       enrollmentYear: profileData.studentProfile?.enrollmentYear,
     }
 
-    const basicProfile = await editProfile(basic)
-    const studentProfile = await editStudentProfile(profile.id, student)
+    const basicProfile = await userServices.editProfile(basic)
+    const studentProfileResult = await userServices.editStudentProfile(
+      profile.id,
+      studentProfile
+    )
 
-    profile.roles.forEach(async (role) => {
-      await removeRoleFromUser(profile.id, { role: role.id })
+    /* profile.roles.forEach(async (role) => {
+      await roleServices.removeRoleFromUser(profile.id, { role: role.id })
+    })
+
+    profile.skills.forEach(async (skill) => {
+      await skillServices.removeSkillFromUser(profile.id, { skill: skill.id })
     })
 
     profileData.roles.forEach(async (role) => {
       const roleData = { role: role.id, isInterested: role.isInterested }
-      await addRoleForUser(profile.id, roleData)
-    })
-
-    profile.skills.forEach(async (skill) => {
-      await removeSkillFromUser(profile.id, { skill: skill.id })
+      await roleServices.addRoleForUser(profile.id, roleData)
     })
 
     profileData.skills.forEach(async (skill) => {
       const skillData = { skill: skill.id, wantToLearn: skill.wantToLearn }
-      await addSkillForUser(profile.id, skillData)
-    })
+      await skillServices.addSkillForUser(profile.id, skillData)
+    }) */
 
-    if (basicProfile === 200 /*&& studentProfile === 200*/) {
+    updateSkillsAndRoles()
+
+    if (basicProfile === 200 /*&& studentProfileResult === 200*/) {
       toast({
         title: "Profile Saved",
         description: "Successfully saved your changes",

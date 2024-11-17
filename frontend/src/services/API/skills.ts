@@ -13,6 +13,28 @@ const getSkills = async () => {
   return response
 }
 
+export const addSkillForUser = async (userId: string, data: any) => {
+  try {
+    const response = await API.put(`/api/v1/skills/${userId}/add`, data)
+    return response.status
+  } catch (error: any) {
+    console.log(error.message)
+  }
+}
+
+export const removeSkillFromUser = async (userId: string, data: any) => {
+  try {
+    const response = await API.delete(`/api/v1/skills/${userId}/remove`, {
+      data,
+    })
+    return response.status
+  } catch (error: any) {
+    console.log(error.message)
+  }
+}
+
 export const skillServices = {
   getSkills,
+  addSkillForUser,
+  removeSkillFromUser,
 }
