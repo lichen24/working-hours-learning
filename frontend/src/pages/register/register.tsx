@@ -12,11 +12,9 @@ import { useRouter } from "@tanstack/react-router"
 import { ForgotPassImg } from "../login/components/forgot-pass-img"
 import { FormContent } from "./components/form-content"
 import { CompetenceTrack, StudyTrack, RegisterUser } from "../../types/register"
-import {
-  fetchCompetenceTracks,
-  fetchStudyTracks,
-  createUser,
-} from "../../services/api-services"
+import { createUser } from "../../services/API/user.ts"
+import { competenceTrackServices } from "../../services/API/competence-track.ts"
+import { studyTrackServices } from "../../services/API/study-track.ts"
 
 export const Register = () => {
   const [firstName, setFirstName] = useState("")
@@ -37,12 +35,12 @@ export const Register = () => {
   useEffect(() => {
     try {
       const fetchCompetenceTracksData = async () => {
-        const data = await fetchCompetenceTracks()
+        const data = await competenceTrackServices.getCompetenceTrack()
         setCompetenceTracks(data)
       }
 
       const fetchStudyTracksData = async () => {
-        const data = await fetchStudyTracks()
+        const data = await studyTrackServices.getStudyTracks()
         setStudyTracks(data)
       }
 

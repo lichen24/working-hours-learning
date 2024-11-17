@@ -1,10 +1,10 @@
-# How to run the backend on Mac OS or Linux
+# How to Run the Backend on MacOS or Linux
 
-## 1. Make sure you have access to the backend Git Lab called "Cataclysm"
+## 1. Repository Access
 
-## 2. Read their documentation on how to run it
+Make sure you have access to the backend GitLab repository called "Cataclysm"
 
-## 3. Quick start
+## 2. Clone and Setup
 
 ```bash
 # Clone the repository
@@ -12,93 +12,114 @@ git clone https://git.dc.turkuamk.fi/cataclysm/pg2.0-backend.git
 
 # Go into the backend directory
 cd pg2.0-backend
-
 ```
 
-## 4. Install MariaDB
+## 3. Install PostgreSQL
 
-4.1. Install [Homebrew](https://brew.sh) package manager. If you don't have it.
+### 3.1 Install Homebrew
 
-4.2. Install MariaDB Server.
+If you don't have [Homebrew](https://brew.sh) package manager, install it first.
+
+### 3.2 Install PostgreSQL
 
 ```bash
-brew install mariadb
+brew install postgresql@16
 ```
 
-4.3. Start MariaDB Server.
+### 3.3 Start PostgreSQL Service
 
 ```bash
-mysql.server start
+brew services start postgresql@16
 ```
 
-4.4. Log in as root.
+### 3.4 Access PostgreSQL
 
 ```bash
-sudo mysql -u root
+psql postgres
 ```
 
-## 5. Configure ./setup.sh
+### 3.5 Create Database and User
 
-5.1. Sometimes, you need to make the script executable before you can run it. You can do this with the chmod command:
+While in PostgreSQL prompt:
+
+```sql
+-- Create new database
+CREATE DATABASE projectgate;
+
+-- Create new user with password
+CREATE USER your_username WITH PASSWORD 'your_password';
+
+-- Grant privileges
+GRANT ALL PRIVILEGES ON DATABASE projectgate TO your_username;
+```
+
+## 4. Configure Setup Script
+
+### 4.1 Make the setup script executable
 
 ```bash
 chmod +x setup.sh
 ```
 
-5.2. Run the setup.sh sricpt
+### 4.2 Run the setup script
 
 ```bash
-./setup.sh mysql root:root@localhost:3306/projectGate
+./setup.sh postgresql your_username:your_password@localhost:5432/projectgate
 ```
 
-### Incase you don't know your root password or it does not work
+## 5. Environment Setup
 
-Change your MySql password
+### 5.1 Create .env file
 
 ```bash
-sudo mysql
+cp example.env .env
 ```
 
-Then enter your Mac user password
+### 5.2 Configure Database Connection
 
-```bash
-ALTER USER 'root'@'localhost' IDENTIFIED BY 'newrootpassword';
+Edit your `.env` file and update the DATABASE_URL:
+
+```
+DATABASE_URL="postgresql://your_username:your_password@localhost:5432/projectgate"
 ```
 
-Replacing newrootpassword with the password you wish to use for the MariaDB root user.
+## 6. Database Seeding
 
-Type `quit;` to exit MySql
-
-### Update MariaDB (if needed)
-
-First you may need to update your brew installation:
-
-```bash
-brew update
-```
-
-Then, to upgrade MariaDB Server:
-
-```bash
-brew upgrade mariadb
-```
-
-## 6. Create .env file out of example.env
-
-```bash
-cp example.env .env\n
-```
-
-## 7. Seed
+### 6.1 Run initial seed
 
 ```bash
 npm run seed:up
 ```
 
-### If there is some error in the backend, remember to try this
+### 6.2 If you encounter errors
+
+Reset and reseed the database:
 
 ```bash
 npm run seed:down
-
 npm run seed:up
+```
+
+## Troubleshooting
+
+#### Check PostgreSQL Status
+
+```bash
+brew services list
+```
+
+#### Restart PostgreSQL
+
+```bash
+brew services restart postgresql@16
+```
+
+#### Port Issues
+
+If port 5432 is already in use:
+
+```bash
+lsof -i :5432
+brew services stop postgresql@16
+brew services start postgresql@16
 ```

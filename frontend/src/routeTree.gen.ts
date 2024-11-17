@@ -207,137 +207,22 @@ declare module '@tanstack/react-router' {
 
 // Create and export the route tree
 
-interface AuthRouteChildren {
-  AuthIndexLazyRoute: typeof AuthIndexLazyRoute
-  AuthProjectsProjectIdRoute: typeof AuthProjectsProjectIdRoute
-  AuthProjectsIndexRoute: typeof AuthProjectsIndexRoute
-  AuthStaffIndexRoute: typeof AuthStaffIndexRoute
-  AuthEventsIndexLazyRoute: typeof AuthEventsIndexLazyRoute
-  AuthPlaybooksIndexLazyRoute: typeof AuthPlaybooksIndexLazyRoute
-  AuthTestIndexLazyRoute: typeof AuthTestIndexLazyRoute
-  AuthWorkingHoursIndexLazyRoute: typeof AuthWorkingHoursIndexLazyRoute
-  AuthProfileProfileIdEditRoute: typeof AuthProfileProfileIdEditRoute
-  AuthProfileProfileIdIndexRoute: typeof AuthProfileProfileIdIndexRoute
-}
-
-const AuthRouteChildren: AuthRouteChildren = {
-  AuthIndexLazyRoute: AuthIndexLazyRoute,
-  AuthProjectsProjectIdRoute: AuthProjectsProjectIdRoute,
-  AuthProjectsIndexRoute: AuthProjectsIndexRoute,
-  AuthStaffIndexRoute: AuthStaffIndexRoute,
-  AuthEventsIndexLazyRoute: AuthEventsIndexLazyRoute,
-  AuthPlaybooksIndexLazyRoute: AuthPlaybooksIndexLazyRoute,
-  AuthTestIndexLazyRoute: AuthTestIndexLazyRoute,
-  AuthWorkingHoursIndexLazyRoute: AuthWorkingHoursIndexLazyRoute,
-  AuthProfileProfileIdEditRoute: AuthProfileProfileIdEditRoute,
-  AuthProfileProfileIdIndexRoute: AuthProfileProfileIdIndexRoute,
-}
-
-const AuthRouteWithChildren = AuthRoute._addFileChildren(AuthRouteChildren)
-
-export interface FileRoutesByFullPath {
-  '': typeof AuthRouteWithChildren
-  '/login': typeof LoginRoute
-  '/': typeof AuthIndexLazyRoute
-  '/projects/$projectId': typeof AuthProjectsProjectIdRoute
-  '/projects': typeof AuthProjectsIndexRoute
-  '/staff': typeof AuthStaffIndexRoute
-  '/events': typeof AuthEventsIndexLazyRoute
-  '/playbooks': typeof AuthPlaybooksIndexLazyRoute
-  '/test': typeof AuthTestIndexLazyRoute
-  '/working-hours': typeof AuthWorkingHoursIndexLazyRoute
-  '/profile/$profileId/edit': typeof AuthProfileProfileIdEditRoute
-  '/profile/$profileId': typeof AuthProfileProfileIdIndexRoute
-}
-
-export interface FileRoutesByTo {
-  '/login': typeof LoginRoute
-  '/': typeof AuthIndexLazyRoute
-  '/projects/$projectId': typeof AuthProjectsProjectIdRoute
-  '/projects': typeof AuthProjectsIndexRoute
-  '/staff': typeof AuthStaffIndexRoute
-  '/events': typeof AuthEventsIndexLazyRoute
-  '/playbooks': typeof AuthPlaybooksIndexLazyRoute
-  '/test': typeof AuthTestIndexLazyRoute
-  '/working-hours': typeof AuthWorkingHoursIndexLazyRoute
-  '/profile/$profileId/edit': typeof AuthProfileProfileIdEditRoute
-  '/profile/$profileId': typeof AuthProfileProfileIdIndexRoute
-}
-
-export interface FileRoutesById {
-  __root__: typeof rootRoute
-  '/_auth': typeof AuthRouteWithChildren
-  '/login': typeof LoginRoute
-  '/_auth/': typeof AuthIndexLazyRoute
-  '/_auth/projects/$projectId': typeof AuthProjectsProjectIdRoute
-  '/_auth/projects/': typeof AuthProjectsIndexRoute
-  '/_auth/staff/': typeof AuthStaffIndexRoute
-  '/_auth/events/': typeof AuthEventsIndexLazyRoute
-  '/_auth/playbooks/': typeof AuthPlaybooksIndexLazyRoute
-  '/_auth/test/': typeof AuthTestIndexLazyRoute
-  '/_auth/working-hours/': typeof AuthWorkingHoursIndexLazyRoute
-  '/_auth/profile/$profileId/edit': typeof AuthProfileProfileIdEditRoute
-  '/_auth/profile/$profileId/': typeof AuthProfileProfileIdIndexRoute
-}
-
-export interface FileRouteTypes {
-  fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths:
-    | ''
-    | '/login'
-    | '/'
-    | '/projects/$projectId'
-    | '/projects'
-    | '/staff'
-    | '/events'
-    | '/playbooks'
-    | '/test'
-    | '/working-hours'
-    | '/profile/$profileId/edit'
-    | '/profile/$profileId'
-  fileRoutesByTo: FileRoutesByTo
-  to:
-    | '/login'
-    | '/'
-    | '/projects/$projectId'
-    | '/projects'
-    | '/staff'
-    | '/events'
-    | '/playbooks'
-    | '/test'
-    | '/working-hours'
-    | '/profile/$profileId/edit'
-    | '/profile/$profileId'
-  id:
-    | '__root__'
-    | '/_auth'
-    | '/login'
-    | '/_auth/'
-    | '/_auth/projects/$projectId'
-    | '/_auth/projects/'
-    | '/_auth/staff/'
-    | '/_auth/events/'
-    | '/_auth/playbooks/'
-    | '/_auth/test/'
-    | '/_auth/working-hours/'
-    | '/_auth/profile/$profileId/edit'
-    | '/_auth/profile/$profileId/'
-  fileRoutesById: FileRoutesById
-}
-
-export interface RootRouteChildren {
-  AuthRoute: typeof AuthRouteWithChildren
-  LoginRoute: typeof LoginRoute
-}
-
-const rootRouteChildren: RootRouteChildren = {
-  AuthRoute: AuthRouteWithChildren,
-  LoginRoute: LoginRoute,
-}
-
-export const routeTree = rootRoute
-  ._addFileChildren(rootRouteChildren)
-  ._addFileTypes<FileRouteTypes>()
+export const routeTree = rootRoute.addChildren({
+  AuthRoute: AuthRoute.addChildren({
+    AuthIndexLazyRoute,
+    AuthProjectsProjectIdRoute,
+    AuthProjectsIndexRoute,
+    AuthStaffIndexRoute,
+    AuthEventsIndexLazyRoute,
+    AuthPlaybooksIndexLazyRoute,
+    AuthTestIndexLazyRoute,
+    AuthWorkingHoursIndexLazyRoute,
+    AuthProfileProfileIdEditRoute,
+    AuthProfileProfileIdIndexRoute,
+  }),
+  ForgotPasswordRoute,
+  LoginRoute,
+})
 
 /* prettier-ignore-end */
 

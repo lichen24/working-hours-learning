@@ -18,6 +18,7 @@ interface ProjectPhase {
 }
 
 export interface OpenPosition {
+  id: string
   role: string
   skills: string[]
   count: number
@@ -42,4 +43,11 @@ export interface Project {
   startDate: Date
   endDate: Date
   projectPhases: ProjectPhase[]
+}
+
+export interface Application {
+  openPositionId: string
+  body: string
+  role: string
+  priority: number
 }

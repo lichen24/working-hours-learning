@@ -12,7 +12,7 @@ import { useRouter } from "@tanstack/react-router"
 import { InputField } from "../register/components/input-field"
 import { ForgotPassImg } from "./components/forgot-pass-img"
 import EmailIcon from "../../assets/sms.png"
-import { forgotPassword } from "../../services/api-services"
+import { forgotPassword } from "../../services/API/user.ts"
 
 export const ForgotPassword = () => {
   const [email, setEmail] = useState("")
