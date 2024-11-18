@@ -22,6 +22,6 @@
     "resolveFullPaths": true,
     "verbose": false
   },
-  "include": ["src", "eslint.config.mjs"],
-  "exclude": ["./node_modules", "./dist"]
+  "include": ["src"],
+  "exclude": ["node_modules", "dist", "docs"]
 }
