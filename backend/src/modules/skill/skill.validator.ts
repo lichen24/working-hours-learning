@@ -1,5 +1,5 @@
-import { $Enums } from "@prisma/client"
-import { z } from "zod"
+import { $Enums } from '@prisma/client'
+import { z } from 'zod'
 
 const getSkillByIdValidator = z.object({
   params: z.object({

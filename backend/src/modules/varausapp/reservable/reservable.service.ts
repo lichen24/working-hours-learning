@@ -1,7 +1,7 @@
-import { Prisma, ReservableType } from "@prisma/client"
-import { StatusCodes } from "http-status-codes"
-import { client } from "../../../db/prisma"
-import { RequestError } from "../../../utils/errors"
+import { Prisma, ReservableType } from '@prisma/client'
+import { StatusCodes } from 'http-status-codes'
+import { client } from '../../../db/prisma'
+import { RequestError } from '../../../utils/errors'
 
 // Function to get all reservables
 const getAll = async (reservableType?: ReservableType) => {
@@ -19,7 +19,7 @@ const getById = async (unique: Prisma.ReservableWhereUniqueInput) => {
   if (!existingReservable) {
     throw new RequestError(
       StatusCodes.NOT_FOUND,
-      "Reservable with that ID not found!"
+      'Reservable with that ID not found!'
     )
   }
   return existingReservable
@@ -34,7 +34,7 @@ const create = async (input: Prisma.ReservableCreateInput) => {
   if (existingReservable) {
     throw new RequestError(
       StatusCodes.BAD_REQUEST,
-      "There is a reservable with that name already!"
+      'There is a reservable with that name already!'
     )
   }
   return await client.reservable.create({ data: input })
@@ -52,7 +52,7 @@ const update = async (
   if (!existingReservable) {
     throw new RequestError(
       StatusCodes.NOT_FOUND,
-      "Reservable with that ID not found!"
+      'Reservable with that ID not found!'
     )
   }
 
@@ -71,7 +71,7 @@ const remove = async (unique: Prisma.ReservableWhereUniqueInput) => {
   if (!existingReservable) {
     throw new RequestError(
       StatusCodes.NOT_FOUND,
-      "Reservable with that ID not found!"
+      'Reservable with that ID not found!'
     )
   }
 

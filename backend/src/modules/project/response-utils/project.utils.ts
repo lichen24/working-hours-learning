@@ -1,10 +1,10 @@
-import { Prisma } from "@prisma/client"
+import { Prisma } from '@prisma/client'
 
 type PrismaProjectPayload = Prisma.ProjectGetPayload<{
-  select: typeof userProjectSelectInput
+  select: typeof projectSelectInput
 }>
 
-const userProjectSelectInput = Prisma.validator<Prisma.ProjectSelect>()({
+const projectSelectInput = Prisma.validator<Prisma.ProjectSelect>()({
   id: true,
   name: true,
   description: true,
@@ -40,12 +40,24 @@ const userProjectSelectInput = Prisma.validator<Prisma.ProjectSelect>()({
       },
     },
   },
+  openPositionsOnProject: {
+    select: {
+      id: true,
+      count: true,
+      role: {
+        select: {
+          name: true,
+          rolesOnSkills: { select: { skill: { select: { name: true } } } },
+        },
+      },
+    },
+  },
 })
 
 /**
  * Map a Prisma project response to a simpler object
  */
-const userProjectResponseMap = (project: PrismaProjectPayload) => {
+const projectResponseMap = (project: PrismaProjectPayload) => {
   // Get the latest project phase
   const latestProjectPhase = project.projectPhases.reduce((max, obj) =>
     obj.phase > max.phase ? obj : max
@@ -58,7 +70,6 @@ const userProjectResponseMap = (project: PrismaProjectPayload) => {
     description: project.description,
     type: project.type,
     status: project.status,
-    isUnderNDA: project.isUnderNDA,
 
     languages: project.languages.map((language) => language.language),
 
@@ -77,60 +88,33 @@ const userProjectResponseMap = (project: PrismaProjectPayload) => {
       leftAt: member.leftAt,
     })),
 
-    // Dates
-    startDate: project.startDate,
-    endDate: project.endDate,
-  }
-}
-
-const userProjectHistoryResponseMap = (project: PrismaProjectPayload) => {
-  const projectPhases = project.projectPhases.find((phase) =>
-    phase.projectMembers.some(
-      (member) => member.user.id === member.user.id && member.leftAt
-    )
-  )
-  if (!projectPhases) {
-    return
-  }
-  return {
-    // Basic information
-    id: project.id,
-    name: project.name,
-    description: project.description,
-    type: project.type,
-    status: project.status,
     isUnderNDA: project.isUnderNDA,
 
-    languages: project.languages.map((language) => language.language),
+    // Opens positions and skills
+    openPositionsOnProject: project.openPositionsOnProject.map(
+      ({ id, count, role }) => ({
+        id: id,
+        role: role.name,
+        skills: role.rolesOnSkills.map(({ skill }) => skill.name),
+        count: count,
+      })
+    ),
 
-    // Members
-    projectMembers: projectPhases.projectMembers.map((member) => ({
-      userId: member.user.id,
-      firstName: member.user.firstName,
-      lastName: member.user.lastName,
-      email: member.user.email,
-      roles: member.roles.map(({ role }) => role.name),
-
-      status: member.leftAt
-        ? ProjectMemberStatus.INACTIVE
-        : ProjectMemberStatus.ACTIVE,
-      joinedAt: member.joinedAt,
-      leftAt: member.leftAt,
-    })),
+    skillsInProject: project.skillsInProject.map(({ skill }) => skill.name),
 
     // Dates
     startDate: project.startDate,
     endDate: project.endDate,
+    projectPhases: project.projectPhases,
   }
 }
 
-export const userProjectsUtils = {
-  userProjectSelectInput,
-  userProjectResponseMap,
-  userProjectHistoryResponseMap,
+export const projectUtils = {
+  projectSelectInput,
+  projectResponseMap,
 }
 
 export enum ProjectMemberStatus {
-  ACTIVE = "ACTIVE",
-  INACTIVE = "INACTIVE",
+  ACTIVE = 'ACTIVE',
+  INACTIVE = 'INACTIVE',
 }

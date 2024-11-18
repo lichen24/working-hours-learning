@@ -30,10 +30,10 @@ interface Event {
 
 ```typescript
 enum EventTypes {
-  Bread_AND_GAMES = "BREAD_AND_GAMES",
-  GUEST_LECTURE = "GUEST_LECTURE",
-  TECH_CLUB = "TECH_CLUB",
-  WORKSHOP = "WORKSHOP",
+  Bread_AND_GAMES = 'BREAD_AND_GAMES',
+  GUEST_LECTURE = 'GUEST_LECTURE',
+  TECH_CLUB = 'TECH_CLUB',
+  WORKSHOP = 'WORKSHOP',
 }
 ```
 

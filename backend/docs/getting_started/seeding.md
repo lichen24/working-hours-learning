@@ -57,11 +57,11 @@ Most data can be coded like this:
 // Has to be exported and hardcoded is followed by the name of what is being hardcoded
 export const hardcodedStudyTracks = [
   // id and name create the relations to the database
-  { id: "ptivis", name: "PTIVIS" },
-  { id: "ptiets", name: "PTIETS" },
-  { id: "tikos", name: "TIKOS" },
-  { id: "pinfos", name: "PINFOS" },
-  { id: "pinfok", name: "PINFOK" },
+  { id: 'ptivis', name: 'PTIVIS' },
+  { id: 'ptiets', name: 'PTIETS' },
+  { id: 'tikos', name: 'TIKOS' },
+  { id: 'pinfos', name: 'PINFOS' },
+  { id: 'pinfok', name: 'PINFOK' },
 ]
 ```
 
@@ -83,19 +83,19 @@ roleId: string, related to roleId
 export const hardcodedProjectApplications: CreateProjectApplicationSeed[] = [
   {
     // id is an empty string as it is being created in the seed file
-    id: "",
+    id: '',
     priority: 1,
     // Due to status being enum in the database, this is how we access it. Values are OPEN, ACCEPTED and REJECTED
     status: ApplicationStatus.OPEN,
     // body is filled with two lorem ipsum sentences
     body: faker.lorem.sentences(2),
     // appliedAt date is set at 20 november 2023
-    appliedAt: new Date("2023-11-20"),
+    appliedAt: new Date('2023-11-20'),
     // applicantId relates the application to a user by ID
     applicantId: uuid(),
     // projectId and roleId are left empty. They could also be uuid(). As long as the type is right, it doesn't matter.
-    projectId: "",
-    roleId: "",
+    projectId: '',
+    roleId: '',
   },
 ]
 ```
@@ -197,7 +197,7 @@ for (let i = 0; i < 12; i++) {
   const role = hardcodedRoles[i % 4]
   const application = hardcodedProjectApplications[i % 3]
   // Creates an ID for applications based on the index number
-  const applicationId = "Application" + i
+  const applicationId = 'Application' + i
   // Selects a random status type from ApplicationStatus
   const status = randomItem(statusTypes)
 

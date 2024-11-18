@@ -1,10 +1,10 @@
-import { StatusCodes } from "http-status-codes"
+import { StatusCodes } from 'http-status-codes'
 
 export class RequestError extends Error {
   status: number
-  error: any
+  error: unknown
 
-  constructor(status: StatusCodes, message: string, error?: any) {
+  constructor(status: StatusCodes, message: string, error?: unknown) {
     super(`${RequestError.getKaomoji(status)} - ${message}`)
     this.status = status
     this.error = error
@@ -14,121 +14,121 @@ export class RequestError extends Error {
     switch (status) {
       // Error codes 100s
       case StatusCodes.CONTINUE:
-        return "( ・_・)ノ"
+        return '( ・_・)ノ'
       case StatusCodes.SWITCHING_PROTOCOLS:
-        return "(ノ^_^)ノ"
+        return '(ノ^_^)ノ'
       case StatusCodes.PROCESSING:
-        return "(๑•̀ㅂ•́)و✧"
+        return '(๑•̀ㅂ•́)و✧'
       case StatusCodes.EARLY_HINTS:
-        return "( ͡° ͜ʖ ͡°)"
+        return '( ͡° ͜ʖ ͡°)'
 
       // Error codes 200s
       case StatusCodes.OK:
-        return "٩(◕‿◕｡)۶"
+        return '٩(◕‿◕｡)۶'
       case StatusCodes.CREATED:
-        return "(✿◠‿◠)"
+        return '(✿◠‿◠)'
       case StatusCodes.ACCEPTED:
-        return "(^_^)"
+        return '(^_^)'
       case StatusCodes.NON_AUTHORITATIVE_INFORMATION:
-        return "(¬_¬)"
+        return '(¬_¬)'
       case StatusCodes.NO_CONTENT:
-        return "(ノಠ益ಠ)ノ彡"
+        return '(ノಠ益ಠ)ノ彡'
       case StatusCodes.RESET_CONTENT:
-        return "(・_・)ノ"
+        return '(・_・)ノ'
       case StatusCodes.PARTIAL_CONTENT:
-        return "(^_^;)"
+        return '(^_^;)'
       case StatusCodes.MULTI_STATUS:
-        return "( ˘_˘)ノ"
+        return '( ˘_˘)ノ'
 
       // Error codes 300s
       case StatusCodes.MULTIPLE_CHOICES:
-        return "＼(º □ º l|l)/"
+        return '＼(º □ º l|l)/'
       case StatusCodes.MOVED_PERMANENTLY:
-        return "（￣へ￣）"
+        return '（￣へ￣）'
       case StatusCodes.MOVED_TEMPORARILY:
-        return "(￣ω￣)"
+        return '(￣ω￣)'
       case StatusCodes.SEE_OTHER:
-        return "(´ー`)"
+        return '(´ー`)'
       case StatusCodes.NOT_MODIFIED:
-        return "┐(￣ヘ￣)┌"
+        return '┐(￣ヘ￣)┌'
       case StatusCodes.TEMPORARY_REDIRECT:
-        return "(^_~)"
+        return '(^_~)'
       case StatusCodes.PERMANENT_REDIRECT:
-        return "(^_^)"
+        return '(^_^)'
 
       // Error Codes 400s
       case StatusCodes.BAD_REQUEST:
-        return "(＞_＜)"
+        return '(＞_＜)'
       case StatusCodes.UNAUTHORIZED:
-        return "(¬､¬)"
+        return '(¬､¬)'
       case StatusCodes.PAYMENT_REQUIRED:
-        return "（；¬＿¬)"
+        return '（；¬＿¬)'
       case StatusCodes.FORBIDDEN:
-        return "( ಠ_ಠ)"
+        return '( ಠ_ಠ)'
       case StatusCodes.NOT_FOUND:
-        return "(╯︵╰,)"
+        return '(╯︵╰,)'
       case StatusCodes.METHOD_NOT_ALLOWED:
         return "┐('～`;)┌"
       case StatusCodes.NOT_ACCEPTABLE:
-        return "┐(´д｀)┌"
+        return '┐(´д｀)┌'
       case StatusCodes.PROXY_AUTHENTICATION_REQUIRED:
-        return "(* ￣︿￣)"
+        return '(* ￣︿￣)'
       case StatusCodes.REQUEST_TIMEOUT:
-        return "(」ﾟヘﾟ)」"
+        return '(」ﾟヘﾟ)」'
       case StatusCodes.CONFLICT:
         return '(¬_¬")'
       case StatusCodes.GONE:
-        return "(×_×;）"
+        return '(×_×;）'
       case StatusCodes.LENGTH_REQUIRED:
-        return "(T_T)"
+        return '(T_T)'
       case StatusCodes.PRECONDITION_FAILED:
-        return "｡゜(｀Д´)゜｡"
+        return '｡゜(｀Д´)゜｡'
       case StatusCodes.REQUEST_TOO_LONG:
-        return "(¬д¬。)"
+        return '(¬д¬。)'
       case StatusCodes.REQUEST_URI_TOO_LONG:
-        return "(ノಠ益ಠ)ノ"
+        return '(ノಠ益ಠ)ノ'
       case StatusCodes.UNSUPPORTED_MEDIA_TYPE:
-        return "(´･_･`)"
+        return '(´･_･`)'
       case StatusCodes.REQUESTED_RANGE_NOT_SATISFIABLE:
-        return "(¬､¬)"
+        return '(¬､¬)'
       case StatusCodes.EXPECTATION_FAILED:
-        return "( ¬_¬)"
+        return '( ¬_¬)'
       case StatusCodes.IM_A_TEAPOT:
-        return "ヽ(‘ ∇‘ )ノ"
+        return 'ヽ(‘ ∇‘ )ノ'
       case StatusCodes.MISDIRECTED_REQUEST:
-        return "（。_°☆)"
+        return '（。_°☆)'
       case StatusCodes.UNPROCESSABLE_ENTITY:
-        return "(×_×;）"
+        return '(×_×;）'
       case StatusCodes.LOCKED:
-        return "( ˘︹˘ )"
+        return '( ˘︹˘ )'
       case StatusCodes.FAILED_DEPENDENCY:
-        return "( T_T)"
+        return '( T_T)'
       case StatusCodes.UPGRADE_REQUIRED:
-        return "ヽ(。_°)ノ"
+        return 'ヽ(。_°)ノ'
       case StatusCodes.PRECONDITION_REQUIRED:
-        return "(#｀ε´#ゞ"
+        return '(#｀ε´#ゞ'
       case StatusCodes.TOO_MANY_REQUESTS:
-        return "(︶︹︺)"
+        return '(︶︹︺)'
 
       // Error Codes 500s
       case StatusCodes.INTERNAL_SERVER_ERROR:
-        return "(；一_一)"
+        return '(；一_一)'
       case StatusCodes.NOT_IMPLEMENTED:
-        return "(→_→)"
+        return '(→_→)'
       case StatusCodes.BAD_GATEWAY:
-        return "(；￣Д￣）"
+        return '(；￣Д￣）'
       case StatusCodes.SERVICE_UNAVAILABLE:
-        return "(*´Д｀)"
+        return '(*´Д｀)'
       case StatusCodes.GATEWAY_TIMEOUT:
-        return "(︶︹︺)"
+        return '(︶︹︺)'
       case StatusCodes.HTTP_VERSION_NOT_SUPPORTED:
-        return "(￣^￣)"
+        return '(￣^￣)'
       case StatusCodes.INSUFFICIENT_STORAGE:
-        return "(#ﾟДﾟ)"
+        return '(#ﾟДﾟ)'
       case StatusCodes.NETWORK_AUTHENTICATION_REQUIRED:
-        return "(´д｀)"
+        return '(´д｀)'
       default:
-        return "(・_・;)"
+        return '(・_・;)'
     }
   }
 }

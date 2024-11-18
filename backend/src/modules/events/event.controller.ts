@@ -1,8 +1,8 @@
-import { StatusCodes } from "http-status-codes"
-import { Request, Response } from "express"
-import { z } from "zod"
-import { eventService } from "./event.service"
-import { eventValidator } from "./event.validator"
+import { StatusCodes } from 'http-status-codes'
+import { Request, Response } from 'express'
+import { z } from 'zod'
+import { eventService } from './event.service'
+import { eventValidator } from './event.validator'
 
 // Function to get all events
 const getEvents = async (req: Request, res: Response) => {
@@ -15,7 +15,7 @@ const getEvents = async (req: Request, res: Response) => {
 const createEvent = async (req: Request, res: Response) => {
   const body = req.body as z.infer<
     typeof eventValidator.createEventValidator
-  >["body"]
+  >['body']
   await eventService.create(body)
 
   res.sendStatus(StatusCodes.CREATED)
@@ -25,10 +25,10 @@ const createEvent = async (req: Request, res: Response) => {
 const updateEvent = async (req: Request, res: Response) => {
   const body = req.body as z.infer<
     typeof eventValidator.updateEventValidator
-  >["body"]
+  >['body']
   const { eventId } = req.params as z.infer<
     typeof eventValidator.updateEventValidator
-  >["params"]
+  >['params']
 
   await eventService.update({ id: eventId }, body)
 
@@ -39,7 +39,7 @@ const updateEvent = async (req: Request, res: Response) => {
 const deleteEvent = async (req: Request, res: Response) => {
   const { eventId } = req.params as z.infer<
     typeof eventValidator.deleteEventValidator
-  >["params"]
+  >['params']
 
   await eventService.deleteEvent({ id: eventId })
 

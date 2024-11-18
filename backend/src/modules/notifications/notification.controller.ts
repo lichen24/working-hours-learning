@@ -1,8 +1,8 @@
-import { Request, Response } from "express"
-import { StatusCodes } from "http-status-codes"
-import { z } from "zod"
-import { notificationService } from "./notification.service"
-import { notificationValidator } from "./notification.validator"
+import { Request, Response } from 'express'
+import { StatusCodes } from 'http-status-codes'
+import { z } from 'zod'
+import { notificationService } from './notification.service'
+import { notificationValidator } from './notification.validator'
 
 // Function to get notifications for the currently logged in user
 const getNotificationForUser = async (req: Request, res: Response) => {
@@ -17,7 +17,7 @@ const getNotificationForUser = async (req: Request, res: Response) => {
 const createNotification = async (req: Request, res: Response) => {
   const body = req.body as z.infer<
     typeof notificationValidator.createNotificationValidator
-  >["body"]
+  >['body']
 
   await notificationService.createNotification(body)
   res.sendStatus(StatusCodes.CREATED)
@@ -33,7 +33,7 @@ const updateAllNotifications = async (req: Request, res: Response) => {
 const updateNotification = async (req: Request, res: Response) => {
   const { notificationId } = req.params as z.infer<
     typeof notificationValidator.getNotificationValidator
-  >["params"]
+  >['params']
   const userId = req.user!.userId
   await notificationService.updateNotification({ id: notificationId, userId })
   res.sendStatus(StatusCodes.OK)
@@ -43,7 +43,7 @@ const updateNotification = async (req: Request, res: Response) => {
 const deleteNotification = async (req: Request, res: Response) => {
   const { notificationId } = req.params as z.infer<
     typeof notificationValidator.getNotificationValidator
-  >["params"]
+  >['params']
   await notificationService.deleteNotificationById({ id: notificationId })
   res.sendStatus(StatusCodes.OK)
 }
@@ -52,7 +52,7 @@ const deleteNotification = async (req: Request, res: Response) => {
 const deleteMultipleNotifications = async (req: Request, res: Response) => {
   const body = req.body as z.infer<
     typeof notificationValidator.removeMultipleNotificationsValidator
-  >["body"]
+  >['body']
 
   await notificationService.deleteMultipleNotifications(body)
   res.sendStatus(StatusCodes.OK)

@@ -1,5 +1,5 @@
-import { ReservableType } from "@prisma/client"
-import { z } from "zod"
+import { ReservableType } from '@prisma/client'
+import { z } from 'zod'
 
 const getAllReservableValidator = z.object({
   query: z.object({

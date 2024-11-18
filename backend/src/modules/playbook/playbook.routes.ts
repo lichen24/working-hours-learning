@@ -1,9 +1,9 @@
-import express from "express"
-import { playbookController } from "./playbook.controller"
-import { playbookValidator } from "./playbook.validator"
-import validator from "../../middleware/validator"
-import { authMiddleware } from "../../middleware/auth"
-import { permissionMiddleware } from "../../middleware/permission"
+import { validator } from '@/middleware/validator'
+import express from 'express'
+import { authMiddleware } from '../../middleware/auth'
+import { permissionMiddleware } from '../../middleware/permission'
+import { playbookController } from './playbook.controller'
+import { playbookValidator } from './playbook.validator'
 
 export const playbookRouter = express.Router()
 
@@ -11,7 +11,7 @@ export const playbookRouter = express.Router()
 
 // Get all playbooks
 playbookRouter.get(
-  "/",
+  '/',
   authMiddleware.verifyOrThrow,
   permissionMiddleware.isAdmin,
   playbookController.listPlaybooks
@@ -19,7 +19,7 @@ playbookRouter.get(
 
 // Get a playbook by its ID
 playbookRouter.get(
-  "/:playbookId",
+  '/:playbookId',
   authMiddleware.verifyOrThrow,
   validator(playbookValidator.getPlaybookByIdValidator),
   playbookController.listOnePlaybookById
@@ -27,7 +27,7 @@ playbookRouter.get(
 
 // Get a playbook by student's ID
 playbookRouter.get(
-  "/student/:studentId",
+  '/student/:studentId',
   authMiddleware.verifyOrThrow,
   validator(playbookValidator.getPlaybookByStudentIdValidator),
   permissionMiddleware.isAdmin,
@@ -37,7 +37,7 @@ playbookRouter.get(
 // Get a playbook by course's ID
 // TODO: This needs admin+ permission?
 playbookRouter.get(
-  "/course/:courseId",
+  '/course/:courseId',
   authMiddleware.verifyOrThrow,
   validator(playbookValidator.getPlaybookByCourseIdValidator),
   playbookController.listPlayBooksByCourseId
@@ -45,7 +45,7 @@ playbookRouter.get(
 
 // Create a new playbook entry
 playbookRouter.post(
-  "/",
+  '/',
   authMiddleware.verifyOrThrow,
   validator(playbookValidator.createPlaybookValidator),
   playbookController.createNewPlaybookEntry
@@ -53,7 +53,7 @@ playbookRouter.post(
 
 // Update playbook as admin
 playbookRouter.put(
-  "/:playbookId",
+  '/:playbookId',
   authMiddleware.verifyOrThrow,
   permissionMiddleware.isAdmin,
   validator(playbookValidator.updatePlaybookByIdValidator),
@@ -62,7 +62,7 @@ playbookRouter.put(
 
 // Delete a playbook by its ID
 playbookRouter.delete(
-  "/:playbookId",
+  '/:playbookId',
   authMiddleware.verifyOrThrow,
   permissionMiddleware.isAdmin,
   validator(playbookValidator.getPlaybookByIdValidator),

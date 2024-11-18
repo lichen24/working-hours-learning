@@ -1,14 +1,14 @@
-import { Prisma } from "@prisma/client"
-import { StatusCodes } from "http-status-codes"
-import { client } from "../../db/prisma"
-import { RequestError } from "../../utils/errors"
+import { Prisma } from '@prisma/client'
+import { StatusCodes } from 'http-status-codes'
+import { client } from '../../db/prisma'
+import { RequestError } from '../../utils/errors'
 
 // Function to get all study tracks
 const getAll = async () => {
   const studyTracks = await client.studyTrack.findMany()
 
   if (!studyTracks.length) {
-    throw new RequestError(StatusCodes.NOT_FOUND, "Study tracks not found!")
+    throw new RequestError(StatusCodes.NOT_FOUND, 'Study tracks not found!')
   }
   return studyTracks
 }
@@ -20,7 +20,7 @@ const getStudyTrackById = async (unique: Prisma.StudyTrackWhereUniqueInput) => {
   })
 
   if (!studyTrack) {
-    throw new RequestError(StatusCodes.NOT_FOUND, "Study track not found!")
+    throw new RequestError(StatusCodes.NOT_FOUND, 'Study track not found!')
   }
   return studyTrack
 }
@@ -34,7 +34,7 @@ const create = async (input: Prisma.StudyTrackUncheckedCreateInput) => {
   if (existingStudyTrack) {
     throw new RequestError(
       StatusCodes.BAD_REQUEST,
-      "Study track already exists!"
+      'Study track already exists!'
     )
   }
 
@@ -52,7 +52,7 @@ const deleteById = async (
   })
 
   if (!existingStudyTrack) {
-    throw new RequestError(StatusCodes.NOT_FOUND, "Study track not found!")
+    throw new RequestError(StatusCodes.NOT_FOUND, 'Study track not found!')
   }
 
   await client.studentProfile.updateMany({

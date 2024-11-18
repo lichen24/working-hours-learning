@@ -1,21 +1,21 @@
-import express from "express"
-import { authMiddleware } from "../../../middleware/auth"
-import validator from "../../../middleware/validator"
-import { bookingController } from "./booking.controller"
-import { bookingValidator } from "./booking.validator"
+import express from 'express'
+import { authMiddleware } from '../../../middleware/auth'
+import { validator } from '../../../middleware/validator'
+import { bookingController } from './booking.controller'
+import { bookingValidator } from './booking.validator'
 
 export const bookingRouter = express.Router()
 
 // Get all bookings
 bookingRouter.get(
-  "/all",
+  '/all',
   authMiddleware.verifyOrThrow,
   bookingController.getBookings
 )
 
 // Get a booking by Id
 bookingRouter.get(
-  "/by-booking/:bookingId",
+  '/by-booking/:bookingId',
   authMiddleware.verifyOrThrow,
   validator(bookingValidator.getBookingByIdValidator),
   bookingController.getBookingById
@@ -23,7 +23,7 @@ bookingRouter.get(
 
 // Get all bookings by the reserved item/space/computer
 bookingRouter.get(
-  "/by-reservable/:reservableId",
+  '/by-reservable/:reservableId',
   authMiddleware.verifyOrThrow,
   validator(bookingValidator.getBookingsByReservableIdValidator),
   bookingController.getBookingsByReservableId
@@ -31,7 +31,7 @@ bookingRouter.get(
 
 // Get bookings by user id
 bookingRouter.get(
-  "/by-user/:userId",
+  '/by-user/:userId',
   authMiddleware.verifyOrThrow,
   validator(bookingValidator.getBookingsByUserIdValidator),
   bookingController.getBookingsByUserId
@@ -39,7 +39,7 @@ bookingRouter.get(
 
 // Create a booking
 bookingRouter.post(
-  "/:reservableId",
+  '/:reservableId',
   authMiddleware.verifyOrThrow,
   validator(bookingValidator.createBookingValidator),
   bookingController.createBooking
@@ -48,7 +48,7 @@ bookingRouter.post(
 // Delete a booking
 // This route has permission check in controller.
 bookingRouter.delete(
-  "/:bookingId",
+  '/:bookingId',
   authMiddleware.verifyOrThrow,
   validator(bookingValidator.deleteBookingValidator),
   bookingController.deleteBooking

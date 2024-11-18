@@ -1,9 +1,9 @@
-import express from "express"
-import { authMiddleware } from "../../middleware/auth"
-import { permissionMiddleware } from "../../middleware/permission"
-import validator from "../../middleware/validator"
-import { peerAssessmentController } from "./peer-assessment.controller"
-import { peerAssessmentValidator } from "./peer-assessment.validator"
+import express from 'express'
+import { authMiddleware } from '../../middleware/auth'
+import { permissionMiddleware } from '../../middleware/permission'
+import { validator } from '../../middleware/validator'
+import { peerAssessmentController } from './peer-assessment.controller'
+import { peerAssessmentValidator } from './peer-assessment.validator'
 
 export const peerAssessmentRouter = express.Router()
 
@@ -11,7 +11,7 @@ export const peerAssessmentRouter = express.Router()
 
 // Get all peer assessments
 peerAssessmentRouter.get(
-  "/",
+  '/',
   authMiddleware.verifyOrThrow,
   permissionMiddleware.isTeacher,
   peerAssessmentController.getAllPeerAssessments
@@ -19,7 +19,7 @@ peerAssessmentRouter.get(
 
 // Get peer assessment by it's ID
 peerAssessmentRouter.get(
-  "/:assessmentId",
+  '/:assessmentId',
   authMiddleware.verifyOrThrow,
   permissionMiddleware.isTeacher,
   validator(peerAssessmentValidator.getPeerAssessmentByIdValidator),
@@ -28,7 +28,7 @@ peerAssessmentRouter.get(
 
 // Get all peer assessment by specific assessor's ID
 peerAssessmentRouter.get(
-  "/assessor/:userId",
+  '/assessor/:userId',
   authMiddleware.verifyOrThrow,
   permissionMiddleware.isTeacher,
   validator(peerAssessmentValidator.getPeerAssessmentByUserIdValidator),
@@ -37,7 +37,7 @@ peerAssessmentRouter.get(
 
 // Get all peer assessments by specific assessed's ID
 peerAssessmentRouter.get(
-  "/assessed/:userId",
+  '/assessed/:userId',
   authMiddleware.verifyOrThrow,
   permissionMiddleware.isTeacher,
   validator(peerAssessmentValidator.getPeerAssessmentByUserIdValidator),
@@ -46,7 +46,7 @@ peerAssessmentRouter.get(
 
 // Get the average peer assessment grades of a specific course
 peerAssessmentRouter.get(
-  "/course/:courseId/grades-average",
+  '/course/:courseId/grades-average',
   authMiddleware.verifyOrThrow,
   permissionMiddleware.isTeacher,
   validator(peerAssessmentValidator.getPeerAssessmentByCourseIdValidator),
@@ -55,7 +55,7 @@ peerAssessmentRouter.get(
 
 // Create a new peer assessment
 peerAssessmentRouter.post(
-  "/:projectId/:assessedId",
+  '/:projectId/:assessedId',
   authMiddleware.verifyOrThrow,
   validator(peerAssessmentValidator.createPeerAssessmentValidator),
   peerAssessmentController.createNewPeerAssessment

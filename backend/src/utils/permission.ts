@@ -1,7 +1,11 @@
-import { Privilege } from "@prisma/client"
+import { Privilege } from '@prisma/client'
 
-type PermissionMap = { [key: string]: Privilege[] }
+type PermissionMap = {
+  [key in Privilege]: Privilege[]
+}
+
 export const permissionMap: PermissionMap = {
+  STUDENT: [Privilege.STUDENT, Privilege.TEACHER, Privilege.SUPERADMIN],
   SOME: [
     Privilege.SOME,
     Privilege.ADMIN,

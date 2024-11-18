@@ -1,5 +1,5 @@
-import { z } from "zod"
-import { userValidator } from "../user.validator"
+import { z } from 'zod'
+import { userValidator } from '../user.validator'
 
 const getStudentProfileByUserIdValidator = z.object({
   params: z.object({

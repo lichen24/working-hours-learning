@@ -1,19 +1,19 @@
-import express from "express"
-import { authMiddleware } from "../../middleware/auth"
-import { permissionMiddleware } from "../../middleware/permission"
-import validator from "../../middleware/validator"
-import { studentProfileRouter } from "./studentProfile/studentProfile.router"
-import { userController } from "./user.controller"
-import { userValidator } from "./user.validator"
+import { authMiddleware } from '@/middleware/auth'
+import { permissionMiddleware } from '@/middleware/permission'
+import { validator } from '@/middleware/validator'
+import express from 'express'
+import { studentProfileRouter } from './studentProfile/studentProfile.router'
+import { userController } from './user.controller'
+import { userValidator } from './user.validator'
 
 export const userRouter = express.Router()
 
 // Student Profile routes
-userRouter.use("/student-profile", studentProfileRouter)
+userRouter.use('/student-profile', studentProfileRouter)
 
 // Get user by user's ID
 userRouter.get(
-  "/:userId",
+  '/:userId',
   authMiddleware.verifyOrThrow,
   validator(userValidator.getUserValidator),
   userController.getUser
@@ -21,21 +21,21 @@ userRouter.get(
 
 // Get user's profile image
 userRouter.get(
-  "/image/:userId",
+  '/image/:userId',
   validator(userValidator.getUserByIdValidator),
   userController.getUserProfileImage
 )
 
 // Create a new user aka. register
 userRouter.post(
-  "/",
+  '/',
   validator(userValidator.createUserValidator),
   userController.createUser
 )
 
 // Update user
 userRouter.put(
-  "/update",
+  '/update',
   authMiddleware.verifyOrThrow,
   validator(userValidator.updateUserValidator),
   userController.updateUser
@@ -43,14 +43,14 @@ userRouter.put(
 
 // Email confirmation route
 userRouter.put(
-  "/confirm-email",
+  '/confirm-email',
   validator(userValidator.confirmUserEmailValidator),
   userController.confirmUserEmail
 )
 
 // Delete user
 userRouter.delete(
-  "/delete/:userId",
+  '/delete/:userId',
   authMiddleware.verifyOrThrow,
   permissionMiddleware.isTeacher,
   validator(userValidator.getUserByIdValidator),
@@ -59,14 +59,14 @@ userRouter.delete(
 
 // Request password reset
 userRouter.post(
-  "/request-password-reset",
+  '/request-password-reset',
   validator(userValidator.requestPasswordResetValidator),
   userController.requestPasswordReset
 )
 
 // Reset password with token
 userRouter.post(
-  "/reset-password",
+  '/reset-password',
   validator(userValidator.resetPasswordValidator),
   userController.resetPassword
 )

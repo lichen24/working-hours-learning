@@ -1,11 +1,11 @@
-import { Privilege } from "@prisma/client"
-import { Request, Response } from "express"
-import { StatusCodes } from "http-status-codes"
-import { z } from "zod"
-import { RequestError } from "../../../utils/errors"
-import { permissionMap } from "../../../utils/permission"
-import { bookingService } from "./booking.service"
-import { bookingValidator } from "./booking.validator"
+import { Privilege } from '@prisma/client'
+import { Request, Response } from 'express'
+import { StatusCodes } from 'http-status-codes'
+import { z } from 'zod'
+import { RequestError } from '../../../utils/errors'
+import { permissionMap } from '../../../utils/permission'
+import { bookingService } from './booking.service'
+import { bookingValidator } from './booking.validator'
 
 // Function to get all bookings
 const getBookings = async (req: Request, res: Response) => {
@@ -17,7 +17,7 @@ const getBookings = async (req: Request, res: Response) => {
 const getBookingById = async (req: Request, res: Response) => {
   const { bookingId } = req.params as z.infer<
     typeof bookingValidator.getBookingByIdValidator
-  >["params"]
+  >['params']
   const booking = await bookingService.getById({ id: bookingId })
 
   res.status(StatusCodes.OK).json(booking)
@@ -27,7 +27,7 @@ const getBookingById = async (req: Request, res: Response) => {
 const getBookingsByReservableId = async (req: Request, res: Response) => {
   const { reservableId } = req.params as z.infer<
     typeof bookingValidator.getBookingsByReservableIdValidator
-  >["params"]
+  >['params']
   const bookings = await bookingService.getAllByReservableId({ reservableId })
 
   res.status(StatusCodes.OK).json(bookings)
@@ -37,7 +37,7 @@ const getBookingsByReservableId = async (req: Request, res: Response) => {
 const getBookingsByUserId = async (req: Request, res: Response) => {
   const { userId } = req.params as z.infer<
     typeof bookingValidator.getBookingsByUserIdValidator
-  >["params"]
+  >['params']
 
   const bookings = await bookingService.getByUserId({ userId })
 
@@ -48,10 +48,10 @@ const getBookingsByUserId = async (req: Request, res: Response) => {
 const createBooking = async (req: Request, res: Response) => {
   const { reservableId } = req.params as z.infer<
     typeof bookingValidator.createBookingValidator
-  >["params"]
+  >['params']
   const body = req.body as z.infer<
     typeof bookingValidator.createBookingValidator
-  >["body"]
+  >['body']
 
   const reservation = await bookingService.create({
     ...body,
@@ -66,7 +66,7 @@ const createBooking = async (req: Request, res: Response) => {
 const deleteBooking = async (req: Request, res: Response) => {
   const { bookingId } = req.params as z.infer<
     typeof bookingValidator.deleteBookingValidator
-  >["params"]
+  >['params']
 
   const booking = await bookingService.getById({ id: bookingId })
 
@@ -76,7 +76,7 @@ const deleteBooking = async (req: Request, res: Response) => {
   ) {
     throw new RequestError(
       StatusCodes.FORBIDDEN,
-      "Forbidden, you must be the creator or an admin."
+      'Forbidden, you must be the creator or an admin.'
     )
   }
 

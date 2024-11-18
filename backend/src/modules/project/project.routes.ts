@@ -1,15 +1,15 @@
-import express from "express"
-import { authMiddleware } from "../../middleware/auth"
-import { permissionMiddleware } from "../../middleware/permission"
-import validator from "../../middleware/validator"
-import { projectController } from "./project.controller"
-import { projectValidator } from "./project.validator"
+import { validator } from '@/middleware/validator'
+import express from 'express'
+import { authMiddleware } from '../../middleware/auth'
+import { permissionMiddleware } from '../../middleware/permission'
+import { projectController } from './project.controller'
+import { projectValidator } from './project.validator'
 
 export const projectRouter = express.Router()
 
 // Get all projects
 projectRouter.get(
-  "/",
+  '/',
   authMiddleware.verifyOrThrow,
   validator(projectValidator.getAllProjectsValidator),
   projectController.getAllProjects
@@ -17,7 +17,7 @@ projectRouter.get(
 
 // Get a project by its ID
 projectRouter.get(
-  "/:projectId",
+  '/:projectId',
   authMiddleware.verifyOrThrow,
   validator(projectValidator.getProjectByIdValidator),
   projectController.getProjectById
@@ -25,7 +25,7 @@ projectRouter.get(
 
 // Get projects by user's ID
 projectRouter.get(
-  "/user/:userId",
+  '/user/:userId',
   authMiddleware.verifyOrThrow,
   validator(projectValidator.getProjectByUserIdValidator),
   projectController.getProjectsByUserId
@@ -33,7 +33,7 @@ projectRouter.get(
 
 // Get project history by user's ID
 projectRouter.get(
-  "/user/:userId/history",
+  '/user/:userId/history',
   authMiddleware.verifyOrThrow,
   validator(projectValidator.getProjectByUserIdValidator),
   projectController.getProjectHistoryByUserId
@@ -41,7 +41,7 @@ projectRouter.get(
 
 // Create a new project
 projectRouter.post(
-  "/",
+  '/',
   authMiddleware.verifyOrThrow,
   permissionMiddleware.isAdmin,
   validator(projectValidator.createProjectValidator),
@@ -50,7 +50,7 @@ projectRouter.post(
 
 // Create a new phase for a project
 projectRouter.post(
-  "/:projectId/start-new-phase",
+  '/:projectId/start-new-phase',
   authMiddleware.verifyOrThrow,
   permissionMiddleware.isAdmin,
   validator(projectValidator.startNewPhaseValidator),
@@ -59,7 +59,7 @@ projectRouter.post(
 
 // Update an existing project without changing language
 projectRouter.put(
-  "/:projectId",
+  '/:projectId',
   authMiddleware.verifyOrThrow,
   permissionMiddleware.isAdmin,
   validator(projectValidator.updateProjectValidator),
@@ -67,7 +67,7 @@ projectRouter.put(
 )
 
 projectRouter.delete(
-  "/:projectId",
+  '/:projectId',
   authMiddleware.verifyOrThrow,
   permissionMiddleware.isAdmin,
   validator(projectValidator.getProjectByIdValidator),

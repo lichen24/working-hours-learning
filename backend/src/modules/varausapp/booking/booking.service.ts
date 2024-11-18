@@ -1,8 +1,8 @@
-import { Prisma, ReservableType } from "@prisma/client"
-import { StatusCodes } from "http-status-codes"
-import cron from "node-cron"
-import { client } from "../../../db/prisma"
-import { RequestError } from "../../../utils/errors"
+import { Prisma, ReservableType } from '@prisma/client'
+import { StatusCodes } from 'http-status-codes'
+import cron from 'node-cron'
+import { client } from '../../../db/prisma'
+import { RequestError } from '../../../utils/errors'
 
 // Function to get all bookings
 const getAll = async () => {
@@ -31,7 +31,7 @@ const getById = async (unique: Prisma.BookingWhereUniqueInput) => {
   })
 
   if (!booking) {
-    throw new RequestError(StatusCodes.NOT_FOUND, "Booking not found!")
+    throw new RequestError(StatusCodes.NOT_FOUND, 'Booking not found!')
   }
   return booking
 }
@@ -93,7 +93,7 @@ const create = async (input: Prisma.BookingUncheckedCreateInput) => {
     if (reservationDate > now) {
       throw new RequestError(
         StatusCodes.BAD_REQUEST,
-        "Cannot reserve anything past two weeks."
+        'Cannot reserve anything past two weeks.'
       )
     }
   }
@@ -116,7 +116,7 @@ const create = async (input: Prisma.BookingUncheckedCreateInput) => {
   if (overlappingReservations.length > 0) {
     throw new RequestError(
       StatusCodes.CONFLICT,
-      "Reservation overlaps with an existing reservation"
+      'Reservation overlaps with an existing reservation'
     )
   }
 
@@ -136,10 +136,7 @@ const remove = async (unique: Prisma.BookingWhereUniqueInput) => {
   })
 
   if (!reservation) {
-    throw new RequestError(
-      StatusCodes.NOT_FOUND,
-      `Booking of ID '${unique}' not found`
-    )
+    throw new RequestError(StatusCodes.NOT_FOUND, `Booking not found`)
   }
 
   await client.booking.delete({
@@ -159,8 +156,8 @@ const deleteOldReservations = async () => {
 }
 
 // This cron job runs every day at 3AM.
-cron.schedule("0 3 * * 0", deleteOldReservations, {
-  timezone: "Europe/Helsinki",
+cron.schedule('0 3 * * 0', deleteOldReservations, {
+  timezone: 'Europe/Helsinki',
 })
 
 export const bookingService = {

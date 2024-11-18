@@ -1,10 +1,10 @@
-import { Prisma } from "@prisma/client"
-import { StatusCodes } from "http-status-codes"
-import { languageMap } from "../../db/languages"
-import { client } from "../../db/prisma"
-import { RequestError } from "../../utils/errors"
-import { projectUtils } from "./responseUtils/project.utils"
-import { userProjectsUtils } from "./responseUtils/userProjects.utils"
+import { Prisma } from '@prisma/client'
+import { StatusCodes } from 'http-status-codes'
+import { languageMap } from '../../db/languages'
+import { client } from '../../db/prisma'
+import { RequestError } from '../../utils/errors'
+import { projectUtils } from './response-utils/project.utils'
+import { userProjectsUtils } from './response-utils/userProjects.utils'
 
 export type LangCode = typeof languageMap
 
@@ -16,7 +16,7 @@ const getAllProjects = async (query?: Prisma.ProjectWhereInput) => {
   })
 
   if (!projects.length) {
-    throw new RequestError(StatusCodes.NOT_FOUND, "No projects found!")
+    throw new RequestError(StatusCodes.NOT_FOUND, 'No projects found!')
   }
 
   return projects
@@ -30,7 +30,7 @@ const getProjectById = async (unique: Prisma.ProjectWhereUniqueInput) => {
   })
 
   if (!project) {
-    throw new RequestError(StatusCodes.NOT_FOUND, "Project not found!")
+    throw new RequestError(StatusCodes.NOT_FOUND, 'Project not found!')
   }
   return project
 }
@@ -56,7 +56,7 @@ const getProjectByUserId = async (
   if (!projects.length) {
     throw new RequestError(
       StatusCodes.NOT_FOUND,
-      "No projects found for the user!"
+      'No projects found for the user!'
     )
   }
 
@@ -81,7 +81,7 @@ const getProjectHistoryByUserId = async (
   })
 
   if (!projects.length) {
-    throw new RequestError(StatusCodes.NOT_FOUND, "No project history found!")
+    throw new RequestError(StatusCodes.NOT_FOUND, 'No project history found!')
   }
 
   return projects
@@ -100,18 +100,27 @@ const createProject = async (data: Prisma.ProjectCreateInput) => {
 const startNewPhase = async (id: string, startDate: string) => {
   const project = await client.project.findUnique({
     where: { id },
-    select: { id: true, projectPhases: { orderBy: { phase: "desc" } } },
+    select: { id: true, projectPhases: { orderBy: { phase: 'desc' } } },
   })
 
   if (!project) {
-    throw new RequestError(StatusCodes.NOT_FOUND, "Project not found")
+    throw new RequestError(StatusCodes.NOT_FOUND, 'Project not found')
   }
 
-  const newPhase = project.projectPhases[0].phase + 1
+  const lastPhase = project.projectPhases[0]
+
+  if (!project.projectPhases.length || !lastPhase) {
+    throw new RequestError(
+      StatusCodes.INTERNAL_SERVER_ERROR,
+      'No phases found, project should always have a phase'
+    )
+  }
+
+  const newPhase = lastPhase.phase + 1
 
   await client.projectPhase.update({
     where: {
-      id: project.projectPhases[0].id,
+      id: lastPhase.id,
     },
     data: { endDate: startDate },
   })
@@ -136,7 +145,7 @@ const updateProject = async (
   })
 
   if (!project) {
-    throw new RequestError(StatusCodes.NOT_FOUND, "Project not found!")
+    throw new RequestError(StatusCodes.NOT_FOUND, 'Project not found!')
   }
 
   await client.project.update({
@@ -153,7 +162,7 @@ const deleteProject = async (unique: Prisma.ProjectWhereUniqueInput) => {
   })
 
   if (!project) {
-    throw new RequestError(StatusCodes.NOT_FOUND, "Project not found!")
+    throw new RequestError(StatusCodes.NOT_FOUND, 'Project not found!')
   }
 
   await client.project.delete({ where: unique })

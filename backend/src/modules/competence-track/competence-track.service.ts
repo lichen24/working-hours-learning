@@ -1,15 +1,15 @@
-import { Prisma } from "@prisma/client"
-import { StatusCodes } from "http-status-codes"
-import { client } from "../../db/prisma"
-import { RequestError } from "../../utils/errors"
-import { PrismaClientKnownRequestError } from "@prisma/client/runtime/library"
+import { Prisma } from '@prisma/client'
+import { StatusCodes } from 'http-status-codes'
+import { client } from '../../db/prisma'
+import { RequestError } from '../../utils/errors'
+import { PrismaClientKnownRequestError } from '@prisma/client/runtime/library'
 
 // Function to get all competence tracks
 const getAll = async () => {
   const competenceTracks = await client.competenceTrack.findMany()
 
   if (!competenceTracks.length) {
-    throw new RequestError(StatusCodes.NOT_FOUND, "No competence tracks found!")
+    throw new RequestError(StatusCodes.NOT_FOUND, 'No competence tracks found!')
   }
 
   return competenceTracks
@@ -22,7 +22,7 @@ const getById = async (unique: Prisma.CompetenceTrackWhereUniqueInput) => {
   })
 
   if (!competenceTrack) {
-    throw new RequestError(StatusCodes.NOT_FOUND, "Competence track not found!")
+    throw new RequestError(StatusCodes.NOT_FOUND, 'Competence track not found!')
   }
 
   return competenceTrack
@@ -37,7 +37,7 @@ const create = async (input: Prisma.CompetenceTrackCreateInput) => {
   if (existingCompetenceTrack) {
     throw new RequestError(
       StatusCodes.BAD_REQUEST,
-      "Competence track with that name already exists!"
+      'Competence track with that name already exists!'
     )
   }
 
@@ -58,21 +58,21 @@ const update = async (
     })
   } catch (error) {
     if (error instanceof PrismaClientKnownRequestError) {
-      if (error.code == "P2002") {
+      if (error.code == 'P2002') {
         throw new RequestError(
           StatusCodes.BAD_REQUEST,
-          "Competence track name already exists!"
+          'Competence track name already exists!'
         )
       }
 
-      if (error.code == "P2025") {
+      if (error.code == 'P2025') {
         throw new RequestError(
           StatusCodes.NOT_FOUND,
-          "Competence track does not exist!"
+          'Competence track does not exist!'
         )
       }
 
-      throw new RequestError(StatusCodes.INTERNAL_SERVER_ERROR, "Unknown error")
+      throw new RequestError(StatusCodes.INTERNAL_SERVER_ERROR, 'Unknown error')
     }
   }
 }
@@ -87,7 +87,7 @@ const deleteById = async (
   })
 
   if (!existingCompetenceTrack) {
-    throw new RequestError(StatusCodes.NOT_FOUND, "Competence track not found!")
+    throw new RequestError(StatusCodes.NOT_FOUND, 'Competence track not found!')
   }
 
   await client.studentProfile.updateMany({

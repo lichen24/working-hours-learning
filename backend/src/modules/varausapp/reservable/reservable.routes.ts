@@ -1,9 +1,9 @@
-import express from "express"
-import { authMiddleware } from "../../../middleware/auth"
-import { permissionMiddleware } from "../../../middleware/permission"
-import validator from "../../../middleware/validator"
-import { reservableController } from "./reservable.controller"
-import { reservableValidator } from "./reservable.validator"
+import express from 'express'
+import { authMiddleware } from '../../../middleware/auth'
+import { permissionMiddleware } from '../../../middleware/permission'
+import { validator } from '../../../middleware/validator'
+import { reservableController } from './reservable.controller'
+import { reservableValidator } from './reservable.validator'
 
 export const reservableRouter = express.Router()
 
@@ -11,14 +11,14 @@ export const reservableRouter = express.Router()
 
 // Get all reservables
 reservableRouter.get(
-  "/all",
+  '/all',
   validator(reservableValidator.getAllReservableValidator),
   reservableController.getAllReservables
 )
 
 // Get reservable by its ID
 reservableRouter.get(
-  "/:reservableId",
+  '/:reservableId',
   validator(reservableValidator.getReservableValidator),
   reservableController.getReservable
 )
@@ -27,7 +27,7 @@ reservableRouter.get(
 
 // Create a new reservable
 reservableRouter.post(
-  "/",
+  '/',
   validator(reservableValidator.createReservableValidator),
   authMiddleware.verifyOrThrow,
   permissionMiddleware.isAdmin,
@@ -36,7 +36,7 @@ reservableRouter.post(
 
 // Update a reservable
 reservableRouter.put(
-  "/:reservableId",
+  '/:reservableId',
   validator(reservableValidator.getReservableValidator),
   authMiddleware.verifyOrThrow,
   permissionMiddleware.isAdmin,
@@ -45,7 +45,7 @@ reservableRouter.put(
 
 // Delete a reservable
 reservableRouter.delete(
-  "/:reservableId",
+  '/:reservableId',
   validator(reservableValidator.getReservableValidator),
   authMiddleware.verifyOrThrow,
   permissionMiddleware.isAdmin,

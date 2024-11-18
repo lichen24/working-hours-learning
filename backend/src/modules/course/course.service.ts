@@ -1,13 +1,13 @@
-import { Prisma } from "@prisma/client"
-import { StatusCodes } from "http-status-codes"
-import { client } from "../../db/prisma"
-import { RequestError } from "../../utils/errors"
+import { Prisma } from '@prisma/client'
+import { StatusCodes } from 'http-status-codes'
+import { client } from '../../db/prisma'
+import { RequestError } from '../../utils/errors'
 
 // Function to get all courses
 const getAll = async () => {
   const courses = await client.course.findMany()
   if (!courses.length) {
-    throw new RequestError(StatusCodes.NOT_FOUND, "No courses found!")
+    throw new RequestError(StatusCodes.NOT_FOUND, 'No courses found!')
   }
   return courses
 }
@@ -17,7 +17,7 @@ const getById = async (unique: Prisma.CourseWhereUniqueInput) => {
   const course = await client.course.findUnique({ where: unique })
 
   if (!course) {
-    throw new RequestError(StatusCodes.NOT_FOUND, "Course not found")
+    throw new RequestError(StatusCodes.NOT_FOUND, 'Course not found')
   }
   return course
 }
@@ -43,7 +43,7 @@ const getRequiredHours = async (unique: Prisma.CourseWhereUniqueInput) => {
   })
 
   if (!courseInfo) {
-    throw new RequestError(StatusCodes.NOT_FOUND, "No course found!")
+    throw new RequestError(StatusCodes.NOT_FOUND, 'No course found!')
   }
   return courseInfo
 }
@@ -91,7 +91,7 @@ const create = async (input: Prisma.CourseCreateInput) => {
   if (existingCourse) {
     throw new RequestError(
       StatusCodes.BAD_REQUEST,
-      "Course with that name already exists!"
+      'Course with that name already exists!'
     )
   }
 
@@ -110,7 +110,7 @@ const update = async (
   })
 
   if (!course) {
-    throw new RequestError(StatusCodes.NOT_FOUND, "Course not found!")
+    throw new RequestError(StatusCodes.NOT_FOUND, 'Course not found!')
   }
 
   await client.course.update({
@@ -126,7 +126,7 @@ const deleteCourse = async (unique: Prisma.CourseWhereUniqueInput) => {
   })
 
   if (!course) {
-    throw new RequestError(StatusCodes.NOT_FOUND, "No course found")
+    throw new RequestError(StatusCodes.NOT_FOUND, 'No course found')
   }
 
   await client.course.delete({

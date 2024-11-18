@@ -1,6 +1,6 @@
-import { StatusCodes } from "http-status-codes"
-import multer from "multer"
-import { RequestError } from "../utils/errors"
+import { StatusCodes } from 'http-status-codes'
+import multer from 'multer'
+import { RequestError } from '../utils/errors'
 
 // On the usage of this middleware, refer to the following documentation:
 // https://github.com/expressjs/multer#Usage
@@ -11,7 +11,7 @@ export const multipartFormMiddleware = multer({
       return callback(
         new RequestError(
           StatusCodes.BAD_REQUEST,
-          "Only image files are allowed!"
+          'Only image files are allowed!'
         )
       )
     }

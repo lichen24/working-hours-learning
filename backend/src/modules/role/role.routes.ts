@@ -1,18 +1,18 @@
-import express from "express"
-import { authMiddleware } from "../../middleware/auth"
-import { permissionMiddleware } from "../../middleware/permission"
-import validator from "../../middleware/validator"
-import { roleController } from "./role.controller"
-import { roleValidator } from "./role.validator"
+import { validator } from '@/middleware/validator'
+import express from 'express'
+import { authMiddleware } from '../../middleware/auth'
+import { permissionMiddleware } from '../../middleware/permission'
+import { roleController } from './role.controller'
+import { roleValidator } from './role.validator'
 
 export const roleRouter = express.Router()
 
 // Get all roles
-roleRouter.get("/", authMiddleware.verifyOrThrow, roleController.getAllRoles)
+roleRouter.get('/', authMiddleware.verifyOrThrow, roleController.getAllRoles)
 
 // Get role by ID
 roleRouter.get(
-  "/:roleId",
+  '/:roleId',
   authMiddleware.verifyOrThrow,
   validator(roleValidator.getRoleValidator),
   roleController.getRole
@@ -20,7 +20,7 @@ roleRouter.get(
 
 // Create a role
 roleRouter.post(
-  "/",
+  '/',
   authMiddleware.verifyOrThrow,
   permissionMiddleware.isAdmin,
   validator(roleValidator.createRoleValidator),
@@ -29,7 +29,7 @@ roleRouter.post(
 
 //Update a role
 roleRouter.put(
-  "/:roleId",
+  '/:roleId',
   authMiddleware.verifyOrThrow,
   permissionMiddleware.isAdmin,
   validator(roleValidator.updateRoleValidator),
@@ -37,7 +37,7 @@ roleRouter.put(
 )
 //add role on a user
 roleRouter.put(
-  "/:userId/add",
+  '/:userId/add',
   authMiddleware.verifyOrThrow,
   validator(roleValidator.addRoleOnUserValidator),
   roleController.addRoleOnUser
@@ -45,7 +45,7 @@ roleRouter.put(
 
 //Remove role from user
 roleRouter.delete(
-  "/:userId/remove",
+  '/:userId/remove',
   authMiddleware.verifyOrThrow,
   validator(roleValidator.removeRoleOnUserValidator),
   roleController.removeRoleOnUser
@@ -53,7 +53,7 @@ roleRouter.delete(
 
 //Delete a role
 roleRouter.delete(
-  "/:roleId",
+  '/:roleId',
   authMiddleware.verifyOrThrow,
   permissionMiddleware.isAdmin,
   validator(roleValidator.getRoleValidator),

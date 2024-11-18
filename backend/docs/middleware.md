@@ -57,7 +57,7 @@ When throwing errors you should use the RequestError error object
 
 ```typescript
 if (!user) {
-  throw new RequestError(StatusCodes.BAD_REQUEST, "User not found.")
+  throw new RequestError(StatusCodes.BAD_REQUEST, 'User not found.')
 }
 ```
 
@@ -100,7 +100,7 @@ If it fails it will give error telling no authentication
 
 ```typescript
 projectWeekRouter.post(
-  "/projectWeek",
+  '/projectWeek',
   authMiddleware.verifyOrThrow,
   permissionMiddleware.isAdmin,
   validator(createProjectWeek),

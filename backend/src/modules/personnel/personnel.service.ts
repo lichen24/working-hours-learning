@@ -1,6 +1,6 @@
-import { Privilege, RoleType } from "@prisma/client"
-import { client } from "../../db/prisma"
-import { PersonnelRole, personnelUtils } from "./personnel.utils"
+import { Privilege, RoleType } from '@prisma/client'
+import { client } from '../../db/prisma'
+import { PersonnelRole, personnelUtils } from './personnel.utils'
 
 const getPersonnel = async () => {
   const teachers = await client.user.findMany({

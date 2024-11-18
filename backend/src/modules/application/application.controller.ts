@@ -1,9 +1,9 @@
-import { Request, Response } from "express"
-import { StatusCodes } from "http-status-codes"
-import { z } from "zod"
-import { RequestError } from "../../utils/errors"
-import { applicationService } from "./application.service"
-import { applicationValidator } from "./application.validator"
+import { Request, Response } from 'express'
+import { StatusCodes } from 'http-status-codes'
+import { z } from 'zod'
+import { RequestError } from '../../utils/errors'
+import { applicationService } from './application.service'
+import { applicationValidator } from './application.validator'
 
 // Function to get all applications
 const getAllApplications = async (req: Request, res: Response) => {
@@ -15,11 +15,11 @@ const getAllApplications = async (req: Request, res: Response) => {
 const getApplicationsByUserId = async (req: Request, res: Response) => {
   const { userId } = req.params as z.infer<
     typeof applicationValidator.getApplicationsByUserIdValidator
-  >["params"]
+  >['params']
 
   const { status } = req.query as z.infer<
     typeof applicationValidator.getApplicationsByUserIdValidator
-  >["query"]
+  >['query']
 
   const user = req.user!
 
@@ -39,7 +39,7 @@ const getApplicationsByUserId = async (req: Request, res: Response) => {
 const getApplication = async (req: Request, res: Response) => {
   const { applicationId } = req.params as z.infer<
     typeof applicationValidator.getApplicationValidator
-  >["params"]
+  >['params']
 
   const user = req.user!
 
@@ -58,16 +58,11 @@ const getApplication = async (req: Request, res: Response) => {
 const getApplicationsByProjectId = async (req: Request, res: Response) => {
   const { projectId } = req.params as z.infer<
     typeof applicationValidator.getApplicationByProjectIdValidator
-  >["params"]
+  >['params']
 
-  const user = req.user!
-
-  const applications = await applicationService.getApplicationsByProjectId(
-    {
-      projectId,
-    },
-    user
-  )
+  const applications = await applicationService.getApplicationsByProjectId({
+    id: projectId,
+  })
 
   res.status(StatusCodes.OK).json(applications)
 }
@@ -76,7 +71,7 @@ const getApplicationsByProjectId = async (req: Request, res: Response) => {
 const getOpenPositionCount = async (req: Request, res: Response) => {
   const { openPositionId } = req.params as z.infer<
     typeof applicationValidator.getOpenPositionValidator
-  >["params"]
+  >['params']
 
   const applications = await applicationService.getProjectPositionsOpenCount({
     id: openPositionId,
@@ -89,7 +84,7 @@ const getOpenPositionCount = async (req: Request, res: Response) => {
 const getOpenPosition = async (req: Request, res: Response) => {
   const { openPositionId } = req.params as z.infer<
     typeof applicationValidator.getOpenPositionValidator
-  >["params"]
+  >['params']
 
   const openPosition = await applicationService.getOpenPositionById({
     id: openPositionId,
@@ -102,7 +97,7 @@ const getOpenPosition = async (req: Request, res: Response) => {
 const createApplication = async (req: Request, res: Response) => {
   const body = req.body as z.infer<
     typeof applicationValidator.createApplicationValidator
-  >["body"]
+  >['body']
 
   const positionsOpen = await applicationService.getProjectPositionsOpenCount({
     id: body.openPositionId,
@@ -111,7 +106,7 @@ const createApplication = async (req: Request, res: Response) => {
   if (positionsOpen === 0) {
     throw new RequestError(
       StatusCodes.BAD_REQUEST,
-      "There are no open positions for this role!"
+      'There are no open positions for this role!'
     )
   }
 
@@ -137,10 +132,10 @@ const createApplication = async (req: Request, res: Response) => {
 const updateApplication = async (req: Request, res: Response) => {
   const { applicationId } = req.params as z.infer<
     typeof applicationValidator.updateApplicationValidator
-  >["params"]
+  >['params']
   const body = req.body as z.infer<
     typeof applicationValidator.updateApplicationValidator
-  >["body"]
+  >['body']
 
   const user = req.user!
 
@@ -157,7 +152,7 @@ const updateApplication = async (req: Request, res: Response) => {
 const deleteApplication = async (req: Request, res: Response) => {
   const { applicationId } = req.params as z.infer<
     typeof applicationValidator.getApplicationValidator
-  >["params"]
+  >['params']
 
   const user = req.user!.userId
 

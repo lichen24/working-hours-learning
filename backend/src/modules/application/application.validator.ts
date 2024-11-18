@@ -1,5 +1,5 @@
-import { ApplicationStatus } from "@prisma/client"
-import { z } from "zod"
+import { ApplicationStatus } from '@prisma/client'
+import { z } from 'zod'
 
 const getApplicationValidator = z.object({
   params: z.object({

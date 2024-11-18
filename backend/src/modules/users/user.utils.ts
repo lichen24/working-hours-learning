@@ -1,7 +1,7 @@
-import { Prisma } from "@prisma/client"
-import * as fs from "fs/promises"
-import path from "path"
-import env from "../../utils/env"
+import { Prisma } from '@prisma/client'
+import * as fs from 'fs/promises'
+import path from 'path'
+import env from '../../utils/env'
 
 type PrismaUserPayload = Prisma.UserGetPayload<{
   select: typeof userSelectInput
@@ -174,8 +174,8 @@ const userSimpleResponseMap = (
 }
 
 const isCommonPassword = async (password: string) => {
-  const filename = path.join(process.cwd(), "assets", "common_passwords.txt")
-  const contents = await fs.readFile(filename, "utf-8")
+  const filename = path.join(process.cwd(), 'assets', 'common_passwords.txt')
+  const contents = await fs.readFile(filename, 'utf-8')
   return contents.includes(password)
 }
 

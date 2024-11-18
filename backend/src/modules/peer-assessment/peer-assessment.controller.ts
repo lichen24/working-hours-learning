@@ -1,10 +1,10 @@
-import { Request, Response } from "express"
-import { StatusCodes } from "http-status-codes"
-import { z } from "zod"
-import { courseService } from "../course/course.service"
-import userService from "../users/user.service"
-import { peerAssessmentService } from "./peer-assessment.service"
-import { peerAssessmentValidator } from "./peer-assessment.validator"
+import { Request, Response } from 'express'
+import { StatusCodes } from 'http-status-codes'
+import { z } from 'zod'
+import { courseService } from '../course/course.service'
+import userService from '../users/user.service'
+import { peerAssessmentService } from './peer-assessment.service'
+import { peerAssessmentValidator } from './peer-assessment.validator'
 
 // Function to get all peer assessments
 const getAllPeerAssessments = async (req: Request, res: Response) => {
@@ -17,7 +17,7 @@ const getAllPeerAssessments = async (req: Request, res: Response) => {
 const getPeerAssessmentById = async (req: Request, res: Response) => {
   const { assessmentId } = req.params as z.infer<
     typeof peerAssessmentValidator.getPeerAssessmentByIdValidator
-  >["params"]
+  >['params']
 
   const peerAssessment = await peerAssessmentService.getById({
     id: assessmentId,
@@ -29,7 +29,7 @@ const getPeerAssessmentById = async (req: Request, res: Response) => {
 const getPeerAssessmentsByAssessorId = async (req: Request, res: Response) => {
   const { userId } = req.params as z.infer<
     typeof peerAssessmentValidator.getPeerAssessmentByUserIdValidator
-  >["params"]
+  >['params']
 
   const peerAssessments = await peerAssessmentService.getByAssessorId({
     assessorId: userId,
@@ -41,7 +41,7 @@ const getPeerAssessmentsByAssessorId = async (req: Request, res: Response) => {
 const getPeerAssessmentsByAssessedId = async (req: Request, res: Response) => {
   const { userId } = req.params as z.infer<
     typeof peerAssessmentValidator.getPeerAssessmentByUserIdValidator
-  >["params"]
+  >['params']
 
   const peerAssessments = await peerAssessmentService.getByAssessedId({
     assessedId: userId,
@@ -56,7 +56,7 @@ const calculateUsersGradesAverageOnCourseByCourseId = async (
 ) => {
   const { courseId } = req.params as z.infer<
     typeof peerAssessmentValidator.getPeerAssessmentByCourseIdValidator
-  >["params"]
+  >['params']
 
   const peerAssessments = await peerAssessmentService.getByCourseId({
     courseId,
@@ -111,10 +111,10 @@ const calculateUsersGradesAverageOnCourseByCourseId = async (
 const createNewPeerAssessment = async (req: Request, res: Response) => {
   const body = req.body as z.infer<
     typeof peerAssessmentValidator.createPeerAssessmentValidator
-  >["body"]
+  >['body']
   const params = req.params as z.infer<
     typeof peerAssessmentValidator.createPeerAssessmentValidator
-  >["params"]
+  >['params']
 
   const highestPriorityCourse = await courseService.highestPriorityCourse({
     studentId: req.user!.userId,

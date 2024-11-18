@@ -1,9 +1,9 @@
-import { Request, Response } from "express"
-import { StatusCodes } from "http-status-codes"
-import { z } from "zod"
-import { RequestError } from "../../utils/errors"
-import { roleService } from "./role.service"
-import { roleValidator } from "./role.validator"
+import { Request, Response } from 'express'
+import { StatusCodes } from 'http-status-codes'
+import { z } from 'zod'
+import { RequestError } from '../../utils/errors'
+import { roleService } from './role.service'
+import { roleValidator } from './role.validator'
 
 //Get all roles
 const getAllRoles = async (req: Request, res: Response) => {
@@ -15,7 +15,7 @@ const getAllRoles = async (req: Request, res: Response) => {
 const getRole = async (req: Request, res: Response) => {
   const { roleId } = req.params as z.infer<
     typeof roleValidator.getRoleValidator
-  >["params"]
+  >['params']
 
   const role = await roleService.getRoleById({ id: roleId })
   res.status(StatusCodes.OK).json(role)
@@ -25,7 +25,7 @@ const getRole = async (req: Request, res: Response) => {
 const createRole = async (req: Request, res: Response) => {
   const body = req.body as z.infer<
     typeof roleValidator.createRoleValidator
-  >["body"]
+  >['body']
 
   await roleService.createRole(body)
   res.sendStatus(StatusCodes.CREATED)
@@ -35,11 +35,11 @@ const createRole = async (req: Request, res: Response) => {
 const updateRole = async (req: Request, res: Response) => {
   const { roleId } = req.params as z.infer<
     typeof roleValidator.updateRoleValidator
-  >["params"]
+  >['params']
 
   const body = req.body as z.infer<
     typeof roleValidator.updateRoleValidator
-  >["body"]
+  >['body']
 
   await roleService.updateRole({ id: roleId }, body)
   res.sendStatus(StatusCodes.OK)
@@ -49,15 +49,15 @@ const updateRole = async (req: Request, res: Response) => {
 const addRoleOnUser = async (req: Request, res: Response) => {
   const { userId } = req.params as z.infer<
     typeof roleValidator.addRoleOnUserValidator
-  >["params"]
+  >['params']
 
   if (req.user?.userId !== userId) {
-    throw new RequestError(StatusCodes.UNAUTHORIZED, " Not allowed")
+    throw new RequestError(StatusCodes.UNAUTHORIZED, ' Not allowed')
   }
 
   const body = req.body as z.infer<
     typeof roleValidator.addRoleOnUserValidator
-  >["body"]
+  >['body']
 
   await roleService.addRoleOnUser({ id: userId }, body, {
     userId: userId,
@@ -70,14 +70,14 @@ const addRoleOnUser = async (req: Request, res: Response) => {
 const removeRoleOnUser = async (req: Request, res: Response) => {
   const params = req.params as z.infer<
     typeof roleValidator.removeRoleOnUserValidator
-  >["params"]
+  >['params']
 
   if (req.user?.userId !== params.userId) {
-    throw new RequestError(StatusCodes.UNAUTHORIZED, " Not allowed")
+    throw new RequestError(StatusCodes.UNAUTHORIZED, ' Not allowed')
   }
   const body = req.body as z.infer<
     typeof roleValidator.removeRoleOnUserValidator
-  >["body"]
+  >['body']
 
   await roleService.removeRoleOnUser({
     userId: params.userId,
@@ -90,7 +90,7 @@ const removeRoleOnUser = async (req: Request, res: Response) => {
 const deleteRole = async (req: Request, res: Response) => {
   const { roleId } = req.params as z.infer<
     typeof roleValidator.getRoleValidator
-  >["params"]
+  >['params']
 
   await roleService.deleteRole({ id: roleId })
   res.sendStatus(StatusCodes.OK)

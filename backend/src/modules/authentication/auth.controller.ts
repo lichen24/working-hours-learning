@@ -1,22 +1,22 @@
-import { Request, Response } from "express"
-import { StatusCodes } from "http-status-codes"
-import { RequestError } from "../../utils/errors"
+import { Request, Response } from 'express'
+import { StatusCodes } from 'http-status-codes'
+import { RequestError } from '../../utils/errors'
 import {
   JWT_ACCESS_TOKEN_COOKIE,
   JWT_ACCESS_TOKEN_EXPIRES_IN,
   JWT_REFRESH_TOKEN_COOKIE,
   JWT_REFRESH_TOKEN_EXPIRES_IN,
-} from "../../utils/jwt"
-import { courseService } from "../course/course.service"
-import userService from "../users/user.service"
-import { userUtils } from "../users/user.utils"
-import { authService } from "./auth.service"
+} from '../../utils/jwt'
+import { courseService } from '../course/course.service'
+import userService from '../users/user.service'
+import { userUtils } from '../users/user.utils'
+import { authService } from './auth.service'
 
 const loginRoute = async (req: Request, res: Response) => {
   if (!req.body.email || !req.body.password) {
     throw new RequestError(
       StatusCodes.BAD_REQUEST,
-      "Email and password are required"
+      'Email and password are required'
     )
   }
 
@@ -56,7 +56,7 @@ const heartbeatRoute = async (req: Request, res: Response) => {
   const user = await userService.getUserSimple({ id: req.user!.userId })
 
   if (!user) {
-    throw new RequestError(StatusCodes.NOT_FOUND, "User not found")
+    throw new RequestError(StatusCodes.NOT_FOUND, 'User not found')
   }
   const coursesOnStudent = await courseService.getCoursesByUserId({
     studentId: user.id,

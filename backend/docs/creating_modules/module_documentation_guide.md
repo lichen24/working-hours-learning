@@ -114,10 +114,10 @@ enum ProjectMemberStatus {
 const schema = {
   name: z.string().min(2).max(40),
   description: z.string().min(0).max(150),
-  scope: z.enum(["INTERNAL", "EXTERNAL"]),
+  scope: z.enum(['INTERNAL', 'EXTERNAL']),
   managerId: z.string().optional(),
   ownerId: z.string(),
-  status: z.enum(["OPEN", "ONGOING", "COMPLETED"]),
+  status: z.enum(['OPEN', 'ONGOING', 'COMPLETED']),
   startDate: z.string().datetime(),
   endDate: z.string().datetime(),
   languages: z.string().min(3).max(3).array(), // [eng , fin, swe]

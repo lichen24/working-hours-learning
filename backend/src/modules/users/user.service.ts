@@ -1,18 +1,18 @@
-import { Prisma } from "@prisma/client"
-import bcrypt from "bcrypt"
-import crypto from "crypto"
-import { StatusCodes } from "http-status-codes"
-import path from "path"
-import { client } from "../../db/prisma"
-import { emailUtils } from "../../utils/email"
-import env from "../../utils/env"
-import { RequestError } from "../../utils/errors"
-import { userUtils } from "./user.utils"
+import { Prisma } from '@prisma/client'
+import bcrypt from 'bcrypt'
+import crypto from 'crypto'
+import { StatusCodes } from 'http-status-codes'
+import path from 'path'
+import { client } from '../../db/prisma'
+import { emailUtils } from '../../utils/email'
+import env from '../../utils/env'
+import { RequestError } from '../../utils/errors'
+import { userUtils } from './user.utils'
 
 export const USER_PROFILE_IMAGES = path.join(
   process.cwd(),
-  "uploads",
-  "profile-images"
+  'uploads',
+  'profile-images'
 )
 
 // ! Probably for only backend usage, not used anywhere
@@ -41,7 +41,7 @@ const getUser = async (unique: Prisma.UserWhereUniqueInput) => {
   })
 
   if (!user) {
-    throw new RequestError(StatusCodes.NOT_FOUND, "User not found!")
+    throw new RequestError(StatusCodes.NOT_FOUND, 'User not found!')
   }
   return user
 }
@@ -64,7 +64,7 @@ const getUserSimple = async (unique: Prisma.UserWhereUniqueInput) => {
   })
 
   if (!user) {
-    throw new RequestError(StatusCodes.NOT_FOUND, "User not found")
+    throw new RequestError(StatusCodes.NOT_FOUND, 'User not found')
   }
   return user
 }
@@ -90,7 +90,7 @@ const getUserLogo = async (unique: Prisma.UserWhereUniqueInput) => {
   })
 
   if (!user) {
-    throw new RequestError(StatusCodes.NOT_FOUND, "User not found")
+    throw new RequestError(StatusCodes.NOT_FOUND, 'User not found')
   }
 
   return user
@@ -107,7 +107,7 @@ const getPrivilege = async (unique: Prisma.UserWhereUniqueInput) => {
   })
 
   if (!user) {
-    throw new RequestError(StatusCodes.NOT_FOUND, "User not found")
+    throw new RequestError(StatusCodes.NOT_FOUND, 'User not found')
   }
 
   return user
@@ -120,16 +120,16 @@ const create = async (
 ) => {
   const existingUser = await get({ email: input.email })
   if (existingUser) {
-    throw new RequestError(StatusCodes.CONFLICT, "User already exists")
+    throw new RequestError(StatusCodes.CONFLICT, 'User already exists')
   }
 
   if (await userUtils.isCommonPassword(input.password)) {
-    throw new RequestError(StatusCodes.BAD_REQUEST, "Password is too common")
+    throw new RequestError(StatusCodes.BAD_REQUEST, 'Password is too common')
   }
 
   const hash = await bcrypt.hash(input.password, 10)
 
-  const emailConfirmationToken = crypto.randomBytes(12).toString("hex")
+  const emailConfirmationToken = crypto.randomBytes(12).toString('hex')
 
   const user = await client.user.create({
     data: {
@@ -148,7 +148,7 @@ const create = async (
   if (env.REQUIRE_EMAIL_CONFIRMATION) {
     await emailUtils.sendMail({
       email: input.email,
-      subject: "Confirm your email",
+      subject: 'Confirm your email',
       text: `Click on the link to confirm your email: ${env.BACKEND_HOST}/api/v1/user/confirm-email?token=${emailConfirmationToken}?userId=${user.id}`,
     })
   }
@@ -160,9 +160,9 @@ const update = async (
   input: Prisma.UserUpdateInput
 ) => {
   // This is to update the user password correctly
-  if (typeof input.password === "string") {
+  if (typeof input.password === 'string') {
     if (await userUtils.isCommonPassword(input.password)) {
-      throw new RequestError(StatusCodes.BAD_REQUEST, "Password is too common")
+      throw new RequestError(StatusCodes.BAD_REQUEST, 'Password is too common')
     }
 
     input.password = await bcrypt.hash(input.password, 10)
@@ -202,13 +202,13 @@ const requestPasswordReset = async (input: { email: string }) => {
     })
     if (user) {
       // Generate reset token and save it to user
-      const token = crypto.randomBytes(12).toString("hex")
+      const token = crypto.randomBytes(12).toString('hex')
       const expiredAt = new Date(Date.now() + 900000) // Token is valid for 15mins starting when created.
 
       await client.userConfirmationToken.create({
         data: {
           token,
-          type: "FORGOT_PASSWORD",
+          type: 'FORGOT_PASSWORD',
           userId: user.id,
           expiredAt,
         },
@@ -218,19 +218,19 @@ const requestPasswordReset = async (input: { email: string }) => {
 
       await emailUtils.sendMail({
         email: user.email,
-        subject: "Password reset request",
+        subject: 'Password reset request',
         text: `Ola! It seems you dare to forget 
       your password and now I need to do some magic tricks to make YOU able to
       log back into all mighty Project Gate! Here is your reset link: ${resetLink}`,
       })
     }
     return {
-      message: "If user exists, password reset link sent to email",
+      message: 'If user exists, password reset link sent to email',
     }
   } catch (error) {
     throw new RequestError(
       StatusCodes.INTERNAL_SERVER_ERROR,
-      "An error occurred while requesting password reset."
+      'An error occurred while requesting password reset.'
     )
   }
 }
@@ -240,7 +240,7 @@ const verifyToken = async (token: string) => {
   const resetToken = await client.userConfirmationToken.findFirst({
     where: {
       token,
-      type: "FORGOT_PASSWORD",
+      type: 'FORGOT_PASSWORD',
       expiredAt: {
         gt: new Date(),
       },
@@ -252,7 +252,7 @@ const verifyToken = async (token: string) => {
   if (!resetToken) {
     throw new RequestError(
       StatusCodes.BAD_REQUEST,
-      "Invalid or expired reset token"
+      'Invalid or expired reset token'
     )
   }
   return resetToken.user
@@ -262,7 +262,7 @@ const resetPassword = async (token: string, newPassword: string) => {
   const user = await verifyToken(token)
 
   if (await userUtils.isCommonPassword(newPassword)) {
-    throw new RequestError(StatusCodes.BAD_REQUEST, "Password is too common")
+    throw new RequestError(StatusCodes.BAD_REQUEST, 'Password is too common')
   }
   const hash = await bcrypt.hash(newPassword, 10)
 
@@ -278,13 +278,13 @@ const resetPassword = async (token: string, newPassword: string) => {
 
   await emailUtils.sendMail({
     email: user.email,
-    subject: "Password been reset",
+    subject: 'Password been reset',
     text: `Ola! It seems your password has been reset. 
     Please contact someone if you didn't do this.
 
     Best Regards, Project Gate BOT`,
   })
-  return { message: "Password reset successful" }
+  return { message: 'Password reset successful' }
 }
 
 const userService = {

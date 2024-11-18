@@ -1,10 +1,10 @@
-import { Request, Response } from "express"
-import { StatusCodes } from "http-status-codes"
-import { z } from "zod"
-import { courseService } from "../course/course.service"
-import userService from "../users/user.service"
-import { selfAssessmentService } from "./self-assessment.service"
-import { selfAssessmentValidator } from "./self-assessment.validator"
+import { Request, Response } from 'express'
+import { StatusCodes } from 'http-status-codes'
+import { z } from 'zod'
+import { courseService } from '../course/course.service'
+import userService from '../users/user.service'
+import { selfAssessmentService } from './self-assessment.service'
+import { selfAssessmentValidator } from './self-assessment.validator'
 
 // Function to get all self assessments
 const getAllSelfAssessments = async (req: Request, res: Response) => {
@@ -16,7 +16,7 @@ const getAllSelfAssessments = async (req: Request, res: Response) => {
 const getSelfAssessmentById = async (req: Request, res: Response) => {
   const { selfAssessmentId } = req.params as z.infer<
     typeof selfAssessmentValidator.getSelfAssessmentValidator
-  >["params"]
+  >['params']
 
   const selfAssessment = await selfAssessmentService.getById({
     id: selfAssessmentId,
@@ -28,7 +28,7 @@ const getSelfAssessmentById = async (req: Request, res: Response) => {
 const getSelfAssessmentsByUserId = async (req: Request, res: Response) => {
   const { userId } = req.params as z.infer<
     typeof selfAssessmentValidator.getSelfAssessmentByUserIdValidator
-  >["params"]
+  >['params']
 
   const selfAssessments = await selfAssessmentService.getByUserId({
     userId,
@@ -40,7 +40,7 @@ const getSelfAssessmentsByUserId = async (req: Request, res: Response) => {
 const getSelfAssessmentsByCourseId = async (req: Request, res: Response) => {
   const { courseId } = req.params as z.infer<
     typeof selfAssessmentValidator.getSelfAssessmentByCourseIdValidator
-  >["params"]
+  >['params']
 
   const selfAssessments = await selfAssessmentService.getByCourseId({
     courseId,
@@ -52,7 +52,7 @@ const getSelfAssessmentsByCourseId = async (req: Request, res: Response) => {
 const getSelfAssessmentsByProjectId = async (req: Request, res: Response) => {
   const { projectId } = req.params as z.infer<
     typeof selfAssessmentValidator.getSelfAssessmentByProjectIdValidator
-  >["params"]
+  >['params']
 
   const selfAssessments = await selfAssessmentService.getByProjectId({
     projectId,
@@ -67,7 +67,7 @@ const calculateUsersGradesAverageOnCourseByCourseId = async (
 ) => {
   const { courseId } = req.params as z.infer<
     typeof selfAssessmentValidator.getSelfAssessmentByCourseIdValidator
-  >["params"]
+  >['params']
 
   const selfAssessments = await selfAssessmentService.getByCourseId({
     courseId,
@@ -120,10 +120,10 @@ const calculateUsersGradesAverageOnCourseByCourseId = async (
 const createNewSelfAssessment = async (req: Request, res: Response) => {
   const body = req.body as z.infer<
     typeof selfAssessmentValidator.createSelfAssessmentValidator
-  >["body"]
+  >['body']
   const { projectId } = req.params as z.infer<
     typeof selfAssessmentValidator.createSelfAssessmentValidator
-  >["params"]
+  >['params']
 
   const highestPriorityCourse = await courseService.highestPriorityCourse({
     studentId: req.user!.userId,

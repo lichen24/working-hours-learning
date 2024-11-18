@@ -1,14 +1,14 @@
-import { Request, Response } from "express"
-import { StatusCodes } from "http-status-codes"
-import { z } from "zod"
-import { studentProfileService } from "./studentProfile.service"
-import { studentProfileValidator } from "./studentProfile.validator"
+import { Request, Response } from 'express'
+import { StatusCodes } from 'http-status-codes'
+import { z } from 'zod'
+import { studentProfileService } from './studentProfile.service'
+import { studentProfileValidator } from './studentProfile.validator'
 
 // Function to get student profile by user's ID
 const getStudentProfileByUserId = async (req: Request, res: Response) => {
   const { userId } = req.params as z.infer<
     typeof studentProfileValidator.getStudentProfileByUserIdValidator
-  >["params"]
+  >['params']
 
   const studentProfile = await studentProfileService.getStudentProfileByUserId({
     id: userId,
@@ -21,10 +21,10 @@ const getStudentProfileByUserId = async (req: Request, res: Response) => {
 const updateStudentProfile = async (req: Request, res: Response) => {
   const { userId } = req.params as z.infer<
     typeof studentProfileValidator.updateStudentProfileValidator
-  >["params"]
+  >['params']
   const body = req.body as z.infer<
     typeof studentProfileValidator.updateStudentProfileValidator
-  >["body"]
+  >['body']
 
   await studentProfileService.updateStudentProfile({ id: userId }, body)
 
