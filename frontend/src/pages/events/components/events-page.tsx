@@ -1,16 +1,16 @@
-import { Card } from "./card"
-import { useState, useEffect } from "react"
 import {
   Box,
-  Text,
-  Tabs,
-  TabList,
-  TabPanels,
-  Tab,
-  TabPanel,
   Flex,
+  Tab,
+  TabList,
+  TabPanel,
+  TabPanels,
+  Tabs,
+  Text,
 } from "@chakra-ui/react"
 import axios from "axios"
+import { useEffect, useState } from "react"
+import { Card } from "./card"
 
 // Define the type for your event
 interface Event {
@@ -99,7 +99,7 @@ export const EventsPage = () => {
                 <Text>No upcoming events</Text>
               )}
             </Flex>
-            <Box width="100%" mt="15px">
+            <Flex justifyContent="flex-end" mt="15px" width="100%">
               <Text
                 fontWeight="600"
                 color="firma.main"
@@ -117,7 +117,7 @@ export const EventsPage = () => {
                   <Text></Text>
                 )}
               </Text>
-            </Box>
+            </Flex>
           </TabPanel>
 
           {/* Past Events */}

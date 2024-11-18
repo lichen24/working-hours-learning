@@ -17,9 +17,12 @@ export const Navbar = () => {
   )
 
   // don't show navbar on login page
-  if (window.location.pathname.startsWith("/login")) return null
-  if (window.location.pathname.startsWith("/forgot-password")) return null
-  if (window.location.pathname.startsWith("/reset-password")) return null
+  if (
+    window.location.pathname.startsWith("/login") ||
+    window.location.pathname.startsWith("/forgot-password") ||
+    window.location.pathname.startsWith("/reset-password")
+  )
+    return null
 
   return (
     <Flex

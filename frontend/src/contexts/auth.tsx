@@ -1,7 +1,7 @@
 import { createContext, useEffect, useState } from "react"
 
+import { authServices } from "@/services/API/auth"
 import { Loading } from "../components/loading"
-import { heartbeat, login, logout } from "../services/api-services"
 import { User } from "../types/auth"
 
 export interface AuthContext {
@@ -19,55 +19,70 @@ interface Props {
 
 export const AuthProvider = ({ children }: Props) => {
   const [user, setUser] = useState<User | null>(null)
-  const [isLoading, setIsLoading] = useState<boolean>(true)
+  const [isLoading, setLoading] = useState<boolean>(true)
+
+  const refreshAccessToken = async () => {
+    const refreshTokenResponse = await authServices.refreshAccessToken()
+    console.log("Refreshed access token")
+    if (refreshTokenResponse) {
+      console.log("Next refresh in", refreshTokenResponse.expiresIn)
+      setTimeout(async () => {
+        await refreshAccessToken()
+      }, refreshTokenResponse.expiresIn)
+    }
+  }
+
+  const initialize = async () => {
+    setLoading(true)
+    try {
+      await refreshAccessToken()
+      const heartbeatResponse = await authServices.heartbeat()
+      setUser(heartbeatResponse)
+    } catch {
+      console.error("Failed to initialize auth - heartbeat")
+      await authServices.logout()
+      setUser(null)
+    }
+    setLoading(false)
+  }
 
   useEffect(() => {
-    const initialize = async () => {
-      try {
-        const response = await heartbeat()
-        setUser(response)
-      } catch {
-        console.error("Failed to initialize auth")
-        await logout()
-        setUser(null)
-      }
-      setIsLoading(false)
-    }
     initialize()
   }, [])
 
   const signIn = async (email: string, password: string) => {
-    setIsLoading(true)
+    setLoading(true)
     try {
-      const user = await login(email, password)
-      setUser(user)
-      if (user) return true
-    } catch {
-      await logout()
+      const response = await authServices.login(email, password)
+      console.log("response ", response)
+      setUser(response)
+
+      if (response) return true
+    } catch (error) {
+      console.error("Error during signing in:", error)
+      await authServices.logout()
       setUser(null)
     } finally {
-      setIsLoading(false)
+      setLoading(false)
     }
 
     console.error("Failed to sign in")
-
     return false
   }
 
   const signOut = async () => {
-    setIsLoading(true)
+    setLoading(true)
     try {
-      await logout()
-      setUser(null)
+      await authServices.logout()
       return true
-    } catch {
-      setUser(null)
-    } finally {
-      setIsLoading(false)
+    } catch (err) {
+      console.error("Error during logout:", err)
     }
 
-    console.error("Failed to sign out")
+    setUser(null)
+    setLoading(false)
 
+    console.error("Failed to sign out")
     return false
   }
 

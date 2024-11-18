@@ -1,32 +1,32 @@
-import { useRouter } from "@tanstack/react-router"
-import { useAuth } from "../../hooks/use-auth"
-import { useState } from "react"
-import loginscreen from "../../assets/loginscreen.png"
-import { LoginHeader } from "./components/loginHeader"
-import PGlogo from "../../assets/project-gate-full-logo.svg"
-import lock from "../../assets/lock.png"
-import sms from "../../assets/sms.png"
 import {
-  HStack,
-  Button,
   Box,
-  Flex,
+  Button,
   Center,
-  Image,
-  Text,
-  Tabs,
-  TabList,
-  Tab,
+  Flex,
   FormControl,
   FormLabel,
+  HStack,
+  Image,
   Input,
-  VStack,
-  Link,
-  useMediaQuery,
-  useToast,
   InputGroup,
   InputLeftElement,
+  Link,
+  Tab,
+  TabList,
+  Tabs,
+  Text,
+  useMediaQuery,
+  useToast,
+  VStack,
 } from "@chakra-ui/react"
+import { useRouter } from "@tanstack/react-router"
+import { FormEvent, useState } from "react"
+import lock from "../../assets/lock.png"
+import loginscreen from "../../assets/loginscreen.png"
+import PGlogo from "../../assets/project-gate-full-logo.svg"
+import sms from "../../assets/sms.png"
+import { useAuth } from "../../hooks/use-auth"
+import { LoginHeader } from "./components/loginHeader"
 
 export const Login = () => {
   const { signIn } = useAuth()
@@ -36,6 +36,33 @@ export const Login = () => {
   const [password, setPassword] = useState("")
   const [bigScreen] = useMediaQuery("(min-width: 1600px)")
   const [smallScreen] = useMediaQuery("(max-width: 1600px)")
+
+  const login = async (e: FormEvent<HTMLFormElement>) => {
+    e.preventDefault()
+
+    try {
+      const success = await signIn(email, password)
+      if (success) {
+        await router.invalidate()
+      } else {
+        toast({
+          title: "Login failed",
+          description: "Please double check your credentials and try again.",
+          status: "error",
+          duration: 9000,
+          isClosable: true,
+        })
+      }
+    } catch (error) {
+      toast({
+        title: "Unexpected error",
+        description: "Something went wrong, please try again later.",
+        status: "error",
+        duration: 9000,
+        isClosable: true,
+      })
+    }
+  }
 
   return (
     <Flex w="100%" maxW="1920px" h="940px">

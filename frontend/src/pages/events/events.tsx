@@ -4,8 +4,8 @@ import { HeroImage } from "../../components/hero-image"
 import projectsPageHero from "../../assets/projects-page-hero.png"
 // import FacebookCard from './components/media/FacebookCard'
 import { InstagramCard } from "./components/components/instagram-card"
-import { EventsPage } from "./components/events-page"
 import { OthersCard } from "./components/components/others-card"
+import { EventsPage } from "./components/events-page"
 
 export const Events = () => {
   return (
