@@ -1,23 +1,32 @@
-import eslint from '@eslint/js'
-import tseslint from 'typescript-eslint'
+import js from "@eslint/js"
+import tseslint from "typescript-eslint"
 
 export default tseslint.config(
-  eslint.configs.recommended,
-  ...tseslint.configs.recommendedTypeChecked,
+  js.configs.recommended,
+  ...tseslint.configs.recommended,
   {
-    ignores: ['**/node_modules/', '**/*.md'],
-    files: ['**/*.ts'],
+    ignores: [
+      "node_modules/*",
+      "docs/*",
+      "dist/*",
+      "**/*.mjs",
+      "**/*.js",
+      "scripts/*",
+    ],
+  },
+  {
     languageOptions: {
       parserOptions: {
-        projectService: true,
-        tsconfigRootDir: import.meta.dirname,
+        project: "./tsconfig.json",
       },
     },
+  },
+  {
     rules: {
-      quotes: 'off',
-      semi: 'off',
-      '@typescript-eslint/no-misused-promises': [
-        'error',
+      quotes: "off",
+      semi: "off",
+      "@typescript-eslint/no-misused-promises": [
+        "error",
         {
           checksVoidReturn: false,
         },
