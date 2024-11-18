@@ -1,15 +1,15 @@
-import { validator } from '@/middleware/validator'
-import express from 'express'
-import { authMiddleware } from '../../middleware/auth'
-import { permissionMiddleware } from '../../middleware/permission'
-import { applicationController } from './application.controller'
-import { applicationValidator } from './application.validator'
+import { validator } from "@/middleware/validator"
+import express from "express"
+import { authMiddleware } from "../../middleware/auth"
+import { permissionMiddleware } from "../../middleware/permission"
+import { applicationController } from "./application.controller"
+import { applicationValidator } from "./application.validator"
 
 export const applicationRouter = express.Router()
 
 // Function to get all applications
 applicationRouter.get(
-  '/',
+  "/",
   authMiddleware.verifyOrThrow,
   permissionMiddleware.isAdmin,
   applicationController.getAllApplications
@@ -17,7 +17,7 @@ applicationRouter.get(
 
 // Function to get all applications for a user
 applicationRouter.get(
-  '/user/:userId',
+  "/user/:userId",
   authMiddleware.verifyOrThrow,
   validator(applicationValidator.getApplicationsByUserIdValidator),
   applicationController.getApplicationsByUserId
@@ -25,7 +25,7 @@ applicationRouter.get(
 
 // Get application by id
 applicationRouter.get(
-  '/:applicationId',
+  "/:applicationId",
   authMiddleware.verifyOrThrow,
   validator(applicationValidator.getApplicationValidator),
   applicationController.getApplication
@@ -34,7 +34,7 @@ applicationRouter.get(
 // Get application by project's ID
 // TODO: Check that PM is on the project
 applicationRouter.get(
-  '/project/:projectId',
+  "/project/:projectId",
   authMiddleware.verifyOrThrow,
   permissionMiddleware.isPM,
   validator(applicationValidator.getApplicationByProjectIdValidator),
@@ -43,7 +43,7 @@ applicationRouter.get(
 
 // Get all open positions on a project
 applicationRouter.get(
-  '/open-positions/count/:openPositionId',
+  "/open-positions/count/:openPositionId",
   authMiddleware.verifyOrThrow,
   permissionMiddleware.isPM,
   validator(applicationValidator.getOpenPositionValidator),
@@ -52,7 +52,7 @@ applicationRouter.get(
 
 // Get a count of an open position
 applicationRouter.get(
-  '/open-positions/:openPositionId',
+  "/open-positions/:openPositionId",
   authMiddleware.verifyOrThrow,
   permissionMiddleware.isPM,
   validator(applicationValidator.getOpenPositionValidator),
@@ -61,7 +61,7 @@ applicationRouter.get(
 
 // Create a new application for a project
 applicationRouter.post(
-  '/',
+  "/",
   authMiddleware.verifyOrThrow,
   validator(applicationValidator.createApplicationValidator),
   applicationController.createApplication
@@ -69,7 +69,7 @@ applicationRouter.post(
 
 // Update an application by its ID
 applicationRouter.put(
-  '/:applicationId',
+  "/:applicationId",
   authMiddleware.verifyOrThrow,
   validator(applicationValidator.updateApplicationValidator),
   applicationController.updateApplication
@@ -77,7 +77,7 @@ applicationRouter.put(
 
 // Delete an application by its ID
 applicationRouter.delete(
-  '/:applicationId',
+  "/:applicationId",
   authMiddleware.verifyOrThrow,
   validator(applicationValidator.getApplicationValidator),
   applicationController.deleteApplication

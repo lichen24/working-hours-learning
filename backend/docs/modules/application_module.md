@@ -43,9 +43,9 @@ interface Application {
 
 ```typescript
 enum ApplicationStatus {
-  OPEN = 'OPEN',
-  REJECTED = 'REJECTED',
-  ACCEPTED = 'ACCEPTED',
+  OPEN = "OPEN",
+  REJECTED = "REJECTED",
+  ACCEPTED = "ACCEPTED",
 }
 ```
 
@@ -96,9 +96,9 @@ interface Application {
 
 ```typescript
 enum ApplicationStatus {
-  OPEN = 'OPEN',
-  REJECTED = 'REJECTED',
-  ACCEPTED = 'ACCEPTED',
+  OPEN = "OPEN",
+  REJECTED = "REJECTED",
+  ACCEPTED = "ACCEPTED",
 }
 ```
 
@@ -172,9 +172,9 @@ interface Application {
 
 ```typescript
 enum ApplicationStatus {
-  OPEN = 'OPEN',
-  REJECTED = 'REJECTED',
-  ACCEPTED = 'ACCEPTED',
+  OPEN = "OPEN",
+  REJECTED = "REJECTED",
+  ACCEPTED = "ACCEPTED",
 }
 ```
 
@@ -240,9 +240,9 @@ interface Application {
 
 ```typescript
 enum ApplicationStatus {
-  OPEN = 'OPEN',
-  REJECTED = 'REJECTED',
-  ACCEPTED = 'ACCEPTED',
+  OPEN = "OPEN",
+  REJECTED = "REJECTED",
+  ACCEPTED = "ACCEPTED",
 }
 ```
 
@@ -313,9 +313,9 @@ interface Application {
 
 ```typescript
 enum ApplicationStatus {
-  OPEN = 'OPEN',
-  REJECTED = 'REJECTED',
-  ACCEPTED = 'ACCEPTED',
+  OPEN = "OPEN",
+  REJECTED = "REJECTED",
+  ACCEPTED = "ACCEPTED",
 }
 ```
 

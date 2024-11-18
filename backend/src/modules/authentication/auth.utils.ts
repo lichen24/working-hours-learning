@@ -1,4 +1,4 @@
-import jwt from 'jsonwebtoken'
+import jwt from "jsonwebtoken"
 
 import {
   JWT_ACCESS_TOKEN_EXPIRES_IN,
@@ -9,7 +9,7 @@ import {
   JWT_REFRESH_TOKEN_PRIVATE_KEY,
   JwtAccessTokenPayload,
   JwtRefreshTokenPayload,
-} from '../../utils/jwt'
+} from "../../utils/jwt"
 
 const createAccessToken = (payload: JwtAccessTokenPayload) => {
   return jwt.sign(payload, JWT_ACCESS_TOKEN_PRIVATE_KEY, {

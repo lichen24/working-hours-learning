@@ -1,7 +1,7 @@
-import { Prisma } from '@prisma/client'
-import { StatusCodes } from 'http-status-codes'
-import { client } from '../../../db/prisma'
-import { RequestError } from '../../../utils/errors'
+import { Prisma } from "@prisma/client"
+import { StatusCodes } from "http-status-codes"
+import { client } from "../../../db/prisma"
+import { RequestError } from "../../../utils/errors"
 
 // Function to get student profile by user's ID
 const getStudentProfileByUserId = async (
@@ -12,7 +12,7 @@ const getStudentProfileByUserId = async (
   })
 
   if (!studentProfile) {
-    throw new RequestError(StatusCodes.NOT_FOUND, 'Student profile not found!')
+    throw new RequestError(StatusCodes.NOT_FOUND, "Student profile not found!")
   }
   return studentProfile
 }
@@ -28,7 +28,7 @@ const updateStudentProfile = async (
   })
 
   if (!existingStudentProfile) {
-    throw new RequestError(StatusCodes.NOT_FOUND, 'Student profile not found!')
+    throw new RequestError(StatusCodes.NOT_FOUND, "Student profile not found!")
   }
 
   //remove shortName, isn't required in the current database

@@ -1,10 +1,10 @@
-import { ReservableType } from '@prisma/client'
+import { ReservableType } from "@prisma/client"
 
 export const generateReservables = () => {
   const items = Array.from({ length: 5 }).map((val, index) => {
     return {
       name: `Item ${index}`,
-      location: 'theFirma',
+      location: "theFirma",
       type: ReservableType.Item,
     }
   })
@@ -20,7 +20,7 @@ export const generateReservables = () => {
   const meetingspaces = Array.from({ length: 3 }).map((val, index) => {
     return {
       name: `Meeting Space ${index}`,
-      location: 'theFirma',
+      location: "theFirma",
       type: ReservableType.MeetingSpace,
     }
   })

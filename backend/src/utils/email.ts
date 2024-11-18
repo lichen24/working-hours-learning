@@ -1,5 +1,5 @@
-import nodemailer from 'nodemailer'
-import env from './env'
+import nodemailer from "nodemailer"
+import env from "./env"
 
 type EmailObject = {
   email: string
@@ -9,7 +9,7 @@ type EmailObject = {
 
 const sendMail = async ({ email, subject, text }: EmailObject) => {
   if (!env.GMAIL_USERNAME || !env.GMAIL_PASSWORD) {
-    console.log('Gmail username or password not provided, email not sent.')
+    console.log("Gmail username or password not provided, email not sent.")
     return
   }
 
@@ -17,7 +17,7 @@ const sendMail = async ({ email, subject, text }: EmailObject) => {
   const nodemailerPassword = env.GMAIL_PASSWORD
 
   const transporter = nodemailer.createTransport({
-    host: 'smtp.gmail.com',
+    host: "smtp.gmail.com",
     port: 587,
     secure: false,
     auth: {

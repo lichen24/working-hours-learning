@@ -9,7 +9,7 @@ We are using `UUID (Universally Unique Identifiers)` as IDs. They are automatica
 ## Example validator
 
 ```typescript
-import { z } from 'zod'
+import { z } from "zod"
 
 const getCourseValidation = z.object({
   params: z.object({
@@ -19,7 +19,7 @@ const getCourseValidation = z.object({
 
 const createCourseValidation = z.object({
   body: z.object({
-    name: z.string({ message: 'Course name cannot be empty' }),
+    name: z.string({ message: "Course name cannot be empty" }),
     isActive: z.boolean(),
     isInternship: z.boolean(),
     requiredHours: z.number(),

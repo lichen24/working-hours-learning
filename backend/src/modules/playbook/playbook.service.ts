@@ -1,14 +1,14 @@
-import { Prisma } from '@prisma/client'
-import { StatusCodes } from 'http-status-codes'
-import { client } from '../../db/prisma'
-import { RequestError } from '../../utils/errors'
+import { Prisma } from "@prisma/client"
+import { StatusCodes } from "http-status-codes"
+import { client } from "../../db/prisma"
+import { RequestError } from "../../utils/errors"
 
 // Function for getting all playbooks
 const getAll = async () => {
   const playbooks = await client.playBookEntry.findMany()
 
   if (!playbooks.length) {
-    throw new RequestError(StatusCodes.NOT_FOUND, 'No playbook entries found!')
+    throw new RequestError(StatusCodes.NOT_FOUND, "No playbook entries found!")
   }
   return playbooks
 }
@@ -20,7 +20,7 @@ const getById = async (unique: Prisma.PlayBookEntryWhereUniqueInput) => {
   })
 
   if (!playbook) {
-    throw new RequestError(StatusCodes.NOT_FOUND, 'Playbook entry not found')
+    throw new RequestError(StatusCodes.NOT_FOUND, "Playbook entry not found")
   }
   return playbook
 }
@@ -32,7 +32,7 @@ const getByStudentId = async (input: Prisma.PlayBookEntryWhereInput) => {
   })
 
   if (!playbook.length) {
-    throw new RequestError(StatusCodes.NOT_FOUND, 'Playbook entry not found')
+    throw new RequestError(StatusCodes.NOT_FOUND, "Playbook entry not found")
   }
   return playbook
 }
@@ -44,7 +44,7 @@ const getByCourseId = async (input: Prisma.PlayBookEntryWhereInput) => {
   })
 
   if (!playbook.length) {
-    throw new RequestError(StatusCodes.NOT_FOUND, 'Playbook entry not found')
+    throw new RequestError(StatusCodes.NOT_FOUND, "Playbook entry not found")
   }
   return playbook
 }
@@ -61,7 +61,7 @@ const create = async (input: Prisma.PlayBookEntryUncheckedCreateInput) => {
   if (existingPlaybook.length > 0) {
     throw new RequestError(
       StatusCodes.CONFLICT,
-      'Playbook has already been returned!'
+      "Playbook has already been returned!"
     )
   }
 
@@ -76,13 +76,13 @@ const create = async (input: Prisma.PlayBookEntryUncheckedCreateInput) => {
     if (![0, 7, 14].includes(input.internshipLength as number)) {
       throw new RequestError(
         StatusCodes.BAD_REQUEST,
-        'Internship length must be selected'
+        "Internship length must be selected"
       )
     }
   }
 
   if (input.internshipLength && !input.isIntern) {
-    throw new RequestError(StatusCodes.BAD_REQUEST, 'Not an intern!')
+    throw new RequestError(StatusCodes.BAD_REQUEST, "Not an intern!")
   }
 
   return await client.playBookEntry.create({
@@ -100,7 +100,7 @@ const update = async (
   })
 
   if (!playbook) {
-    throw new RequestError(StatusCodes.NOT_FOUND, 'Playbook entry not found!')
+    throw new RequestError(StatusCodes.NOT_FOUND, "Playbook entry not found!")
   }
 
   return await client.playBookEntry.update({
@@ -116,7 +116,7 @@ const deleteById = async (unique: Prisma.PlayBookEntryWhereUniqueInput) => {
   })
 
   if (!playbook) {
-    throw new RequestError(StatusCodes.NOT_FOUND, 'Playbook entry not found')
+    throw new RequestError(StatusCodes.NOT_FOUND, "Playbook entry not found")
   }
   await client.playBookEntry.delete({
     where: unique,

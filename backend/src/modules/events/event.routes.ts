@@ -1,18 +1,18 @@
-import { Router } from 'express'
-import { authMiddleware } from '../../middleware/auth'
-import { permissionMiddleware } from '../../middleware/permission'
-import { validator } from '../../middleware/validator'
-import { eventController } from './event.controller'
-import { eventValidator } from './event.validator'
+import { Router } from "express"
+import { authMiddleware } from "../../middleware/auth"
+import { permissionMiddleware } from "../../middleware/permission"
+import { validator } from "../../middleware/validator"
+import { eventController } from "./event.controller"
+import { eventValidator } from "./event.validator"
 
 export const eventRouter = Router()
 
 // Route to get all events
-eventRouter.get('/', eventController.getEvents)
+eventRouter.get("/", eventController.getEvents)
 
 // Route to create an event
 eventRouter.post(
-  '/',
+  "/",
   authMiddleware.verifyOrThrow,
   permissionMiddleware.isSome,
   validator(eventValidator.createEventValidator),
@@ -21,7 +21,7 @@ eventRouter.post(
 
 // Route to update an event
 eventRouter.put(
-  '/:eventId',
+  "/:eventId",
   authMiddleware.verifyOrThrow,
   permissionMiddleware.isSome,
   validator(eventValidator.updateEventValidator),
@@ -30,7 +30,7 @@ eventRouter.put(
 
 // Route to delete an event
 eventRouter.delete(
-  '/:eventId',
+  "/:eventId",
   authMiddleware.verifyOrThrow,
   permissionMiddleware.isSome,
   validator(eventValidator.deleteEventValidator),

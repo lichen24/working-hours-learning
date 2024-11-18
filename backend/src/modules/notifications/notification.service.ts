@@ -1,8 +1,8 @@
-import { Prisma } from '@prisma/client'
-import { StatusCodes } from 'http-status-codes'
-import cron from 'node-cron'
-import { client } from '../../db/prisma'
-import { RequestError } from '../../utils/errors'
+import { Prisma } from "@prisma/client"
+import { StatusCodes } from "http-status-codes"
+import cron from "node-cron"
+import { client } from "../../db/prisma"
+import { RequestError } from "../../utils/errors"
 
 // Function to get notifications meant for all users
 const getGlobalNotifications = async () => {
@@ -52,7 +52,7 @@ const updateNotification = async (
   })
 
   if (!existingNotification) {
-    throw new RequestError(StatusCodes.NOT_FOUND, 'Notification not found!')
+    throw new RequestError(StatusCodes.NOT_FOUND, "Notification not found!")
   }
 
   await client.notification.update({
@@ -75,8 +75,8 @@ const deleteOldNotifications = async () => {
 
 //Delete old notifications every day at 4
 //Currently not active
-cron.schedule('* * * * *', deleteOldNotifications, {
-  timezone: 'Europe/Helsinki',
+cron.schedule("* * * * *", deleteOldNotifications, {
+  timezone: "Europe/Helsinki",
 })
 
 // Function to delete a notification by its ID
@@ -88,7 +88,7 @@ const deleteNotificationById = async (
   })
 
   if (!existingNotification) {
-    throw new RequestError(StatusCodes.NOT_FOUND, 'Notification not found!')
+    throw new RequestError(StatusCodes.NOT_FOUND, "Notification not found!")
   }
 
   await client.notification.delete({ where: unique })
@@ -104,7 +104,7 @@ const deleteMultipleNotifications = async (
   if (existingNotification.length === 0) {
     throw new RequestError(
       StatusCodes.NOT_FOUND,
-      'Notification title not found!'
+      "Notification title not found!"
     )
   }
   await client.notification.deleteMany({

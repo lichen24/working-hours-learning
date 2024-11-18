@@ -1,34 +1,34 @@
-import { Prisma } from '@prisma/client'
-import * as bcrypt from 'bcrypt'
-import { StatusCodes } from 'http-status-codes'
-import jwt from 'jsonwebtoken'
-import { client } from '../../db/prisma'
-import { RequestError } from '../../utils/errors'
+import { Prisma } from "@prisma/client"
+import * as bcrypt from "bcrypt"
+import { StatusCodes } from "http-status-codes"
+import jwt from "jsonwebtoken"
+import { client } from "../../db/prisma"
+import { RequestError } from "../../utils/errors"
 import {
   JWT_ALG,
   JWT_ISSUER,
   JWT_REFRESH_TOKEN_EXPIRES_IN,
   JWT_REFRESH_TOKEN_PUBLIC_KEY,
   JwtRefreshTokenPayload,
-} from '../../utils/jwt'
-import userService from '../users/user.service'
-import { authUtils } from './auth.utils'
+} from "../../utils/jwt"
+import userService from "../users/user.service"
+import { authUtils } from "./auth.utils"
 
 const login = async (email: string, password: string) => {
   const user = await userService.get({ email })
 
   if (!user) {
-    throw new RequestError(StatusCodes.NOT_FOUND, 'Invalid credentials')
+    throw new RequestError(StatusCodes.NOT_FOUND, "Invalid credentials")
   }
 
   if (!user.isEmailConfirmed) {
-    throw new RequestError(StatusCodes.UNAUTHORIZED, 'Email not confirmed')
+    throw new RequestError(StatusCodes.UNAUTHORIZED, "Email not confirmed")
   }
 
   const passwordIsCorrect = await bcrypt.compare(password, user.password)
 
   if (!passwordIsCorrect) {
-    throw new RequestError(StatusCodes.UNAUTHORIZED, 'Invalid credentials')
+    throw new RequestError(StatusCodes.UNAUTHORIZED, "Invalid credentials")
   }
 
   const refreshToken = await client.refreshToken.create({
@@ -44,7 +44,7 @@ const login = async (email: string, password: string) => {
   if (!refreshToken) {
     throw new RequestError(
       StatusCodes.INTERNAL_SERVER_ERROR,
-      'Failed to create refresh'
+      "Failed to create refresh"
     )
   }
 
@@ -82,7 +82,7 @@ const refreshAccessToken = async (refreshToken: string) => {
   })
 
   if (!refreshTokenExists) {
-    throw new RequestError(StatusCodes.NOT_FOUND, 'Invalid refresh token')
+    throw new RequestError(StatusCodes.NOT_FOUND, "Invalid refresh token")
   }
 
   const token = authUtils.createAccessToken({

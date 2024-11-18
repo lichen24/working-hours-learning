@@ -1,8 +1,8 @@
-import { Request, Response } from 'express'
-import { StatusCodes } from 'http-status-codes'
-import { z } from 'zod'
-import { courseService } from './course.service'
-import { courseValidator } from './course.validator'
+import { Request, Response } from "express"
+import { StatusCodes } from "http-status-codes"
+import { z } from "zod"
+import { courseService } from "./course.service"
+import { courseValidator } from "./course.validator"
 
 // Function to get all courses
 const getAllCourses = async (req: Request, res: Response) => {
@@ -14,7 +14,7 @@ const getAllCourses = async (req: Request, res: Response) => {
 const getCourseById = async (req: Request, res: Response) => {
   const { courseId } = req.params as z.infer<
     typeof courseValidator.getCourseValidator
-  >['params']
+  >["params"]
 
   const course = await courseService.getById({ id: courseId })
   res.status(StatusCodes.OK).json(course)
@@ -24,7 +24,7 @@ const getCourseById = async (req: Request, res: Response) => {
 const getCourseByUserId = async (req: Request, res: Response) => {
   const { userId } = req.params as z.infer<
     typeof courseValidator.getCourseByUserIdValidator
-  >['params']
+  >["params"]
 
   const course = await courseService.getCoursesByUserId({ studentId: userId })
   res.status(StatusCodes.OK).json(course)
@@ -34,7 +34,7 @@ const getCourseByUserId = async (req: Request, res: Response) => {
 const createCourse = async (req: Request, res: Response) => {
   const body = req.body as z.infer<
     typeof courseValidator.createCourseValidator
-  >['body']
+  >["body"]
 
   await courseService.create(body)
   res.sendStatus(StatusCodes.CREATED)
@@ -44,10 +44,10 @@ const createCourse = async (req: Request, res: Response) => {
 const updateCourse = async (req: Request, res: Response) => {
   const body = req.body as z.infer<
     typeof courseValidator.updateCourseValidator
-  >['body']
+  >["body"]
   const { courseId } = req.params as z.infer<
     typeof courseValidator.updateCourseValidator
-  >['params']
+  >["params"]
 
   await courseService.update({ id: courseId }, body)
   res.sendStatus(StatusCodes.OK)
@@ -57,7 +57,7 @@ const updateCourse = async (req: Request, res: Response) => {
 const deleteCourse = async (req: Request, res: Response) => {
   const { courseId } = req.params as z.infer<
     typeof courseValidator.getCourseValidator
-  >['params']
+  >["params"]
 
   await courseService.deleteCourse({ id: courseId })
   res.sendStatus(StatusCodes.OK)

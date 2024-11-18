@@ -1,4 +1,4 @@
-import { Privilege } from '@prisma/client'
+import { Privilege } from "@prisma/client"
 
 type PermissionMap = {
   [key in Privilege]: Privilege[]

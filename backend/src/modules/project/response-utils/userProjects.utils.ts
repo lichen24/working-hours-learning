@@ -1,4 +1,4 @@
-import { Prisma } from '@prisma/client'
+import { Prisma } from "@prisma/client"
 
 type PrismaProjectPayload = Prisma.ProjectGetPayload<{
   select: typeof userProjectSelectInput
@@ -131,6 +131,6 @@ export const userProjectsUtils = {
 }
 
 export enum ProjectMemberStatus {
-  ACTIVE = 'ACTIVE',
-  INACTIVE = 'INACTIVE',
+  ACTIVE = "ACTIVE",
+  INACTIVE = "INACTIVE",
 }

@@ -1,15 +1,15 @@
-import { Prisma } from '@prisma/client'
-import { StatusCodes } from 'http-status-codes'
-import { client } from '../../db/prisma'
-import { RequestError } from '../../utils/errors'
-import { projectService } from '../project/project.service'
+import { Prisma } from "@prisma/client"
+import { StatusCodes } from "http-status-codes"
+import { client } from "../../db/prisma"
+import { RequestError } from "../../utils/errors"
+import { projectService } from "../project/project.service"
 
 // Function to get all self assessments
 const getAll = async () => {
   const selfAssessments = await client.selfAssessment.findMany()
 
   if (!selfAssessments.length) {
-    throw new RequestError(StatusCodes.NOT_FOUND, 'Self assessments not found!')
+    throw new RequestError(StatusCodes.NOT_FOUND, "Self assessments not found!")
   }
   return selfAssessments
 }
@@ -21,7 +21,7 @@ const getById = async (unique: Prisma.SelfAssessmentWhereUniqueInput) => {
   })
 
   if (!selfAssessment) {
-    throw new RequestError(StatusCodes.NOT_FOUND, 'Self assessment not found!')
+    throw new RequestError(StatusCodes.NOT_FOUND, "Self assessment not found!")
   }
   return selfAssessment
 }
@@ -33,7 +33,7 @@ const getByUserId = async (input: Prisma.SelfAssessmentWhereInput) => {
   })
 
   if (!selfAssessments.length) {
-    throw new RequestError(StatusCodes.NOT_FOUND, 'Self assessments not found!')
+    throw new RequestError(StatusCodes.NOT_FOUND, "Self assessments not found!")
   }
   return selfAssessments
 }
@@ -47,7 +47,7 @@ const getByCourseId = async (input: Prisma.SelfAssessmentWhereInput) => {
   if (!selfAssessments.length) {
     throw new RequestError(
       StatusCodes.NOT_FOUND,
-      'Self assessments not found for this course!'
+      "Self assessments not found for this course!"
     )
   }
   return selfAssessments
@@ -62,7 +62,7 @@ const getByProjectId = async (input: Prisma.SelfAssessmentWhereInput) => {
   if (!selfAssessments.length) {
     throw new RequestError(
       StatusCodes.NOT_FOUND,
-      'Self assessments not found for this project!'
+      "Self assessments not found for this project!"
     )
   }
   return selfAssessments
@@ -83,7 +83,7 @@ const create = async (input: Prisma.SelfAssessmentUncheckedCreateInput) => {
   if (!isUserProjectMember) {
     throw new RequestError(
       StatusCodes.BAD_REQUEST,
-      'You are not a member on this project!'
+      "You are not a member on this project!"
     )
   }
 
@@ -98,7 +98,7 @@ const create = async (input: Prisma.SelfAssessmentUncheckedCreateInput) => {
   if (existingSelfAssessment.length > 0) {
     throw new RequestError(
       StatusCodes.BAD_REQUEST,
-      'You have already filled self assessment for this project!'
+      "You have already filled self assessment for this project!"
     )
   }
 

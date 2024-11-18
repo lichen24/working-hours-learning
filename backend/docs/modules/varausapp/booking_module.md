@@ -42,9 +42,9 @@ interface Booking {
 
 ```typescript
 enum ReservableType {
-  Computer = 'Computer',
-  Item = 'Item',
-  MeetingSpace = 'MeetingSpace',
+  Computer = "Computer",
+  Item = "Item",
+  MeetingSpace = "MeetingSpace",
 }
 ```
 
@@ -92,9 +92,9 @@ interface Booking {
 
 ```typescript
 enum ReservableType {
-  Computer = 'Computer',
-  Item = 'Item',
-  MeetingSpace = 'MeetingSpace',
+  Computer = "Computer",
+  Item = "Item",
+  MeetingSpace = "MeetingSpace",
 }
 ```
 
@@ -156,9 +156,9 @@ interface Booking {
 
 ```typescript
 enum ReservableType {
-  Computer = 'Computer',
-  Item = 'Item',
-  MeetingSpace = 'MeetingSpace',
+  Computer = "Computer",
+  Item = "Item",
+  MeetingSpace = "MeetingSpace",
 }
 ```
 
@@ -217,9 +217,9 @@ interface Booking {
 
 ```typescript
 enum ReservableType {
-  Computer = 'Computer',
-  Item = 'Item',
-  MeetingSpace = 'MeetingSpace',
+  Computer = "Computer",
+  Item = "Item",
+  MeetingSpace = "MeetingSpace",
 }
 ```
 

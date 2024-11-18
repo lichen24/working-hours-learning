@@ -1,15 +1,15 @@
-import { NextFunction, Request, Response } from 'express'
-import { StatusCodes } from 'http-status-codes'
-import jwt from 'jsonwebtoken'
-import { client } from '../db/prisma'
-import { RequestError } from '../utils/errors'
+import { NextFunction, Request, Response } from "express"
+import { StatusCodes } from "http-status-codes"
+import jwt from "jsonwebtoken"
+import { client } from "../db/prisma"
+import { RequestError } from "../utils/errors"
 import {
   JWT_ACCESS_TOKEN_COOKIE,
   JWT_ACCESS_TOKEN_PUBLIC_KEY,
   JWT_ALG,
   JWT_ISSUER,
   JwtTokenPayload,
-} from '../utils/jwt'
+} from "../utils/jwt"
 
 /**
  * Verifies the access token and, if the token is valid, adds the authenticated
@@ -30,7 +30,7 @@ function verifyAndContinue(req: Request, res: Response, next: NextFunction) {
     { algorithms: [JWT_ALG], issuer: JWT_ISSUER },
     async (err, decoded) => {
       if (err || !decoded) {
-        res.clearCookie('auth-token')
+        res.clearCookie("auth-token")
         return next()
       }
       req.user = decoded as JwtTokenPayload
@@ -39,8 +39,8 @@ function verifyAndContinue(req: Request, res: Response, next: NextFunction) {
         where: { id: req.user.userId },
       })
       if (!user) {
-        res.clearCookie('auth-token')
-        throw new RequestError(StatusCodes.UNAUTHORIZED, 'Invalid token')
+        res.clearCookie("auth-token")
+        throw new RequestError(StatusCodes.UNAUTHORIZED, "Invalid token")
       }
 
       next()
@@ -52,7 +52,7 @@ function verifyOrThrow(req: Request, res: Response, next: NextFunction) {
   const token = req.cookies[JWT_ACCESS_TOKEN_COOKIE] as string
 
   if (!token) {
-    throw new RequestError(StatusCodes.UNAUTHORIZED, 'Not logged in')
+    throw new RequestError(StatusCodes.UNAUTHORIZED, "Not logged in")
   }
 
   jwt.verify(
@@ -61,8 +61,8 @@ function verifyOrThrow(req: Request, res: Response, next: NextFunction) {
     { algorithms: [JWT_ALG], issuer: JWT_ISSUER },
     async (err, decoded) => {
       if (err || !decoded) {
-        res.clearCookie('auth-token')
-        throw new RequestError(StatusCodes.UNAUTHORIZED, 'Invalid token')
+        res.clearCookie("auth-token")
+        throw new RequestError(StatusCodes.UNAUTHORIZED, "Invalid token")
       }
       req.user = decoded as JwtTokenPayload
 
@@ -70,8 +70,8 @@ function verifyOrThrow(req: Request, res: Response, next: NextFunction) {
         where: { id: req.user.userId },
       })
       if (!user) {
-        res.clearCookie('auth-token')
-        throw new RequestError(StatusCodes.UNAUTHORIZED, 'Invalid token')
+        res.clearCookie("auth-token")
+        throw new RequestError(StatusCodes.UNAUTHORIZED, "Invalid token")
       }
 
       next()

@@ -1,14 +1,14 @@
-import { Prisma } from '@prisma/client'
-import { StatusCodes } from 'http-status-codes'
-import { client } from '../../db/prisma'
-import { RequestError } from '../../utils/errors'
+import { Prisma } from "@prisma/client"
+import { StatusCodes } from "http-status-codes"
+import { client } from "../../db/prisma"
+import { RequestError } from "../../utils/errors"
 
 // Function to get all peer assessments
 const getAll = async () => {
   const peerAssessments = await client.peerAssessment.findMany()
 
   if (!peerAssessments.length) {
-    throw new RequestError(StatusCodes.NOT_FOUND, 'Peer assessments not found!')
+    throw new RequestError(StatusCodes.NOT_FOUND, "Peer assessments not found!")
   }
   return peerAssessments
 }
@@ -20,7 +20,7 @@ const getById = async (unique: Prisma.PeerAssessmentWhereUniqueInput) => {
   })
 
   if (!peerAssessment) {
-    throw new RequestError(StatusCodes.NOT_FOUND, 'Peer assessment not found!')
+    throw new RequestError(StatusCodes.NOT_FOUND, "Peer assessment not found!")
   }
   return peerAssessment
 }
@@ -32,7 +32,7 @@ const getByAssessorId = async (input: Prisma.PeerAssessmentWhereInput) => {
   })
 
   if (!peerAssessments.length) {
-    throw new RequestError(StatusCodes.NOT_FOUND, 'Peer assessments not found!')
+    throw new RequestError(StatusCodes.NOT_FOUND, "Peer assessments not found!")
   }
   return peerAssessments
 }
@@ -44,7 +44,7 @@ const getByAssessedId = async (input: Prisma.PeerAssessmentWhereInput) => {
   })
 
   if (!peerAssessments.length) {
-    throw new RequestError(StatusCodes.NOT_FOUND, 'Peer assessments not found!')
+    throw new RequestError(StatusCodes.NOT_FOUND, "Peer assessments not found!")
   }
   return peerAssessments
 }
@@ -58,7 +58,7 @@ const getByCourseId = async (input: Prisma.PeerAssessmentWhereInput) => {
   if (!peerAssessments.length) {
     throw new RequestError(
       StatusCodes.NOT_FOUND,
-      'Peer assessments for this course not found!'
+      "Peer assessments for this course not found!"
     )
   }
   return peerAssessments
@@ -71,7 +71,7 @@ const create = async (input: Prisma.PeerAssessmentUncheckedCreateInput) => {
   if (input.assessorId === input.assessedId) {
     throw new RequestError(
       StatusCodes.BAD_REQUEST,
-      'You cannot peer assess yourself!'
+      "You cannot peer assess yourself!"
     )
   }
 
@@ -82,7 +82,7 @@ const create = async (input: Prisma.PeerAssessmentUncheckedCreateInput) => {
   if (existingPeerAssessment.length > 0) {
     throw new RequestError(
       StatusCodes.BAD_REQUEST,
-      'You have already assessed this person!'
+      "You have already assessed this person!"
     )
   }
 

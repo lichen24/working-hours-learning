@@ -1,15 +1,15 @@
-import { Prisma } from '@prisma/client'
-import { StatusCodes } from 'http-status-codes'
-import { client } from '../../db/prisma'
-import { RequestError } from '../../utils/errors'
-import { updateSkillOnUser } from './skill.types'
+import { Prisma } from "@prisma/client"
+import { StatusCodes } from "http-status-codes"
+import { client } from "../../db/prisma"
+import { RequestError } from "../../utils/errors"
+import { updateSkillOnUser } from "./skill.types"
 
 // Function to get all skills
 const getAllSkills = async () => {
   const skills = await client.skill.findMany()
 
   if (!skills.length) {
-    throw new RequestError(StatusCodes.NOT_FOUND, 'Skills not found!')
+    throw new RequestError(StatusCodes.NOT_FOUND, "Skills not found!")
   }
   return skills
 }
@@ -23,7 +23,7 @@ const create = async (input: Prisma.SkillUncheckedCreateInput) => {
   if (existingSkill.length > 0) {
     throw new RequestError(
       StatusCodes.BAD_REQUEST,
-      'Skill with that name already exists!'
+      "Skill with that name already exists!"
     )
   }
   await client.skill.create({ data: input })
@@ -68,7 +68,7 @@ const removeSkillOnUser = async (
     where: { userId_skillId: userSkillId },
   })
   if (!skillOnUser) {
-    throw new RequestError(StatusCodes.BAD_REQUEST, 'No skill on user')
+    throw new RequestError(StatusCodes.BAD_REQUEST, "No skill on user")
   }
   await client.skillsOnUser.delete({
     where: { userId_skillId: userSkillId },
@@ -82,7 +82,7 @@ const deleteSkillById = async (unique: Prisma.SkillWhereUniqueInput) => {
   })
 
   if (!existingSkill) {
-    throw new RequestError(StatusCodes.NOT_FOUND, 'Skill not found!')
+    throw new RequestError(StatusCodes.NOT_FOUND, "Skill not found!")
   }
 
   await client.skill.delete({

@@ -79,9 +79,9 @@ interface Reservable {
 
 ```typescript
 enum ReservableType {
-  Computer = 'Computer',
-  Item = 'Item',
-  MeetingSpace = 'MeetingSpace',
+  Computer = "Computer",
+  Item = "Item",
+  MeetingSpace = "MeetingSpace",
 }
 ```
 
@@ -124,9 +124,9 @@ interface Reservable {
 }
 
 enum ReservableType {
-  Computer = 'Computer',
-  Item = 'Item',
-  MeetingSpace = 'MeetingSpace',
+  Computer = "Computer",
+  Item = "Item",
+  MeetingSpace = "MeetingSpace",
 }
 ```
 
@@ -178,9 +178,9 @@ interface ReservableUpdate {
 }
 
 enum ReservableType {
-  Computer = 'Computer',
-  Item = 'Item',
-  MeetingSpace = 'MeetingSpace',
+  Computer = "Computer",
+  Item = "Item",
+  MeetingSpace = "MeetingSpace",
 }
 ```
 

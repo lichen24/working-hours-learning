@@ -82,7 +82,7 @@ const getRoleValidation = z.object({
 const createRoleValidation = z.object({
   body: z.object({
     name: z.string(),
-    type: z.enum(['PM', 'DEVELOPER', 'DESIGNER', 'MENTOR']),
+    type: z.enum(["PM", "DEVELOPER", "DESIGNER", "MENTOR"]),
   }),
 })
 ```

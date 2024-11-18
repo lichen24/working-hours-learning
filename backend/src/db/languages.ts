@@ -3,7 +3,7 @@ type LanguageMap = {
 }
 
 export const languageMap: LanguageMap = {
-  eng: 'English',
-  fin: 'Finnish',
-  swe: 'Swedish',
+  eng: "English",
+  fin: "Finnish",
+  swe: "Swedish",
 }

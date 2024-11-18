@@ -1,7 +1,7 @@
-import { NextFunction, Request, Response } from 'express'
-import { StatusCodes } from 'http-status-codes'
-import { AnyZodObject } from 'zod'
-import { RequestError } from '../utils/errors'
+import { NextFunction, Request, Response } from "express"
+import { StatusCodes } from "http-status-codes"
+import { AnyZodObject } from "zod"
+import { RequestError } from "../utils/errors"
 
 export const validator =
   (schema: AnyZodObject) =>
@@ -16,7 +16,7 @@ export const validator =
     } catch (error) {
       throw new RequestError(
         StatusCodes.BAD_REQUEST,
-        'request validation failed',
+        "request validation failed",
         error
       )
     }

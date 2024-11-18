@@ -9,19 +9,19 @@ Functions here call methods created in the `service` file. These functions will 
 ## Controller example
 
 ```typescript
-import { Request, Response } from 'express'
-import { StatusCodes } from 'http-status-codes'
-import { z } from 'zod'
-import { RequestError } from '../../utils/errors'
-import { applicationService } from './application.service'
-import { applicationValidator } from './application.validator'
+import { Request, Response } from "express"
+import { StatusCodes } from "http-status-codes"
+import { z } from "zod"
+import { RequestError } from "../../utils/errors"
+import { applicationService } from "./application.service"
+import { applicationValidator } from "./application.validator"
 
 // Function to get application by its ID
 // Takes application's ID from URL parameters
 const getApplication = async (req: Request, res: Response) => {
   const { applicationId } = req.params as z.infer<
     typeof applicationValidator.getApplicationValidator
-  >['params']
+  >["params"]
 
   const user = req.user!
 
@@ -39,7 +39,7 @@ const getApplication = async (req: Request, res: Response) => {
 const createApplication = async (req: Request, res: Response) => {
   const body = req.body as z.infer<
     typeof applicationValidator.createApplicationValidator
-  >['body']
+  >["body"]
 
   const positionsOpen = await applicationService.getProjectPositionsOpenCount({
     id: body.openPositionId,
@@ -48,7 +48,7 @@ const createApplication = async (req: Request, res: Response) => {
   if (positionsOpen === 0) {
     throw new RequestError(
       StatusCodes.BAD_REQUEST,
-      'There are no open positions for this role!'
+      "There are no open positions for this role!"
     )
   }
 

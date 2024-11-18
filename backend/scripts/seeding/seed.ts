@@ -1,6 +1,6 @@
-import { ApplicationStatus, WorkType } from '@prisma/client'
-import { languageMap } from '../../src/db/languages'
-import { client } from '../../src/db/prisma'
+import { ApplicationStatus, WorkType } from "@prisma/client"
+import { languageMap } from "../../src/db/languages"
+import { client } from "../../src/db/prisma"
 import {
   hardCodedEventType,
   hardcodedCompetenceTracks,
@@ -25,9 +25,9 @@ import {
   hardcodedStudyTracks,
   hardcodedUserRoles,
   hardcodedUserSkills,
-} from './data'
-import { randomItem } from './utils'
-import { generateReservables } from './varausapp-data'
+} from "./data"
+import { randomItem } from "./utils"
+import { generateReservables } from "./varausapp-data"
 
 async function main() {
   //  Varausapp seed data   //
@@ -249,7 +249,7 @@ async function main() {
     const project = hardcodedProjects[i % 4]
     const role = hardcodedRoles[i % 4]
     const application = hardcodedProjectApplications[i % 3]
-    const applicationId = 'application_' + i
+    const applicationId = "application_" + i
     const status = randomItem(statusTypes)
 
     try {
@@ -360,20 +360,20 @@ async function main() {
     const randomUser = usersList[i % 12]
     const project = hardcodedProjects[i % 4]
     const course = hardcodedCourse[i % 5]
-    const entryNumberId = 'entry_' + i
+    const entryNumberId = "entry_" + i
     const projectWeek = hardcodedProjectWeeks[0]
     let randomAcceptStatus = randomItem([true, false])
     let randomStatus = randomItem([true, false])
     const randomWeekNr = randomItem([40, 50, 51, 43, 35, 2])
     const randomWorkType = randomItem(workTypes)
 
-    let comment = ''
+    let comment = ""
     if (!randomAcceptStatus) {
-      comment = 'No you did not'
+      comment = "No you did not"
     }
 
     const projectWork = hardcodedProjectWorks[0]
-    const workId = 'work_' + i
+    const workId = "work_" + i
     const randomRole = hardcodedRoles[i % 4]
 
     try {
@@ -474,7 +474,7 @@ async function main() {
   for (let i = 0; i < 15; i++) {
     const notification = hardcodedNotifications[i % 2]
     const randomUser = usersList[i]
-    const noteId = 'notification_' + i
+    const noteId = "notification_" + i
     try {
       await client.notification.create({
         data: {
@@ -500,7 +500,7 @@ async function main() {
       })
     } catch (err) {
       console.log(err)
-      console.error('Failed to create event type with title')
+      console.error("Failed to create event type with title")
     }
   }
 

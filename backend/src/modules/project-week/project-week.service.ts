@@ -1,8 +1,8 @@
-import { Prisma } from '@prisma/client'
-import { StatusCodes } from 'http-status-codes'
-import { client } from '../../db/prisma'
-import { RequestError } from '../../utils/errors'
-import { getCurrentWeekNumber } from './project-week.utils'
+import { Prisma } from "@prisma/client"
+import { StatusCodes } from "http-status-codes"
+import { client } from "../../db/prisma"
+import { RequestError } from "../../utils/errors"
+import { getCurrentWeekNumber } from "./project-week.utils"
 
 /**
  * ! NEEDS REFACTORING
@@ -27,14 +27,14 @@ const create = async (data: Prisma.ProjectWeekUncheckedCreateInput) => {
   if (!course) {
     throw new RequestError(
       StatusCodes.NOT_FOUND,
-      'Course with that ID not found!'
+      "Course with that ID not found!"
     )
   }
 
   if (!project) {
     throw new RequestError(
       StatusCodes.NOT_FOUND,
-      'Project with that ID not found!'
+      "Project with that ID not found!"
     )
   }
 
@@ -59,7 +59,7 @@ const update = async (
   })
 
   if (!existingWeekEntry) {
-    throw new RequestError(StatusCodes.NOT_FOUND, 'Week entry not found!')
+    throw new RequestError(StatusCodes.NOT_FOUND, "Week entry not found!")
   }
 
   return await client.projectWeek.update({
@@ -85,13 +85,13 @@ const sendWeek = async (
   })
 
   if (!existingWeekEntry) {
-    throw new RequestError(StatusCodes.NOT_FOUND, 'Week entry not found!')
+    throw new RequestError(StatusCodes.NOT_FOUND, "Week entry not found!")
   }
 
   if (!input.sent) {
     throw new RequestError(
       StatusCodes.BAD_REQUEST,
-      'Sent must be changed to true!'
+      "Sent must be changed to true!"
     )
   }
 
@@ -107,14 +107,14 @@ const sendWeek = async (
  * @param unique - Week's ID
  */
 const deleteByWeekId = async (
-  unique: Prisma.ProjectWeekWhereUniqueInput['weekId']
+  unique: Prisma.ProjectWeekWhereUniqueInput["weekId"]
 ) => {
   const projectWeek = await client.projectWeek.findMany({
     where: { weekId: unique },
   })
 
   if (!projectWeek.length) {
-    throw new RequestError(StatusCodes.NOT_FOUND, 'Project week not found!')
+    throw new RequestError(StatusCodes.NOT_FOUND, "Project week not found!")
   }
 
   await client.projectWeek.delete({
@@ -129,7 +129,7 @@ const deleteByWeekId = async (
  * @returns Array of project week objects from current week
  */
 const getCurrentWeek = async (
-  unique: Prisma.ProjectWeekWhereUniqueInput['userId']
+  unique: Prisma.ProjectWeekWhereUniqueInput["userId"]
 ) => {
   const week = getCurrentWeekNumber()
 
@@ -138,7 +138,7 @@ const getCurrentWeek = async (
   })
 
   if (!currentWeek.length) {
-    throw new RequestError(StatusCodes.NOT_FOUND, 'Week not found')
+    throw new RequestError(StatusCodes.NOT_FOUND, "Week not found")
   }
   return currentWeek
 }
@@ -157,7 +157,7 @@ const getWeeksByUserId = async (input: Prisma.ProjectWeekWhereInput) => {
   if (!projectWeek.length) {
     throw new RequestError(
       StatusCodes.NOT_FOUND,
-      'Weeks not found for this user!'
+      "Weeks not found for this user!"
     )
   }
   return projectWeek
@@ -177,7 +177,7 @@ const getAllWeeksInCourse = async (input: Prisma.ProjectWeekWhereInput) => {
   if (!projectWeeks.length) {
     throw new RequestError(
       StatusCodes.NOT_FOUND,
-      'No work weeks found under this course!'
+      "No work weeks found under this course!"
     )
   }
   return projectWeeks

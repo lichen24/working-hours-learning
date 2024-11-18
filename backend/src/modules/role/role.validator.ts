@@ -1,5 +1,5 @@
-import { $Enums } from '@prisma/client'
-import { z } from 'zod'
+import { $Enums } from "@prisma/client"
+import { z } from "zod"
 
 const getRoleValidator = z.object({
   params: z.object({

@@ -1,18 +1,18 @@
-import { validator } from '@/middleware/validator'
-import express from 'express'
-import { authMiddleware } from '../../middleware/auth'
-import { permissionMiddleware } from '../../middleware/permission'
-import { studyTrackController } from './study-track.controller'
-import { studyTrackValidator } from './study-track.validator'
+import { validator } from "@/middleware/validator"
+import express from "express"
+import { authMiddleware } from "../../middleware/auth"
+import { permissionMiddleware } from "../../middleware/permission"
+import { studyTrackController } from "./study-track.controller"
+import { studyTrackValidator } from "./study-track.validator"
 
 export const studyTrackRouter = express.Router()
 
 // Get all study tracks
-studyTrackRouter.get('/', studyTrackController.getStudyTracks)
+studyTrackRouter.get("/", studyTrackController.getStudyTracks)
 
 // Get a study track by ID
 studyTrackRouter.get(
-  '/:studyTrackId',
+  "/:studyTrackId",
   authMiddleware.verifyOrThrow,
   validator(studyTrackValidator.getStudyTrackByIdValidator),
   studyTrackController.getStudyTrackById
@@ -20,7 +20,7 @@ studyTrackRouter.get(
 
 // Create a new study track
 studyTrackRouter.post(
-  '/',
+  "/",
   authMiddleware.verifyOrThrow,
   permissionMiddleware.isAdmin,
   validator(studyTrackValidator.createStudyTrackValidator),
@@ -30,7 +30,7 @@ studyTrackRouter.post(
 // Delete an existing study track
 
 studyTrackRouter.delete(
-  '/:studyTrackId',
+  "/:studyTrackId",
   authMiddleware.verifyOrThrow,
   permissionMiddleware.isAdmin,
   validator(studyTrackValidator.getStudyTrackByIdValidator),

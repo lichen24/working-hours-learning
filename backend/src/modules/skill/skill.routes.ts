@@ -1,18 +1,18 @@
-import { validator } from '@/middleware/validator'
-import express from 'express'
-import { authMiddleware } from '../../middleware/auth'
-import { permissionMiddleware } from '../../middleware/permission'
-import { skillController } from './skill.controller'
-import { skillValidator } from './skill.validator'
+import { validator } from "@/middleware/validator"
+import express from "express"
+import { authMiddleware } from "../../middleware/auth"
+import { permissionMiddleware } from "../../middleware/permission"
+import { skillController } from "./skill.controller"
+import { skillValidator } from "./skill.validator"
 
 export const skillRouter = express.Router()
 
 // Get all skills
-skillRouter.get('/', authMiddleware.verifyOrThrow, skillController.getAllSkills)
+skillRouter.get("/", authMiddleware.verifyOrThrow, skillController.getAllSkills)
 
 // Create a new skill
 skillRouter.post(
-  '/',
+  "/",
   authMiddleware.verifyOrThrow,
   permissionMiddleware.isAdmin,
   validator(skillValidator.createSkillValidator),
@@ -20,7 +20,7 @@ skillRouter.post(
 )
 //add skill on user
 skillRouter.put(
-  '/:userId/add',
+  "/:userId/add",
   authMiddleware.verifyOrThrow,
   validator(skillValidator.addSkillOnUserValidator),
   skillController.addSkillOnUser
@@ -28,7 +28,7 @@ skillRouter.put(
 
 //remove skill from user
 skillRouter.delete(
-  '/:userId/remove',
+  "/:userId/remove",
   authMiddleware.verifyOrThrow,
   validator(skillValidator.removeSkillOnUserValidator),
   skillController.removeSkillOnUser
@@ -36,7 +36,7 @@ skillRouter.delete(
 
 // Delete a skill
 skillRouter.delete(
-  '/:skillId',
+  "/:skillId",
   authMiddleware.verifyOrThrow,
   permissionMiddleware.isAdmin,
   validator(skillValidator.getSkillByIdValidator),

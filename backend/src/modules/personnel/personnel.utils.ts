@@ -1,14 +1,14 @@
-import { Prisma } from '@prisma/client'
+import { Prisma } from "@prisma/client"
 
 export enum PersonnelRole {
-  TEACHER = 'TEACHER',
-  ADMIN = 'ADMIN',
-  PM = 'PM',
-  MENTOR = 'MENTOR',
-  DEVELOPER = 'DEVELOPER',
-  DESIGNER = 'DESIGNER',
-  QA = 'QA',
-  SOME = 'SOME',
+  TEACHER = "TEACHER",
+  ADMIN = "ADMIN",
+  PM = "PM",
+  MENTOR = "MENTOR",
+  DEVELOPER = "DEVELOPER",
+  DESIGNER = "DESIGNER",
+  QA = "QA",
+  SOME = "SOME",
 }
 
 const userPersonnelSelect = Prisma.validator<Prisma.UserSelect>()({

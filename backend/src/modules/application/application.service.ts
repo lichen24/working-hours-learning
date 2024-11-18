@@ -1,11 +1,11 @@
-import { Prisma, Privilege } from '@prisma/client'
-import { StatusCodes } from 'http-status-codes'
-import { client } from '../../db/prisma'
-import { RequestError } from '../../utils/errors'
-import { JwtTokenPayload } from '../../utils/jwt'
-import { permissionMap } from '../../utils/permission'
-import { courseService } from '../course/course.service'
-import { applicationUtils } from './application.utils'
+import { Prisma, Privilege } from "@prisma/client"
+import { StatusCodes } from "http-status-codes"
+import { client } from "../../db/prisma"
+import { RequestError } from "../../utils/errors"
+import { JwtTokenPayload } from "../../utils/jwt"
+import { permissionMap } from "../../utils/permission"
+import { courseService } from "../course/course.service"
+import { applicationUtils } from "./application.utils"
 
 // Function to get all applications
 const getAllApplications = async () => {
@@ -14,7 +14,7 @@ const getAllApplications = async () => {
   })
 
   if (!applications.length) {
-    throw new RequestError(StatusCodes.NOT_FOUND, 'No applications found!')
+    throw new RequestError(StatusCodes.NOT_FOUND, "No applications found!")
   }
   return applications
 }
@@ -32,7 +32,7 @@ const getApplicationsByUserId = async (
   if (!applications.length) {
     throw new RequestError(
       StatusCodes.NOT_FOUND,
-      'No applications found for user!'
+      "No applications found for user!"
     )
   }
 
@@ -42,7 +42,7 @@ const getApplicationsByUserId = async (
   ) {
     throw new RequestError(
       StatusCodes.FORBIDDEN,
-      'You must be the creator, manager or admin!'
+      "You must be the creator, manager or admin!"
     )
   }
   return applications
@@ -59,7 +59,7 @@ const getApplicationById = async (
   })
 
   if (!application) {
-    throw new RequestError(StatusCodes.NOT_FOUND, 'Application not found!')
+    throw new RequestError(StatusCodes.NOT_FOUND, "Application not found!")
   }
 
   if (
@@ -68,7 +68,7 @@ const getApplicationById = async (
   ) {
     throw new RequestError(
       StatusCodes.FORBIDDEN,
-      'You must be the creator, manager or admin!'
+      "You must be the creator, manager or admin!"
     )
   }
 
@@ -87,7 +87,7 @@ const getApplicationsByProjectId = async (
   })
 
   if (!applications.length) {
-    throw new RequestError(StatusCodes.NOT_FOUND, 'No applications found!')
+    throw new RequestError(StatusCodes.NOT_FOUND, "No applications found!")
   }
 
   return applications
@@ -111,7 +111,7 @@ const getProjectPositionsOpenCount = async (
   )
 
   if (!openPositionsOnProject) {
-    throw new RequestError(StatusCodes.NOT_FOUND, 'Open position not found!')
+    throw new RequestError(StatusCodes.NOT_FOUND, "Open position not found!")
   }
 
   const latestPhase = await client.projectPhase.findFirst({
@@ -122,14 +122,14 @@ const getProjectPositionsOpenCount = async (
       id: true,
     },
     orderBy: {
-      phase: 'desc',
+      phase: "desc",
     },
   })
 
   if (!latestPhase) {
     throw new RequestError(
       StatusCodes.NOT_FOUND,
-      'Project phase not found for the project.'
+      "Project phase not found for the project."
     )
   }
 
@@ -156,7 +156,7 @@ const getOpenPositionById = async (
   })
 
   if (!openPositionOnProject) {
-    throw new RequestError(StatusCodes.NOT_FOUND, 'Open position not found.')
+    throw new RequestError(StatusCodes.NOT_FOUND, "Open position not found.")
   }
 
   return openPositionOnProject
@@ -173,7 +173,7 @@ const createApplication = async (
   if (!isUserInActiveCourse) {
     throw new RequestError(
       StatusCodes.BAD_REQUEST,
-      'You must be on a course to apply to projects!'
+      "You must be on a course to apply to projects!"
     )
   }
 
@@ -185,7 +185,7 @@ const createApplication = async (
   if (checkExistingApplicationPriority.length > 0) {
     throw new RequestError(
       StatusCodes.BAD_REQUEST,
-      'You already have a application with that priority or you have applied for that role!'
+      "You already have a application with that priority or you have applied for that role!"
     )
   }
 
@@ -197,7 +197,7 @@ const createApplication = async (
   if (checkExistingApplicationForRole.length > 0) {
     throw new RequestError(
       StatusCodes.BAD_REQUEST,
-      'You have already applied for that position!'
+      "You have already applied for that position!"
     )
   }
 
@@ -217,7 +217,7 @@ const updateApplicationById = async (
   })
 
   if (!existingApplication) {
-    throw new RequestError(StatusCodes.NOT_FOUND, 'Application not found!')
+    throw new RequestError(StatusCodes.NOT_FOUND, "Application not found!")
   }
 
   if (
@@ -226,7 +226,7 @@ const updateApplicationById = async (
   ) {
     throw new RequestError(
       StatusCodes.FORBIDDEN,
-      'You must be the creator, manager or admin!'
+      "You must be the creator, manager or admin!"
     )
   }
 
@@ -246,11 +246,11 @@ const deleteApplicationById = async (
   })
 
   if (!existingApplication) {
-    throw new RequestError(StatusCodes.NOT_FOUND, 'Application not found!')
+    throw new RequestError(StatusCodes.NOT_FOUND, "Application not found!")
   }
 
   if (existingApplication.applicantId !== user) {
-    throw new RequestError(StatusCodes.UNAUTHORIZED, 'You must be the creator!')
+    throw new RequestError(StatusCodes.UNAUTHORIZED, "You must be the creator!")
   }
 
   await client.applicationsOnProject.delete({

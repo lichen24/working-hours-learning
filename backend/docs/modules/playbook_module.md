@@ -31,9 +31,9 @@ interface Playbook {
 
 ```typescript
 enum Semester {
-  AUTUMN = 'AUTUMN',
-  SPRING = 'SPRING',
-  SUMMER = 'SUMMER',
+  AUTUMN = "AUTUMN",
+  SPRING = "SPRING",
+  SUMMER = "SUMMER",
 }
 ```
 
@@ -75,9 +75,9 @@ interface Playbook {
 
 ```typescript
 enum Semester {
-  AUTUMN = 'AUTUMN',
-  SPRING = 'SPRING',
-  SUMMER = 'SUMMER',
+  AUTUMN = "AUTUMN",
+  SPRING = "SPRING",
+  SUMMER = "SUMMER",
 }
 ```
 
@@ -131,9 +131,9 @@ interface Playbook {
 
 ```typescript
 enum Semester {
-  AUTUMN = 'AUTUMN',
-  SPRING = 'SPRING',
-  SUMMER = 'SUMMER',
+  AUTUMN = "AUTUMN",
+  SPRING = "SPRING",
+  SUMMER = "SUMMER",
 }
 ```
 
@@ -185,9 +185,9 @@ interface Playbook {
 
 ```typescript
 enum Semester {
-  AUTUMN = 'AUTUMN',
-  SPRING = 'SPRING',
-  SUMMER = 'SUMMER',
+  AUTUMN = "AUTUMN",
+  SPRING = "SPRING",
+  SUMMER = "SUMMER",
 }
 ```
 

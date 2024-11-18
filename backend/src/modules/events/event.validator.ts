@@ -1,4 +1,4 @@
-import { z } from 'zod'
+import { z } from "zod"
 
 const createEventValidator = z.object({
   body: z.object({

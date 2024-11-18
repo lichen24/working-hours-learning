@@ -1,8 +1,8 @@
-import { Request, Response } from 'express'
-import { StatusCodes } from 'http-status-codes'
-import { z } from 'zod'
-import { studyTrackService } from './study-track.service'
-import { studyTrackValidator } from './study-track.validator'
+import { Request, Response } from "express"
+import { StatusCodes } from "http-status-codes"
+import { z } from "zod"
+import { studyTrackService } from "./study-track.service"
+import { studyTrackValidator } from "./study-track.validator"
 
 // Function to get all study tracks
 const getStudyTracks = async (req: Request, res: Response) => {
@@ -13,7 +13,7 @@ const getStudyTracks = async (req: Request, res: Response) => {
 const getStudyTrackById = async (req: Request, res: Response) => {
   const { studyTrackId } = req.params as z.infer<
     typeof studyTrackValidator.getStudyTrackByIdValidator
-  >['params']
+  >["params"]
 
   const studyTrack = await studyTrackService.getStudyTrackById({
     id: studyTrackId,
@@ -26,7 +26,7 @@ const getStudyTrackById = async (req: Request, res: Response) => {
 const createNewStudyTrack = async (req: Request, res: Response) => {
   const body = req.body as z.infer<
     typeof studyTrackValidator.createStudyTrackValidator
-  >['body']
+  >["body"]
 
   await studyTrackService.create(body)
   res.sendStatus(StatusCodes.CREATED)
@@ -36,7 +36,7 @@ const createNewStudyTrack = async (req: Request, res: Response) => {
 const deleteStudyTrack = async (req: Request, res: Response) => {
   const { studyTrackId } = req.params as z.infer<
     typeof studyTrackValidator.getStudyTrackByIdValidator
-  >['params']
+  >["params"]
 
   await studyTrackService.deleteById({ id: studyTrackId }, { studyTrackId })
   res.sendStatus(StatusCodes.OK)

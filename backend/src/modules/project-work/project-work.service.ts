@@ -1,7 +1,7 @@
-import { Prisma } from '@prisma/client'
-import { StatusCodes } from 'http-status-codes'
-import { client } from '../../db/prisma'
-import { RequestError } from '../../utils/errors'
+import { Prisma } from "@prisma/client"
+import { StatusCodes } from "http-status-codes"
+import { client } from "../../db/prisma"
+import { RequestError } from "../../utils/errors"
 
 /**
  * ! NEEDS REFACTORING
@@ -39,7 +39,7 @@ const update = async (
   })
 
   if (!existingWorkEntry) {
-    throw new RequestError(StatusCodes.NOT_FOUND, 'Work entry not found!')
+    throw new RequestError(StatusCodes.NOT_FOUND, "Work entry not found!")
   }
 
   return await client.projectWork.update({
@@ -67,14 +67,14 @@ const updateProjectWorkAdmin = async (
   if (!existingWorkEntry) {
     throw new RequestError(
       StatusCodes.NOT_FOUND,
-      'Project work entry not found with that ID!'
+      "Project work entry not found with that ID!"
     )
   }
 
   if (!input.accepted && !input.adminsComment) {
     throw new RequestError(
       StatusCodes.BAD_REQUEST,
-      'Denied work entries need a comment!'
+      "Denied work entries need a comment!"
     )
   }
 
@@ -98,7 +98,7 @@ const deleteProjectWorkEntry = async (
   })
 
   if (!existingWorkEntry) {
-    throw new RequestError(StatusCodes.NOT_FOUND, 'Work entry not found!')
+    throw new RequestError(StatusCodes.NOT_FOUND, "Work entry not found!")
   }
 
   return await client.projectWork.delete({
@@ -122,7 +122,7 @@ const getProjectWorkById = async (
   if (!projectWorkEntry) {
     throw new RequestError(
       StatusCodes.NOT_FOUND,
-      'Project work entry with that ID not found!'
+      "Project work entry with that ID not found!"
     )
   }
 
@@ -143,7 +143,7 @@ const getProjectWorkByWeekId = async (input: Prisma.ProjectWorkWhereInput) => {
   if (!projectWorkEntries.length && !input.workType) {
     throw new RequestError(
       StatusCodes.NOT_FOUND,
-      'No project work entries not found!'
+      "No project work entries not found!"
     )
   }
 
@@ -166,7 +166,7 @@ const getProjectWorkByCourseId = async (
   if (!projectWorkEntries.length && !input.workType) {
     throw new RequestError(
       StatusCodes.NOT_FOUND,
-      'No project work entries found!'
+      "No project work entries found!"
     )
   }
 
@@ -189,7 +189,7 @@ const getProjectWorkByProjectId = async (
   if (!projectWorkEntries.length && !input.workType) {
     throw new RequestError(
       StatusCodes.NOT_FOUND,
-      'No project work entries found!'
+      "No project work entries found!"
     )
   }
 

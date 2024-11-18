@@ -38,7 +38,7 @@ While working on `Project Gate 2.0`, you are **required** to follow this style g
 
 ```typescript
 const courseId = z.string()
-let hello = 'Hi'
+let hello = "Hi"
 ```
 
 - Validators are named based on their purpose and have to contain `Validator` at the end.
@@ -96,9 +96,9 @@ export const braaaains = () => {}
   3. Internal modules
 
 ```typescript
-import fs from 'fs' // Node.js built-in
-import express from 'express' // Third-party
-import { getUserById } from './services/userService' // Internal
+import fs from "fs" // Node.js built-in
+import express from "express" // Third-party
+import { getUserById } from "./services/userService" // Internal
 ```
 
 There is also the possibility of enabling organization on save.
@@ -149,7 +149,7 @@ const foo = () => {}
   - Take the error handling into use by importing `RequestError` from `errors.ts`
 
   ```typescript
-  import { RequestError } from '../../utils/errors'
+  import { RequestError } from "../../utils/errors"
   ```
 
 - Provide descriptive error messages, unless it may pose a security risk.

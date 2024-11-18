@@ -1,24 +1,24 @@
-import express from 'express'
-import { authMiddleware } from '../../middleware/auth'
-import { permissionMiddleware } from '../../middleware/permission'
-import { validator } from '../../middleware/validator'
-import { courseController } from './course.controller'
-import { courseValidator } from './course.validator'
+import express from "express"
+import { authMiddleware } from "../../middleware/auth"
+import { permissionMiddleware } from "../../middleware/permission"
+import { validator } from "../../middleware/validator"
+import { courseController } from "./course.controller"
+import { courseValidator } from "./course.validator"
 
 export const courseRouter = express.Router()
 
 // Get all courses
-courseRouter.get('/', courseController.getAllCourses)
+courseRouter.get("/", courseController.getAllCourses)
 
 // Get course by it's ID
 courseRouter.get(
-  '/:courseId',
+  "/:courseId",
   validator(courseValidator.getCourseValidator),
   courseController.getCourseById
 )
 
 courseRouter.get(
-  '/user/:userId',
+  "/user/:userId",
   authMiddleware.verifyOrThrow,
   permissionMiddleware.isAdmin,
   validator(courseValidator.getCourseByUserIdValidator),
@@ -27,7 +27,7 @@ courseRouter.get(
 
 // Create a new course
 courseRouter.post(
-  '/',
+  "/",
   authMiddleware.verifyOrThrow,
   permissionMiddleware.isAdmin,
   validator(courseValidator.createCourseValidator),
@@ -36,7 +36,7 @@ courseRouter.post(
 
 // Update a course as an admin by it's ID
 courseRouter.put(
-  '/:courseId',
+  "/:courseId",
   authMiddleware.verifyOrThrow,
   permissionMiddleware.isAdmin,
   validator(courseValidator.updateCourseValidator),
@@ -45,7 +45,7 @@ courseRouter.put(
 
 // Delete course as an admin by it's ID
 courseRouter.delete(
-  '/:courseId',
+  "/:courseId",
   authMiddleware.verifyOrThrow,
   permissionMiddleware.isAdmin,
   validator(courseValidator.getCourseValidator),

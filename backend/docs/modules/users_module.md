@@ -42,13 +42,13 @@ interface StudentProfile {
   competenceTrackId: string
 }
 enum Privilege {
-  ADMIN = 'ADMIN',
-  STUDENT = 'STUDENT',
-  SOME = 'SOME',
-  QA = 'QA',
-  PM = 'PM',
-  TEACHER = 'TEACHER',
-  SUPERADMIN = 'SUPERADMIN', // Still needs proper implementation
+  ADMIN = "ADMIN",
+  STUDENT = "STUDENT",
+  SOME = "SOME",
+  QA = "QA",
+  PM = "PM",
+  TEACHER = "TEACHER",
+  SUPERADMIN = "SUPERADMIN", // Still needs proper implementation
 }
 ```
 
@@ -124,7 +124,7 @@ const email = z
   .email()
   .refine(
     (email) =>
-      email.endsWith('@edu.turkuamk.fi') || email.endsWith('@turkuamk.fi')
+      email.endsWith("@edu.turkuamk.fi") || email.endsWith("@turkuamk.fi")
   )
 const enrollmentYearValidator = z
   .number()
@@ -135,19 +135,19 @@ const enrollmentYearValidator = z
 
 const password = z
   .string()
-  .max(40, { message: 'Password must be 40 characters or fewer.' })
-  .min(8, { message: 'Password must be at least 8 characters long.' })
+  .max(40, { message: "Password must be 40 characters or fewer." })
+  .min(8, { message: "Password must be at least 8 characters long." })
   .refine((val) => /[A-Z]/.test(val), {
-    message: 'Password must contain at least one uppercase letter.',
+    message: "Password must contain at least one uppercase letter.",
   })
   .refine((val) => /[a-z]/.test(val), {
-    message: 'Password must contain at least one lowercase letter.',
+    message: "Password must contain at least one lowercase letter.",
   })
   .refine((val) => /\d/.test(val), {
-    message: 'Password must contain at least one digit.',
+    message: "Password must contain at least one digit.",
   })
   .refine((val) => /[\W_]/.test(val), {
-    message: 'Password must contain at least one special character.',
+    message: "Password must contain at least one special character.",
   })
 
 const createUserValidator = z.object({

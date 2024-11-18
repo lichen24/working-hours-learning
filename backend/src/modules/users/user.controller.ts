@@ -1,27 +1,27 @@
-import { Request, Response } from 'express'
-import fs from 'fs'
-import { StatusCodes } from 'http-status-codes'
-import { toSvg } from 'jdenticon'
-import path from 'path'
-import { z } from 'zod'
-import env from '../../utils/env'
-import { courseService } from '../course/course.service'
-import userService, { USER_PROFILE_IMAGES } from './user.service'
-import { userUtils } from './user.utils'
-import { userValidator } from './user.validator'
+import { Request, Response } from "express"
+import fs from "fs"
+import { StatusCodes } from "http-status-codes"
+import { toSvg } from "jdenticon"
+import path from "path"
+import { z } from "zod"
+import env from "../../utils/env"
+import { courseService } from "../course/course.service"
+import userService, { USER_PROFILE_IMAGES } from "./user.service"
+import { userUtils } from "./user.utils"
+import { userValidator } from "./user.validator"
 
 // Function to get user's profile
 const getUser = async (req: Request, res: Response) => {
   const query = req.query as z.infer<
     typeof userValidator.getUserValidator
-  >['query']
+  >["query"]
   const params = req.params as z.infer<
     typeof userValidator.getUserValidator
-  >['params']
+  >["params"]
 
   const userId = params.userId ?? req.user!.userId
 
-  if (query.type === 'SIMPLE') {
+  if (query.type === "SIMPLE") {
     const user = await userService.getUserSimple({ id: userId })
 
     res.status(StatusCodes.OK).json(user)
@@ -52,7 +52,7 @@ const getUser = async (req: Request, res: Response) => {
 const getUserProfileImage = async (req: Request, res: Response) => {
   const { userId } = req.params as z.infer<
     typeof userValidator.getUserValidator
-  >['params']
+  >["params"]
 
   const user = await userService.getUserLogo({ id: userId })
 
@@ -61,7 +61,7 @@ const getUserProfileImage = async (req: Request, res: Response) => {
   if (!fs.existsSync(logoPath)) {
     const svgString = toSvg(user.id, 300)
     const header = {
-      'Content-Type': 'image/svg+xml',
+      "Content-Type": "image/svg+xml",
     }
     return res.header(header).send(svgString)
   }
@@ -73,7 +73,7 @@ const getUserProfileImage = async (req: Request, res: Response) => {
 const createUser = async (req: Request, res: Response) => {
   const body = req.body as z.infer<
     typeof userValidator.createUserValidator
-  >['body']
+  >["body"]
 
   const userData = {
     firstName: body.firstName,
@@ -96,7 +96,7 @@ const createUser = async (req: Request, res: Response) => {
 const updateUser = async (req: Request, res: Response) => {
   const body = req.body as z.infer<
     typeof userValidator.updateUserValidator
-  >['body']
+  >["body"]
 
   await userService.update({ id: req.user!.userId }, body)
   res.sendStatus(StatusCodes.OK)
@@ -106,7 +106,7 @@ const updateUser = async (req: Request, res: Response) => {
 const confirmUserEmail = async (req: Request, res: Response) => {
   const query = req.body as z.infer<
     typeof userValidator.confirmUserEmailValidator
-  >['query']
+  >["query"]
 
   await userService.confirmUserEmail(query.userId, query.token)
   res.redirect(env.FRONTEND_HOST)
@@ -116,7 +116,7 @@ const confirmUserEmail = async (req: Request, res: Response) => {
 const deleteUser = async (req: Request, res: Response) => {
   const { userId } = req.params as z.infer<
     typeof userValidator.getUserByIdValidator
-  >['params']
+  >["params"]
 
   await userService.remove({ id: userId })
 
@@ -126,7 +126,7 @@ const deleteUser = async (req: Request, res: Response) => {
 const requestPasswordReset = async (req: Request, res: Response) => {
   const body = req.body as z.infer<
     typeof userValidator.requestPasswordResetValidator
-  >['body']
+  >["body"]
 
   await userService.requestPasswordReset({
     email: body.email,
@@ -139,7 +139,7 @@ const requestPasswordReset = async (req: Request, res: Response) => {
 const resetPassword = async (req: Request, res: Response) => {
   const body = req.body as z.infer<
     typeof userValidator.resetPasswordValidator
-  >['body']
+  >["body"]
 
   await userService.resetPassword(body.resetToken, body.newPassword)
 

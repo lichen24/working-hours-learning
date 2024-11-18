@@ -1,15 +1,15 @@
-import { validator } from '@/middleware/validator'
-import express from 'express'
-import { authMiddleware } from '../../middleware/auth'
-import { permissionMiddleware } from '../../middleware/permission'
-import { projectWorkController } from './project-work.controller'
-import { projectWorkValidator } from './project-work.validator'
+import { validator } from "@/middleware/validator"
+import express from "express"
+import { authMiddleware } from "../../middleware/auth"
+import { permissionMiddleware } from "../../middleware/permission"
+import { projectWorkController } from "./project-work.controller"
+import { projectWorkValidator } from "./project-work.validator"
 
 export const projectWorkRouter = express.Router()
 
 //Create project work
 projectWorkRouter.post(
-  '/',
+  "/",
   authMiddleware.verifyOrThrow,
   validator(projectWorkValidator.createProjectWork),
   projectWorkController.createNewProjectWork
@@ -17,7 +17,7 @@ projectWorkRouter.post(
 
 //Update project work
 projectWorkRouter.put(
-  '/:id',
+  "/:id",
   authMiddleware.verifyOrThrow,
   validator(projectWorkValidator.updateProjectWork),
   projectWorkController.updateProjectWork
@@ -25,7 +25,7 @@ projectWorkRouter.put(
 
 //Approve project work as admin
 projectWorkRouter.put(
-  '/admin/:id',
+  "/admin/:id",
   authMiddleware.verifyOrThrow,
   permissionMiddleware.isAdmin,
   validator(projectWorkValidator.updateProjectWorkAdmin),
@@ -34,7 +34,7 @@ projectWorkRouter.put(
 
 //Delete project work
 projectWorkRouter.delete(
-  '/:id',
+  "/:id",
   authMiddleware.verifyOrThrow,
   validator(projectWorkValidator.getProjectWorkById),
   projectWorkController.deleteProjectWork
@@ -42,7 +42,7 @@ projectWorkRouter.delete(
 
 //Get singular work
 projectWorkRouter.get(
-  '/:id',
+  "/:id",
   authMiddleware.verifyAndContinue,
   validator(projectWorkValidator.getProjectWorkById),
   projectWorkController.getProjectWork
@@ -50,7 +50,7 @@ projectWorkRouter.get(
 
 //Get project work for a single week by ID
 projectWorkRouter.get(
-  '/week/:weekId',
+  "/week/:weekId",
   authMiddleware.verifyOrThrow,
   validator(projectWorkValidator.getProjectWorkByWeekId),
   projectWorkController.getProjectWorkInWeek
@@ -58,7 +58,7 @@ projectWorkRouter.get(
 
 //Get work time per week by work type remote / onsite
 projectWorkRouter.get(
-  '/week/:weekId/:workType',
+  "/week/:weekId/:workType",
   authMiddleware.verifyOrThrow,
   validator(projectWorkValidator.getProjectWorkByWeekId),
   projectWorkController.getProjectWorkInWeek
@@ -66,7 +66,7 @@ projectWorkRouter.get(
 
 //Get work time per course by course's ID
 projectWorkRouter.get(
-  '/course/:courseId/',
+  "/course/:courseId/",
   authMiddleware.verifyOrThrow,
   validator(projectWorkValidator.getProjectWorkByCourseId),
   projectWorkController.getProjectWorkInCourse
@@ -74,7 +74,7 @@ projectWorkRouter.get(
 
 //Get work time per course by work type remote / onsite
 projectWorkRouter.get(
-  '/course/:courseId/:workType',
+  "/course/:courseId/:workType",
   authMiddleware.verifyOrThrow,
   validator(projectWorkValidator.getProjectWorkByCourseId),
   projectWorkController.getProjectWorkInCourse
@@ -82,7 +82,7 @@ projectWorkRouter.get(
 
 //Get work time per project by project's ID
 projectWorkRouter.get(
-  '/project/:projectId',
+  "/project/:projectId",
   authMiddleware.verifyOrThrow,
   validator(projectWorkValidator.getProjectWorkByProjectId),
   projectWorkController.getProjectWorkInProject
@@ -90,7 +90,7 @@ projectWorkRouter.get(
 
 //Get work time per project by work type remote / onsite
 projectWorkRouter.get(
-  '/project/:projectId/:workType',
+  "/project/:projectId/:workType",
   authMiddleware.verifyOrThrow,
   validator(projectWorkValidator.getProjectWorkByProjectId),
   projectWorkController.getProjectWorkInProject

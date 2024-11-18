@@ -1,9 +1,9 @@
-import { Request, Response } from 'express'
-import { StatusCodes } from 'http-status-codes'
-import { z } from 'zod'
-import { projectWeekService } from './project-week.service'
-import { getCurrentWeekNumber } from './project-week.utils'
-import { projectWeekValidator } from './project-week.validator'
+import { Request, Response } from "express"
+import { StatusCodes } from "http-status-codes"
+import { z } from "zod"
+import { projectWeekService } from "./project-week.service"
+import { getCurrentWeekNumber } from "./project-week.utils"
+import { projectWeekValidator } from "./project-week.validator"
 
 /**
  * ! NEEDS REFACTORING
@@ -20,7 +20,7 @@ import { projectWeekValidator } from './project-week.validator'
 const createNewProjectWeek = async (req: Request, res: Response) => {
   const body = req.body as z.infer<
     typeof projectWeekValidator.createProjectWeek
-  >['body']
+  >["body"]
 
   const userId = req.user!.userId
 
@@ -44,11 +44,11 @@ const createNewProjectWeek = async (req: Request, res: Response) => {
 const updateExistingProjectWeek = async (req: Request, res: Response) => {
   const body = req.body as z.infer<
     typeof projectWeekValidator.updateProjectWeek
-  >['body']
+  >["body"]
 
   const { weekId } = req.params as z.infer<
     typeof projectWeekValidator.updateProjectWeek
-  >['params']
+  >["params"]
 
   await projectWeekService.update(body, { weekId })
   res.sendStatus(StatusCodes.OK)
@@ -64,11 +64,11 @@ const updateExistingProjectWeek = async (req: Request, res: Response) => {
 const sendProjectWeek = async (req: Request, res: Response) => {
   const body = req.body as z.infer<
     typeof projectWeekValidator.sentProjectWeek
-  >['body']
+  >["body"]
 
   const { weekId } = req.params as z.infer<
     typeof projectWeekValidator.sentProjectWeek
-  >['params']
+  >["params"]
 
   const updateWeek = await projectWeekService.sendWeek(body, { weekId })
   res.status(StatusCodes.OK).json(updateWeek)
@@ -82,7 +82,7 @@ const sendProjectWeek = async (req: Request, res: Response) => {
 const deleteWeek = async (req: Request, res: Response) => {
   const { weekId } = req.params as z.infer<
     typeof projectWeekValidator.deleteProjectWeek
-  >['params']
+  >["params"]
 
   await projectWeekService.deleteByWeekId(weekId)
   res.sendStatus(StatusCodes.OK)
@@ -110,7 +110,7 @@ const listCurrentWeek = async (req: Request, res: Response) => {
 const listWeeksByUserId = async (req: Request, res: Response) => {
   const { userId } = req.params as z.infer<
     typeof projectWeekValidator.getWeeksByUserId
-  >['params']
+  >["params"]
 
   const projectWeek = await projectWeekService.getWeeksByUserId({ userId })
 
@@ -126,7 +126,7 @@ const listWeeksByUserId = async (req: Request, res: Response) => {
 const listCourseWork = async (req: Request, res: Response) => {
   const { courseId } = req.params as z.infer<
     typeof projectWeekValidator.getByCourseId
-  >['params']
+  >["params"]
 
   const userId = req.user!.userId
   const data = { courseId, userId }

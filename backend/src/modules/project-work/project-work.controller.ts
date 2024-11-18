@@ -1,10 +1,10 @@
-import { WorkType } from '@prisma/client'
-import { Request, Response } from 'express'
-import { StatusCodes } from 'http-status-codes'
-import { z } from 'zod'
-import { projectWorkService } from './project-work.service'
-import { projectWorkUtils } from './project-work.utils'
-import { projectWorkValidator } from './project-work.validator'
+import { WorkType } from "@prisma/client"
+import { Request, Response } from "express"
+import { StatusCodes } from "http-status-codes"
+import { z } from "zod"
+import { projectWorkService } from "./project-work.service"
+import { projectWorkUtils } from "./project-work.utils"
+import { projectWorkValidator } from "./project-work.validator"
 
 /**
  * ! NEEDS REFACTORING
@@ -23,7 +23,7 @@ import { projectWorkValidator } from './project-work.validator'
 const createNewProjectWork = async (req: Request, res: Response) => {
   const body = req.body as z.infer<
     typeof projectWorkValidator.createProjectWork
-  >['body']
+  >["body"]
 
   const startTime = new Date(body.startTime)
   const endTime = new Date(body.endTime)
@@ -55,11 +55,11 @@ const createNewProjectWork = async (req: Request, res: Response) => {
 const updateProjectWork = async (req: Request, res: Response) => {
   const body = req.body as z.infer<
     typeof projectWorkValidator.updateProjectWork
-  >['body']
+  >["body"]
 
   const { id } = req.params as z.infer<
     typeof projectWorkValidator.updateProjectWork
-  >['params']
+  >["params"]
 
   const startTime = new Date(body.startTime)
   const endTime = new Date(body.endTime)
@@ -88,11 +88,11 @@ const updateProjectWork = async (req: Request, res: Response) => {
 const approveProjectWork = async (req: Request, res: Response) => {
   const body = req.body as z.infer<
     typeof projectWorkValidator.updateProjectWorkAdmin
-  >['body']
+  >["body"]
 
   const { id } = req.params as z.infer<
     typeof projectWorkValidator.updateProjectWorkAdmin
-  >['params']
+  >["params"]
 
   await projectWorkService.updateProjectWorkAdmin(body, { id })
 
@@ -108,7 +108,7 @@ const approveProjectWork = async (req: Request, res: Response) => {
 const deleteProjectWork = async (req: Request, res: Response) => {
   const { id } = req.params as z.infer<
     typeof projectWorkValidator.getProjectWorkById
-  >['params']
+  >["params"]
 
   await projectWorkService.deleteProjectWorkEntry({ id })
   res.sendStatus(StatusCodes.OK)
@@ -123,7 +123,7 @@ const deleteProjectWork = async (req: Request, res: Response) => {
 const getProjectWork = async (req: Request, res: Response) => {
   const { id } = req.params as z.infer<
     typeof projectWorkValidator.getProjectWorkById
-  >['params']
+  >["params"]
 
   const projectWorkEntry = await projectWorkService.getProjectWorkById({ id })
   const workInHours = projectWorkUtils.workDurationInHours(
@@ -144,7 +144,7 @@ const getProjectWorkInWeek = async (req: Request, res: Response) => {
   const userId = req.user!.userId
   const { weekId, workType } = req.params as z.infer<
     typeof projectWorkValidator.getProjectWorkByWeekId
-  >['params']
+  >["params"]
 
   const data = {
     userId,
@@ -171,7 +171,7 @@ const getProjectWorkInCourse = async (req: Request, res: Response) => {
   const userId = req.user!.userId
   const { courseId, workType } = req.params as z.infer<
     typeof projectWorkValidator.getProjectWorkByCourseId
-  >['params']
+  >["params"]
 
   const data = {
     userId,
@@ -199,7 +199,7 @@ const getProjectWorkInProject = async (req: Request, res: Response) => {
   const userId = req.user!.userId
   const { projectId, workType } = req.params as z.infer<
     typeof projectWorkValidator.getProjectWorkByProjectId
-  >['params']
+  >["params"]
 
   const data = {
     userId,

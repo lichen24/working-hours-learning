@@ -1,6 +1,6 @@
-import * as fs from 'fs/promises'
-import path from 'path'
-import { PROJECT_LOGO_DIRECTORY } from '../db/upload'
+import * as fs from "fs/promises"
+import path from "path"
+import { PROJECT_LOGO_DIRECTORY } from "../db/upload"
 
 export async function writeImageBuffer(
   buffer: Buffer,

@@ -43,7 +43,7 @@ All the files are organized in the same way. The first function in `controller` 
 const getAll = async () => {
   const courses = await client.course.findMany()
   if (!courses.length) {
-    throw new RequestError(StatusCodes.NOT_FOUND, 'No courses found!')
+    throw new RequestError(StatusCodes.NOT_FOUND, "No courses found!")
   }
   return courses
 }
@@ -53,7 +53,7 @@ const getById = async (unique: Prisma.CourseWhereUniqueInput) => {
   const course = await client.course.findUnique({ where: unique })
 
   if (!course) {
-    throw new RequestError(StatusCodes.NOT_FOUND, 'course not found')
+    throw new RequestError(StatusCodes.NOT_FOUND, "course not found")
   }
   return course
 }
@@ -68,7 +68,7 @@ const getCoursesByUserId = async (input: Prisma.CoursesOnStudentWhereInput) => {
   if (!courses.length) {
     throw new RequestError(
       StatusCodes.NOT_FOUND,
-      'No courses found for this student!'
+      "No courses found for this student!"
     )
   }
   return courses
@@ -83,7 +83,7 @@ const create = async (input: Prisma.CourseCreateInput) => {
   if (existingCourse) {
     throw new RequestError(
       StatusCodes.BAD_REQUEST,
-      'Course with that name already exists!'
+      "Course with that name already exists!"
     )
   }
 
@@ -104,7 +104,7 @@ const update = async (
   if (!course) {
     throw new RequestError(
       StatusCodes.NOT_FOUND,
-      'Course with that ID not found!'
+      "Course with that ID not found!"
     )
   }
 
@@ -123,7 +123,7 @@ const deleteCourse = async (unique: Prisma.CourseWhereUniqueInput) => {
   if (!course) {
     throw new RequestError(
       StatusCodes.NOT_FOUND,
-      'No course found with that ID'
+      "No course found with that ID"
     )
   }
 
