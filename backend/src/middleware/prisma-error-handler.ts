@@ -63,7 +63,7 @@ const prismaErrorHandler: ErrorRequestHandler = async (
           "Missing required field. Please include all mandatory fields."
         )
       case "P2025":
-        throw new RequestError(StatusCodes.NOT_FOUND, "No suchs record")
+        throw new RequestError(StatusCodes.NOT_FOUND, "No such record")
       case "P4001":
         throw new RequestError(
           StatusCodes.NOT_FOUND,
