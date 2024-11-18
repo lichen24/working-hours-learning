@@ -227,7 +227,7 @@ const requestPasswordReset = async (input: { email: string }) => {
     return {
       message: "If user exists, password reset link sent to email",
     }
-  } catch (error) {
+  } catch {
     throw new RequestError(
       StatusCodes.INTERNAL_SERVER_ERROR,
       "An error occurred while requesting password reset."
@@ -271,10 +271,11 @@ const resetPassword = async (token: string, newPassword: string) => {
     data: {
       password: hash,
     },
-  }),
-    await client.userConfirmationToken.delete({
-      where: { token },
-    })
+  })
+
+  await client.userConfirmationToken.delete({
+    where: { token },
+  })
 
   await emailUtils.sendMail({
     email: user.email,

@@ -79,7 +79,7 @@ const calculateUsersGradesAverageOnCourseByCourseId = async (
   })
 
   // collect student names into an object that can be indexed with userId
-  let studentNames: { [key: string]: string } = {}
+  const studentNames: { [key: string]: string } = {}
   if (Array.isArray(usersData)) {
     usersData.forEach((user) => {
       studentNames[user.id] = `${user.firstName} ${user.lastName}`

@@ -60,7 +60,7 @@ const updateProjectWorkAdmin = async (
   input: Prisma.ProjectWorkUpdateInput,
   unique: Prisma.ProjectWorkWhereUniqueInput
 ) => {
-  const existingWorkEntry = client.projectWork.findUnique({
+  const existingWorkEntry = await client.projectWork.findUnique({
     where: unique,
   })
 
