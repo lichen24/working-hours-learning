@@ -10,8 +10,8 @@
     "build": "rimraf dist && tsc --noEmit false && tsc-alias",
     "test": "jest jest --verbose ./tests",
     "prettier": "npx prettier ./src ./scripts/seeding --write",
-    "seed": "prisma migrate reset -f && ts-node ./scripts/seeding/seed.ts",
-    "seed:up": "ts-node ./scripts/seeding/seed.ts",
+    "seed": "prisma migrate reset -f && tsx ./scripts/seeding/seed.ts",
+    "seed:up": "tsx ./scripts/seeding/seed.ts",
     "seed:down": "prisma migrate reset"
   },
   "keywords": [],
