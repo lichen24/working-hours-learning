@@ -30,6 +30,7 @@ export const Projects = () => {
     )
     setProjectShown(projectsToShow)
   }, [nameSearchValue, projects, sortingValues, setMemberName])
+  console.log(projectsShown)
 
   return (
     <PageContainer>

@@ -78,7 +78,6 @@ export const ProjectPage = () => {
             {project.status !== "COMPLETED" &&
               project.openPositionsOnProject.length > 0 && (
                 <Button ml={4} onClick={openModal}>
-                  {" "}
                   {/*Opens the modal when "Apply Position" is clicked*/}
                   Apply Position
                 </Button>
