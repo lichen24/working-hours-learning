@@ -2,8 +2,9 @@ import cookieParser from "cookie-parser"
 import cors from "cors"
 import dotenv from "dotenv"
 import express from "express"
-import errorHandler from "./middleware/errorHandler"
-import requestLogger from "./middleware/requestLogger"
+import errorHandler from "./middleware/error-handler"
+import prismaErrorHandler from "./middleware/prisma-error-handler"
+import requestLogger from "./middleware/request-logger"
 import { applicationRouter } from "./modules/application/application.routes"
 import { authRouter } from "./modules/authentication/auth.routes"
 import { competenceTrackRouter } from "./modules/competence-track/competence-track.routes"
@@ -60,11 +61,11 @@ apiRouter.use("/varausapp", varausAppRouter)
 apiRouter.use("/peer-assessments", peerAssessmentRouter)
 apiRouter.use("/self-assessments", selfAssessmentRouter)
 
+apiRouter.use(prismaErrorHandler)
 apiRouter.use(errorHandler)
 
 //
 app.use("/api/v1", apiRouter)
-app.use(errorHandler)
 
 const PORT = 3001
 app.listen(PORT, () => {
