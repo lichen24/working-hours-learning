@@ -17,8 +17,8 @@ import {
   fetchApplication,
   deleteApplication,
 } from "../../../services/api-services"
-import { EditApplicationPopup } from "./edit-application"
 import { DeleteConfirmationModal } from "./delete-confirmation-modal"
+import { EditApplicationPopup } from "./edit-application"
 import incorrect from "../../../assets/iconizer-close-circle.svg"
 import correct from "../../../assets/iconizer-correct.svg"
 
@@ -55,6 +55,9 @@ export const OpenApplications = () => {
     null
   )
   const [isEditModalOpen, setEditModalOpen] = useState(false)
+  const [applicationEdit, setApplicationEdit] = useState<Application | null>(
+    null
+  )
 
   useEffect(() => {
     const loadApplications = async () => {
@@ -89,93 +92,101 @@ export const OpenApplications = () => {
       }
     }
   }
+  const handleEdit = (application: Application) => {
+    setApplicationEdit(application)
+    setEditModalOpen(true)
+  }
 
+  const saveEdit = (updatedApplication: Application) => {
+    setOpenApplications((prev) =>
+      prev.map((app) =>
+        app.id === updatedApplication.id ? updatedApplication : app
+      )
+    )
+    setEditModalOpen(false)
+  }
   return (
     <Flex direction={"column"} pt={"20px"} width={"100%"}>
       <Text color={"firma.shade"}>OPEN APPLICATIONS</Text>
-      <TableContainer mt={"15px"}>
-        <Flex>
-          <Table>
-            <Thead>
-              <Tr bg={"#F8F9FA"}>
-                <Td
-                  color="firma.shade"
-                  fontSize="15px"
-                  fontWeight="medium"
-                  border={border}
-                  py="2"
-                  pl="2"
-                >
-                  Applied
-                </Td>
-                <Td
-                  color="firma.shade"
-                  fontSize="15px"
-                  fontWeight="medium"
-                  border={border}
-                  py="2"
-                  pl="2"
-                >
-                  <Text>Project Name</Text>
-                </Td>
-                <Td
-                  color="firma.shade"
-                  fontSize="15px"
-                  fontWeight="medium"
-                  border={border}
-                  py="2"
-                  pl="2"
-                >
-                  Role
-                </Td>
-                <Td
-                  color="firma.shade"
-                  fontSize="15px"
-                  fontWeight="medium"
-                  border={border}
-                  py="2"
-                  pl="2"
-                >
-                  Action
-                </Td>
-              </Tr>
-            </Thead>
-            <Tbody>
-              {openApplications.map(
-                ({ id, appliedAt, project, role, status }) => (
-                  <Tr key={id} bg={"white"} border={border}>
+
+      {openApplications.length > 0 ? (
+        <TableContainer mt={"15px"}>
+          <Flex>
+            <Table>
+              <Thead>
+                <Tr bg={"#F8F9FA"}>
+                  <Td
+                    color="firma.shade"
+                    fontSize="15px"
+                    fontWeight="medium"
+                    border={border}
+                    py="2"
+                    pl="2"
+                  >
+                    Applied
+                  </Td>
+                  <Td
+                    color="firma.shade"
+                    fontSize="15px"
+                    fontWeight="medium"
+                    border={border}
+                    py="2"
+                    pl="2"
+                  >
+                    <Text>Project Name</Text>
+                  </Td>
+                  <Td
+                    color="firma.shade"
+                    fontSize="15px"
+                    fontWeight="medium"
+                    border={border}
+                    py="2"
+                    pl="2"
+                  >
+                    Role
+                  </Td>
+                  <Td
+                    color="firma.shade"
+                    fontSize="15px"
+                    fontWeight="medium"
+                    border={border}
+                    py="2"
+                    pl="2"
+                  >
+                    Action
+                  </Td>
+                </Tr>
+              </Thead>
+              <Tbody>
+                {openApplications.map((application) => (
+                  <Tr key={application.id} bg={"white"} border={border}>
                     <Td border={border} py="2" pl="2" fontSize="15px">
-                      {new Date(appliedAt).toLocaleDateString("en-CA", {
-                        year: "numeric",
-                        month: "2-digit",
-                        day: "2-digit",
-                      })}{" "}
-                      at{" "}
-                      {new Date(appliedAt)
-                        .toLocaleTimeString("en-US", {
-                          hour: "numeric",
-                          minute: "2-digit",
-                        })
-                        .replace(" ", "")
-                        .toLowerCase()}
+                      {new Date(application.appliedAt).toLocaleDateString(
+                        "en-CA",
+                        {
+                          year: "numeric",
+                          month: "2-digit",
+                          day: "2-digit",
+                        }
+                      )}
                     </Td>
                     <Td border={border} py="2" pl="2" fontSize="15px">
                       <Link
-                        to={`/projects/${project.id}`}
-                        params={{ projectId: id }}
+                        to={`/projects/${application.project.id}`}
+                        params={{ projectId: application.id }}
                       >
-                        {project.name} {project.id}
+                        {application.project.name}
                       </Link>
                     </Td>
                     <Td py="2" pl="2" fontSize="15px">
-                      {" "}
-                      {role.name}
+                      {application.role.name}
                     </Td>
                     <Td border={border} py="2" pl="2">
-                      {/* {status === "REJECTED" && (
+                      {application.status === "REJECTED" && (
                         <Image src={incorrect} boxSize="20px" color="#EA3C3C" />
-                      )} */}
-                      {status === "REJECTED" && (
+                      )}
+
+                      {application.status === "OPEN" && (
                         <>
                           <IconButton
                             aria-label={"Modify Application"}
@@ -183,6 +194,7 @@ export const OpenApplications = () => {
                             bg={"transparent"}
                             border={"none"}
                             color={"firma.green"}
+                            onClick={() => handleEdit(application)}
                             _hover={{
                               bg: "firma.green",
                               border: "none",
@@ -192,7 +204,7 @@ export const OpenApplications = () => {
                           <IconButton
                             aria-label={"Delete Application"}
                             icon={<DeleteIcon />}
-                            onClick={() => handleDelete(id)}
+                            onClick={() => handleDelete(application.id)}
                             bg={"transparent"}
                             border={"none"}
                             color={"firma.red"}
@@ -204,28 +216,32 @@ export const OpenApplications = () => {
                           />
                         </>
                       )}
-                      {status === "ACCEPTED" && (
+                      {application.status === "ACCEPTED" && (
                         <Image src={correct} boxSize="20px" color="#EA3C3C" />
                       )}
                     </Td>
                   </Tr>
-                )
-              )}
-            </Tbody>
-          </Table>
-        </Flex>
-      </TableContainer>
+                ))}
+              </Tbody>
+            </Table>
+          </Flex>
+        </TableContainer>
+      ) : (
+        <Text mt="20px">No application found for user</Text>
+      )}
       <DeleteConfirmationModal
         isOpen={isDeleteModalOpen}
         onClose={() => setDeleteModalOpen(false)}
         onConfirm={confirmDelete}
       />
-      {/* <EditApplicationPopup
-        isOpen={isEditModalOpen}
-        onClose={() => setEditModalOpen(false)}
-        application={applicationToEdit || {}}
-        onSave={saveApplicationChanges}
-      /> */}
+      {applicationEdit && (
+        <EditApplicationPopup
+          isOpen={isEditModalOpen}
+          onClose={() => setEditModalOpen(false)}
+          application={applicationEdit}
+          onSave={saveEdit}
+        />
+      )}
     </Flex>
   )
 }

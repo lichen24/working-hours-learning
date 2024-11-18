@@ -1,5 +1,4 @@
-import { Button, Flex, Text, Box, IconButton, Image } from "@chakra-ui/react"
-import { CloseIcon } from "@chakra-ui/icons"
+import { Button, Flex, Text, Box, Image } from "@chakra-ui/react"
 import incorrect from "../../../assets/iconizer-close-circle.svg"
 
 interface DeleteConfirmationModalProps {
@@ -64,7 +63,7 @@ export const DeleteConfirmationModal = ({
         </Text>
         <Flex justifyContent="center" gap="10px">
           <Button
-            colorScheme="firma.blue"
+            colorScheme="firma.main"
             onClick={onConfirm}
             height="45px"
             minWidth="101px"
