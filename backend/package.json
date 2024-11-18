@@ -23,7 +23,7 @@
     "cookie-parser": "^1.4.6",
     "cors": "^2.8.5",
     "dotenv": "^16.4.5",
-    "express": "^5.0.0-beta.3",
+    "express": "^5.0.1",
     "http-status-codes": "^2.3.0",
     "jdenticon": "^3.3.0",
     "jsonwebtoken": "^9.0.2",
@@ -37,11 +37,14 @@
     "zod": "^3.23.8"
   },
   "devDependencies": {
+    "@eslint/eslintrc": "^3.2.0",
+    "@eslint/js": "^9.15.0",
     "@faker-js/faker": "^8.4.1",
     "@types/bcrypt": "^5.0.2",
     "@types/cookie-parser": "^1.4.7",
     "@types/cors": "^2.8.17",
     "@types/eslint": "^9.6.1",
+    "@types/eslint__js": "^8.42.3",
     "@types/express": "^4.17.21",
     "@types/jsonwebtoken": "^9.0.6",
     "@types/multer": "^1.4.11",
@@ -50,9 +53,12 @@
     "@types/nodemailer": "^6.4.15",
     "@types/uuid": "^9.0.8",
     "cross-env": "^7.0.3",
-    "eslint": "^9.14.0",
+    "eslint": "^9.15.0",
+    "globals": "^15.12.0",
     "nodemon": "^3.1.0",
     "ts-node": "^10.9.2",
-    "typescript": "^5.4.5"
+    "tsc-alias": "^1.8.10",
+    "typescript": "^5.6.3",
+    "typescript-eslint": "^8.14.1-alpha.8"
   }
 }
