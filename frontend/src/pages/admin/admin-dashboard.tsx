@@ -7,7 +7,6 @@ import { StudentStatistic } from "./components/dashboard/student-statistic"
 import { StudentAvailability } from "./components/dashboard/available-box"
 import { RecentActivity } from "./components/dashboard/recent-activity"
 import { AdminLayout } from "../../Layouts/admin"
-/* WORKING DO NOT TOUCH PLZ*/
 
 /* DashboardContainer needs to be outermost component to render right */
 
