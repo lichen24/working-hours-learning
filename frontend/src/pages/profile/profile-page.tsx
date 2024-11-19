@@ -12,7 +12,8 @@ import {
   Wrap,
   WrapItem,
 } from "@chakra-ui/react"
-import { useEffect } from "react"
+import { useLocation } from "@tanstack/react-router"
+import { useEffect, useState } from "react"
 import { BsBook, BsEnvelope, BsEye, BsMortarboard } from "react-icons/bs"
 import defaultProfileBg from "../../assets/default-profile-bg.png"
 import { PageContainer } from "../../components/page-container"
@@ -45,12 +46,24 @@ const IconText = ({ text, icon: IconComponent, label }: IconTextProps) => {
 
 export const Profile = () => {
   const profile = Route.useLoaderData()
-
+  const [selectedTab, setSelectedTab] = useState(0)
   const name = `${profile.firstName} ${profile.lastName}`
+  const location = useLocation()
 
   useEffect(() => {
     window.scrollTo(0, 0)
   }, [])
+
+  useEffect(() => {
+    const urlParams = new URLSearchParams(location.search)
+    const tabParam = urlParams.get("tab")
+
+    if (tabParam === "current") {
+      setSelectedTab(1)
+    } else {
+      setSelectedTab(0)
+    }
+  }, [location.search])
 
   return (
     <PageContainer>
@@ -143,7 +156,12 @@ export const Profile = () => {
           top={{ sm: "-50px", md: "-75px" }}
           mt={"20px"}
         >
-          <Tabs isLazy w={"full"}>
+          <Tabs
+            index={selectedTab}
+            onChange={(index) => setSelectedTab(index)}
+            isLazy
+            w={"full"}
+          >
             <TabList>
               <Tab
                 _selected={{

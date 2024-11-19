@@ -3,13 +3,33 @@ import {
   InputLeftElement,
   Input,
   Image,
+  Text,
   Box,
 } from "@chakra-ui/react"
-import sms from "../../../assets/sms.png"
 
-export const EmailInputField = () => {
+interface Props {
+  placeholder: string
+  type: string
+  icon: string
+  label?: string
+  value: string
+  onChange: (e: React.ChangeEvent<HTMLInputElement>) => void
+}
+
+export const InputField = ({
+  placeholder,
+  type,
+  icon,
+  label,
+  value,
+  onChange,
+}: Props) => {
   return (
     <Box mt="2">
+      <Text textAlign="left" color="#2B2E48" mb="2" fontSize="14">
+        {label}
+      </Text>
+
       <InputGroup width="100%">
         <InputLeftElement
           pointerEvents="none"
@@ -19,12 +39,14 @@ export const EmailInputField = () => {
           alignItems="center"
           ml="3"
         >
-          <Image src={sms} height="16px" />
+          <Image src={icon} height="18px" />
         </InputLeftElement>
 
         <Input
-          placeholder="Enter your school e-mail"
-          type="email"
+          placeholder={placeholder}
+          type={type}
+          value={value}
+          onChange={onChange}
           fontWeight="500"
           bg="#F8F9FA"
           border="1px solid #E9ECEF"

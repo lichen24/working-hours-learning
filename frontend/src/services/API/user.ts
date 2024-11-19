@@ -1,4 +1,5 @@
 import { Profile } from "../../types/profile"
+import { RegisterUser } from "../../types/register"
 import { API } from "../config"
 
 const getProfile = async (id: string) => {
@@ -13,12 +14,12 @@ const getProfile = async (id: string) => {
   return response
 }
 
-const editProfile = async (data: Object): Promise<boolean> => {
+const editProfile = async (data: any) => {
   try {
     const response = await API.put(`/api/v1/user/update`, data)
-    return response.status === 200
-  } catch (error) {
-    return false
+    return response.status
+  } catch (error: any) {
+    console.log(error.message)
   }
 }
 
@@ -38,4 +39,25 @@ export const userServices = {
   getProfile,
   editProfile,
   editStudentProfile,
+}
+
+export const createUser = async (userData: RegisterUser) => {
+  try {
+    const response = await API.post("/api/v1/user", userData)
+    return response
+  } catch (error: any) {
+    throw error.response
+  }
+}
+
+export const forgotPassword = async (email: string) => {
+  try {
+    const response = await API.post("/api/v1/user/request-password-reset", {
+      email,
+    })
+    return response
+  } catch (error) {
+    console.error("Failed to request password reset", error)
+    return null
+  }
 }
