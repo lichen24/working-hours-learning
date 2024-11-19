@@ -71,6 +71,43 @@ const getUserByIdValidator = z.object({
   - Not logged in
 - 200 OK
 
+## Get a count of IsAvaible or IsIntern
+
+**Endpoint:** `GET /:countOf`
+
+**Path parameters:**
+
+- `:countOf`: Identifier of the requested value
+
+**Description:** Fetches a count of request value
+
+**Body response:**
+
+```typescript
+interface User {
+  countOf: Integer
+}
+```
+
+**Zod schema:**
+
+```typescript
+const getUserByIdValidator = z.object({
+  params: z.object({
+    countOf: z.enum(["AVAILABLE" | "INTERN"]),
+  }),
+})
+```
+
+**Response:**
+
+- 500 Internal Server Error
+- 400 Bad Request
+  - Invalid enum value
+- 401 Unauthorized
+  - Not logged in
+- 200 OK
+
 ## Get a user's profile image
 
 **Endpoint:** `GET /image/:userId`
@@ -119,7 +156,13 @@ interface User {
 ```typescript
 const firstName = z.string().min(1).max(50)
 const lastName = z.string().min(1).max(50)
-const email = z.string().email().refine((email) => email.endsWith("@edu.turkuamk.fi") || email.endsWith("@turkuamk.fi"))
+const email = z
+  .string()
+  .email()
+  .refine(
+    (email) =>
+      email.endsWith("@edu.turkuamk.fi") || email.endsWith("@turkuamk.fi")
+  )
 const enrollmentYearValidator = z
   .number()
   // for e.g year must be 2023 - 8 so 2015

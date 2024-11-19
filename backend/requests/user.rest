@@ -5,6 +5,8 @@ GET http://localhost:3001/api/v1/user/super_admin
 ### Get user's profile image
 GET http://localhost:3001/api/v1/user/image/super_admin
 
+### Get counts for isIntern or isAvaible
+GET http://localhost:3001/api/v1/user/count/INTER
 
 ### Create a new user aka. register
 POST http://localhost:3001/api/v1/user/
