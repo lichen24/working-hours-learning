@@ -12,7 +12,6 @@ import { editProfile } from "../../services/api-services-post"
 import { CompetenceTrack, StudyTrack } from "../../types/profile"
 import { Information } from "./components/information"
 import { ProfileBackground } from "./components/profile-background"
-import { Breadcrumbs } from "../../components/breadcrumbs"
 
 export const EditProfile = () => {
   const profile = Route.useLoaderData()
