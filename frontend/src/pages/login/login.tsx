@@ -180,7 +180,7 @@ export const Login = () => {
                       fontSize="16px"
                       fontWeight="600"
                       color="#6473FF"
-                      href="#"
+                      href="/forgot-password"
                     >
                       Forgot Password
                     </Link>
@@ -209,7 +209,7 @@ export const Login = () => {
                   mt="16px"
                 >
                   Don't have an account?{" "}
-                  <Link fontWeight="500" color="#6473FF" href="#">
+                  <Link fontWeight="500" color="#6473FF" href="/register">
                     Register
                   </Link>
                 </Text>

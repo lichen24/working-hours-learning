@@ -1,3 +1,4 @@
+import { notificationsServices } from "@/services/API/notifications"
 import {
   Box,
   Flex,
@@ -9,7 +10,6 @@ import {
 } from "@chakra-ui/react"
 import { useEffect, useState } from "react"
 import { BsBell } from "react-icons/bs"
-import { fetchNotifications } from "../../services/api-services"
 import { Notification } from "../../types/notification"
 
 export const NotificationMenu = () => {
@@ -17,7 +17,7 @@ export const NotificationMenu = () => {
   const [unreadNotifications, setUnreadNotifications] = useState<number>(0)
 
   const fetchNotificationsData = async () => {
-    const data: Notification[] = await fetchNotifications()
+    const data: Notification[] = await notificationsServices.getNotifications()
     setNotifications(data)
     setUnreadNotifications(
       data.filter((notification) => !notification.isRead).length
