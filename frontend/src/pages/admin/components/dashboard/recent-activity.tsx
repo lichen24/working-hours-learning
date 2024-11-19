@@ -1,5 +1,6 @@
 import { Box, Text } from "@chakra-ui/react"
-
+// Not for this scope.
+// TODO LATER in the FUTURE
 export const RecentActivity = () => {
   return (
     <Box
@@ -14,9 +15,9 @@ export const RecentActivity = () => {
       borderRadius="8px"
     >
       <Text
-        fontFamily="Poppins"
+        fontStyle="Poppins"
         fontSize="24px"
-        color="#8385A4"
+        color="#5C6066"
         fontWeight="500"
         mb="24px"
       >
