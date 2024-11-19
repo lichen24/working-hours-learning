@@ -19,6 +19,7 @@ import { Route } from "../../routes/_auth/projects/$projectId"
 import { dateFormat } from "../../utils/date-utils"
 import { CreateTable } from "./components/create-table"
 import { ApplyPositionForm } from "./components/apply-position-form"
+import { Breadcrumbs } from "@/components/breadcrumbs"
 
 export const ProjectPage = () => {
   const project = Route.useLoaderData()
@@ -53,7 +54,10 @@ export const ProjectPage = () => {
       </Flex>
 
       <Flex align={"center"} w={"80%"} mt={"20px"}>
-        <Breadcrumbs></Breadcrumbs>
+        <Breadcrumbs
+          previousSegment="Project"
+          currentSegment={project.name}
+        ></Breadcrumbs>
       </Flex>
 
       <Flex
