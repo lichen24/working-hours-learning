@@ -38,7 +38,7 @@ export const StaffStats = () => {
       p="15px"
     >
       <Text
-        fontFamily="Poppins"
+        fontStyle="Poppins"
         fontSize="24px"
         color="#8385A4"
         fontWeight="500"
@@ -66,7 +66,7 @@ export const StaffStats = () => {
               fontSize="16px"
               color={box.textColor}
               fontWeight="500"
-              fontFamily="Poppins"
+              fontStyle="Poppins"
             >
               {box.label}
             </Text>
