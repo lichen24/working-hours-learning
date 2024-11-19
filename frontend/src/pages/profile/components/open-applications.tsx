@@ -18,7 +18,7 @@ import {
   deleteApplication,
 } from "../../../services/api-services"
 import { DeleteConfirmationModal } from "./delete-confirmation-modal"
-import { EditApplicationPopup } from "./edit-application"
+import { EditApplicationModal } from "./edit-application"
 import incorrect from "../../../assets/iconizer-close-circle.svg"
 import correct from "../../../assets/iconizer-correct.svg"
 
@@ -114,7 +114,7 @@ export const OpenApplications = () => {
           <Flex>
             <Table>
               <Thead>
-                <Tr bg={"#F8F9FA"}>
+                <Tr bg={"#F8F9FA"} height="60px">
                   <Td
                     color="firma.shade"
                     fontSize="15px"
@@ -159,8 +159,19 @@ export const OpenApplications = () => {
               </Thead>
               <Tbody>
                 {openApplications.map((application) => (
-                  <Tr key={application.id} bg={"white"} border={border}>
-                    <Td border={border} py="2" pl="2" fontSize="15px">
+                  <Tr
+                    key={application.id}
+                    bg={"white"}
+                    border={border}
+                    height="70px"
+                  >
+                    <Td
+                      border={border}
+                      py="2"
+                      pl="2"
+                      fontSize="15px"
+                      minHeight="50px"
+                    >
                       {new Date(application.appliedAt).toLocaleDateString(
                         "en-CA",
                         {
@@ -183,7 +194,12 @@ export const OpenApplications = () => {
                     </Td>
                     <Td border={border} py="2" pl="2">
                       {application.status === "REJECTED" && (
-                        <Image src={incorrect} boxSize="20px" color="#EA3C3C" />
+                        <Image
+                          src={incorrect}
+                          ml="19px"
+                          boxSize="22px"
+                          color="#EA3C3C"
+                        />
                       )}
 
                       {application.status === "OPEN" && (
@@ -217,7 +233,12 @@ export const OpenApplications = () => {
                         </>
                       )}
                       {application.status === "ACCEPTED" && (
-                        <Image src={correct} boxSize="20px" color="#EA3C3C" />
+                        <Image
+                          src={correct}
+                          ml="19px"
+                          boxSize="22px"
+                          color="#EA3C3C"
+                        />
                       )}
                     </Td>
                   </Tr>
@@ -235,11 +256,12 @@ export const OpenApplications = () => {
         onConfirm={confirmDelete}
       />
       {applicationEdit && (
-        <EditApplicationPopup
+        <EditApplicationModal
           isOpen={isEditModalOpen}
           onClose={() => setEditModalOpen(false)}
           application={applicationEdit}
           onSave={saveEdit}
+          // project={openApplications.map((application) => application.id)}
         />
       )}
     </Flex>

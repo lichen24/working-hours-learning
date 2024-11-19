@@ -10,12 +10,15 @@ import {
   FormControl,
   FormLabel,
   Textarea,
+  Text,
   Select,
   VStack,
 } from "@chakra-ui/react"
-import { useState } from "react"
+import { useState, useEffect } from "react"
 
-interface EditApplicationPopupProps {
+import { getProjectById } from "../../../../src/services/API/project"
+
+interface EditApplication {
   isOpen: boolean
   onClose: () => void
   application: {
@@ -30,20 +33,54 @@ interface EditApplicationPopupProps {
       email: string
       bio: string
     }
+    role: {
+      id: string
+      name: string
+      type: string
+    }
+    project: {
+      id: string
+      name: string
+    }
   }
   onSave: (updatedApplication: any) => void
 }
 
-export const EditApplicationPopup = ({
+export const EditApplicationModal = ({
   isOpen,
   onClose,
   application,
   onSave,
-}: EditApplicationPopupProps) => {
-  // const project = Route.useLoaderData()
+}: EditApplication) => {
   const [position, setPosition] = useState(application.position || "")
   const [body, setBody] = useState(application.body || "")
   const [priority, setPriority] = useState(application.priority || 0)
+  const [openPositions, setOpenPositions] = useState<
+    { id: string; role: string }[]
+  >([])
+  const [isLoading, setIsLoading] = useState(true)
+
+  useEffect(() => {
+    const loadProjects = async () => {
+      try {
+        setIsLoading(true)
+        const project = await getProjectById(application.project.id)
+        if (project && project.openPositionsOnProject) {
+          setOpenPositions(project.openPositionsOnProject)
+        } else {
+          setOpenPositions([])
+        }
+      } catch (error) {
+        console.error("Error fetching project details:", error)
+      } finally {
+        setIsLoading(false)
+      }
+    }
+
+    if (isOpen) {
+      loadProjects()
+    }
+  }, [isOpen, application.project.id])
 
   const handleSave = () => {
     onSave({
@@ -63,16 +100,21 @@ export const EditApplicationPopup = ({
         <ModalCloseButton />
         <ModalBody>
           <VStack spacing={4} align="stretch">
+            <Text fontSize="md" fontWeight="bold">
+              Open Positions:
+            </Text>
             <FormControl isRequired>
               <FormLabel>Select Position</FormLabel>
               <Select
                 placeholder="Select position"
                 value={position}
-                onChange={(e) => setPosition(e.target.value)}
+                onChange={(e) => setPosition(e.target.value)} // Update selected position
               >
-                <option value={1}>Front-end developer</option>
-                <option value={2}>Back-end developer</option>
-                <option value={3}>Project manager</option>
+                {openPositions.map((pos) => (
+                  <option key={pos.id} value={pos.id}>
+                    {pos.role}
+                  </option>
+                ))}
               </Select>
             </FormControl>
             <FormControl isRequired>
@@ -93,7 +135,6 @@ export const EditApplicationPopup = ({
                 <option value={1}>High</option>
                 <option value={2}>Medium</option>
                 <option value={3}>Low</option>
-                <option value={7}>{application.applicant.firstName}</option>
               </Select>
             </FormControl>
           </VStack>

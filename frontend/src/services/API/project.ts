@@ -13,7 +13,7 @@ const getProjects = async () => {
   return response
 }
 
-const getProjectById = async (projectId: string) => {
+export const getProjectById = async (projectId: string) => {
   const response = await API<Project>(`/api/v1/project/${projectId}`)
     .then(({ data }) => {
       return data
