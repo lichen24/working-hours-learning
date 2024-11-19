@@ -83,8 +83,8 @@ const highestPriorityCourse = async (
 }
 //Function to get IsIntership count
 const getIsInternCount = async () => {
-  const isInternCount = await client.course.count({
-    select: { isInternship: true },
+  const isInternCount = await client.coursesOnStudent.count({
+    where: { courseId: "intern" },
   })
   return isInternCount
 }
