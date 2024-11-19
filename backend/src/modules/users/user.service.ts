@@ -115,9 +115,16 @@ const getPrivilege = async (unique: Prisma.UserWhereUniqueInput) => {
 
 //Funtion to get count of users who are avaible for projects
 const getIsAvaibleCount = async () => {
-  const isAvailable = await client.user.count({ select: { isAvailable: true } })
+  const isAvailable = await client.user.count({
+    where: { isAvailable: true },
+  })
 
-  return isAvailable
+  const isNotAvailable = await client.user.count({
+    where: { isAvailable: false },
+  })
+
+  const total = { isAvailable, isNotAvailable }
+  return total
 }
 
 // Function to create a new user with student profile
