@@ -13,6 +13,7 @@ import { createFileRoute } from '@tanstack/react-router'
 // Import Routes
 
 import { Route as rootRoute } from './routes/__root'
+import { Route as RegisterImport } from './routes/register'
 import { Route as LoginImport } from './routes/login'
 import { Route as ForgotPasswordImport } from './routes/forgot-password'
 import { Route as AuthImport } from './routes/_auth'
@@ -33,6 +34,11 @@ const AuthPlaybooksIndexLazyImport = createFileRoute('/_auth/playbooks/')()
 const AuthEventsIndexLazyImport = createFileRoute('/_auth/events/')()
 
 // Create/Update Routes
+
+const RegisterRoute = RegisterImport.update({
+  path: '/register',
+  getParentRoute: () => rootRoute,
+} as any)
 
 const LoginRoute = LoginImport.update({
   path: '/login',
@@ -132,6 +138,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof LoginImport
       parentRoute: typeof rootRoute
     }
+    '/register': {
+      id: '/register'
+      path: '/register'
+      fullPath: '/register'
+      preLoaderRoute: typeof RegisterImport
+      parentRoute: typeof rootRoute
+    }
     '/_auth/': {
       id: '/_auth/'
       path: '/'
@@ -222,6 +235,7 @@ export const routeTree = rootRoute.addChildren({
   }),
   ForgotPasswordRoute,
   LoginRoute,
+  RegisterRoute,
 })
 
 /* prettier-ignore-end */
@@ -234,7 +248,8 @@ export const routeTree = rootRoute.addChildren({
       "children": [
         "/_auth",
         "/forgot-password",
-        "/login"
+        "/login",
+        "/register"
       ]
     },
     "/_auth": {
@@ -257,6 +272,9 @@ export const routeTree = rootRoute.addChildren({
     },
     "/login": {
       "filePath": "login.tsx"
+    },
+    "/register": {
+      "filePath": "register.tsx"
     },
     "/_auth/": {
       "filePath": "_auth/index.lazy.tsx",
