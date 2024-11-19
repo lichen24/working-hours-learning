@@ -12,6 +12,14 @@ const getAllEvents = async () => {
   return events
 }
 
+const getAllEventTypes = async () => {
+  const eventTypes = await client.eventType.findMany()
+  if (!eventTypes.length) {
+    throw new RequestError(StatusCodes.NOT_FOUND, "No event types found!")
+  }
+  return eventTypes
+}
+
 // Function to create an event
 const create = async (input: Prisma.EventUncheckedCreateInput) => {
   await client.event.create({ data: input })
@@ -55,4 +63,5 @@ export const eventService = {
   update,
   deleteEvent,
   getAllEvents,
+  getAllEventTypes,
 }

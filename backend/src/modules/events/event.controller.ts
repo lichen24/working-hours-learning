@@ -1,5 +1,5 @@
-import { StatusCodes } from "http-status-codes"
 import { Request, Response } from "express"
+import { StatusCodes } from "http-status-codes"
 import { z } from "zod"
 import { eventService } from "./event.service"
 import { eventValidator } from "./event.validator"
@@ -9,6 +9,12 @@ const getEvents = async (req: Request, res: Response) => {
   const events = await eventService.getAllEvents()
 
   res.status(StatusCodes.OK).json(events)
+}
+
+const getEventTypes = async (req: Request, res: Response) => {
+  const eventTypes = await eventService.getAllEventTypes()
+
+  res.status(StatusCodes.OK).json(eventTypes)
 }
 
 // Function to create an event
@@ -51,4 +57,5 @@ export const eventController = {
   updateEvent,
   deleteEvent,
   getEvents,
+  getEventTypes,
 }
