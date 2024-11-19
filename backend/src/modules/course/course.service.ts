@@ -81,7 +81,13 @@ const highestPriorityCourse = async (
     isInternship: highestPriorityCourse.course.isInternship,
   }
 }
-
+//Function to get IsIntership count
+const getIsInternCount = async () => {
+  const isInternCount = await client.course.count({
+    select: { isInternship: true },
+  })
+  return isInternCount
+}
 // Function to create a new course
 const create = async (input: Prisma.CourseCreateInput) => {
   const existingCourse = await client.course.findUnique({
@@ -142,6 +148,7 @@ export const courseService = {
   getById,
   getCoursesByUserId,
   getRequiredHours,
+  getIsInternCount,
   isUserInActiveCourse,
   highestPriorityCourse,
 }

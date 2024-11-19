@@ -1,3 +1,4 @@
+import { Privilege } from "@prisma/client"
 import { Request, Response } from "express"
 import fs from "fs"
 import { StatusCodes } from "http-status-codes"
@@ -5,6 +6,8 @@ import { toSvg } from "jdenticon"
 import path from "path"
 import { z } from "zod"
 import env from "../../utils/env"
+import { RequestError } from "../../utils/errors"
+import { permissionMap } from "../../utils/permission"
 import { courseService } from "../course/course.service"
 import userService, { USER_PROFILE_IMAGES } from "./user.service"
 import { userUtils } from "./user.utils"
@@ -42,7 +45,26 @@ const getUser = async (req: Request, res: Response) => {
 
   res.status(StatusCodes.OK).json(userUtils.userResponseMap(user, !!course))
 }
+//Function to get count of isavailable
+const getAvaibleForProjectCount = async (req: Request, res: Response) => {
+  const { countOf } = req.params as z.infer<
+    typeof userValidator.getCounts
+  >["params"]
 
+  if (!permissionMap[Privilege.ADMIN].includes(req.user!.privilege)) {
+    throw new RequestError(StatusCodes.FORBIDDEN, " You must be an admin")
+  }
+
+  if (countOf == "AVAILABLE") {
+    const isAvailableCount = await userService.getIsAvaibleCount()
+    res.status(StatusCodes.OK).json(isAvailableCount)
+  }
+
+  if (countOf == "INTERN") {
+    const isInternCount = await courseService.getIsInternCount()
+    res.status(StatusCodes.OK).json(isInternCount)
+  }
+}
 /**
  * Function to get user's profile image, doesn't work right now
  * TODO: refactoring
@@ -149,6 +171,7 @@ const resetPassword = async (req: Request, res: Response) => {
 export const userController = {
   getUser,
   getUserProfileImage,
+  getAvaibleForProjectCount,
   createUser,
   updateUser,
   confirmUserEmail,
