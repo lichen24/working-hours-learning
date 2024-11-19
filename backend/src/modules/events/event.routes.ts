@@ -10,6 +10,9 @@ export const eventRouter = Router()
 // Route to get all events
 eventRouter.get("/", eventController.getEvents)
 
+// Route to get all event types
+eventRouter.get("/event_types", eventController.getEventTypes)
+
 // Route to create an event
 eventRouter.post(
   "/",
