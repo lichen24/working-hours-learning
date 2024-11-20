@@ -1,5 +1,5 @@
 import { ReactNode } from "react"
-import { AdminPanel } from "./adminpanel"
+import { AdminPanel } from "./AdminPanel"
 import { Flex } from "@chakra-ui/react"
 
 interface AdminPanelContainerProps {

@@ -8,7 +8,7 @@ import { StudentAvailability } from "./components/dashboard/available-box"
 import { RecentActivity } from "./components/dashboard/recent-activity"
 import { AdminLayout } from "../../Layouts/admin"
 
-/* DashboardContainer needs to be outermost component to render right */
+/* AdminPanelContainer needs to be outermost component to render right */
 
 export const AdminDashboard = () => {
   return (
