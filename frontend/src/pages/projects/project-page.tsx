@@ -55,7 +55,7 @@ export const ProjectPage = () => {
 
       <Flex align={"center"} w={"80%"} mt={"20px"}>
         <Breadcrumbs
-          previousSegment="Project"
+          previousSegment="Projects"
           currentSegment={project.name}
         ></Breadcrumbs>
       </Flex>
