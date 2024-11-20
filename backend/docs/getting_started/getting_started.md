@@ -8,7 +8,7 @@ This page contains information about the technologies we use and guides on how t
 - [Typescript](https://www.typescriptlang.org/)
 - [ESlint](https://eslint.org/)
 - [Prettier](https://prettier.io/)
-- [MariaDB](https://mariadb.org/) / [MySQL](https://dev.mysql.com/)
+- [Postgresql](https://www.postgresql.org/)
 - [Prisma](https://www.prisma.io/)
 - [Jest](https://jestjs.io/)
 - [Express](https://expressjs.com/)
