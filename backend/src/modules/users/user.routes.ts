@@ -25,7 +25,14 @@ userRouter.get(
   validator(userValidator.getUserByIdValidator),
   userController.getUserProfileImage
 )
-
+//Get count of avaible for project
+userRouter.get(
+  "/count/:countOf",
+  authMiddleware.verifyOrThrow,
+  permissionMiddleware.isAdmin,
+  validator(userValidator.getCounts),
+  userController.getAvaibleForProjectCount
+)
 // Create a new user aka. register
 userRouter.post(
   "/",
