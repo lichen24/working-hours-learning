@@ -1,4 +1,4 @@
-import { Button, Divider, Flex, Spacer, Text } from "@chakra-ui/react"
+import { Button, Divider, Flex, Spacer, Text, Icon } from "@chakra-ui/react"
 import { useRef } from "react"
 import {
   Modal,
@@ -206,6 +206,12 @@ export const ProjectPage = () => {
                 <Text pr={4}>{dateFormat(project.endDate)}</Text>
               </>
             )}
+            
+          </Flex>
+          <Flex align="center">
+              <Icon as={BsCalendar} color="firma.red" mr={"4px"} />
+              {/* TODO once data is in backend */}
+              <Text color="firma.red">Application Deadline: TODO</Text>
           </Flex>
         </Flex>
 
