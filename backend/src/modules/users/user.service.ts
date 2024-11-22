@@ -27,7 +27,7 @@ This user object should not be returned to the client.
 ! Don't add check if user exists, breaks authentication module
 */
 const get = async (unique: Prisma.UserWhereUniqueInput) => {
-  return await client.user.findUnique({
+  return await client.user.findUniqueOrThrow({
     where: unique,
   })
 }
