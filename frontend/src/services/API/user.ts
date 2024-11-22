@@ -44,9 +44,11 @@ export const userServices = {
 export const createUser = async (userData: RegisterUser) => {
   try {
     const response = await API.post("/api/v1/user", userData)
+    console.log("API Response:", response)
     return response
   } catch (error: any) {
-    throw error.response
+    const issues = error.response.data.error.issues
+    throw { error: error.response, issues }
   }
 }
 
