@@ -68,7 +68,7 @@ export const Register = () => {
     if (password !== confirmPassword) {
       toast({
         title: "Error",
-        description: "Passwords do not match",
+        description: "Passwords don't match.",
         status: "error",
         duration: 9000,
         isClosable: true,
@@ -92,7 +92,7 @@ export const Register = () => {
         toast({
           title: "Success",
           description:
-            "Successfully registered. Please confirm your email before logging in.",
+            "Registeration was succesfull. Please confirm your email before logging in.",
           status: "success",
           duration: 9000,
           isClosable: true,
@@ -108,7 +108,7 @@ export const Register = () => {
       } else {
         toast({
           title: "Error",
-          description: "Something went wrong, please try again later",
+          description: "Something went wrong, please try again later.",
           status: "error",
           duration: 9000,
           isClosable: true,
@@ -185,7 +185,7 @@ export const Register = () => {
                     setErrorMessages([])
                     toast({
                       title: "Error",
-                      description: "Please fill all the fields and try again",
+                      description: "Please fill in all fields and try again.",
                       status: "error",
                       duration: 9000,
                       isClosable: true,
