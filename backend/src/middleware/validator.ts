@@ -1,11 +1,9 @@
 import { NextFunction, Request, Response } from "express"
 import { StatusCodes } from "http-status-codes"
-import { AnyZodObject } from "zod"
-import { RequestError } from "../utils/errors"
+import { AnyZodObject, ZodError } from "zod"
 
-export const validator =
-  (schema: AnyZodObject) =>
-  async (req: Request, res: Response, next: NextFunction) => {
+export const validator = (schema: AnyZodObject) => {
+  return async (req: Request, res: Response, next: NextFunction) => {
     try {
       await schema.parseAsync({
         body: req.body as unknown,
@@ -14,10 +12,13 @@ export const validator =
       })
       return next()
     } catch (error) {
-      throw new RequestError(
-        StatusCodes.BAD_REQUEST,
-        "request validation failed",
-        error
-      )
+      if (error instanceof ZodError) {
+        res.status(StatusCodes.BAD_REQUEST).json({
+          status: StatusCodes.BAD_REQUEST,
+          message: "request validation failed",
+          error,
+        })
+      }
     }
   }
+}
