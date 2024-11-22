@@ -116,27 +116,26 @@ export const searchAlgorithm3000 = (
       if (project.type === "EXTERNAL") {
         priority += 0
       } else if (project.type === "INTERNAL") {
-        priority += 10 // Internal has lower priority than External
+        priority += 10
       }
 
       // Status: UPCOMING, ONGOING, COMPLETED
       if (project.status === "UPCOMING") {
-        priority += 0 // Highest priority
+        priority += 0
       } else if (project.status === "ONGOING") {
-        priority += 1 // Medium priority
+        priority += 1
       } else if (project.status === "COMPLETED") {
-        priority += 2 // Lowest priority for status
+        priority += 2
       }
 
       // Open positions: Projects with open positions should come first
       if (project.openPositionsOnProject.some(({ count }) => count > 0)) {
-        priority -= 5 // Reduce priority value to push projects with open positions to the top
+        priority -= 5
       }
 
       return priority
     }
 
-    // Compare the projects by their calculated priority
     return getPriority(a) - getPriority(b)
   })
 
