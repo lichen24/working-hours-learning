@@ -5,6 +5,7 @@ import express from "express"
 import errorHandler from "./middleware/error-handler"
 import prismaErrorHandler from "./middleware/prisma-error-handler"
 import requestLogger from "./middleware/request-logger"
+import unknownEndpoint from "./middleware/unknown-endpoint"
 import { applicationRouter } from "./modules/application/application.routes"
 import { authRouter } from "./modules/authentication/auth.routes"
 import { competenceTrackRouter } from "./modules/competence-track/competence-track.routes"
@@ -62,10 +63,11 @@ apiRouter.use("/peer-assessments", peerAssessmentRouter)
 apiRouter.use("/self-assessments", selfAssessmentRouter)
 
 apiRouter.use(prismaErrorHandler)
-apiRouter.use(errorHandler)
 
 //
 app.use("/api/v1", apiRouter)
+app.use(unknownEndpoint)
+app.use(errorHandler)
 
 const PORT = 3001
 app.listen(PORT, () => {

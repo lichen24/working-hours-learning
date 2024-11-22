@@ -1,13 +1,13 @@
-import { Request, Response, NextFunction } from "express"
-import { RequestError } from "../utils/errors"
+import { NextFunction, Request, Response } from "express"
 import { StatusCodes } from "http-status-codes"
+import { RequestError } from "../utils/errors"
 
 const unknownEndpoint = (
-  request: Request,
-  response: Response,
-  next: NextFunction
+  _req: Request,
+  _res: Response,
+  _next: NextFunction
 ) => {
-  return next(new RequestError(StatusCodes.NOT_FOUND, "Unknown endpoint"))
+  throw new RequestError(StatusCodes.NOT_FOUND, "Unknown endpoint")
 }
 
 export default unknownEndpoint
