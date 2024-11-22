@@ -5,8 +5,8 @@ import { RequestError } from "../utils/errors"
 
 const prismaErrorHandler: ErrorRequestHandler = async (
   error: Error,
-  req,
-  res,
+  _req,
+  _res,
   next
 ) => {
   if (error instanceof Prisma.PrismaClientKnownRequestError) {

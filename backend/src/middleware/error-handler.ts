@@ -1,7 +1,7 @@
 import { ErrorRequestHandler } from "express"
 import { RequestError } from "../utils/errors"
 
-const errorHandler: ErrorRequestHandler = (err: RequestError, req, res) => {
+const errorHandler: ErrorRequestHandler = (err: RequestError, _req, res) => {
   console.log(err)
   console.log("--------------------------------------------------------------")
   console.log()
