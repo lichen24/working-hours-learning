@@ -1,7 +1,6 @@
-import { Box, Grid, Text, SimpleGrid } from "@chakra-ui/react"
 import { useState, useEffect } from "react"
 import { userServices } from "@/services/API/user"
-// WORKING
+import { Box, Grid, Text, SimpleGrid } from "@chakra-ui/react"
 export const StudentAvailability = () => {
   const [availableCount, setAvailableCount] = useState(0)
   const [unavailableCount, setUnavailableCount] = useState(0)
@@ -13,8 +12,6 @@ export const StudentAvailability = () => {
           await userServices.getCountOfAvailability()
         setAvailableCount(isAvailable)
         setUnavailableCount(isUnavailable)
-        console.log("isAvailable", isAvailable)
-        console.log("isUnavailable", isUnavailable)
       } catch (error) {
         console.log("Fetching failed:", error)
       }
