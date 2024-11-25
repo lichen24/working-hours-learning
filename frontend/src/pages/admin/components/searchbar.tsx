@@ -1,13 +1,6 @@
-import {
-  Input,
-  InputGroup,
-  InputLeftElement,
-  Flex,
-  Spacer,
-} from "@chakra-ui/react"
 import { SearchIcon } from "@chakra-ui/icons"
-import { NotificationMenu } from "@/components/navbar/notification-menu"
-
+import { Input, InputGroup, InputLeftElement, Flex } from "@chakra-ui/react"
+// TODO Needs refactoring / reDO
 export const SearchBar = () => {
   return (
     <Flex>
