@@ -37,12 +37,6 @@ export const StudentStatistic = () => {
     for (let i = 0; i < index; i++) {
       rotation += (scrollData[i].value / 100) * 360
     }
-    console.log(scrollData)
-    console.log("circumference", circumference)
-    console.log("offset", offset)
-    console.log("rotation", rotation)
-    console.log("value", value)
-    console.log("radius", radius)
     return {
       strokeDasharray: `${circumference} ${circumference}`,
       strokeDashoffset: offset,
