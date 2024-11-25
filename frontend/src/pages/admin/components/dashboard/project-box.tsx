@@ -1,7 +1,6 @@
-import { Box, SimpleGrid, Text } from "@chakra-ui/react"
 import { useEffect, useState } from "react"
 import { projectServices } from "../../../../services/API/project"
-
+import { Box, SimpleGrid, Text } from "@chakra-ui/react"
 interface ProjectStats {
   total: number
   ongoing: number
@@ -47,29 +46,25 @@ export const ProjectStatbox = () => {
       color: "#CCEDFF",
       label: "Total Projects",
       value: projectStats.total,
-      textColor: "#34789E",
-      borderColor: "#34789E",
+      colorTwo: "#34789E",
     },
     {
       color: "#CCFFD4",
       label: "Ongoing",
       value: projectStats.ongoing,
-      textColor: "#2F953F",
-      borderColor: "#2F953F",
+      colorTwo: "#2F953F",
     },
     {
       color: "#FFEECC",
       label: "Upcoming",
       value: projectStats.upcoming,
-      textColor: "#DE9E21",
-      borderColor: "#DE9E21",
+      colorTwo: "#DE9E21",
     },
     {
       color: "#6473FF",
       label: "Completed",
       value: projectStats.completed,
-      textColor: "#FFFFFF",
-      borderColor: "#3A4BB5",
+      colorTwo: "#FFFFFF",
     },
   ]
 
@@ -102,7 +97,7 @@ export const ProjectStatbox = () => {
             h="93px"
             bg={box.color}
             borderRadius="8px"
-            border={`1px solid ${box.borderColor}`}
+            border={`1px solid ${box.colorTwo}`}
             position="relative"
             p="10px"
           >
@@ -112,7 +107,7 @@ export const ProjectStatbox = () => {
               left="20px"
               fontSize="24px"
               fontWeight="500"
-              color={box.textColor}
+              color={box.colorTwo}
               fontStyle="Poppins"
             >
               {box.value}
@@ -123,7 +118,7 @@ export const ProjectStatbox = () => {
               bottom="10px"
               left="20px"
               fontSize="16px"
-              color={box.textColor}
+              color={box.colorTwo}
               fontWeight="500"
               fontStyle="Poppins"
             >
