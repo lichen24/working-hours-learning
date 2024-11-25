@@ -15,9 +15,16 @@ const login = async (email: string, password: string) => {
 }
 
 const logout = async () => {
-  await API.delete<boolean>("/api/v1/auth/logout").catch(() => {
-    console.error("Failed to logout")
-  })
+  const response = await API.delete("/api/v1/auth/logout")
+    .then(({ data }) => {
+      return data
+    })
+    .catch(() => {
+      console.error("Failed to logout")
+      return null
+    })
+
+  return response
 }
 
 const heartbeat = async () => {
@@ -33,8 +40,24 @@ const heartbeat = async () => {
   return response
 }
 
+const refreshAccessToken = async () => {
+  const response = await API.get<{ expiresIn: number }>(
+    "/api/v1/auth/refresh-access-token"
+  )
+    .then(({ data }) => {
+      return data
+    })
+    .catch(() => {
+      console.error("Failed to refresh access token")
+      return null
+    })
+
+  return response
+}
+
 export const authServices = {
   login,
   logout,
   heartbeat,
+  refreshAccessToken,
 }

@@ -47,7 +47,7 @@ export interface StudyTrack {
   shortName: string
 }
 
-interface StudentProfile {
+export interface StudentProfile {
   hasGraduated: boolean
   enrollmentYear: number
   studyTrack: string

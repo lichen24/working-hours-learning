@@ -19,7 +19,8 @@ export const Navbar = () => {
   // don't show navbar on login page
   if (
     window.location.pathname.startsWith("/login") ||
-    window.location.pathname.startsWith("/forgot-password")
+    window.location.pathname.startsWith("/forgot-password") ||
+    window.location.pathname.startsWith("/register")
   )
     return null
 

@@ -209,7 +209,7 @@ export const Login = () => {
                   mt="16px"
                 >
                   Don't have an account?{" "}
-                  <Link fontWeight="500" color="#6473FF" href="#">
+                  <Link fontWeight="500" color="#6473FF" href="/register">
                     Register
                   </Link>
                 </Text>
@@ -221,15 +221,6 @@ export const Login = () => {
                   }}
                 >
                   Login - DEBUG BTN
-                </Button>
-                <Button
-                  type="button"
-                  onClick={async () => {
-                    await signIn("superadmin@turkuamk.fi", "password")
-                    await router.invalidate()
-                  }}
-                >
-                  SUPERHUMAN - DEBUG
                 </Button>
               </VStack>
             </form>
