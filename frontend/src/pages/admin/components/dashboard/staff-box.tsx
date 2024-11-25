@@ -12,9 +12,8 @@ export const StaffStats = () => {
       try {
         const isIntern = await userServices.getInternCount()
         setInternCount(isIntern)
-        console.log("isIntern", isIntern)
       } catch (error) {
-        console.log("Fetching failed:", error)
+        console.log("Fetching intern count failed", error)
       }
     }
     fetchInternCount()
