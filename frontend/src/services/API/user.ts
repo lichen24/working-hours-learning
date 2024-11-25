@@ -35,10 +35,34 @@ const editStudentProfile = async (
   }
 }
 
+const getCountOfAvailability = async (): Promise<{
+  isAvailable: number
+  isUnavailable: number
+}> => {
+  try {
+    const response = await API<{ isAvailable: number; isUnavailable: number }>(
+      `/api/v1/user/count/AVAILABLE`
+    )
+    return response.data
+  } catch (error) {
+    throw new Error("Failed to fetch counts for availability status rips")
+  }
+}
+const getInternCount = async (): Promise<number> => {
+  try {
+    const response = await API<number>(`/api/v1/user/count/INTERN`)
+    return response.data
+  } catch (error) {
+    throw new Error("Failed to fetch counts for availability status rips")
+  }
+}
+
 export const userServices = {
   getProfile,
   editProfile,
   editStudentProfile,
+  getInternCount,
+  getCountOfAvailability,
 }
 
 export const createUser = async (userData: RegisterUser) => {
