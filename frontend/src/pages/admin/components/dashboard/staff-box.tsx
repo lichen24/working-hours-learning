@@ -1,30 +1,47 @@
+import { useState, useEffect } from "react"
 import { Box, SimpleGrid, Text } from "@chakra-ui/react"
+import { userServices } from "@/services/API/user"
+/* Open applications is ON TODO */
+/* Vacancies is ?!?!?!? */
 
 export const StaffStats = () => {
+  const [internCount, setInternCount] = useState(0)
+
+  useEffect(() => {
+    const fetchInternCount = async () => {
+      try {
+        const isIntern = await userServices.getInternCount()
+        setInternCount(isIntern)
+        console.log("isIntern", isIntern)
+      } catch (error) {
+        console.log("Fetching failed:", error)
+      }
+    }
+    fetchInternCount()
+  }, [])
+
   const statBoxes = [
     {
       label: "Total Interns",
       color: "#CCEDFF",
-      textColor: "#34789E",
-      borderColor: "#34789E",
+      colorTwo: "#34789E",
+      value: internCount || 0,
     },
     {
       label: `Open Applications`,
       color: "#CCFFD4",
-      textColor: "#2F953F",
-      borderColor: "#2F953F",
+      colorTwo: "#2F953F",
     },
     {
       label: "Vacancies",
       color: "#FFEECC",
-      textColor: "#DE9E21",
-      borderColor: "#DE9E21",
+      colorTwo: "#DE9E21",
     },
     {
       label: "BLANK CARD",
       color: "#6473FF",
-      textColor: "#FFFFFF",
-      borderColor: "#6473FF",
+      colorTwo: "#FFFFFF",
+      value: "00000",
     },
   ]
 
@@ -57,14 +74,26 @@ export const StaffStats = () => {
             bg={box.color}
             display="flex"
             justifyContent="center"
+            position="relative"
             alignItems="flex-end"
             padding="10px"
             borderRadius="8px"
-            border={`1px solid ${box.borderColor}`}
+            border={`1px solid ${box.colorTwo}`}
           >
             <Text
+              top="15px"
+              left="20px"
+              fontSize="24px"
+              fontWeight="500"
+              color={box.colorTwo}
+              fontStyle="Poppins"
+              position="absolute"
+            >
+              {box.value}
+            </Text>
+            <Text
               fontSize="16px"
-              color={box.textColor}
+              color={box.colorTwo}
               fontWeight="500"
               fontStyle="Poppins"
             >
