@@ -5,6 +5,8 @@ import {
   Flex,
   Heading,
   Link,
+  List,
+  ListItem,
   Button,
   useToast,
 } from "@chakra-ui/react"
@@ -29,6 +31,7 @@ export const Register = () => {
   const [competenceTracks, setCompetenceTracks] = useState<CompetenceTrack[]>(
     []
   )
+  const [errorMessages, setErrorMessages] = useState([])
   const toast = useToast()
   const router = useRouter()
 
@@ -51,17 +54,28 @@ export const Register = () => {
     }
   }, [])
 
+  const isFormFilled =
+    firstName &&
+    lastName &&
+    email &&
+    password &&
+    confirmPassword &&
+    studyTrackId &&
+    competenceTrackId &&
+    enrollmentYear
+
   const handleRegister = async () => {
     if (password !== confirmPassword) {
       toast({
         title: "Error",
-        description: "Passwords do not match",
+        description: "Passwords don't match.",
         status: "error",
         duration: 9000,
         isClosable: true,
       })
       return
     }
+
     try {
       const userData: RegisterUser = {
         firstName,
@@ -77,39 +91,29 @@ export const Register = () => {
       if (response.status === 201) {
         toast({
           title: "Success",
-          description: "Successfully registered",
+          description:
+            "Registeration was succesfull. Please confirm your email before logging in.",
           status: "success",
           duration: 9000,
           isClosable: true,
         })
         router.navigate({ to: "/login" })
       }
-    } catch (error: any) {
-      if (error?.status === 409) {
-        toast({
-          title: "Error",
-          description: "Email is already in use",
-          status: "error",
-          duration: 9000,
-          isClosable: true,
-        })
-      } else if (error?.status === 400) {
-        toast({
-          title: "Error",
-          description:
-            "Please make sure that all fields are filled correctly and try again.",
-          status: "error",
-          duration: 9000,
-          isClosable: true,
-        })
+    } catch ({ error, issues }: any) {
+      // When the error status is 400, map the specific issues to display more user friendly error messages
+      if (error?.status === 400) {
+        const errorMessages = issues.map((issue: any) => issue.message)
+        setErrorMessages(errorMessages)
+        window.scrollTo({ top: 0 })
       } else {
         toast({
           title: "Error",
-          description: "Something went wrong, please try again later",
+          description: "Something went wrong, please try again later.",
           status: "error",
           duration: 9000,
           isClosable: true,
         })
+        setErrorMessages([])
       }
     }
   }
@@ -136,6 +140,18 @@ export const Register = () => {
             Enter your details to register and continue with us.
           </Text>
 
+          {/* List error messages if there are any */}
+          {errorMessages.length > 0 && (
+            <Box bg="red.100" p="4" mb="4" color="red.500" textAlign="left">
+              <Text fontWeight="bold">Error</Text>
+              <List>
+                {errorMessages.map((message) => (
+                  <ListItem>{message}</ListItem>
+                ))}
+              </List>
+            </Box>
+          )}
+
           <FormContent
             firstName={firstName}
             lastName={lastName}
@@ -161,7 +177,22 @@ export const Register = () => {
             p="6"
             h="56px"
             fontWeight="600"
-            onClick={handleRegister}
+            // If form is not fully filled, show an error message and disable the button
+            onClick={
+              isFormFilled
+                ? handleRegister
+                : () => {
+                    setErrorMessages([])
+                    toast({
+                      title: "Error",
+                      description: "Please fill in all fields and try again.",
+                      status: "error",
+                      duration: 9000,
+                      isClosable: true,
+                    })
+                  }
+            }
+            disabled={!isFormFilled}
           >
             Register
           </Button>
