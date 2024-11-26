@@ -67,6 +67,7 @@ export const ForgotPassword = () => {
           zIndex="1"
           bg="white"
           fontWeight="500"
+          my="20"
         >
           <Heading color="black">Welcome Back!</Heading>
           <Text mt="1">Enter your details to login succesfully</Text>
