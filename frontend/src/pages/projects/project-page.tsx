@@ -97,7 +97,7 @@ export const ProjectPage = () => {
                     openPositions={project.openPositionsOnProject} // Pass openPositions to the form
                   />
                 </ModalBody>
-                <ModalFooter>
+                <ModalFooter justifyContent="center">
                   <Button variant={"white"} onClick={closeModal}>
                     Cancel
                   </Button>

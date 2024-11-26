@@ -13,7 +13,9 @@ export const Staff = () => {
 
   return (
     <PageContainer>
-      <HeroImage img={projectsPageHero} />
+      <Flex direction="column" justifyContent="center" w="100%" mx="auto">
+        <HeroImage img={projectsPageHero} />
+      </Flex>
 
       <Flex
         direction="column"
@@ -37,11 +39,18 @@ export const Staff = () => {
         shadow="0px 2px 2px rgba(0, 0, 0, 0.15)"
         position="relative"
         top="-150px"
+        justifyContent="center"
       >
         <SearchBar setNameSearchValue={setNameSearchValue} />
       </Flex>
 
-      <Flex position="relative" top="-120px" w="80%" direction="column">
+      <Flex
+        position="relative"
+        top="-120px"
+        w="80%"
+        direction="column"
+        justifyContent="center"
+      >
         <Heading lineHeight={"64px"}>Staff Members</Heading>
 
         <Text color="firma.shade" fontSize="14px" fontWeight="500" mb={"20px"}>

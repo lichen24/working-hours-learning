@@ -16,7 +16,15 @@ export const StaffCard = ({ profile }: Props) => {
   const [isHoveringDiscord, setIsHoveringDiscord] = useState(false)
   const [isHoveringlinkedIn, setIsHoveringLinkedIn] = useState(false)
   return (
-    <Box w="180px" h={"261px"} mx="30px" my={"15px"} textAlign="center">
+    <Box
+      w="180px"
+      h={"261px"}
+      mx="30px"
+      my={"15px"}
+      textAlign="center"
+      alignItems="center"
+      justifyContent="center"
+    >
       <Link to={"/profile/$profileId"} params={{ profileId: profile.id }}>
         <Image
           src={`http://localhost:3001/api/v1/user/image/${profile.id}`} // TODO - when backend is ready
