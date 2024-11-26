@@ -114,20 +114,6 @@ export const EditProfile = () => {
   return (
     <PageContainer>
       <Flex align={"center"} w={"80%"} my={"20px"}>
-        <Link
-          to={"/profile/$profileId"}
-          params={{ profileId: profile.id }}
-          style={{ paddingRight: "1em", color: "#8385A4" }}
-        >
-          Profile
-        </Link>
-
-        <ChevronRightIcon boxSize={4} />
-
-        <Text pl={"10px"}>Edit Profile</Text>
-      </Flex>
-
-      <Flex align={"center"} w={"80%"} my={"20px"}>
         <Breadcrumbs
           previousSegment="Profile"
           currentSegment="Edit Profile"

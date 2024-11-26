@@ -1,6 +1,7 @@
 import React from "react"
 import { Breadcrumb, BreadcrumbItem, BreadcrumbLink } from "@chakra-ui/react"
 import { useLocation } from "@tanstack/react-router"
+import { SlArrowRight } from "react-icons/sl"
 
 interface BreadcrumbsProps {
   previousSegment: string
@@ -17,17 +18,24 @@ export const Breadcrumbs: React.FC<BreadcrumbsProps> = ({
   const lastSegments = pathSegments.slice(-2)
 
   return (
-    <Breadcrumb separator=">" aria-label="breadcrumb">
+    <Breadcrumb
+      separator={<SlArrowRight size={12} color="#8385A4" />}
+      aria-label="breadcrumb"
+      size={"lg"}
+    >
       {lastSegments.map((segment, index) => {
-        const path = "/" + pathSegments.slice(0, index + 1).join("/")
+        const path =
+          "/" +
+          pathSegments
+            .slice(0, pathSegments.length - lastSegments.length + index + 1)
+            .join("/")
 
-        const displayText =
-          index === 0 ? previousSegment : index === 1 ? currentSegment : segment
+        const displayText = index === 0 ? previousSegment : currentSegment
 
         return (
           <BreadcrumbItem key={path}>
             <BreadcrumbLink
-              href={path}
+              href={index === 1 ? undefined : path}
               _hover={{ textDecoration: "none" }}
               color={index === 0 ? "gray.500" : "inherit"}
             >

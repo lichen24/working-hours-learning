@@ -43,17 +43,6 @@ export const ProjectPage = () => {
   return (
     <PageContainer>
       <Flex align={"center"} w={"80%"} mt={"20px"}>
-        <Link
-          to={"/projects"}
-          style={{ paddingRight: "10px", color: "#8385A4" }}
-        >
-          Projects
-        </Link>
-        <BsChevronRight size={16} />
-        <Text pl={"10px"}>{project.name}</Text>
-      </Flex>
-
-      <Flex align={"center"} w={"80%"} mt={"20px"}>
         <Breadcrumbs
           previousSegment="Projects"
           currentSegment={project.name}
