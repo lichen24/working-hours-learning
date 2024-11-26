@@ -1,8 +1,23 @@
-import { createFileRoute, Outlet, redirect } from "@tanstack/react-router"
+import { createFileRoute, redirect } from "@tanstack/react-router"
+import { Privilege } from "../types/auth"
+import { useAuth } from "../hooks/use-auth"
+import { AdminLayout } from "@/Layouts/admin"
+import { StudentLayout } from "@/Layouts/student"
 
 export const Route = createFileRoute("/_auth")({
   beforeLoad: async ({ context }) => {
-    if (!context.auth.user) throw redirect({ to: "/login" })
+    if (!context.auth.user) {
+      throw redirect({ to: "/login" })
+    }
+    if (context.auth.user.privilege === Privilege.SUPERADMIN) {
+      throw redirect({ to: "/admin" })
+    }
+  } /* TODO THIS IS MESSED UP BUT WORKING */,
+  component: () => {
+    const auth = useAuth()
+    if (auth?.user?.privilege !== Privilege.SUPERADMIN) {
+      return <StudentLayout />
+    }
+    return <AdminLayout />
   },
-  component: () => <Outlet />,
 })

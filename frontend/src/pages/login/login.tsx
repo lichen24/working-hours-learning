@@ -222,6 +222,15 @@ export const Login = () => {
                 >
                   Login - DEBUG BTN
                 </Button>
+                <Button
+                  type="button"
+                  onClick={async () => {
+                    await signIn("superadmin@turkuamk.fi", "password")
+                    await router.invalidate()
+                  }}
+                >
+                  ADMIN - DEBUG BTN
+                </Button>
               </VStack>
             </form>
           </Box>
