@@ -33,7 +33,9 @@ export const EditProfile = () => {
 
   const updateSkillsAndRoles = async () => {
     await removeSkillsAndRoles()
-    await addSkillsAndRoles()
+    setTimeout(async () => {
+      await addSkillsAndRoles()
+    }, 10)
   }
 
   const removeSkillsAndRoles = async () => {
@@ -85,24 +87,6 @@ export const EditProfile = () => {
       studentProfile
     )
 
-    /* profile.roles.forEach(async (role) => {
-      await roleServices.removeRoleFromUser(profile.id, { role: role.id })
-    })
-
-    profile.skills.forEach(async (skill) => {
-      await skillServices.removeSkillFromUser(profile.id, { skill: skill.id })
-    })
-
-    profileData.roles.forEach(async (role) => {
-      const roleData = { role: role.id, isInterested: role.isInterested }
-      await roleServices.addRoleForUser(profile.id, roleData)
-    })
-
-    profileData.skills.forEach(async (skill) => {
-      const skillData = { skill: skill.id, wantToLearn: skill.wantToLearn }
-      await skillServices.addSkillForUser(profile.id, skillData)
-    }) */
-
     updateSkillsAndRoles()
 
     if (basicProfile === 200 /*&& studentProfileResult === 200*/) {
@@ -115,7 +99,7 @@ export const EditProfile = () => {
       })
       setTimeout(() => {
         window.location.href = `/profile/${profile.id}`
-      }, 2500)
+      }, 2000)
     } else {
       toast({
         title: "Error",

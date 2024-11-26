@@ -15,9 +15,16 @@ const login = async (email: string, password: string) => {
 }
 
 const logout = async () => {
-  await API.delete<boolean>("/api/v1/auth/logout").catch(() => {
-    console.error("Failed to logout")
-  })
+  const response = await API.delete("/api/v1/auth/logout")
+    .then(({ data }) => {
+      return data
+    })
+    .catch(() => {
+      console.error("Failed to logout")
+      return null
+    })
+
+  return response
 }
 
 const heartbeat = async () => {
