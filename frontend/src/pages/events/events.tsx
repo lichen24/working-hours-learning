@@ -2,8 +2,7 @@ import { Box, Flex, Heading, Text } from "@chakra-ui/react"
 import projectsPageHero from "../../assets/projects-page-hero.png"
 import { HeroImage } from "../../components/hero-image"
 import { PageContainer } from "../../components/page-container"
-// import FacebookCard from './components/media/FacebookCard'
-import { InstagramCard } from "./components/components/instagram-card"
+import { FacebookCard, InstagramCard } from "./components/components/instagram-card"
 import { OthersCard } from "./components/components/others-card"
 import { EventsPage } from "./components/events-page"
 
@@ -63,8 +62,7 @@ export const Events = () => {
         gap="20px"
         flexWrap="wrap"
       >
-        {/* <FacebookCard/> */}
-        <InstagramCard />
+        <FacebookCard />
         <InstagramCard />
         <OthersCard />
       </Box>
