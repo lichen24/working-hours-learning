@@ -3,7 +3,7 @@ import { Box, Text } from "@chakra-ui/react";
 export const InstagramCard = () => {
   return (
     <Box
-      background= "#FFF"
+      bg= "#FFF"
       width="100px"
       maxWidth="480px"
       minWidth="326px"
@@ -34,6 +34,7 @@ export const InstagramCard = () => {
 
 export const FacebookCard = () => {
   return (
+    
     <Box
       background= "#FFF"
       width="100px"
@@ -41,6 +42,7 @@ export const FacebookCard = () => {
       minWidth="326px"
       margin="auto"
       boxShadow="0 0 1px 0 rgba(0,0,0,0.5), 0 1px 10px 0 rgba(0,0,0,0.15)"
+      border="1px solid #E2E8F0"
       borderRadius="8px"
     >
       <Text ml={4} my={3} size="md">
