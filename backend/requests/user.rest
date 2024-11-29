@@ -18,8 +18,22 @@ Content-Type: application/json
     "email" : "my.admin@turkuamk.fi",
     "password" : "Password1!",
     "enrollmentYear" : 2023,
-    "studyTrackId": "PINFOS",
-    "competenceTrackId": "SEPM"
+    "studyTrackId": "ptiets",
+    "competenceTrackId": "sepm"
+}
+
+### Create user as admin
+POST http://localhost:3001/api/v1/user/admin/create
+Content-Type: application/json
+
+{
+    "firstName" : "test",
+    "lastName" : "123",
+    "email" : "test@turkuamk.fi",
+    "password" : "Password!?2351",
+    "enrollmentYear" : 2023,
+    "studyTrackId": "ptiets",
+    "competenceTrackId": "sepm"
 }
 
 
