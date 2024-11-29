@@ -10,7 +10,7 @@ export const Route = createFileRoute("/_auth")({
       throw redirect({ to: "/login" })
     }
     if (context.auth.user.privilege === Privilege.SUPERADMIN) {
-      throw redirect({ to: "/admin" })
+      throw redirect({ to: "/admin/dashboard" })
     }
   } /* TODO THIS IS MESSED UP BUT WORKING */,
   component: () => {

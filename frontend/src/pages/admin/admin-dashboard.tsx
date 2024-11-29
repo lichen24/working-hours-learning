@@ -19,7 +19,12 @@ export const AdminDashboard = () => {
           <Flex direction="column" mt="10px">
             <DashboardHeader title="Overview" />
 
-            <Flex mt="24px">
+            <Flex
+              mt="24px"
+              direction={{ base: "column", lg: "row" }}
+              wrap="wrap"
+              gap="16px"
+            >
               <ProjectStatbox />
               <Box ml="24px">
                 <StudentAvailability />
@@ -33,7 +38,7 @@ export const AdminDashboard = () => {
               </Flex>
             </Flex>
           </Flex>
-          <Box position="absolute" top="74px" right="0">
+          <Box position="absolute" top="74px" right="0" hideBelow={["1910px"]}>
             <RecentActivity />
           </Box>
         </Box>
