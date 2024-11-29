@@ -13,9 +13,12 @@ import { createFileRoute } from '@tanstack/react-router'
 // Import Routes
 
 import { Route as rootRoute } from './routes/__root'
+import { Route as RegisterImport } from './routes/register'
 import { Route as LoginImport } from './routes/login'
 import { Route as ForgotPasswordImport } from './routes/forgot-password'
 import { Route as AuthImport } from './routes/_auth'
+import { Route as AdminProjectsImport } from './routes/admin/projects'
+import { Route as AdminDashboardImport } from './routes/admin/dashboard'
 import { Route as AuthStaffIndexImport } from './routes/_auth/staff/index'
 import { Route as AuthProjectsIndexImport } from './routes/_auth/projects/index'
 import { Route as AuthProjectsProjectIdImport } from './routes/_auth/projects/$projectId'
@@ -33,6 +36,11 @@ const AuthPlaybooksIndexLazyImport = createFileRoute('/_auth/playbooks/')()
 const AuthEventsIndexLazyImport = createFileRoute('/_auth/events/')()
 
 // Create/Update Routes
+
+const RegisterRoute = RegisterImport.update({
+  path: '/register',
+  getParentRoute: () => rootRoute,
+} as any)
 
 const LoginRoute = LoginImport.update({
   path: '/login',
@@ -53,6 +61,16 @@ const AuthIndexLazyRoute = AuthIndexLazyImport.update({
   path: '/',
   getParentRoute: () => AuthRoute,
 } as any).lazy(() => import('./routes/_auth/index.lazy').then((d) => d.Route))
+
+const AdminProjectsRoute = AdminProjectsImport.update({
+  path: '/admin/projects',
+  getParentRoute: () => rootRoute,
+} as any)
+
+const AdminDashboardRoute = AdminDashboardImport.update({
+  path: '/admin/dashboard',
+  getParentRoute: () => rootRoute,
+} as any)
 
 const AuthWorkingHoursIndexLazyRoute = AuthWorkingHoursIndexLazyImport.update({
   path: '/working-hours/',
@@ -130,6 +148,27 @@ declare module '@tanstack/react-router' {
       path: '/login'
       fullPath: '/login'
       preLoaderRoute: typeof LoginImport
+      parentRoute: typeof rootRoute
+    }
+    '/register': {
+      id: '/register'
+      path: '/register'
+      fullPath: '/register'
+      preLoaderRoute: typeof RegisterImport
+      parentRoute: typeof rootRoute
+    }
+    '/admin/dashboard': {
+      id: '/admin/dashboard'
+      path: '/admin/dashboard'
+      fullPath: '/admin/dashboard'
+      preLoaderRoute: typeof AdminDashboardImport
+      parentRoute: typeof rootRoute
+    }
+    '/admin/projects': {
+      id: '/admin/projects'
+      path: '/admin/projects'
+      fullPath: '/admin/projects'
+      preLoaderRoute: typeof AdminProjectsImport
       parentRoute: typeof rootRoute
     }
     '/_auth/': {
@@ -222,6 +261,9 @@ export const routeTree = rootRoute.addChildren({
   }),
   ForgotPasswordRoute,
   LoginRoute,
+  RegisterRoute,
+  AdminDashboardRoute,
+  AdminProjectsRoute,
 })
 
 /* prettier-ignore-end */
@@ -234,7 +276,10 @@ export const routeTree = rootRoute.addChildren({
       "children": [
         "/_auth",
         "/forgot-password",
-        "/login"
+        "/login",
+        "/register",
+        "/admin/dashboard",
+        "/admin/projects"
       ]
     },
     "/_auth": {
@@ -257,6 +302,15 @@ export const routeTree = rootRoute.addChildren({
     },
     "/login": {
       "filePath": "login.tsx"
+    },
+    "/register": {
+      "filePath": "register.tsx"
+    },
+    "/admin/dashboard": {
+      "filePath": "admin/dashboard.tsx"
+    },
+    "/admin/projects": {
+      "filePath": "admin/projects.tsx"
     },
     "/_auth/": {
       "filePath": "_auth/index.lazy.tsx",
