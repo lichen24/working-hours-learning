@@ -5,15 +5,16 @@ import { Box, Button, Text } from "@chakra-ui/react"
 export const AdminPanel = () => {
   const router = useRouter()
   const { signOut } = useAuth()
+
   const dashboardSections = [
-    "Dashboard", // Link to /admin/dashboard
-    "Students", // Link to /admin/students
-    "Admin", // Link to /admin/adminpage
-    "Projects", // Link to /admin/projects
-    "Events & SoMe", // Link to /admin/events
-    "Admin Settings", // Link to /admin/settings
-    "Resources", // link to admin/resources
-    "Working Hours", // Link to /admin/workinghours
+    { label: "Dashboard", path: "/admin/dashboard" },
+    { label: "Students", path: "/admin/students" },
+    { label: "Projects", path: "/admin/projects" },
+    { label: "Events & SoMe", path: "/admin/eventsNsome" },
+    { label: "Admin Settings", path: "/admin/settings" },
+    { label: "Resources", path: "/admin/resources" },
+    { label: "Working Hours", path: "/admin/workinghours" },
+    { label: "Assesments", path: "/admin/assignments" },
   ]
 
   return (
@@ -29,24 +30,9 @@ export const AdminPanel = () => {
         Project Gate
       </Text>
 
-      <Button
-        position="fixed"
-        top="121px"
-        left="20px"
-        w="300px"
-        h="50px"
-        bg="#5C59E8"
-        color="#FFFFFF"
-        borderRadius="8px"
-        fontStyle="Poppins"
-        fontSize="25px"
-      >
-        Dashboard
-      </Button>
-
       {dashboardSections.map((item, index) => (
         <Button
-          key={item}
+          key={item.label}
           position="fixed"
           top={`${121 + index * 57}px`}
           left="20px"
@@ -58,8 +44,13 @@ export const AdminPanel = () => {
           fontStyle="Poppins"
           fontSize="25px"
           _hover={{ bg: "#5C59E8", color: "#FFFFFF" }}
+          onClick={() => {
+            if (item.path) {
+              router.navigate({ to: item.path })
+            }
+          }}
         >
-          {item}
+          {item.label}
         </Button>
       ))}
 

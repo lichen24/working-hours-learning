@@ -45,7 +45,7 @@ const getCountOfAvailability = async (): Promise<{
     )
     return response.data
   } catch (error) {
-    throw new Error("Failed to fetch counts for availability status rips")
+    throw new Error("Failed to fetch counts for availability status")
   }
 }
 const getInternCount = async (): Promise<number> => {
@@ -53,7 +53,7 @@ const getInternCount = async (): Promise<number> => {
     const response = await API<number>(`/api/v1/user/count/INTERN`)
     return response.data
   } catch (error) {
-    throw new Error("Failed to fetch counts for availability status rips")
+    throw new Error("Failed to fetch count for interns")
   }
 }
 
