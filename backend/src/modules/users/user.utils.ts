@@ -11,6 +11,10 @@ type PrismaUserSimplePayload = Prisma.UserGetPayload<{
   select: typeof userSimpleSelectInput
 }>
 
+type PrismaUserAdminPayload = Prisma.UserGetPayload<{
+  select: typeof userAdminSelectInput
+}>
+
 const userSelectInput = Prisma.validator<Prisma.UserSelect>()({
   // Basic info
   id: true,
@@ -98,6 +102,33 @@ const userSimpleSelectInput = Prisma.validator<Prisma.UserSelect>()({
   },
 })
 
+const userAdminSelectInput = Prisma.validator<Prisma.UserSelect>()({
+  id: true,
+  firstName: true,
+  lastName: true,
+  email: true,
+  isAvailable: true,
+  coursesOnStudent: {
+    select: {
+      course: {
+        select: {
+          name: true,
+        },
+      },
+    },
+  },
+  studentProfile: {
+    select: {
+      studyTrack: {
+        select: {
+          fullName: true,
+        },
+      },
+      hasGraduated: true,
+    },
+  },
+})
+
 const userResponseMap = (user: PrismaUserPayload, isIntern: boolean) => {
   return {
     // Basic information
@@ -172,6 +203,18 @@ const userSimpleResponseMap = (
     },
   }
 }
+const UserAdminResponseMap = (user: PrismaUserAdminPayload) => {
+  return {
+    id: user.id,
+    firstName: user.firstName,
+    lastName: user.lastName,
+    email: user.email,
+    isAvailable: user.isAvailable,
+    studyTrack: user.studentProfile?.studyTrack,
+    course: user.coursesOnStudent,
+    graduation: user.studentProfile?.hasGraduated,
+  }
+}
 
 const isCommonPassword = async (password: string) => {
   const filename = path.join(process.cwd(), "assets", "common_passwords.txt")
@@ -182,9 +225,11 @@ const isCommonPassword = async (password: string) => {
 export const userUtils = {
   userSelectInput,
   userSimpleSelectInput,
+  userAdminSelectInput,
 
   userResponseMap,
   userSimpleResponseMap,
+  UserAdminResponseMap,
 
   isCommonPassword,
 }

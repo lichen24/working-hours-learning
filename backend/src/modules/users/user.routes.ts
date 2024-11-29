@@ -25,13 +25,23 @@ userRouter.get(
   validator(userValidator.getUserByIdValidator),
   userController.getUserProfileImage
 )
+
 //Get count of avaible for project
 userRouter.get(
-  "/count/:countOf",
+  "/count/availableCount",
   authMiddleware.verifyOrThrow,
   permissionMiddleware.isAdmin,
   validator(userValidator.getCounts),
   userController.getAvaibleForProjectCount
+)
+
+//Get active student as admin
+userRouter.get(
+  "/admin/:studentActivitytStatus",
+  authMiddleware.verifyOrThrow,
+  permissionMiddleware.isAdmin,
+  validator(userValidator.getUsersAdminValidator),
+  userController.getUsersAdmin
 )
 // Create a new user aka. register
 userRouter.post(
