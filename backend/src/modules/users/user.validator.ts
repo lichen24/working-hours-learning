@@ -42,8 +42,14 @@ const getUserValidator = z.object({
   }),
 })
 
-const getCounts = z.object({
+const getUsersAdminValidator = z.object({
   params: z.object({
+    studentActivitytStatus: z.enum(["ACTIVE", "INACTIVE", "GRADUATED"]),
+  }),
+})
+
+const getCounts = z.object({
+  query: z.object({
     countOf: z.enum(["AVAILABLE", "INTERN"]),
   }),
 })
@@ -101,6 +107,7 @@ const resetPasswordValidator = z.object({
 
 export const userValidator = {
   getUserValidator,
+  getUsersAdminValidator,
   getCounts,
   getUserByIdValidator,
   enrollmentYearValidator,

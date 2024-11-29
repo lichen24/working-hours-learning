@@ -127,6 +127,52 @@ const getIsAvaibleCount = async () => {
   return total
 }
 
+//Function to get all active students for admin
+const getActiveStudents = async () => {
+  const activeStudents = await client.user.findMany({
+    distinct: ["id"],
+    where: {
+      positions: {
+        some: {
+          leftAt: null,
+        },
+      },
+    },
+    select: userUtils.userAdminSelectInput,
+  })
+  return activeStudents
+}
+
+//Function to get all inactive students for admin
+const getInactiveStudents = async () => {
+  const inactiveStudents = await client.user.findMany({
+    distinct: ["id"],
+    where: {
+      positions: {
+        every: {
+          leftAt: {
+            not: null,
+          },
+        },
+      },
+    },
+    select: userUtils.userAdminSelectInput,
+  })
+  return inactiveStudents
+}
+
+const getGraduatedStudents = async () => {
+  const graduatedStudents = await client.user.findMany({
+    where: {
+      studentProfile: {
+        hasGraduated: true,
+      },
+    },
+    select: userUtils.userAdminSelectInput,
+  })
+  return graduatedStudents
+}
+
 // Function to create a new user with student profile
 const create = async (
   input: Prisma.UserCreateInput,
@@ -312,6 +358,9 @@ const userService = {
   getUserLogo,
   getPrivilege,
   getIsAvaibleCount,
+  getActiveStudents,
+  getInactiveStudents,
+  getGraduatedStudents,
   create,
   update,
   confirmUserEmail,

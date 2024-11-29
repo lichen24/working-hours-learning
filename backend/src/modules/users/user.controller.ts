@@ -45,26 +45,48 @@ const getUser = async (req: Request, res: Response) => {
 
   res.status(StatusCodes.OK).json(userUtils.userResponseMap(user, !!course))
 }
+
 //Function to get count of isavailable
 const getAvaibleForProjectCount = async (req: Request, res: Response) => {
-  const { countOf } = req.params as z.infer<
-    typeof userValidator.getCounts
-  >["params"]
+  const query = req.query as z.infer<typeof userValidator.getCounts>["query"]
 
   if (!permissionMap[Privilege.ADMIN].includes(req.user!.privilege)) {
     throw new RequestError(StatusCodes.FORBIDDEN, " You must be an admin")
   }
 
-  if (countOf == "AVAILABLE") {
+  if (query.countOf == "AVAILABLE") {
     const isAvailableCount = await userService.getIsAvaibleCount()
     res.status(StatusCodes.OK).json(isAvailableCount)
   }
 
-  if (countOf == "INTERN") {
+  if (query.countOf == "INTERN") {
     const isInternCount = await courseService.getIsInternCount()
     res.status(StatusCodes.OK).json(isInternCount)
   }
 }
+
+//Function to get list of user based on parameter
+const getUsersAdmin = async (req: Request, res: Response) => {
+  const { studentActivitytStatus } = req.params as z.infer<
+    typeof userValidator.getUsersAdminValidator
+  >["params"]
+
+  if (studentActivitytStatus == "ACTIVE") {
+    const activeStudents = await userService.getActiveStudents()
+    res.status(StatusCodes.OK).json(activeStudents)
+  }
+
+  if (studentActivitytStatus == "INACTIVE") {
+    const inactiveStudents = await userService.getInactiveStudents()
+    res.status(StatusCodes.OK).json(inactiveStudents)
+  }
+
+  if (studentActivitytStatus == "GRADUATED") {
+    const graduatedStudents = await userService.getGraduatedStudents()
+    res.status(StatusCodes.OK).json(graduatedStudents)
+  }
+}
+
 /**
  * Function to get user's profile image, doesn't work right now
  * TODO: refactoring
@@ -195,6 +217,7 @@ export const userController = {
   getUser,
   getUserProfileImage,
   getAvaibleForProjectCount,
+  getUsersAdmin,
   createUser,
   adminCreateUser,
   updateUser,

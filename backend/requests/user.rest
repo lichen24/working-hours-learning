@@ -1,12 +1,15 @@
 ### Get user by user's ID
-GET http://localhost:3001/api/v1/user/super_admin
+GET http://localhost:3001/api/v1/user/admin
 
 
 ### Get user's profile image
 GET http://localhost:3001/api/v1/user/image/super_admin
 
-### Get counts for isIntern or isAvaible
-GET http://localhost:3001/api/v1/user/count/INTERN
+### Get counts for isIntern or isAvailable
+GET http://localhost:3001/api/v1/user/count/availableCount?countOf=AVAILABLE
+
+### Get all active users for admin
+GET http://localhost:3001/api/v1/user/admin/GRADUATED
 
 ### Create a new user aka. register
 POST http://localhost:3001/api/v1/user/
