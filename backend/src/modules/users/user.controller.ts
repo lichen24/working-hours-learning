@@ -114,6 +114,29 @@ const createUser = async (req: Request, res: Response) => {
   res.sendStatus(StatusCodes.CREATED)
 }
 
+//Function to create user as admin
+const adminCreateUser = async (req: Request, res: Response) => {
+  const body = req.body as z.infer<
+    typeof userValidator.createUserValidator
+  >["body"]
+
+  const userData = {
+    firstName: body.firstName,
+    lastName: body.lastName,
+    email: body.email,
+    password: body.password,
+  }
+
+  const studentProfileData = {
+    enrollmentYear: body.enrollmentYear,
+    studyTrackId: body.studyTrackId,
+    competenceTrackId: body.competenceTrackId,
+  }
+
+  await userService.create(userData, studentProfileData)
+  res.sendStatus(StatusCodes.CREATED)
+}
+
 // Function to update currently logged in user
 const updateUser = async (req: Request, res: Response) => {
   const body = req.body as z.infer<
@@ -173,6 +196,7 @@ export const userController = {
   getUserProfileImage,
   getAvaibleForProjectCount,
   createUser,
+  adminCreateUser,
   updateUser,
   confirmUserEmail,
   deleteUser,
