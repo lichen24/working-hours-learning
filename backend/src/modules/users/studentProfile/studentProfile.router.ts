@@ -1,7 +1,7 @@
 import { validator } from "@/middleware/validator"
 import express from "express"
 import { authMiddleware } from "../../../middleware/auth"
-import { permissionMiddleware } from "../../../middleware/permission"
+import validator from "../../../middleware/validator"
 import { studentProfileController } from "./studentProfile.controller"
 import { studentProfileValidator } from "./studentProfile.validator"
 
@@ -19,7 +19,6 @@ studentProfileRouter.get(
 studentProfileRouter.put(
   "/:userId",
   authMiddleware.verifyOrThrow,
-  permissionMiddleware.isTeacher,
   validator(studentProfileValidator.updateStudentProfileValidator),
   studentProfileController.updateStudentProfile
 )

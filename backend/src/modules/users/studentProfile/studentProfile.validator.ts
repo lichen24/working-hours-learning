@@ -12,7 +12,6 @@ const updateStudentProfileValidator = z.object({
     studyTrackId: z.string().optional(),
     competenceTrackId: z.string().optional(),
     enrollmentYear: userValidator.enrollmentYearValidator.optional(),
-    shortTrackName: z.string().optional(),
   }),
   params: z.object({
     userId: z.string(),
