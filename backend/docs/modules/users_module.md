@@ -367,7 +367,7 @@ const getStudentProfileByUserIdValidator = z.object({
 
 - `:userId`: Unique identifier for a user
 
-**Permissions:** Teacher and SuperAdmin
+**Permissions:** Teacher and SuperAdmin and Student
 
 **Description:** Update student profile
 
@@ -376,9 +376,10 @@ const getStudentProfileByUserIdValidator = z.object({
 ```typescript
 interface Body {
   hasGraduated: boolean // currently missing
-  enrollmentYear: number // currently forced, should be optional as well?
+  enrollmentYear: number // optional
   studyTrackId: string // optional
   competenceTrackId: string // optional
+  shortTrackName: string // optional
 }
 ```
 
@@ -390,6 +391,7 @@ const updateStudentProfileValidator = z.object({
     studyTrackId: z.string().optional(),
     competenceTrackId: z.string().optional(),
     enrollmentYear: userValidator.enrollmentYearValidator,
+    shortTrackName: z.string().optional(),
   }),
   params: z.object({
     userId: z.string(),

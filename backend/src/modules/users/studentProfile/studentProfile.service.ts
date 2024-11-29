@@ -31,9 +31,6 @@ const updateStudentProfile = async (
     throw new RequestError(StatusCodes.NOT_FOUND, "Student profile not found!")
   }
 
-  //remove shortName, isn't required in the current database
-  // const shortName = await profileUtils.generateShortName(existingStudentProfile)
-
   await client.studentProfile.update({
     where: unique,
     data: { ...input },
