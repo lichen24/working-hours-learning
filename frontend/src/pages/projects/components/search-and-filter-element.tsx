@@ -82,6 +82,7 @@ export const SearchAndFilterElement = ({
   }
 
   const Technology = () => {
+    console.log(technologies)
     return (
       <Filter
         icon={<BsCode />}

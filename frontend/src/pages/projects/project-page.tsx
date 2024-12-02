@@ -78,7 +78,6 @@ export const ProjectPage = () => {
             {project.status !== "COMPLETED" &&
               project.openPositionsOnProject.length > 0 && (
                 <Button ml={4} onClick={openModal}>
-                  {" "}
                   {/*Opens the modal when "Apply Position" is clicked*/}
                   Apply Position
                 </Button>
@@ -98,7 +97,7 @@ export const ProjectPage = () => {
                     openPositions={project.openPositionsOnProject} // Pass openPositions to the form
                   />
                 </ModalBody>
-                <ModalFooter>
+                <ModalFooter justifyContent="center">
                   <Button variant={"white"} onClick={closeModal}>
                     Cancel
                   </Button>
