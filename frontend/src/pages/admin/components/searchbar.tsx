@@ -1,15 +1,28 @@
 import { SearchIcon } from "@chakra-ui/icons"
-import { Input, InputGroup, InputLeftElement, Flex } from "@chakra-ui/react"
+import {
+  Box,
+  Input,
+  InputGroup,
+  InputLeftElement,
+  Circle,
+} from "@chakra-ui/react"
 // TODO Needs refactoring / reDO
 export const SearchBar = () => {
   return (
-    <Flex>
+    <Box>
       <InputGroup>
         <InputLeftElement
           pointerEvents="none"
-          h="50px"
-          children={<SearchIcon color="gray.600" />}
-        />
+          height="100%"
+          display="flex"
+          justifyContent="center"
+          alignItems="center"
+          ml="10px"
+        >
+          <Circle size="30px" bg="#F8F9FA" border="1px solid #E9ECEF">
+            <SearchIcon h="12px" />
+          </Circle>
+        </InputLeftElement>
         <Input
           type="text"
           bg="#FFFFFF"
@@ -19,10 +32,12 @@ export const SearchBar = () => {
           fontSize="20px"
           placeholder="Search..."
           border="1px solid #E9ECEF"
-          h="50px"
           borderRadius="72px"
+          w="200px"
+          h="50px"
+          pl="60px"
         />
       </InputGroup>
-    </Flex>
+    </Box>
   )
 }
