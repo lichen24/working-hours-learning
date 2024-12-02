@@ -19,6 +19,7 @@ import { InputElement } from "./components/input-element"
 import { ProfileBackground } from "./components/profile-background"
 import { SelectRoles, SelectSkills } from "./components/roles-skills-section"
 import { StudentProfileSection } from "./components/student-profile-section"
+import { Breadcrumbs } from "@/components/breadcrumbs"
 
 export const EditProfile = () => {
   const { profile, skills, roles, studyTracks, competenceTracks } =
@@ -113,17 +114,10 @@ export const EditProfile = () => {
   return (
     <PageContainer>
       <Flex align={"center"} w={"80%"} my={"20px"}>
-        <Link
-          to={"/profile/$profileId"}
-          params={{ profileId: profile.id }}
-          style={{ paddingRight: "1em", color: "#8385A4" }}
-        >
-          Profile
-        </Link>
-
-        <ChevronRightIcon boxSize={4} />
-
-        <Text pl={"10px"}>Edit Profile</Text>
+        <Breadcrumbs
+          previousSegment="Profile"
+          currentSegment="Edit Profile"
+        ></Breadcrumbs>
       </Flex>
 
       <Flex w={{ sm: "100%", md: "80%" }}>

@@ -11,7 +11,8 @@ interface Props {
 }
 
 export const StaffCard = ({ profile }: Props) => {
-  const { onCopy } = useClipboard(profile.email)
+  const { onCopy: onCopyEmail } = useClipboard(profile.email)
+  const { onCopy: onCopyDiscord } = useClipboard(profile.discordUsername || "")
   const [isHoveringEmail, setIsHoveringEmail] = useState(false)
   const [isHoveringDiscord, setIsHoveringDiscord] = useState(false)
   const [isHoveringlinkedIn, setIsHoveringLinkedIn] = useState(false)
@@ -86,7 +87,7 @@ export const StaffCard = ({ profile }: Props) => {
             <Button
               aria-label="Copy Email"
               size="sm"
-              onClick={onCopy}
+              onClick={onCopyEmail}
               variant={"ghost"}
               pr={"8px"}
               m={"0px"}
@@ -94,7 +95,7 @@ export const StaffCard = ({ profile }: Props) => {
               _hover={{}}
               h={"30px"}
             >
-              <Flex pr={"5px"} pt={"1px"}>
+              <Flex pt={"2px"}>
                 <GoMail color="white" size={"15px"} />
               </Flex>
               <Text fontSize="11px" color={"white"} display={"flex"}>
@@ -132,7 +133,7 @@ export const StaffCard = ({ profile }: Props) => {
         >
           <Flex
             as={"a"}
-            href={`https://discordapp.com/users/${profile.discordUsername}`}
+            onClick={onCopyDiscord}
             target="_blank"
             rel="noopener noreferrer"
             align={"center"}
@@ -164,8 +165,7 @@ export const StaffCard = ({ profile }: Props) => {
               h={"30px"}
             >
               <Button
-                as="a"
-                href={`https://discordapp.com/users/${profile.discordUsername}`}
+                onClick={onCopyDiscord}
                 aria-label="Go to Discord Profile"
                 size="sm"
                 variant={"ghost"}
@@ -178,7 +178,7 @@ export const StaffCard = ({ profile }: Props) => {
                 h={"30px"}
               >
                 <Text fontSize="11px" color={"white"}>
-                  {`https://discordapp.com/users/${profile.discordUsername}`}
+                  {profile.discordUsername}
                 </Text>
               </Button>
             </Flex>
@@ -202,8 +202,8 @@ export const StaffCard = ({ profile }: Props) => {
             justify={"center"}
             _hover={{ textDecoration: "underline", cursor: "pointer" }}
           >
-            <Flex pl={"4px"}>
-              <BsLinkedin size={"15px"} color="#0077B5" />
+            <Flex pl={"5px"}>
+              <BsLinkedin size={"16px"} color="#0077B5" />
             </Flex>
             <Text fontSize="14px" color="firma.shade">
               LinkedIn
