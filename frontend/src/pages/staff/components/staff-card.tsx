@@ -1,10 +1,9 @@
 import { Box, Button, Flex, Image, Text, useClipboard } from "@chakra-ui/react"
-import { Link } from "@tanstack/react-router"
+import { useState } from "react"
+import { BiMailSend } from "react-icons/bi"
 import { BsDiscord, BsLinkedin } from "react-icons/bs"
 import { GoMail } from "react-icons/go"
-import { BiMailSend } from "react-icons/bi"
 import { StaffProfile } from "../../../types/staff"
-import { useState } from "react"
 
 interface Props {
   profile: StaffProfile
@@ -26,22 +25,20 @@ export const StaffCard = ({ profile }: Props) => {
       alignItems="center"
       justifyContent="center"
     >
-      <Link to={"/profile/$profileId"} params={{ profileId: profile.id }}>
-        <Image
-          src={`http://localhost:3001/api/v1/user/image/${profile.id}`} // TODO - when backend is ready
-          h="140px"
-          w="140px"
-          bg={"white"}
-          borderRadius="full"
-          border={"1px"}
-          borderColor={"#CCCCCC"}
-          mx={"auto"}
-        />
+      <Image
+        src={`http://localhost:3001/api/v1/user/image/${profile.id}`} // TODO - when backend is ready
+        h="140px"
+        w="140px"
+        bg={"white"}
+        borderRadius="full"
+        border={"1px"}
+        borderColor={"#CCCCCC"}
+        mx={"auto"}
+      />
 
-        <Text marginTop="10px" fontWeight={600} textDecor={""}>
-          {profile.lastName} {profile.firstName}
-        </Text>
-      </Link>
+      <Text marginTop="10px" fontWeight={600} textDecor={""}>
+        {profile.lastName} {profile.firstName}
+      </Text>
 
       <Box
         position="relative"

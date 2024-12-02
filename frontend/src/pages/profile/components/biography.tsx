@@ -1,3 +1,4 @@
+import { useAuth } from "@/hooks/use-auth"
 import { EditIcon } from "@chakra-ui/icons"
 import { Button, Center, Divider, Flex, Text } from "@chakra-ui/react"
 import { Link } from "@tanstack/react-router"
@@ -16,6 +17,7 @@ export const Biography = ({ profileId, bio, roles, skills }: Props) => {
   const notInterestedRoles = roles.filter((role) => !role.isInterested)
   const mySkills = skills.filter((skill) => !skill.wantToLearn)
   const skillsToLearn = skills.filter((skill) => skill.wantToLearn)
+  const { user } = useAuth()
 
   return (
     <Flex direction={"column"} pt={"20px"}>
@@ -105,11 +107,13 @@ export const Biography = ({ profileId, bio, roles, skills }: Props) => {
           <Text>No skills added.</Text>
         )}
 
-        <Link to={"/profile/$profileId/edit"} params={{ profileId }}>
-          <Button rightIcon={<EditIcon />} mt={"auto"}>
-            Edit Profile
-          </Button>
-        </Link>
+        {user?.id === profileId && (
+          <Link to={"/profile/$profileId/edit"} params={{ profileId }}>
+            <Button rightIcon={<EditIcon />} mt={"auto"}>
+              Edit Profile
+            </Button>
+          </Link>
+        )}
       </Flex>
     </Flex>
   )
