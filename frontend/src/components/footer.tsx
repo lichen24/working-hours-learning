@@ -1,3 +1,4 @@
+import { useAuth } from "@/hooks/use-auth"
 import { EmailIcon, InfoIcon, PhoneIcon } from "@chakra-ui/icons"
 import {
   Box,
@@ -13,6 +14,8 @@ import footerthefirma from "../assets/footer-thefirma.png"
 import footerturkuamk from "../assets/footer-turkuamk.png"
 
 export const Footer = () => {
+  const { user } = useAuth()
+
   return (
     <Box bg="firma.footer" color="firma.shade" px={["8", "0"]}>
       <Box maxWidth="1400px" width={["100%", "95%"]} m="auto" pt="12">
@@ -51,7 +54,9 @@ export const Footer = () => {
                 <Link href="/events"> Social Media and Events </Link>
               </ListItem>
               <ListItem>
-                <Link href="/"> My Projects </Link>
+                <Link href={`/profile/${user?.id}?tab=current`}>
+                  My Projects
+                </Link>
               </ListItem>
             </UnorderedList>
           </Box>
@@ -96,7 +101,7 @@ export const Footer = () => {
         </Flex>
         <Flex justifyContent={"space-between"} mt={7}>
           <Box mb={8} justifyContent={"flex-start"}>
-            <Link href="/">
+            <Link href="https://thefirma.fi/">
               <Image src={footerthefirma} alt="theFIRMA logo" />
             </Link>
           </Box>

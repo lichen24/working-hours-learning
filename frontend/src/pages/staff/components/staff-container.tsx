@@ -54,7 +54,13 @@ export const StaffContainer = ({ staff, nameSearchValue }: Props) => {
   }
 
   return (
-    <Flex border={"1px"} borderColor={"#CCCCCC"} boxShadow={"sm"}>
+    <Flex
+      border={"1px"}
+      borderColor={"#CCCCCC"}
+      boxShadow={"sm"}
+      alignItems="center"
+      w="100%"
+    >
       <Tabs w={"100%"} onChange={(index) => setActiveTabIndex(index)}>
         <TabList lineHeight={"40px"}>
           <Tab>

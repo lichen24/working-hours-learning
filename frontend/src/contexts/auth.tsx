@@ -74,6 +74,8 @@ export const AuthProvider = ({ children }: Props) => {
     setLoading(true)
     try {
       await authServices.logout()
+      setUser(null)
+      setLoading(false)
       return true
     } catch (err) {
       console.error("Error during logout:", err)
