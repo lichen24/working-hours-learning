@@ -123,7 +123,7 @@ export const ProjectHistory = ({ profileId }: Props) => {
                           bg={"#CCFFD4"}
                           borderRadius={"full"}
                           w={"90px"}
-                          h={"34px"}
+                          h={"30px"}
                           ml={"5px"}
                           mr={"5px"}
                           justifyContent={"center"}
@@ -137,7 +137,7 @@ export const ProjectHistory = ({ profileId }: Props) => {
                           bg={"#FFEECC"}
                           borderRadius={"full"}
                           w={"100px"}
-                          h={"34px"}
+                          h={"30px"}
                           ml={"5px"}
                           mr={"5px"}
                           justifyContent={"center"}
@@ -148,15 +148,15 @@ export const ProjectHistory = ({ profileId }: Props) => {
                         </Flex>
                       ) : (
                         <Flex
-                          bg={"#FFA54F"}
+                          bg={"#CCEDFF"}
                           borderRadius={"full"}
                           w={"100px"}
-                          h={"34px"}
+                          h={"30px"}
                           ml={"5px"}
                           mr={"5px"}
                           justifyContent={"center"}
                           alignItems={"center"}
-                          color={"#EA3C3C"}
+                          color={"#34789E"}
                         >
                           Completed
                         </Flex>
@@ -178,7 +178,7 @@ export const ProjectHistory = ({ profileId }: Props) => {
                           border={border}
                           borderRadius={"full"}
                           w={"100px"}
-                          h={"34px"}
+                          h={"30px"}
                           ml={"5px"}
                           mr={"5px"}
                           justifyContent={"center"}
@@ -194,7 +194,7 @@ export const ProjectHistory = ({ profileId }: Props) => {
                           border={border}
                           borderRadius={"full"}
                           w={"100px"}
-                          h={"34px"}
+                          h={"30px"}
                           ml={"5px"}
                           mr={"5px"}
                           justifyContent={"center"}
