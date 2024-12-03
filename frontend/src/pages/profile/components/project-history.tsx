@@ -9,17 +9,42 @@ import {
   Thead,
   Tr,
 } from "@chakra-ui/react"
-import { Link } from "@tanstack/react-router"
+import { Link, useLoaderData } from "@tanstack/react-router"
 import { useEffect, useState } from "react"
 import { Tag } from "../../../components/tag"
+import { projectServices } from "../../../services/API/project.ts"
 
-export const ProjectHistory = () => {
+interface Props {
+  profileId: String
+}
+
+interface ProjectHistory {
+  id: string
+  projectName: string
+  role: string[]
+  startDate: Date
+  endDate: Date
+}
+
+export const ProjectHistory = ({ profileId }: Props) => {
   const border = "1px solid #E9ECEF"
-  const [projectHistory, setProjectHistory] = useState([])
+  const [projectHistory, setProjectHistory] = useState<ProjectHistory[]>([])
 
-  const getData = () => {
-    // const data = await fetchProjectHistory()
-    setProjectHistory([]) // TODO - after backend is ready
+  const getData = async () => {
+    const projects = await projectServices.getProjects()
+
+    const history = projects.flatMap((project) =>
+      project.projectMembers
+        .filter((projectMembers) => projectMembers.userId === profileId)
+        .map((projectMembers) => ({
+          id: project.id,
+          projectName: project.name,
+          role: projectMembers.roles,
+          startDate: projectMembers.joinedAt,
+          endDate: projectMembers.leftAt,
+        }))
+    )
+    setProjectHistory(history)
   }
 
   useEffect(() => {
@@ -64,14 +89,6 @@ export const ProjectHistory = () => {
                     </Td>
 
                     <Td border={border}>{role}</Td>
-
-                    <Td w={"125px"}>
-                      <Tag text={startDate} />
-                    </Td>
-
-                    <Td w={"125px"} border={border}>
-                      <Tag text={endDate} />
-                    </Td>
                   </Tr>
                 )
               }
