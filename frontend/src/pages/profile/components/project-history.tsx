@@ -22,7 +22,7 @@ interface Props {
 interface ProjectHistory {
   id: string
   projectName: string
-  status: String
+  status: string
   role: string[]
   startDate: Date
   endDate: Date
@@ -121,9 +121,9 @@ export const ProjectHistory = ({ profileId }: Props) => {
                       {status === "ONGOING" ? (
                         <Flex
                           bg={"#CCFFD4"}
-                          borderRadius={"10px"}
+                          borderRadius={"full"}
                           w={"90px"}
-                          h={"25px"}
+                          h={"34px"}
                           ml={"5px"}
                           mr={"5px"}
                           justifyContent={"center"}
@@ -135,9 +135,9 @@ export const ProjectHistory = ({ profileId }: Props) => {
                       ) : status === "UPCOMING" ? (
                         <Flex
                           bg={"#FFEECC"}
-                          borderRadius={"10px"}
+                          borderRadius={"full"}
                           w={"100px"}
-                          h={"25px"}
+                          h={"34px"}
                           ml={"5px"}
                           mr={"5px"}
                           justifyContent={"center"}
@@ -148,10 +148,10 @@ export const ProjectHistory = ({ profileId }: Props) => {
                         </Flex>
                       ) : (
                         <Flex
-                          bg={"#FF7F50"}
-                          borderRadius={"10px"}
+                          bg={"#FFA54F"}
+                          borderRadius={"full"}
                           w={"100px"}
-                          h={"25px"}
+                          h={"34px"}
                           ml={"5px"}
                           mr={"5px"}
                           justifyContent={"center"}
@@ -176,9 +176,9 @@ export const ProjectHistory = ({ profileId }: Props) => {
                         <Flex
                           bg={"#ECECEC"}
                           border={border}
-                          borderRadius={"10px"}
-                          w={"90px"}
-                          h={"25px"}
+                          borderRadius={"full"}
+                          w={"100px"}
+                          h={"34px"}
                           ml={"5px"}
                           mr={"5px"}
                           justifyContent={"center"}
@@ -192,9 +192,9 @@ export const ProjectHistory = ({ profileId }: Props) => {
                         <Flex
                           bg={"#ECECEC"}
                           border={border}
-                          borderRadius={"10px"}
-                          w={"90px"}
-                          h={"25px"}
+                          borderRadius={"full"}
+                          w={"100px"}
+                          h={"34px"}
                           ml={"5px"}
                           mr={"5px"}
                           justifyContent={"center"}
