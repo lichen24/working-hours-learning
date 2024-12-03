@@ -118,7 +118,49 @@ export const ProjectHistory = ({ profileId }: Props) => {
                       fontSize={"14px"}
                       w={"200px"}
                     >
-                      {status}
+                      {status === "ONGOING" ? (
+                        <Flex
+                          bg={"#CCFFD4"}
+                          borderRadius={"10px"}
+                          w={"90px"}
+                          h={"25px"}
+                          ml={"5px"}
+                          mr={"5px"}
+                          justifyContent={"center"}
+                          alignItems={"center"}
+                          color={"#2F953F"}
+                        >
+                          Ongoing
+                        </Flex>
+                      ) : status === "UPCOMING" ? (
+                        <Flex
+                          bg={"#FFEECC"}
+                          borderRadius={"10px"}
+                          w={"100px"}
+                          h={"25px"}
+                          ml={"5px"}
+                          mr={"5px"}
+                          justifyContent={"center"}
+                          alignItems={"center"}
+                          color={"#DE9E21"}
+                        >
+                          Upcoming
+                        </Flex>
+                      ) : (
+                        <Flex
+                          bg={"#FF7F50"}
+                          borderRadius={"10px"}
+                          w={"100px"}
+                          h={"25px"}
+                          ml={"5px"}
+                          mr={"5px"}
+                          justifyContent={"center"}
+                          alignItems={"center"}
+                          color={"#EA3C3C"}
+                        >
+                          Completed
+                        </Flex>
+                      )}
                     </Td>
                     <Td border={border} fontWeight={"medium"} fontSize={"14px"}>
                       {role.map((r, index) => (
