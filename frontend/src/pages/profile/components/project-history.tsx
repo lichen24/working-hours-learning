@@ -69,7 +69,7 @@ export const ProjectHistory = ({ profileId }: Props) => {
       <TableContainer mt={"10px"}>
         <Table size={"sm"}>
           <Thead>
-            <Tr bg={"#E8E8E8"} color={"#8385A4"} border={border} h={"40px"}>
+            <Tr bg={"#ECECEC"} color={"#8385A4"} border={border} h={"40px"}>
               <Th color={"firma.shade"} fontWeight={"medium"} fontSize={"11px"}>
                 Project Name
               </Th>
@@ -100,7 +100,11 @@ export const ProjectHistory = ({ profileId }: Props) => {
               ({ id, projectName, status, role, startDate, endDate }) => {
                 return (
                   <Tr key={projectName} border={"2px solid #E9ECEF"}>
-                    <Td _hover={{ color: "firma.main" }}>
+                    <Td
+                      _hover={{ color: "firma.main" }}
+                      fontWeight={"medium"}
+                      fontSize={"14px"}
+                    >
                       <Link
                         to={"/projects/$projectId"}
                         params={{ projectId: id }}
@@ -108,8 +112,15 @@ export const ProjectHistory = ({ profileId }: Props) => {
                         {projectName}
                       </Link>
                     </Td>
-                    <Td border={border}>{status}</Td>
-                    <Td border={border}>
+                    <Td
+                      border={border}
+                      fontWeight={"medium"}
+                      fontSize={"14px"}
+                      w={"200px"}
+                    >
+                      {status}
+                    </Td>
+                    <Td border={border} fontWeight={"medium"} fontSize={"14px"}>
                       {role.map((r, index) => (
                         <span key={r}>
                           {r}
@@ -117,31 +128,35 @@ export const ProjectHistory = ({ profileId }: Props) => {
                         </span>
                       ))}
                     </Td>
-                    <Td border={border}>
-                      <Flex direction={"row"}>
-                        From:{" "}
+                    <Td border={border} fontWeight={"medium"} fontSize={"14px"}>
+                      <Flex direction={"row"} alignItems={"center"}>
+                        <Flex color={"firma.shade"}>From: </Flex>
                         <Flex
-                          bg={"#E8E8E8"}
+                          bg={"#ECECEC"}
                           border={border}
                           borderRadius={"10px"}
-                          w={"85px"}
+                          w={"90px"}
+                          h={"25px"}
                           ml={"5px"}
                           mr={"5px"}
                           justifyContent={"center"}
+                          alignItems={"center"}
                         >
                           {new Date(startDate)
                             .toLocaleDateString()
                             .replace(/\//g, "-")}{" "}
                         </Flex>
-                        To:{" "}
+                        <Flex color={"firma.shade"}>To: </Flex>
                         <Flex
-                          bg={"#E8E8E8"}
+                          bg={"#ECECEC"}
                           border={border}
                           borderRadius={"10px"}
-                          w={"85px"}
+                          w={"90px"}
+                          h={"25px"}
                           ml={"5px"}
                           mr={"5px"}
                           justifyContent={"center"}
+                          alignItems={"center"}
                         >
                           {endDate
                             ? new Date(endDate)
