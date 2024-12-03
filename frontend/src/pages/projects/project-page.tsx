@@ -19,14 +19,14 @@ import { Route } from "../../routes/_auth/projects/$projectId"
 import { dateFormat } from "../../utils/date-utils"
 import { CreateTable } from "./components/create-table"
 import { ApplyPositionForm } from "./components/apply-position-form"
-import { sendProjectApplication } from "../../services/api-services-post"
+import { sendProjectApplication } from "../../services/API/project"
+import { Breadcrumbs } from "@/components/breadcrumbs"
 
 export const ProjectPage = () => {
   const project = Route.useLoaderData()
   const [currentProjectMembers, setCurrentProjectMembers] = useState(true)
   const { user } = useAuth()
   const [isOpen, setIsOpen] = useState(false)
-  const formRef = useRef<{ submitForm: () => void }>(null)
   const isMember = project.projectMembers.some(
     ({ userId }) => userId === user?.id
   )
