@@ -30,6 +30,16 @@ const getCourseByUserId = async (req: Request, res: Response) => {
   res.status(StatusCodes.OK).json(course)
 }
 
+// Function to get count of users on course
+const getCountOfUsersOnCourse = async (req: Request, res: Response) => {
+  const { courseId } = req.query as z.infer<
+    typeof courseValidator.getCountOfUsersOnCourseValidator
+  >["query"]
+
+  const count = await courseService.getCountOfUsersOnCourse({ id: courseId })
+  res.status(StatusCodes.OK).json(count)
+}
+
 // Function to create a new course
 const createCourse = async (req: Request, res: Response) => {
   const body = req.body as z.infer<
@@ -70,4 +80,5 @@ export const courseController = {
   getAllCourses,
   getCourseById,
   getCourseByUserId,
+  getCountOfUsersOnCourse,
 }
