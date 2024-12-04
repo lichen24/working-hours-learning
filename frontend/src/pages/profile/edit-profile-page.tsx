@@ -1,7 +1,7 @@
+import { Breadcrumbs } from "@/components/breadcrumbs"
 import { roleServices } from "@/services/API/roles"
 import { skillServices } from "@/services/API/skills"
 import { userServices } from "@/services/API/user"
-import { ChevronRightIcon } from "@chakra-ui/icons"
 import {
   Button,
   Flex,
@@ -19,7 +19,6 @@ import { InputElement } from "./components/input-element"
 import { ProfileBackground } from "./components/profile-background"
 import { SelectRoles, SelectSkills } from "./components/roles-skills-section"
 import { StudentProfileSection } from "./components/student-profile-section"
-import { Breadcrumbs } from "@/components/breadcrumbs"
 
 export const EditProfile = () => {
   const { profile, skills, roles, studyTracks, competenceTracks } =
