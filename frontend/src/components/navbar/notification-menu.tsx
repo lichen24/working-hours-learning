@@ -28,18 +28,28 @@ export const NotificationMenu = () => {
     )
   }
 
-  const markNotificationAsRead = async (id: string) => {
+  // single notification read
+  const markNotificationAsRead = async (id: string, optional?: any) => {
     try {
       await notificationsServices.markNotificationAsRead(id);
       setNotifications((prev) =>
         prev.map((notif) => (notif.id === id ? { ...notif, isRead: true } : notif))
       );
       setUnreadNotifications((prev) => Math.max(0, prev - 1));
+
+      // Url checker
+      
+      const RedirectURL = extractUrls(optional.content);
+      if (RedirectURL.length !== 0) {
+        // window.location.href = RedirectURL[0];
+        window.open(RedirectURL[0], "_blank", "noopener,noreferrer"); //if in content ONLY SINGLE url is avaible than redirect to the perticular url otherwise not redirect to multiple
+      }
     } catch (error) {
       console.error(`Error marking notification ${id} as read:`, error);
     }
   };
 
+   // All notification Read
   const markAllNotificationsAsRead = async () => {
     try {
       await notificationsServices.markAllNotificationsAsRead();
@@ -48,6 +58,12 @@ export const NotificationMenu = () => {
     } catch (error) {
       console.error("Error marking all notifications as read:", error);
     }
+  };
+
+  // URL Check
+  const extractUrls = (text: string): string[] => {
+    const urlRegex = /(https?:\/\/[^\s]+)/g;
+    return text.match(urlRegex) || [];
   };
 
   useEffect(() => {
@@ -117,7 +133,7 @@ export const NotificationMenu = () => {
                   boxShadow: "0px 0px 4px #6473FF50",
                   cursor: "pointer",
                 }}
-                onClick={() => markNotificationAsRead(notification.id)}
+                onClick={() => markNotificationAsRead(notification.id, notification)}
               >
                 <Text fontWeight={500}>
                   {notification.title} - {notification.content}
