@@ -7,10 +7,12 @@ import {
   MenuButton,
   MenuList,
   Text,
+  Divider
 } from "@chakra-ui/react"
 import { useEffect, useState } from "react"
 import { BsBell } from "react-icons/bs"
 import { Notification } from "../../types/notification"
+import { dateFormat } from "../../utils/date-utils"
 
 export const NotificationMenu = () => {
   const [notifications, setNotifications] = useState<Notification[]>([])
@@ -18,11 +20,35 @@ export const NotificationMenu = () => {
 
   const fetchNotificationsData = async () => {
     const data: Notification[] = await notificationsServices.getNotifications()
+    
     setNotifications(data)
+    
     setUnreadNotifications(
       data.filter((notification) => !notification.isRead).length
     )
   }
+
+  const markNotificationAsRead = async (id: string) => {
+    try {
+      await notificationsServices.markNotificationAsRead(id);
+      setNotifications((prev) =>
+        prev.map((notif) => (notif.id === id ? { ...notif, isRead: true } : notif))
+      );
+      setUnreadNotifications((prev) => Math.max(0, prev - 1));
+    } catch (error) {
+      console.error(`Error marking notification ${id} as read:`, error);
+    }
+  };
+
+  const markAllNotificationsAsRead = async () => {
+    try {
+      await notificationsServices.markAllNotificationsAsRead();
+      setNotifications((prev) => prev.map((notif) => ({ ...notif, isRead: true })));
+      setUnreadNotifications(0);
+    } catch (error) {
+      console.error("Error marking all notifications as read:", error);
+    }
+  };
 
   useEffect(() => {
     fetchNotificationsData()
@@ -72,13 +98,13 @@ export const NotificationMenu = () => {
             Notifications
           </Text>
 
-          <Text px={"14px"} pb={"10px"} color={"firma.main"} fontWeight={600}>
+          <Text px={"14px"} pb={"10px"} cursor={"pointer"} color={"firma.main"} fontWeight={600} onClick={markAllNotificationsAsRead}>
             Mark all as read
           </Text>
         </Flex>
 
         <Flex maxH={"300px"} overflowY={"scroll"} direction={"column"}>
-          {/* {notifications.map((notification) => (
+          {notifications.map((notification) => (
             <Flex key={notification.id} direction={"column"}>
               <Flex
                 direction={"column"}
@@ -91,6 +117,7 @@ export const NotificationMenu = () => {
                   boxShadow: "0px 0px 4px #6473FF50",
                   cursor: "pointer",
                 }}
+                onClick={() => markNotificationAsRead(notification.id)}
               >
                 <Text fontWeight={500}>
                   {notification.title} - {notification.content}
@@ -103,7 +130,7 @@ export const NotificationMenu = () => {
 
               <Divider borderColor={"firma.shade"} />
             </Flex>
-          ))} */}
+          ))}
         </Flex>
       </MenuList>
     </Menu>
