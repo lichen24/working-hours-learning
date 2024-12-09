@@ -10,7 +10,7 @@ export const FacebookCard = () => {
         minWidth="326px"
         margin="auto"
         boxShadow="0 0 1px 0 rgba(0,0,0,0.5), 0 1px 10px 0 rgba(0,0,0,0.15)"
-        borderRadius="8px"
+        borderRadius="3px"
       >
         <Text ml={4} my={3} size="md">
           Facebook Feeds
@@ -19,7 +19,7 @@ export const FacebookCard = () => {
         <iframe
           src="https://www.facebook.com/plugins/post.php?href=https%3A%2F%2Fwww.facebook.com%2Fthefirmatuas%2Fposts%2Fpfbid0269cM9pmWKQda6FVgo174MWbcDquPZRidL2PmbCDchMgb5Fgf3puTBX51GXpHoFXxl&show_text=true&width=auto"
           width="100%"
-          height="600px"
+          height="616px"
           scrolling="no"
           frameBorder="0"
           allowFullScreen={true}

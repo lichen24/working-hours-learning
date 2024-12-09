@@ -42,7 +42,8 @@ export const NotificationMenu = () => {
       const RedirectURL = extractUrls(optional.content);
       if (RedirectURL.length !== 0) {
         // window.location.href = RedirectURL[0];
-        window.open(RedirectURL[0], "_blank", "noopener,noreferrer"); //if in content ONLY SINGLE url is avaible than redirect to the perticular url otherwise not redirect to multiple
+        //if in content ONLY SINGLE url is avaible than redirect to the perticular url otherwise not redirect to multiple
+        window.open(RedirectURL[0], "_blank", "noopener,noreferrer"); 
       }
     } catch (error) {
       console.error(`Error marking notification ${id} as read:`, error);

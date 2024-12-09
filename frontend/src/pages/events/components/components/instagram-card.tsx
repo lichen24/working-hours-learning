@@ -9,7 +9,7 @@ export const InstagramCard = () => {
     minWidth="326px"
     margin="auto"
     boxShadow="0 0 1px 0 rgba(0,0,0,0.5), 0 1px 10px 0 rgba(0,0,0,0.15)"
-    borderRadius="8px"
+    borderRadius="3px"
       
     >
       <Text ml={4} my={3} size="md">
