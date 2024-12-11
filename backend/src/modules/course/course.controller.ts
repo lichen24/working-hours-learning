@@ -32,12 +32,8 @@ const getCourseByUserId = async (req: Request, res: Response) => {
 
 // Function to get count of users on course
 const getCountOfUsersOnCourse = async (req: Request, res: Response) => {
-  const { courseId } = req.query as z.infer<
-    typeof courseValidator.getCountOfUsersOnCourseValidator
-  >["query"]
-
-  const count = await courseService.getCountOfUsersOnCourse({ id: courseId })
-  res.status(StatusCodes.OK).json(count)
+  const counts = await courseService.getCountOfUsersOnCourse()
+  res.status(StatusCodes.OK).json(counts)
 }
 
 // Function to create a new course

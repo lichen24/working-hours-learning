@@ -89,19 +89,19 @@ const getIsInternCount = async () => {
   return isInternCount
 }
 
-// Fucntion to get count of users on a course
-const getCountOfUsersOnCourse = async (
-  unique: Prisma.CourseWhereUniqueInput
-) => {
-  const existingCourse = await client.course.findUniqueOrThrow({
-    where: unique,
+// Function to get count of users on a course
+const getCountOfUsersOnCourse = async () => {
+  const counts = await client.coursesOnStudent.groupBy({
+    by: ["courseId"],
+    _count: {
+      courseId: true,
+    },
   })
 
-  const count = await client.coursesOnStudent.count({
-    where: { course: { id: existingCourse.id } },
-  })
-
-  return count
+  return counts.map((course) => ({
+    courseId: course.courseId,
+    studentCount: course._count.courseId,
+  }))
 }
 
 // Function to create a new course

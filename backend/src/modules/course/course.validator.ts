@@ -13,9 +13,7 @@ const getCourseByUserIdValidator = z.object({
 })
 
 const getCountOfUsersOnCourseValidator = z.object({
-  query: z.object({
-    courseId: z.string(),
-  }),
+  query: z.object({}),
 })
 
 const createCourseValidator = z.object({
