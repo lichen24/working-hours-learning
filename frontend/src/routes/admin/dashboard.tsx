@@ -1,14 +1,7 @@
-import { redirect } from "@tanstack/react-router"
 import { createFileRoute } from "@tanstack/react-router"
 import { AdminDashboard } from "@/pages/admin/admin-dashboard"
+import { AdminAuth } from "@/components/hoc/admin-auth"
 
 export const Route = createFileRoute("/admin/dashboard")({
-  beforeLoad: async ({ context }) => {
-    const user = context.auth?.user
-
-    if (!user || user.privilege !== "SUPERADMIN") {
-      throw redirect({ to: "/login" })
-    }
-  },
-  component: AdminDashboard,
+  component: AdminAuth(AdminDashboard),
 })
