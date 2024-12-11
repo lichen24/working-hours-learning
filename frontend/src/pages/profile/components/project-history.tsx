@@ -148,7 +148,7 @@ export const ProjectHistory = ({ profileId }: Props) => {
                         </Flex>
                       ) : (
                         <Flex
-                          bg={"#CCEDFF"}
+                          bg={"firma.main"}
                           borderRadius={"full"}
                           w={"100px"}
                           h={"30px"}
@@ -156,7 +156,7 @@ export const ProjectHistory = ({ profileId }: Props) => {
                           mr={"5px"}
                           justifyContent={"center"}
                           alignItems={"center"}
-                          color={"#34789E"}
+                          color={"white"}
                         >
                           Completed
                         </Flex>
