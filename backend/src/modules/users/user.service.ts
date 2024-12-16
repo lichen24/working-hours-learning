@@ -337,6 +337,16 @@ const resetPassword = async (token: string, newPassword: string) => {
   if (await userUtils.isCommonPassword(newPassword)) {
     throw new RequestError(StatusCodes.BAD_REQUEST, "Password is too common")
   }
+
+  const isPasswordSameAsOld = await bcrypt.compare(newPassword, user.password)
+
+  if (isPasswordSameAsOld) {
+    throw new RequestError(
+      StatusCodes.BAD_REQUEST,
+      "Password same as the old one"
+    )
+  }
+
   const hash = await bcrypt.hash(newPassword, 10)
 
   await client.user.update({
