@@ -219,10 +219,23 @@ const update = async (
   unique: Prisma.UserWhereUniqueInput,
   input: Prisma.UserUpdateInput
 ) => {
+  const user = await client.user.findUniqueOrThrow({ where: unique })
   // This is to update the user password correctly
   if (typeof input.password === "string") {
     if (await userUtils.isCommonPassword(input.password)) {
       throw new RequestError(StatusCodes.BAD_REQUEST, "Password is too common")
+    }
+
+    const isPasswordSameAsOld = await bcrypt.compare(
+      input.password,
+      user.password
+    )
+
+    if (isPasswordSameAsOld) {
+      throw new RequestError(
+        StatusCodes.BAD_REQUEST,
+        "Password same as the old one"
+      )
     }
 
     input.password = await bcrypt.hash(input.password, 10)
