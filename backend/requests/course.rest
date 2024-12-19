@@ -7,6 +7,9 @@ GET http://localhost:3001/api/v1/course/ICT
 ### Get course by user ID
 GET http://localhost:3001/api/v1/course/user/admin
 
+### Get count of users on a course
+GET http://localhost:3001/api/v1/course/count/UsersOnCourse
+
 ### Create a new course
 POST http://localhost:3001/api/v1/course
 Content-Type: application/json
