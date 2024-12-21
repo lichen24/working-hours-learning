@@ -24,8 +24,10 @@ export const InputElement = ({
   setter,
 }: InputElementProps) => {
   return (
-    <Flex direction={"column"} m={"20px"} gap={2}>
-      <Text fontSize={"15px"}>{text}</Text>
+    <Flex direction={"column"} mt={"16px"}>
+      <Text fontSize={"14px"} fontWeight={500}>
+        {text}
+      </Text>
 
       <InputGroup>
         <InputLeftElement pointerEvents="none" h={"50px"}>
@@ -40,8 +42,7 @@ export const InputElement = ({
           border={"1px solid #E9ECEF"}
           borderRadius={"full"}
           defaultValue={value}
-          pl={"45px"}
-          w={"100%"}
+          w={{ lg: "364px" }}
           h={"50px"}
           onChange={(event) =>
             text === "First Name"

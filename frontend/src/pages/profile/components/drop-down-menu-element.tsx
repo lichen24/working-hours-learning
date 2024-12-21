@@ -89,7 +89,7 @@ export const MenuWithIcon = ({
           border={"none"}
           color={"firma.text"}
           h={"50px"}
-          w={"15rem"}
+          w={{ lg: "235px" }}
           textAlign={"left"}
           _hover={{ boxShadow: "none" }}
         >
@@ -103,11 +103,11 @@ export const MenuWithIcon = ({
           </Text>
           <Text
             id={title}
-            w={"100%"}
             whiteSpace={"nowrap"}
             overflow={"hidden"}
             textOverflow={"ellipsis"}
             pb={"1rem"}
+            w={{ lg: "255px" }}
           >
             {value}
           </Text>

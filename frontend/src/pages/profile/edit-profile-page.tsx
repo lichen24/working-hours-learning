@@ -6,6 +6,7 @@ import {
   Button,
   Flex,
   Heading,
+  Image,
   Text,
   Textarea,
   useToast,
@@ -128,7 +129,6 @@ export const EditProfile = () => {
         border={"1px solid #E9ECEF"}
         minH={"80vh"}
         direction={"column"}
-        mt={"150px"}
         position="relative"
       >
         <form
@@ -140,55 +140,73 @@ export const EditProfile = () => {
         >
           <Flex
             direction={"column"}
-            position={"relative"}
-            top={"-30px"}
+            left={"30px"}
             gap={"20px"}
             px={"30px"}
+            mt={"60px"}
           >
-            <Heading size={"md"}>Information</Heading>
-
-            {/* Text Inputs */}
+            {/* Text Inputs and profile picture */}
             <Flex direction={"column"}>
               <Flex wrap={"wrap"}>
-                <InputElement
-                  text={"First Name"}
-                  value={profile.firstName}
-                  icon={<BsPerson />}
-                  setter={setProfileData}
-                />
-                <InputElement
-                  text={"Last Name"}
-                  value={profile.lastName}
-                  icon={<BsPerson />}
-                  setter={setProfileData}
-                />
+                <Flex flexShrink={0} mr={"60px"}>
+                  <Image
+                    src={profile.profileImage}
+                    bg={"white"}
+                    borderRadius={"full"}
+                    border={"4px solid"}
+                    borderColor={"firma.whiteBg"}
+                    alt={profile.firstName + " profile picture"}
+                    h={"150px"}
+                  />
+                </Flex>
+                <Flex direction={"column"}>
+                  <Heading fontWeight={500} fontSize={"24px"}>
+                    Fill Details
+                  </Heading>
+                  <Flex direction={"row"} gap={"12px"}>
+                    <InputElement
+                      text={"First Name"}
+                      value={profile.firstName}
+                      icon={<BsPerson />}
+                      setter={setProfileData}
+                    />
+                    <InputElement
+                      text={"Last Name"}
+                      value={profile.lastName}
+                      icon={<BsPerson />}
+                      setter={setProfileData}
+                    />
+                  </Flex>
+                  <StudentProfileSection
+                    profile={profileData}
+                    setProfile={setProfileData}
+                    studyTracks={studyTracks}
+                    competenceTracks={competenceTracks}
+                  />
+                </Flex>
               </Flex>
             </Flex>
 
-            <StudentProfileSection
-              profile={profileData}
-              setProfile={setProfileData}
-              studyTracks={studyTracks}
-              competenceTracks={competenceTracks}
-            />
+            <Flex w={"95%"} borderWidth={"1px"} borderColor={"#E9ECEF"} />
 
-            <Heading size={"md"} mt={"20px"}>
+            <Heading fontSize={"24px"} fontWeight={500} mt={"20px"}>
               Biography
             </Heading>
 
             {/* Bio */}
             <Flex wrap={"wrap"}>
               <Flex direction={"column"} w={"full"}>
-                <Text>About Me</Text>
+                <Text fontSize={"14px"}>About Me</Text>
 
                 <Textarea
                   id={"About Me"}
                   placeholder={"Tell Us About Yourself"}
                   bg={"#F8F9FA"}
                   border={"1px solid #E9ECEF"}
-                  borderRadius={"20px"}
+                  borderRadius={"16px"}
                   defaultValue={profile.bio ?? ""}
                   maxH={"200px"}
+                  width={"95%"}
                   minLength={50}
                   maxLength={500}
                   onChange={(event) =>
@@ -214,17 +232,15 @@ export const EditProfile = () => {
               skills={skills}
             />
           </Flex>
-
-          <Flex justifyContent={"center"} gap={"1em"} mb={"1em"}>
+          <Flex justifyContent={"center"} gap={"16px"} mb={"40px"}>
+            <Button type={"submit"} w={"200px"}>
+              Save
+            </Button>
             <Link to={"/profile/$profileId"} params={{ profileId: profile.id }}>
-              <Button type={"reset"} variant={"white"} w={"5em"}>
+              <Button type={"reset"} variant={"white"} w={"200px"}>
                 Cancel
               </Button>
             </Link>
-
-            <Button type={"submit"} w={"5em"}>
-              Save
-            </Button>
           </Flex>
         </form>
       </Flex>
