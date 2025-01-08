@@ -3,7 +3,7 @@ import { BsChevronDown } from "react-icons/bs"
 
 export const EntriesDropDown = () => {
   return (
-    <Flex gap="10px" alignItems="center" h="60px">
+    <Flex gap="5px" alignItems="center" h="50px">
       <Text color="firma.shade" fontWeight="400" fontSize="14px">
         Show entries
       </Text>

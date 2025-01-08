@@ -31,10 +31,11 @@ export const DropDownMenu = ({ title, option }: Props) => {
           variant="white"
           border="1px solid #EBEDF0"
           color="firma.text"
-          h="56px"
-          w="256px"
+          h="50px"
+          w="200px"
           textAlign="left"
           _hover={{ boxShadow: "none" }}
+          m="none"
         >
           <Flex
             fontSize="14px"
