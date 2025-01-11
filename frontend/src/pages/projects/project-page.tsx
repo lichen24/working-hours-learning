@@ -19,6 +19,7 @@ import { Route } from "../../routes/_auth/projects/$projectId"
 import { dateFormat } from "../../utils/date-utils"
 import { CreateTable } from "./components/create-table"
 import { ApplyPositionForm } from "./components/apply-position-form"
+import { Breadcrumbs } from "@/components/breadcrumbs"
 
 export const ProjectPage = () => {
   const project = Route.useLoaderData()
@@ -42,14 +43,10 @@ export const ProjectPage = () => {
   return (
     <PageContainer>
       <Flex align={"center"} w={"80%"} mt={"20px"}>
-        <Link
-          to={"/projects"}
-          style={{ paddingRight: "10px", color: "#8385A4" }}
-        >
-          Projects
-        </Link>
-        <BsChevronRight size={16} />
-        <Text pl={"10px"}>{project.name}</Text>
+        <Breadcrumbs
+          previousSegment="Projects"
+          currentSegment={project.name}
+        ></Breadcrumbs>
       </Flex>
 
       <Flex
@@ -78,7 +75,6 @@ export const ProjectPage = () => {
             {project.status !== "COMPLETED" &&
               project.openPositionsOnProject.length > 0 && (
                 <Button ml={4} onClick={openModal}>
-                  {" "}
                   {/*Opens the modal when "Apply Position" is clicked*/}
                   Apply Position
                 </Button>
@@ -98,7 +94,7 @@ export const ProjectPage = () => {
                     openPositions={project.openPositionsOnProject} // Pass openPositions to the form
                   />
                 </ModalBody>
-                <ModalFooter>
+                <ModalFooter justifyContent="center">
                   <Button variant={"white"} onClick={closeModal}>
                     Cancel
                   </Button>

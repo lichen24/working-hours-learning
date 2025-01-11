@@ -12,7 +12,7 @@ export const Route = createFileRoute("/_auth")({
     if (context.auth.user.privilege === Privilege.SUPERADMIN) {
       throw redirect({ to: "/admin/dashboard" })
     }
-  } /* TODO THIS IS MESSED UP BUT WORKING */,
+  } /* TODO MIGHT NEED REFACTORING, DOES THE JOB ATM */,
   component: () => {
     const auth = useAuth()
     if (auth?.user?.privilege !== Privilege.SUPERADMIN) {

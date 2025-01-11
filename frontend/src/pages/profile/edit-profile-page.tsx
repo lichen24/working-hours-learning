@@ -1,7 +1,7 @@
+import { Breadcrumbs } from "@/components/breadcrumbs"
 import { roleServices } from "@/services/API/roles"
 import { skillServices } from "@/services/API/skills"
 import { userServices } from "@/services/API/user"
-import { ChevronRightIcon } from "@chakra-ui/icons"
 import {
   Button,
   Flex,
@@ -113,17 +113,10 @@ export const EditProfile = () => {
   return (
     <PageContainer>
       <Flex align={"center"} w={"80%"} my={"20px"}>
-        <Link
-          to={"/profile/$profileId"}
-          params={{ profileId: profile.id }}
-          style={{ paddingRight: "1em", color: "#8385A4" }}
-        >
-          Profile
-        </Link>
-
-        <ChevronRightIcon boxSize={4} />
-
-        <Text pl={"10px"}>Edit Profile</Text>
+        <Breadcrumbs
+          previousSegment="Profile"
+          currentSegment="Edit Profile"
+        ></Breadcrumbs>
       </Flex>
 
       <Flex w={{ sm: "100%", md: "80%" }}>

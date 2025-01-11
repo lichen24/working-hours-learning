@@ -107,6 +107,37 @@ export const searchAlgorithm3000 = (
       return isProjectToShow
     })
   }
+  projectsToShow.sort((a, b) => {
+    // Helper function to determine priority
+    const getPriority = (project: Project) => {
+      let priority = 0
+
+      // Type: External before Internal
+      if (project.type === "EXTERNAL") {
+        priority += 0
+      } else if (project.type === "INTERNAL") {
+        priority += 10
+      }
+
+      // Status: UPCOMING, ONGOING, COMPLETED
+      if (project.status === "UPCOMING") {
+        priority += 0
+      } else if (project.status === "ONGOING") {
+        priority += 1
+      } else if (project.status === "COMPLETED") {
+        priority += 2
+      }
+
+      // Open positions: Projects with open positions should come first
+      if (project.openPositionsOnProject.some(({ count }) => count > 0)) {
+        priority -= 5
+      }
+
+      return priority
+    }
+
+    return getPriority(a) - getPriority(b)
+  })
 
   return projectsToShow
 }
