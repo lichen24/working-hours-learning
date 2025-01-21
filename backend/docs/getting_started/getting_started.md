@@ -15,6 +15,7 @@ This page contains information about the technologies we use and guides on how t
 - [Zod](https://zod.dev/)
 - [Bcrypt](https://www.npmjs.com/package/bcrypt)
 - [GitLab](https://git.dc.turkuamk.fi/)
+- [Code_spell_checker](https://marketplace.visualstudio.com/items?itemName=streetsidesoftware.code-spell-checker)
 
 ⚠️ **Note**: This project requires `Node.js 20.9.0` to run
 
@@ -24,6 +25,7 @@ This page contains information about the technologies we use and guides on how t
 - `TypeScript` is the language used for this project.
 - **RS256 Json Web Tokens** are used for user authentication.
 - `ESlint` and `Prettier` are required to be used for code formatting and problem fixing.
+- `Code spell checker` is required for consistency and quality of the project.
 - `Prisma` along with `MariaDb/MySQL` is used for database operations.
 - Unit tests are run with `Jest`.
 - RESTful API is made with `Express`.
