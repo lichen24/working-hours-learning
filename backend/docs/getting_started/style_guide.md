@@ -27,6 +27,7 @@ While working on `Project Gate 2.0`, you are **required** to follow this style g
   - Enable `format on save` from the editor settings.
     - A detailed setup guide [here](https://www.alphr.com/auto-format-vs-code/)
 - The use of `ESLint` extension is **required**. This enforces code quality and consistency.
+- `Code Spell Checker` extension is **required**. This enforces code quality and consistency.
   - **DO NOT** disable `ESLint` in **ANY WAY**
   - `ESLint` errors need to be fixed before you commit anything
 - `BetterComments` is an optional extension that helps make certain comments stand out more. For example adding `TODO` at the start of the comment will recolor the comment.
