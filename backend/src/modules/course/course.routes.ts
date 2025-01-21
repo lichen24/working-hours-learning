@@ -25,6 +25,14 @@ courseRouter.get(
   courseController.getCourseByUserId
 )
 
+// Get count of users on a course
+courseRouter.get(
+  "/count/UsersOnCourse",
+  authMiddleware.verifyOrThrow,
+  permissionMiddleware.isAdmin,
+  courseController.getCountOfUsersOnCourse
+)
+
 // Create a new course
 courseRouter.post(
   "/",

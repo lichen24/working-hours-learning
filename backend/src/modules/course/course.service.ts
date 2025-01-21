@@ -81,13 +81,29 @@ const highestPriorityCourse = async (
     isInternship: highestPriorityCourse.course.isInternship,
   }
 }
-//Function to get IsIntership count
+//Function to get count of internship students
 const getIsInternCount = async () => {
   const isInternCount = await client.coursesOnStudent.count({
     where: { course: { isInternship: true } },
   })
   return isInternCount
 }
+
+// Function to get count of users on a course
+const getCountOfUsersOnCourse = async () => {
+  const countOfStudentsOnCourses = await client.coursesOnStudent.groupBy({
+    by: ["courseId"],
+    _count: {
+      courseId: true,
+    },
+  })
+
+  return countOfStudentsOnCourses.map((course) => ({
+    courseId: course.courseId,
+    studentCount: course._count.courseId,
+  }))
+}
+
 // Function to create a new course
 const create = async (input: Prisma.CourseCreateInput) => {
   const existingCourse = await client.course.findUnique({
@@ -149,6 +165,7 @@ export const courseService = {
   getCoursesByUserId,
   getRequiredHours,
   getIsInternCount,
+  getCountOfUsersOnCourse,
   isUserInActiveCourse,
   highestPriorityCourse,
 }
