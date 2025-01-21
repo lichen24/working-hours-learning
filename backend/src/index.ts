@@ -12,14 +12,9 @@ import { competenceTrackRouter } from "./modules/competence-track/competence-tra
 import { courseRouter } from "./modules/course/course.routes"
 import { eventRouter } from "./modules/events/event.routes"
 import { notificationRouter } from "./modules/notifications/notification.routes"
-import { peerAssessmentRouter } from "./modules/peer-assessment/peer-assessment.routes"
 import { personnelRouter } from "./modules/personnel/personnel.routes"
-import { playbookRouter } from "./modules/playbook/playbook.routes"
-import { projectWeekRouter } from "./modules/project-week/project-week.routes"
-import { projectWorkRouter } from "./modules/project-work/project-work.routes"
 import { projectRouter } from "./modules/project/project.routes"
 import { roleRouter } from "./modules/role/role.routes"
-import { selfAssessmentRouter } from "./modules/self-assessment/self-assessment.routes"
 import { skillRouter } from "./modules/skill/skill.routes"
 import { studyTrackRouter } from "./modules/study-track/study-track.routes"
 import { userRouter } from "./modules/users/user.routes"
@@ -41,10 +36,7 @@ app.use(requestLogger)
 const apiRouter = express.Router()
 
 // Routes go here
-apiRouter.use("/project-week", projectWeekRouter)
-apiRouter.use("/project-work", projectWorkRouter)
 apiRouter.use("/course", courseRouter)
-apiRouter.use("/playbook", playbookRouter)
 apiRouter.use("/auth", authRouter)
 apiRouter.use("/user", userRouter)
 apiRouter.use("/project", projectRouter)
@@ -58,9 +50,6 @@ apiRouter.use("/personnel", personnelRouter)
 apiRouter.use("/role", roleRouter)
 
 apiRouter.use("/varausapp", varausAppRouter)
-
-apiRouter.use("/peer-assessments", peerAssessmentRouter)
-apiRouter.use("/self-assessments", selfAssessmentRouter)
 
 apiRouter.use(prismaErrorHandler)
 
