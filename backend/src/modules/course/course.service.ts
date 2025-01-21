@@ -81,7 +81,7 @@ const highestPriorityCourse = async (
     isInternship: highestPriorityCourse.course.isInternship,
   }
 }
-//Function to get IsIntership count
+//Function to get count of internship students
 const getIsInternCount = async () => {
   const isInternCount = await client.coursesOnStudent.count({
     where: { course: { isInternship: true } },
@@ -91,14 +91,14 @@ const getIsInternCount = async () => {
 
 // Function to get count of users on a course
 const getCountOfUsersOnCourse = async () => {
-  const counts = await client.coursesOnStudent.groupBy({
+  const countOfStudentsOnCourses = await client.coursesOnStudent.groupBy({
     by: ["courseId"],
     _count: {
       courseId: true,
     },
   })
 
-  return counts.map((course) => ({
+  return countOfStudentsOnCourses.map((course) => ({
     courseId: course.courseId,
     studentCount: course._count.courseId,
   }))
