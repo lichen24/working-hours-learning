@@ -48,10 +48,11 @@ export interface StudyTrack {
 }
 
 export interface StudentProfile {
-  hasGraduated: boolean
-  enrollmentYear: number
+  hasGraduated: boolean | undefined
+  enrollmentYear: number | undefined
   studyTrack: string
   competenceTrack: string
+  shortTrackName: string | undefined
 }
 
 export interface Profile {
