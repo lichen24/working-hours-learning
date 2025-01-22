@@ -50,26 +50,29 @@ export const MenuWithIcon = ({
             hasGraduated: prev.studentProfile?.hasGraduated ?? false,
             studyTrack: prev.studentProfile?.studyTrack || "",
             competenceTrack: prev.studentProfile?.competenceTrack || "",
+            shortTrackName: "",
           },
         }))
       } else if (type === "CompetenceTrack") {
         setter((prev) => ({
           ...prev,
           studentProfile: {
-            enrollmentYear: item as unknown as number,
+            enrollmentYear: prev.studentProfile?.enrollmentYear,
             hasGraduated: prev.studentProfile?.hasGraduated ?? false,
             studyTrack: prev.studentProfile?.studyTrack || "",
             competenceTrack: item.fullName,
+            shortTrackName: "",
           },
         }))
       } else {
         setter((prev) => ({
           ...prev,
           studentProfile: {
-            enrollmentYear: item as unknown as number,
+            enrollmentYear: prev.studentProfile?.enrollmentYear,
             hasGraduated: prev.studentProfile?.hasGraduated ?? false,
             studyTrack: item.fullName,
             competenceTrack: prev.studentProfile?.competenceTrack || "",
+            shortTrackName: "",
           },
         }))
       }
@@ -107,7 +110,7 @@ export const MenuWithIcon = ({
             overflow={"hidden"}
             textOverflow={"ellipsis"}
             pb={"1rem"}
-            w={{ lg: "255px" }}
+            w={{ lg: "180px" }}
           >
             {value}
           </Text>

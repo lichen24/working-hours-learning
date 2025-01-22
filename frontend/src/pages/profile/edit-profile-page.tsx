@@ -2,6 +2,7 @@ import { Breadcrumbs } from "@/components/breadcrumbs"
 import { roleServices } from "@/services/API/roles"
 import { skillServices } from "@/services/API/skills"
 import { userServices } from "@/services/API/user"
+import { StudentProfile } from "@/types/profile"
 import {
   Button,
   Flex,
@@ -65,6 +66,10 @@ export const EditProfile = () => {
       (track) => track.fullName === profileData.studentProfile?.studyTrack
     )[0].id
 
+    const shortTrackName = studyTracks.find(
+      (track) => track.fullName === profileData.studentProfile?.studyTrack
+    )?.shortName
+
     const competenceId = competenceTracks.filter(
       (track) => track.fullName === profileData.studentProfile?.competenceTrack
     )[0].id
@@ -75,10 +80,12 @@ export const EditProfile = () => {
       bio: profileData.bio,
     }
 
-    const studentProfile = {
-      studyTrackId: studyTrackId,
-      competenceTrackId: competenceId,
+    const studentProfile: StudentProfile = {
+      hasGraduated: profileData.studentProfile?.hasGraduated,
+      studyTrack: studyTrackId,
+      competenceTrack: competenceId,
       enrollmentYear: profileData.studentProfile?.enrollmentYear,
+      shortTrackName: shortTrackName,
     }
 
     const basicProfile = await userServices.editProfile(basic)
@@ -89,7 +96,7 @@ export const EditProfile = () => {
 
     updateSkillsAndRoles()
 
-    if (basicProfile === 200 /*&& studentProfileResult === 200*/) {
+    if (basicProfile === 200 /* && studentProfileResult === 200 */) {
       toast({
         title: "Profile Saved",
         description: "Successfully saved your changes",
