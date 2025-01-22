@@ -20,7 +20,7 @@ const getStudentProfileByUserId = async (
 // Function to update user's student profile
 const updateStudentProfile = async (
   unique: Prisma.StudentProfileWhereUniqueInput,
-  input: Prisma.StudentProfileUpdateInput
+  input: Prisma.StudentProfileUncheckedUpdateInput
 ) => {
   const existingStudentProfile = await client.studentProfile.findUnique({
     where: unique,
@@ -33,7 +33,11 @@ const updateStudentProfile = async (
 
   await client.studentProfile.update({
     where: unique,
-    data: { ...input },
+    data: {
+      studyTrackId: input.studyTrackId,
+      competenceTrackId: input.competenceTrackId,
+      enrollmentYear: input.enrollmentYear,
+    },
   })
 }
 

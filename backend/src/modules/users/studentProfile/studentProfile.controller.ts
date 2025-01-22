@@ -30,7 +30,7 @@ const updateStudentProfile = async (req: Request, res: Response) => {
   >["body"]
 
   if (
-    userId != req.user!.userId ||
+    userId != req.user!.userId &&
     !permissionMap[Privilege.TEACHER].includes(req.user!.privilege)
   ) {
     throw new RequestError(StatusCodes.FORBIDDEN, "Invalid token")
