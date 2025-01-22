@@ -1,4 +1,4 @@
-import { Profile } from "../../types/profile"
+import { Profile, StudentProfile } from "../../types/profile"
 import { RegisterUser } from "../../types/register"
 import { API } from "../config"
 
@@ -23,15 +23,16 @@ const editProfile = async (data: any) => {
   }
 }
 
-const editStudentProfile = async (
-  userId: string,
-  data: Object
-): Promise<boolean> => {
+const editStudentProfile = async (userId: string, data: StudentProfile) => {
   try {
-    const response = await API.put(`/api/v1/user/${userId}`, data)
-    return response.status === 200
-  } catch (error) {
-    return false
+    console.log("data: ", data)
+    const response = await API.put(
+      `/api/v1/user/student-profile/${userId}`,
+      data
+    )
+    return response.status
+  } catch (error: any) {
+    console.log(error.message)
   }
 }
 
