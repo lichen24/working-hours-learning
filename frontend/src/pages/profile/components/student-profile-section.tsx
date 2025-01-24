@@ -25,16 +25,8 @@ export const StudentProfileSection = ({
   return (
     <Flex wrap={"wrap"}>
       <MenuWithIcon
-        icon={<BsBackpack />}
-        title={"Competence Track"}
-        defaultValue={profile.studentProfile?.competenceTrack}
-        menuOptions={competenceTracks}
-        setter={setProfile}
-        type="CompetenceTrack"
-      />
-      <MenuWithIcon
         icon={<BsBook />}
-        title={"Study Track"}
+        title={"Class Code"}
         defaultValue={profile.studentProfile?.studyTrack}
         menuOptions={studyTracks}
         setter={setProfile}
@@ -49,6 +41,14 @@ export const StudentProfileSection = ({
         menuOptions={years}
         setter={setProfile}
         type="EnrollmentYear"
+      />
+      <MenuWithIcon
+        icon={<BsBackpack />}
+        title={"Competence Track"}
+        defaultValue={profile.studentProfile?.competenceTrack}
+        menuOptions={competenceTracks}
+        setter={setProfile}
+        type="CompetenceTrack"
       />
     </Flex>
   )
