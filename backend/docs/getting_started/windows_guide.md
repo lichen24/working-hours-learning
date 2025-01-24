@@ -5,6 +5,7 @@
    Here is the required database:
 
    - [PostgreSQL](https://www.postgresql.org/download/)
+   - Please note that the PostgreSQL password should not have special character in the end. If it does the setup script won't work.
 
 2. Now you can start setting up the project from `Git`.
 
