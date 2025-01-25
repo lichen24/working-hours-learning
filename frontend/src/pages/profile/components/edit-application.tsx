@@ -13,9 +13,9 @@ import {
   Text,
   Select,
   VStack,
+  useToast,
 } from "@chakra-ui/react"
 import { useState, useEffect } from "react"
-
 import { getProjectById } from "../../../../src/services/API/project"
 
 interface EditApplication {
@@ -44,6 +44,7 @@ interface EditApplication {
     }
   }
   onSave: (updatedApplication: any) => void
+  usedPriorities: number[]
 }
 
 export const EditApplicationModal = ({
@@ -51,14 +52,18 @@ export const EditApplicationModal = ({
   onClose,
   application,
   onSave,
+  usedPriorities,
 }: EditApplication) => {
-  const [position, setPosition] = useState(application.position || "")
-  const [body, setBody] = useState(application.body || "")
-  const [priority, setPriority] = useState(application.priority || 0)
+  const [localApplication, setLocalApplication] = useState({
+    position: "",
+    body: "",
+    priority: 0,
+  })
   const [openPositions, setOpenPositions] = useState<
     { id: string; role: string }[]
   >([])
   const [isLoading, setIsLoading] = useState(true)
+  const toast = useToast()
 
   useEffect(() => {
     const loadProjects = async () => {
@@ -78,37 +83,94 @@ export const EditApplicationModal = ({
     }
 
     if (isOpen) {
+      setLocalApplication({
+        position: application.position || "",
+        body: application.body || "",
+        priority: application.priority || 0,
+      })
       loadProjects()
     }
-  }, [isOpen, application.project.id])
+  }, [isOpen, application])
+
+  const handleChange = (field: string, value: any) => {
+    setLocalApplication((prev) => ({
+      ...prev,
+      [field]: value,
+    }))
+  }
 
   const handleSave = () => {
-    onSave({
-      ...application,
-      position,
-      body,
-      priority,
-    })
-    onClose()
+    const { position, body, priority } = localApplication
+
+    if (!position || !body || !priority) {
+      toast({
+        title: "Error",
+        description: "All fields are required.",
+        status: "error",
+        duration: 2000,
+        isClosable: true,
+      })
+      return
+    }
+
+    if (
+      priority !== application.priority &&
+      usedPriorities.includes(priority)
+    ) {
+      toast({
+        title: "Priority Unavailable",
+        description: "This priority is taken. Please choose another",
+        status: "warning",
+        duration: 2000,
+        isClosable: true,
+      })
+      return
+    }
+
+    try {
+      onSave({
+        ...application,
+        ...localApplication,
+      })
+      toast({
+        title: "Application Updated",
+        description: "The application was successfully updated.",
+        status: "success",
+        duration: 2000,
+        isClosable: true,
+      })
+      onClose()
+    } catch (error) {
+      toast({
+        title: "Error",
+        description: "Failed to update the application.",
+        status: "error",
+        duration: 2000,
+        isClosable: true,
+      })
+    }
   }
 
   return (
     <Modal isOpen={isOpen} onClose={onClose}>
       <ModalOverlay />
-      <ModalContent>
-        <ModalHeader>Edit Application</ModalHeader>
+      <ModalContent borderRadius="8px">
+        <ModalHeader fontSize="40px" fontWeight="700">
+          Apply for position
+        </ModalHeader>
+        <Text>{application.priority}</Text>
+        <Text>{application.position}</Text>
+        <Text>{application.body}</Text>
         <ModalCloseButton />
         <ModalBody>
           <VStack spacing={4} align="stretch">
-            <Text fontSize="md" fontWeight="bold">
-              Open Positions:
-            </Text>
             <FormControl isRequired>
-              <FormLabel>Select Position</FormLabel>
+              <FormLabel fontWeight="700">Select Position</FormLabel>
               <Select
                 placeholder="Select position"
-                value={position}
-                onChange={(e) => setPosition(e.target.value)} // Update selected position
+                value={localApplication.position}
+                onChange={(e) => handleChange("position", e.target.value)}
+                borderRadius="40px"
               >
                 {openPositions.map((pos) => (
                   <option key={pos.id} value={pos.id}>
@@ -118,32 +180,51 @@ export const EditApplicationModal = ({
               </Select>
             </FormControl>
             <FormControl isRequired>
-              <FormLabel>Write Your Application</FormLabel>
+              <FormLabel fontWeight="700">Write Your Application</FormLabel>
               <Textarea
                 placeholder="Write your application..."
-                value={body}
-                onChange={(e) => setBody(e.target.value)}
+                value={localApplication.body}
+                onChange={(e) => handleChange("body", e.target.value)}
               />
             </FormControl>
             <FormControl isRequired>
-              <FormLabel>Select Wish Priority</FormLabel>
+              <FormLabel color="gray.500">Select Wish Priority</FormLabel>
               <Select
                 placeholder="Priority list"
-                value={priority}
-                onChange={(e) => setPriority(Number(e.target.value))}
+                value={localApplication.priority}
+                onChange={(e) =>
+                  handleChange("priority", Number(e.target.value))
+                }
+                borderRadius="40px"
               >
-                <option value={1}>High</option>
-                <option value={2}>Medium</option>
-                <option value={3}>Low</option>
+                <option value={1} disabled={application.priority === 1}>
+                  High
+                </option>
+                <option value={2} disabled={application.priority === 2}>
+                  Medium
+                </option>
+                <option value={3} disabled={application.priority === 3}>
+                  Low
+                </option>
               </Select>
             </FormControl>
           </VStack>
         </ModalBody>
-        <ModalFooter>
-          <Button colorScheme="firma.main" mr={3} onClick={handleSave}>
-            Save
+        <ModalFooter mr="auto">
+          <Button
+            colorScheme="firma.main"
+            mr={3}
+            onClick={handleSave}
+            width="120px"
+          >
+            Submit
           </Button>
-          <Button backgroundColor="white" color="firma.main" onClick={onClose}>
+          <Button
+            backgroundColor="white"
+            color="firma.main"
+            onClick={onClose}
+            width="120px"
+          >
             Cancel
           </Button>
         </ModalFooter>
