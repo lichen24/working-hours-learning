@@ -111,6 +111,23 @@ export const Biography = ({ profileId, bio, roles, skills }: Props) => {
           </Button>
         </Link>
       </Flex>
+      <Flex justifyContent="center" gap="20px" mt="40px">
+        <Link to={"/"} params={{ profileId }}>
+          <Button backgroundColor="firma.main" mt={"auto"}>
+            Self Assessment
+          </Button>
+        </Link>
+        <Link to={"/"} params={{ profileId }}>
+          <Button backgroundColor="firma.main" mt={"auto"}>
+            Peer Assessment
+          </Button>
+        </Link>
+        <Link to={"/profile/$profileId/changepassword"} params={{ profileId }}>
+          <Button backgroundColor="firma.main" mt={"auto"}>
+            Change Password
+          </Button>
+        </Link>
+      </Flex>
     </Flex>
   )
 }
