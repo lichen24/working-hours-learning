@@ -34,8 +34,34 @@ const editStudentProfile = async (
   }
 }
 
+const verifyCurrentPassword = async (currentPassword: string) => {
+  try {
+    const response = await API.post("/api/v1/user/verify-password", {
+      currentPassword,
+    })
+    return response.status === 200
+  } catch (error) {
+    console.error("Failed to verify current password:", error)
+    return false
+  }
+}
+
+const resetPassword = async (newPassword: string) => {
+  try {
+    const response = await API.post("/api/v1/user/reset-password", {
+      newPassword,
+    })
+    return response.status === 200
+  } catch (error) {
+    console.error("Failed to reset password:", error)
+    return false
+  }
+}
+
 export const userServices = {
   getProfile,
   editProfile,
   editStudentProfile,
+  verifyCurrentPassword,
+  resetPassword,
 }
