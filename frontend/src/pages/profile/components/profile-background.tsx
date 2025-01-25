@@ -69,7 +69,7 @@ export const ProfileBackground = ({ profile }: Props) => {
               {name}
             </Heading>
           </Flex>
-          <Flex
+          {/* <Flex
             w={"100%"}
             justifyContent="left"
             alignItems={"top"}
@@ -86,7 +86,7 @@ export const ProfileBackground = ({ profile }: Props) => {
               id="Available"
               defaultChecked={profile.isAvailable}
             />
-          </Flex>
+          </Flex> */}
         </Flex>
       </Flex>
     </Flex>
