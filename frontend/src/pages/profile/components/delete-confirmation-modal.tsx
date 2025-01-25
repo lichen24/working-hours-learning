@@ -1,5 +1,5 @@
 import incorrect from "../../../assets/iconizer-close-circle.svg"
-
+import { useToast } from "@chakra-ui/react"
 import {
   Modal,
   ModalOverlay,
@@ -24,10 +24,24 @@ export const DeleteConfirmationModal = ({
   onClose,
   onConfirm,
 }: DeleteConfirmationModalProps) => {
+  const toast = useToast()
+
+  const handleDelete = () => {
+    onConfirm()
+    toast({
+      title: "Project Deleted",
+      description: "The project has been successfully deleted",
+      status: "success",
+      duration: 3000,
+      isClosable: true,
+    })
+    onClose()
+  }
+
   return (
     <Modal isOpen={isOpen} onClose={onClose} isCentered>
       <ModalOverlay />
-      <ModalContent minW="700px">
+      <ModalContent minW="700px" borderRadius="0">
         <Image
           ml="auto"
           mr="20px"
@@ -62,7 +76,7 @@ export const DeleteConfirmationModal = ({
         <ModalFooter display="flex" justifyContent="center" gap={4}>
           <Button
             colorScheme="firma.main"
-            onClick={onConfirm}
+            onClick={handleDelete}
             height="55px"
             minWidth="130px"
           >

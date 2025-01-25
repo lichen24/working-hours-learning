@@ -105,10 +105,15 @@ export const OpenApplications = () => {
     )
     setEditModalOpen(false)
   }
+  const usedPriorities = openApplications.map((app) => app.priority)
+  const rejectedApplications = openApplications.filter(
+    (application) => application.status === "REJECTED"
+  )
   return (
     <Flex direction={"column"} pt={"20px"} width={"100%"}>
-      <Text color={"firma.shade"}>OPEN APPLICATIONS</Text>
-
+      <Text color={"firma.shade"} fontSize="16px" fontWeight="500">
+        OPEN APPLICATIONS
+      </Text>
       {openApplications.length > 0 ? (
         <TableContainer mt={"15px"}>
           <Flex>
@@ -122,6 +127,7 @@ export const OpenApplications = () => {
                     border={border}
                     py="2"
                     pl="2"
+                    width="25%"
                   >
                     Applied
                   </Td>
@@ -132,6 +138,7 @@ export const OpenApplications = () => {
                     border={border}
                     py="2"
                     pl="2"
+                    width="25%"
                   >
                     <Text>Project Name</Text>
                   </Td>
@@ -142,6 +149,7 @@ export const OpenApplications = () => {
                     border={border}
                     py="2"
                     pl="2"
+                    width="25%"
                   >
                     Role
                   </Td>
@@ -152,6 +160,7 @@ export const OpenApplications = () => {
                     border={border}
                     py="2"
                     pl="2"
+                    width="25%"
                   >
                     Action
                   </Td>
@@ -195,9 +204,9 @@ export const OpenApplications = () => {
                     <Td border={border} py="2" pl="2">
                       {application.status === "REJECTED" && (
                         <Image
-                          src={incorrect}
-                          ml="19px"
-                          boxSize="22px"
+                          src={correct}
+                          ml="17px"
+                          boxSize="27px"
                           color="#EA3C3C"
                         />
                       )}
@@ -248,8 +257,11 @@ export const OpenApplications = () => {
           </Flex>
         </TableContainer>
       ) : (
-        <Text mt="20px">No application found for user</Text>
+        <Text mt="20px" fontSize="18px">
+          No application found for user
+        </Text>
       )}
+
       <DeleteConfirmationModal
         isOpen={isDeleteModalOpen}
         onClose={() => setDeleteModalOpen(false)}
@@ -261,8 +273,114 @@ export const OpenApplications = () => {
           onClose={() => setEditModalOpen(false)}
           application={applicationEdit}
           onSave={saveEdit}
+          usedPriorities={usedPriorities}
           // project={openApplications.map((application) => application.id)}
         />
+      )}
+      <Text color={"firma.shade"} mt="20px" fontSize="16px" fontWeight="500">
+        PREVIOUS OPEN APPLICATIONS
+      </Text>
+
+      {rejectedApplications.length > 0 ? (
+        <TableContainer mt={"15px"}>
+          <Flex>
+            <Table>
+              <Thead>
+                <Tr bg={"#F8F9FA"} height="60px">
+                  <Td
+                    color="firma.shade"
+                    fontSize="15px"
+                    fontWeight="medium"
+                    border={border}
+                    py="2"
+                    pl="2"
+                    width="25%"
+                  >
+                    Applied
+                  </Td>
+                  <Td
+                    color="firma.shade"
+                    fontSize="15px"
+                    fontWeight="medium"
+                    border={border}
+                    py="2"
+                    pl="2"
+                    width="25%"
+                  >
+                    <Text>Project Name</Text>
+                  </Td>
+                  <Td
+                    color="firma.shade"
+                    fontSize="15px"
+                    fontWeight="medium"
+                    border={border}
+                    py="2"
+                    pl="2"
+                    width="25%"
+                  >
+                    Role
+                  </Td>
+                  <Td
+                    color="firma.shade"
+                    fontSize="15px"
+                    fontWeight="medium"
+                    border={border}
+                    py="2"
+                    pl="2"
+                    width="25%"
+                  >
+                    Remarks
+                  </Td>
+                </Tr>
+              </Thead>
+              <Tbody>
+                {rejectedApplications.map((application) => (
+                  <Tr
+                    key={application.id}
+                    bg={"white"}
+                    border={border}
+                    height="70px"
+                  >
+                    <Td
+                      border={border}
+                      py="2"
+                      pl="2"
+                      fontSize="15px"
+                      minHeight="50px"
+                    >
+                      {new Date(application.appliedAt).toLocaleDateString(
+                        "en-CA",
+                        {
+                          year: "numeric",
+                          month: "2-digit",
+                          day: "2-digit",
+                        }
+                      )}
+                    </Td>
+                    <Td border={border} py="2" pl="2" fontSize="15px">
+                      <Link
+                        to={`/projects/${application.project.id}`}
+                        params={{ projectId: application.id }}
+                      >
+                        {application.project.name}
+                      </Link>
+                    </Td>
+                    <Td py="2" pl="2" fontSize="15px">
+                      {application.role.name}
+                    </Td>
+                    <Td border={border} py="2" pl="6">
+                      <Text color="#EA3C3C">Declined</Text>
+                    </Td>
+                  </Tr>
+                ))}
+              </Tbody>
+            </Table>
+          </Flex>
+        </TableContainer>
+      ) : (
+        <Text mt="20px" fontSize="18px">
+          No application found for user
+        </Text>
       )}
     </Flex>
   )
