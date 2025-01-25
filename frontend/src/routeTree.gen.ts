@@ -21,6 +21,7 @@ import { Route as AuthProjectsIndexImport } from './routes/_auth/projects/index'
 import { Route as AuthProjectsProjectIdImport } from './routes/_auth/projects/$projectId'
 import { Route as AuthProfileProfileIdIndexImport } from './routes/_auth/profile.$profileId/index'
 import { Route as AuthProfileProfileIdEditImport } from './routes/_auth/profile.$profileId/edit'
+import { Route as AuthProfileProfileIdChangepasswordImport } from './routes/_auth/profile.$profileId/changepassword'
 
 // Create Virtual Routes
 
@@ -123,6 +124,12 @@ const AuthProfileProfileIdEditRoute = AuthProfileProfileIdEditImport.update({
   getParentRoute: () => AuthRoute,
 } as any)
 
+const AuthProfileProfileIdChangepasswordRoute =
+  AuthProfileProfileIdChangepasswordImport.update({
+    path: '/profile/$profileId/changepassword',
+    getParentRoute: () => AuthRoute,
+  } as any)
+
 // Populate the FileRoutesByPath interface
 
 declare module '@tanstack/react-router' {
@@ -218,6 +225,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthWorkingHoursIndexLazyImport
       parentRoute: typeof AuthImport
     }
+    '/_auth/profile/$profileId/changepassword': {
+      id: '/_auth/profile/$profileId/changepassword'
+      path: '/profile/$profileId/changepassword'
+      fullPath: '/profile/$profileId/changepassword'
+      preLoaderRoute: typeof AuthProfileProfileIdChangepasswordImport
+      parentRoute: typeof AuthImport
+    }
     '/_auth/profile/$profileId/edit': {
       id: '/_auth/profile/$profileId/edit'
       path: '/profile/$profileId/edit'
@@ -246,6 +260,7 @@ interface AuthRouteChildren {
   AuthPlaybooksIndexLazyRoute: typeof AuthPlaybooksIndexLazyRoute
   AuthTestIndexLazyRoute: typeof AuthTestIndexLazyRoute
   AuthWorkingHoursIndexLazyRoute: typeof AuthWorkingHoursIndexLazyRoute
+  AuthProfileProfileIdChangepasswordRoute: typeof AuthProfileProfileIdChangepasswordRoute
   AuthProfileProfileIdEditRoute: typeof AuthProfileProfileIdEditRoute
   AuthProfileProfileIdIndexRoute: typeof AuthProfileProfileIdIndexRoute
 }
@@ -259,6 +274,8 @@ const AuthRouteChildren: AuthRouteChildren = {
   AuthPlaybooksIndexLazyRoute: AuthPlaybooksIndexLazyRoute,
   AuthTestIndexLazyRoute: AuthTestIndexLazyRoute,
   AuthWorkingHoursIndexLazyRoute: AuthWorkingHoursIndexLazyRoute,
+  AuthProfileProfileIdChangepasswordRoute:
+    AuthProfileProfileIdChangepasswordRoute,
   AuthProfileProfileIdEditRoute: AuthProfileProfileIdEditRoute,
   AuthProfileProfileIdIndexRoute: AuthProfileProfileIdIndexRoute,
 }
@@ -291,6 +308,7 @@ export interface FileRoutesByFullPath {
   '/playbooks': typeof AuthPlaybooksIndexLazyRoute
   '/test': typeof AuthTestIndexLazyRoute
   '/working-hours': typeof AuthWorkingHoursIndexLazyRoute
+  '/profile/$profileId/changepassword': typeof AuthProfileProfileIdChangepasswordRoute
   '/profile/$profileId/edit': typeof AuthProfileProfileIdEditRoute
   '/profile/$profileId': typeof AuthProfileProfileIdIndexRoute
 }
@@ -307,6 +325,7 @@ export interface FileRoutesByTo {
   '/playbooks': typeof AuthPlaybooksIndexLazyRoute
   '/test': typeof AuthTestIndexLazyRoute
   '/working-hours': typeof AuthWorkingHoursIndexLazyRoute
+  '/profile/$profileId/changepassword': typeof AuthProfileProfileIdChangepasswordRoute
   '/profile/$profileId/edit': typeof AuthProfileProfileIdEditRoute
   '/profile/$profileId': typeof AuthProfileProfileIdIndexRoute
 }
@@ -326,6 +345,7 @@ export interface FileRoutesById {
   '/_auth/playbooks/': typeof AuthPlaybooksIndexLazyRoute
   '/_auth/test/': typeof AuthTestIndexLazyRoute
   '/_auth/working-hours/': typeof AuthWorkingHoursIndexLazyRoute
+  '/_auth/profile/$profileId/changepassword': typeof AuthProfileProfileIdChangepasswordRoute
   '/_auth/profile/$profileId/edit': typeof AuthProfileProfileIdEditRoute
   '/_auth/profile/$profileId/': typeof AuthProfileProfileIdIndexRoute
 }
@@ -346,6 +366,7 @@ export interface FileRouteTypes {
     | '/playbooks'
     | '/test'
     | '/working-hours'
+    | '/profile/$profileId/changepassword'
     | '/profile/$profileId/edit'
     | '/profile/$profileId'
   fileRoutesByTo: FileRoutesByTo
@@ -361,6 +382,7 @@ export interface FileRouteTypes {
     | '/playbooks'
     | '/test'
     | '/working-hours'
+    | '/profile/$profileId/changepassword'
     | '/profile/$profileId/edit'
     | '/profile/$profileId'
   id:
@@ -378,6 +400,7 @@ export interface FileRouteTypes {
     | '/_auth/playbooks/'
     | '/_auth/test/'
     | '/_auth/working-hours/'
+    | '/_auth/profile/$profileId/changepassword'
     | '/_auth/profile/$profileId/edit'
     | '/_auth/profile/$profileId/'
   fileRoutesById: FileRoutesById
@@ -426,6 +449,7 @@ export const routeTree = rootRoute
         "/_auth/playbooks/",
         "/_auth/test/",
         "/_auth/working-hours/",
+        "/_auth/profile/$profileId/changepassword",
         "/_auth/profile/$profileId/edit",
         "/_auth/profile/$profileId/"
       ]
@@ -476,6 +500,10 @@ export const routeTree = rootRoute
     },
     "/_auth/working-hours/": {
       "filePath": "_auth/working-hours/index.lazy.tsx",
+      "parent": "/_auth"
+    },
+    "/_auth/profile/$profileId/changepassword": {
+      "filePath": "_auth/profile.$profileId/changepassword.tsx",
       "parent": "/_auth"
     },
     "/_auth/profile/$profileId/edit": {
