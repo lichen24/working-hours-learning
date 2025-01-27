@@ -1,3 +1,4 @@
+import { useAuth } from "@/hooks/use-auth"
 import { Box, Heading, Text } from "@chakra-ui/react"
 import desk from "../../assets/desk.png"
 import clock from "../../assets/mobile-clock.png"
@@ -7,6 +8,7 @@ import { ImageCarousel } from "./components/image-carousel"
 import { Links } from "./components/links"
 
 export const HomePage = () => {
+  const { user } = useAuth()
   return (
     <>
       <ImageCarousel />
@@ -51,11 +53,15 @@ export const HomePage = () => {
                 id="myproject"
                 src={desk}
                 text="My Projects"
-                href="/profile/student"
+                href={`/profile/${user?.id}?tab=current`}
               />
             </Box>
-            <Box position="relative" width={{ base: "100%", md: "30%" }} mb={{ base: 4, md: 0 }}>
             <Box
+              position="relative"
+              width={{ base: "100%", md: "30%" }}
+              mb={{ base: 4, md: 0 }}
+            >
+              <Box
                 position="absolute"
                 top={0}
                 left={11}
@@ -75,8 +81,12 @@ export const HomePage = () => {
                 zIndex={2}
               />
             </Box>
-            <Box position="relative" width={{ base: "100%", md: "30%" }} mb={{ base: 4, md: 0 }}>
             <Box
+              position="relative"
+              width={{ base: "100%", md: "30%" }}
+              mb={{ base: 4, md: 0 }}
+            >
+              <Box
                 position="absolute"
                 top={0}
                 left={11}
