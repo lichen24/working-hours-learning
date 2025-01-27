@@ -1,12 +1,12 @@
-import { Heading, Flex } from "@chakra-ui/react"
-import { PageContainer } from "../../components/page-container"
-import { HeroImage } from "../../components/hero-image"
+import { Flex, Heading } from "@chakra-ui/react"
 import projectsPageHero from "../../assets/working-hours-page-hero.png"
+import { HeroImage } from "../../components/hero-image"
+import { PageContainer } from "../../components/page-container"
 
 export const WorkingHours = () => {
   return (
     <PageContainer>
-       <Flex justifyContent="flex-start" alignItems="center">
+      <Flex justifyContent="flex-start" alignItems="center">
         <HeroImage img={projectsPageHero} />
         <Heading
           color="white"
@@ -15,7 +15,7 @@ export const WorkingHours = () => {
           p={4}
           borderRadius="md"
         >
-         Comming Soon!
+          Coming Soon!
         </Heading>
       </Flex>
     </PageContainer>
