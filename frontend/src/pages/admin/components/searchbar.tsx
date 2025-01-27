@@ -29,6 +29,9 @@ export const SearchBar = () => {
           borderRadius="72px"
           pl="60px"
           h="100%"
+          _placeholder={{
+            color: "#747474",
+          }}
         />
       </InputGroup>
     </Flex>
