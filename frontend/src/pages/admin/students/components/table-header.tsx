@@ -6,7 +6,7 @@ interface Props {
   icon?: boolean
 }
 
-export const TableHead = ({ title, icon }: Props) => {
+export const TableHeader = ({ title, icon }: Props) => {
   return (
     <Th
       fontWeight="400"
@@ -30,23 +30,23 @@ export const ActiveStudentsHeaders = () => (
     <Th w="10px">
       <Checkbox size="md" defaultChecked disabled />
     </Th>
-    <TableHead title="No" />
-    <TableHead title="Name" icon />
-    <TableHead title="Email address" />
-    <TableHead title="Available For Project" icon />
-    <TableHead title="Studying" />
-    <TableHead title="Course" />
-    <TableHead title="Graduated" />
-    <TableHead title="Action" />
+    <TableHeader title="No" />
+    <TableHeader title="Name" icon />
+    <TableHeader title="Email address" />
+    <TableHeader title="Available For Project" icon />
+    <TableHeader title="Studying" />
+    <TableHeader title="Course" />
+    <TableHeader title="Graduated" />
+    <TableHeader title="Action" />
   </>
 )
 
 export const GraduatedStudentsHeaders = () => (
   <>
-    <TableHead title="No" />
-    <TableHead title="Name" icon />
-    <TableHead title="Email address" />
-    <TableHead title="Studied" />
-    <TableHead title="Graduated" />
+    <TableHeader title="No" />
+    <TableHeader title="Name" icon />
+    <TableHeader title="Email address" />
+    <TableHeader title="Studied" />
+    <TableHeader title="Graduated" />
   </>
 )

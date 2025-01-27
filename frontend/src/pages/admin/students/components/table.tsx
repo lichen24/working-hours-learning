@@ -14,7 +14,7 @@ import InspectIcon from "../../../../assets/admin-inspect-icon.png"
 import {
   ActiveStudentsHeaders,
   GraduatedStudentsHeaders,
-} from "./table-heading.tsx"
+} from "./table-header.tsx"
 
 export const ActiveStudentTable = () => {
   return (
