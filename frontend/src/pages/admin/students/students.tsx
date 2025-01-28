@@ -43,8 +43,9 @@ export const Students = () => {
           >
             <Flex gap="35px">
               <EntriesDropDown />
-              {studentStatus.map((studentStatus) => (
+              {studentStatus.map((studentStatus, index) => (
                 <Button
+                  key={index}
                   isActive={active === studentStatus}
                   onClick={() => setActive(studentStatus)}
                   variant={active === studentStatus ? "blue" : "white"}
