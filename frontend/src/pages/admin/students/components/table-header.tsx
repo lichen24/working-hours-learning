@@ -26,7 +26,7 @@ export const TableHeader = ({ title, icon }: Props) => {
 }
 
 export const ActiveStudentsHeaders = () => (
-  <>
+  <Tr>
     <Th w="10px">
       <Checkbox size="md" defaultChecked disabled />
     </Th>
@@ -38,15 +38,15 @@ export const ActiveStudentsHeaders = () => (
     <TableHeader title="Course" />
     <TableHeader title="Graduated" />
     <TableHeader title="Action" />
-  </>
+  </Tr>
 )
 
 export const GraduatedStudentsHeaders = () => (
-  <>
+  <Tr>
     <TableHeader title="No" />
     <TableHeader title="Name" icon />
     <TableHeader title="Email address" />
     <TableHeader title="Studied" />
     <TableHeader title="Graduated" />
-  </>
+  </Tr>
 )
