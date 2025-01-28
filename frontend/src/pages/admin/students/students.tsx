@@ -1,14 +1,12 @@
-import { Button, Flex, Heading, Img } from "@chakra-ui/react"
+import { Button, Box, Flex, Heading } from "@chakra-ui/react"
 import { useState, useEffect } from "react"
 import { AdminLayout } from "@/Layouts/admin"
 import { AdminPanelContainer } from "../components/adminpanel-container"
 import { SearchBar } from "../components/searchbar"
 import { EntriesDropDown } from "./components/entries-drop-down"
 import { DropDownMenu } from "./components/drop-down-menu"
-import { ActiveStudentTable, GraduatedStudentTable } from "./components/table"
+import { StudentTable } from "./components/table"
 import { CreateStudentModal } from "./components/create-student-modal"
-import { getActiveStudents } from "@/services/API/admin-students.ts"
-// import { Student } from "@/types/admin-student"
 
 export const Students = () => {
   const [openModal, setOpenModal] = useState(false)
@@ -19,19 +17,6 @@ export const Students = () => {
     "Graduated Students",
   ]
   const [active, setActive] = useState(studentStatus[0])
-
-  useEffect(() => {
-    const fetchStudents = async () => {
-      try {
-        const activeStudents = await getActiveStudents()
-        console.log("Active students:", activeStudents)
-      } catch (error) {
-        console.error("Failed to fetch students:", error)
-      }
-    }
-
-    fetchStudents()
-  }, [])
 
   return (
     <AdminPanelContainer>
@@ -78,13 +63,7 @@ export const Students = () => {
           </Flex>
 
           {/* Showing different tables based on active state set by the button */}
-          {active === "Active Students" ? (
-            <ActiveStudentTable />
-          ) : active === "Graduated Students" ? (
-            <GraduatedStudentTable />
-          ) : (
-            <ActiveStudentTable />
-          )}
+          <StudentTable active={active} />
         </Flex>
       </AdminLayout>
     </AdminPanelContainer>
