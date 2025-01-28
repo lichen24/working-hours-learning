@@ -8,7 +8,7 @@ export interface Student {
     course: {
       name: string
     }
-  }
+  }[]
   studentProfile: {
     hasGraduated: boolean
     studyTrack: {
