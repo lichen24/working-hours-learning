@@ -8,6 +8,7 @@ import {
   Tr,
   Td,
   Flex,
+  Checkbox,
 } from "@chakra-ui/react"
 import GraduateIcon from "../../../../assets/admin-graduate-icon.png"
 import InspectIcon from "../../../../assets/admin-inspect-icon.png"
@@ -21,11 +22,15 @@ export const ActiveStudentTable = () => {
     <Box border="1px solid #EBEDF0">
       <Table variant="simple" gap="5px">
         <Thead bg="#F8F9FA" p="none">
-          <ActiveStudentsHeaders />
+          <Tr>
+            <ActiveStudentsHeaders />
+          </Tr>
         </Thead>
         <Tbody h="21px">
           <Tr fontWeight="500" color="#667085">
-            <Td>-</Td>
+            <Td>
+              <Checkbox />
+            </Td>
             <Td>-</Td>
             <Td>-</Td>
             <Td>-</Td>
@@ -68,7 +73,9 @@ export const GraduatedStudentTable = () => {
     <Box border="1px solid #EBEDF0">
       <Table variant="simple" gap="5px">
         <Thead bg="#F8F9FA" p="none">
-          <GraduatedStudentsHeaders />
+          <Tr>
+            <GraduatedStudentsHeaders />
+          </Tr>
         </Thead>
         <Tbody h="21px">
           <Tr fontWeight="500" color="#667085">
