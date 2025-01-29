@@ -12,7 +12,6 @@ import {
 } from "@chakra-ui/react"
 import { Link } from "@tanstack/react-router"
 import { useEffect, useState } from "react"
-import { Tag } from "../../../components/tag"
 import { projectServices } from "../../../services/API/project.ts"
 
 interface Props {
@@ -70,7 +69,12 @@ export const ProjectHistory = ({ profileId }: Props) => {
         <Table size={"sm"}>
           <Thead>
             <Tr bg={"#ECECEC"} color={"#8385A4"} border={border} h={"40px"}>
-              <Th color={"firma.shade"} fontWeight={"medium"} fontSize={"11px"}>
+              <Th
+                color={"firma.shade"}
+                fontWeight={"medium"}
+                fontSize={"11px"}
+                minW={"150px"}
+              >
                 Project Name
               </Th>
               <Th
@@ -78,10 +82,16 @@ export const ProjectHistory = ({ profileId }: Props) => {
                 color={"firma.shade"}
                 fontWeight={"medium"}
                 fontSize={"11px"}
+                minW={"200px"}
               >
                 Status
               </Th>
-              <Th color={"firma.shade"} fontWeight={"medium"} fontSize={"11px"}>
+              <Th
+                color={"firma.shade"}
+                fontWeight={"medium"}
+                fontSize={"11px"}
+                minW={"350px"}
+              >
                 Role
               </Th>
               <Th
@@ -112,12 +122,7 @@ export const ProjectHistory = ({ profileId }: Props) => {
                         {projectName}
                       </Link>
                     </Td>
-                    <Td
-                      border={border}
-                      fontWeight={"medium"}
-                      fontSize={"14px"}
-                      w={"200px"}
-                    >
+                    <Td border={border} fontWeight={"medium"} fontSize={"14px"}>
                       {status === "ONGOING" ? (
                         <Flex
                           bg={"#CCFFD4"}

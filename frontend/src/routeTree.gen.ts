@@ -21,6 +21,9 @@ import { Route as AdminProjectsImport } from './routes/admin/projects'
 import { Route as AdminDashboardImport } from './routes/admin/dashboard'
 import { Route as AuthStaffIndexImport } from './routes/_auth/staff/index'
 import { Route as AuthProjectsIndexImport } from './routes/_auth/projects/index'
+import { Route as AuthPrivacyIndexImport } from './routes/_auth/privacy/index'
+import { Route as AuthFaqIndexImport } from './routes/_auth/faq/index'
+import { Route as AuthAccessibilityIndexImport } from './routes/_auth/accessibility/index'
 import { Route as AuthProjectsProjectIdImport } from './routes/_auth/projects/$projectId'
 import { Route as AuthProfileProfileIdIndexImport } from './routes/_auth/profile.$profileId/index'
 import { Route as AuthProfileProfileIdEditImport } from './routes/_auth/profile.$profileId/edit'
@@ -110,6 +113,21 @@ const AuthProjectsIndexRoute = AuthProjectsIndexImport.update({
   getParentRoute: () => AuthRoute,
 } as any)
 
+const AuthPrivacyIndexRoute = AuthPrivacyIndexImport.update({
+  path: '/privacy/',
+  getParentRoute: () => AuthRoute,
+} as any)
+
+const AuthFaqIndexRoute = AuthFaqIndexImport.update({
+  path: '/faq/',
+  getParentRoute: () => AuthRoute,
+} as any)
+
+const AuthAccessibilityIndexRoute = AuthAccessibilityIndexImport.update({
+  path: '/accessibility/',
+  getParentRoute: () => AuthRoute,
+} as any)
+
 const AuthProjectsProjectIdRoute = AuthProjectsProjectIdImport.update({
   path: '/projects/$projectId',
   getParentRoute: () => AuthRoute,
@@ -185,6 +203,27 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthProjectsProjectIdImport
       parentRoute: typeof AuthImport
     }
+    '/_auth/accessibility/': {
+      id: '/_auth/accessibility/'
+      path: '/accessibility'
+      fullPath: '/accessibility'
+      preLoaderRoute: typeof AuthAccessibilityIndexImport
+      parentRoute: typeof AuthImport
+    }
+    '/_auth/faq/': {
+      id: '/_auth/faq/'
+      path: '/faq'
+      fullPath: '/faq'
+      preLoaderRoute: typeof AuthFaqIndexImport
+      parentRoute: typeof AuthImport
+    }
+    '/_auth/privacy/': {
+      id: '/_auth/privacy/'
+      path: '/privacy'
+      fullPath: '/privacy'
+      preLoaderRoute: typeof AuthPrivacyIndexImport
+      parentRoute: typeof AuthImport
+    }
     '/_auth/projects/': {
       id: '/_auth/projects/'
       path: '/projects'
@@ -249,6 +288,9 @@ declare module '@tanstack/react-router' {
 interface AuthRouteChildren {
   AuthIndexLazyRoute: typeof AuthIndexLazyRoute
   AuthProjectsProjectIdRoute: typeof AuthProjectsProjectIdRoute
+  AuthAccessibilityIndexRoute: typeof AuthAccessibilityIndexRoute
+  AuthFaqIndexRoute: typeof AuthFaqIndexRoute
+  AuthPrivacyIndexRoute: typeof AuthPrivacyIndexRoute
   AuthProjectsIndexRoute: typeof AuthProjectsIndexRoute
   AuthStaffIndexRoute: typeof AuthStaffIndexRoute
   AuthEventsIndexLazyRoute: typeof AuthEventsIndexLazyRoute
@@ -262,6 +304,9 @@ interface AuthRouteChildren {
 const AuthRouteChildren: AuthRouteChildren = {
   AuthIndexLazyRoute: AuthIndexLazyRoute,
   AuthProjectsProjectIdRoute: AuthProjectsProjectIdRoute,
+  AuthAccessibilityIndexRoute: AuthAccessibilityIndexRoute,
+  AuthFaqIndexRoute: AuthFaqIndexRoute,
+  AuthPrivacyIndexRoute: AuthPrivacyIndexRoute,
   AuthProjectsIndexRoute: AuthProjectsIndexRoute,
   AuthStaffIndexRoute: AuthStaffIndexRoute,
   AuthEventsIndexLazyRoute: AuthEventsIndexLazyRoute,
@@ -283,6 +328,9 @@ export interface FileRoutesByFullPath {
   '/admin/projects': typeof AdminProjectsRoute
   '/': typeof AuthIndexLazyRoute
   '/projects/$projectId': typeof AuthProjectsProjectIdRoute
+  '/accessibility': typeof AuthAccessibilityIndexRoute
+  '/faq': typeof AuthFaqIndexRoute
+  '/privacy': typeof AuthPrivacyIndexRoute
   '/projects': typeof AuthProjectsIndexRoute
   '/staff': typeof AuthStaffIndexRoute
   '/events': typeof AuthEventsIndexLazyRoute
@@ -301,6 +349,9 @@ export interface FileRoutesByTo {
   '/admin/projects': typeof AdminProjectsRoute
   '/': typeof AuthIndexLazyRoute
   '/projects/$projectId': typeof AuthProjectsProjectIdRoute
+  '/accessibility': typeof AuthAccessibilityIndexRoute
+  '/faq': typeof AuthFaqIndexRoute
+  '/privacy': typeof AuthPrivacyIndexRoute
   '/projects': typeof AuthProjectsIndexRoute
   '/staff': typeof AuthStaffIndexRoute
   '/events': typeof AuthEventsIndexLazyRoute
@@ -321,6 +372,9 @@ export interface FileRoutesById {
   '/admin/projects': typeof AdminProjectsRoute
   '/_auth/': typeof AuthIndexLazyRoute
   '/_auth/projects/$projectId': typeof AuthProjectsProjectIdRoute
+  '/_auth/accessibility/': typeof AuthAccessibilityIndexRoute
+  '/_auth/faq/': typeof AuthFaqIndexRoute
+  '/_auth/privacy/': typeof AuthPrivacyIndexRoute
   '/_auth/projects/': typeof AuthProjectsIndexRoute
   '/_auth/staff/': typeof AuthStaffIndexRoute
   '/_auth/events/': typeof AuthEventsIndexLazyRoute
@@ -342,6 +396,9 @@ export interface FileRouteTypes {
     | '/admin/projects'
     | '/'
     | '/projects/$projectId'
+    | '/accessibility'
+    | '/faq'
+    | '/privacy'
     | '/projects'
     | '/staff'
     | '/events'
@@ -359,6 +416,9 @@ export interface FileRouteTypes {
     | '/admin/projects'
     | '/'
     | '/projects/$projectId'
+    | '/accessibility'
+    | '/faq'
+    | '/privacy'
     | '/projects'
     | '/staff'
     | '/events'
@@ -377,6 +437,9 @@ export interface FileRouteTypes {
     | '/admin/projects'
     | '/_auth/'
     | '/_auth/projects/$projectId'
+    | '/_auth/accessibility/'
+    | '/_auth/faq/'
+    | '/_auth/privacy/'
     | '/_auth/projects/'
     | '/_auth/staff/'
     | '/_auth/events/'
@@ -431,6 +494,9 @@ export const routeTree = rootRoute
       "children": [
         "/_auth/",
         "/_auth/projects/$projectId",
+        "/_auth/accessibility/",
+        "/_auth/faq/",
+        "/_auth/privacy/",
         "/_auth/projects/",
         "/_auth/staff/",
         "/_auth/events/",
@@ -462,6 +528,18 @@ export const routeTree = rootRoute
     },
     "/_auth/projects/$projectId": {
       "filePath": "_auth/projects/$projectId.tsx",
+      "parent": "/_auth"
+    },
+    "/_auth/accessibility/": {
+      "filePath": "_auth/accessibility/index.tsx",
+      "parent": "/_auth"
+    },
+    "/_auth/faq/": {
+      "filePath": "_auth/faq/index.tsx",
+      "parent": "/_auth"
+    },
+    "/_auth/privacy/": {
+      "filePath": "_auth/privacy/index.tsx",
       "parent": "/_auth"
     },
     "/_auth/projects/": {
