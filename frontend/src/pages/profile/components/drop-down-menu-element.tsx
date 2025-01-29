@@ -50,26 +50,29 @@ export const MenuWithIcon = ({
             hasGraduated: prev.studentProfile?.hasGraduated ?? false,
             studyTrack: prev.studentProfile?.studyTrack || "",
             competenceTrack: prev.studentProfile?.competenceTrack || "",
+            shortTrackName: "",
           },
         }))
       } else if (type === "CompetenceTrack") {
         setter((prev) => ({
           ...prev,
           studentProfile: {
-            enrollmentYear: item as unknown as number,
+            enrollmentYear: prev.studentProfile?.enrollmentYear,
             hasGraduated: prev.studentProfile?.hasGraduated ?? false,
             studyTrack: prev.studentProfile?.studyTrack || "",
             competenceTrack: item.fullName,
+            shortTrackName: "",
           },
         }))
       } else {
         setter((prev) => ({
           ...prev,
           studentProfile: {
-            enrollmentYear: item as unknown as number,
+            enrollmentYear: prev.studentProfile?.enrollmentYear,
             hasGraduated: prev.studentProfile?.hasGraduated ?? false,
             studyTrack: item.fullName,
             competenceTrack: prev.studentProfile?.competenceTrack || "",
+            shortTrackName: "",
           },
         }))
       }
@@ -89,7 +92,7 @@ export const MenuWithIcon = ({
           border={"none"}
           color={"firma.text"}
           h={"50px"}
-          w={"15rem"}
+          w={{ lg: "235px" }}
           textAlign={"left"}
           _hover={{ boxShadow: "none" }}
         >
@@ -103,11 +106,11 @@ export const MenuWithIcon = ({
           </Text>
           <Text
             id={title}
-            w={"100%"}
             whiteSpace={"nowrap"}
             overflow={"hidden"}
             textOverflow={"ellipsis"}
             pb={"1rem"}
+            w={{ lg: "180px" }}
           >
             {value}
           </Text>

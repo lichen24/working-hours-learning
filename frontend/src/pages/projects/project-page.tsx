@@ -1,4 +1,4 @@
-import { Button, Divider, Flex, Spacer, Text } from "@chakra-ui/react"
+import { Button, Divider, Flex, Spacer, Text, Icon } from "@chakra-ui/react"
 import { useRef } from "react"
 import {
   Modal,
@@ -19,6 +19,7 @@ import { Route } from "../../routes/_auth/projects/$projectId"
 import { dateFormat } from "../../utils/date-utils"
 import { CreateTable } from "./components/create-table"
 import { ApplyPositionForm } from "./components/apply-position-form"
+import { sendProjectApplication } from "../../services/API/project"
 import { Breadcrumbs } from "@/components/breadcrumbs"
 
 export const ProjectPage = () => {
@@ -26,7 +27,6 @@ export const ProjectPage = () => {
   const [currentProjectMembers, setCurrentProjectMembers] = useState(true)
   const { user } = useAuth()
   const [isOpen, setIsOpen] = useState(false)
-  const formRef = useRef<{ submitForm: () => void }>(null)
   const isMember = project.projectMembers.some(
     ({ userId }) => userId === user?.id
   )
@@ -36,6 +36,40 @@ export const ProjectPage = () => {
   }
   const closeModal = () => setIsOpen(false)
 
+  const formRef = useRef<{ submitForm: () => void }>(null)
+  const [submitMessage, setSubmitMessage] = useState<string>("")
+
+  // process data after submit button is pressed
+  const handleSubmit = (
+    applicationText: string,
+    positionId: string,
+    priority: string
+  ) => {
+    // get available position from backend
+    //const position = project.openPositionsOnProject[0]
+    const position = project.openPositionsOnProject.find(
+      (pos) => pos.id === positionId
+    )
+
+    if (!position) {
+      setSubmitMessage("Position not found.")
+      return
+    }
+    const data = {
+      openPositionId: positionId,
+      body: applicationText,
+      role: position.role,
+      priority: priority === "high" ? 2 : priority === "medium" ? 1 : 0,
+    }
+
+    sendProjectApplication(data)
+      .then(() => {
+        setSubmitMessage("Application submitted successfully!")
+      })
+      .catch(() => {
+        setSubmitMessage("Failed to submit application.")
+      })
+  }
   useEffect(() => {
     window.scrollTo(0, 0)
   }, [])
@@ -169,6 +203,12 @@ export const ProjectPage = () => {
                 <Text pr={4}>{dateFormat(project.endDate)}</Text>
               </>
             )}
+            
+          </Flex>
+          <Flex align="center">
+              <Icon as={BsCalendar} color="firma.red" mr={"4px"} />
+              {/* TODO once data is in backend */}
+              <Text color="firma.red">Application Deadline: TODO</Text>
           </Flex>
         </Flex>
 

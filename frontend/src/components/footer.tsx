@@ -69,7 +69,13 @@ export const Footer = () => {
                 <Link href="/"> Playbook </Link>
               </ListItem>
               <ListItem>
-                <Link href="/"> FAQS </Link>
+                <Link href="/faq"> FAQS </Link>
+              </ListItem>
+              <ListItem>
+                <Link href="/privacy"> Privacy Policy </Link>
+              </ListItem>
+              <ListItem>
+                <Link href="/accessibility"> Accessibility Policy </Link>
               </ListItem>
             </UnorderedList>
           </Box>
