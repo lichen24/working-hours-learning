@@ -2,21 +2,11 @@ import { Button, Box, Flex, Heading } from "@chakra-ui/react"
 import { useState, useEffect } from "react"
 import { AdminLayout } from "@/Layouts/admin"
 import { AdminPanelContainer } from "../components/adminpanel-container"
-import { SearchBar } from "../components/searchbar"
-import { EntriesDropDown } from "./components/entries-drop-down"
-import { DropDownMenu } from "./components/drop-down-menu"
-import { StudentTable } from "./components/table"
 import { CreateStudentModal } from "./components/create-student-modal"
+import { StudentTable } from "./components/student-table"
 
 export const Students = () => {
   const [openModal, setOpenModal] = useState(false)
-
-  const studentStatus = [
-    "Active Students",
-    "Inactive Students",
-    "Graduated Students",
-  ]
-  const [active, setActive] = useState(studentStatus[0])
 
   return (
     <AdminPanelContainer>
@@ -34,36 +24,7 @@ export const Students = () => {
             </Button>
             {openModal && <CreateStudentModal closeModal={setOpenModal} />}
           </Flex>
-
-          <Flex
-            gap="35px"
-            border="1px solid #EBEDF0"
-            borderBottom="none"
-            p="10px"
-          >
-            <Flex gap="35px">
-              <EntriesDropDown />
-              {studentStatus.map((studentStatus, index) => (
-                <Button
-                  key={index}
-                  isActive={active === studentStatus}
-                  onClick={() => setActive(studentStatus)}
-                  variant={active === studentStatus ? "blue" : "white"}
-                  w="180px"
-                  h="50px"
-                  m="none"
-                >
-                  {studentStatus}
-                </Button>
-              ))}
-              <SearchBar />
-              <DropDownMenu title="Course" option="Select" />
-              <DropDownMenu title="Mark" option="All type" />
-            </Flex>
-          </Flex>
-
-          {/* Showing different tables based on active state set by the button */}
-          <StudentTable active={active} />
+          <StudentTable />
         </Flex>
       </AdminLayout>
     </AdminPanelContainer>
