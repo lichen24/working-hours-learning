@@ -30,7 +30,7 @@ export const AdminTable = ({
   controls,
 }: Props) => {
   return (
-    <Flex direction="column" maxW="100%" w="90%">
+    <Flex direction="column" w="1540px">
       <Box border="1px solid #EBEDF0">
         {/* Table toolbar */}
         <Flex gap="35px" p="15px">
