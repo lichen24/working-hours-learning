@@ -156,7 +156,7 @@ export const MenuElement = ({
 
   return (
     <>
-      <Menu>
+      <Menu closeOnSelect={false}>
         <MenuButton
           as={Button}
           rightIcon={<BsChevronDown />}
