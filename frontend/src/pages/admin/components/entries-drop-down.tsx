@@ -1,6 +1,7 @@
 import { Flex, Text, Select } from "@chakra-ui/react"
 import { BsChevronDown } from "react-icons/bs"
 
+// TODO: functionality
 export const EntriesDropDown = () => {
   return (
     <Flex gap="5px" alignItems="center" h="50px">
