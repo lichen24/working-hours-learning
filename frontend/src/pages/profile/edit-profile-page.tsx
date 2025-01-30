@@ -31,6 +31,20 @@ export const EditProfile = () => {
     window.scrollTo(0, 0)
   }, [])
 
+  const removeSkillsAndRoles = async () => {
+    profile.roles.forEach(async (role) => {
+      if (!profileData.roles.some((r) => r.id === role.id)) {
+        await roleServices.removeRoleFromUser(profile.id, { role: role.id })
+      }
+    })
+
+    profile.skills.forEach(async (skill) => {
+      if (!profileData.skills.some((s) => s.id === skill.id)) {
+        await skillServices.removeSkillFromUser(profile.id, { skill: skill.id })
+      }
+    })
+  }
+
   const addSkillsAndRoles = async () => {
     profileData.roles.forEach(async (role) => {
       const roleData = { role: role.id, isInterested: role.isInterested }
@@ -70,6 +84,7 @@ export const EditProfile = () => {
       studentProfile
     )
 
+    removeSkillsAndRoles()
     addSkillsAndRoles()
 
     if (basicProfile === 200 && studentProfileResult === 200) {

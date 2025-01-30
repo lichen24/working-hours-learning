@@ -147,11 +147,7 @@ export const MenuElement = ({
   }
 
   const handleMenuItemClick = (item: RoleOnUser) => {
-    if (
-      selectedItems.some(
-        (selectedItem: RoleOnUser) => selectedItem.id === item.id
-      )
-    ) {
+    if (selectedItems.some((i: RoleOnUser) => i.id === item.id)) {
       removeItem(item)
       return
     }
