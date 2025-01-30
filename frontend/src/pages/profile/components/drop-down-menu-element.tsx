@@ -143,15 +143,19 @@ export const MenuElement = ({
   setSelectedItems,
 }: MenuProps) => {
   const removeItem = (item: RoleOnUser) => {
-    setSelectedItems(selectedItems.filter((i: any) => i !== item))
+    setSelectedItems(selectedItems.filter((i: any) => i.id !== item.id))
   }
 
   const handleMenuItemClick = (item: RoleOnUser) => {
-    if (selectedItems.includes(item)) {
+    if (
+      selectedItems.some(
+        (selectedItem: RoleOnUser) => selectedItem.id === item.id
+      )
+    ) {
       removeItem(item)
       return
     }
-    setSelectedItems(selectedItems.concat(item))
+    setSelectedItems([...selectedItems, item])
   }
 
   return (
