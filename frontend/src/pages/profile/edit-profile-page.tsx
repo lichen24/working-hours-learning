@@ -31,23 +31,6 @@ export const EditProfile = () => {
     window.scrollTo(0, 0)
   }, [])
 
-  const updateSkillsAndRoles = async () => {
-    await removeSkillsAndRoles()
-    setTimeout(async () => {
-      await addSkillsAndRoles()
-    }, 10)
-  }
-
-  const removeSkillsAndRoles = async () => {
-    profile.roles.forEach(async (role) => {
-      await roleServices.removeRoleFromUser(profile.id, { role: role.id })
-    })
-
-    profile.skills.forEach(async (skill) => {
-      await skillServices.removeSkillFromUser(profile.id, { skill: skill.id })
-    })
-  }
-
   const addSkillsAndRoles = async () => {
     profileData.roles.forEach(async (role) => {
       const roleData = { role: role.id, isInterested: role.isInterested }
@@ -64,10 +47,6 @@ export const EditProfile = () => {
     const studyTrackId = studyTracks.filter(
       (track) => track.fullName === profileData.studentProfile?.studyTrack
     )[0].id
-
-    const shortTrackName = studyTracks.find(
-      (track) => track.fullName === profileData.studentProfile?.studyTrack
-    )?.shortName
 
     const competenceId = competenceTracks.filter(
       (track) => track.fullName === profileData.studentProfile?.competenceTrack
@@ -91,19 +70,19 @@ export const EditProfile = () => {
       studentProfile
     )
 
-    updateSkillsAndRoles()
+    addSkillsAndRoles()
 
     if (basicProfile === 200 && studentProfileResult === 200) {
       toast({
         title: "Profile Saved",
         description: "Successfully saved your changes",
         status: "success",
-        duration: 2500,
+        duration: 1500,
         isClosable: true,
       })
       setTimeout(() => {
         window.location.href = `/profile/${profile.id}`
-      }, 2000)
+      }, 1500)
     } else {
       toast({
         title: "Error",
