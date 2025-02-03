@@ -7,7 +7,7 @@ export const ForgotPassImg = () => {
   const [isBigScreen] = useMediaQuery("(min-width: 1600px)")
 
   return (
-    <Flex>
+    <Flex minH="100vh">
       {isBigScreen && (
         <Box overflow="hidden" position="relative">
           <Image
