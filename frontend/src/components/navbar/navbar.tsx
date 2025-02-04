@@ -49,21 +49,15 @@ export const Navbar = () => {
             </Text>
           </Link>
         </Flex>
-
         <Spacer />
-
         {/* Navigation links – on large screens */}
         {isLargerThanMenuDrawerBreakpointWidth && <NavbarRoutes />}
-
         <Spacer />
-
-        <NotificationMenu />
-
+        *<NotificationMenu />
         {/* Profile dropdown menu – on large screens */}
         {isLargerThanMenuDrawerBreakpointWidth && (
           <ProfileMenu available={available} setAvailable={setAvailable} />
         )}
-
         {/* Hamburger menu – on small screens */}
         {!isLargerThanMenuDrawerBreakpointWidth && (
           <HamburgerMenu available={available} setAvailable={setAvailable} />
