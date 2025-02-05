@@ -13,7 +13,12 @@ import {
 import { Dispatch, SetStateAction, useState } from "react"
 import { BsChevronDown } from "react-icons/bs"
 import { IconBox } from "../../../components/icon-box"
-import { CompetenceTrack, Profile, RoleOnUser } from "../../../types/profile"
+import {
+  CompetenceTrack,
+  Profile,
+  RoleOnUser,
+  SkillOnUser,
+} from "../../../types/profile"
 
 interface MenuWithIconProps {
   icon: React.ReactNode
@@ -141,6 +146,7 @@ export const MenuElement = ({
   values,
   selectedItems,
   setSelectedItems,
+  profileData,
 }: MenuProps) => {
   const removeItem = (item: RoleOnUser) => {
     setSelectedItems(selectedItems.filter((i: any) => i.id !== item.id))
@@ -180,6 +186,15 @@ export const MenuElement = ({
                   value={value.name}
                   key={value.id}
                   onClick={() => handleMenuItemClick(value)}
+                  isDisabled={
+                    (profileData.roles.some(
+                      (role: RoleOnUser) => role.id === value.id
+                    ) ||
+                      profileData.skills.some(
+                        (skill: SkillOnUser) => skill.id === value.id
+                      )) &&
+                    !selectedItems.some((item: any) => item.id === value.id)
+                  }
                 >
                   {value.name}
                 </MenuItemOption>
