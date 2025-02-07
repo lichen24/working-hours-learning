@@ -72,8 +72,9 @@ export const ProjectHistory = ({ profileId }: Props) => {
               <Th
                 color={"firma.shade"}
                 fontWeight={"medium"}
-                fontSize={"11px"}
+                fontSize={"12px"}
                 minW={"150px"}
+                textTransform={"capitalize"}
               >
                 Project Name
               </Th>
@@ -81,16 +82,18 @@ export const ProjectHistory = ({ profileId }: Props) => {
                 border={border}
                 color={"firma.shade"}
                 fontWeight={"medium"}
-                fontSize={"11px"}
+                fontSize={"12px"}
                 minW={"200px"}
+                textTransform={"capitalize"}
               >
                 Status
               </Th>
               <Th
                 color={"firma.shade"}
                 fontWeight={"medium"}
-                fontSize={"11px"}
+                fontSize={"12px"}
                 minW={"350px"}
+                textTransform={"capitalize"}
               >
                 Role
               </Th>
@@ -98,7 +101,8 @@ export const ProjectHistory = ({ profileId }: Props) => {
                 border={border}
                 color={"firma.shade"}
                 fontWeight={"medium"}
-                fontSize={"11px"}
+                fontSize={"12px"}
+                textTransform={"capitalize"}
               >
                 Date
               </Th>

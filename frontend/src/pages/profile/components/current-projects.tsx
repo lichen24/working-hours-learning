@@ -66,7 +66,7 @@ export const CurrentProjects = ({ profileId }: Props) => {
 
   return (
     <Flex direction={"column"} pt={"20px"}>
-      <Text color={"firma.shade"}>PROJECT HISTORY</Text>
+      <Text color={"firma.shade"}>OWN PROJECTS</Text>
 
       <TableContainer mt={"10px"}>
         <Table size={"sm"}>
@@ -75,16 +75,18 @@ export const CurrentProjects = ({ profileId }: Props) => {
               <Th
                 color={"firma.shade"}
                 fontWeight={"medium"}
-                fontSize={"11px"}
+                fontSize={"12px"}
                 minW={"150px"}
+                textTransform={"capitalize"}
               >
                 Project Name
               </Th>
               <Th
                 color={"firma.shade"}
                 fontWeight={"medium"}
-                fontSize={"11px"}
+                fontSize={"12px"}
                 minW={"350px"}
+                textTransform={"capitalize"}
               >
                 Role
               </Th>
@@ -92,8 +94,9 @@ export const CurrentProjects = ({ profileId }: Props) => {
                 border={border}
                 color={"firma.shade"}
                 fontWeight={"medium"}
-                fontSize={"11px"}
+                fontSize={"12px"}
                 w={"200px"}
+                textTransform={"capitalize"}
               >
                 Project Type
               </Th>
@@ -101,8 +104,9 @@ export const CurrentProjects = ({ profileId }: Props) => {
                 border={border}
                 color={"firma.shade"}
                 fontWeight={"medium"}
-                fontSize={"11px"}
+                fontSize={"12px"}
                 w={"150px"}
+                textTransform={"capitalize"}
               >
                 Starting Date
               </Th>
