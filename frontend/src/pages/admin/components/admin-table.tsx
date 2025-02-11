@@ -10,7 +10,6 @@ import {
   Flex,
   Checkbox,
 } from "@chakra-ui/react"
-import { EntriesDropDown } from "./entries-drop-down.tsx"
 import OrderIcon from "../../../assets/admin-order-icon.png"
 
 interface Props {
@@ -30,13 +29,10 @@ export const AdminTable = ({
   controls,
 }: Props) => {
   return (
-    <Flex direction="column" w="1540px">
+    <Flex direction="column" maxW="1540px">
       <Box border="1px solid #EBEDF0">
         {/* Table toolbar */}
-        <Flex gap="35px" p="15px">
-          <EntriesDropDown />
-          {controls ?? <></>}
-        </Flex>
+        <Flex m="15px">{controls ?? <></>}</Flex>
 
         <Table
           variant="simple"
@@ -45,7 +41,7 @@ export const AdminTable = ({
           fontSize="14px"
           color="#2B2E48"
           __css={{
-            "table-layout": "fixed",
+            tableLayout: "fixed",
             w: "100%",
           }}
         >

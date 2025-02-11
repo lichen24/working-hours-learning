@@ -11,7 +11,7 @@ export const Students = () => {
   return (
     <AdminPanelContainer>
       <AdminLayout>
-        <Flex direction="column" w="1540px">
+        <Flex direction="column">
           <Flex justifyContent="space-between">
             <Heading p="7"> Students </Heading>
             <Button
