@@ -1,4 +1,5 @@
 import {
+  Box,
   Flex,
   Table,
   TableContainer,
@@ -11,15 +12,41 @@ import {
 } from "@chakra-ui/react"
 import { Link } from "@tanstack/react-router"
 import { useEffect, useState } from "react"
-import { Tag } from "../../../components/tag"
+import { projectServices } from "../../../services/API/project.ts"
 
-export const ProjectHistory = () => {
+interface Props {
+  profileId: String
+}
+
+interface ProjectHistory {
+  id: string
+  projectName: string
+  status: string
+  role: string[]
+  startDate: Date
+  endDate: Date
+}
+
+export const ProjectHistory = ({ profileId }: Props) => {
   const border = "1px solid #E9ECEF"
-  const [projectHistory, setProjectHistory] = useState([])
+  const [projectHistory, setProjectHistory] = useState<ProjectHistory[]>([])
 
-  const getData = () => {
-    // const data = await fetchProjectHistory()
-    setProjectHistory([]) // TODO - after backend is ready
+  const getData = async () => {
+    const projects = await projectServices.getProjects()
+
+    const history = projects.flatMap((project) =>
+      project.projectMembers
+        .filter((projectMembers) => projectMembers.userId === profileId)
+        .map((projectMembers) => ({
+          id: project.id,
+          projectName: project.name,
+          status: project.status,
+          role: projectMembers.roles,
+          startDate: projectMembers.joinedAt,
+          endDate: projectMembers.leftAt,
+        }))
+    )
+    setProjectHistory(history)
   }
 
   useEffect(() => {
@@ -41,20 +68,57 @@ export const ProjectHistory = () => {
       <TableContainer mt={"10px"}>
         <Table size={"sm"}>
           <Thead>
-            <Tr bg={"#F8F9FA"} color={"#8385A4"} border={border} h={"40px"}>
-              <Th>Project Name</Th>
-              <Th border={border}>Role</Th>
-              <Th>Start Date</Th>
-              <Th border={border}>End Date</Th>
+            <Tr bg={"#ECECEC"} color={"#8385A4"} border={border} h={"40px"}>
+              <Th
+                color={"firma.shade"}
+                fontWeight={"medium"}
+                fontSize={"12px"}
+                minW={"150px"}
+                textTransform={"capitalize"}
+              >
+                Project Name
+              </Th>
+              <Th
+                border={border}
+                color={"firma.shade"}
+                fontWeight={"medium"}
+                fontSize={"12px"}
+                minW={"200px"}
+                textTransform={"capitalize"}
+              >
+                Status
+              </Th>
+              <Th
+                color={"firma.shade"}
+                fontWeight={"medium"}
+                fontSize={"12px"}
+                minW={"350px"}
+                textTransform={"capitalize"}
+              >
+                Role
+              </Th>
+              <Th
+                border={border}
+                color={"firma.shade"}
+                fontWeight={"medium"}
+                fontSize={"12px"}
+                textTransform={"capitalize"}
+              >
+                Date
+              </Th>
             </Tr>
           </Thead>
 
           <Tbody>
             {projectHistory.map(
-              ({ id, projectName, role, startDate, endDate }) => {
+              ({ id, projectName, status, role, startDate, endDate }) => {
                 return (
-                  <Tr key={projectName} bg={"white"} border={border}>
-                    <Td _hover={{ color: "firma.main" }}>
+                  <Tr key={projectName} border={"2px solid #E9ECEF"}>
+                    <Td
+                      _hover={{ color: "firma.main" }}
+                      fontWeight={"medium"}
+                      fontSize={"14px"}
+                    >
                       <Link
                         to={"/projects/$projectId"}
                         params={{ projectId: id }}
@@ -62,15 +126,96 @@ export const ProjectHistory = () => {
                         {projectName}
                       </Link>
                     </Td>
-
-                    <Td border={border}>{role}</Td>
-
-                    <Td w={"125px"}>
-                      <Tag text={startDate} />
+                    <Td border={border} fontWeight={"medium"} fontSize={"14px"}>
+                      {status === "ONGOING" ? (
+                        <Flex
+                          bg={"#CCFFD4"}
+                          borderRadius={"full"}
+                          w={"90px"}
+                          h={"30px"}
+                          ml={"5px"}
+                          mr={"5px"}
+                          justifyContent={"center"}
+                          alignItems={"center"}
+                          color={"#2F953F"}
+                        >
+                          Ongoing
+                        </Flex>
+                      ) : status === "UPCOMING" ? (
+                        <Flex
+                          bg={"#FFEECC"}
+                          borderRadius={"full"}
+                          w={"100px"}
+                          h={"30px"}
+                          ml={"5px"}
+                          mr={"5px"}
+                          justifyContent={"center"}
+                          alignItems={"center"}
+                          color={"#DE9E21"}
+                        >
+                          Upcoming
+                        </Flex>
+                      ) : (
+                        <Flex
+                          bg={"firma.main"}
+                          borderRadius={"full"}
+                          w={"100px"}
+                          h={"30px"}
+                          ml={"5px"}
+                          mr={"5px"}
+                          justifyContent={"center"}
+                          alignItems={"center"}
+                          color={"white"}
+                        >
+                          Completed
+                        </Flex>
+                      )}
                     </Td>
-
-                    <Td w={"125px"} border={border}>
-                      <Tag text={endDate} />
+                    <Td border={border} fontWeight={"medium"} fontSize={"14px"}>
+                      {role.map((r, index) => (
+                        <span key={r}>
+                          {r}
+                          {index < role.length - 1 && ", "}
+                        </span>
+                      ))}
+                    </Td>
+                    <Td border={border} fontWeight={"medium"} fontSize={"14px"}>
+                      <Flex direction={"row"} alignItems={"center"}>
+                        <Flex color={"firma.shade"}>From: </Flex>
+                        <Flex
+                          bg={"#ECECEC"}
+                          border={border}
+                          borderRadius={"full"}
+                          w={"100px"}
+                          h={"30px"}
+                          ml={"5px"}
+                          mr={"5px"}
+                          justifyContent={"center"}
+                          alignItems={"center"}
+                        >
+                          {new Date(startDate)
+                            .toLocaleDateString()
+                            .replace(/\//g, "-")}{" "}
+                        </Flex>
+                        <Flex color={"firma.shade"}>To: </Flex>
+                        <Flex
+                          bg={"#ECECEC"}
+                          border={border}
+                          borderRadius={"full"}
+                          w={"100px"}
+                          h={"30px"}
+                          ml={"5px"}
+                          mr={"5px"}
+                          justifyContent={"center"}
+                          alignItems={"center"}
+                        >
+                          {endDate
+                            ? new Date(endDate)
+                                .toLocaleDateString()
+                                .replace(/\//g, "-")
+                            : "Ongoing"}
+                        </Flex>
+                      </Flex>
                     </Td>
                   </Tr>
                 )

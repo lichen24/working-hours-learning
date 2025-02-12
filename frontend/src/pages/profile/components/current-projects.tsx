@@ -12,13 +12,42 @@ import {
 import { Link } from "@tanstack/react-router"
 import { useEffect, useState } from "react"
 import { Tag } from "../../../components/tag"
+import { projectServices } from "@/services/API/project"
 
-export const CurrentProjects = () => {
-  const [currentProjects, setCurrentProjects] = useState([])
+interface Props {
+  profileId: String
+}
+
+interface CurrentProjects {
+  id: string
+  projectName: string
+  type: string
+  role: string[]
+  startDate: Date
+}
+
+export const CurrentProjects = ({ profileId }: Props) => {
+  const [currentProjects, setCurrentProjects] = useState<CurrentProjects[]>([])
 
   const getData = async () => {
-    // const data = await fetchCurrentProjects()
-    setCurrentProjects([]) // TODO - after backend is ready
+    const projects = await projectServices.getProjects()
+
+    const current = projects.flatMap((project) =>
+      project.projectMembers
+        .filter(
+          (projectMembers) =>
+            projectMembers.userId === profileId &&
+            projectMembers.leftAt === null
+        )
+        .map((projectMembers) => ({
+          id: project.id,
+          projectName: project.name,
+          role: projectMembers.roles,
+          type: project.type,
+          startDate: projectMembers.joinedAt,
+        }))
+    )
+    setCurrentProjects(current)
   }
 
   useEffect(() => {
@@ -37,41 +66,123 @@ export const CurrentProjects = () => {
 
   return (
     <Flex direction={"column"} pt={"20px"}>
-      <Text color={"firma.shade"}>CURRENT PROJECTS</Text>
+      <Text color={"firma.shade"}>OWN PROJECTS</Text>
 
       <TableContainer mt={"10px"}>
         <Table size={"sm"}>
           <Thead>
-            <Tr bg={"#F8F9FA"} color={"#8385A4"} border={border} h={"40px"}>
-              <Th>Project Name</Th>
-              <Th border={border}>Role</Th>
-              <Th>Start Date</Th>
+            <Tr bg={"#ECECEC"} color={"#8385A4"} border={border} h={"40px"}>
+              <Th
+                color={"firma.shade"}
+                fontWeight={"medium"}
+                fontSize={"12px"}
+                minW={"150px"}
+                textTransform={"capitalize"}
+              >
+                Project Name
+              </Th>
+              <Th
+                color={"firma.shade"}
+                fontWeight={"medium"}
+                fontSize={"12px"}
+                minW={"350px"}
+                textTransform={"capitalize"}
+              >
+                Role
+              </Th>
+              <Th
+                border={border}
+                color={"firma.shade"}
+                fontWeight={"medium"}
+                fontSize={"12px"}
+                w={"200px"}
+                textTransform={"capitalize"}
+              >
+                Project Type
+              </Th>
+              <Th
+                border={border}
+                color={"firma.shade"}
+                fontWeight={"medium"}
+                fontSize={"12px"}
+                w={"150px"}
+                textTransform={"capitalize"}
+              >
+                Starting Date
+              </Th>
             </Tr>
           </Thead>
 
           <Tbody>
-            {currentProjects.map(({ id, projectName, role, startDate }) => {
-              return (
-                <Tr key={projectName} bg={"white"} border={border}>
-                  <Td _hover={{ color: "firma.main" }}>
-                    <Link
-                      to={"/projects/$projectId"}
-                      params={{ projectId: id }}
+            {currentProjects.map(
+              ({ id, projectName, role, type, startDate }) => {
+                return (
+                  <Tr key={projectName} border={"2px solid #E9ECEF"}>
+                    <Td
+                      _hover={{ color: "firma.main" }}
+                      fontWeight={"medium"}
+                      fontSize={"14px"}
                     >
-                      {projectName}
-                    </Link>
-                  </Td>
+                      <Link
+                        to={"/projects/$projectId"}
+                        params={{ projectId: id }}
+                      >
+                        {projectName}
+                      </Link>
+                    </Td>
 
-                  <Td border={border}>{role}</Td>
-
-                  <Td w={"125px"}>
-                    <Flex wrap={"wrap"} align={"center"}>
-                      <Tag text={startDate} />
-                    </Flex>
-                  </Td>
-                </Tr>
-              )
-            })}
+                    <Td border={border} fontWeight={"medium"} fontSize={"14px"}>
+                      {role.map((r, index) => (
+                        <span key={r}>
+                          {r}
+                          {index < role.length - 1 && ", "}
+                        </span>
+                      ))}
+                    </Td>
+                    <Td border={border} fontWeight={"medium"} fontSize={"14px"}>
+                      {type === "Internal" ? (
+                        <Flex
+                          bg={"#FBECD1"}
+                          borderRadius={"full"}
+                          border={"1px"}
+                          borderColor={"#DE9E21"}
+                          w={"90px"}
+                          h={"30px"}
+                          ml={"5px"}
+                          mr={"5px"}
+                          justifyContent={"center"}
+                          alignItems={"center"}
+                          color={"#2F953F"}
+                        >
+                          Internal
+                        </Flex>
+                      ) : (
+                        <Flex
+                          bg={"#E6F7FA"}
+                          borderRadius={"full"}
+                          border={"1px"}
+                          borderColor={"#B3E7EF"}
+                          w={"100px"}
+                          h={"30px"}
+                          ml={"5px"}
+                          mr={"5px"}
+                          justifyContent={"center"}
+                          alignItems={"center"}
+                          color={"black"}
+                        >
+                          External
+                        </Flex>
+                      )}
+                    </Td>
+                    <Td border={border} fontWeight={"medium"} fontSize={"14px"}>
+                      {new Date(startDate)
+                        .toLocaleDateString()
+                        .replace(/\//g, "-")}{" "}
+                    </Td>
+                  </Tr>
+                )
+              }
+            )}
           </Tbody>
         </Table>
       </TableContainer>
