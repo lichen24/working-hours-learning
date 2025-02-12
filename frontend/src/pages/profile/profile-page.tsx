@@ -59,7 +59,7 @@ export const Profile = () => {
     const tabParam = urlParams.get("tab")
 
     if (tabParam === "current") {
-      setSelectedTab(1)
+      setSelectedTab(3)
     } else {
       setSelectedTab(0)
     }
