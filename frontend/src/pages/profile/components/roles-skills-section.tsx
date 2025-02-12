@@ -1,0 +1,148 @@
+import { Flex, FormControl, FormLabel } from "@chakra-ui/react"
+import { Dispatch, SetStateAction, useEffect, useState } from "react"
+import { Profile, RoleOnUser, SkillOnUser } from "../../../types/profile"
+import { MenuElement } from "./drop-down-menu-element"
+
+interface RoleProps {
+  profile: Profile
+  setProfile: Dispatch<SetStateAction<Profile>>
+  roles: RoleOnUser[]
+}
+
+export const SelectRoles = ({ profile, setProfile, roles }: RoleProps) => {
+  const [selectedRoles, setSelectedRoles] = useState(
+    profile.roles.filter((r) => r.isInterested === true)
+  ) // roles that the user has set as interesting
+
+  const [selectedNotInterestedRoles, setSelectedNotInterestedRoles] = useState(
+    profile.roles.filter((r) => r.isInterested === false)
+  ) // roles the user has selected as not interesting
+
+  useEffect(() => {
+    const updatedRoles: RoleOnUser[] = [
+      ...selectedRoles.map((role) => {
+        const result: RoleOnUser = {
+          id: role.id,
+          name: role.name,
+          isInterested: true,
+        }
+        return result
+      }),
+      ...selectedNotInterestedRoles.map((role) => {
+        const result: RoleOnUser = {
+          id: role.id,
+          name: role.name,
+          isInterested: false,
+        }
+        return result
+      }),
+    ]
+    setProfile((prev) => ({ ...prev, roles: updatedRoles }))
+  }, [selectedNotInterestedRoles, selectedRoles])
+
+  return (
+    <Flex direction={"row"}>
+      <Flex direction={"column"} mt={"20px"} flex={1}>
+        <FormControl>
+          <FormLabel fontSize={"15px"} mt={"20px"}>
+            Interested In Roles
+          </FormLabel>
+
+          <MenuElement
+            values={roles}
+            selectedItems={selectedRoles}
+            setSelectedItems={setSelectedRoles}
+            profileData={profile}
+          />
+        </FormControl>
+      </Flex>
+
+      <Flex direction={"column"} mt={"20px"} flex={1}>
+        <FormControl>
+          <FormLabel fontSize={"15px"} mt={"20px"}>
+            Not Interested In Roles
+          </FormLabel>
+
+          <MenuElement
+            values={roles}
+            selectedItems={selectedNotInterestedRoles}
+            setSelectedItems={setSelectedNotInterestedRoles}
+            profileData={profile}
+          />
+        </FormControl>
+      </Flex>
+    </Flex>
+  )
+}
+
+interface SkillProps {
+  profile: Profile
+  setProfile: Dispatch<SetStateAction<Profile>>
+  skills: SkillOnUser[]
+}
+
+export const SelectSkills = ({ profile, setProfile, skills }: SkillProps) => {
+  const [selectedSkills, setSelectedSkills] = useState(
+    profile.skills.filter((s) => s.wantToLearn === false)
+  ) // Skills that the user has set as learned
+
+  const [skillsToLearn, setSkillsToLearn] = useState(
+    profile.skills.filter((s) => s.wantToLearn === true)
+  ) // Skills that the user wants to learn
+
+  useEffect(() => {
+    const updatedSkills: SkillOnUser[] = [
+      ...selectedSkills.map((skill) => {
+        const result: SkillOnUser = {
+          id: skill.id,
+          name: skill.name,
+          wantToLearn: false,
+        }
+        return result
+      }),
+      ...skillsToLearn.map((skill) => {
+        const result: SkillOnUser = {
+          id: skill.id,
+          name: skill.name,
+          wantToLearn: true,
+        }
+        return result
+      }),
+    ]
+    setProfile((prev) => ({ ...prev, skills: updatedSkills }))
+  }, [skillsToLearn, selectedSkills])
+
+  return (
+    <Flex direction={"row"}>
+      <Flex direction={"column"} mt={"20px"} flex={1}>
+        <FormControl>
+          <FormLabel fontSize={"15px"} mt={"20px"}>
+            My Skills
+          </FormLabel>
+
+          <MenuElement
+            values={skills}
+            selectedItems={selectedSkills}
+            setSelectedItems={setSelectedSkills}
+            profileData={profile}
+          />
+        </FormControl>
+      </Flex>
+
+      <Flex direction={"column"} mt={"20px"} flex={1}>
+        <FormControl>
+          <FormLabel fontSize={"15px"} mt={"20px"}>
+            Skills I Would Like To Learn
+          </FormLabel>
+
+          <MenuElement
+            values={skills}
+            selectedItems={skillsToLearn}
+            setSelectedItems={setSkillsToLearn}
+            profileData={profile}
+          />
+        </FormControl>
+      </Flex>
+    </Flex>
+  )
+}

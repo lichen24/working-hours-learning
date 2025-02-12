@@ -1,38 +1,44 @@
 import { Box, Button, Flex, Image, Text, useClipboard } from "@chakra-ui/react"
-import { Link } from "@tanstack/react-router"
+import { useState } from "react"
+import { BiMailSend } from "react-icons/bi"
 import { BsDiscord, BsLinkedin } from "react-icons/bs"
 import { GoMail } from "react-icons/go"
-import { BiMailSend } from "react-icons/bi"
 import { StaffProfile } from "../../../types/staff"
-import { useState } from "react"
 
 interface Props {
   profile: StaffProfile
 }
 
 export const StaffCard = ({ profile }: Props) => {
-  const { onCopy } = useClipboard(profile.email)
+  const { onCopy: onCopyEmail } = useClipboard(profile.email)
+  const { onCopy: onCopyDiscord } = useClipboard(profile.discordUsername || "")
   const [isHoveringEmail, setIsHoveringEmail] = useState(false)
   const [isHoveringDiscord, setIsHoveringDiscord] = useState(false)
   const [isHoveringlinkedIn, setIsHoveringLinkedIn] = useState(false)
   return (
-    <Box w="180px" h={"261px"} mx="30px" my={"15px"} textAlign="center">
-      <Link to={"/profile/$profileId"} params={{ profileId: profile.id }}>
-        <Image
-          src={`http://localhost:3001/api/v1/user/image/${profile.id}`} // TODO - when backend is ready
-          h="140px"
-          w="140px"
-          bg={"white"}
-          borderRadius="full"
-          border={"1px"}
-          borderColor={"#CCCCCC"}
-          mx={"auto"}
-        />
+    <Box
+      w="180px"
+      h={"261px"}
+      mx="30px"
+      my={"15px"}
+      textAlign="center"
+      alignItems="center"
+      justifyContent="center"
+    >
+      <Image
+        src={`http://localhost:3001/api/v1/user/image/${profile.id}`} // TODO - when backend is ready
+        h="140px"
+        w="140px"
+        bg={"white"}
+        borderRadius="full"
+        border={"1px"}
+        borderColor={"#CCCCCC"}
+        mx={"auto"}
+      />
 
-        <Text marginTop="10px" fontWeight={600} textDecor={""}>
-          {profile.lastName} {profile.firstName}
-        </Text>
-      </Link>
+      <Text marginTop="10px" fontWeight={600} textDecor={""}>
+        {profile.lastName} {profile.firstName}
+      </Text>
 
       <Box
         position="relative"
@@ -78,7 +84,7 @@ export const StaffCard = ({ profile }: Props) => {
             <Button
               aria-label="Copy Email"
               size="sm"
-              onClick={onCopy}
+              onClick={onCopyEmail}
               variant={"ghost"}
               pr={"8px"}
               m={"0px"}
@@ -86,7 +92,7 @@ export const StaffCard = ({ profile }: Props) => {
               _hover={{}}
               h={"30px"}
             >
-              <Flex pr={"5px"} pt={"1px"}>
+              <Flex pt={"2px"}>
                 <GoMail color="white" size={"15px"} />
               </Flex>
               <Text fontSize="11px" color={"white"} display={"flex"}>
@@ -124,7 +130,7 @@ export const StaffCard = ({ profile }: Props) => {
         >
           <Flex
             as={"a"}
-            href={`https://discordapp.com/users/${profile.discordUsername}`}
+            onClick={onCopyDiscord}
             target="_blank"
             rel="noopener noreferrer"
             align={"center"}
@@ -156,8 +162,7 @@ export const StaffCard = ({ profile }: Props) => {
               h={"30px"}
             >
               <Button
-                as="a"
-                href={`https://discordapp.com/users/${profile.discordUsername}`}
+                onClick={onCopyDiscord}
                 aria-label="Go to Discord Profile"
                 size="sm"
                 variant={"ghost"}
@@ -170,7 +175,7 @@ export const StaffCard = ({ profile }: Props) => {
                 h={"30px"}
               >
                 <Text fontSize="11px" color={"white"}>
-                  {`https://discordapp.com/users/${profile.discordUsername}`}
+                  {profile.discordUsername}
                 </Text>
               </Button>
             </Flex>
@@ -194,8 +199,8 @@ export const StaffCard = ({ profile }: Props) => {
             justify={"center"}
             _hover={{ textDecoration: "underline", cursor: "pointer" }}
           >
-            <Flex pl={"4px"}>
-              <BsLinkedin size={"15px"} color="#0077B5" />
+            <Flex pl={"5px"}>
+              <BsLinkedin size={"16px"} color="#0077B5" />
             </Flex>
             <Text fontSize="14px" color="firma.shade">
               LinkedIn

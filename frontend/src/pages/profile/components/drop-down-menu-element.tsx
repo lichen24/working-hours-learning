@@ -13,13 +13,15 @@ import {
 import { Dispatch, SetStateAction, useState } from "react"
 import { BsChevronDown } from "react-icons/bs"
 import { IconBox } from "../../../components/icon-box"
-import { CompetenceTrack, Profile } from "../../../types/profile"
+import { CompetenceTrack, Profile, RoleOnUser } from "../../../types/profile"
 
 interface MenuWithIconProps {
   icon: React.ReactNode
   title: string
   defaultValue: string | undefined | number
   menuOptions: CompetenceTrack[] | string[]
+  setter: Dispatch<SetStateAction<Profile>> | null
+  type: string
 }
 
 export const MenuWithIcon = ({
@@ -27,11 +29,54 @@ export const MenuWithIcon = ({
   title,
   defaultValue,
   menuOptions,
+  setter,
+  type,
 }: MenuWithIconProps) => {
   const [value, setValue] = useState(defaultValue)
 
   const isTrack = (item: CompetenceTrack | string): item is CompetenceTrack => {
     return (item as CompetenceTrack).fullName !== undefined
+  }
+
+  const handleMenuItemClick = (item: CompetenceTrack | string) => {
+    setValue(isTrack(item) ? item.fullName : item)
+
+    if (setter) {
+      if (!isTrack(item)) {
+        setter((prev) => ({
+          ...prev,
+          studentProfile: {
+            enrollmentYear: item as unknown as number,
+            hasGraduated: prev.studentProfile?.hasGraduated ?? false,
+            studyTrack: prev.studentProfile?.studyTrack || "",
+            competenceTrack: prev.studentProfile?.competenceTrack || "",
+            shortTrackName: "",
+          },
+        }))
+      } else if (type === "CompetenceTrack") {
+        setter((prev) => ({
+          ...prev,
+          studentProfile: {
+            enrollmentYear: prev.studentProfile?.enrollmentYear,
+            hasGraduated: prev.studentProfile?.hasGraduated ?? false,
+            studyTrack: prev.studentProfile?.studyTrack || "",
+            competenceTrack: item.fullName,
+            shortTrackName: "",
+          },
+        }))
+      } else {
+        setter((prev) => ({
+          ...prev,
+          studentProfile: {
+            enrollmentYear: prev.studentProfile?.enrollmentYear,
+            hasGraduated: prev.studentProfile?.hasGraduated ?? false,
+            studyTrack: item.fullName,
+            competenceTrack: prev.studentProfile?.competenceTrack || "",
+            shortTrackName: "",
+          },
+        }))
+      }
+    }
   }
 
   return (
@@ -47,7 +92,7 @@ export const MenuWithIcon = ({
           border={"none"}
           color={"firma.text"}
           h={"50px"}
-          w={"15rem"}
+          w={{ lg: "235px" }}
           textAlign={"left"}
           _hover={{ boxShadow: "none" }}
         >
@@ -61,11 +106,11 @@ export const MenuWithIcon = ({
           </Text>
           <Text
             id={title}
-            w={"100%"}
             whiteSpace={"nowrap"}
             overflow={"hidden"}
             textOverflow={"ellipsis"}
             pb={"1rem"}
+            w={{ lg: "180px" }}
           >
             {value}
           </Text>
@@ -74,10 +119,7 @@ export const MenuWithIcon = ({
         <MenuList>
           {menuOptions.map((item, index) => {
             return (
-              <MenuItem
-                key={index}
-                onClick={() => setValue(isTrack(item) ? item.fullName : item)}
-              >
+              <MenuItem key={index} onClick={() => handleMenuItemClick(item)}>
                 {isTrack(item) ? `${item.fullName} (${item.shortName})` : item}
               </MenuItem>
             )
@@ -89,9 +131,9 @@ export const MenuWithIcon = ({
 }
 
 export interface MenuProps {
-  selectedItems: string[]
-  setSelectedItems: Dispatch<SetStateAction<string[]>>
-  values: string[]
+  selectedItems: any
+  setSelectedItems: Dispatch<SetStateAction<any>>
+  values: any
   profileData: Profile
 }
 
@@ -100,11 +142,11 @@ export const MenuElement = ({
   selectedItems,
   setSelectedItems,
 }: MenuProps) => {
-  const removeItem = (value: string) => {
-    setSelectedItems(selectedItems.filter((item) => item !== value))
+  const removeItem = (item: RoleOnUser) => {
+    setSelectedItems(selectedItems.filter((i: any) => i !== item))
   }
 
-  const handleMenuItemClick = (item: string) => {
+  const handleMenuItemClick = (item: RoleOnUser) => {
     if (selectedItems.includes(item)) {
       removeItem(item)
       return
@@ -128,15 +170,18 @@ export const MenuElement = ({
         </MenuButton>
 
         <MenuList>
-          <MenuOptionGroup type="checkbox" value={selectedItems}>
-            {values.map((value) => {
+          <MenuOptionGroup
+            type="checkbox"
+            value={selectedItems.map((i: any) => i.name)}
+          >
+            {values.map((value: any) => {
               return (
                 <MenuItemOption
-                  value={value}
-                  key={value}
+                  value={value.name}
+                  key={value.id}
                   onClick={() => handleMenuItemClick(value)}
                 >
-                  {value}
+                  {value.name}
                 </MenuItemOption>
               )
             })}
@@ -145,15 +190,15 @@ export const MenuElement = ({
       </Menu>
 
       <Flex minH={"50px"} w={"100%"} wrap={"wrap"}>
-        {selectedItems.map((value) => {
+        {selectedItems.map((value: any) => {
           return (
             <Button
-              key={value}
+              key={value.id}
               variant={"gentleWhite"}
               rightIcon={<SmallCloseIcon />}
               onClick={() => removeItem(value)}
             >
-              {value}
+              {value.name}
             </Button>
           )
         })}

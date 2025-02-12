@@ -7,14 +7,15 @@ export const ForgotPassImg = () => {
   const [isBigScreen] = useMediaQuery("(min-width: 1600px)")
 
   return (
-    <Flex height="100vh">
+    <Flex>
       {isBigScreen && (
-        <Box width="50vw" overflow="hidden" position="relative">
+        <Box overflow="hidden" position="relative">
           <Image
             src={forgotPassHero}
             alt="Forgot password hero image"
             objectFit="cover"
             height="full"
+            width="50vw"
           />
         </Box>
       )}

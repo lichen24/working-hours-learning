@@ -20,7 +20,8 @@ export const Navbar = () => {
   if (
     window.location.pathname.startsWith("/login") ||
     window.location.pathname.startsWith("/forgot-password") ||
-    window.location.pathname.startsWith("/reset-password")
+    window.location.pathname.startsWith("/reset-password") ||
+    window.location.pathname.startsWith("/register")
   )
     return null
 

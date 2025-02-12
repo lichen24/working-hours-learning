@@ -47,11 +47,12 @@ export interface StudyTrack {
   shortName: string
 }
 
-interface StudentProfile {
-  hasGraduated: boolean
-  enrollmentYear: number
+export interface StudentProfile {
+  hasGraduated: boolean | undefined
+  enrollmentYear: number | undefined
   studyTrack: string
   competenceTrack: string
+  shortTrackName: string | undefined
 }
 
 export interface Profile {
@@ -69,6 +70,7 @@ export interface Profile {
   isAvailable: boolean
   privilege: Privilege
   lastLogin: string // ISO date string
+  isIntern: boolean
 
   // Profile
   bio: string | null
