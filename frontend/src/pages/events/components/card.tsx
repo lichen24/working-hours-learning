@@ -22,8 +22,8 @@ export const Card = ({ event }: { event: Event }) => {
         <Image
           borderRadius="50%"
           bgColor="gray.200"
-          width="12"
-          height="12"
+          minWidth="12"
+          minHeight="12"
           mr={3}
         />
         <Heading size="md">{event.title}</Heading>

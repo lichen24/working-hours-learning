@@ -2,24 +2,23 @@ import { Box, Flex, Heading, Text } from "@chakra-ui/react"
 import projectsPageHero from "../../assets/projects-page-hero.png"
 import { HeroImage } from "../../components/hero-image"
 import { PageContainer } from "../../components/page-container"
-import { InstagramCard } from "./components/components/instagram-card"
 import { FacebookCard } from "./components/components/facebook-card"
+import { InstagramCard } from "./components/components/instagram-card"
 import { OthersCard } from "./components/components/others-card"
 import { EventsPage } from "./components/events-page"
 
 export const Events = () => {
   return (
     <PageContainer>
-      <Flex justifyContent="flex-start" alignItems="center">
-        <HeroImage img={projectsPageHero} />
-        <Heading
-          color="white"
-          // fontSize="0px"
-          position="absolute"
-          transform="translateX(30%)"
-          p={4}
-          borderRadius="md"
-        >
+      <HeroImage img={projectsPageHero} />
+      <Flex
+        direction="column"
+        top="-150px"
+        position="relative"
+        w="80%"
+        maxW="80%"
+      >
+        <Heading color="white" p={4} borderRadius="md">
           Social and Events
         </Heading>
       </Flex>
