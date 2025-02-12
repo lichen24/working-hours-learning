@@ -37,42 +37,11 @@ export const ProjectPage = () => {
   const closeModal = () => setIsOpen(false)
 
   const formRef = useRef<{ submitForm: () => void }>(null)
-  const [submitMessage, setSubmitMessage] = useState<string>("")
+
   const currentDate = new Date()
   const projectEndDate = project.endDate ? new Date(project.endDate) : null
   const isDeadlinePassed = projectEndDate && currentDate >= projectEndDate
 
-  // process data after submit button is pressed
-  const handleSubmit = (
-    applicationText: string,
-    positionId: string,
-    priority: string
-  ) => {
-    // get available position from backend
-    //const position = project.openPositionsOnProject[0]
-    const position = project.openPositionsOnProject.find(
-      (pos) => pos.id === positionId
-    )
-
-    if (!position) {
-      setSubmitMessage("Position not found.")
-      return
-    }
-    const data = {
-      openPositionId: positionId,
-      body: applicationText,
-      role: position.role,
-      priority: priority === "high" ? 2 : priority === "medium" ? 1 : 0,
-    }
-
-    sendProjectApplication(data)
-      .then(() => {
-        setSubmitMessage("Application submitted successfully!")
-      })
-      .catch(() => {
-        setSubmitMessage("Failed to submit application.")
-      })
-  }
   useEffect(() => {
     window.scrollTo(0, 0)
   }, [])
