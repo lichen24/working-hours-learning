@@ -1,0 +1,32 @@
+import { Button, Box, Flex, Heading } from "@chakra-ui/react"
+import { useState, useEffect } from "react"
+import { AdminLayout } from "@/Layouts/admin"
+import { AdminPanelContainer } from "../components/adminpanel-container"
+import { CreateStudentModal } from "./components/create-student-modal"
+import { StudentTable } from "./components/student-table"
+
+export const Students = () => {
+  const [openModal, setOpenModal] = useState(false)
+
+  return (
+    <AdminPanelContainer>
+      <AdminLayout>
+        <Flex direction="column" w="1540px">
+          <Flex justifyContent="space-between">
+            <Heading p="7"> Students </Heading>
+            <Button
+              w="200px"
+              h="50px"
+              my="5"
+              onClick={() => setOpenModal(true)}
+            >
+              Create Student
+            </Button>
+            {openModal && <CreateStudentModal closeModal={setOpenModal} />}
+          </Flex>
+          <StudentTable />
+        </Flex>
+      </AdminLayout>
+    </AdminPanelContainer>
+  )
+}

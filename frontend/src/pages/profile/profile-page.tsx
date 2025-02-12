@@ -59,7 +59,7 @@ export const Profile = () => {
     const tabParam = urlParams.get("tab")
 
     if (tabParam === "current") {
-      setSelectedTab(1)
+      setSelectedTab(3)
     } else {
       setSelectedTab(0)
     }
@@ -178,15 +178,6 @@ export const Profile = () => {
                   borderBottom: "2px solid",
                 }}
               >
-                Current Projects
-              </Tab>
-
-              <Tab
-                _selected={{
-                  color: "firma.main",
-                  borderBottom: "2px solid",
-                }}
-              >
                 Project History
               </Tab>
 
@@ -197,6 +188,15 @@ export const Profile = () => {
                 }}
               >
                 Open Applications
+              </Tab>
+
+              <Tab
+                _selected={{
+                  color: "firma.main",
+                  borderBottom: "2px solid",
+                }}
+              >
+                Own Projects
               </Tab>
             </TabList>
 
@@ -212,15 +212,15 @@ export const Profile = () => {
               </TabPanel>
 
               <TabPanel>
-                <CurrentProjects />
-              </TabPanel>
-
-              <TabPanel>
-                <ProjectHistory />
+                <ProjectHistory profileId={profile.id} />
               </TabPanel>
 
               <TabPanel>
                 <OpenApplications />
+              </TabPanel>
+
+              <TabPanel>
+                <CurrentProjects profileId={profile.id} />
               </TabPanel>
             </TabPanels>
           </Tabs>

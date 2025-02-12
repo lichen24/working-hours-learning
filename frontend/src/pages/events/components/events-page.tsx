@@ -83,8 +83,10 @@ export const EventsPage = () => {
             Past Events
           </Tab>
         </TabList>
-        <TabPanels>
-          <TabPanel>
+
+        <TabPanels width="100%">
+          {/* Upcoming Events */}
+          <TabPanel width="100%">
             <Flex wrap="wrap" justify="center">
               {upcomingEvents.length > 0 ? (
                 upcomingEvents.map((event, index) => (
@@ -120,7 +122,7 @@ export const EventsPage = () => {
 
           {/* Past Events */}
           <TabPanel>
-            <Flex wrap="wrap" justify="center">
+            <Flex wrap="wrap" ml="70px">
               {pastEvents.length > 0 ? (
                 pastEvents.map((event, index) => (
                   <Card
