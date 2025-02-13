@@ -55,8 +55,8 @@ userRouter.post(
   "/admin/create",
   authMiddleware.verifyOrThrow,
   permissionMiddleware.isAdmin,
-  validator(userValidator.createUserValidator),
-  userController.adminCreateUser
+  validator(userValidator.adminCreateUserValidator),
+  userController.createUser
 )
 
 // Update user

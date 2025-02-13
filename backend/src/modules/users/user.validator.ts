@@ -72,6 +72,18 @@ const createUserValidator = z.object({
   }),
 })
 
+const adminCreateUserValidator = z.object({
+  body: z.object({
+    firstName,
+    lastName,
+    email: z.string().email(),
+    password,
+    enrollmentYear: enrollmentYearValidator,
+    studyTrackId: z.string(),
+    competenceTrackId: z.string(),
+  }),
+})
+
 const updateUserValidator = z.object({
   body: z.object({
     firstName: firstName.optional(),
@@ -112,6 +124,7 @@ export const userValidator = {
   getUserByIdValidator,
   enrollmentYearValidator,
   createUserValidator,
+  adminCreateUserValidator,
   updateUserValidator,
   confirmUserEmailValidator,
   requestPasswordResetValidator,
