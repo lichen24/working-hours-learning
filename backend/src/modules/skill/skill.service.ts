@@ -29,6 +29,14 @@ const create = async (input: Prisma.SkillUncheckedCreateInput) => {
   await client.skill.create({ data: input })
 }
 
+// Function to add skill on role
+const addSkillOnRole = async (
+  input: Prisma.RolesOnSkillsUncheckedCreateInput
+) => {
+  await client.rolesOnSkills.create({
+    data: input,
+  })
+}
 // Function to add skill on user
 const addSkillOnUser = async (
   unique: Prisma.UserWhereUniqueInput,
@@ -57,6 +65,15 @@ const addSkillOnUser = async (
         },
       },
     },
+  })
+}
+
+// Function to delete skill from role
+const removeSkillOnRole = async (
+  roleSkillId: Prisma.RolesOnSkillsSkillIdRoleIdCompoundUniqueInput
+) => {
+  await client.rolesOnSkills.delete({
+    where: { skillId_roleId: roleSkillId },
   })
 }
 
@@ -91,9 +108,11 @@ const deleteSkillById = async (unique: Prisma.SkillWhereUniqueInput) => {
 }
 
 export const skillService = {
-  create,
-  deleteSkillById,
   getAllSkills,
-  removeSkillOnUser,
+  create,
+  addSkillOnRole,
   addSkillOnUser,
+  removeSkillOnRole,
+  removeSkillOnUser,
+  deleteSkillById,
 }

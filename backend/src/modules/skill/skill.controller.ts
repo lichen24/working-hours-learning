@@ -21,13 +21,27 @@ const createSkill = async (req: Request, res: Response) => {
   res.sendStatus(StatusCodes.CREATED)
 }
 
-// Funtion to add skill on a user
+// Function to add skill on role
+const addSkillOnRole = async (req: Request, res: Response) => {
+  const { skillId } = req.params as z.infer<
+    typeof skillValidator.addSkillOnRoleValidator
+  >["params"]
+
+  const body = req.body as z.infer<
+    typeof skillValidator.addSkillOnRoleValidator
+  >["body"]
+
+  await skillService.addSkillOnRole({ skillId, roleId: body.roleId })
+  res.sendStatus(StatusCodes.CREATED)
+}
+
+// Function to add skill on a user
 const addSkillOnUser = async (req: Request, res: Response) => {
   const { userId } = req.params as z.infer<
     typeof skillValidator.addSkillOnUserValidator
   >["params"]
 
-  if ((await req.user?.userId) !== userId) {
+  if (req.user?.userId !== userId) {
     throw new RequestError(StatusCodes.UNAUTHORIZED, " Not allowed")
   }
 
@@ -42,13 +56,30 @@ const addSkillOnUser = async (req: Request, res: Response) => {
   res.sendStatus(StatusCodes.OK)
 }
 
+// Function to remove skill from role
+const removeSkillOnRole = async (req: Request, res: Response) => {
+  const { skillId } = req.params as z.infer<
+    typeof skillValidator.removeSkillOnRoleValidator
+  >["params"]
+
+  const { roleId } = req.body as z.infer<
+    typeof skillValidator.removeSkillOnRoleValidator
+  >["body"]
+
+  await skillService.removeSkillOnRole({
+    roleId,
+    skillId,
+  })
+  res.sendStatus(StatusCodes.OK)
+}
+
 //Function to remove skill from user
 const removeSkillOnUser = async (req: Request, res: Response) => {
   const params = req.params as z.infer<
     typeof skillValidator.removeSkillOnUserValidator
   >["params"]
 
-  if ((await req.user?.userId) !== params.userId) {
+  if (req.user?.userId !== params.userId) {
     throw new RequestError(StatusCodes.UNAUTHORIZED, " Not allowed")
   }
 
@@ -76,7 +107,9 @@ const deleteSkillById = async (req: Request, res: Response) => {
 export const skillController = {
   getAllSkills,
   createSkill,
+  addSkillOnRole,
   addSkillOnUser,
+  removeSkillOnRole,
   removeSkillOnUser,
   deleteSkillById,
 }

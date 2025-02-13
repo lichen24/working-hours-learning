@@ -18,7 +18,7 @@ PUT http://localhost:3001/api/v1/role/2f772e5f-29aa-443b-a579-8231aea9f4e1
 Content-Type: application/json
 
 {
-    "name" : "New role",
+    "name" : "asds",
     "type" : "DEVELOPER"
 }
 

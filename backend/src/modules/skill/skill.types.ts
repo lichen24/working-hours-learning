@@ -3,3 +3,7 @@ export type updateSkillOnUser = {
   skill: string
   wantToLearn: boolean
 }
+
+export type updateSkillOnRole = {
+  skill: string
+}

@@ -7,7 +7,7 @@ POST http://localhost:3001/api/v1/skills
 Content-Type: application/json
 
 {
-    "name": "Programming"
+    "name": "backend"
 }
 
 ### add skill for user
@@ -19,6 +19,14 @@ Content-Type: application/json
     "wantToLearn": false
 }
 
+### add skill on role
+POST http://localhost:3001/api/v1/skills/figma/add
+Content-Type: application/json
+
+{
+    "roleId": "backend"
+}
+
 ###remove skill from user
 DELETE http://localhost:3001/api/v1/skills/admin/remove
 Content-Type: application/json
@@ -27,6 +35,13 @@ Content-Type: application/json
     "skill": "leadership"
 }
 
+### remove skill on role
+DELETE http://localhost:3001/api/v1/skills/figma/remove
+Content-Type: application/json
+
+{
+    "roleId": "backend"
+}
 
 ### delete a skill
 DELETE http://localhost:3001/api/v1/skills/2295d55f-0c69-48dd-91ea-80c8621a2c5b
