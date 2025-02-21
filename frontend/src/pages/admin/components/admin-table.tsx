@@ -9,6 +9,7 @@ import {
   Th,
   Flex,
   Checkbox,
+  useMediaQuery,
 } from "@chakra-ui/react"
 import OrderIcon from "../../../assets/admin-order-icon.png"
 
@@ -19,69 +20,76 @@ interface Props {
   controls?: React.ReactNode
 }
 
-{
-  /* TODO: Make responsive for smaller screens */
-}
 export const AdminTable = ({
   headers = [],
   checkbox = false,
   contents,
   controls,
 }: Props) => {
+  // If the screen width is smaller than 1880px, the table gets horizontal scroll
+  // (1880 = width of the table + width of the sidebar)
+  const [isBigScreen] = useMediaQuery("(min-width: 1880px)")
+
   return (
-    <Flex direction="column" maxW="1540px">
-      <Box border="1px solid #EBEDF0">
+    <Box
+      border="1px solid #E4E7EB"
+      overflowX={isBigScreen ? "hidden" : "auto"}
+      w={isBigScreen ? "1540px" : "50vw"}
+    >
+      <Flex fontWeight="500" direction="column">
         {/* Table toolbar */}
         <Flex m="15px">{controls ?? <></>}</Flex>
 
-        <Table
-          variant="simple"
-          gap="5px"
-          fontWeight="500"
-          fontSize="14px"
-          color="#2B2E48"
-          __css={{
-            tableLayout: "fixed",
-            w: "100%",
-          }}
-        >
-          {/* Table headers */}
-          <Thead bg="#F8F9FA" p="none">
-            <Tr>
-              {checkbox && (
-                <Th key="checkbox" w="10px" maxH="21px">
-                  <Checkbox size="md" defaultChecked disabled />
-                </Th>
-              )}
+        <Box w="1540px">
+          <Table
+            variant="simple"
+            gap="5px"
+            fontWeight="500"
+            fontSize="14px"
+            color="#2B2E48"
+            __css={{
+              tableLayout: "fixed",
+              w: "100%",
+            }}
+          >
+            {/* Table headers */}
+            <Thead bg="#F8F9FA" p="none">
+              <Tr>
+                {checkbox && (
+                  <Th key="checkbox" w="10px" maxH="21px">
+                    <Checkbox size="md" defaultChecked disabled />
+                  </Th>
+                )}
 
-              {headers.map((header, index) => (
-                <Th
-                  key={index}
-                  fontWeight="400"
-                  fontSize="14px"
-                  lineHeight="21px"
-                  textTransform="none"
-                  color="#847B8B"
-                >
-                  <Flex gap="2px" alignItems="center">
-                    <Text>{header.title}</Text>
-                    {header.icon && (
-                      <Img
-                        src={OrderIcon}
-                        alt="Change order icon"
-                        h="18px"
-                        w="18px"
-                      />
-                    )}
-                  </Flex>
-                </Th>
-              ))}
-            </Tr>
-          </Thead>
+                {headers.map((header, index) => (
+                  <Th
+                    key={index}
+                    fontWeight="400"
+                    fontSize="14px"
+                    lineHeight="21px"
+                    textTransform="none"
+                    color="#847B8B"
+                  >
+                    <Flex gap="2px" alignItems="center">
+                      <Text>{header.title}</Text>
+                      {header.icon && (
+                        <Img
+                          src={OrderIcon}
+                          alt="Change order icon"
+                          h="18px"
+                          w="18px"
+                        />
+                      )}
+                    </Flex>
+                  </Th>
+                ))}
+              </Tr>
+            </Thead>
 
-          {/* Table content */}
-          <Tbody>{contents}</Tbody>
-        </Table>
+            {/* Table content */}
+            <Tbody>{contents}</Tbody>
+          </Table>
+        </Box>
 
         {/* TODO: Paginator */}
         <Flex
@@ -100,7 +108,7 @@ export const AdminTable = ({
             <Text>Paginator</Text>
           </Box>
         </Flex>
-      </Box>
-    </Flex>
+      </Flex>
+    </Box>
   )
 }

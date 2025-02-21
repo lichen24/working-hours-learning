@@ -16,7 +16,7 @@ export const TableControls = ({ studentStatus, setStudentStatus }: Props) => {
   ]
 
   return (
-    <Flex gap="4" wrap="wrap">
+    <Flex gap="4">
       <EntriesDropDown />
       {studentStatusOption.map((status, index) => (
         <Box key={index} mb="4">
