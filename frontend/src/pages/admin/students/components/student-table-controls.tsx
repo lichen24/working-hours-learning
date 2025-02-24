@@ -1,6 +1,7 @@
-import { Flex, Button } from "@chakra-ui/react"
+import { Box, Flex, Button } from "@chakra-ui/react"
 import { DropDownMenu } from "./drop-down-menu.tsx"
 import { SearchBar } from "../../components/searchbar"
+import { EntriesDropDown } from "../../components/entries-drop-down"
 
 interface Props {
   studentStatus: string
@@ -15,19 +16,21 @@ export const TableControls = ({ studentStatus, setStudentStatus }: Props) => {
   ]
 
   return (
-    <Flex gap="35px">
+    <Flex gap="8">
+      <EntriesDropDown />
       {studentStatusOption.map((status, index) => (
-        <Button
-          key={index}
-          isActive={studentStatus === status}
-          onClick={() => setStudentStatus(status)}
-          variant={studentStatus === status ? "blue" : "white"}
-          w="180px"
-          h="50px"
-          m="none"
-        >
-          {status}
-        </Button>
+        <Box key={index} mb="4">
+          <Button
+            isActive={studentStatus === status}
+            onClick={() => setStudentStatus(status)}
+            variant={studentStatus === status ? "blue" : "white"}
+            w="180px"
+            h="50px"
+            m="none"
+          >
+            {status}
+          </Button>
+        </Box>
       ))}
       <SearchBar />
       <DropDownMenu title="Course" option="Select" />
