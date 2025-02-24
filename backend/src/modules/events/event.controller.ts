@@ -27,6 +27,16 @@ const createEvent = async (req: Request, res: Response) => {
   res.sendStatus(StatusCodes.CREATED)
 }
 
+// Function to create an event type
+const createEventType = async (req: Request, res: Response) => {
+  const body = req.body as z.infer<
+    typeof eventValidator.createEventTypeValidator
+  >["body"]
+  await eventService.createEventType(body)
+
+  res.sendStatus(StatusCodes.CREATED)
+}
+
 // Function to update an event
 const updateEvent = async (req: Request, res: Response) => {
   const body = req.body as z.infer<
@@ -54,6 +64,7 @@ const deleteEvent = async (req: Request, res: Response) => {
 
 export const eventController = {
   createEvent,
+  createEventType,
   updateEvent,
   deleteEvent,
   getEvents,

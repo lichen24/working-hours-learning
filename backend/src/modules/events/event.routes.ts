@@ -22,6 +22,15 @@ eventRouter.post(
   eventController.createEvent
 )
 
+// Route to create a new event type
+eventRouter.post(
+  "/event-type",
+  authMiddleware.verifyOrThrow,
+  permissionMiddleware.isSome,
+  validator(eventValidator.createEventTypeValidator),
+  eventController.createEventType
+)
+
 // Route to update an event
 eventRouter.put(
   "/:eventId",

@@ -13,6 +13,13 @@ Content-Type: application/json
     "startDate": "2024-07-18T01:39:45Z"
 }
 
+### create an event type
+POST http://localhost:3001/api/v1/events/event-type
+Content-Type: application/json
+
+{
+    "name": "new"
+}
 
 ### update an event
 PUT http://localhost:3001/api/v1/events/guest_lecture

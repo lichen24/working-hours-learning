@@ -11,6 +11,13 @@ const createEventValidator = z.object({
   }),
 })
 
+const createEventTypeValidator = z.object({
+  body: z.object({
+    name: z.string(),
+    image: z.string().optional(),
+  }),
+})
+
 const updateEventValidator = z.object({
   body: z.object({
     title: z.string().optional(),
@@ -34,6 +41,7 @@ const deleteEventValidator = z.object({
 
 export const eventValidator = {
   createEventValidator,
+  createEventTypeValidator,
   updateEventValidator,
   deleteEventValidator,
 }

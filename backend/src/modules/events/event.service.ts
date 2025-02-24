@@ -25,6 +25,24 @@ const create = async (input: Prisma.EventUncheckedCreateInput) => {
   await client.event.create({ data: input })
 }
 
+// Function to create an event type
+const createEventType = async (input: Prisma.EventTypeCreateInput) => {
+  const existingType = await client.eventType.findFirst({
+    where: {
+      name: input.name,
+    },
+  })
+
+  if (existingType) {
+    throw new RequestError(
+      StatusCodes.CONFLICT,
+      "Event type with that name already exists!"
+    )
+  }
+
+  await client.eventType.create({ data: input })
+}
+
 // Function to update an event
 const update = async (
   unique: Prisma.EventWhereUniqueInput,
@@ -60,6 +78,7 @@ const deleteEvent = async (unique: Prisma.EventWhereUniqueInput) => {
 
 export const eventService = {
   create,
+  createEventType,
   update,
   deleteEvent,
   getAllEvents,
