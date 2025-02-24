@@ -1,4 +1,4 @@
-##Get all roles
+###Get all roles
 GET http://localhost:3001/api/v1/role
 
 ### Get role by Id
@@ -41,4 +41,3 @@ Content-Type: application/json
 
 ### Delete role
 DELETE http://localhost:3001/api/v1/role/7b9cd158-661a-4097-b48f-d25f934fed71
-
