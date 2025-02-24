@@ -7,7 +7,7 @@ POST http://localhost:3001/api/v1/skills
 Content-Type: application/json
 
 {
-    "name": "backend"
+    "name": "Programming"
 }
 
 ### add skill for user
