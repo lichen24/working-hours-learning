@@ -13,7 +13,12 @@ import {
 import { Dispatch, SetStateAction, useState } from "react"
 import { BsChevronDown } from "react-icons/bs"
 import { IconBox } from "../../../components/icon-box"
-import { CompetenceTrack, Profile, RoleOnUser } from "../../../types/profile"
+import {
+  CompetenceTrack,
+  Profile,
+  RoleOnUser,
+  SkillOnUser,
+} from "../../../types/profile"
 
 interface MenuWithIconProps {
   icon: React.ReactNode
@@ -141,22 +146,23 @@ export const MenuElement = ({
   values,
   selectedItems,
   setSelectedItems,
+  profileData,
 }: MenuProps) => {
   const removeItem = (item: RoleOnUser) => {
-    setSelectedItems(selectedItems.filter((i: any) => i !== item))
+    setSelectedItems(selectedItems.filter((i: any) => i.id !== item.id))
   }
 
   const handleMenuItemClick = (item: RoleOnUser) => {
-    if (selectedItems.includes(item)) {
+    if (selectedItems.some((i: RoleOnUser) => i.id === item.id)) {
       removeItem(item)
       return
     }
-    setSelectedItems(selectedItems.concat(item))
+    setSelectedItems([...selectedItems, item])
   }
 
   return (
     <>
-      <Menu>
+      <Menu closeOnSelect={false}>
         <MenuButton
           as={Button}
           rightIcon={<BsChevronDown />}
@@ -180,6 +186,15 @@ export const MenuElement = ({
                   value={value.name}
                   key={value.id}
                   onClick={() => handleMenuItemClick(value)}
+                  isDisabled={
+                    (profileData.roles.some(
+                      (role: RoleOnUser) => role.id === value.id
+                    ) ||
+                      profileData.skills.some(
+                        (skill: SkillOnUser) => skill.id === value.id
+                      )) &&
+                    !selectedItems.some((item: any) => item.id === value.id)
+                  }
                 >
                   {value.name}
                 </MenuItemOption>

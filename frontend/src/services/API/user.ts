@@ -17,22 +17,55 @@ const getProfile = async (id: string) => {
 const editProfile = async (data: any) => {
   try {
     const response = await API.put(`/api/v1/user/update`, data)
-    return response.status
-  } catch (error: any) {
-    console.log(error.message)
+    return response.status === 200
+  } catch (error) {
+    return false
   }
 }
 
-const editStudentProfile = async (userId: string, data: Object) => {
+const editStudentProfile = async (
+  userId: string,
+  data: Object
+): Promise<boolean> => {
   try {
-    console.log("data: ", data)
-    const response = await API.put(
-      `/api/v1/user/student-profile/${userId}`,
-      data
-    )
-    return response.status
-  } catch (error: any) {
-    console.log(error.message)
+    const response = await API.put(`/api/v1/user/${userId}`, data)
+    return response.status === 200
+  } catch (error) {
+    console.error("Failed to reset password:", error)
+    return false
+  }
+}
+
+const verifyCurrentPassword = async (currentPassword: string) => {
+  try {
+    const response = await API.post("/api/v1/user/verify-password", {
+      currentPassword,
+    })
+    return response.status === 200
+  } catch (error) {
+    console.error("Failed to verify current password:", error)
+    return false
+  }
+}
+
+const resetPassword = async (newPassword: string) => {
+  try {
+    const response = await API.post("/api/v1/user/reset-password", {
+      newPassword,
+    })
+    return response.status === 200
+  } catch (error) {
+    console.error("Failed to reset password:", error)
+    return false
+  }
+}
+
+const getInternCount = async (): Promise<number> => {
+  try {
+    const response = await API<number>(`/api/v1/user/count/INTERN`)
+    return response.data
+  } catch (error) {
+    throw new Error("Failed to fetch count for interns")
   }
 }
 
@@ -49,19 +82,13 @@ const getCountOfAvailability = async (): Promise<{
     throw new Error("Failed to fetch counts for availability status")
   }
 }
-const getInternCount = async (): Promise<number> => {
-  try {
-    const response = await API<number>(`/api/v1/user/count/INTERN`)
-    return response.data
-  } catch (error) {
-    throw new Error("Failed to fetch count for interns")
-  }
-}
 
 export const userServices = {
   getProfile,
   editProfile,
   editStudentProfile,
+  verifyCurrentPassword,
+  resetPassword,
   getInternCount,
   getCountOfAvailability,
 }
