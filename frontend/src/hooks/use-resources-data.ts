@@ -16,9 +16,13 @@ export const useResourcesData = () => {
     const fetchData = async () => {
       try {
         const profilesData = await userServices.getProfiles()
+        console.log("Fetched profiles:", profilesData)
         const appsData = await applicationServices.getApplications()
+        console.log("Fetched applications:", appsData)
         const projectData = await projectServices.getProjects()
+        console.log("Fetched projects:", projectData)
         const coursesData = await courseServices.getAllCourses()
+        console.log("Fetched courses:", coursesData)
         setProfiles(profilesData)
         setApplications(appsData)
         setProjects(projectData)
@@ -36,11 +40,12 @@ export const useResourcesData = () => {
     courses.forEach((course) => {
       map[course.id] = course.name
     })
+    console.log("Mapped courses:", map)
     return map
   }, [courses])
 
   const mergedApplicants = useMemo(() => {
-    return profiles.map((profile) => {
+    const merged = profiles.map((profile) => {
       const apps = applications
         .filter((app) => app.applicantId === profile.id)
         .sort((a, b) => a.priority - b.priority)
@@ -59,6 +64,8 @@ export const useResourcesData = () => {
         appliedAt: apps[0] ? new Date(apps[0].appliedAt) : undefined,
       }
     })
+    console.log("Merged applicants:", merged)
+    return merged
   }, [profiles, applications, courseMap])
 
   return { loading, mergedApplicants }

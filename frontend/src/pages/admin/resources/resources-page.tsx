@@ -59,7 +59,7 @@ export const ResourcesPage = () => {
         course:
           profile.coursesOnStudent && profile.coursesOnStudent.length > 0
             ? courseMap[profile.coursesOnStudent[0].course.id]
-            : "Not on a course",
+            : undefined,
         primary: apps[0] ? "1" : "N/A",
         secondary: apps[1] ? "2" : "N/A",
         tertiary: apps[2] ? "3" : "N/A",
@@ -85,7 +85,7 @@ export const ResourcesPage = () => {
       const groups = filteredApplicants.reduce<
         Record<string, ExtendedApplicant[]>
       >((acc, applicant) => {
-        const key = applicant.course || "Not on a course"
+        const key = applicant.course ? applicant.course : "Not on a course"
         if (!acc[key]) acc[key] = []
         acc[key].push(applicant)
         return acc
@@ -116,17 +116,15 @@ export const ResourcesPage = () => {
     if (viewMode === "course") {
       return Array.from(
         new Set(
-          mergedApplicants
-            .map((p) => p.course)
-            .filter((x): x is string => Boolean(x))
+          mergedApplicants.map((p) => (p.course ? p.course : "Not on a course"))
         )
       )
     } else {
       return Array.from(
         new Set(
-          mergedApplicants
-            .map((p) => (p.appliedAt ? String(p.appliedAt.getFullYear()) : ""))
-            .filter((x): x is string => Boolean(x))
+          mergedApplicants.map((p) =>
+            p.appliedAt ? String(p.appliedAt.getFullYear()) : ""
+          )
         )
       )
     }
