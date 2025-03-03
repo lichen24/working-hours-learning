@@ -14,6 +14,15 @@ const getProfile = async (id: string) => {
   return response
 }
 
+const getProfiles = async () => {
+  const response = await API<Profile[]>("/api/v1/user/admin/active")
+    .then(({ data }) => data)
+    .catch(() => {
+      throw new Error("Failed to fetch users.")
+    })
+  return response
+}
+
 const editProfile = async (data: any) => {
   try {
     const response = await API.put(`/api/v1/user/update`, data)
@@ -85,6 +94,7 @@ const getCountOfAvailability = async (): Promise<{
 
 export const userServices = {
   getProfile,
+  getProfiles,
   editProfile,
   editStudentProfile,
   verifyCurrentPassword,

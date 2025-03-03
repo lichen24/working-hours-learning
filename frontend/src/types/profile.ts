@@ -83,3 +83,13 @@ export interface Profile {
   // Student profile
   studentProfile: StudentProfile | null
 }
+
+export interface ExtendedApplicant extends Profile {
+  primary: string // Course choice with priority 1
+  secondary: string // Course choice with priority 2
+  tertiary: string // Course choice with priority 3
+  project1: string // Current project assignment placeholder
+  project2: string
+  project3: string
+  appliedAt?: Date
+}
