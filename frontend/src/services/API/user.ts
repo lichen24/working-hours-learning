@@ -4,18 +4,15 @@ import { API } from "../config"
 
 const getProfile = async (id: string) => {
   const response = await API<Profile>(`/api/v1/user/${id}`)
-    .then(({ data }) => {
-      return data
-    })
+    .then(({ data }) => data)
     .catch(() => {
       throw new Error(`Failed to fetch user by id: ${id}`)
     })
-
   return response
 }
 
 const getProfiles = async () => {
-  const response = await API<Profile[]>("/api/v1/user/admin/active")
+  const response = await API<Profile[]>("/api/v1/user/admin/ACTIVE")
     .then(({ data }) => data)
     .catch(() => {
       throw new Error("Failed to fetch users.")
@@ -71,7 +68,10 @@ const resetPassword = async (newPassword: string) => {
 
 const getInternCount = async (): Promise<number> => {
   try {
-    const response = await API<number>(`/api/v1/user/count/INTERN`)
+    const response = await API.get<number>(
+      "/api/v1/user/count/availableCount",
+      { params: { countOf: "INTERN" } }
+    )
     return response.data
   } catch (error) {
     throw new Error("Failed to fetch count for interns")
@@ -83,9 +83,12 @@ const getCountOfAvailability = async (): Promise<{
   isUnavailable: number
 }> => {
   try {
-    const response = await API<{ isAvailable: number; isUnavailable: number }>(
-      `/api/v1/user/count/AVAILABLE`
-    )
+    const response = await API.get<{
+      isAvailable: number
+      isUnavailable: number
+    }>("/api/v1/user/count/availableCount", {
+      params: { countOf: "AVAILABLE" },
+    })
     return response.data
   } catch (error) {
     throw new Error("Failed to fetch counts for availability status")

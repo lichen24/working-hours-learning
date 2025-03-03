@@ -21,7 +21,6 @@ export const MultiSelectFilter = ({
       onChange([...selected, option])
     }
   }
-
   return (
     <Menu closeOnSelect={false}>
       <MenuButton as={Button} rightIcon={<ChevronDownIcon />}>

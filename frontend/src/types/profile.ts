@@ -1,4 +1,5 @@
 import { Privilege } from "./auth"
+import { Course } from "./course"
 
 export interface OpenApplication {
   id: string
@@ -55,6 +56,10 @@ export interface StudentProfile {
   shortTrackName: string | undefined
 }
 
+export interface CoursesOnStudent {
+  course: Course
+}
+
 export interface Profile {
   // Basic information
   id: string
@@ -82,14 +87,17 @@ export interface Profile {
 
   // Student profile
   studentProfile: StudentProfile | null
+  coursesOnStudent?: CoursesOnStudent[]
 }
 
 export interface ExtendedApplicant extends Profile {
-  primary: string // Course choice with priority 1
-  secondary: string // Course choice with priority 2
-  tertiary: string // Course choice with priority 3
-  project1: string // Current project assignment placeholder
+  course: string
+  primary: string
+  secondary: string
+  tertiary: string
+  project1: string
   project2: string
   project3: string
+  notes?: string
   appliedAt?: Date
 }

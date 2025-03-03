@@ -1,4 +1,4 @@
-import { Flex, Button, Select, Input, Text } from "@chakra-ui/react"
+import { Flex, Button, Input } from "@chakra-ui/react"
 import { MultiSelectFilter } from "./resources-multiselect-filter"
 
 interface ResourcesControlsProps {
@@ -22,7 +22,6 @@ export const ResourcesControls = ({
 }: ResourcesControlsProps) => {
   return (
     <Flex mb="20px" alignItems="center" gap="20px" wrap="wrap">
-      {/* Toggle Buttons */}
       <Flex>
         <Button
           onClick={() => setViewMode("course")}
@@ -44,16 +43,12 @@ export const ResourcesControls = ({
           Year-wise
         </Button>
       </Flex>
-
-      {/* Search Bar */}
       <Input
         placeholder="Search..."
         value={searchTerm}
         onChange={(e) => setSearchTerm(e.target.value)}
         w="200px"
       />
-
-      {/* Multi-select Filter using our custom component */}
       <MultiSelectFilter
         options={filterOptions}
         selected={selectedFilters}

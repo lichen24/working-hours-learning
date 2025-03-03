@@ -25,7 +25,7 @@ export const ApplicantsTable = ({
       <td>{applicant.project1}</td>
       <td>{applicant.project2}</td>
       <td>{applicant.project3}</td>
-      <td>{"Notes"}</td>
+      <td>{applicant.notes || "N/A"}</td>
     </tr>
   ))
   return (
