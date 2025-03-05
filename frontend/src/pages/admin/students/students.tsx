@@ -11,7 +11,7 @@ export const Students = () => {
   return (
     <AdminPanelContainer>
       <AdminLayout>
-        <Flex direction="column" w="1540px">
+        <Flex direction="column" maxW="1540px">
           <Flex justifyContent="space-between">
             <Heading p="7"> Students </Heading>
             <Button
@@ -24,7 +24,9 @@ export const Students = () => {
             </Button>
             {openModal && <CreateStudentModal closeModal={setOpenModal} />}
           </Flex>
-          <StudentTable />
+          <Flex>
+            <StudentTable />
+          </Flex>
         </Flex>
       </AdminLayout>
     </AdminPanelContainer>
