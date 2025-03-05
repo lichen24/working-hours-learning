@@ -16,6 +16,7 @@ This page contains information about the technologies we use and guides on how t
 - [Bcrypt](https://www.npmjs.com/package/bcrypt)
 - [GitLab](https://git.dc.turkuamk.fi/)
 - [Code_spell_checker](https://marketplace.visualstudio.com/items?itemName=streetsidesoftware.code-spell-checker)
+- [Docker](https://www.docker.com/)
 
 ⚠️ **Note**: This project requires `Node.js 20.9.0` to run
 
@@ -26,7 +27,7 @@ This page contains information about the technologies we use and guides on how t
 - **RS256 Json Web Tokens** are used for user authentication.
 - `ESlint` and `Prettier` are required to be used for code formatting and problem fixing.
 - `Code spell checker` is required for consistency and quality of the project.
-- `Prisma` along with `MariaDb/MySQL` is used for database operations.
+- `Prisma` along with `PostgreSQL` is used for database operations.
 - Unit tests are run with `Jest`.
 - RESTful API is made with `Express`.
 - The API uses `Zod` for validation and typings for a nicer developer experience.
@@ -39,6 +40,7 @@ The links below contain system specific guides on setting up the backend on your
 
 - [Windows](./windows_guide.md)
 - [Linux / Mac](./linux_mac_guide.md)
+- [Docker](./docker-setup.md)
 
 ## Npm commands
 
