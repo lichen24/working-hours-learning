@@ -21,15 +21,20 @@ export const ResourcesControls = ({
   setSelectedFilters,
 }: ResourcesControlsProps) => {
   return (
-    <Flex mb="20px" alignItems="center" gap="20px" wrap="wrap">
-      <Flex>
+    <Flex
+      mb="20px"
+      alignItems="center"
+      justifyContent="space-between"
+      width="100%"
+      flexWrap="wrap"
+    >
+      <Flex gap="20px">
         <Button
           onClick={() => setViewMode("course")}
           bg={viewMode === "course" ? "firma.main" : "white"}
           color={viewMode === "course" ? "white" : "firma.main"}
           border={viewMode === "course" ? "none" : "1px solid"}
           borderColor="firma.main"
-          mr="10px"
         >
           Course-wise
         </Button>
@@ -43,20 +48,22 @@ export const ResourcesControls = ({
           Year-wise
         </Button>
       </Flex>
-      <Input
-        placeholder="Search..."
-        value={searchTerm}
-        onChange={(e) => setSearchTerm(e.target.value)}
-        w="200px"
-      />
-      <MultiSelectFilter
-        options={filterOptions}
-        selected={selectedFilters}
-        onChange={setSelectedFilters}
-        placeholder={
-          viewMode === "course" ? "Filter by Course" : "Filter by Year"
-        }
-      />
+      <Flex gap="20px" alignItems="center">
+        <Input
+          placeholder="Search..."
+          value={searchTerm}
+          onChange={(e) => setSearchTerm(e.target.value)}
+          width="200px"
+        />
+        <MultiSelectFilter
+          options={filterOptions}
+          selected={selectedFilters}
+          onChange={setSelectedFilters}
+          placeholder={
+            viewMode === "course" ? "Filter by Course" : "Filter by Year"
+          }
+        />
+      </Flex>
     </Flex>
   )
 }

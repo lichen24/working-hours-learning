@@ -44,17 +44,17 @@ export const useResourcesData = () => {
     return map
   }, [courses])
 
-  const mergedApplicants = useMemo(() => {
-    const merged = profiles.map((profile) => {
+   const mergedApplicants = useMemo(() => {
+    return profiles.map((profile) => {
       const apps = applications
-        .filter((app) => app.applicantId === profile.id)
+        .filter((app) => app.applicant.id === profile.id)
         .sort((a, b) => a.priority - b.priority)
       return {
         ...profile,
         course:
           profile.coursesOnStudent && profile.coursesOnStudent.length > 0
             ? courseMap[profile.coursesOnStudent[0].course.id]
-            : "Not on a course",
+            : undefined,
         primary: apps[0] ? "1" : "N/A",
         secondary: apps[1] ? "2" : "N/A",
         tertiary: apps[2] ? "3" : "N/A",
@@ -64,8 +64,6 @@ export const useResourcesData = () => {
         appliedAt: apps[0] ? new Date(apps[0].appliedAt) : undefined,
       }
     })
-    console.log("Merged applicants:", merged)
-    return merged
   }, [profiles, applications, courseMap])
 
   return { loading, mergedApplicants }

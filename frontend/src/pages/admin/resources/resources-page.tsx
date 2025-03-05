@@ -49,27 +49,27 @@ export const ResourcesPage = () => {
     return map
   }, [courses])
 
-  const mergedApplicants = useMemo(() => {
-    return profileData.map((profile) => {
-      const apps = applications
-        .filter((app) => app.applicantId === profile.id)
-        .sort((a, b) => a.priority - b.priority)
-      return {
-        ...profile,
-        course:
-          profile.coursesOnStudent && profile.coursesOnStudent.length > 0
-            ? courseMap[profile.coursesOnStudent[0].course.id]
-            : undefined,
-        primary: apps[0] ? "1" : "N/A",
-        secondary: apps[1] ? "2" : "N/A",
-        tertiary: apps[2] ? "3" : "N/A",
-        project1: apps[0]?.projectId || "N/A",
-        project2: apps[1]?.projectId || "N/A",
-        project3: apps[2]?.projectId || "N/A",
+ const mergedApplicants = useMemo(() => {
+   return profileData.map((profile) => {
+     const apps = applications
+       .filter((app) => app.applicant.id === profile.id)
+       .sort((a, b) => a.priority - b.priority)
+     return {
+       ...profile,
+       course:
+         profile.coursesOnStudent && profile.coursesOnStudent.length > 0
+           ? courseMap[profile.coursesOnStudent[0].course.id]
+           : undefined,
+       primary: apps[0]?.project?.name || "-",
+       secondary: apps[1]?.project?.name || "-",
+       tertiary: apps[2]?.project?.name || "-",
+       project1: apps[0]?.project?.name || "-",
+       project2: apps[1]?.project?.name || "-",
+       project3: apps[2]?.project?.name || "-",
         appliedAt: apps[0] ? new Date(apps[0].appliedAt) : undefined,
-      } as ExtendedApplicant
-    })
-  }, [profileData, applications, courseMap])
+     } as ExtendedApplicant
+   })
+ }, [profileData, applications, courseMap])
 
   const filteredApplicants = useMemo(() => {
     return filterApplicants(
