@@ -12,7 +12,10 @@ export const filterApplicants = (
     if (searchTerm && !fullName.includes(searchTerm.toLowerCase())) return false
     if (selectedFilters.length > 0) {
       if (viewMode === "course") {
-        return applicant.course && selectedFilters.includes(applicant.course)
+        const courseValue = applicant.course
+          ? applicant.course
+          : "Not on a course"
+        return selectedFilters.includes(courseValue)
       } else {
         const year = applicant.appliedAt
           ? applicant.appliedAt.getFullYear()

@@ -49,27 +49,27 @@ export const ResourcesPage = () => {
     return map
   }, [courses])
 
- const mergedApplicants = useMemo(() => {
-   return profileData.map((profile) => {
-     const apps = applications
-       .filter((app) => app.applicant.id === profile.id)
-       .sort((a, b) => a.priority - b.priority)
-     return {
-       ...profile,
-       course:
-         profile.coursesOnStudent && profile.coursesOnStudent.length > 0
-           ? courseMap[profile.coursesOnStudent[0].course.id]
-           : undefined,
-       primary: apps[0]?.project?.name || "-",
-       secondary: apps[1]?.project?.name || "-",
-       tertiary: apps[2]?.project?.name || "-",
-       project1: apps[0]?.project?.name || "-",
-       project2: apps[1]?.project?.name || "-",
-       project3: apps[2]?.project?.name || "-",
+  const mergedApplicants = useMemo(() => {
+    return profileData.map((profile) => {
+      const apps = applications
+        .filter((app) => app.applicant.id === profile.id)
+        .sort((a, b) => a.priority - b.priority)
+      return {
+        ...profile,
+        course:
+          profile.coursesOnStudent && profile.coursesOnStudent.length > 0
+            ? profile.coursesOnStudent[0].course.name
+            : undefined,
+        primary: apps.find((app) => app.priority === 1)?.project?.name || "-",
+        secondary: apps.find((app) => app.priority === 2)?.project?.name || "-",
+        tertiary: apps.find((app) => app.priority === 3)?.project?.name || "-",
+        project1: apps[0]?.project?.name || "-",
+        project2: apps[1]?.project?.name || "-",
+        project3: apps[2]?.project?.name || "-",
         appliedAt: apps[0] ? new Date(apps[0].appliedAt) : undefined,
-     } as ExtendedApplicant
-   })
- }, [profileData, applications, courseMap])
+      } as ExtendedApplicant
+    })
+  }, [profileData, applications, courseMap])
 
   const filteredApplicants = useMemo(() => {
     return filterApplicants(
@@ -82,18 +82,27 @@ export const ResourcesPage = () => {
 
   const groupedApplicants = useMemo(() => {
     if (viewMode === "course") {
-      const groups = filteredApplicants.reduce<
-        Record<string, ExtendedApplicant[]>
-      >((acc, applicant) => {
-        const key = applicant.course ? applicant.course : "Not on a course"
-        if (!acc[key]) acc[key] = []
-        acc[key].push(applicant)
-        return acc
-      }, {})
-      return Object.entries(groups).map(([groupName, items]) => ({
-        title: `${groupName} (Total ${items.length} Applicants)`,
-        items,
-      }))
+      const groups = courses.map((course) => {
+        const courseName = course.name
+        const items = mergedApplicants.filter(
+          (applicant) => applicant.course === courseName
+        )
+        return {
+          title: `${courseName} (Total ${items.length} Applicants)`,
+          items,
+        }
+      })
+
+      const noCourseItems = mergedApplicants.filter(
+        (applicant) => !applicant.course
+      )
+      if (noCourseItems.length > 0) {
+        groups.push({
+          title: `Not on a course (Total ${noCourseItems.length} Applicants)`,
+          items: noCourseItems,
+        })
+      }
+      return groups
     } else {
       const groups = filteredApplicants.reduce<
         Record<string, ExtendedApplicant[]>
@@ -110,7 +119,7 @@ export const ResourcesPage = () => {
         items,
       }))
     }
-  }, [filteredApplicants, viewMode])
+  }, [mergedApplicants, courses, viewMode, filteredApplicants])
 
   const filterOptions = useMemo(() => {
     if (viewMode === "course") {

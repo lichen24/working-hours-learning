@@ -1,4 +1,3 @@
-// src/pages/resources/resources-applicants-table.tsx
 import { Box, Heading } from "@chakra-ui/react"
 import { ExtendedApplicant } from "@/types/profile"
 
