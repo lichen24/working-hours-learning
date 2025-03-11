@@ -21,8 +21,8 @@ export const ResourcesControls = ({
   setSelectedFilters,
 }: ResourcesControlsProps) => {
   return (
-    <Flex gap="35px" mb="20px">
-      <Flex gap="20px">
+    <Flex w="100%" gap="35px" mb="20px" alignItems="center">
+      <Flex gap="20px" alignItems="center">
         <Button
           w="180px"
           h="50px"
@@ -39,8 +39,6 @@ export const ResourcesControls = ({
         >
           Year-wise
         </Button>
-      </Flex>
-      <Flex gap="20px" alignItems="center">
         <Input
           placeholder="Search..."
           value={searchTerm}
@@ -48,12 +46,14 @@ export const ResourcesControls = ({
           w="200px"
           h="50px"
         />
+      </Flex>
+      <Flex ml="auto">
         <MultiSelectFilter
           options={filterOptions}
           selected={selectedFilters}
           onChange={setSelectedFilters}
           placeholder={
-            viewMode === "course" ? "Filter by Course" : "Filter by Year"
+            viewMode === "course" ? "Course: Select" : "Year: Select"
           }
         />
       </Flex>
