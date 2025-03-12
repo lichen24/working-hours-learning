@@ -35,3 +35,8 @@ export interface Skill {
   name: string;
   type: string;
 }
+
+export interface CreateSkill {
+  name: string;
+  type: string;
+}
