@@ -58,3 +58,12 @@ export const createSkill = async (skillData: CreateSkill): Promise<Skill> => {
     });
   return response;
 };
+export const deleteSkill = async (skillId: string): Promise<void> => {
+  await API(`/api/v1/skills/${skillId}`, {
+    method: "DELETE",
+  })
+    .then(() => {})
+    .catch(() => {
+      throw new Error(`Failed to delete skill.`);
+    });
+};

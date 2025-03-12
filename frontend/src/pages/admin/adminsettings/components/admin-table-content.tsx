@@ -1,4 +1,3 @@
-// admin-table-content.tsx
 import { Img, Text, Tr, Td, Flex } from "@chakra-ui/react";
 import { useState, useEffect } from "react";
 import { getUsers, getRoles, getSkills } from "@/services/API/admin";
@@ -20,6 +19,9 @@ export const AdminTableContent = ({ dataType }: Props) => {
 
   // Delete modal state
   const [isDeleteModalOpen, setIsDeleteModalOpen] = useState(false);
+
+  // Selected skill for deletion
+  const [selectedSkill, setSelectedSkill] = useState<Skill | null>(null);
 
   useEffect(() => {
     const fetchData = async () => {
@@ -66,35 +68,38 @@ export const AdminTableContent = ({ dataType }: Props) => {
 
           {/* Action buttons */}
           <Td>
-          <Flex gap="10px">
-            <Img
-              src={EditIcon}
-              alt="Edit icon"
-              h="20px"
-              cursor= "pointer"
-              //Skills Edit Modal
-              onClick={
-                dataType === "Skills"
-                  ? () => setIsEditModalOpen(true)
-                  : undefined
-              }
-            />
+            <Flex gap="10px">
+              <Img
+                src={EditIcon}
+                alt="Edit icon"
+                h="20px"
+                cursor="pointer"
+                // Skills Edit Modal
+                onClick={
+                  dataType === "Skills"
+                    ? () => setIsEditModalOpen(true)
+                    : undefined
+                }
+              />
 
-            {/* Delete icon always visible */}
-            <Img
-              src={DeleteIcon}
-              alt="Delete icon"
-              h="20px"
-              cursor="pointer"
-              // Skills Delete Modal
-              onClick={
-                dataType === "Skills"
-                  ? () => setIsDeleteModalOpen(true)
-                  : undefined
-              }
-            />
-          </Flex>
-                    </Td>
+              {/* Delete icon always visible */}
+              <Img
+                src={DeleteIcon}
+                alt="Delete icon"
+                h="20px"
+                cursor="pointer"
+                // Skills Delete Modal
+                onClick={
+                  dataType === "Skills"
+                    ? () => {
+                        setSelectedSkill(item as Skill);
+                        setIsDeleteModalOpen(true);
+                      }
+                    : undefined
+                }
+              />
+            </Flex>
+          </Td>
         </Tr>
       ))}
 
@@ -104,12 +109,22 @@ export const AdminTableContent = ({ dataType }: Props) => {
       )}
 
       {/* Delete Skill Modal (only if dataType === "Skills") */}
-      {dataType === "Skills" && (
+      {dataType === "Skills" && isDeleteModalOpen && selectedSkill && (
         <DeleteSkillModal
           isOpen={isDeleteModalOpen}
-          onClose={() => setIsDeleteModalOpen(false)}
+          onClose={() => {
+            setIsDeleteModalOpen(false);
+            setSelectedSkill(null);
+          }}
+          skillId={selectedSkill.id}
+          onDeleteSuccess={(deletedId: string) => {
+            setData((prevData) =>
+              prevData.filter((skill) => (skill as Skill).id !== deletedId)
+            );
+          }}
         />
       )}
     </>
   );
 };
+
