@@ -16,3 +16,22 @@ export interface Student {
     }
   }
 }
+
+export interface User {
+  id: string;
+  firstName: string;
+  lastName: string;
+  userGroup: string;
+}
+
+export interface Role {
+  id: string;
+  name: string;
+  type: string; 
+}
+
+export interface Skill {
+  id: string;
+  name: string;
+  type: string;
+}
