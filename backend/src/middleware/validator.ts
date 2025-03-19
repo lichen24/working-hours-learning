@@ -5,11 +5,14 @@ import { AnyZodObject, ZodError } from "zod"
 export const validator = (schema: AnyZodObject) => {
   return async (req: Request, res: Response, next: NextFunction) => {
     try {
-      await schema.parseAsync({
+      const parsed = await schema.parseAsync({
         body: req.body as unknown,
         query: req.query as unknown,
         params: req.params as unknown,
       })
+
+      req.body = parsed.body
+      req.params = parsed.params
       return next()
     } catch (error) {
       if (error instanceof ZodError) {
