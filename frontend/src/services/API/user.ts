@@ -17,19 +17,19 @@ const getProfile = async (id: string) => {
 const editProfile = async (data: any) => {
   try {
     const response = await API.put(`/api/v1/user/update`, data)
-    return response.status === 200
+    return response.status
   } catch (error) {
     return false
   }
 }
 
-const editStudentProfile = async (
-  userId: string,
-  data: Object
-): Promise<boolean> => {
+const editStudentProfile = async (userId: string, data: Object) => {
   try {
-    const response = await API.put(`/api/v1/user/${userId}`, data)
-    return response.status === 200
+    const response = await API.put(
+      `/api/v1/user/student-profile/${userId}`,
+      data
+    )
+    return response.status
   } catch (error) {
     console.error("Failed to reset password:", error)
     return false
