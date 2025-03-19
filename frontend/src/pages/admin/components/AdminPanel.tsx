@@ -9,6 +9,7 @@ export const AdminPanel = () => {
   const dashboardSections = [
     { label: "Dashboard", path: "/admin/dashboard" },
     { label: "Students", path: "/admin/students" },
+    { label: "Admin", path: "/admin/admin" },
     { label: "Projects", path: "/admin/projects" },
     { label: "Events & SoMe", path: "/admin/eventsNsome" },
     { label: "Admin Settings", path: "/admin/settings" },
