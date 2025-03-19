@@ -1,8 +1,10 @@
 import { NextFunction, Request, Response } from "express"
 import { StatusCodes } from "http-status-codes"
-import { AnyZodObject, ZodError } from "zod"
+import { AnyZodObject, ZodEffects, ZodError } from "zod"
 
-export const validator = (schema: AnyZodObject) => {
+export const validator = (
+  schema: AnyZodObject | ZodEffects<ZodEffects<AnyZodObject>>
+) => {
   return async (req: Request, res: Response, next: NextFunction) => {
     try {
       const parsed = await schema.parseAsync({
