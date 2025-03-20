@@ -10,6 +10,14 @@ GET http://localhost:3001/api/v1/course/user/admin
 ### Get count of users on a course
 GET http://localhost:3001/api/v1/course/count/UsersOnCourse
 
+### Add student on a course
+POST http://localhost:3001/api/v1/course/add-student/free_hours
+Content-Type: application/json
+
+{
+    "userId": "01db735a-b3a6-4cb8-9cf8-7c3c5d108270" 
+}
+
 ### Create a new course
 POST http://localhost:3001/api/v1/course
 Content-Type: application/json

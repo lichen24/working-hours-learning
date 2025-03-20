@@ -33,6 +33,15 @@ courseRouter.get(
   courseController.getCountOfUsersOnCourse
 )
 
+// Add student to a course
+courseRouter.post(
+  "/add-student/:courseId",
+  authMiddleware.verifyOrThrow,
+  permissionMiddleware.isTeacher,
+  validator(courseValidator.addStudentToCourseValidator),
+  courseController.addStudentToCourse
+)
+
 // Create a new course
 courseRouter.post(
   "/",
