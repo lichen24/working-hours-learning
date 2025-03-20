@@ -5,7 +5,7 @@ import { courseService } from "./course.service"
 import { courseValidator } from "./course.validator"
 
 // Function to get all courses
-const getAllCourses = async (req: Request, res: Response) => {
+const getAllCourses = async (_req: Request, res: Response) => {
   const courses = await courseService.getAll()
   res.status(StatusCodes.OK).json(courses)
 }
@@ -31,9 +31,25 @@ const getCourseByUserId = async (req: Request, res: Response) => {
 }
 
 // Function to get count of users on course
-const getCountOfUsersOnCourse = async (req: Request, res: Response) => {
+const getCountOfUsersOnCourse = async (_req: Request, res: Response) => {
   const counts = await courseService.getCountOfUsersOnCourse()
   res.status(StatusCodes.OK).json(counts)
+}
+
+// Function to add student to a course
+const addStudentToCourse = async (req: Request, res: Response) => {
+  const { userId } = req.body as z.infer<
+    typeof courseValidator.addStudentToCourseValidator
+  >["body"]
+  const params = req.params as z.infer<
+    typeof courseValidator.addStudentToCourseValidator
+  >["params"]
+
+  const _course = await courseService.addUserToCourse(
+    { id: params.courseId },
+    userId
+  )
+  res.status(StatusCodes.CREATED)
 }
 
 // Function to create a new course
@@ -77,4 +93,5 @@ export const courseController = {
   getCourseById,
   getCourseByUserId,
   getCountOfUsersOnCourse,
+  addStudentToCourse,
 }

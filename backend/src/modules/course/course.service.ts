@@ -104,6 +104,36 @@ const getCountOfUsersOnCourse = async () => {
   }))
 }
 
+// Function to add a student to a course
+const addUserToCourse = async (
+  unique: Prisma.CourseWhereUniqueInput,
+  studentId: Prisma.CoursesOnStudentUncheckedCreateInput["studentId"]
+) => {
+  const course = await client.course.findUniqueOrThrow({
+    where: unique,
+  })
+
+  const existingEnrollment = await client.coursesOnStudent.findUnique({
+    where: {
+      courseId_studentId: { courseId: course.id, studentId },
+    },
+  })
+  if (existingEnrollment) {
+    throw new RequestError(
+      StatusCodes.CONFLICT,
+      "User is already enrolled in this course"
+    )
+  }
+
+  const enrollment = await client.coursesOnStudent.create({
+    data: {
+      studentId,
+      courseId: course.id,
+    },
+  })
+  return enrollment
+}
+
 // Function to create a new course
 const create = async (input: Prisma.CourseCreateInput) => {
   const existingCourse = await client.course.findUnique({
@@ -168,4 +198,5 @@ export const courseService = {
   getCountOfUsersOnCourse,
   isUserInActiveCourse,
   highestPriorityCourse,
+  addUserToCourse,
 }
