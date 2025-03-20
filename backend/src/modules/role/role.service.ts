@@ -6,20 +6,48 @@ import { updateRoleOnUser } from "./role.types"
 
 //Function to get all roles
 const getAllRoles = async () => {
-  const roles = await client.role.findMany()
-  if (!roles.length) {
-    throw new RequestError(StatusCodes.NOT_FOUND, " No roles found!")
-  }
-  return roles
+  const roles = await client.role.findMany({
+    include: {
+      rolesOnSkills: {
+        include: {
+          skill: true,
+        },
+      },
+    },
+  })
+  return roles.map((role) => ({
+    id: role.id,
+    name: role.name,
+    type: role.type,
+    skills: role.rolesOnSkills?.map(({ skill }) => ({
+      id: skill.id,
+      name: skill.name,
+    })),
+  }))
 }
 
 // Function to get roles by ID
 const getRoleById = async (unique: Prisma.RoleWhereUniqueInput) => {
-  const getRole = await client.role.findUnique({ where: unique })
-  if (!getRole) {
-    throw new RequestError(StatusCodes.NOT_FOUND, " No role found!")
+  const role = await client.role.findUniqueOrThrow({
+    where: unique,
+    include: {
+      rolesOnSkills: {
+        include: {
+          skill: true,
+        },
+      },
+    },
+  })
+
+  return {
+    id: role.id,
+    name: role.name,
+    type: role.type,
+    skills: role.rolesOnSkills?.map(({ skill }) => ({
+      id: skill.id,
+      name: skill.name,
+    })),
   }
-  return getRole
 }
 
 //Create a role
