@@ -6,7 +6,7 @@ import { roleService } from "./role.service"
 import { roleValidator } from "./role.validator"
 
 //Get all roles
-const getAllRoles = async (req: Request, res: Response) => {
+const getAllRoles = async (_req: Request, res: Response) => {
   const roles = await roleService.getAllRoles()
   res.status(StatusCodes.OK).json(roles)
 }
