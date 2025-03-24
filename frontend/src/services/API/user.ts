@@ -62,7 +62,9 @@ const resetPassword = async (newPassword: string) => {
 
 const getInternCount = async (): Promise<number> => {
   try {
-    const response = await API<number>(`/api/v1/user/count/INTERN`)
+    const response = await API<number>(
+      `/api/v1/user/count/availableCount?countOf=INTERN`
+    )
     return response.data
   } catch (error) {
     throw new Error("Failed to fetch count for interns")
@@ -75,7 +77,7 @@ const getCountOfAvailability = async (): Promise<{
 }> => {
   try {
     const response = await API<{ isAvailable: number; isUnavailable: number }>(
-      `/api/v1/user/count/AVAILABLE`
+      `/api/v1/user/count/availableCount?countOf=AVAILABLE`
     )
     return response.data
   } catch (error) {
