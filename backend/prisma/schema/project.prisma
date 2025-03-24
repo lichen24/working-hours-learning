@@ -9,6 +9,7 @@ model Project {
     // Dates and phases
     startDate     DateTime       @db.Date
     endDate       DateTime?      @db.Date
+    deadLine      DateTime       @db.Date
     projectPhases ProjectPhase[]
 
     skillsInProject SkillOnProject[]
@@ -21,6 +22,7 @@ model Project {
     projectWorks           ProjectWork[]
     projectWeeks           ProjectWeek[]
     UsersOnNDAProject      UsersOnNDAProject[]
+    ProjectNotes           ProjectNotes[]
 
     @@map("projects")
 }
@@ -65,12 +67,14 @@ model ProjectMemberPosition {
     joinedAt DateTime  @default(now())
     leftAt   DateTime?
 
+
     @@map("users_positions")
 }
 
 model RolesOnProjectMembers {
-    projectMember   ProjectMemberPosition @relation(fields: [projectMemberId], references: [id])
+    projectMember   ProjectMemberPosition @relation(fields: [projectMemberId ], references: [id])
     projectMemberId String
+    projectPhaseId  String
 
     role   Role   @relation(fields: [roleId], references: [id])
     roleId String
@@ -80,12 +84,25 @@ model RolesOnProjectMembers {
 }
 
 model UsersOnNDAProject {
-    userId    String
-    user      User    @relation(fields: [userId], references: [id])
-    
+    userId String
+    user   User   @relation(fields: [userId], references: [id])
+
     projectId String
     project   Project @relation(fields: [projectId], references: [id])
 
     @@id([userId, projectId])
     @@map("users_on_nda_projects")
+}
+
+model ProjectNotes {
+    noteId String @unique @default(uuid())
+    note   String
+
+    createdAt DateTime @default(now())
+    editedAt  DateTime @default(now())
+
+    projectId String
+    project   Project @relation(fields: [projectId], references: [id])
+
+    @@map("project_notes")
 }

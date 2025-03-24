@@ -2,7 +2,7 @@
 CREATE TYPE "ApplicationStatus" AS ENUM ('OPEN', 'REJECTED', 'ACCEPTED');
 
 -- CreateEnum
-CREATE TYPE "ManagementOnUserType" AS ENUM ('CEO', 'VCEO', 'HEAD_OF_OPERATIONS', 'HEAD_OF_MARKETING', 'CHIEF_TECHOLOGY_OFFICER', 'HUMAN_RESOURCE');
+CREATE TYPE "ManagementOnUserType" AS ENUM ('CEO', 'VCEO', 'HEAD_OF_OPERATIONS', 'HEAD_OF_MARKETING', 'CHIEF_TECHNOLOGY_OFFICER', 'HUMAN_RESOURCE');
 
 -- CreateEnum
 CREATE TYPE "ProjectType" AS ENUM ('INTERNAL', 'EXTERNAL');
@@ -17,7 +17,7 @@ CREATE TYPE "SkillType" AS ENUM ('TECHNOLOGY', 'SOFTSKILL');
 CREATE TYPE "RoleType" AS ENUM ('PM', 'DEVELOPER', 'DESIGNER', 'MENTOR', 'SOME', 'MARKETING', 'QA');
 
 -- CreateEnum
-CREATE TYPE "UserConfirmationTokenType" AS ENUM ('FORGOT_PASSWORD', 'EMAIL_CONFIRMATION');
+CREATE TYPE "AccountConfirmationTokenType" AS ENUM ('FORGOT_PASSWORD', 'EMAIL_CONFIRMATION');
 
 -- CreateEnum
 CREATE TYPE "Privilege" AS ENUM ('ADMIN', 'STUDENT', 'SOME', 'QA', 'PM', 'TEACHER', 'SUPERADMIN');
@@ -182,6 +182,7 @@ CREATE TABLE "projects" (
     "isUnderNDA" BOOLEAN NOT NULL,
     "startDate" DATE NOT NULL,
     "endDate" DATE,
+    "deadLine" DATE NOT NULL,
 
     CONSTRAINT "projects_pkey" PRIMARY KEY ("id")
 );
@@ -211,6 +212,7 @@ CREATE TABLE "users_positions" (
 -- CreateTable
 CREATE TABLE "projectMember_roles" (
     "projectMemberId" TEXT NOT NULL,
+    "projectPhaseId" TEXT NOT NULL,
     "roleId" TEXT NOT NULL,
 
     CONSTRAINT "projectMember_roles_pkey" PRIMARY KEY ("projectMemberId","roleId")
@@ -222,6 +224,15 @@ CREATE TABLE "users_on_nda_projects" (
     "projectId" TEXT NOT NULL,
 
     CONSTRAINT "users_on_nda_projects_pkey" PRIMARY KEY ("userId","projectId")
+);
+
+-- CreateTable
+CREATE TABLE "project_notes" (
+    "noteId" TEXT NOT NULL,
+    "note" TEXT NOT NULL,
+    "createdAt" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    "editedAt" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    "projectId" TEXT NOT NULL
 );
 
 -- CreateTable
@@ -257,6 +268,14 @@ CREATE TABLE "users_skills" (
     "wantToLearn" BOOLEAN NOT NULL,
 
     CONSTRAINT "users_skills_pkey" PRIMARY KEY ("userId","skillId")
+);
+
+-- CreateTable
+CREATE TABLE "SkillsOnOpenPositions" (
+    "openPositionsOnProjectId" TEXT NOT NULL,
+    "skillId" TEXT NOT NULL,
+
+    CONSTRAINT "SkillsOnOpenPositions_pkey" PRIMARY KEY ("openPositionsOnProjectId","skillId")
 );
 
 -- CreateTable
@@ -316,17 +335,11 @@ CREATE TABLE "users" (
     "id" TEXT NOT NULL,
     "firstName" TEXT NOT NULL,
     "lastName" TEXT NOT NULL,
-    "email" VARCHAR(50) NOT NULL,
-    "password" TEXT NOT NULL,
-    "isEmailConfirmed" BOOLEAN NOT NULL DEFAULT false,
-    "emailConfirmationToken" TEXT,
     "discordUsername" TEXT,
     "linkedInLink" TEXT,
     "bio" VARCHAR(500),
     "isAvailable" BOOLEAN NOT NULL DEFAULT false,
-    "privilege" "Privilege" NOT NULL DEFAULT 'STUDENT',
     "updatedAt" TIMESTAMP(3) NOT NULL,
-    "lastLogin" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP,
 
     CONSTRAINT "users_pkey" PRIMARY KEY ("id")
 );
@@ -334,19 +347,55 @@ CREATE TABLE "users" (
 -- CreateTable
 CREATE TABLE "user_confirmation_tokens" (
     "token" TEXT NOT NULL,
-    "type" "UserConfirmationTokenType" NOT NULL,
-    "userId" TEXT NOT NULL,
+    "type" "AccountConfirmationTokenType" NOT NULL,
+    "accountId" TEXT NOT NULL,
     "createdAt" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP,
-    "expiredAt" TIMESTAMP(3) NOT NULL,
+    "expiredAt" TIMESTAMP(3),
 
     CONSTRAINT "user_confirmation_tokens_pkey" PRIMARY KEY ("token")
 );
 
 -- CreateTable
+CREATE TABLE "Account" (
+    "id" TEXT NOT NULL,
+    "username" VARCHAR(50) NOT NULL,
+    "password" TEXT NOT NULL,
+    "isEmailConfirmed" BOOLEAN NOT NULL DEFAULT false,
+    "privilege" "Privilege" NOT NULL DEFAULT 'STUDENT',
+    "lastLogin" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    "updatedAt" TIMESTAMP(3) NOT NULL,
+    "createdAt" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP,
+
+    CONSTRAINT "Account_pkey" PRIMARY KEY ("id")
+);
+
+-- CreateTable
+CREATE TABLE "Sudo" (
+    "accountId" TEXT NOT NULL,
+    "username" TEXT NOT NULL,
+    "createdAt" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    "updateAt" TIMESTAMP(3) NOT NULL
+);
+
+-- CreateTable
+CREATE TABLE "Note" (
+    "id" TEXT NOT NULL,
+    "userTarget" TEXT NOT NULL,
+    "userWriter" TEXT NOT NULL,
+    "note" TEXT NOT NULL,
+    "updatedAt" TIMESTAMP(3) NOT NULL,
+    "createdAt" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    "accountId" TEXT,
+
+    CONSTRAINT "Note_pkey" PRIMARY KEY ("id")
+);
+
+-- CreateTable
 CREATE TABLE "student_profiles" (
     "id" TEXT NOT NULL,
-    "hasGraduated" BOOLEAN NOT NULL DEFAULT false,
+    "graduationDate" TIMESTAMP(3),
     "enrollmentYear" INTEGER NOT NULL,
+    "studentId" TEXT NOT NULL,
     "studyTrackId" TEXT,
     "competenceTrackId" TEXT,
 
@@ -473,6 +522,9 @@ CREATE UNIQUE INDEX "management_on_user_userId_key" ON "management_on_user"("use
 CREATE UNIQUE INDEX "projects_name_key" ON "projects"("name");
 
 -- CreateIndex
+CREATE UNIQUE INDEX "project_notes_noteId_key" ON "project_notes"("noteId");
+
+-- CreateIndex
 CREATE UNIQUE INDEX "user_settings_userId_key" ON "user_settings"("userId");
 
 -- CreateIndex
@@ -485,7 +537,13 @@ CREATE UNIQUE INDEX "user_notification_settings_userSettingsId_key" ON "user_not
 CREATE UNIQUE INDEX "user_notification_event_settings_userNotificationSettingsId_key" ON "user_notification_event_settings"("userNotificationSettingsId");
 
 -- CreateIndex
-CREATE UNIQUE INDEX "users_email_key" ON "users"("email");
+CREATE UNIQUE INDEX "users_id_key" ON "users"("id");
+
+-- CreateIndex
+CREATE UNIQUE INDEX "Account_username_key" ON "Account"("username");
+
+-- CreateIndex
+CREATE UNIQUE INDEX "Sudo_accountId_key" ON "Sudo"("accountId");
 
 -- CreateIndex
 CREATE UNIQUE INDEX "study_tracks_shortName_key" ON "study_tracks"("shortName");
@@ -584,6 +642,9 @@ ALTER TABLE "users_on_nda_projects" ADD CONSTRAINT "users_on_nda_projects_userId
 ALTER TABLE "users_on_nda_projects" ADD CONSTRAINT "users_on_nda_projects_projectId_fkey" FOREIGN KEY ("projectId") REFERENCES "projects"("id") ON DELETE RESTRICT ON UPDATE CASCADE;
 
 -- AddForeignKey
+ALTER TABLE "project_notes" ADD CONSTRAINT "project_notes_projectId_fkey" FOREIGN KEY ("projectId") REFERENCES "projects"("id") ON DELETE RESTRICT ON UPDATE CASCADE;
+
+-- AddForeignKey
 ALTER TABLE "skills_roles" ADD CONSTRAINT "skills_roles_skillId_fkey" FOREIGN KEY ("skillId") REFERENCES "skills"("id") ON DELETE CASCADE ON UPDATE CASCADE;
 
 -- AddForeignKey
@@ -594,6 +655,12 @@ ALTER TABLE "users_skills" ADD CONSTRAINT "users_skills_userId_fkey" FOREIGN KEY
 
 -- AddForeignKey
 ALTER TABLE "users_skills" ADD CONSTRAINT "users_skills_skillId_fkey" FOREIGN KEY ("skillId") REFERENCES "skills"("id") ON DELETE CASCADE ON UPDATE CASCADE;
+
+-- AddForeignKey
+ALTER TABLE "SkillsOnOpenPositions" ADD CONSTRAINT "SkillsOnOpenPositions_openPositionsOnProjectId_fkey" FOREIGN KEY ("openPositionsOnProjectId") REFERENCES "project_open_positions"("id") ON DELETE RESTRICT ON UPDATE CASCADE;
+
+-- AddForeignKey
+ALTER TABLE "SkillsOnOpenPositions" ADD CONSTRAINT "SkillsOnOpenPositions_skillId_fkey" FOREIGN KEY ("skillId") REFERENCES "skills"("id") ON DELETE RESTRICT ON UPDATE CASCADE;
 
 -- AddForeignKey
 ALTER TABLE "project_skills" ADD CONSTRAINT "project_skills_skillId_fkey" FOREIGN KEY ("skillId") REFERENCES "skills"("id") ON DELETE CASCADE ON UPDATE CASCADE;
@@ -620,7 +687,25 @@ ALTER TABLE "user_notification_settings" ADD CONSTRAINT "user_notification_setti
 ALTER TABLE "user_notification_event_settings" ADD CONSTRAINT "user_notification_event_settings_userNotificationSettingsI_fkey" FOREIGN KEY ("userNotificationSettingsId") REFERENCES "user_notification_settings"("id") ON DELETE RESTRICT ON UPDATE CASCADE;
 
 -- AddForeignKey
-ALTER TABLE "user_confirmation_tokens" ADD CONSTRAINT "user_confirmation_tokens_userId_fkey" FOREIGN KEY ("userId") REFERENCES "users"("id") ON DELETE RESTRICT ON UPDATE CASCADE;
+ALTER TABLE "users" ADD CONSTRAINT "users_id_fkey" FOREIGN KEY ("id") REFERENCES "Account"("id") ON DELETE RESTRICT ON UPDATE CASCADE;
+
+-- AddForeignKey
+ALTER TABLE "user_confirmation_tokens" ADD CONSTRAINT "user_confirmation_tokens_accountId_fkey" FOREIGN KEY ("accountId") REFERENCES "Account"("id") ON DELETE RESTRICT ON UPDATE CASCADE;
+
+-- AddForeignKey
+ALTER TABLE "Sudo" ADD CONSTRAINT "Sudo_accountId_fkey" FOREIGN KEY ("accountId") REFERENCES "Account"("id") ON DELETE RESTRICT ON UPDATE CASCADE;
+
+-- AddForeignKey
+ALTER TABLE "Sudo" ADD CONSTRAINT "Sudo_username_fkey" FOREIGN KEY ("username") REFERENCES "Account"("username") ON DELETE RESTRICT ON UPDATE CASCADE;
+
+-- AddForeignKey
+ALTER TABLE "Note" ADD CONSTRAINT "Note_userTarget_fkey" FOREIGN KEY ("userTarget") REFERENCES "Account"("id") ON DELETE RESTRICT ON UPDATE CASCADE;
+
+-- AddForeignKey
+ALTER TABLE "Note" ADD CONSTRAINT "Note_userWriter_fkey" FOREIGN KEY ("userWriter") REFERENCES "Account"("id") ON DELETE RESTRICT ON UPDATE CASCADE;
+
+-- AddForeignKey
+ALTER TABLE "Note" ADD CONSTRAINT "Note_accountId_fkey" FOREIGN KEY ("accountId") REFERENCES "Account"("id") ON DELETE SET NULL ON UPDATE CASCADE;
 
 -- AddForeignKey
 ALTER TABLE "student_profiles" ADD CONSTRAINT "student_profiles_id_fkey" FOREIGN KEY ("id") REFERENCES "users"("id") ON DELETE RESTRICT ON UPDATE CASCADE;

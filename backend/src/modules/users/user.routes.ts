@@ -47,7 +47,7 @@ userRouter.get(
 userRouter.post(
   "/",
   validator(userValidator.createUserValidator),
-  userController.createUser
+  userController.createAccount
 )
 
 // Create user as admin

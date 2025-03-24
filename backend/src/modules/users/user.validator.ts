@@ -69,6 +69,7 @@ const createUserValidator = z.object({
     enrollmentYear: enrollmentYearValidator,
     studyTrackId: z.string(),
     competenceTrackId: z.string(),
+    studentId: z.string(),
   }),
 })
 
@@ -88,7 +89,6 @@ const updateUserValidator = z.object({
   body: z.object({
     firstName: firstName.optional(),
     lastName: lastName.optional(),
-    email: email.optional(),
     password: password.optional(),
     bio: z.string().max(500).optional(),
     discordUsername: z.string().optional(),

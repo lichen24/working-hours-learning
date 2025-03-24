@@ -20,7 +20,7 @@ model Event {
 model EventType {
     id String @id @default(uuid())
 
-    name  String
+    name String
 
     // NOTE: Not being used currenltly, so use a temp image for events
     image String?

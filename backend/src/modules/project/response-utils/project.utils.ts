@@ -32,7 +32,7 @@ const projectSelectInput = Prisma.validator<Prisma.ProjectSelect>()({
               id: true,
               firstName: true,
               lastName: true,
-              email: true,
+              account: { select: { username: true } },
             },
           },
           roles: { select: { role: { select: { name: true } } } },
@@ -78,7 +78,7 @@ const projectResponseMap = (project: PrismaProjectPayload) => {
       userId: member.user.id,
       firstName: member.user.firstName,
       lastName: member.user.lastName,
-      email: member.user.email,
+      email: member.user.account.username,
       roles: member.roles.map(({ role }) => role.name),
 
       status: member.leftAt

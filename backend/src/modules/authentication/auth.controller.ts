@@ -8,7 +8,7 @@ import {
   JWT_REFRESH_TOKEN_EXPIRES_IN,
 } from "../../utils/jwt"
 import { courseService } from "../course/course.service"
-import userService from "../users/user.service"
+import { userService } from "../users/user.service"
 import { userUtils } from "../users/user.utils"
 import { authService } from "./auth.service"
 
@@ -67,7 +67,7 @@ const heartbeatRoute = async (req: Request, res: Response) => {
   )
   res
     .status(StatusCodes.OK)
-    .send(userUtils.userSimpleResponseMap(user, !!course))
+    .send(userUtils.accountSimpleResponseMap(user, !!course))
 }
 
 const logoutRoute = async (req: Request, res: Response) => {

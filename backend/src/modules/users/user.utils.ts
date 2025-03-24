@@ -3,216 +3,225 @@ import * as fs from "fs/promises"
 import path from "path"
 import env from "../../utils/env"
 
-type PrismaUserPayload = Prisma.UserGetPayload<{
-  select: typeof userSelectInput
+type PrismaAccountPayload = Prisma.AccountGetPayload<{
+  select: typeof accountSelectInput
 }>
 
-type PrismaUserSimplePayload = Prisma.UserGetPayload<{
-  select: typeof userSimpleSelectInput
+type PrismaAccountSimplePayload = Prisma.AccountGetPayload<{
+  select: typeof accountSimpleSelectInput
 }>
 
-type PrismaUserAdminPayload = Prisma.UserGetPayload<{
-  select: typeof userAdminSelectInput
+type PrismaAccountAdminPayload = Prisma.AccountGetPayload<{
+  select: typeof accountAdminSelectInput
 }>
 
-const userSelectInput = Prisma.validator<Prisma.UserSelect>()({
+const accountSelectInput = Prisma.validator<Prisma.AccountSelect>()({
   // Basic info
   id: true,
-  firstName: true,
-  lastName: true,
-  email: true,
-
-  // Socials
-  discordUsername: true,
-  linkedInLink: true,
-
-  // Misc
-  isAvailable: true,
-  bio: true,
+  username: true,
   privilege: true,
   lastLogin: true,
-
-  // Roles
-  roles: {
+  user: {
     select: {
-      role: {
+      id: true,
+      firstName: true,
+      lastName: true,
+      discordUsername: true,
+      linkedInLink: true,
+      isAvailable: true,
+      bio: true,
+      roles: {
         select: {
-          id: true,
-          name: true,
+          role: {
+            select: {
+              id: true,
+              name: true,
+            },
+          },
+          isInterested: true,
         },
       },
-      isInterested: true,
-    },
-  },
-
-  // Skills
-  skills: {
-    select: {
-      skill: {
+      skills: {
         select: {
-          id: true,
-          name: true,
+          skill: {
+            select: {
+              id: true,
+              name: true,
+            },
+          },
+          wantToLearn: true,
         },
       },
-      wantToLearn: true,
-    },
-  },
-
-  // Student profile
-  studentProfile: {
-    select: {
-      hasGraduated: true,
-      enrollmentYear: true,
-      studyTrack: {
+      studentProfile: {
         select: {
-          fullName: true,
-        },
-      },
-      competenceTrack: {
-        select: {
-          fullName: true,
+          graduationDate: true,
+          enrollmentYear: true,
+          studyTrack: {
+            select: {
+              fullName: true,
+            },
+          },
+          competenceTrack: {
+            select: {
+              fullName: true,
+            },
+          },
         },
       },
     },
   },
 })
 
-const userSimpleSelectInput = Prisma.validator<Prisma.UserSelect>()({
+const accountSimpleSelectInput = Prisma.validator<Prisma.AccountSelect>()({
   id: true,
-  firstName: true,
-  lastName: true,
-  email: true,
+  username: true,
   privilege: true,
   lastLogin: true,
-  studentProfile: {
+  user: {
     select: {
-      hasGraduated: true,
-      enrollmentYear: true,
-      studyTrack: {
+      id: true,
+      firstName: true,
+      lastName: true,
+      studentProfile: {
         select: {
-          fullName: true,
-        },
-      },
-      competenceTrack: {
-        select: {
-          fullName: true,
+          graduationDate: true,
+          enrollmentYear: true,
+          studyTrack: {
+            select: {
+              fullName: true,
+            },
+          },
+          competenceTrack: {
+            select: {
+              fullName: true,
+            },
+          },
         },
       },
     },
   },
 })
 
-const userAdminSelectInput = Prisma.validator<Prisma.UserSelect>()({
+const accountAdminSelectInput = Prisma.validator<Prisma.AccountSelect>()({
   id: true,
-  firstName: true,
-  lastName: true,
-  email: true,
-  isAvailable: true,
-  coursesOnStudent: {
+  username: true,
+
+  user: {
     select: {
-      course: {
+      id: true,
+      firstName: true,
+      lastName: true,
+      isAvailable: true,
+      coursesOnStudent: {
         select: {
-          name: true,
+          course: {
+            select: {
+              name: true,
+            },
+          },
         },
       },
-    },
-  },
-  studentProfile: {
-    select: {
-      studyTrack: {
+      studentProfile: {
         select: {
-          fullName: true,
+          studyTrack: {
+            select: {
+              fullName: true,
+            },
+          },
+          graduationDate: true,
         },
       },
-      hasGraduated: true,
     },
   },
 })
 
-const userResponseMap = (user: PrismaUserPayload, isIntern: boolean) => {
+const accountResponseMap = (
+  account: PrismaAccountPayload,
+  isIntern: boolean
+) => {
   return {
     // Basic information
-    id: user.id,
-    firstName: user.firstName,
-    lastName: user.lastName,
-    email: user.email,
+    id: account.id,
+    firstName: account.user?.firstName,
+    lastName: account.user?.lastName,
+    username: account.username,
 
     // Socials
-    discord: user.discordUsername,
-    linkedIn: user.linkedInLink,
+    discord: account.user?.discordUsername,
+    linkedIn: account.user?.linkedInLink,
 
     // Profile
     isIntern,
-    bio: user.bio,
-    profileImage: `${env.BACKEND_HOST}/api/v1/user/image/${user.id}`,
-    isAvailable: user.isAvailable,
+    bio: account.user?.bio,
+    profileImage: `${env.BACKEND_HOST}/api/v1/user/image/${account.user?.id}`,
+    isAvailable: account.user?.isAvailable,
 
     // Misc
-    privilege: user.privilege,
-    lastLogin: user.lastLogin,
+    privilege: account.privilege,
+    lastLogin: account.lastLogin,
 
     // Roles
-    roles: user.roles.map((role) => ({
+    roles: account.user?.roles.map((role) => ({
       id: role.role.id,
       name: role.role.name,
       isInterested: role.isInterested,
     })),
 
     // Skills
-    skills: user.skills.map((skill) => ({
+    skills: account.user?.skills.map((skill) => ({
       id: skill.skill.id,
       name: skill.skill.name,
       wantToLearn: skill.wantToLearn,
     })),
 
     // Student profile | user.studentProfile && {} is used to prevent null errors
-    studentProfile: user.studentProfile && {
-      hasGraduated: user.studentProfile.hasGraduated,
-      enrollmentYear: user.studentProfile.enrollmentYear,
-      studyTrack: user.studentProfile.studyTrack?.fullName,
-      competenceTrack: user.studentProfile.competenceTrack?.fullName,
+    studentProfile: account.user?.studentProfile && {
+      hasGraduated: account.user?.studentProfile.graduationDate,
+      enrollmentYear: account.user?.studentProfile.enrollmentYear,
+      studyTrack: account.user?.studentProfile.studyTrack?.fullName,
+      competenceTrack: account.user?.studentProfile.competenceTrack?.fullName,
     },
   }
 }
 
-const userSimpleResponseMap = (
-  user: PrismaUserSimplePayload,
+const accountSimpleResponseMap = (
+  account: PrismaAccountSimplePayload,
   isIntern: boolean
 ) => {
   return {
     // Basic information
-    id: user.id,
-    firstName: user.firstName,
-    lastName: user.lastName,
-    email: user.email,
+    id: account.user?.id,
+    firstName: account.user?.firstName,
+    lastName: account.user?.lastName,
+    username: account.username,
 
     // Profile
-    profileImage: `${env.BACKEND_HOST}/api/v1/user/image/${user.id}`,
+    profileImage: `${env.BACKEND_HOST}/api/v1/user/image/${account.user?.id}`,
 
     // Misc
     isIntern,
-    privilege: user.privilege,
-    lastLogin: user.lastLogin,
+    privilege: account.privilege,
+    lastLogin: account.lastLogin,
 
     // Student profile | user.studentProfile && {} is used to prevent null errors
-    studentProfile: user.studentProfile && {
-      hasGraduated: user.studentProfile.hasGraduated,
-      enrollmentYear: user.studentProfile.enrollmentYear,
-      studyTrack: user.studentProfile.studyTrack?.fullName,
-      competenceTrack: user.studentProfile.competenceTrack?.fullName,
+    studentProfile: account.user?.studentProfile && {
+      graduationDate: account.user?.studentProfile.graduationDate,
+      enrollmentYear: account.user?.studentProfile.enrollmentYear,
+      studyTrack: account.user?.studentProfile.studyTrack?.fullName,
+      competenceTrack: account.user?.studentProfile.competenceTrack?.fullName,
     },
   }
 }
-const UserAdminResponseMap = (user: PrismaUserAdminPayload) => {
+const UserAdminResponseMap = (account: PrismaAccountAdminPayload) => {
   return {
-    id: user.id,
-    firstName: user.firstName,
-    lastName: user.lastName,
-    email: user.email,
-    isAvailable: user.isAvailable,
-    studyTrack: user.studentProfile?.studyTrack,
-    course: user.coursesOnStudent,
-    graduation: user.studentProfile?.hasGraduated,
+    id: account.user?.id,
+    firstName: account.user?.firstName,
+    lastName: account.user?.lastName,
+    username: account.username,
+    isAvailable: account.user?.isAvailable,
+    studyTrack: account.user?.studentProfile?.studyTrack,
+    course: account.user?.coursesOnStudent,
+    graduation: account.user?.studentProfile?.graduationDate,
   }
 }
 
@@ -223,12 +232,12 @@ const isCommonPassword = async (password: string) => {
 }
 
 export const userUtils = {
-  userSelectInput,
-  userSimpleSelectInput,
-  userAdminSelectInput,
+  accountSelectInput,
+  accountSimpleSelectInput,
+  accountAdminSelectInput,
 
-  userResponseMap,
-  userSimpleResponseMap,
+  accountResponseMap,
+  accountSimpleResponseMap,
   UserAdminResponseMap,
 
   isCommonPassword,

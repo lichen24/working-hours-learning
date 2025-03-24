@@ -1,6 +1,7 @@
 import { faker } from "@faker-js/faker"
 import {
   $Enums,
+  Account,
   ApplicationStatus,
   ApplicationsOnProject,
   Course,
@@ -20,7 +21,6 @@ import {
   RolesOnProjectMembers,
   SelfAssessment,
   Semester,
-  User,
   WorkType,
 } from "@prisma/client"
 import bcrypt from "bcrypt"
@@ -29,7 +29,7 @@ import { randomItem } from "./utils"
 
 const PASSWORD = bcrypt.hashSync("password", 10)
 
-export type CreateUserSeed = Omit<User, "updatedAt">
+export type CreateUserSeed = Prisma.UserCreateInput & { account: Account }
 export type CreateManagementOnUserSeed = ManagementOnUser
 export type CreateOpenPositionSeed = OpenPositionsOnProject
 export type CreateMemberPositionSeed = ProjectMemberPosition & {
@@ -65,7 +65,7 @@ export type CreateNotificationSeed = {
   title: string
   content: string
   isRead: boolean
-  userId?: string
+  userId: string
   createdAt: Date
   updatedAt: Date
 }
@@ -74,19 +74,22 @@ function generateFakeStudents(amount: number): CreateUserSeed[] {
   return Array.from({ length: amount }).map(() => {
     const randomFirstName = faker.person.firstName()
     const randomLastName = faker.person.lastName()
-    const email = `${randomFirstName.toLowerCase()}.${randomLastName.toLowerCase()}@edu.turkuamk.fi`
+    const username = `${randomFirstName.toLowerCase()}.${randomLastName.toLowerCase()}@edu.turkuamk.fi`
 
     return {
-      id: uuid(),
       firstName: randomFirstName,
       lastName: randomLastName,
       bio: faker.lorem.sentences(2),
-      isEmailConfirmed: false,
-      email,
-      password: PASSWORD,
-      privilege: "STUDENT",
-      lastLogin: new Date(),
-      emailConfirmationToken: null,
+      account: {
+        id: uuid(),
+        isEmailConfirmed: false,
+        username,
+        password: PASSWORD,
+        privilege: "STUDENT",
+        lastLogin: new Date(),
+        updatedAt: new Date(),
+        createdAt: new Date(),
+      },
       isAvailable: true,
       discordUsername: "discord",
       linkedInLink: "https://www.linkedin.com/",
@@ -98,106 +101,127 @@ export const hardcodedFakeUsers = generateFakeStudents(40)
 
 export const hardcodedSampleUsers: CreateUserSeed[] = [
   {
-    id: "student",
     firstName: "Joe",
     lastName: "STUDENT",
     bio: faker.lorem.paragraph(),
-    isEmailConfirmed: true,
-    email: "student@edu.turkuamk.fi",
-    password: PASSWORD,
-    privilege: Privilege.STUDENT,
-    lastLogin: new Date(),
-    emailConfirmationToken: null,
+    account: {
+      id: "student",
+      isEmailConfirmed: true,
+      username: "student@edu.turkuamk.fi",
+      password: PASSWORD,
+      privilege: Privilege.STUDENT,
+      lastLogin: new Date(),
+      updatedAt: new Date(),
+      createdAt: new Date(),
+    },
     isAvailable: true,
     discordUsername: "student#1234",
     linkedInLink: "https://www.linkedin.com/",
   },
   {
-    id: "project_manager",
     bio: faker.lorem.paragraph(),
     firstName: "Smith",
     lastName: "PM",
-    isEmailConfirmed: true,
-    email: "pm@edu.turkuamk.fi",
-    password: PASSWORD,
-    privilege: Privilege.PM,
-    lastLogin: new Date(),
-    emailConfirmationToken: null,
+    account: {
+      id: "project_manager",
+      isEmailConfirmed: true,
+      username: "pm@edu.turkuamk.fi",
+      password: PASSWORD,
+      privilege: Privilege.PM,
+      lastLogin: new Date(),
+      updatedAt: new Date(),
+      createdAt: new Date(),
+    },
     isAvailable: true,
     discordUsername: "pm#1234",
     linkedInLink: "https://www.linkedin.com/",
   },
   {
-    id: "qa",
     bio: faker.lorem.paragraph(),
     firstName: "Jane",
     lastName: "QA",
-    isEmailConfirmed: true,
-    email: "qa@edu.turkuamk.fi",
-    password: PASSWORD,
-    privilege: Privilege.QA,
-    lastLogin: new Date(),
-    emailConfirmationToken: null,
+    account: {
+      id: "qa",
+      isEmailConfirmed: true,
+      username: "qa@edu.turkuamk.fi",
+      password: PASSWORD,
+      privilege: Privilege.QA,
+      lastLogin: new Date(),
+      updatedAt: new Date(),
+      createdAt: new Date(),
+    },
     isAvailable: true,
     discordUsername: "qa#1234",
     linkedInLink: "https://www.linkedin.com/",
   },
   {
-    id: "some",
     bio: faker.lorem.paragraph(),
     firstName: "Michell",
     lastName: "SOME",
-    isEmailConfirmed: true,
-    email: "some@edu.turkuamk.fi",
-    password: PASSWORD,
-    privilege: Privilege.SOME,
-    lastLogin: new Date(),
-    emailConfirmationToken: null,
+    account: {
+      id: "some",
+      isEmailConfirmed: true,
+      username: "some@edu.turkuamk.fi",
+      password: PASSWORD,
+      privilege: Privilege.SOME,
+      lastLogin: new Date(),
+      updatedAt: new Date(),
+      createdAt: new Date(),
+    },
     isAvailable: true,
     discordUsername: "some#1234",
     linkedInLink: "https://www.linkedin.com/",
   },
   {
-    id: "admin",
     bio: faker.lorem.paragraph(),
     firstName: "Candy",
     lastName: "ADMIN",
-    isEmailConfirmed: true,
-    email: "admin@turkuamk.fi",
-    password: PASSWORD,
-    privilege: Privilege.ADMIN,
-    lastLogin: new Date(),
-    emailConfirmationToken: null,
+    account: {
+      id: "admin",
+      isEmailConfirmed: true,
+      username: "admin@turkuamk.fi",
+      password: PASSWORD,
+      privilege: Privilege.ADMIN,
+      lastLogin: new Date(),
+      updatedAt: new Date(),
+      createdAt: new Date(),
+    },
     isAvailable: true,
     discordUsername: "admin#1234",
     linkedInLink: "https://www.linkedin.com/",
   },
   {
-    id: "teacher",
     bio: faker.lorem.paragraph(),
     firstName: "Bill",
     lastName: "TEACHER",
-    email: "teacher@turkuamk.fi",
-    isEmailConfirmed: true,
-    password: PASSWORD,
-    privilege: Privilege.TEACHER,
-    lastLogin: new Date(),
-    emailConfirmationToken: null,
+    account: {
+      id: "teacher",
+      isEmailConfirmed: true,
+      username: "teacher@turkuamk.fi",
+      password: PASSWORD,
+      privilege: Privilege.TEACHER,
+      lastLogin: new Date(),
+      updatedAt: new Date(),
+      createdAt: new Date(),
+    },
     isAvailable: true,
     discordUsername: "teacher#1234",
     linkedInLink: "https://www.linkedin.com/",
   },
   {
-    id: "super_admin",
     bio: faker.lorem.paragraph(),
     firstName: "Dick",
     lastName: "SUPERADMIN",
-    email: "superadmin@turkuamk.fi",
-    isEmailConfirmed: true,
-    password: PASSWORD,
-    privilege: Privilege.SUPERADMIN,
-    lastLogin: new Date(),
-    emailConfirmationToken: null,
+    account: {
+      id: "super_admin",
+      isEmailConfirmed: true,
+      username: "superadmin@turkuamk.fi",
+      password: PASSWORD,
+      privilege: Privilege.SUPERADMIN,
+      lastLogin: new Date(),
+      updatedAt: new Date(),
+      createdAt: new Date(),
+    },
     isAvailable: true,
     discordUsername: "superadmin#1234",
     linkedInLink: "https://www.linkedin.com/",
@@ -224,6 +248,7 @@ export const hardcodedProjects: CreateProjectSeed[] = [
     status: ProjectStatus.UPCOMING,
     startDate: new Date("2023-11-21"),
     endDate: new Date("2024-11-21"),
+    deadLine: new Date(),
     projectPhases: [
       {
         id: "project_one_phase_one",
@@ -242,6 +267,7 @@ export const hardcodedProjects: CreateProjectSeed[] = [
     status: ProjectStatus.COMPLETED,
     startDate: new Date("2023-01-21"),
     endDate: new Date("2024-11-21"),
+    deadLine: new Date(),
     projectPhases: [
       {
         id: "project_two_phase_one",
@@ -260,6 +286,7 @@ export const hardcodedProjects: CreateProjectSeed[] = [
     status: ProjectStatus.UPCOMING,
     startDate: new Date("2023-11-21"),
     endDate: null,
+    deadLine: new Date(),
     projectPhases: [
       {
         id: "project_three_phase_one",
@@ -278,6 +305,7 @@ export const hardcodedProjects: CreateProjectSeed[] = [
     status: ProjectStatus.ONGOING,
     startDate: new Date("2023-11-21"),
     endDate: new Date("2024-11-21"),
+    deadLine: new Date(),
     projectPhases: [
       {
         id: "project_four_phase_one",
@@ -497,7 +525,7 @@ const getRandomRoles = () => {
 export const hardcodedProjectPositions: CreateMemberPositionSeed[] = []
 for (const project of hardcodedProjects) {
   hardcodedProjectPositions.push({
-    id: `${project.id}_manager`,
+    id: uuid(),
     userId: "project_manager",
     projectPhaseId: project.projectPhases[0].id!,
     joinedAt: new Date("2023-11-30"),
@@ -506,24 +534,24 @@ for (const project of hardcodedProjects) {
   })
 
   hardcodedProjectPositions.push({
-    id: `${project.id}_student`,
     userId: "student",
     projectPhaseId: project.projectPhases[0].id!,
     joinedAt: new Date("2023-11-30"),
     leftAt: null,
     roles: getRandomRoles(),
+    id: uuid(),
   })
 
   for (let i = 0; i < 4; i++) {
     const randomUser = randomItem(hardcodedFakeUsers)
 
     hardcodedProjectPositions.push({
-      id: uuid(),
-      userId: randomUser.id,
+      userId: randomUser.account.id,
       projectPhaseId: project.projectPhases[0].id!,
       joinedAt: new Date("2023-11-30"),
       leftAt: null,
       roles: getRandomRoles(),
+      id: uuid(),
     })
   }
 }
@@ -801,6 +829,7 @@ export const hardcodedEvents: CreateEventSeed[] = [
 export const hardcodedNotifications: CreateNotificationSeed[] = [
   {
     id: uuid(),
+    userId: uuid(),
     title: "Notification false",
     content: "This is the content.",
     isRead: false,
