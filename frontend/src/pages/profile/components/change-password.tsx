@@ -84,9 +84,6 @@ export const ChangePassword = () => {
           flexDirection="column"
           alignItems="flex-start"
         >
-          {/* <Box mt="50px" maxW="1600px">
-            <hr />
-          </Box> */}
           <Text fontSize="2xl" fontWeight="bold" mb="6">
             Change Password
           </Text>
