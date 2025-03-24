@@ -34,10 +34,10 @@ const get = async (unique: Prisma.UserWhereUniqueInput) => {
 
 // Function to get full profile of the user.
 // Can be returned to the client
-const getUser = async (unique: Prisma.UserWhereUniqueInput) => {
-  const user = await client.user.findUnique({
+const getUser = async (unique: Prisma.AccountWhereUniqueInput) => {
+  const user = await client.account.findUnique({
     where: unique,
-    select: userUtils.userSelectInput,
+    select: userUtils.accountSelectInput,
   })
 
   if (!user) {
@@ -51,16 +51,16 @@ const getUser = async (unique: Prisma.UserWhereUniqueInput) => {
 const getUsers = async (input: Prisma.UserWhereInput) => {
   return await client.user.findMany({
     where: input,
-    select: userUtils.userSelectInput,
+    select: userUtils.accountSelectInput,
   })
 }
 
 // Function to get smaller user's profile return
 // Can be returned to the client
-const getUserSimple = async (unique: Prisma.UserWhereUniqueInput) => {
-  const user = await client.user.findUnique({
+const getUserSimple = async (unique: Prisma.AccountWhereUniqueInput) => {
+  const user = await client.account.findUnique({
     where: unique,
-    select: userUtils.userSimpleSelectInput,
+    select: userUtils.accountSimpleSelectInput,
   })
 
   if (!user) {
@@ -71,10 +71,10 @@ const getUserSimple = async (unique: Prisma.UserWhereUniqueInput) => {
 
 // Function to get smaller profiles for users
 // Can be returned to the client
-const getUsersSimple = async (input: Prisma.UserWhereInput) => {
-  return await client.user.findMany({
+const getUsersSimple = async (input: Prisma.AccountWhereInput) => {
+  return await client.account.findMany({
     where: input,
-    select: userUtils.userSimpleSelectInput,
+    select: userUtils.accountSimpleSelectInput,
   })
 }
 
@@ -97,8 +97,8 @@ const getUserLogo = async (unique: Prisma.UserWhereUniqueInput) => {
 }
 
 // Function to get user's privilege
-const getPrivilege = async (unique: Prisma.UserWhereUniqueInput) => {
-  const user = await client.user.findUnique({
+const getPrivilege = async (unique: Prisma.AccountWhereUniqueInput) => {
+  const user = await client.account.findUnique({
     where: unique,
     select: {
       id: true,
@@ -129,56 +129,66 @@ const getIsAvaibleCount = async () => {
 
 //Function to get all active students for admin
 const getActiveStudents = async () => {
-  const activeStudents = await client.user.findMany({
+  const activeStudents = await client.account.findMany({
     distinct: ["id"],
     where: {
-      positions: {
-        some: {
-          leftAt: null,
+      user: {
+        positions: {
+          some: {
+            leftAt: null,
+          },
         },
       },
     },
-    select: userUtils.userAdminSelectInput,
+    select: userUtils.accountAdminSelectInput,
   })
   return activeStudents
 }
 
 //Function to get all inactive students for admin
 const getInactiveStudents = async () => {
-  const inactiveStudents = await client.user.findMany({
+  const inactiveStudents = await client.account.findMany({
     distinct: ["id"],
     where: {
-      positions: {
-        every: {
-          leftAt: {
-            not: null,
+      user: {
+        positions: {
+          every: {
+            leftAt: {
+              not: null,
+            },
           },
         },
       },
     },
-    select: userUtils.userAdminSelectInput,
+    select: userUtils.accountAdminSelectInput,
   })
   return inactiveStudents
 }
 
 const getGraduatedStudents = async () => {
-  const graduatedStudents = await client.user.findMany({
+  const graduatedStudents = await client.account.findMany({
     where: {
-      studentProfile: {
-        hasGraduated: true,
+      user: {
+        studentProfile: {
+          graduationDate: { not: null },
+        },
       },
     },
-    select: userUtils.userAdminSelectInput,
+    select: userUtils.accountAdminSelectInput,
   })
   return graduatedStudents
 }
 
 // Function to create a new user with student profile
 const create = async (
-  input: Prisma.UserCreateInput,
-  studentProfileData: Prisma.StudentProfileUncheckedCreateInput
+  input: Prisma.AccountCreateInput,
+  userInput: Prisma.UserCreateWithoutAccountInput,
+  studentProfileData: Prisma.StudentProfileCreateInput
 ) => {
-  const existingUser = await get({ email: input.email })
+  const existingUser = await client.account.findUnique({
+    where: { username: input.username },
+  })
+
   if (existingUser) {
     throw new RequestError(StatusCodes.CONFLICT, "User already exists")
   }
@@ -189,37 +199,49 @@ const create = async (
 
   const hash = await bcrypt.hash(input.password, 10)
 
-  const emailConfirmationToken = crypto.randomBytes(12).toString("hex")
-
-  const user = await client.user.create({
+  const account = await client.account.create({
     data: {
       ...input,
       password: hash,
-      isEmailConfirmed: env.REQUIRE_EMAIL_CONFIRMATION ? false : true,
-      emailConfirmationToken,
-      studentProfile: {
+      user: {
         create: {
-          ...studentProfileData,
+          ...userInput,
+          studentProfile: {
+            create: {
+              ...studentProfileData,
+            },
+          },
         },
       },
     },
   })
 
+  const emailConfirmationToken = crypto.randomBytes(12).toString("hex")
+  await client.accountConfirmationToken.create({
+    data: {
+      token: emailConfirmationToken,
+      type: "EMAIL_CONFIRMATION",
+      accountId: account.id,
+    },
+  })
+
+  // Needs refactoring
   if (env.REQUIRE_EMAIL_CONFIRMATION) {
     await emailUtils.sendMail({
-      email: input.email,
+      email: input.username,
       subject: "Confirm your email",
-      text: `Click on the link to confirm your email: ${env.BACKEND_HOST}/api/v1/user/confirm-email?token=${emailConfirmationToken}?userId=${user.id}`,
+      text: `Click on the link to confirm your email: ${env.BACKEND_HOST}/api/v1/user/confirm-email?token=${emailConfirmationToken}?userId=${account.id}`,
     })
   }
 }
 
 // Function to update user's info for currently logged in user
 const update = async (
-  unique: Prisma.UserWhereUniqueInput,
-  input: Prisma.UserUpdateInput
+  unique: Prisma.AccountWhereUniqueInput,
+  input: Prisma.AccountUpdateInput,
+  userData: Prisma.UserUpdateInput
 ) => {
-  const user = await client.user.findUniqueOrThrow({ where: unique })
+  const user = await client.account.findUniqueOrThrow({ where: unique })
   // This is to update the user password correctly
   if (typeof input.password === "string") {
     if (await userUtils.isCommonPassword(input.password)) {
@@ -241,23 +263,27 @@ const update = async (
     input.password = await bcrypt.hash(input.password, 10)
   }
 
-  await client.user.update({
+  await client.account.update({
     where: unique,
     data: {
       ...input,
+      user: {
+        update: userData,
+      },
     },
   })
 }
 
 // Function to confirm user's email
 const confirmUserEmail = async (userId: string, token: string) => {
-  await client.user.update({
-    where: { id: userId, emailConfirmationToken: token },
+  await client.account.update({
+    where: { id: userId },
     data: {
       isEmailConfirmed: true,
-      emailConfirmationToken: null,
     },
   })
+
+  await client.accountConfirmationToken.delete({ where: { token } })
 }
 
 // Function to delete a user
@@ -270,19 +296,19 @@ const remove = async (unique: Prisma.UserWhereUniqueInput) => {
 // Password reset request function
 const requestPasswordReset = async (input: { email: string }) => {
   try {
-    const user = await client.user.findUnique({
-      where: { email: input.email },
+    const user = await client.account.findUnique({
+      where: { username: input.email },
     })
     if (user) {
       // Generate reset token and save it to user
       const token = crypto.randomBytes(12).toString("hex")
       const expiredAt = new Date(Date.now() + 900000) // Token is valid for 15mins starting when created.
 
-      await client.userConfirmationToken.create({
+      await client.accountConfirmationToken.create({
         data: {
           token,
           type: "FORGOT_PASSWORD",
-          userId: user.id,
+          accountId: user.id,
           expiredAt,
         },
       })
@@ -290,7 +316,7 @@ const requestPasswordReset = async (input: { email: string }) => {
       const resetLink = `${process.env.BACKEND_HOST}/api/v1/user/reset-password?token=${token}`
 
       await emailUtils.sendMail({
-        email: user.email,
+        email: user.username,
         subject: "Password reset request",
         text: `Ola! It seems you dare to forget 
       your password and now I need to do some magic tricks to make YOU able to
@@ -310,7 +336,7 @@ const requestPasswordReset = async (input: { email: string }) => {
 
 // Function to verify reset token
 const verifyToken = async (token: string) => {
-  const resetToken = await client.userConfirmationToken.findFirst({
+  const resetToken = await client.accountConfirmationToken.findFirst({
     where: {
       token,
       type: "FORGOT_PASSWORD",
@@ -319,7 +345,7 @@ const verifyToken = async (token: string) => {
       },
     },
     include: {
-      user: true,
+      account: true,
     },
   })
   if (!resetToken) {
@@ -328,7 +354,7 @@ const verifyToken = async (token: string) => {
       "Invalid or expired reset token"
     )
   }
-  return resetToken.user
+  return resetToken.account
 }
 
 const resetPassword = async (token: string, newPassword: string) => {
@@ -349,19 +375,19 @@ const resetPassword = async (token: string, newPassword: string) => {
 
   const hash = await bcrypt.hash(newPassword, 10)
 
-  await client.user.update({
+  await client.account.update({
     where: { id: user.id },
     data: {
       password: hash,
     },
   })
 
-  await client.userConfirmationToken.delete({
+  await client.accountConfirmationToken.delete({
     where: { token },
   })
 
   await emailUtils.sendMail({
-    email: user.email,
+    email: user.username,
     subject: "Password been reset",
     text: `Ola! It seems your password has been reset. 
     Please contact someone if you didn't do this.
@@ -371,7 +397,7 @@ const resetPassword = async (token: string, newPassword: string) => {
   return { message: "Password reset successful" }
 }
 
-const userService = {
+export const userService = {
   getAll,
   get,
   getUser,
@@ -391,5 +417,3 @@ const userService = {
   requestPasswordReset,
   resetPassword,
 }
-
-export default userService

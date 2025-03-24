@@ -22,7 +22,8 @@ Content-Type: application/json
     "password" : "Password1!",
     "enrollmentYear" : 2023,
     "studyTrackId": "ptiets",
-    "competenceTrackId": "sepm"
+    "competenceTrackId": "sepm",
+    "studentId":"1"
 }
 
 ### Create user as admin
@@ -36,7 +37,8 @@ Content-Type: application/json
     "password" : "Password!?2351",
     "enrollmentYear" : 2023,
     "studyTrackId": "ptiets",
-    "competenceTrackId": "sepm"
+    "competenceTrackId": "sepm",
+    "studentId":"1"
 }
 
 
@@ -47,7 +49,6 @@ Content-Type: application/json
 {
     "firstName": "my",
     "lastName": "admin",
-    "email": "my.admin@turkuamk.fi",
     "password": "Password1!"
 }
 
@@ -70,7 +71,7 @@ GET http://localhost:3001/api/v1/user/student-profile/super_admin
 
 
 ### Edit user profile
-PUT http://localhost:3001/api/v1/user/student-profile/super_admin
+PUT http://localhost:3001/api/v1/user/student-profile/admin
 Content-Type: application/json
 
 {

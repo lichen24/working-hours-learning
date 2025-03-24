@@ -15,7 +15,7 @@ const userPersonnelSelect = Prisma.validator<Prisma.UserSelect>()({
   id: true,
   firstName: true,
   lastName: true,
-  email: true,
+  account: { select: { username: true } },
   discordUsername: true,
   linkedInLink: true,
 })

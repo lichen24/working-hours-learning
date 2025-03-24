@@ -3,8 +3,14 @@ import { client } from "../../db/prisma"
 import { PersonnelRole, personnelUtils } from "./personnel.utils"
 
 const getPersonnel = async () => {
-  const teachers = await client.user.findMany({
-    select: personnelUtils.userPersonnelSelect,
+  const teachers = await client.account.findMany({
+    select: {
+      id: true,
+      username: true,
+      privilege: true,
+      lastLogin: true,
+      user: { select: personnelUtils.userPersonnelSelect },
+    },
     where: {
       privilege: Privilege.TEACHER,
     },
@@ -31,15 +37,27 @@ const getPersonnel = async () => {
     },
   })
 
-  const qa = await client.user.findMany({
-    select: personnelUtils.userPersonnelSelect,
+  const qa = await client.account.findMany({
+    select: {
+      id: true,
+      username: true,
+      privilege: true,
+      lastLogin: true,
+      user: { select: personnelUtils.userPersonnelSelect },
+    },
     where: {
       privilege: Privilege.QA,
     },
   })
 
-  const some = await client.user.findMany({
-    select: personnelUtils.userPersonnelSelect,
+  const some = await client.account.findMany({
+    select: {
+      id: true,
+      username: true,
+      privilege: true,
+      lastLogin: true,
+      user: { select: personnelUtils.userPersonnelSelect },
+    },
     where: {
       privilege: Privilege.SOME,
     },

@@ -11,11 +11,10 @@ import {
   JWT_REFRESH_TOKEN_PUBLIC_KEY,
   JwtRefreshTokenPayload,
 } from "../../utils/jwt"
-import userService from "../users/user.service"
 import { authUtils } from "./auth.utils"
 
 const login = async (email: string, password: string) => {
-  const user = await userService.get({ email })
+  const user = await client.account.findUnique({ where: { username: email } })
 
   if (!user) {
     throw new RequestError(StatusCodes.NOT_FOUND, "Invalid credentials")

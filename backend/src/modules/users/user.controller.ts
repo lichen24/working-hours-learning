@@ -9,7 +9,7 @@ import env from "../../utils/env"
 import { RequestError } from "../../utils/errors"
 import { permissionMap } from "../../utils/permission"
 import { courseService } from "../course/course.service"
-import userService, { USER_PROFILE_IMAGES } from "./user.service"
+import { USER_PROFILE_IMAGES, userService } from "./user.service"
 import { userUtils } from "./user.utils"
 import { userValidator } from "./user.validator"
 
@@ -43,7 +43,7 @@ const getUser = async (req: Request, res: Response) => {
       courseOnStudent.course.isActive && courseOnStudent.course.isInternship
   )
 
-  res.status(StatusCodes.OK).json(userUtils.userResponseMap(user, !!course))
+  res.status(StatusCodes.OK).json(userUtils.accountResponseMap(user, !!course))
 }
 
 //Function to get count of isavailable
@@ -113,26 +113,55 @@ const getUserProfileImage = async (req: Request, res: Response) => {
   return res.sendFile(logoPath)
 }
 
-// Function to create a new user
-const createUser = async (req: Request, res: Response) => {
+const createAccount = async (req: Request, res: Response) => {
   const body = req.body as z.infer<
     typeof userValidator.createUserValidator
   >["body"]
 
+  const accountData = {
+    username: body.email,
+    password: body.password,
+  }
+
   const userData = {
     firstName: body.firstName,
     lastName: body.lastName,
-    email: body.email,
-    password: body.password,
   }
 
   const studentProfileData = {
     enrollmentYear: body.enrollmentYear,
     studyTrackId: body.studyTrackId,
     competenceTrackId: body.competenceTrackId,
+    studentId: body.studentId,
+  }
+  await userService.create(accountData, userData, studentProfileData)
+  res.sendStatus(StatusCodes.CREATED)
+}
+
+//Function to create user as admin
+const adminCreateUser = async (req: Request, res: Response) => {
+  const body = req.body as z.infer<
+    typeof userValidator.createUserValidator
+  >["body"]
+
+  const accountData = {
+    username: body.email,
+    password: body.password,
   }
 
-  await userService.create(userData, studentProfileData)
+  const userData = {
+    firstName: body.firstName,
+    lastName: body.lastName,
+    username: body.email,
+  }
+
+  const studentProfileData = {
+    enrollmentYear: body.enrollmentYear,
+    studyTrackId: body.studyTrackId,
+    competenceTrackId: body.competenceTrackId,
+    studentId: body.studentId,
+  }
+  await userService.create(accountData, userData, studentProfileData)
   res.sendStatus(StatusCodes.CREATED)
 }
 
@@ -142,7 +171,16 @@ const updateUser = async (req: Request, res: Response) => {
     typeof userValidator.updateUserValidator
   >["body"]
 
-  await userService.update({ id: req.user!.userId }, body)
+  const accountData = {
+    password: body.password,
+  }
+
+  const userData = {
+    firstName: body.firstName,
+    lastName: body.lastName,
+  }
+
+  await userService.update({ id: req.user!.userId }, accountData, userData)
   res.sendStatus(StatusCodes.OK)
 }
 
@@ -195,7 +233,8 @@ export const userController = {
   getUserProfileImage,
   getAvaibleForProjectCount,
   getUsersAdmin,
-  createUser,
+  createAccount,
+  adminCreateUser,
   updateUser,
   confirmUserEmail,
   deleteUser,

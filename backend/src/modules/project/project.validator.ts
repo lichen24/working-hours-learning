@@ -37,7 +37,7 @@ const createProjectValidator = z.object({
       ProjectStatus.COMPLETED,
     ]),
     startDate: z.string().datetime(),
-    endDate: z.string().datetime(),
+    deadLine: z.string().datetime(),
     languages: z.string().min(3).max(3).array(),
   }),
 })

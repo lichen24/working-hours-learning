@@ -122,18 +122,24 @@ async function main() {
       await client.user.create({
         data: {
           ...user,
+          account: {
+            create: user.account,
+          },
           studentProfile: {
             create: {
               competenceTrackId: randomCompetenceTrack.id,
               studyTrackId: randomStudyTrack.id,
               enrollmentYear: 2023,
+              studentId: user.account.id,
             },
           },
         },
       })
-      console.log(`Created user with email "${user.email}"`)
+      console.log(`Created user with email "${user.account.username}"`)
     } catch (err) {
-      console.error(`Failed to create user with email "${user.email}"`)
+      console.error(
+        `Failed to create user with email "${user.account.username}"`
+      )
     }
   }
 
@@ -192,10 +198,12 @@ async function main() {
       await client.coursesOnStudent.create({
         data: {
           courseId: course.id,
-          studentId: usersList[i].id,
+          studentId: usersList[i].account.id,
         },
       })
-      console.log(`Created "${usersList[i].email}" on "${course.id}"`)
+      console.log(
+        `Created "${usersList[i].account.username}" on "${course.id}"`
+      )
     } catch (err) {
       console.log(err)
       console.log(`Failed to create student on "${course.id}"`)
@@ -217,27 +225,30 @@ async function main() {
   }
 
   for (const memberPosition of hardcodedProjectPositions) {
-    try {
-      await client.projectMemberPosition.create({
-        data: {
-          ...memberPosition,
-          roles: {
-            createMany: {
-              data: memberPosition.roles.map((roleId) => ({ roleId })),
+      try {
+        await client.projectMemberPosition.create({
+          data: {
+            ...memberPosition,
+            roles: {
+              createMany: {
+                data: memberPosition.roles.map((roleId) => ({
+                  roleId,
+                  projectPhaseId: memberPosition.projectPhaseId,
+                })),
+              },
             },
           },
-        },
-      })
-      console.log(
-        `Created member position "${memberPosition.id}" on project for user "${memberPosition.userId}"`
-      )
-    } catch (err) {
-      console.log(err)
-      console.error(
-        `Failed to create member position "${memberPosition.id}" on project for user "${memberPosition.userId}"`
-      )
+        })
+        console.log(
+          `Created member position "${memberPosition.userId}" on project for user "${memberPosition.userId}"`
+        )
+      } catch (err) {
+        console.log(err)
+        console.error(
+          `Failed to create member position "${memberPosition.userId}" on project for user "${memberPosition.userId}"`
+        )
+      }
     }
-  }
 
   const statusTypes = [
     ApplicationStatus.OPEN,
@@ -258,7 +269,7 @@ async function main() {
           ...application,
           id: applicationId,
           status: status,
-          applicantId: randomUser.id,
+          applicantId: randomUser.account.id,
           projectId: project.id,
           roleId: role.id,
         },
@@ -277,7 +288,7 @@ async function main() {
     try {
       await client.rolesOnUser.create({
         data: {
-          userId: randomUser.id,
+          userId: randomUser.account.id,
           roleId: userRole.roleId,
           isInterested: randomInterest,
         },
@@ -297,18 +308,18 @@ async function main() {
     try {
       await client.skillsOnUser.create({
         data: {
-          userId: randomUser.id,
+          userId: randomUser.account.id,
           skillId: userSkill.skillId,
           wantToLearn: randomInterest,
         },
       })
       console.log(
-        `Created user skill with skillId "${userSkill.skillId}" for user "${randomUser.id}"`
+        `Created user skill with skillId "${userSkill.skillId}" for user "${randomUser.account.id}"`
       )
     } catch (err) {
       console.log(err)
       console.error(
-        `Failed to create user skill with skillId "${userSkill.skillId}" for user "${randomUser.id}"`
+        `Failed to create user skill with skillId "${userSkill.skillId}" for user "${randomUser.account.id}"`
       )
     }
   }
@@ -328,7 +339,7 @@ async function main() {
           ...playbookEntry,
           id: playbookId,
           internshipLength: length,
-          studentId: randomUser.id,
+          studentId: randomUser.account.id,
         },
       })
       console.log(`Created playbook entry on "${playbookEntry.courseId}"`)
@@ -381,7 +392,7 @@ async function main() {
         data: {
           ...projectWeek,
           weekId: entryNumberId,
-          userId: randomUser.id,
+          userId: randomUser.account.id,
           projectId: project.id,
           courseId: course.id,
           accepted: randomAcceptStatus,
@@ -401,7 +412,7 @@ async function main() {
           ...projectWork,
           id: workId,
           projectId: project.id,
-          userId: randomUser.id,
+          userId: randomUser.account.id,
           courseId: course.id,
           weekId: entryNumberId,
           workType: randomWorkType,
@@ -427,7 +438,7 @@ async function main() {
         data: {
           ...selfAssessment,
           id: assessmentId,
-          userId: randomUser.id,
+          userId: randomUser.account.id,
           courseId: course.id,
           projectId: project.id,
           assesmentData: [],
@@ -454,8 +465,8 @@ async function main() {
       await client.peerAssessment.create({
         data: {
           ...peerAssessment,
-          assessorId: assessorId.id,
-          assessedId: assessedId.id,
+          assessorId: assessorId.account.id,
+          assessedId: assessedId.account.id,
           id: assessmentId,
           courseId: courseId,
           projectId: projectId,
@@ -475,13 +486,14 @@ async function main() {
     const notification = hardcodedNotifications[i % 2]
     const randomUser = usersList[i]
     const noteId = "notification_" + i
+
     try {
       await client.notification.create({
         data: {
           ...notification,
           title: noteId,
           id: noteId,
-          userId: randomUser.id,
+          userId: randomUser.account.id,
         },
       })
       console.log(`Created notification with title "${notification.title}"`)
