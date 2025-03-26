@@ -10,10 +10,14 @@ export interface Staff {
 }
 
 export interface StaffProfile {
-  id: string
-  firstName: string
-  lastName: string
-  email: string
-  discordUsername?: string
-  linkedInLink?: string
+  user: {
+    id: string
+    firstName: string
+    lastName: string
+    account: {
+      username: string
+    }
+    discordUsername?: string
+    linkedInLink?: string
+  }
 }
