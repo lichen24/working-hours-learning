@@ -5,8 +5,6 @@ import { PersonnelRole, personnelUtils } from "./personnel.utils"
 const getPersonnel = async () => {
   const teachers = await client.account.findMany({
     select: {
-      id: true,
-      username: true,
       privilege: true,
       lastLogin: true,
       user: { select: personnelUtils.userPersonnelSelect },
@@ -39,8 +37,6 @@ const getPersonnel = async () => {
 
   const qa = await client.account.findMany({
     select: {
-      id: true,
-      username: true,
       privilege: true,
       lastLogin: true,
       user: { select: personnelUtils.userPersonnelSelect },
@@ -52,8 +48,6 @@ const getPersonnel = async () => {
 
   const some = await client.account.findMany({
     select: {
-      id: true,
-      username: true,
       privilege: true,
       lastLogin: true,
       user: { select: personnelUtils.userPersonnelSelect },
@@ -77,7 +71,7 @@ const getPersonnel = async () => {
   const getUsersFromRoles = (roleType: RoleType) => {
     return currentlyWorkingProjectMembers
       .filter((projectMember) => projectMember.role.type === roleType)
-      .map((projectMember) => projectMember.projectMember.user)
+      .map((projectMember) => projectMember.projectMember)
   }
 
   const response = {
