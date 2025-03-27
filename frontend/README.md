@@ -37,7 +37,7 @@ cd pg2.0-frontend
 npm install
 ```
 
-Create a file called .env in the root of your project with the following content: 
+Create a file called .env in the root of your project with the following content:
 
 ```bash
 VITE_SERVER_BASE_URL=http://localhost:3001
@@ -76,19 +76,14 @@ npm run prettier
 ### Git
 
 - Do not code in the `main` or `dev` branch!
-- Make sure you have your own branch and code in there:
+- Make sure you use `feature branches` and code in there:
 
-```bash
-git checkout -b dev-yourName
-
-git push -u origin dev-yourName
-```
+Follow the [feature branches documentation](./docs/git-commits/feature_branches.md)
 
 Branches:
 
 - `main` is protected. Only the git owner(s) can merge there. The code in `main` should always be error-free.
-- Everyone can merge in `dev`.
-- Every developer has their own branch.
+- Everyone should send merge requests to `dev`.
 
 ### General
 
@@ -102,7 +97,7 @@ Branches:
 Example:
 
 ```jsx
-import { Button, Flex } from '@chakra-ui/react'
+import { Button, Flex } from "@chakra-ui/react"
 
 return (
   <Flex h="100vh" w="full">
