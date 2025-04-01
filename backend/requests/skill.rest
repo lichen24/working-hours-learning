@@ -27,6 +27,14 @@ Content-Type: application/json
     "roleId": "backend"
 }
 
+### add skill on project
+POST http://localhost:3001/api/v1/skills/figma/add-on-project
+Content-Type: application/json
+
+{
+    "projectId": "project_one"
+}
+
 ###remove skill from user
 DELETE http://localhost:3001/api/v1/skills/admin/remove
 Content-Type: application/json
@@ -41,6 +49,14 @@ Content-Type: application/json
 
 {
     "roleId": "backend"
+}
+
+### remove skill from project
+DELETE http://localhost:3001/api/v1/skills/figma/remove-from-project
+Content-Type: application/json
+
+{
+    "projectId": "project_one"
 }
 
 ### delete a skill
