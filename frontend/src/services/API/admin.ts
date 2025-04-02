@@ -1,5 +1,6 @@
 import { API } from "../config"
-import { Student, User, Role, Skill } from "../../types/admin"
+import { Student, User, Role, Skill, CreateSkill } from "../../types/admin"
+import axios from "axios";
 
 export const getStudents = async (status: string) => {
   const response = await API<Student[]>(`/api/v1/user/admin/${status}`)
@@ -44,4 +45,25 @@ export const getSkills = async () => {
       throw new Error(`Failed to fetch skills.`);
     });
   return response;
+};
+
+export const createSkill = async (skillData: CreateSkill): Promise<Skill> => {
+  const response = await API<Skill>(`/api/v1/skills`, {
+      method: "POST",
+      data: skillData,
+    })
+    .then(({ data }) => data)
+    .catch(() => {
+      throw new Error(`Failed to create skill.`);
+    });
+  return response;
+};
+export const deleteSkill = async (skillId: string): Promise<void> => {
+  await API(`/api/v1/skills/${skillId}`, {
+    method: "DELETE",
+  })
+    .then(() => {})
+    .catch(() => {
+      throw new Error(`Failed to delete skill.`);
+    });
 };

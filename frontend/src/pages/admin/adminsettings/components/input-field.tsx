@@ -113,7 +113,7 @@ export const SkillInputField = ({ skillType, onSkillChange }: SkillInputFieldPro
       <RadioGroup value={skillType} onChange={onSkillChange}>
         <Stack direction="column" spacing={4}>
           <SkillBox value="SOFTSKILL" skillType={skillType} onSkillChange={onSkillChange} label="Soft Skill" />
-          <SkillBox value="TECHNICALSKILL" skillType={skillType} onSkillChange={onSkillChange} label="Technical Skill" />
+          <SkillBox value="TECHNOLOGY" skillType={skillType} onSkillChange={onSkillChange} label="Technical Skill" />
         </Stack>
       </RadioGroup>
     </Box>

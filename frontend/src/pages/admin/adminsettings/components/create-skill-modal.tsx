@@ -1,12 +1,42 @@
 import React, { useState } from "react";
-import { Heading, Modal, ModalOverlay, ModalContent, ModalHeader, ModalBody, ModalCloseButton, ModalFooter, Button, Divider, Box } from "@chakra-ui/react";
-import { InputField, SkillInputField, TextFieldLabel} from "./input-field"; 
+import {
+  Heading,
+  Modal,
+  ModalOverlay,
+  ModalContent,
+  ModalHeader,
+  ModalBody,
+  ModalCloseButton,
+  ModalFooter,
+  Button,
+  Divider,
+  Box,
+  Input,
+} from "@chakra-ui/react";
+import { SkillInputField, TextFieldLabel } from "./input-field";
+import { createSkill } from "@/services/API/admin"; // Import your API function
+
 interface Props {
   closeModal: (value: boolean) => void;
 }
 
 export const CreateSkillModal = ({ closeModal }: Props) => {
-  const [skillType, setSkillType] = useState("SOFTSKILL"); // default to "Soft Skill"
+  // Local state for the skill name and type
+  const [skillName, setSkillName] = useState("");
+  const [skillType, setSkillType] = useState("SOFTSKILL");
+
+  // Function to handle saving the new skill
+  const handleSave = async () => {
+    try {
+      // Call your API to create the skill
+      await createSkill({ name: skillName, type: skillType });
+      // Optionally, display a success message (e.g., via a toast)
+      closeModal(false); // Close modal on success
+    } catch (error) {
+      console.error("Failed to create skill:", error);
+      // Optionally, display an error message
+    }
+  };
 
   return (
     <Modal isOpen={true} onClose={() => closeModal(false)} size="xl">
@@ -21,17 +51,37 @@ export const CreateSkillModal = ({ closeModal }: Props) => {
             _hover={{ boxShadow: "0 1px 5px #EA3C3C" }}
             _focus={{ bg: "#EA3C3C" }}
           />
-          <Heading fontSize="30px" lineHeight="40px">Add Skill</Heading>
+          <Heading fontSize="30px" lineHeight="40px">
+            Add Skill
+          </Heading>
           <Divider my="15px" />
         </ModalHeader>
 
         <ModalBody>
           {/* Skill Name Input */}
-          <InputField placeholder="Enter Skill Name" type="text" label="Skill Name" width="100%" />
+          <Box mt="2">
+            <TextFieldLabel label="Skill Name" />
+            <Input
+              placeholder="Enter Skill Name"
+              value={skillName}
+              onChange={(e) => setSkillName(e.target.value)}
+              bg="#F5F7FA"
+              border="1px solid #EBEDF0"
+              borderRadius="16px"
+              fontSize="16px"
+              h="52px"
+              w="100%"
+              pl="20px"
+              _placeholder={{ color: "#AEB4BD" }}
+              mb="10px"
+              lineHeight="24px"
+              fontWeight="500"
+            />
+          </Box>
 
           {/* Skill Type Selection */}
           <Box mt="20px">
-          <TextFieldLabel label="Select Skill Type" />
+            <TextFieldLabel label="Select Skill Type" />
             <SkillInputField
               skillType={skillType}
               onSkillChange={(value) => setSkillType(value)}
@@ -42,7 +92,9 @@ export const CreateSkillModal = ({ closeModal }: Props) => {
         <ModalFooter justifyContent="center" flexDirection="column">
           <Divider />
           <Box mt="10px">
-            <Button w="120px" h="48px">Save</Button>
+            <Button w="120px" h="48px" onClick={handleSave}>
+              Save
+            </Button>
             <Button
               w="120px"
               h="48px"

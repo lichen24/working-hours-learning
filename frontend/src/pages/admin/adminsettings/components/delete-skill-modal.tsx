@@ -1,5 +1,4 @@
-// delete-skill-modal.tsx
-import React from "react";
+import React, { useState } from "react";
 import {
   Modal,
   ModalOverlay,
@@ -14,13 +13,31 @@ import {
   Text,
   Heading,
 } from "@chakra-ui/react";
+import { deleteSkill } from "@/services/API/admin";
 
 interface DeleteSkillModalProps {
-  isOpen: boolean;       
-  onClose: () => void;   
+  isOpen: boolean;
+  onClose: () => void;
+  skillId: string;
+  onDeleteSuccess: (deletedId: string) => void;
 }
 
-export const DeleteSkillModal = ({ isOpen, onClose }: DeleteSkillModalProps) => {
+export const DeleteSkillModal = ({ isOpen, onClose, skillId, onDeleteSuccess }: DeleteSkillModalProps) => {
+  const [isLoading, setIsLoading] = useState(false);
+
+  const handleDelete = async () => {
+    setIsLoading(true);
+    try {
+      await deleteSkill(skillId);
+      onDeleteSuccess(skillId);
+      onClose();
+    } catch (error) {
+      console.error("Failed to delete skill:", error);
+    } finally {
+      setIsLoading(false);
+    }
+  };
+
   return (
     <Modal isOpen={isOpen} onClose={onClose} size="md">
       <ModalOverlay bg="blackAlpha.600" />
@@ -47,11 +64,7 @@ export const DeleteSkillModal = ({ isOpen, onClose }: DeleteSkillModalProps) => 
         </ModalHeader>
 
         <ModalBody>
-          <Text
-            fontSize="24px"
-            textAlign="center"
-            mb="20px"
-          >
+          <Text fontSize="24px" textAlign="center" mb="20px">
             Are you sure you want to{" "}
             <Text as="span" color="#EA3C3C" fontWeight="bold">
               Delete
@@ -67,10 +80,8 @@ export const DeleteSkillModal = ({ isOpen, onClose }: DeleteSkillModalProps) => 
               w="120px"
               h="48px"
               colorScheme="blue"
-              onClick={() => {
-                // Currently does nothing.
-                onClose();
-              }}
+              onClick={handleDelete}
+              isLoading={isLoading}
             >
               Save
             </Button>
