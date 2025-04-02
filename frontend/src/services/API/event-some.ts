@@ -17,7 +17,7 @@ export const getAllEvents = async (): Promise<Event[]> => {
 
 // Create a new event
 export const createEvent = async (
-  eventData: Omit<Event, "id" | "createdAt" | "updatedAt">
+  /*eventData: Omit<Event, "id" | "createdAt" | "updatedAt">
 ): Promise<number> => {
   try {
     // Ensure the event type is valid
@@ -34,6 +34,33 @@ export const createEvent = async (
         : "Failed to create event."
     )
   }
+}*/
+  eventData: Omit<Event, "id" | "createdAt" | "updatedAt">
+): Promise<number> => {
+  try {
+    if (
+      !Object.values(EventType).includes(eventData.eventTypeId as EventType)
+    ) {
+      throw new Error("Invalid event type")
+    }
+
+    const response = await API.post("/api/v1/events", eventData)
+    return response.status
+  } catch (error: any) {
+    console.error(" API Error Response:", error.response?.data)
+
+    if (error.response) {
+      const { status, data } = error.response
+      if (data?.error?.issues) {
+        console.error("Validation Errors:", data.error.issues)
+      }
+      throw new Error(
+        data?.message || `Failed to create event. Status: ${status}`
+      )
+    } else {
+      throw new Error("Failed to connect to the server.")
+    }
+  }
 }
 
 // Update an existing event
@@ -44,8 +71,8 @@ export const updateEvent = async (
   try {
     // Ensure the event type is valid if updating type
     if (
-      eventData.type &&
-      !Object.values(EventType).includes(eventData.type as EventType)
+      eventData.eventTypeId &&
+      !Object.values(EventType).includes(eventData.eventTypeId as EventType)
     ) {
       throw new Error("Invalid event type")
     }
