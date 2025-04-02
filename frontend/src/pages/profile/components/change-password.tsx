@@ -1,20 +1,20 @@
+import { userServices } from "@/services/API/user"
 import {
+  Box,
   Button,
+  Divider,
   Flex,
-  Text,
   FormControl,
   FormLabel,
   Input,
+  Text,
   VStack,
   useToast,
-  Box,
-  Divider,
 } from "@chakra-ui/react"
-import { PageContainer } from "../../../components/page-container"
 import { useState } from "react"
-import { userServices } from "@/services/API/user"
-import { ProfileBackground } from "./profile-background"
+import { PageContainer } from "../../../components/page-container"
 import { Route } from "../../../routes/_auth/profile.$profileId/changepassword"
+import { ProfileBackground } from "./profile-background"
 
 export const ChangePassword = () => {
   const toast = useToast()
@@ -36,8 +36,8 @@ export const ChangePassword = () => {
         return
       }
 
-      const success = await userServices.resetPassword(newPassword)
-      if (success) {
+      const success = await userServices.editProfile({ password: newPassword })
+      if (success === 200) {
         toast({
           title: "Password changed successfully.",
           status: "success",
@@ -84,9 +84,6 @@ export const ChangePassword = () => {
           flexDirection="column"
           alignItems="flex-start"
         >
-          {/* <Box mt="50px" maxW="1600px">
-            <hr />
-          </Box> */}
           <Text fontSize="2xl" fontWeight="bold" mb="6">
             Change Password
           </Text>
