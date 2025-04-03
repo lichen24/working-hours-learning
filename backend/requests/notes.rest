@@ -1,0 +1,23 @@
+### Get all notes
+GET http://localhost:3001/api/v1/notes
+
+### Create a new note
+POST http://localhost:3001/api/v1/notes
+Content-Type: application/json
+
+{
+    "userTarget": "student",
+    "userWriter": "admin",
+    "note": "Notes to the student."
+}
+
+### Update an existing note
+PUT http://localhost:3001/api/v1/notes/1e698905-6ac9-4403-8f44-7e7f008f7a42
+Content-Type: application/json
+
+{
+    "note": "Updated content for the note."
+}
+
+### Delete an existing note
+DELETE http://localhost:3001/api/v1/notes/1e698905-6ac9-4403-8f44-7e7f008f7a42
