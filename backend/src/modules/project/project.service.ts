@@ -22,6 +22,15 @@ const getAllProjects = async (query?: Prisma.ProjectWhereInput) => {
   return projects
 }
 
+//Function to get all project notes
+const getAllProjectNotes = async () => {
+  const projectNotes = await client.projectNotes.findMany()
+  if (!projectNotes.length) {
+    throw new RequestError(StatusCodes.NOT_FOUND, "No project notes found!")
+  }
+  return projectNotes
+}
+
 //Function to get project by its ID
 const getProjectById = async (unique: Prisma.ProjectWhereUniqueInput) => {
   const project = await client.project.findUnique({
@@ -33,6 +42,23 @@ const getProjectById = async (unique: Prisma.ProjectWhereUniqueInput) => {
     throw new RequestError(StatusCodes.NOT_FOUND, "Project not found!")
   }
   return project
+}
+
+// Function to get project notes by project ID
+const getProjectNotesByProjectId = async (
+  projectId: Prisma.ProjectNotesWhereInput
+) => {
+  const projectNotes = await client.projectNotes.findMany({
+    where: projectId,
+    orderBy: { createdAt: "desc" },
+  })
+  if (!projectNotes.length) {
+    throw new RequestError(
+      StatusCodes.NOT_FOUND,
+      "Project notes for project not found!"
+    )
+  }
+  return projectNotes
 }
 
 //Function to get all projects by user's ID
@@ -87,10 +113,40 @@ const getProjectHistoryByUserId = async (
   return projects
 }
 
+// Function to get all project notes from the ongoing week
+const getProjectNotesCurrentWeek = async () => {
+  const { currentDateISO, startOfWeekISO } = projectUtils.getCurrentWeekDates()
+
+  const projectNotes = await client.projectNotes.findMany({
+    where: {
+      createdAt: {
+        lte: currentDateISO,
+        gte: startOfWeekISO,
+      },
+    },
+  })
+
+  if (!projectNotes.length) {
+    throw new RequestError(
+      StatusCodes.NOT_FOUND,
+      "No project notes for current week!"
+    )
+  }
+  return projectNotes
+}
+
 //Function to create a new project
 const createProject = async (data: Prisma.ProjectCreateInput) => {
   await client.project.create({
     data,
+  })
+}
+
+const createProjectNotes = async (
+  input: Prisma.ProjectNotesUncheckedCreateInput
+) => {
+  await client.projectNotes.create({
+    data: input,
   })
 }
 
@@ -154,6 +210,20 @@ const updateProject = async (
   })
 }
 
+// Update project notes by noteId
+const updateProjectNotes = async (
+  unique: Prisma.ProjectNotesWhereUniqueInput,
+  input: Prisma.ProjectNotesUpdateInput
+) => {
+  await client.projectNotes.findUniqueOrThrow({
+    where: unique,
+  })
+  await client.projectNotes.update({
+    where: unique,
+    data: input,
+  })
+}
+
 //Function to delete a project by it's ID
 // ! Does not work
 const deleteProject = async (unique: Prisma.ProjectWhereUniqueInput) => {
@@ -168,13 +238,29 @@ const deleteProject = async (unique: Prisma.ProjectWhereUniqueInput) => {
   await client.project.delete({ where: unique })
 }
 
+// Function to delete a note from a project by it's ID
+const deleteProjectNote = async (
+  unique: Prisma.ProjectNotesWhereUniqueInput
+) => {
+  await client.projectNotes.findUniqueOrThrow({
+    where: unique,
+  })
+  await client.projectNotes.delete({ where: unique })
+}
+
 export const projectService = {
   getAllProjects,
+  getAllProjectNotes,
   getProjectById,
+  getProjectNotesByProjectId,
   getProjectByUserId,
   getProjectHistoryByUserId,
+  getProjectNotesCurrentWeek,
   createProject,
+  createProjectNotes,
   startNewPhase,
-  deleteProject,
   updateProject,
+  updateProjectNotes,
+  deleteProject,
+  deleteProjectNote,
 }
