@@ -42,6 +42,15 @@ const createProjectValidator = z.object({
   }),
 })
 
+const addNotesOnProjectValidator = z.object({
+  params: z.object({
+    projectId: z.string(),
+  }),
+  body: z.object({
+    note: z.string(),
+  }),
+})
+
 const startNewPhaseValidator = z.object({
   body: z.object({
     startDate: z.string().datetime(),
@@ -72,11 +81,29 @@ const updateProjectValidator = z.object({
   }),
 })
 
+const updateProjectNotesValidator = z.object({
+  params: z.object({
+    noteId: z.string(),
+  }),
+  body: z.object({
+    note: z.string(),
+  }),
+})
+
+const deleteProjectNotesValidator = z.object({
+  params: z.object({
+    noteId: z.string(),
+  }),
+})
+
 export const projectValidator = {
   getAllProjectsValidator,
   getProjectByIdValidator,
   getProjectByUserIdValidator,
   createProjectValidator,
+  addNotesOnProjectValidator,
   startNewPhaseValidator,
   updateProjectValidator,
+  updateProjectNotesValidator,
+  deleteProjectNotesValidator,
 }

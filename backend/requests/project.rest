@@ -1,14 +1,23 @@
 ### Get all projects
 GET http://localhost:3001/api/v1/project
 
+### Get all project notes
+GET http://localhost:3001/api/v1/project/project-notes
+
 ### Get a project by its ID
 GET http://localhost:3001/api/v1/project/project_one
+
+### Get project notes by project ID
+GET http://localhost:3001/api/v1/project/project-notes/project_four
 
 ### Get a projects by user's ID
 GET http://localhost:3001/api/v1/project/user/student
 
 ### Get a projects history by user ID
 GET http://localhost:3001/api/v1/project/user/student/history
+
+### Get all current weeks project notes
+GET http://localhost:3001/api/v1/project/project-notes/current-week
 
 ### Create a new project
 POST http://localhost:3001/api/v1/project
@@ -33,6 +42,14 @@ Content-Type: application/json
     "startDate": "2023-11-23T00:00:00Z"
 }
 
+### Add notes to a project
+POST http://localhost:3001/api/v1/project/project_four
+Content-Type: application/json
+
+{
+    "note": "test notes"
+}
+
 ### Update an existing project by ID
 PUT http://localhost:3001/api/v1/project/project_four
 Content-Type: application/json
@@ -45,6 +62,18 @@ Content-Type: application/json
     "isUnderNDA": true
 }
 
+### Update existing project notes by noteId
+PUT http://localhost:3001/api/v1/project/project-notes/d5d0325f-18d0-411b-bf64-6b3975def4b7
+Content-Type: application/json
+
+{
+    "note": "update test"
+}
+
 ### Delete an existing project by it's ID
 ### ! Does not work
 DELETE http://localhost:3001/api/v1/project/project_four
+
+
+### Delete a project note by noteId
+DELETE http://localhost:3001/api/v1/project/project-notes/ef9e9c5f-31f0-48d0-927c-5fa9a24f2e57

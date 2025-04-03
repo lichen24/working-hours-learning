@@ -17,6 +17,12 @@ const getAllProjects = async (req: Request, res: Response) => {
   res.status(StatusCodes.OK).json(mappedProjects)
 }
 
+// Function to get all project notes
+const getAllProjectNotes = async (_req: Request, res: Response) => {
+  const projectNotes = await projectService.getAllProjectNotes()
+  res.status(StatusCodes.OK).json(projectNotes)
+}
+
 // Get project by ID
 const getProjectById = async (req: Request, res: Response) => {
   const { projectId } = req.params as z.infer<
@@ -25,6 +31,18 @@ const getProjectById = async (req: Request, res: Response) => {
 
   const project = await projectService.getProjectById({ id: projectId })
   res.status(StatusCodes.OK).json(projectUtils.projectResponseMap(project))
+}
+
+// Get project notes by project ID
+const getProjectNotesByProjectId = async (req: Request, res: Response) => {
+  const { projectId } = req.params as z.infer<
+    typeof projectValidator.getProjectByIdValidator
+  >["params"]
+
+  const projectNotes = await projectService.getProjectNotesByProjectId({
+    projectId,
+  })
+  res.status(StatusCodes.OK).json(projectNotes)
 }
 
 // Function to get projects by user's ID
@@ -50,6 +68,13 @@ const getProjectHistoryByUserId = async (req: Request, res: Response) => {
   )
   res.status(StatusCodes.OK).json(mappedProjects)
 }
+
+// Function to get all current weeks project notes
+const getProjectNotesCurrentWeek = async (_req: Request, res: Response) => {
+  const projectNotes = await projectService.getProjectNotesCurrentWeek()
+  res.status(StatusCodes.OK).json(projectNotes)
+}
+
 // Function to create a new project
 const createProject = async (req: Request, res: Response) => {
   const body = req.body as z.infer<
@@ -74,6 +99,20 @@ const createProject = async (req: Request, res: Response) => {
     },
   })
 
+  res.sendStatus(StatusCodes.CREATED)
+}
+
+//Create a project note
+const createProjectNotes = async (req: Request, res: Response) => {
+  const { projectId } = req.params as z.infer<
+    typeof projectValidator.addNotesOnProjectValidator
+  >["params"]
+
+  const body = req.body as z.infer<
+    typeof projectValidator.addNotesOnProjectValidator
+  >["body"]
+
+  await projectService.createProjectNotes({ projectId, note: body.note })
   res.sendStatus(StatusCodes.CREATED)
 }
 
@@ -107,6 +146,21 @@ const updateProjectById = async (req: Request, res: Response) => {
   res.sendStatus(StatusCodes.OK)
 }
 
+// Update project notes by noteId
+const updateProjectNotes = async (req: Request, res: Response) => {
+  const body = req.body as z.infer<
+    typeof projectValidator.updateProjectNotesValidator
+  >["body"]
+
+  const { noteId } = req.params as z.infer<
+    typeof projectValidator.updateProjectNotesValidator
+  >["params"]
+
+  await projectService.updateProjectNotes({ noteId }, body)
+
+  res.sendStatus(StatusCodes.OK)
+}
+
 // Delete an existing project by it's ID
 // ! Does not work
 const deleteProjectById = async (req: Request, res: Response) => {
@@ -119,13 +173,30 @@ const deleteProjectById = async (req: Request, res: Response) => {
   res.sendStatus(StatusCodes.OK)
 }
 
+// Deletes an existing project note by it's ID
+const deleteProjectNote = async (req: Request, res: Response) => {
+  const { noteId } = req.params as z.infer<
+    typeof projectValidator.deleteProjectNotesValidator
+  >["params"]
+
+  await projectService.deleteProjectNote({ noteId: noteId })
+
+  res.sendStatus(StatusCodes.OK)
+}
+
 export const projectController = {
   getAllProjects,
+  getAllProjectNotes,
   getProjectById,
+  getProjectNotesByProjectId,
   getProjectsByUserId,
   getProjectHistoryByUserId,
+  getProjectNotesCurrentWeek,
   createProject,
+  createProjectNotes,
   startNewPhase,
   updateProjectById,
+  updateProjectNotes,
   deleteProjectById,
+  deleteProjectNote,
 }

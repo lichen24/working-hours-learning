@@ -15,12 +15,37 @@ projectRouter.get(
   projectController.getAllProjects
 )
 
+// Get all project notes
+projectRouter.get(
+  "/project-notes",
+  authMiddleware.verifyOrThrow,
+  permissionMiddleware.isPM,
+  projectController.getAllProjectNotes
+)
+
 // Get a project by its ID
 projectRouter.get(
   "/:projectId",
   authMiddleware.verifyOrThrow,
   validator(projectValidator.getProjectByIdValidator),
   projectController.getProjectById
+)
+
+// Get current weeks project notes
+projectRouter.get(
+  "/project-notes/current-week",
+  authMiddleware.verifyOrThrow,
+  permissionMiddleware.isPM,
+  projectController.getProjectNotesCurrentWeek
+)
+
+// Get project notes by project ID
+projectRouter.get(
+  "/project-notes/:projectId",
+  authMiddleware.verifyOrThrow,
+  permissionMiddleware.isPM,
+  validator(projectValidator.getProjectByIdValidator),
+  projectController.getProjectNotesByProjectId
 )
 
 // Get projects by user's ID
@@ -57,6 +82,15 @@ projectRouter.post(
   projectController.startNewPhase
 )
 
+// Add Notes to a project
+projectRouter.post(
+  "/:projectId",
+  authMiddleware.verifyOrThrow,
+  permissionMiddleware.isAdmin,
+  validator(projectValidator.addNotesOnProjectValidator),
+  projectController.createProjectNotes
+)
+
 // Update an existing project without changing language
 projectRouter.put(
   "/:projectId",
@@ -66,10 +100,28 @@ projectRouter.put(
   projectController.updateProjectById
 )
 
+// Update existing project note
+projectRouter.put(
+  "/project-notes/:noteId",
+  authMiddleware.verifyOrThrow,
+  permissionMiddleware.isAdmin,
+  validator(projectValidator.updateProjectNotesValidator),
+  projectController.updateProjectNotes
+)
+
 projectRouter.delete(
   "/:projectId",
   authMiddleware.verifyOrThrow,
   permissionMiddleware.isAdmin,
   validator(projectValidator.getProjectByIdValidator),
   projectController.deleteProjectById
+)
+
+// Delete a project note
+projectRouter.delete(
+  "/project-notes/:noteId",
+  authMiddleware.verifyOrThrow,
+  permissionMiddleware.isAdmin,
+  validator(projectValidator.deleteProjectNotesValidator),
+  projectController.deleteProjectNote
 )

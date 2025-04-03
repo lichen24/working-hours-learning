@@ -1,4 +1,5 @@
 import { Prisma } from "@prisma/client"
+import { startOfISOWeek, getISOWeek, formatISO } from "date-fns"
 
 type PrismaProjectPayload = Prisma.ProjectGetPayload<{
   select: typeof projectSelectInput
@@ -109,9 +110,27 @@ const projectResponseMap = (project: PrismaProjectPayload) => {
   }
 }
 
+const getCurrentWeekDates = () => {
+  const now = new Date()
+  const startOfWeek = startOfISOWeek(now)
+
+  return {
+    currentDateISO: formatISO(now),
+    startOfWeekISO: formatISO(startOfWeek),
+  }
+}
+
+const getISOWeekNumber = (date: Date = new Date()) => {
+  return getISOWeek(date)
+}
+
+console.log(getISOWeekNumber())
+
 export const projectUtils = {
   projectSelectInput,
   projectResponseMap,
+  getCurrentWeekDates,
+  getISOWeekNumber,
 }
 
 export enum ProjectMemberStatus {
