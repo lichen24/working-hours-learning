@@ -11,6 +11,7 @@ import { authRouter } from "./modules/authentication/auth.routes"
 import { competenceTrackRouter } from "./modules/competence-track/competence-track.routes"
 import { courseRouter } from "./modules/course/course.routes"
 import { eventRouter } from "./modules/events/event.routes"
+import { notesRouter } from "./modules/notes/notes.routes"
 import { notificationRouter } from "./modules/notifications/notification.routes"
 import { personnelRouter } from "./modules/personnel/personnel.routes"
 import { projectRouter } from "./modules/project/project.routes"
@@ -48,6 +49,7 @@ apiRouter.use("/events", eventRouter)
 apiRouter.use("/notifications", notificationRouter)
 apiRouter.use("/personnel", personnelRouter)
 apiRouter.use("/role", roleRouter)
+apiRouter.use("/notes", notesRouter)
 
 apiRouter.use("/varausapp", varausAppRouter)
 
