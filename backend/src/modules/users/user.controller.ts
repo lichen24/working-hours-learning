@@ -126,7 +126,6 @@ const createAccount = async (req: Request, res: Response) => {
   const userData = {
     firstName: body.firstName,
     lastName: body.lastName,
-    username: body.email,
   }
 
   const studentProfileData = {
@@ -153,7 +152,6 @@ const adminCreateUser = async (req: Request, res: Response) => {
   const userData = {
     firstName: body.firstName,
     lastName: body.lastName,
-    username: body.email,
   }
 
   const studentProfileData = {
