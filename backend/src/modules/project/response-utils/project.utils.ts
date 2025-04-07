@@ -124,7 +124,7 @@ const getISOWeekNumber = (date: Date = new Date()) => {
   return getISOWeek(date)
 }
 
-console.log(getISOWeekNumber())
+console.log(`Current Week: ${getISOWeekNumber()}`)
 
 export const projectUtils = {
   projectSelectInput,
