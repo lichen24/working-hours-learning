@@ -28,6 +28,15 @@ skillRouter.post(
   skillController.addSkillOnRole
 )
 
+// add skill on project
+skillRouter.post(
+  "/:skillId/add-on-project",
+  authMiddleware.verifyOrThrow,
+  permissionMiddleware.isAdmin,
+  validator(skillValidator.addSkillOnProjectValidator),
+  skillController.addSkillOnProject
+)
+
 //add skill on user
 skillRouter.put(
   "/:userId/add",
@@ -43,6 +52,15 @@ skillRouter.delete(
   permissionMiddleware.isAdmin,
   validator(skillValidator.removeSkillOnRoleValidator),
   skillController.removeSkillOnRole
+)
+
+// remove skill from project
+skillRouter.delete(
+  "/:skillId/remove-from-project",
+  authMiddleware.verifyOrThrow,
+  permissionMiddleware.isAdmin,
+  validator(skillValidator.removeSkillOnProjectValidator),
+  skillController.removeSkillOnProject
 )
 
 //remove skill from user

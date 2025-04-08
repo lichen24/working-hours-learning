@@ -6,7 +6,7 @@ import { skillService } from "./skill.service"
 import { skillValidator } from "./skill.validator"
 
 // Function to get all skills
-const getAllSkills = async (req: Request, res: Response) => {
+const getAllSkills = async (_req: Request, res: Response) => {
   const skills = await skillService.getAllSkills()
   res.status(StatusCodes.OK).json(skills)
 }
@@ -32,6 +32,20 @@ const addSkillOnRole = async (req: Request, res: Response) => {
   >["body"]
 
   await skillService.addSkillOnRole({ skillId, roleId: body.roleId })
+  res.sendStatus(StatusCodes.CREATED)
+}
+
+// Function to add skill on a project
+const addSkillOnProject = async (req: Request, res: Response) => {
+  const { skillId } = req.params as z.infer<
+    typeof skillValidator.addSkillOnProjectValidator
+  >["params"]
+
+  const body = req.body as z.infer<
+    typeof skillValidator.addSkillOnProjectValidator
+  >["body"]
+
+  await skillService.addSkillOnProject({ skillId, projectId: body.projectId })
   res.sendStatus(StatusCodes.CREATED)
 }
 
@@ -73,6 +87,20 @@ const removeSkillOnRole = async (req: Request, res: Response) => {
   res.sendStatus(StatusCodes.OK)
 }
 
+// Function to remove skill on project
+const removeSkillOnProject = async (req: Request, res: Response) => {
+  const { skillId } = req.params as z.infer<
+    typeof skillValidator.removeSkillOnProjectValidator
+  >["params"]
+
+  const { projectId } = req.body as z.infer<
+    typeof skillValidator.removeSkillOnProjectValidator
+  >["body"]
+
+  await skillService.removeSkillOnProject({ skillId, projectId })
+  res.sendStatus(StatusCodes.OK)
+}
+
 //Function to remove skill from user
 const removeSkillOnUser = async (req: Request, res: Response) => {
   const params = req.params as z.infer<
@@ -108,8 +136,10 @@ export const skillController = {
   getAllSkills,
   createSkill,
   addSkillOnRole,
+  addSkillOnProject,
   addSkillOnUser,
   removeSkillOnRole,
+  removeSkillOnProject,
   removeSkillOnUser,
   deleteSkillById,
 }
