@@ -11,11 +11,13 @@ import LockIcon from "../../../assets/lock.png"
 import EmailIcon from "../../../assets/sms.png"
 
 interface Props {
+  studentPage?: boolean
   firstName: string
   lastName: string
   email: string
   password: string
   confirmPassword: string
+  studentId: string
   studyTracks: StudyTrack[]
   competenceTracks: CompetenceTrack[]
   enrollmentYear: number
@@ -24,6 +26,7 @@ interface Props {
   setEmail: Dispatch<SetStateAction<string>>
   setPassword: Dispatch<SetStateAction<string>>
   setConfirmPassword: Dispatch<SetStateAction<string>>
+  setStudentId: Dispatch<SetStateAction<string>>
   setStudyTrackId: Dispatch<SetStateAction<string>>
   setCompetenceTrackId: Dispatch<SetStateAction<string>>
   setEnrollmentYear: Dispatch<SetStateAction<number>>
@@ -35,16 +38,19 @@ export const FormContent = ({
   email,
   password,
   confirmPassword,
+  studentId,
   studyTracks,
   competenceTracks,
   setFirstName,
   setLastName,
   setEmail,
   setPassword,
+  setStudentId,
   setConfirmPassword,
   setCompetenceTrackId,
   setStudyTrackId,
   setEnrollmentYear,
+  studentPage,
 }: Props) => {
   return (
     <Flex justifyContent="space-between" width="100%" gap="5" flexDir="column">
@@ -90,6 +96,14 @@ export const FormContent = ({
         icon={LockIcon}
         value={confirmPassword}
         onChange={(e) => setConfirmPassword(e.target.value)}
+      />
+      <InputField
+        label="Student ID number"
+        placeholder={studentPage ? "-" : "Enter student ID number"}
+        type="text"
+        icon={UserTagIcon}
+        value={studentId}
+        onChange={(e) => setStudentId(e.target.value)}
       />
 
       <DropdownList

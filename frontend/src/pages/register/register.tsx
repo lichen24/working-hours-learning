@@ -24,6 +24,7 @@ export const Register = () => {
   const [email, setEmail] = useState("")
   const [password, setPassword] = useState("")
   const [confirmPassword, setConfirmPassword] = useState("")
+  const [studentId, setStudentId] = useState("")
   const [competenceTrackId, setCompetenceTrackId] = useState("")
   const [studyTrackId, setStudyTrackId] = useState("")
   const [enrollmentYear, setEnrollmentYear] = useState(0)
@@ -82,6 +83,7 @@ export const Register = () => {
         lastName,
         email,
         password,
+        studentId,
         studyTrackId,
         competenceTrackId,
         enrollmentYear,
@@ -145,8 +147,8 @@ export const Register = () => {
             <Box bg="red.100" p="4" mb="4" color="red.500" textAlign="left">
               <Text fontWeight="bold">Error</Text>
               <List>
-                {errorMessages.map((message) => (
-                  <ListItem>{message}</ListItem>
+                {errorMessages.map((message, index) => (
+                  <ListItem key={index}>{message}</ListItem>
                 ))}
               </List>
             </Box>
@@ -158,6 +160,7 @@ export const Register = () => {
             email={email}
             password={password}
             confirmPassword={confirmPassword}
+            studentId={studentId}
             studyTracks={studyTracks}
             competenceTracks={competenceTracks}
             enrollmentYear={enrollmentYear}
@@ -169,6 +172,7 @@ export const Register = () => {
             setEmail={setEmail}
             setPassword={setPassword}
             setConfirmPassword={setConfirmPassword}
+            setStudentId={setStudentId}
           />
 
           <Button
