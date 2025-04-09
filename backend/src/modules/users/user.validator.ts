@@ -82,6 +82,7 @@ const adminCreateUserValidator = z.object({
     enrollmentYear: enrollmentYearValidator,
     studyTrackId: z.string(),
     competenceTrackId: z.string(),
+    studentId: z.string(),
   }),
 })
 
