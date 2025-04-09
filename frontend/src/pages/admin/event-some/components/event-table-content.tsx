@@ -8,6 +8,8 @@ import InspectIcon from "../../../../assets/admin-inspect-icon.png"
 import dayjs from "dayjs"
 import utc from "dayjs/plugin/utc"
 import localizedFormat from "dayjs/plugin/localizedFormat"
+import { EditEventModal } from "./edit-event-modal"
+
 dayjs.extend(utc)
 dayjs.extend(localizedFormat)
 
@@ -23,81 +25,105 @@ const formatTimeWithCustomMidnight = (dateString: string) => {
 
 export const EventTableContent = ({ eventStatus }: Props) => {
   const [events, setEvents] = useState<Event[]>([])
+  const [editModalOpen, setEditModalOpen] = useState(false)
+  const [selectedEvent, setSelectedEvent] = useState<Event | null>(null)
+
+  const fetchEvents = async () => {
+    try {
+      const allEvents = await eventServices.getAllEvents()
+      const currentDate = new Date()
+
+      const filteredEvents = allEvents.filter((event) => {
+        const eventStartDate = new Date(event.startDate)
+        const eventEndDate = event.endDate ? new Date(event.endDate) : null
+
+        if (eventStatus === "Upcoming Events") {
+          return eventStartDate > currentDate
+        } else if (eventStatus === "Past Events") {
+          return eventEndDate
+            ? eventEndDate < currentDate
+            : eventStartDate < currentDate
+        }
+        return false
+      })
+
+      setEvents(filteredEvents)
+    } catch (error) {
+      console.error("Failed to fetch events:", error)
+    }
+  }
 
   useEffect(() => {
-    const fetchEvents = async () => {
-      try {
-        const allEvents = await eventServices.getAllEvents()
-        const currentDate = new Date()
-
-        // Filter events based on status
-        const filteredEvents = allEvents.filter((event) => {
-          const eventStartDate = new Date(event.startDate)
-          const eventEndDate = event.endDate ? new Date(event.endDate) : null
-
-          if (eventStatus === "Upcoming Events") {
-            return eventStartDate > currentDate
-          } else if (eventStatus === "Past Events") {
-            return eventEndDate
-              ? eventEndDate < currentDate
-              : eventStartDate < currentDate
-          }
-          return false
-        })
-
-        setEvents(filteredEvents)
-      } catch (error) {
-        console.error("Failed to fetch events:", error)
-      }
-    }
-
     fetchEvents()
   }, [eventStatus])
 
-  return events.map((event, index) => {
-    const isPastEvent = eventStatus === "Past Events"
+  const handleEditClick = (event: Event) => {
+    setSelectedEvent(event)
+    setEditModalOpen(true)
+  }
 
-    return (
-      <Tr key={event.id}>
-        <Td>{index + 1}</Td>
-        <Td>{event.title}</Td>
-        <Td>{event.eventTypeId}</Td>
-        <Td>{event.description}</Td>
-        <Td>
-          {dayjs.utc(event.startDate).format("YYYY-MM-DD")}{" "}
-          {formatTimeWithCustomMidnight(event.startDate)}
-        </Td>
-        <Td>
-          {event.endDate ? (
-            <>
-              {dayjs.utc(event.endDate).format("YYYY-MM-DD")}{" "}
-              {formatTimeWithCustomMidnight(event.endDate)}
-            </>
-          ) : (
-            "Ongoing"
-          )}
-        </Td>
-        <Td>
-          {event.endDate
-            ? `${Math.round(
-                (new Date(event.endDate).getTime() -
-                  new Date(event.startDate).getTime()) /
-                  (1000 * 60 * 60)
-              )} hours`
-            : "Ongoing"}
-        </Td>
-        <Td>
-          <Flex gap="10px">
-            <Img src={InspectIcon} alt="Inspect event icon" h="20px" />
-            {!isPastEvent && (
-              <>
-                <Img src={EditIcon} alt="Edit event icon" h="20px" />
-                <Img src={DeleteIcon} alt="Delete event icon" h="20px" />
-              </>
-            )}
-          </Flex>
-        </Td>
-      </Tr>
-    )
-  })
+  return (
+    <>
+      {events.map((event, index) => {
+        const isPastEvent = eventStatus === "Past Events"
+
+        return (
+          <Tr key={event.id}>
+            <Td>{index + 1}</Td>
+            <Td>{event.title}</Td>
+            <Td>{event.eventTypeId}</Td>
+            <Td>{event.description}</Td>
+            <Td>
+              {dayjs.utc(event.startDate).format("DD-MM-YYYY |")}{" "}
+              {formatTimeWithCustomMidnight(event.startDate)}
+            </Td>
+            <Td>
+              {event.endDate ? (
+                <>
+                  {dayjs.utc(event.endDate).format("YYYY-MM-DD |")}{" "}
+                  {formatTimeWithCustomMidnight(event.endDate)}
+                </>
+              ) : (
+                "Ongoing"
+              )}
+            </Td>
+            <Td>
+              {event.endDate
+                ? `${Math.round(
+                    (new Date(event.endDate).getTime() -
+                      new Date(event.startDate).getTime()) /
+                      (1000 * 60 * 60)
+                  )} hours`
+                : "Ongoing"}
+            </Td>
+            <Td>
+              <Flex gap="10px">
+                <Img src={InspectIcon} alt="Inspect event icon" h="20px" />
+                {!isPastEvent && (
+                  <>
+                    <Img
+                      src={EditIcon}
+                      alt="Edit event icon"
+                      h="20px"
+                      onClick={() => handleEditClick(event)}
+                      style={{ cursor: "pointer" }}
+                    />
+                    <Img src={DeleteIcon} alt="Delete event icon" h="20px" />
+                  </>
+                )}
+              </Flex>
+            </Td>
+          </Tr>
+        )
+      })}
+
+      {editModalOpen && selectedEvent && (
+        <EditEventModal
+          event={selectedEvent as Event}
+          closeModal={setEditModalOpen}
+          reloadEvents={fetchEvents}
+        />
+      )}
+    </>
+  )
 }
