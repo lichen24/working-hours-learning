@@ -1,0 +1,103 @@
+import { Tr, Td, Text, Flex, Img } from "@chakra-ui/react"
+import { useState, useEffect } from "react"
+import { eventServices } from "../../../../services/API/event-some"
+import { Event } from "@/types/event"
+import EditIcon from "../../../../assets/admin-edit-icon.png"
+import DeleteIcon from "../../../../assets/admin-delete-icon.png"
+import InspectIcon from "../../../../assets/admin-inspect-icon.png"
+import dayjs from "dayjs"
+import utc from "dayjs/plugin/utc"
+import localizedFormat from "dayjs/plugin/localizedFormat"
+dayjs.extend(utc)
+dayjs.extend(localizedFormat)
+
+interface Props {
+  eventStatus: string
+}
+
+const formatTimeWithCustomMidnight = (dateString: string) => {
+  const hour = dayjs.utc(dateString).hour()
+  const formatted = dayjs.utc(dateString).format("h:mm A")
+  return hour === 0 ? formatted.replace("12:", "00:") : formatted
+}
+
+export const EventTableContent = ({ eventStatus }: Props) => {
+  const [events, setEvents] = useState<Event[]>([])
+
+  useEffect(() => {
+    const fetchEvents = async () => {
+      try {
+        const allEvents = await eventServices.getAllEvents()
+        const currentDate = new Date()
+
+        // Filter events based on status
+        const filteredEvents = allEvents.filter((event) => {
+          const eventStartDate = new Date(event.startDate)
+          const eventEndDate = event.endDate ? new Date(event.endDate) : null
+
+          if (eventStatus === "Upcoming Events") {
+            return eventStartDate > currentDate
+          } else if (eventStatus === "Past Events") {
+            return eventEndDate
+              ? eventEndDate < currentDate
+              : eventStartDate < currentDate
+          }
+          return false
+        })
+
+        setEvents(filteredEvents)
+      } catch (error) {
+        console.error("Failed to fetch events:", error)
+      }
+    }
+
+    fetchEvents()
+  }, [eventStatus])
+
+  return events.map((event, index) => {
+    const isPastEvent = eventStatus === "Past Events"
+
+    return (
+      <Tr key={event.id}>
+        <Td>{index + 1}</Td>
+        <Td>{event.title}</Td>
+        <Td>{event.eventTypeId}</Td>
+        <Td>{event.description}</Td>
+        <Td>
+          {dayjs.utc(event.startDate).format("YYYY-MM-DD")}{" "}
+          {formatTimeWithCustomMidnight(event.startDate)}
+        </Td>
+        <Td>
+          {event.endDate ? (
+            <>
+              {dayjs.utc(event.endDate).format("YYYY-MM-DD")}{" "}
+              {formatTimeWithCustomMidnight(event.endDate)}
+            </>
+          ) : (
+            "Ongoing"
+          )}
+        </Td>
+        <Td>
+          {event.endDate
+            ? `${Math.round(
+                (new Date(event.endDate).getTime() -
+                  new Date(event.startDate).getTime()) /
+                  (1000 * 60 * 60)
+              )} hours`
+            : "Ongoing"}
+        </Td>
+        <Td>
+          <Flex gap="10px">
+            <Img src={InspectIcon} alt="Inspect event icon" h="20px" />
+            {!isPastEvent && (
+              <>
+                <Img src={EditIcon} alt="Edit event icon" h="20px" />
+                <Img src={DeleteIcon} alt="Delete event icon" h="20px" />
+              </>
+            )}
+          </Flex>
+        </Td>
+      </Tr>
+    )
+  })
+}
