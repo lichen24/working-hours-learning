@@ -1,27 +1,45 @@
-import { Box, Text, Flex } from "@chakra-ui/react"
+import { getPercentagesOnCourse } from "@/services/API/admin"
+import { Box, Flex, Text } from "@chakra-ui/react"
+import { useEffect, useState } from "react"
 
 /* NEEDS FROM BACKEND: Intern, ICT-Projects, Advanced ICT Project, Introduction to ICT */
 
 export const StudentStatistic = () => {
+  const [internPercents, setInternPercents] = useState(0)
+  const [introPercents, setIntroPercents] = useState(0)
+  const [ictPercents, setIctPercents] = useState(0)
+  const [advancedPercents, setAdvancedPercents] = useState(0)
+
+  useEffect(() => {
+    const fetchPercentages = async () => {
+      const { intern, intro, ict, advanced } = await getPercentagesOnCourse()
+      setInternPercents(intern)
+      setIntroPercents(intro)
+      setIctPercents(ict)
+      setAdvancedPercents(advanced)
+    }
+    fetchPercentages()
+  }, [])
+
   const scrollData = [
     {
       label: "Intern ",
-      value: 58,
+      value: internPercents,
       color: "#6473FF",
     },
     {
       label: "ICT Projects",
-      value: 14,
+      value: ictPercents,
       color: "#DE9E21",
     },
     {
       label: "Advanced ICT Project",
-      value: 14,
+      value: advancedPercents,
       color: "#2F953F",
     },
     {
       label: "Introduction to ICT",
-      value: 14,
+      value: introPercents,
       color: "#006AB8",
     },
   ]
