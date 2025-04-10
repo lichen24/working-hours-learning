@@ -124,7 +124,7 @@ export const Profile = () => {
                     textDecoration: "underline #6473FF",
                   }}
                 >
-                  <a href={`mailto:${profile.email}`}>{profile.email}</a>
+                  <a href={`mailto:${profile.username}`}>{profile.username}</a>
                 </Text>
               </Flex>
 

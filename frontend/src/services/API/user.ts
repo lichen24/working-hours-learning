@@ -23,22 +23,21 @@ const getProfiles = async () => {
 const editProfile = async (data: any) => {
   try {
     const response = await API.put(`/api/v1/user/update`, data)
-    return response.status === 200
+    return response.status
   } catch (error) {
-    return false
+    throw new Error("Failed to update profile")
   }
 }
 
-const editStudentProfile = async (
-  userId: string,
-  data: Object
-): Promise<boolean> => {
+const editStudentProfile = async (userId: string, data: Object) => {
   try {
-    const response = await API.put(`/api/v1/user/${userId}`, data)
-    return response.status === 200
+    const response = await API.put(
+      `/api/v1/user/student-profile/${userId}`,
+      data
+    )
+    return response.status
   } catch (error) {
-    console.error("Failed to reset password:", error)
-    return false
+    throw new Error("Failed to edit student profile")
   }
 }
 
@@ -68,9 +67,8 @@ const resetPassword = async (newPassword: string) => {
 
 const getInternCount = async (): Promise<number> => {
   try {
-    const response = await API.get<number>(
-      "/api/v1/user/count/availableCount",
-      { params: { countOf: "INTERN" } }
+    const response = await API<number>(
+      `/api/v1/user/count/availableCount?countOf=INTERN`
     )
     return response.data
   } catch (error) {
@@ -83,12 +81,9 @@ const getCountOfAvailability = async (): Promise<{
   isUnavailable: number
 }> => {
   try {
-    const response = await API.get<{
-      isAvailable: number
-      isUnavailable: number
-    }>("/api/v1/user/count/availableCount", {
-      params: { countOf: "AVAILABLE" },
-    })
+    const response = await API<{ isAvailable: number; isUnavailable: number }>(
+      `/api/v1/user/count/availableCount?countOf=AVAILABLE`
+    )
     return response.data
   } catch (error) {
     throw new Error("Failed to fetch counts for availability status")
@@ -109,11 +104,10 @@ export const userServices = {
 export const createUser = async (userData: RegisterUser) => {
   try {
     const response = await API.post("/api/v1/user", userData)
-    console.log("API Response:", response)
     return response
   } catch (error: any) {
     const issues = error.response.data.error.issues
-    throw { error: error.response, issues }
+    throw { error, issues }
   }
 }
 

@@ -15,6 +15,7 @@ export interface RegisterUser {
   lastName: string
   email: string
   password: string
+  studentId: string
   enrollmentYear: number
   studyTrackId: string
   competenceTrackId: string

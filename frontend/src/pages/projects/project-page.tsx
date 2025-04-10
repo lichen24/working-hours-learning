@@ -37,39 +37,11 @@ export const ProjectPage = () => {
   const closeModal = () => setIsOpen(false)
 
   const formRef = useRef<{ submitForm: () => void }>(null)
-  const [submitMessage, setSubmitMessage] = useState<string>("")
 
-  // process data after submit button is pressed
-  const handleSubmit = (
-    applicationText: string,
-    positionId: string,
-    priority: string
-  ) => {
-    // get available position from backend
-    //const position = project.openPositionsOnProject[0]
-    const position = project.openPositionsOnProject.find(
-      (pos) => pos.id === positionId
-    )
+  const currentDate = new Date()
+  const projectEndDate = project.endDate ? new Date(project.endDate) : null
+  const isDeadlinePassed = projectEndDate && currentDate >= projectEndDate
 
-    if (!position) {
-      setSubmitMessage("Position not found.")
-      return
-    }
-    const data = {
-      openPositionId: positionId,
-      body: applicationText,
-      role: position.role,
-      priority: priority === "high" ? 2 : priority === "medium" ? 1 : 0,
-    }
-
-    sendProjectApplication(data)
-      .then(() => {
-        setSubmitMessage("Application submitted successfully!")
-      })
-      .catch(() => {
-        setSubmitMessage("Failed to submit application.")
-      })
-  }
   useEffect(() => {
     window.scrollTo(0, 0)
   }, [])
@@ -102,11 +74,15 @@ export const ProjectPage = () => {
           </Text>
 
           <Flex align={"center"}>
-            <Tag text={project.status} category={"projectStatus"} />
+            <Tag
+              text={isDeadlinePassed ? "COMPLETED" : project.status}
+              category={"projectStatus"}
+            />
 
             {/*Button and Modal for "Apply Position" functionality. 
             Checks if the project is not completed and if there are open positions*/}
             {project.status !== "COMPLETED" &&
+              !isDeadlinePassed &&
               project.openPositionsOnProject.length > 0 && (
                 <Button ml={4} onClick={openModal}>
                   {/*Opens the modal when "Apply Position" is clicked*/}
@@ -203,12 +179,14 @@ export const ProjectPage = () => {
                 <Text pr={4}>{dateFormat(project.endDate)}</Text>
               </>
             )}
-            
           </Flex>
           <Flex align="center">
-              <Icon as={BsCalendar} color="firma.red" mr={"4px"} />
-              {/* TODO once data is in backend */}
-              <Text color="firma.red">Application Deadline: TODO</Text>
+            <Icon as={BsCalendar} color="firma.red" mr={"4px"} />
+            {/* TODO once data is in backend */}
+            <Text color="firma.red">
+              Application Deadline:{" "}
+              {project.endDate ? dateFormat(project.endDate) : "N/A"}
+            </Text>
           </Flex>
         </Flex>
 

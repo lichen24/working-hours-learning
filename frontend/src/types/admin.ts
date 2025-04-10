@@ -1,20 +1,33 @@
 export interface Student {
   id: string
+  username: string
+  user: User
+}
+
+export interface User {
+  coursesOnStudent: CoursesOnStudent[]
   firstName: string
   lastName: string
-  email: string
   isAvailable: boolean
-  coursesOnStudent: {
-    course: {
-      name: string
-    }
-  }[]
-  studentProfile: {
-    hasGraduated: boolean
-    studyTrack: {
-      fullName: string
-    }
-  }
+  studentProfile: StudentProfile
+}
+
+export interface StudentProfile {
+  hasGraduated: boolean
+  studyTrack: StudyTrack
+  graduationDate: Date
+}
+
+export interface StudyTrack {
+  fullName: string
+}
+
+interface CoursesOnStudent {
+  course: Course
+}
+
+interface Course {
+  name: string
 }
 
 export interface User {

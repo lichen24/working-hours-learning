@@ -1,5 +1,5 @@
 export const fonts = {
-  body: "Poppins, system-ui, sans-serif",
-  heading: "Poppins, system-ui, sans-serif",
+  body: "Poppins, Arial ,system-ui, sans-serif",
+  heading: "Poppins, Arial,system-ui, sans-serif",
   mono: "Menlo, monospace",
 }
