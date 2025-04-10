@@ -1,5 +1,5 @@
 import { Flex, Button, Input } from "@chakra-ui/react"
-import { MultiSelectFilter } from "./dropdown"
+import { DropDownMenu } from "./dropdown"
 
 interface ResourcesControlsProps {
   viewMode: "course" | "year"
@@ -21,20 +21,16 @@ export const ResourcesControls = ({
   setSelectedFilters,
 }: ResourcesControlsProps) => {
   return (
-    <Flex w="100%" gap="35px" mb="20px" alignItems="center">
-      <Flex gap="20px" alignItems="center">
+    <Flex justifyContent="space-between" alignItems="center" mb="4">
+      <Flex alignItems="center" gap="4">
         <Button
-          w="180px"
-          h="50px"
-          variant={viewMode === "course" ? "blue" : "white"}
+          variant={viewMode === "course" ? "blue" : "outline"}
           onClick={() => setViewMode("course")}
         >
           Course-wise
         </Button>
         <Button
-          w="180px"
-          h="50px"
-          variant={viewMode === "year" ? "blue" : "white"}
+          variant={viewMode === "year" ? "blue" : "outline"}
           onClick={() => setViewMode("year")}
         >
           Year-wise
@@ -43,20 +39,16 @@ export const ResourcesControls = ({
           placeholder="Search..."
           value={searchTerm}
           onChange={(e) => setSearchTerm(e.target.value)}
-          w="200px"
-          h="50px"
+          width="200px"
         />
       </Flex>
-      <Flex ml="auto">
-        <MultiSelectFilter
-          options={filterOptions}
-          selected={selectedFilters}
-          onChange={setSelectedFilters}
-          placeholder={
-            viewMode === "course" ? "Course: Select" : "Year: Select"
-          }
-        />
-      </Flex>
+      <DropDownMenu
+        title={viewMode === "course" ? "Course" : "Year"}
+        options={filterOptions}
+        selected={selectedFilters}
+        onChange={setSelectedFilters}
+        placeholder={viewMode === "course" ? "Course: Select" : "Year: Select"}
+      />
     </Flex>
   )
 }

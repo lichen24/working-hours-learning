@@ -1,8 +1,8 @@
-import { Box, Flex, Spinner, Heading } from "@chakra-ui/react"
+import { Flex, Heading, Spinner } from "@chakra-ui/react"
 import { AdminPanelContainer } from "@/pages/admin/components/adminpanel-container"
 import { AdminLayout } from "@/Layouts/admin"
-import { ResourcesControls } from "./components/filters"
-import { Grid } from "./components/grid"
+import { ResourcesControls } from "./components/resources-controls"
+import { ResourcesTable } from "./components/resources-table"
 import { useResources } from "@/hooks/use-resources"
 
 export const Resources = () => {
@@ -22,7 +22,7 @@ export const Resources = () => {
     return (
       <AdminPanelContainer>
         <AdminLayout>
-          <Flex p="20px" justifyContent="center">
+          <Flex justifyContent="center" alignItems="center" height="100vh">
             <Spinner size="xl" />
           </Flex>
         </AdminLayout>
@@ -30,59 +30,26 @@ export const Resources = () => {
     )
   }
 
-  const headers =
-    viewMode === "year"
-      ? [
-          { title: "No", width: "40px" },
-          { title: "Name" },
-          { title: "Primary" },
-          { title: "Secondary" },
-          { title: "Tertiary" },
-          { title: "Course" },
-          { title: "Project 1" },
-          { title: "Project 2" },
-          { title: "Project 3" },
-          { title: "Notes" },
-        ]
-      : [
-          { title: "No", width: "40px" },
-          { title: "Name" },
-          { title: "Primary" },
-          { title: "Secondary" },
-          { title: "Tertiary" },
-          { title: "Project 1" },
-          { title: "Project 2" },
-          { title: "Project 3" },
-          { title: "Notes" },
-        ]
-
   return (
     <AdminPanelContainer>
       <AdminLayout>
-        <Box p="20px" w="100%">
-          <Flex direction="column" maxW="1540px" mx="auto">
-            <Heading p="7" mb="20px">
-              Resources
-            </Heading>
-            <ResourcesControls
-              viewMode={viewMode}
-              setViewMode={setViewMode}
-              searchTerm={searchTerm}
-              setSearchTerm={setSearchTerm}
-              selectedFilters={selectedFilters}
-              setSelectedFilters={setSelectedFilters}
-              filterOptions={filterOptions}
-            />
-            <Grid
-              groupedApplicants={groupedApplicants}
-              headers={headers}
-              viewMode={viewMode}
-            />
-          </Flex>
-        </Box>
+        <Flex direction="column" maxW="1540px" mx="auto">
+          <Heading p="7">Resources</Heading>
+          <ResourcesControls
+            viewMode={viewMode}
+            setViewMode={setViewMode}
+            searchTerm={searchTerm}
+            setSearchTerm={setSearchTerm}
+            filterOptions={filterOptions}
+            selectedFilters={selectedFilters}
+            setSelectedFilters={setSelectedFilters}
+          />
+          <ResourcesTable
+            groupedApplicants={groupedApplicants}
+            viewMode={viewMode}
+          />
+        </Flex>
       </AdminLayout>
     </AdminPanelContainer>
   )
 }
-
-export default Resources
