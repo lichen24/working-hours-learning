@@ -69,9 +69,19 @@ const getPersonnel = async () => {
     })
 
   const getUsersFromRoles = (roleType: RoleType) => {
-    return currentlyWorkingProjectMembers
+    const uniqueProjectMemberIds = new Set()
+
+    const projectMembers = currentlyWorkingProjectMembers
       .filter((projectMember) => projectMember.role.type === roleType)
       .map((projectMember) => projectMember.projectMember)
+
+    const uniqueProjectMembers = projectMembers.filter((pm) => {
+      const duplicate = uniqueProjectMemberIds.has(pm.user.id)
+      uniqueProjectMemberIds.add(pm.user.id)
+
+      return !duplicate
+    })
+    return uniqueProjectMembers
   }
 
   const response = {
