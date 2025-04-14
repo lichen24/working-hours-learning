@@ -36,7 +36,7 @@ Content-Type: application/json
 }
 
 ###remove skill from user
-DELETE http://localhost:3001/api/v1/skills/admin/remove
+DELETE http://localhost:3001/api/v1/skills/remove-from-user/admin
 Content-Type: application/json
 
 {
@@ -44,7 +44,7 @@ Content-Type: application/json
 }
 
 ### remove skill on role
-DELETE http://localhost:3001/api/v1/skills/figma/remove
+DELETE http://localhost:3001/api/v1/skills/remove-from-role/figma
 Content-Type: application/json
 
 {
@@ -52,7 +52,7 @@ Content-Type: application/json
 }
 
 ### remove skill from project
-DELETE http://localhost:3001/api/v1/skills/figma/remove-from-project
+DELETE http://localhost:3001/api/v1/skills/remove-from-project/figma
 Content-Type: application/json
 
 {
