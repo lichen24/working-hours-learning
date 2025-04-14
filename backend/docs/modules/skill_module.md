@@ -111,11 +111,11 @@ const updateRoleValidator = z.object({
 
 ## Remove skill from user
 
-**Endpoint:** `PUT /:userId/remove`
+**Endpoint:** `PUT /remove-from-user/:userId`
 
 **Path Parameters:**
 
-- `userId`: Unique identigier for a user
+- `userId`: Unique identifier for a user
 
 **Permissions:** User
 
@@ -143,7 +143,7 @@ const updateRoleValidator = z.object({
   - Not logged in
 - 200 Ok
 
-## Remove a skil
+## Remove a skill
 
 **Endpoint:** `DELETE /:skillId`
 

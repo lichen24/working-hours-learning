@@ -56,7 +56,7 @@ skillRouter.put(
 
 // remove skill from role
 skillRouter.delete(
-  "/:skillId/remove",
+  "/remove-from-role/:skillId/",
   authMiddleware.verifyOrThrow,
   permissionMiddleware.isAdmin,
   validator(skillValidator.removeSkillOnRoleValidator),
@@ -65,7 +65,7 @@ skillRouter.delete(
 
 // remove skill from project
 skillRouter.delete(
-  "/:skillId/remove-from-project",
+  "/remove-from-project/:skillId",
   authMiddleware.verifyOrThrow,
   permissionMiddleware.isAdmin,
   validator(skillValidator.removeSkillOnProjectValidator),
@@ -74,7 +74,7 @@ skillRouter.delete(
 
 //remove skill from user
 skillRouter.delete(
-  "/:userId/remove",
+  "/remove-from-user/:userId/",
   authMiddleware.verifyOrThrow,
   validator(skillValidator.removeSkillOnUserValidator),
   skillController.removeSkillOnUser
