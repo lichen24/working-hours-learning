@@ -35,6 +35,9 @@ Content-Type: application/json
     "projectId": "project_one"
 }
 
+### change skill type
+PUT http://localhost:3001/api/v1/skills/figma/change-type
+
 ###remove skill from user
 DELETE http://localhost:3001/api/v1/skills/admin/remove
 Content-Type: application/json

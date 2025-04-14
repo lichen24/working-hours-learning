@@ -45,6 +45,15 @@ skillRouter.put(
   skillController.addSkillOnUser
 )
 
+// change skill type
+skillRouter.put(
+  "/:skillId/change-type",
+  authMiddleware.verifyOrThrow,
+  permissionMiddleware.isAdmin,
+  validator(skillValidator.getSkillByIdValidator),
+  skillController.changeSkillType
+)
+
 // remove skill from role
 skillRouter.delete(
   "/:skillId/remove",

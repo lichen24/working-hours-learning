@@ -70,6 +70,16 @@ const addSkillOnUser = async (req: Request, res: Response) => {
   res.sendStatus(StatusCodes.OK)
 }
 
+// Function to change skill type
+const changeSkillType = async (req: Request, res: Response) => {
+  const { skillId } = req.params as z.infer<
+    typeof skillValidator.getSkillByIdValidator
+  >["params"]
+
+  await skillService.changeSkillType({ id: skillId })
+  res.sendStatus(StatusCodes.OK)
+}
+
 // Function to remove skill from role
 const removeSkillOnRole = async (req: Request, res: Response) => {
   const { skillId } = req.params as z.infer<
@@ -138,6 +148,7 @@ export const skillController = {
   addSkillOnRole,
   addSkillOnProject,
   addSkillOnUser,
+  changeSkillType,
   removeSkillOnRole,
   removeSkillOnProject,
   removeSkillOnUser,
