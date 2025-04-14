@@ -29,6 +29,18 @@ const create = async (input: Prisma.SkillUncheckedCreateInput) => {
   await client.skill.create({ data: input })
 }
 
+// Function to update skill
+const updateSkill = async (
+  unique: Prisma.SkillWhereUniqueInput,
+  input: Prisma.SkillUpdateInput
+) => {
+  await client.skill.findUniqueOrThrow({ where: unique })
+  await client.skill.update({
+    where: unique,
+    data: input,
+  })
+}
+
 // Function to add skill on role
 const addSkillOnRole = async (
   input: Prisma.RolesOnSkillsUncheckedCreateInput
@@ -129,6 +141,7 @@ const deleteSkillById = async (unique: Prisma.SkillWhereUniqueInput) => {
 export const skillService = {
   getAllSkills,
   create,
+  updateSkill,
   addSkillOnRole,
   addSkillOnProject,
   addSkillOnUser,

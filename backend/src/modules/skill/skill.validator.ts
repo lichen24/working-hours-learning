@@ -23,6 +23,16 @@ const addSkillOnRoleValidator = z.object({
   }),
 })
 
+const updateSkillValidator = z.object({
+  params: z.object({
+    skillId: z.string(),
+  }),
+  body: z.object({
+    name: z.string(),
+    type: z.nativeEnum($Enums.SkillType),
+  }),
+})
+
 const addSkillOnProjectValidator = z.object({
   params: z.object({
     skillId: z.string(),
@@ -71,6 +81,7 @@ const removeSkillOnUserValidator = z.object({
 
 export const skillValidator = {
   createSkillValidator,
+  updateSkillValidator,
   getSkillByIdValidator,
   addSkillOnRoleValidator,
   addSkillOnProjectValidator,

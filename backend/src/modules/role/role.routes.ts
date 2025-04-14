@@ -35,6 +35,7 @@ roleRouter.put(
   validator(roleValidator.updateRoleValidator),
   roleController.updateRole
 )
+
 //add role on a user
 roleRouter.put(
   "/:userId/add",
