@@ -150,6 +150,47 @@ const createProjectNotes = async (
   })
 }
 
+// Function to add student to project
+const addStudentOnProject = async (
+  input: Prisma.ProjectMemberPositionUncheckedCreateInput
+) => {
+  const existingMember = await client.projectMemberPosition.findFirst({
+    where: {
+      userId: input.userId,
+      projectPhaseId: input.projectPhaseId,
+    },
+  })
+  if (existingMember) {
+    if (existingMember.leftAt) {
+      await client.projectMemberPosition.update({
+        where: { id: existingMember.id },
+        data: { leftAt: null },
+      })
+    } else {
+      throw new RequestError(
+        StatusCodes.BAD_REQUEST,
+        "User already in this project"
+      )
+    }
+  } else {
+    await client.projectMemberPosition.create({ data: input })
+  }
+}
+
+// Update project notes by noteId
+const updateProjectNotes = async (
+  unique: Prisma.ProjectNotesWhereUniqueInput,
+  input: Prisma.ProjectNotesUpdateInput
+) => {
+  await client.projectNotes.findUniqueOrThrow({
+    where: unique,
+  })
+  await client.projectNotes.update({
+    where: unique,
+    data: input,
+  })
+}
+
 //Function to start a new phase in a project
 //Updates previous phase's end date to be new phase's start date
 //Then creates a new phase
@@ -210,17 +251,25 @@ const updateProject = async (
   })
 }
 
-// Update project notes by noteId
-const updateProjectNotes = async (
-  unique: Prisma.ProjectNotesWhereUniqueInput,
-  input: Prisma.ProjectNotesUpdateInput
+// Function to remove student from project
+const removeStudentFromProject = async (
+  input: Prisma.ProjectMemberPositionWhereInput
 ) => {
-  await client.projectNotes.findUniqueOrThrow({
-    where: unique,
+  const existingMember = await client.projectMemberPosition.findFirstOrThrow({
+    where: {
+      userId: input.userId,
+      projectPhaseId: input.projectPhaseId,
+      leftAt: null,
+    },
   })
-  await client.projectNotes.update({
-    where: unique,
-    data: input,
+
+  await client.projectMemberPosition.update({
+    where: {
+      id: existingMember.id,
+    },
+    data: {
+      leftAt: new Date(),
+    },
   })
 }
 
@@ -256,11 +305,13 @@ export const projectService = {
   getProjectByUserId,
   getProjectHistoryByUserId,
   getProjectNotesCurrentWeek,
-  createProject,
   createProjectNotes,
+  createProject,
+  updateProjectNotes,
+  addStudentOnProject,
   startNewPhase,
   updateProject,
-  updateProjectNotes,
+  removeStudentFromProject,
   deleteProject,
   deleteProjectNote,
 }
