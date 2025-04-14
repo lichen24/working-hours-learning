@@ -19,6 +19,15 @@ skillRouter.post(
   skillController.createSkill
 )
 
+//Update a skill
+skillRouter.put(
+  "/:skillId",
+  authMiddleware.verifyOrThrow,
+  permissionMiddleware.isAdmin,
+  validator(skillValidator.updateSkillValidator),
+  skillController.updateSkill
+)
+
 // add skill on role
 skillRouter.post(
   "/:skillId/add",

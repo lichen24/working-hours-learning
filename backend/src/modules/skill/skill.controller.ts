@@ -21,6 +21,20 @@ const createSkill = async (req: Request, res: Response) => {
   res.sendStatus(StatusCodes.CREATED)
 }
 
+// Function to update a skill
+const updateSkill = async (req: Request, res: Response) => {
+  const { skillId } = req.params as z.infer<
+    typeof skillValidator.updateSkillValidator
+  >["params"]
+
+  const body = req.body as z.infer<
+    typeof skillValidator.updateSkillValidator
+  >["body"]
+
+  await skillService.updateSkill({ id: skillId }, body)
+  res.sendStatus(StatusCodes.OK)
+}
+
 // Function to add skill on role
 const addSkillOnRole = async (req: Request, res: Response) => {
   const { skillId } = req.params as z.infer<
@@ -135,6 +149,7 @@ const deleteSkillById = async (req: Request, res: Response) => {
 export const skillController = {
   getAllSkills,
   createSkill,
+  updateSkill,
   addSkillOnRole,
   addSkillOnProject,
   addSkillOnUser,

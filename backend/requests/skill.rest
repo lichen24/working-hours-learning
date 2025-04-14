@@ -10,6 +10,15 @@ Content-Type: application/json
     "name": "Programming"
 }
 
+### Update a skill
+PUT http://localhost:3001/api/v1/skills/leadership
+Content-Type: application/json
+
+{
+    "name" : "Leadership",
+    "type" : "SOFTSKILL"
+}
+
 ### add skill for user
 PUT http://localhost:3001/api/v1/skills/admin/add
 Content-Type: application/json
