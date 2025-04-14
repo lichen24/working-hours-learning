@@ -73,6 +73,15 @@ projectRouter.post(
   projectController.createProject
 )
 
+// add student to project
+projectRouter.post(
+  "/:projectPhaseId/add",
+  authMiddleware.verifyOrThrow,
+  permissionMiddleware.isAdmin,
+  validator(projectValidator.addStudentOnProjectValidator),
+  projectController.addStudentOnProject
+)
+
 // Create a new phase for a project
 projectRouter.post(
   "/:projectId/start-new-phase",
@@ -107,6 +116,15 @@ projectRouter.put(
   permissionMiddleware.isAdmin,
   validator(projectValidator.updateProjectNotesValidator),
   projectController.updateProjectNotes
+)
+
+// remove student from project
+projectRouter.delete(
+  "/:projectPhaseId/remove",
+  authMiddleware.verifyOrThrow,
+  permissionMiddleware.isAdmin,
+  validator(projectValidator.addStudentOnProjectValidator),
+  projectController.removeStudentFromProject
 )
 
 projectRouter.delete(

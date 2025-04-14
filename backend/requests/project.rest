@@ -34,6 +34,14 @@ Content-Type: application/json
     "languages": ["fin"]
 }
 
+### Add student to project
+POST http://localhost:3001/api/v1/project/project_one_phase_one/add
+Content-Type: application/json
+
+{
+    "userId": "qa"
+}
+
 ### Create a new phase for a project
 POST http://localhost:3001/api/v1/project/project_four/start-new-phase
 Content-Type: application/json
@@ -68,6 +76,14 @@ Content-Type: application/json
 
 {
     "note": "update test"
+}
+
+### Remove student from project
+DELETE http://localhost:3001/api/v1/project/project_one_phase_one/remove
+Content-Type: application/json
+
+{
+    "userId": "qa"
 }
 
 ### Delete an existing project by it's ID

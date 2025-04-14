@@ -116,6 +116,35 @@ const createProjectNotes = async (req: Request, res: Response) => {
   res.sendStatus(StatusCodes.CREATED)
 }
 
+// Update project notes by noteId
+const updateProjectNotes = async (req: Request, res: Response) => {
+  const body = req.body as z.infer<
+    typeof projectValidator.updateProjectNotesValidator
+  >["body"]
+
+  const { noteId } = req.params as z.infer<
+    typeof projectValidator.updateProjectNotesValidator
+  >["params"]
+
+  await projectService.updateProjectNotes({ noteId }, body)
+
+  res.sendStatus(StatusCodes.OK)
+}
+
+// Function to add student to project
+const addStudentOnProject = async (req: Request, res: Response) => {
+  const { projectPhaseId } = req.params as z.infer<
+    typeof projectValidator.addStudentOnProjectValidator
+  >["params"]
+
+  const { userId } = req.body as z.infer<
+    typeof projectValidator.addStudentOnProjectValidator
+  >["body"]
+
+  await projectService.addStudentOnProject({ projectPhaseId, userId })
+  res.sendStatus(StatusCodes.CREATED)
+}
+
 // Function to start a new phase in a project
 const startNewPhase = async (req: Request, res: Response) => {
   const { startDate } = req.body as z.infer<
@@ -146,18 +175,17 @@ const updateProjectById = async (req: Request, res: Response) => {
   res.sendStatus(StatusCodes.OK)
 }
 
-// Update project notes by noteId
-const updateProjectNotes = async (req: Request, res: Response) => {
-  const body = req.body as z.infer<
-    typeof projectValidator.updateProjectNotesValidator
-  >["body"]
-
-  const { noteId } = req.params as z.infer<
-    typeof projectValidator.updateProjectNotesValidator
+// Function to remove student from project
+const removeStudentFromProject = async (req: Request, res: Response) => {
+  const { projectPhaseId } = req.params as z.infer<
+    typeof projectValidator.addStudentOnProjectValidator
   >["params"]
 
-  await projectService.updateProjectNotes({ noteId }, body)
+  const { userId } = req.body as z.infer<
+    typeof projectValidator.addStudentOnProjectValidator
+  >["body"]
 
+  await projectService.removeStudentFromProject({ projectPhaseId, userId })
   res.sendStatus(StatusCodes.OK)
 }
 
@@ -194,9 +222,11 @@ export const projectController = {
   getProjectNotesCurrentWeek,
   createProject,
   createProjectNotes,
+  updateProjectNotes,
+  addStudentOnProject,
   startNewPhase,
   updateProjectById,
-  updateProjectNotes,
+  removeStudentFromProject,
   deleteProjectById,
   deleteProjectNote,
 }
