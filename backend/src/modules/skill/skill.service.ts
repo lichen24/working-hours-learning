@@ -90,6 +90,24 @@ const addSkillOnUser = async (
   })
 }
 
+// Function to change skill type
+const changeSkillType = async (unique: Prisma.SkillWhereUniqueInput) => {
+  const skill = await client.skill.findUniqueOrThrow({
+    where: unique,
+    select: {
+      id: true,
+      type: true,
+    },
+  })
+
+  const changeType = skill.type === "SOFTSKILL" ? "TECHNOLOGY" : "SOFTSKILL"
+
+  return await client.skill.update({
+    where: unique,
+    data: { type: changeType },
+  })
+}
+
 // Function to delete skill from role
 const removeSkillOnRole = async (
   roleSkillId: Prisma.RolesOnSkillsSkillIdRoleIdCompoundUniqueInput
@@ -145,6 +163,7 @@ export const skillService = {
   addSkillOnRole,
   addSkillOnProject,
   addSkillOnUser,
+  changeSkillType,
   removeSkillOnRole,
   removeSkillOnProject,
   removeSkillOnUser,
