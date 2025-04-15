@@ -19,7 +19,7 @@ const editProfile = async (data: any) => {
     const response = await API.put(`/api/v1/user/update`, data)
     return response.status
   } catch (error) {
-    return false
+    throw new Error("Failed to update profile")
   }
 }
 
@@ -31,8 +31,7 @@ const editStudentProfile = async (userId: string, data: Object) => {
     )
     return response.status
   } catch (error) {
-    console.error("Failed to reset password:", error)
-    return false
+    throw new Error("Failed to edit student profile")
   }
 }
 
@@ -98,11 +97,10 @@ export const userServices = {
 export const createUser = async (userData: RegisterUser) => {
   try {
     const response = await API.post("/api/v1/user", userData)
-    console.log("API Response:", response)
     return response
   } catch (error: any) {
     const issues = error.response.data.error.issues
-    throw { error: error.response, issues }
+    throw { error, issues }
   }
 }
 
