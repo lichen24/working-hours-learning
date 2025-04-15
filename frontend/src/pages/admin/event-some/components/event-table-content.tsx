@@ -9,6 +9,7 @@ import dayjs from "dayjs"
 import utc from "dayjs/plugin/utc"
 import localizedFormat from "dayjs/plugin/localizedFormat"
 import { EditEventModal } from "./edit-event-modal"
+import { DeleteEventModal } from "./delete-event-modal"
 
 dayjs.extend(utc)
 dayjs.extend(localizedFormat)
@@ -27,6 +28,7 @@ export const EventTableContent = ({ eventStatus }: Props) => {
   const [events, setEvents] = useState<Event[]>([])
   const [editModalOpen, setEditModalOpen] = useState(false)
   const [selectedEvent, setSelectedEvent] = useState<Event | null>(null)
+  const [deleteModalOpen, setDeleteModalOpen] = useState(false)
 
   const fetchEvents = async () => {
     try {
@@ -57,11 +59,16 @@ export const EventTableContent = ({ eventStatus }: Props) => {
     fetchEvents()
   }, [eventStatus])
 
+  // Open Edit Modal with selected event
   const handleEditClick = (event: Event) => {
     setSelectedEvent(event)
     setEditModalOpen(true)
   }
-
+  // Open Delete Modal with selected event
+  const handleDeleteClick = (event: Event) => {
+    setSelectedEvent(event)
+    setDeleteModalOpen(true)
+  }
   return (
     <>
       {events.map((event, index) => {
@@ -80,7 +87,7 @@ export const EventTableContent = ({ eventStatus }: Props) => {
             <Td>
               {event.endDate ? (
                 <>
-                  {dayjs.utc(event.endDate).format("YYYY-MM-DD |")}{" "}
+                  {dayjs.utc(event.endDate).format("DD-MM-YYYY |")}{" "}
                   {formatTimeWithCustomMidnight(event.endDate)}
                 </>
               ) : (
@@ -101,6 +108,7 @@ export const EventTableContent = ({ eventStatus }: Props) => {
                 <Img src={InspectIcon} alt="Inspect event icon" h="20px" />
                 {!isPastEvent && (
                   <>
+                    {/* Edit icon triggers Edit Modal */}
                     <Img
                       src={EditIcon}
                       alt="Edit event icon"
@@ -108,7 +116,14 @@ export const EventTableContent = ({ eventStatus }: Props) => {
                       onClick={() => handleEditClick(event)}
                       style={{ cursor: "pointer" }}
                     />
-                    <Img src={DeleteIcon} alt="Delete event icon" h="20px" />
+                    {/* Delete icon triggers Delete Modal */}
+                    <Img
+                      src={DeleteIcon}
+                      alt="Delete event icon"
+                      h="20px"
+                      onClick={() => handleDeleteClick(event)}
+                      style={{ cursor: "pointer" }}
+                    />
                   </>
                 )}
               </Flex>
@@ -117,10 +132,20 @@ export const EventTableContent = ({ eventStatus }: Props) => {
         )
       })}
 
+      {/* Render Edit Modal if opened */}
       {editModalOpen && selectedEvent && (
         <EditEventModal
           event={selectedEvent as Event}
           closeModal={setEditModalOpen}
+          reloadEvents={fetchEvents}
+        />
+      )}
+
+      {/* Render Delete Modal if opened */}
+      {deleteModalOpen && selectedEvent && (
+        <DeleteEventModal
+          event={selectedEvent as Event}
+          closeModal={setDeleteModalOpen}
           reloadEvents={fetchEvents}
         />
       )}

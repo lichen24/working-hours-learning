@@ -28,9 +28,10 @@ import {
 
 interface Props {
   closeModal: (value: boolean) => void
+  reloadEvents: () => void
 }
 
-export const CreateEventModal = ({ closeModal }: Props) => {
+export const CreateEventModal = ({ closeModal, reloadEvents }: Props) => {
   const {
     eventData,
     setEventData,
@@ -40,6 +41,11 @@ export const CreateEventModal = ({ closeModal }: Props) => {
     handleChange,
     handleSubmit,
   } = useCreateEventModal()
+
+  const handleSubmitAndReload = async () => {
+    const success = await handleSubmit(closeModal)
+    if (success) reloadEvents()
+  }
 
   return (
     <Modal isOpen={true} onClose={() => closeModal(false)} size="xl">
@@ -190,7 +196,7 @@ export const CreateEventModal = ({ closeModal }: Props) => {
         <ModalFooter justifyContent="center" flexDirection="column">
           <Divider />
           <Box mt="10px">
-            <Button w="120px" h="48px" onClick={() => handleSubmit(closeModal)}>
+            <Button w="120px" h="48px" onClick={handleSubmitAndReload}>
               Save
             </Button>
             <Button

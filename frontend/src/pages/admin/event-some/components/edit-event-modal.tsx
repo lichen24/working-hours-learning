@@ -284,7 +284,7 @@ export const EditEventModal = ({ event, closeModal, reloadEvents }: Props) => {
       {confirmOpen && (
         <Modal isOpen={true} onClose={() => setConfirmOpen(false)} isCentered>
           <ModalOverlay />
-          <ModalContent borderRadius="none" p={6} maxW="sm">
+          <ModalContent borderRadius="none" p={6} maxW="680px" h="320px">
             <ModalHeader
               textAlign="center"
               fontSize="30px"
@@ -295,7 +295,13 @@ export const EditEventModal = ({ event, closeModal, reloadEvents }: Props) => {
             </ModalHeader>
             <ModalCloseButton />
             <Divider />
-            <ModalBody textAlign="center">
+            <ModalBody
+              textAlign="center"
+              display="flex"
+              alignItems="center"
+              justifyContent="center"
+              flex="1"
+            >
               <ChakraText fontSize="24px" fontWeight="400">
                 Are you sure, you want to{" "}
                 <span style={{ color: "#6473FF", fontWeight: "bold" }}>
