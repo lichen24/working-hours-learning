@@ -20,7 +20,7 @@ export const getStudents = async (status: string) => {
 }
 
 export const getPercentagesOnCourse = async () => {
-  const response = await API<CoursePercents>(
+  const response = await API<CoursePercents[]>(
     `/api/v1/course/percentages/users-on-course`
   )
     .then(({ data }) => {

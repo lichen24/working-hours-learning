@@ -55,8 +55,6 @@ export interface CreateSkill {
 }
 
 export interface CoursePercents {
-  intern: number
-  intro: number
-  advanced: number
-  ict: number
+  courseName: string
+  percentage: number
 }
