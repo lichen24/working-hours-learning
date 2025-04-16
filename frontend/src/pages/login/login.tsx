@@ -27,6 +27,7 @@ import PGlogo from "../../assets/project-gate-full-logo.svg"
 import sms from "../../assets/sms.png"
 import { useAuth } from "../../hooks/use-auth"
 import { LoginHeader } from "./components/loginHeader"
+import { ErrorMessage } from "../../components/error-message"
 
 export const Login = () => {
   const { signIn } = useAuth()
@@ -36,15 +37,18 @@ export const Login = () => {
   const [password, setPassword] = useState("")
   const [bigScreen] = useMediaQuery("(min-width: 1600px)")
   const [smallScreen] = useMediaQuery("(max-width: 1600px)")
+  const [openModal, setOpenModal] = useState(false)
 
-  const login = async (e: FormEvent<HTMLFormElement>) => {
-    e.preventDefault()
-
+  // TODO: error message modal doesn't work, committed it anyway to ask about it on weekly
+  const login = async () => {
     try {
       const success = await signIn(email, password)
       if (success) {
         await router.invalidate()
       } else {
+        setOpenModal(true)
+        console.log("Login failed :(")
+
         toast({
           title: "Login failed",
           description: "Please double check your credentials and try again.",
@@ -236,6 +240,14 @@ export const Login = () => {
           </Box>
         </Box>
       </Center>
+      {/* Modal for error message */}
+      {openModal && (
+        <ErrorMessage
+          title="Login failed"
+          description="Username or password incorrect. Please try again"
+          closeModal={setOpenModal}
+        />
+      )}
     </Flex>
   )
 }
