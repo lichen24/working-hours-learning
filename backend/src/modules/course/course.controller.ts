@@ -2,6 +2,7 @@ import { Request, Response } from "express"
 import { StatusCodes } from "http-status-codes"
 import { z } from "zod"
 import { courseService } from "./course.service"
+import { courseUtils } from "./course.utils"
 import { courseValidator } from "./course.validator"
 
 // Function to get all courses
@@ -34,6 +35,12 @@ const getCourseByUserId = async (req: Request, res: Response) => {
 const getCountOfUsersOnCourse = async (_req: Request, res: Response) => {
   const counts = await courseService.getCountOfUsersOnCourse()
   res.status(StatusCodes.OK).json(counts)
+}
+
+// Function to get percentage of users on course
+const getPercentageOfUsersOnCourse = async (_req: Request, res: Response) => {
+  const percentages = await courseUtils.calculatePercentages()
+  res.status(StatusCodes.OK).json(percentages)
 }
 
 // Function to add student to a course
@@ -93,5 +100,6 @@ export const courseController = {
   getCourseById,
   getCourseByUserId,
   getCountOfUsersOnCourse,
+  getPercentageOfUsersOnCourse,
   addStudentToCourse,
 }

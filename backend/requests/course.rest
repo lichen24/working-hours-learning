@@ -10,6 +10,9 @@ GET http://localhost:3001/api/v1/course/user/admin
 ### Get count of users on a course
 GET http://localhost:3001/api/v1/course/count/UsersOnCourse
 
+### Get percentages of users on courses
+GET http://localhost:3001/api/v1/course/percentages/users-on-course
+
 ### Add student on a course
 POST http://localhost:3001/api/v1/course/add-student/free_hours
 Content-Type: application/json
