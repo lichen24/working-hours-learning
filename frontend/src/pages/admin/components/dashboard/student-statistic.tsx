@@ -3,8 +3,6 @@ import { CoursePercents } from "@/types/admin"
 import { Box, Flex, Text } from "@chakra-ui/react"
 import { useEffect, useState } from "react"
 
-/* NEEDS FROM BACKEND: Intern, ICT-Projects, Advanced ICT Project, Introduction to ICT */
-
 export const StudentStatistic = () => {
   const [percentages, setPercentages] = useState<CoursePercents[]>()
 
