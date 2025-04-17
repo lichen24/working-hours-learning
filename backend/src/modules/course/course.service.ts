@@ -91,17 +91,21 @@ const getIsInternCount = async () => {
 
 // Function to get count of users on a course
 const getCountOfUsersOnCourse = async () => {
-  const countOfStudentsOnCourses = await client.coursesOnStudent.groupBy({
-    by: ["courseId"],
-    _count: {
-      courseId: true,
+  const coursesWithStudentCount = await client.course.findMany({
+    include: {
+      _count: {
+        select: { coursesOnStudent: true },
+      },
     },
   })
 
-  return countOfStudentsOnCourses.map((course) => ({
-    courseId: course.courseId,
-    studentCount: course._count.courseId,
+  const studentsOnCourse = coursesWithStudentCount.map((course) => ({
+    courseId: course.id,
+    courseName: course.name,
+    studentCount: course._count.coursesOnStudent,
   }))
+
+  return studentsOnCourse
 }
 
 // Function to add a student to a course

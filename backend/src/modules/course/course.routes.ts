@@ -33,6 +33,14 @@ courseRouter.get(
   courseController.getCountOfUsersOnCourse
 )
 
+// Get percentages of users on courses
+courseRouter.get(
+  "/percentages/users-on-course",
+  authMiddleware.verifyOrThrow,
+  permissionMiddleware.isAdmin,
+  courseController.getPercentageOfUsersOnCourse
+)
+
 // Add student to a course
 courseRouter.post(
   "/add-student/:courseId",
