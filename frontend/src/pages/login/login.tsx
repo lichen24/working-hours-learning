@@ -20,7 +20,7 @@ import {
   VStack,
 } from "@chakra-ui/react"
 import { useRouter } from "@tanstack/react-router"
-import { FormEvent, useState } from "react"
+import { FormEvent, useState, useEffect } from "react"
 import lock from "../../assets/lock.png"
 import loginscreen from "../../assets/loginscreen.png"
 import PGlogo from "../../assets/project-gate-full-logo.svg"
@@ -39,23 +39,15 @@ export const Login = () => {
   const [smallScreen] = useMediaQuery("(max-width: 1600px)")
   const [openModal, setOpenModal] = useState(false)
 
-  // TODO: error message modal doesn't work, committed it anyway to ask about it on weekly
-  const login = async () => {
+  const login = async (e: FormEvent<HTMLFormElement>) => {
+    e.preventDefault()
+
     try {
       const success = await signIn(email, password)
       if (success) {
         await router.invalidate()
       } else {
-        setOpenModal(true)
-        console.log("Login failed :(")
-
-        toast({
-          title: "Login failed",
-          description: "Please double check your credentials and try again.",
-          status: "error",
-          duration: 9000,
-          isClosable: true,
-        })
+        localStorage.setItem("openModal", "true")
       }
     } catch (error) {
       toast({
@@ -67,6 +59,16 @@ export const Login = () => {
       })
     }
   }
+
+  // Open the modal even when the page is refreshed by utilizing local storage
+  useEffect(() => {
+    const shouldOpen = localStorage.getItem("openModal")
+
+    if (shouldOpen === "true") {
+      setOpenModal(true)
+      localStorage.removeItem("openModal")
+    }
+  }, [])
 
   return (
     <Flex w="100%" maxW="1920px" h="940px">
@@ -244,8 +246,9 @@ export const Login = () => {
       {openModal && (
         <ErrorMessage
           title="Login failed"
-          description="Username or password incorrect. Please try again"
+          description="Username or password incorrect. Please try again."
           closeModal={setOpenModal}
+          w="440px"
         />
       )}
     </Flex>
