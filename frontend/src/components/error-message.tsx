@@ -9,15 +9,22 @@ import {
   Box,
   Heading,
   Divider,
+  Text,
 } from "@chakra-ui/react"
 
 interface Props {
   title: string
   description: string
   closeModal: (value: boolean) => void
+  w?: string
 }
 
-export const ErrorMessage = ({ title, description, closeModal }: Props) => {
+export const ErrorMessage = ({
+  title,
+  description,
+  closeModal,
+  w = "100%",
+}: Props) => {
   return (
     <Box>
       <Modal isOpen={true} onClose={() => closeModal(false)} isCentered>
@@ -37,8 +44,10 @@ export const ErrorMessage = ({ title, description, closeModal }: Props) => {
             <Divider my="15px" />
           </ModalHeader>
 
-          <ModalBody w="100%" textAlign="center" fontSize="24px">
-            {description}
+          <ModalBody textAlign="center" justifyContent="center" display="flex">
+            <Text w={w} fontSize="24px">
+              {description}
+            </Text>
           </ModalBody>
 
           <ModalFooter>
