@@ -54,7 +54,7 @@ With love from a fellow Linux user.
 Make sure you have a .env file in the root of your project with the following configuration
 
 ```bash
-DATABASE_URL="postgresql://root:password@localhost:5432/projectgate"
+DATABASE_URL="postgresql://postgres:password@localhost:5432/projectgate"
 ```
 
 It has to match with the configuration in the docker-compose.yaml file
