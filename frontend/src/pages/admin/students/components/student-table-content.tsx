@@ -1,4 +1,4 @@
-import { Img, Text, Tr, Td, Flex, Checkbox } from "@chakra-ui/react"
+import { Img, Text, Tr, Td, Flex, Checkbox, Switch } from "@chakra-ui/react"
 import { useState, useEffect } from "react"
 import { getStudents } from "@/services/API/admin.ts"
 import { Student } from "@/types/admin.ts"
@@ -36,7 +36,9 @@ export const StudentTableContent = ({ studentStatus }: Props) => {
         {student.user.firstName} {student.user.lastName}
       </Td>
       <Td>{student.username}</Td>
-      <Td>{student.user.isAvailable ? "Yes" : "No"}</Td>
+      <Td>
+        <Switch variant="green" isChecked={student.user.isAvailable} />
+      </Td>
       <Td>{student.user.studentProfile.studyTrack.fullName}</Td>
       <Td>
         {student.user.coursesOnStudent.map((course, index) => (
