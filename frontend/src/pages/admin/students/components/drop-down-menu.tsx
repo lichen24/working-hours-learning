@@ -8,14 +8,21 @@ import {
   MenuButton,
   MenuList,
 } from "@chakra-ui/react"
+import { useState } from "react"
 import { BsChevronDown } from "react-icons/bs"
 
 interface Props {
   title: string
-  option: string
+  items: string[]
 }
 
-export const DropDownMenu = ({ title, option }: Props) => {
+export const DropDownMenu = ({ title, items }: Props) => {
+  const [value, setValue] = useState("Select")
+
+  const handleValueChange = (item: string) => {
+    setValue(item)
+  }
+
   return (
     <Flex
       borderRadius="80px"
@@ -46,7 +53,7 @@ export const DropDownMenu = ({ title, option }: Props) => {
             <Flex gap="2">
               <Text color="#8A9099">{title} :</Text>
               <Text color="#5C6066" maxWidth="175px" isTruncated>
-                {option}
+                {value}
               </Text>
             </Flex>
             <Box mr="2">
@@ -55,9 +62,11 @@ export const DropDownMenu = ({ title, option }: Props) => {
           </Flex>
         </MenuButton>
         <MenuList>
-          <MenuItem>Option 1</MenuItem>
-          <MenuItem>Option 2</MenuItem>
-          <MenuItem>Option 3</MenuItem>
+          {items.map((item) => (
+            <MenuItem key={item} onClick={() => handleValueChange(item)}>
+              {item}
+            </MenuItem>
+          ))}
         </MenuList>
       </Menu>
     </Flex>
