@@ -23,12 +23,21 @@ const baseStyle = definePartsStyle({
 
 const greenBaseStyle = definePartsStyle({
   thumb: {
-    bg: "white",
+    bg: "#9EACAE",
+    _checked: {
+      bg: "white",
+    },
   },
   track: {
-    bg: "firma.green",
+    bg: "#E7EAEB",
+    border: "1px solid",
+    borderColor: "#617275",
     _checked: {
       bg: "firma.green",
+      borderColor: "firma.green",
+    },
+    _hover: {
+      borderColor: "#617275",
     },
   },
 })
