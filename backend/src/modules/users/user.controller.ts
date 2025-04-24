@@ -186,6 +186,7 @@ const updateUser = async (req: Request, res: Response) => {
     firstName: body.firstName,
     lastName: body.lastName,
     bio: body.bio,
+    isAvailable: body.isAvailable,
   }
 
   await userService.update({ id }, accountData, userData)
