@@ -35,6 +35,15 @@ const editStudentProfile = async (userId: string, data: Object) => {
   }
 }
 
+const updateStudentProfile = async (userId: string, data: any) => {
+  try {
+    const response = await API.put(`/api/v1/user/update?id=${userId}`, data)
+    return response.status
+  } catch (error) {
+    throw new Error("Failed to update profile")
+  }
+}
+
 const verifyCurrentPassword = async (currentPassword: string) => {
   try {
     const response = await API.post("/api/v1/user/verify-password", {
@@ -92,6 +101,7 @@ export const userServices = {
   resetPassword,
   getInternCount,
   getCountOfAvailability,
+  updateStudentProfile,
 }
 
 export const createUser = async (userData: RegisterUser) => {
