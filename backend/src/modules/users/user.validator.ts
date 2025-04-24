@@ -87,6 +87,9 @@ const adminCreateUserValidator = z.object({
 })
 
 const updateUserValidator = z.object({
+  query: z.object({
+    id: z.string().optional(),
+  }),
   body: z.object({
     firstName: firstName.optional(),
     lastName: lastName.optional(),

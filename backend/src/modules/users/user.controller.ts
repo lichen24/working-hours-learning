@@ -170,6 +170,14 @@ const updateUser = async (req: Request, res: Response) => {
     typeof userValidator.updateUserValidator
   >["body"]
 
+  let { id } = req.query as z.infer<
+    typeof userValidator.updateUserValidator
+  >["query"]
+
+  if (!permissionMap[Privilege.TEACHER].includes(req.user!.privilege) || !id) {
+    id = req.user!.userId
+  }
+
   const accountData = {
     password: body.password,
   }
@@ -180,7 +188,7 @@ const updateUser = async (req: Request, res: Response) => {
     bio: body.bio,
   }
 
-  await userService.update({ id: req.user!.userId }, accountData, userData)
+  await userService.update({ id }, accountData, userData)
   res.sendStatus(StatusCodes.OK)
 }
 
