@@ -174,7 +174,7 @@ const updateUser = async (req: Request, res: Response) => {
     typeof userValidator.updateUserValidator
   >["query"]
 
-  if (!permissionMap[Privilege.TEACHER].includes(req.user!.privilege) || !id) {
+  if (!permissionMap[Privilege.ADMIN].includes(req.user!.privilege) || !id) {
     id = req.user!.userId
   }
 
