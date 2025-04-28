@@ -2,7 +2,7 @@ import { Img, Text, Tr, Td, Flex, Checkbox, Switch } from "@chakra-ui/react"
 import { useState, useEffect } from "react"
 import { getStudents } from "@/services/API/admin.ts"
 import { Student } from "@/types/admin.ts"
-import { userServices } from "@/services/API/user.ts"
+import { updateStudentProfile } from "./../../../../services/API/admin.ts"
 import GraduateIcon from "../../../../assets/admin-graduate-icon.png"
 import InspectIcon from "../../../../assets/admin-inspect-icon.png"
 
@@ -27,26 +27,21 @@ export const StudentTableContent = ({ studentStatus }: Props) => {
     fetchStudents()
   }, [studentStatus])
 
-  // TODO: doesn't actually update anything yet
   const handleAvailabilitySwitch = async (
     studentId: string,
     availableStatus: boolean
   ) => {
     try {
-      const response = await userServices.updateStudentProfile(studentId, {
+      await updateStudentProfile(studentId, {
         isAvailable: availableStatus,
       })
-
-      console.log("response:", response)
     } catch (error) {
-      console.error(error)
+      console.error("Error updating student availability:", error)
     }
-    console.log("data:", { availableStatus })
-    console.log(students)
   }
 
-  return students.map((student, index) => (
-    <Tr key={index}>
+  return students.map((student) => (
+    <Tr key={student.id}>
       <Td>
         <Checkbox />
       </Td>
@@ -59,9 +54,9 @@ export const StudentTableContent = ({ studentStatus }: Props) => {
         <Switch
           variant="green"
           defaultChecked={student.user.isAvailable}
-          onChange={() => {
+          onChange={(e) => {
             const studentId = student.id
-            const availableStatus = !student.user.isAvailable
+            const availableStatus = e.target.checked
             handleAvailabilitySwitch(studentId, availableStatus)
           }}
         />
