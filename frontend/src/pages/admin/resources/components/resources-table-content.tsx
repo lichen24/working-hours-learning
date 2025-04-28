@@ -38,18 +38,16 @@ export const ResourcesTableContent = () => {
   useEffect(() => {
     if (!students.length) return
     ;(async () => {
-      const map: Record<string, string> = {}
-      await Promise.all(
-        students.map(async (s) => {
-          try {
-            const note = await notesServices.getNotesByUser(s.id)
-            map[s.id] = note.note
-          } catch {
-            map[s.id] = ""
-          }
+      try {
+        const all = await notesServices.getAllNotes()
+        const map: Record<string, string> = {}
+        all.forEach((n: any) => {
+          map[n.userTarget] = n.note
         })
-      )
-      setNotesMap(map)
+        setNotesMap(map)
+      } catch {
+        setNotesMap({})
+      }
     })()
   }, [students])
 

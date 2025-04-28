@@ -1,15 +1,11 @@
 import { API } from "../config"
 import { Note } from "@/types/note"
 
-const getNotesByUser = async (userId: string): Promise<Note> => {
-  const response = await API.get<Note>(`/api/v1/notes/${userId}`)
-    .then(({ data }) => data)
-    .catch(() => {
-      throw new Error(`Failed to fetch notes for user ${userId}`)
-    })
-  return response
+const getAllNotes = async (): Promise<Note[]> => {
+  const { data } = await API.get<Note[]>("/api/v1/notes")
+  return data
 }
 
 export const notesServices = {
-  getNotesByUser,
+  getAllNotes,
 }
