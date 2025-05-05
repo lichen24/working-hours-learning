@@ -18,12 +18,14 @@ import {
   Alert,
   AlertIcon,
   Text as ChakraText,
+  Img,
 } from "@chakra-ui/react"
 import { EventType, Event } from "@/types/event"
 import { useEffect, useState } from "react"
 import { CustomFileUpload } from "./custom-image-upload"
 import { eventServices } from "@/services/API/event-some"
 import { modalStyles as styles } from "./create-event-modal-styles"
+import LocationIcon from "@/assets/admin-location-icon.png"
 
 interface Props {
   event: Event
@@ -244,15 +246,34 @@ export const EditEventModal = ({ event, closeModal, reloadEvents }: Props) => {
                   *
                 </Text>
               </Text>
-              <Input
-                list="location-options"
-                placeholder="Select location"
-                name="location"
-                value={eventData.location}
-                onChange={handleChange}
-                {...styles.locationInput}
-                color={eventData.location ? "#000000" : "#AEB4BD"}
-              />
+              <Box position="relative" w="254px">
+                <Input
+                  list="location-options"
+                  placeholder="Enter Event Location"
+                  name="location"
+                  value={eventData.location}
+                  onChange={handleChange}
+                  {...styles.locationInput}
+                  pr="40px"
+                  color={eventData.location ? "#000000" : "#AEB4BD"}
+                  sx={{
+                    "&::-webkit-calendar-picker-indicator": {
+                      opacity: 0,
+                    },
+                  }}
+                />
+                <Img
+                  src={LocationIcon}
+                  alt="Location Icon"
+                  position="absolute"
+                  right="12px"
+                  top="50%"
+                  transform="translateY(-50%)"
+                  w="20px"
+                  h="20px"
+                  pointerEvents="none"
+                />
+              </Box>
               <datalist id="location-options">
                 {locations.map((loc) => (
                   <option key={loc} value={loc} />

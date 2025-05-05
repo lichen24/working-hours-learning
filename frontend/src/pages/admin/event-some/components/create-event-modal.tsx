@@ -17,9 +17,11 @@ import {
   Textarea,
   Alert,
   AlertIcon,
+  Img,
 } from "@chakra-ui/react"
 import { EventType } from "@/types/event"
 import { CustomFileUpload } from "./custom-image-upload"
+import LocationIcon from "@/assets/admin-location-icon.png"
 
 import {
   useCreateEventModal,
@@ -176,15 +178,34 @@ export const CreateEventModal = ({ closeModal, reloadEvents }: Props) => {
                 *
               </Text>
             </Text>
-            <Input
-              list="location-options"
-              placeholder="Select location"
-              name="location"
-              value={eventData.location}
-              onChange={handleChange}
-              {...styles.locationInput}
-              color={eventData.eventTypeId ? "#000000" : "#AEB4BD"}
-            />
+            <Box position="relative" w="254px">
+              <Input
+                list="location-options"
+                placeholder="Enter Event Location"
+                name="location"
+                value={eventData.location}
+                onChange={handleChange}
+                {...styles.locationInput}
+                pr="40px"
+                color={eventData.location ? "#000000" : "#AEB4BD"}
+                sx={{
+                  "&::-webkit-calendar-picker-indicator": {
+                    opacity: 0,
+                  },
+                }}
+              />
+              <Img
+                src={LocationIcon}
+                alt="Location Icon"
+                position="absolute"
+                right="12px"
+                top="50%"
+                transform="translateY(-50%)"
+                w="20px"
+                h="20px"
+                pointerEvents="none"
+              />
+            </Box>
             <datalist id="location-options">
               {locations.map((loc) => (
                 <option key={loc} value={loc} />

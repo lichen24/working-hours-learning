@@ -10,6 +10,7 @@ import utc from "dayjs/plugin/utc"
 import localizedFormat from "dayjs/plugin/localizedFormat"
 import { EditEventModal } from "./edit-event-modal"
 import { DeleteEventModal } from "./delete-event-modal"
+import { ViewEventModal } from "./view-event-modal"
 
 dayjs.extend(utc)
 dayjs.extend(localizedFormat)
@@ -29,6 +30,7 @@ export const EventTableContent = ({ eventStatus }: Props) => {
   const [editModalOpen, setEditModalOpen] = useState(false)
   const [selectedEvent, setSelectedEvent] = useState<Event | null>(null)
   const [deleteModalOpen, setDeleteModalOpen] = useState(false)
+  const [viewModalOpen, setViewModalOpen] = useState(false)
 
   const fetchEvents = async () => {
     try {
@@ -69,6 +71,13 @@ export const EventTableContent = ({ eventStatus }: Props) => {
     setSelectedEvent(event)
     setDeleteModalOpen(true)
   }
+
+  // Open View Modal with selected event
+  const handleViewClick = (event: Event) => {
+    setSelectedEvent(event)
+    setViewModalOpen(true)
+  }
+
   return (
     <>
       {events.map((event, index) => {
@@ -105,7 +114,13 @@ export const EventTableContent = ({ eventStatus }: Props) => {
             </Td>
             <Td>
               <Flex gap="10px">
-                <Img src={InspectIcon} alt="Inspect event icon" h="20px" />
+                <Img
+                  src={InspectIcon}
+                  alt="Inspect event icon"
+                  h="20px"
+                  style={{ cursor: "pointer" }}
+                  onClick={() => handleViewClick(event)}
+                />
                 {!isPastEvent && (
                   <>
                     {/* Edit icon triggers Edit Modal */}
@@ -148,6 +163,9 @@ export const EventTableContent = ({ eventStatus }: Props) => {
           closeModal={setDeleteModalOpen}
           reloadEvents={fetchEvents}
         />
+      )}
+      {viewModalOpen && selectedEvent && (
+        <ViewEventModal event={selectedEvent} closeModal={setViewModalOpen} />
       )}
     </>
   )
