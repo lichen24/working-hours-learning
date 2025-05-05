@@ -7,6 +7,10 @@ import { AdminLayout } from "@/Layouts/admin"
 
 export const Events = () => {
   const [openModal, setOpenModal] = useState(false)
+  const [eventTableKey, setEventTableKey] = useState(0)
+  const reloadEvents = () => {
+    setEventTableKey((prev) => prev + 1)
+  }
 
   return (
     <AdminPanelContainer>
@@ -22,10 +26,15 @@ export const Events = () => {
             >
               Create Event
             </Button>
-            {openModal && <CreateEventModal closeModal={setOpenModal} />}
+            {openModal && (
+              <CreateEventModal
+                closeModal={setOpenModal}
+                reloadEvents={reloadEvents}
+              />
+            )}
           </Flex>
           <Flex>
-            <EventTable />
+            <EventTable key={eventTableKey} />
           </Flex>
         </Flex>
       </AdminLayout>

@@ -35,7 +35,9 @@ export const useCreateEventModal = () => {
     return local.toISOString()
   }
 
-  const handleSubmit = async (closeModal: (value: boolean) => void) => {
+  const handleSubmit = async (
+    closeModal: (value: boolean) => void
+  ): Promise<boolean> => {
     try {
       const formattedData = {
         title: eventData.title,
@@ -54,10 +56,12 @@ export const useCreateEventModal = () => {
       setSuccessMessage("Event created successfully!")
       setErrorMessage("")
       setTimeout(() => closeModal(false), 5000)
+      return true
     } catch (error: any) {
       console.error(" Failed to create event:", error)
       setErrorMessage(error.message || "Failed to create event.")
       setSuccessMessage("")
+      return false
     }
   }
 
