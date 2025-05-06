@@ -21,4 +21,30 @@ const baseStyle = definePartsStyle({
   },
 })
 
-export const Switch = defineMultiStyleConfig({ baseStyle })
+const greenBaseStyle = definePartsStyle({
+  thumb: {
+    bg: "#9EACAE",
+    _checked: {
+      bg: "white",
+    },
+  },
+  track: {
+    bg: "#E7EAEB",
+    border: "1px solid",
+    borderColor: "#617275",
+    _checked: {
+      bg: "firma.green",
+      borderColor: "firma.green",
+    },
+    _hover: {
+      borderColor: "#617275",
+    },
+  },
+})
+
+export const Switch = defineMultiStyleConfig({
+  baseStyle,
+  variants: {
+    green: greenBaseStyle,
+  },
+})

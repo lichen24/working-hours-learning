@@ -34,10 +34,12 @@ export const TableControls = ({ studentStatus, setStudentStatus }: Props) => {
         </Flex>
       ))}
       <SearchBar />
+
+      {/* TODO: Add the course dropdown options */}
       {studentStatus !== "Graduated Students" && (
         <Flex gap="8">
-          <DropDownMenu title="Course" option="Select" />
-          <DropDownMenu title="Mark" option="All type" />
+          <DropDownMenu title="Course" items={["Course 1", "Course 2"]} />
+          <DropDownMenu title="Mark as" items={["Graduate", "Inactive"]} />
         </Flex>
       )}
     </Flex>

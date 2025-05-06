@@ -1,5 +1,6 @@
-import { Img, Text, Tr, Td, Flex, Checkbox } from "@chakra-ui/react"
+import { Img, Text, Tr, Td, Flex, Checkbox, Switch } from "@chakra-ui/react"
 import { Student } from "@/types/admin.ts"
+import { updateStudentProfile } from "./../../../../services/API/admin.ts"
 import GraduateIcon from "../../../../assets/admin-graduate-icon.png"
 import InspectIcon from "../../../../assets/admin-inspect-icon.png"
 
@@ -9,6 +10,19 @@ interface Props {
 
 // Table contents for active and inactive students
 export const StudentTableContent = ({ students }: Props) => {
+  const handleAvailabilitySwitch = async (
+    studentId: string,
+    availableStatus: boolean
+  ) => {
+    try {
+      await updateStudentProfile(studentId, {
+        isAvailable: availableStatus,
+      })
+    } catch (error) {
+      console.error("Error updating student availability:", error)
+    }
+  }
+
   return students.map((student) => (
     <Tr key={student.id}>
       <Td>
@@ -19,7 +33,17 @@ export const StudentTableContent = ({ students }: Props) => {
         {student.user.firstName} {student.user.lastName}
       </Td>
       <Td>{student.username}</Td>
-      <Td>{student.user.isAvailable ? "Yes" : "No"}</Td>
+      <Td>
+        <Switch
+          variant="green"
+          defaultChecked={student.user.isAvailable}
+          onChange={(e) => {
+            const studentId = student.id
+            const availableStatus = e.target.checked
+            handleAvailabilitySwitch(studentId, availableStatus)
+          }}
+        />
+      </Td>
       <Td>{student.user.studentProfile.studyTrack.fullName}</Td>
       <Td>
         {student.user.coursesOnStudent.map((course, index) => (
