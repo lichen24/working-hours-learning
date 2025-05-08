@@ -61,6 +61,7 @@ export const StudentStatistic = () => {
       pr="24px"
       pb="24px"
       borderRadius="8px"
+      mb="50px"
     >
       <Text
         fontStyle="Poppins"
@@ -72,7 +73,7 @@ export const StudentStatistic = () => {
         Student Statistics
       </Text>
 
-      <Flex w="377px" h="170px">
+      <Flex w="377px">
         {/* TEH CIRCLE NO TOUCHING */}
         <Box position="relative" w="170px" h="170px">
           <svg
