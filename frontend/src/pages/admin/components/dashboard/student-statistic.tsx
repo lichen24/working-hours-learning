@@ -53,7 +53,7 @@ export const StudentStatistic = () => {
 
   return (
     <Box
-      w="412px"
+      w="465px"
       bg="#F8F9FA"
       border="1px solid #EBEDF0"
       pt="16px"
@@ -73,7 +73,7 @@ export const StudentStatistic = () => {
         Student Statistics
       </Text>
 
-      <Flex w="377px">
+      <Flex>
         {/* TEH CIRCLE NO TOUCHING */}
         <Box position="relative" w="170px" h="170px">
           <svg
@@ -114,7 +114,7 @@ export const StudentStatistic = () => {
         </Box>
 
         {/* WORKING NO TOUCHING SIR! */}
-        <Flex direction="column" gap="8px" ml="12px" mt="32px">
+        <Flex direction="column" gap="8px" ml="12px" mt="12px">
           {scrollData &&
             scrollData.map((item) => (
               <Flex key={item.label} align="center" gap="8px">
