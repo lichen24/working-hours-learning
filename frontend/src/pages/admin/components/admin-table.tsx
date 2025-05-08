@@ -18,6 +18,7 @@ interface Props {
   headers: { title: string; icon?: boolean }[]
   contents: React.ReactNode
   controls?: React.ReactNode
+  onSort?: (title: string) => void
 }
 
 export const AdminTable = ({
@@ -25,6 +26,7 @@ export const AdminTable = ({
   checkbox = false,
   contents,
   controls,
+  onSort,
 }: Props) => {
   // If the screen width is smaller than 1880px, the table gets horizontal scroll
   // (1880 = width of the table + width of the sidebar)
@@ -61,9 +63,9 @@ export const AdminTable = ({
                   </Th>
                 )}
 
-                {headers.map((header, index) => (
+                {headers.map((header) => (
                   <Th
-                    key={index}
+                    key={header.title}
                     fontWeight="400"
                     fontSize="14px"
                     lineHeight="21px"
@@ -78,6 +80,10 @@ export const AdminTable = ({
                           alt="Change order icon"
                           h="18px"
                           w="18px"
+                          cursor="pointer"
+                          onClick={() => {
+                            onSort && onSort(header.title)
+                          }}
                         />
                       )}
                     </Flex>

@@ -1,32 +1,15 @@
 import { Img, Text, Tr, Td, Flex, Checkbox, Switch } from "@chakra-ui/react"
-import { useState, useEffect } from "react"
-import { getStudents } from "@/services/API/admin.ts"
 import { Student } from "@/types/admin.ts"
 import { updateStudentProfile } from "./../../../../services/API/admin.ts"
 import GraduateIcon from "../../../../assets/admin-graduate-icon.png"
 import InspectIcon from "../../../../assets/admin-inspect-icon.png"
 
 interface Props {
-  studentStatus: string
+  students: Student[]
 }
 
 // Table contents for active and inactive students
-export const StudentTableContent = ({ studentStatus }: Props) => {
-  const [students, setStudents] = useState<Student[]>([])
-
-  useEffect(() => {
-    const fetchStudents = async () => {
-      try {
-        const students = await getStudents(studentStatus)
-        setStudents(students)
-      } catch (error) {
-        console.error("Failed to fetch students:", error)
-      }
-    }
-
-    fetchStudents()
-  }, [studentStatus])
-
+export const StudentTableContent = ({ students }: Props) => {
   const handleAvailabilitySwitch = async (
     studentId: string,
     availableStatus: boolean
@@ -79,24 +62,9 @@ export const StudentTableContent = ({ studentStatus }: Props) => {
 }
 
 // Table contents for graduated students
-export const GraduatedStudentTableContent = () => {
-  const [graduatedStudents, setGraduatedStudents] = useState<Student[]>([])
-
-  useEffect(() => {
-    const fetchGraduatedStudents = async () => {
-      try {
-        const graduatedStudents = await getStudents("GRADUATED")
-        setGraduatedStudents(graduatedStudents)
-      } catch (error) {
-        console.error("Failed to fetch graduated students:", error)
-      }
-    }
-
-    fetchGraduatedStudents()
-  }, [])
-
-  return graduatedStudents.map((student, index) => (
-    <Tr key={index}>
+export const GraduatedStudentTableContent = ({ students }: Props) => {
+  return students.map((student) => (
+    <Tr key={student.id}>
       <Td w="10px">
         <Checkbox />
       </Td>
