@@ -1,6 +1,12 @@
+import {
+  CoursePercents,
+  CreateSkill,
+  Role,
+  Skill,
+  Student,
+  User,
+} from "../../types/admin"
 import { API } from "../config"
-import { Student, User, Role, Skill, CreateSkill } from "../../types/admin"
-import axios from "axios"
 
 export const getStudents = async (status: string) => {
   const response = await API<Student[]>(`/api/v1/user/admin/${status}`)
@@ -20,6 +26,19 @@ export const updateStudentProfile = async (userId: string, data: Object) => {
   } catch (error) {
     throw new Error("Failed to update profile")
   }
+}
+
+export const getPercentagesOnCourse = async () => {
+  const response = await API<CoursePercents[]>(
+    `/api/v1/course/percentages/users-on-course`
+  )
+    .then(({ data }) => {
+      return data
+    })
+    .catch(() => {
+      throw new Error("Failed to fetch data")
+    })
+  return response
 }
 
 export const getUsers = async () => {

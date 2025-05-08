@@ -1,12 +1,11 @@
-import { Flex, Box } from "@chakra-ui/react"
+import { Box, Flex } from "@chakra-ui/react"
+import { AdminLayout } from "../../Layouts/admin"
 import { AdminPanelContainer } from "./components/adminpanel-container"
+import { StudentAvailability } from "./components/dashboard/available-box"
 import { ProjectStatbox } from "./components/dashboard/project-box"
-import { DashboardHeader } from "./components/dashboardheader"
 import { StaffStats } from "./components/dashboard/staff-box"
 import { StudentStatistic } from "./components/dashboard/student-statistic"
-import { StudentAvailability } from "./components/dashboard/available-box"
-import { RecentActivity } from "./components/dashboard/recent-activity"
-import { AdminLayout } from "../../Layouts/admin"
+import { DashboardHeader } from "./components/dashboardheader"
 
 /* AdminPanelContainer needs to be outermost component to render right */
 
@@ -38,9 +37,10 @@ export const AdminDashboard = () => {
               </Flex>
             </Flex>
           </Flex>
-          <Box position="absolute" top="74px" right="0" hideBelow={["1910px"]}>
+          {/* To be added later */}
+          {/* <Box position="absolute" top="74px" right="0" hideBelow={["1910px"]}>
             <RecentActivity />
-          </Box>
+          </Box> */}
         </Box>
       </AdminLayout>
     </AdminPanelContainer>

@@ -31,25 +31,30 @@ interface Course {
 }
 
 export interface User {
-  id: string;
-  firstName: string;
-  lastName: string;
-  userGroup: string;
+  id: string
+  firstName: string
+  lastName: string
+  userGroup: string
 }
 
 export interface Role {
-  id: string;
-  name: string;
-  type: string; 
+  id: string
+  name: string
+  type: string
 }
 
 export interface Skill {
-  id: string;
-  name: string;
-  type: string;
+  id: string
+  name: string
+  type: string
 }
 
 export interface CreateSkill {
-  name: string;
-  type: string;
+  name: string
+  type: string
+}
+
+export interface CoursePercents {
+  courseName: string
+  percentage: number
 }
