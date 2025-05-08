@@ -20,13 +20,14 @@ import {
   VStack,
 } from "@chakra-ui/react"
 import { useRouter } from "@tanstack/react-router"
-import { FormEvent, useState } from "react"
+import { FormEvent, useState, useEffect } from "react"
 import lock from "../../assets/lock.png"
 import loginscreen from "../../assets/loginscreen.png"
 import PGlogo from "../../assets/project-gate-full-logo.svg"
 import sms from "../../assets/sms.png"
 import { useAuth } from "../../hooks/use-auth"
 import { LoginHeader } from "./components/loginHeader"
+import { ErrorMessage } from "../../components/error-message"
 
 export const Login = () => {
   const { signIn } = useAuth()
@@ -36,6 +37,7 @@ export const Login = () => {
   const [password, setPassword] = useState("")
   const [bigScreen] = useMediaQuery("(min-width: 1600px)")
   const [smallScreen] = useMediaQuery("(max-width: 1600px)")
+  const [openModal, setOpenModal] = useState(false)
 
   const login = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault()
@@ -45,13 +47,7 @@ export const Login = () => {
       if (success) {
         await router.invalidate()
       } else {
-        toast({
-          title: "Login failed",
-          description: "Please double check your credentials and try again.",
-          status: "error",
-          duration: 9000,
-          isClosable: true,
-        })
+        localStorage.setItem("openModal", "true")
       }
     } catch (error) {
       toast({
@@ -63,6 +59,16 @@ export const Login = () => {
       })
     }
   }
+
+  // Open the modal even when the page is refreshed by utilizing local storage
+  useEffect(() => {
+    const shouldOpen = localStorage.getItem("openModal")
+
+    if (shouldOpen === "true") {
+      setOpenModal(true)
+      localStorage.removeItem("openModal")
+    }
+  }, [])
 
   return (
     <Flex w="100%" maxW="1920px" h="940px">
@@ -236,6 +242,15 @@ export const Login = () => {
           </Box>
         </Box>
       </Center>
+      {/* Modal for error message */}
+      {openModal && (
+        <ErrorMessage
+          title="Login failed"
+          description="Username or password incorrect. Please try again."
+          closeModal={setOpenModal}
+          w="440px"
+        />
+      )}
     </Flex>
   )
 }

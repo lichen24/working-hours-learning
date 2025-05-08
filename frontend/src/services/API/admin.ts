@@ -19,6 +19,15 @@ export const getStudents = async (status: string) => {
   return response
 }
 
+export const updateStudentProfile = async (userId: string, data: Object) => {
+  try {
+    const response = await API.put(`/api/v1/user/update?id=${userId}`, data)
+    return response.status
+  } catch (error) {
+    throw new Error("Failed to update profile")
+  }
+}
+
 export const getPercentagesOnCourse = async () => {
   const response = await API<CoursePercents[]>(
     `/api/v1/course/percentages/users-on-course`

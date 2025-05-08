@@ -16,25 +16,32 @@ export const TableControls = ({ studentStatus, setStudentStatus }: Props) => {
   ]
 
   return (
-    <Flex gap="8">
+    <Flex gap="8" alignItems="center" py="10px">
       <EntriesDropDown />
       {studentStatusOption.map((status, index) => (
-        <Box key={index} mb="4">
+        <Flex gap="8" alignItems="center">
           <Button
             isActive={studentStatus === status}
             onClick={() => setStudentStatus(status)}
             variant={studentStatus === status ? "blue" : "white"}
+            key={index}
             w="180px"
             h="50px"
             m="none"
           >
             {status}
           </Button>
-        </Box>
+        </Flex>
       ))}
       <SearchBar />
-      <DropDownMenu title="Course" option="Select" />
-      <DropDownMenu title="Mark" option="All type" />
+
+      {/* TODO: Add the course dropdown options */}
+      {studentStatus !== "Graduated Students" && (
+        <Flex gap="8">
+          <DropDownMenu title="Course" items={["Course 1", "Course 2"]} />
+          <DropDownMenu title="Mark as" items={["Graduate", "Inactive"]} />
+        </Flex>
+      )}
     </Flex>
   )
 }
