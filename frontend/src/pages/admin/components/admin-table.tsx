@@ -1,15 +1,14 @@
 import {
   Box,
+  Checkbox,
+  Flex,
   Img,
   Table,
-  Text,
-  Thead,
   Tbody,
-  Tr,
+  Text,
   Th,
-  Flex,
-  Checkbox,
-  useMediaQuery,
+  Thead,
+  Tr,
 } from "@chakra-ui/react"
 import OrderIcon from "../../../assets/admin-order-icon.png"
 
@@ -30,19 +29,14 @@ export const AdminTable = ({
 }: Props) => {
   // If the screen width is smaller than 1880px, the table gets horizontal scroll
   // (1880 = width of the table + width of the sidebar)
-  const [isBigScreen] = useMediaQuery("(min-width: 1880px)")
 
   return (
-    <Box
-      border="1px solid #E4E7EB"
-      overflowX={isBigScreen ? "hidden" : "auto"}
-      w={isBigScreen ? "1540px" : "50vw"}
-    >
+    <Box border="1px solid #E4E7EB" w="100%">
       <Flex fontWeight="500" direction="column">
         {/* Table toolbar */}
         <Flex m="15px">{controls ?? <></>}</Flex>
 
-        <Box w="1540px">
+        <Box maxW="1540px">
           <Table
             variant="simple"
             gap="5px"
