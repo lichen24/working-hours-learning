@@ -15,7 +15,7 @@ export const AdminPanel = () => {
     { label: "Admin Settings", path: "/admin/settings" },
     { label: "Resources", path: "/admin/resources" },
     { label: "Working Hours", path: "/admin/workinghours" },
-    { label: "Assesments", path: "/admin/asssesments" },
+    { label: "Assessments", path: "/admin/assessments" },
   ]
 
   return (
