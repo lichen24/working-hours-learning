@@ -54,7 +54,7 @@ export const Navbar = () => {
         {/* Navigation links – on large screens */}
         {isLargerThanMenuDrawerBreakpointWidth && <NavbarRoutes />}
         <Spacer />
-        *<NotificationMenu />
+        <NotificationMenu />
         {/* Profile dropdown menu – on large screens */}
         {isLargerThanMenuDrawerBreakpointWidth && (
           <ProfileMenu available={available} setAvailable={setAvailable} />
