@@ -1,10 +1,11 @@
 import { Box, Button, Text } from "@chakra-ui/react"
-import { useRouter } from "@tanstack/react-router"
+import { useLocation, useRouter } from "@tanstack/react-router"
 import { useAuth } from "../../../hooks/use-auth"
 
 export const AdminPanel = () => {
   const router = useRouter()
   const { signOut } = useAuth()
+  const location = useLocation()
 
   const dashboardSections = [
     { label: "Dashboard", path: "/admin/dashboard" },
@@ -48,28 +49,31 @@ export const AdminPanel = () => {
         mt="50px"
         alignItems="center"
       >
-        {dashboardSections.map((item) => (
-          <Button
-            key={item.label}
-            w="90%"
-            maxW="300px"
-            h="50px"
-            bg="#DEDEFA"
-            color="#5C59E8"
-            borderRadius="8px"
-            fontStyle="Poppins"
-            fontSize="25px"
-            mb="8px"
-            _hover={{ bg: "#5C59E8", color: "#FFFFFF" }}
-            onClick={() => {
-              if (item.path) {
-                router.navigate({ to: item.path })
-              }
-            }}
-          >
-            {item.label}
-          </Button>
-        ))}
+        {dashboardSections.map((item) => {
+          const isActive = location.pathname === item.path
+          return (
+            <Button
+              key={item.label}
+              w="90%"
+              maxW="300px"
+              h="50px"
+              bg={isActive ? "#5C59E8" : "#DEDEFA"}
+              color={isActive ? "#FFFFFF" : "#5C59E8"}
+              borderRadius="8px"
+              fontStyle="Poppins"
+              fontSize="25px"
+              mb="8px"
+              _hover={{ bg: "#5C59E8", color: "#FFFFFF" }}
+              onClick={() => {
+                if (item.path) {
+                  router.navigate({ to: item.path })
+                }
+              }}
+            >
+              {item.label}
+            </Button>
+          )
+        })}
       </Box>
       <Box display="flex" justifyContent="center" mb="65px">
         <Button
