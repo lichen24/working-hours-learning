@@ -1,5 +1,5 @@
-import { API } from "../config"
 import { Event, EventType } from "../../types/event"
+import { API } from "../config"
 
 // Fetch all events
 export const getAllEvents = async (): Promise<Event[]> => {
@@ -17,24 +17,6 @@ export const getAllEvents = async (): Promise<Event[]> => {
 
 // Create a new event
 export const createEvent = async (
-  /*eventData: Omit<Event, "id" | "createdAt" | "updatedAt">
-): Promise<number> => {
-  try {
-    // Ensure the event type is valid
-    if (!Object.values(EventType).includes(eventData.type as EventType)) {
-      throw new Error("Invalid event type")
-    }
-
-    const response = await API.post("/api/v1/events", eventData)
-    return response.status
-  } catch (error: any) {
-    throw new Error(
-      error.response?.status === 401
-        ? "Not logged in or insufficient permissions"
-        : "Failed to create event."
-    )
-  }
-}*/
   eventData: Omit<Event, "id" | "createdAt" | "updatedAt">
 ): Promise<number> => {
   try {

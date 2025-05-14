@@ -26,16 +26,6 @@ export const getProjectById = async (projectId: string) => {
 }
 
 export const sendProjectApplication = async (data: Application) => {
-  /*try {
-    const response = await API.post(`/api/v1/application`, data)
-    return response.status
-  } catch (error: any) {
-    console.log(error)
-    console.log("Error details: ", error.response?.data)
-    const errorMessage = error.response?.data?.message
-    // Throw errors with detailed messages
-    throw new Error(`Failed to submit application: ${errorMessage}`)
-  }*/
   try {
     const response = await API.post("/api/v1/application", data)
     return response.status
