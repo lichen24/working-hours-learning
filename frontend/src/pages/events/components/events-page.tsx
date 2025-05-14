@@ -1,3 +1,5 @@
+import { eventServices } from "@/services/API/event-some"
+import { Event } from "@/types/event"
 import {
   Box,
   Flex,
@@ -8,20 +10,8 @@ import {
   Tabs,
   Text,
 } from "@chakra-ui/react"
-import axios from "axios"
 import { useEffect, useState } from "react"
 import { Card } from "./card"
-
-// Define the type for your event
-interface Event {
-  id: string
-  title: string
-  description: string
-  type: string
-  location: string
-  startDate: string
-  endDate: string
-}
 
 export const EventsPage = () => {
   const [events, setEvents] = useState<Event[]>([])
@@ -37,8 +27,8 @@ export const EventsPage = () => {
   useEffect(() => {
     const fetchEvents = async () => {
       try {
-        const response = await axios.get("http://localhost:3001/api/v1/events")
-        setEvents(response.data)
+        const response = await eventServices.getAllEvents()
+        setEvents(response)
       } catch (error) {
         console.error("Error fetching events:", error)
       }
@@ -47,7 +37,6 @@ export const EventsPage = () => {
     fetchEvents()
   }, [])
 
-  // Get the current date
   const currentDate = new Date()
 
   // Separate the events into upcoming and past
