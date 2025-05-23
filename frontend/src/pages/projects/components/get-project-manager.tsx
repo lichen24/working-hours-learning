@@ -1,6 +1,6 @@
+import { Project, ProjectMember } from "@/types/project/response"
 import { Flex, Text } from "@chakra-ui/react"
 import { Tag } from "../../../components/tag"
-import { Project, ProjectMember } from "../../../types/project"
 
 interface Props {
   project: Project

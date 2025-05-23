@@ -1,3 +1,4 @@
+import { User } from "@/types/user/response"
 import {
   Flex,
   Input,
@@ -6,14 +7,13 @@ import {
   Text,
 } from "@chakra-ui/react"
 import { Dispatch, SetStateAction } from "react"
-import { Profile } from "../../../types/profile"
 
 interface InputElementProps {
   text: string
   value: string
   type?: string
   icon: React.ReactNode
-  setter: Dispatch<SetStateAction<Profile>>
+  setter: Dispatch<SetStateAction<User>>
 }
 
 export const InputElement = ({

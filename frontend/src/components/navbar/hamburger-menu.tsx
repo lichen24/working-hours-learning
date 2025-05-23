@@ -58,27 +58,32 @@ export const HamburgerMenu = ({ available, setAvailable }: Props) => {
           <DrawerBody>
             <Flex flexDirection="column" gap="18px">
               {/* User info section */}
-              <Link to={`/profile/${user?.id}`}>
-                <Flex
-                  alignItems="center"
-                  gap={2}
-                  w={"full"}
-                  justifyContent={"center"}
-                  onClick={onClose}
+              {user && user.id && (
+                <Link
+                  to={"/profile/$profileId"}
+                  params={{ profileId: user.id }}
                 >
-                  {user?.profileImage ? (
-                    <Image
-                      src={user?.profileImage}
-                      borderRadius="full"
-                      boxSize="40px"
-                    />
-                  ) : (
-                    <FontAwesomeIcon icon={faUser} size="lg" />
-                  )}
+                  <Flex
+                    alignItems="center"
+                    gap={2}
+                    w={"full"}
+                    justifyContent={"center"}
+                    onClick={onClose}
+                  >
+                    {user?.profileImage ? (
+                      <Image
+                        src={user?.profileImage}
+                        borderRadius="full"
+                        boxSize="40px"
+                      />
+                    ) : (
+                      <FontAwesomeIcon icon={faUser} size="lg" />
+                    )}
 
-                  <Text>{`${user?.firstName} ${user?.lastName}`}</Text>
-                </Flex>
-              </Link>
+                    <Text>{`${user?.firstName} ${user?.lastName}`}</Text>
+                  </Flex>
+                </Link>
+              )}
 
               <Flex align={"center"} mx={"12px"} pb={"16px"}>
                 <Text mr={"10px"}>Available for a new project:</Text>
@@ -95,7 +100,7 @@ export const HamburgerMenu = ({ available, setAvailable }: Props) => {
               <Flex
                 onClick={async () => {
                   await signOut()
-                  router.invalidate()
+                  await router.invalidate()
                 }}
                 align={"center"}
                 gap={2}

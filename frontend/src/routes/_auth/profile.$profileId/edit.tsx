@@ -1,21 +1,22 @@
-import { competenceTrackServices } from "@/services/API/competence-track"
-import { roleServices } from "@/services/API/roles"
-import { skillServices } from "@/services/API/skills"
-import { studyTrackServices } from "@/services/API/study-track"
-import { userServices } from "@/services/API/user"
+import { competenceTrackAPI } from "@/services/API/competence-track"
+import { roleAPI } from "@/services/API/role"
+import { skillAPI } from "@/services/API/skill"
+import { userAPI } from "@/services/API/user"
+import { FormatType } from "@/types/user/enums"
 import { createFileRoute } from "@tanstack/react-router"
 import { Loading } from "../../../components/loading"
 import { EditProfile } from "../../../pages/profile/edit-profile-page"
+import { studyTrackAPI } from "@/services/API/study-track"
 
 export const Route = createFileRoute("/_auth/profile/$profileId/edit")({
   loader: async ({ params }) => {
     const [profile, skills, roles, competenceTracks, studyTracks] =
       await Promise.all([
-        userServices.getProfile(params.profileId),
-        skillServices.getSkills(),
-        roleServices.getRoles(),
-        competenceTrackServices.getCompetenceTrack(),
-        studyTrackServices.getStudyTracks(),
+        userAPI.getById(params.profileId, FormatType.FULL),
+        skillAPI.getAll(),
+        roleAPI.getAll(),
+        competenceTrackAPI.getAll(),
+        studyTrackAPI.getAll(),
       ])
     return { profile, skills, roles, competenceTracks, studyTracks }
   },

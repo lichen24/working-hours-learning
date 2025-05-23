@@ -1,26 +1,28 @@
-import { Button, Divider, Flex, Spacer, Text, Icon } from "@chakra-ui/react"
-import { useRef } from "react"
+import { Breadcrumbs } from "@/components/breadcrumbs"
 import {
+  Button,
+  Divider,
+  Flex,
+  Icon,
   Modal,
-  ModalOverlay,
-  ModalContent,
-  ModalHeader,
-  ModalFooter,
   ModalBody,
   ModalCloseButton,
+  ModalContent,
+  ModalFooter,
+  ModalHeader,
+  ModalOverlay,
+  Spacer,
+  Text,
 } from "@chakra-ui/react"
-import { Link } from "@tanstack/react-router"
-import { useEffect, useState } from "react"
-import { BsCalendar, BsChevronRight } from "react-icons/bs"
+import { useEffect, useRef, useState } from "react"
+import { BsCalendar } from "react-icons/bs"
 import { PageContainer } from "../../components/page-container"
 import { Tag } from "../../components/tag"
 import { useAuth } from "../../hooks/use-auth"
 import { Route } from "../../routes/_auth/projects/$projectId"
 import { dateFormat } from "../../utils/date-utils"
-import { CreateTable } from "./components/create-table"
 import { ApplyPositionForm } from "./components/apply-position-form"
-import { sendProjectApplication } from "../../services/API/project"
-import { Breadcrumbs } from "@/components/breadcrumbs"
+import { CreateTable } from "./components/create-table"
 
 export const ProjectPage = () => {
   const project = Route.useLoaderData()

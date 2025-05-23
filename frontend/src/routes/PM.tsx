@@ -1,13 +1,14 @@
+import { projectAPI } from "@/services/API/project"
+import { Project, ProjectMember } from "@/types/project/response"
+import { Privilege } from "@/types/user/enums"
+import { UserSimple } from "@/types/user/response"
+import { Box, Flex, Heading, Text } from "@chakra-ui/react"
 import { createFileRoute, redirect } from "@tanstack/react-router"
-import { Box, Heading, Flex, Text } from "@chakra-ui/react"
 import { useEffect, useState } from "react"
-import { fetchProjects } from "../services/api-services"
-import { Project, ProjectMember } from "../types/project"
-import { User, Privilege } from "../types/auth"
 
 export const Route = createFileRoute("/PM")({
   beforeLoad: async ({ context }) => {
-    const user: User | null = context.auth.user
+    const user: UserSimple | null = context.auth.user
     if (!user || user.privilege !== Privilege.PM) {
       throw redirect({ to: "/" })
     }
@@ -21,7 +22,7 @@ function PMProjectsPage({ userId }: { userId: string | undefined }) {
   useEffect(() => {
     const fetchPMProjects = async () => {
       try {
-        const allProjects: Project[] = await fetchProjects()
+        const allProjects: Project[] = await projectAPI.getAll()
         const pmProjects = allProjects.filter((project) =>
           project.projectMembers.some(
             (member: ProjectMember) =>

@@ -1,12 +1,6 @@
-import { Heading, Box, Text, Image } from "@chakra-ui/react"
-interface Event {
-  id: string
-  title: string
-  description: string
-  location: string
-  startDate: string
-  endDate: Date | null
-}
+import { Event } from "@/types/event/response"
+import { Box, Heading, Image, Text } from "@chakra-ui/react"
+
 export const Card = ({ event }: { event: Event }) => {
   return (
     <Box

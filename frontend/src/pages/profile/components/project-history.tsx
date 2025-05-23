@@ -1,3 +1,4 @@
+import { projectAPI } from "@/services/API/project"
 import {
   Box,
   Flex,
@@ -12,7 +13,6 @@ import {
 } from "@chakra-ui/react"
 import { Link } from "@tanstack/react-router"
 import { useEffect, useState } from "react"
-import { projectServices } from "../../../services/API/project.ts"
 
 interface Props {
   profileId: String
@@ -24,7 +24,7 @@ interface ProjectHistory {
   status: string
   role: string[]
   startDate: Date
-  endDate: Date
+  endDate: Date | null
 }
 
 export const ProjectHistory = ({ profileId }: Props) => {
@@ -32,7 +32,7 @@ export const ProjectHistory = ({ profileId }: Props) => {
   const [projectHistory, setProjectHistory] = useState<ProjectHistory[]>([])
 
   const getData = async () => {
-    const projects = await projectServices.getProjects()
+    const projects = await projectAPI.getAll()
 
     const history = projects.flatMap((project) =>
       project.projectMembers

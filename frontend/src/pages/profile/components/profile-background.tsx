@@ -1,9 +1,9 @@
+import { User } from "@/types/user/response"
 import { Flex, Image } from "@chakra-ui/react"
 import defaultProfileBg from "../../../assets/default-profile-bg.png"
-import { Profile } from "../../../types/profile"
 
 interface Props {
-  profile: Profile
+  profile: User
 }
 
 export const ProfileBackground = ({ profile }: Props) => {

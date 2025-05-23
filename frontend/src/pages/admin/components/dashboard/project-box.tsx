@@ -1,6 +1,7 @@
-import { useEffect, useState } from "react"
-import { projectServices } from "../../../../services/API/project"
+import { projectAPI } from "@/services/API/project"
 import { Box, SimpleGrid, Text } from "@chakra-ui/react"
+import { useEffect, useState } from "react"
+
 interface ProjectStats {
   total: number
   ongoing: number
@@ -19,7 +20,7 @@ export const ProjectStatbox = () => {
   useEffect(() => {
     const getProjects = async () => {
       try {
-        const projects = await projectServices.getProjects()
+        const projects = await projectAPI.getAll()
 
         setProjectStats({
           total: projects.length,

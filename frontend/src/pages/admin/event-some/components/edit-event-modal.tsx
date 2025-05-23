@@ -1,31 +1,32 @@
+import LocationIcon from "@/assets/admin-location-icon.png"
+import { eventAPI } from "@/services/API/event"
+import { EventType } from "@/types/event/enums"
+import { Event } from "@/types/event/response"
 import {
-  Heading,
-  Modal,
-  ModalOverlay,
-  ModalContent,
-  ModalHeader,
-  ModalBody,
-  ModalCloseButton,
-  ModalFooter,
-  Button,
-  Divider,
-  Box,
-  Flex,
-  Select,
-  Input,
-  Text,
-  Textarea,
   Alert,
   AlertIcon,
+  Box,
+  Button,
   Text as ChakraText,
+  Divider,
+  Flex,
+  Heading,
   Img,
+  Input,
+  Modal,
+  ModalBody,
+  ModalCloseButton,
+  ModalContent,
+  ModalFooter,
+  ModalHeader,
+  ModalOverlay,
+  Select,
+  Text,
+  Textarea,
 } from "@chakra-ui/react"
-import { EventType, Event } from "@/types/event"
 import { useEffect, useState } from "react"
-import { CustomFileUpload } from "./custom-image-upload"
-import { eventServices } from "@/services/API/event-some"
 import { modalStyles as styles } from "./create-event-modal-styles"
-import LocationIcon from "@/assets/admin-location-icon.png"
+import { CustomFileUpload } from "./custom-image-upload"
 
 interface Props {
   event: Event
@@ -39,10 +40,10 @@ export const EditEventModal = ({ event, closeModal, reloadEvents }: Props) => {
     description: event.description,
     eventTypeId: event.eventTypeId,
     location: event.location,
-    startDate: event.startDate.slice(0, 10),
-    startTime: event.startDate.slice(11, 16),
-    endDate: event.endDate?.slice(0, 10) || "",
-    endTime: event.endDate?.slice(11, 16) || "",
+    startDate: event.startDate.toString().slice(0, 10),
+    startTime: event.startDate.toString().slice(11, 16),
+    endDate: event.endDate?.toString()?.slice(0, 10) || "",
+    endTime: event.endDate?.toString()?.slice(11, 16) || "",
     image: null as File | null,
   })
 
@@ -64,7 +65,7 @@ export const EditEventModal = ({ event, closeModal, reloadEvents }: Props) => {
     const local = new Date(`${date}T${time}`)
     const tzOffset = local.getTimezoneOffset()
     local.setMinutes(local.getMinutes() - tzOffset)
-    return local.toISOString()
+    return local
   }
 
   const handleSubmit = () => {
@@ -76,8 +77,8 @@ export const EditEventModal = ({ event, closeModal, reloadEvents }: Props) => {
       const formattedData = {
         title: eventData.title,
         description: eventData.description,
-        eventTypeId: eventData.eventTypeId as EventType,
-        location: eventData.location,
+        eventTypeId: eventData.eventTypeId,
+        location: eventData.location ?? "",
         startDate: getISOStringWithTimezone(
           eventData.startDate,
           eventData.startTime
@@ -86,7 +87,7 @@ export const EditEventModal = ({ event, closeModal, reloadEvents }: Props) => {
         image: eventData.image,
       }
 
-      await eventServices.updateEvent(event.id, formattedData)
+      await eventAPI.updateById(event.id, formattedData)
       setSuccessMessage("Event updated successfully!")
       setErrorMessage("")
       reloadEvents()
@@ -103,7 +104,7 @@ export const EditEventModal = ({ event, closeModal, reloadEvents }: Props) => {
   useEffect(() => {
     const fetchEvents = async () => {
       try {
-        const response = await eventServices.getAllEvents()
+        const response = await eventAPI.getAll()
         const uniqueLocations = Array.from(
           new Set(response.map((e: any) => e.location))
         )
@@ -251,7 +252,7 @@ export const EditEventModal = ({ event, closeModal, reloadEvents }: Props) => {
                   list="location-options"
                   placeholder="Enter Event Location"
                   name="location"
-                  value={eventData.location}
+                  value={eventData.location ?? ""}
                   onChange={handleChange}
                   {...styles.locationInput}
                   pr="40px"

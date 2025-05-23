@@ -1,18 +1,18 @@
-import { useState } from "react"
+import { userAPI } from "@/services/API/user"
 import {
   Box,
-  Text,
+  Button,
   Flex,
   Heading,
-  Button,
   Link,
+  Text,
   useToast,
 } from "@chakra-ui/react"
 import { useRouter } from "@tanstack/react-router"
+import { useState } from "react"
+import EmailIcon from "../../assets/sms.png"
 import { InputField } from "../register/components/input-field"
 import { ForgotPassImg } from "./components/forgot-pass-img"
-import EmailIcon from "../../assets/sms.png"
-import { forgotPassword } from "../../services/API/user.ts"
 
 export const ForgotPassword = () => {
   const [email, setEmail] = useState("")
@@ -20,9 +20,10 @@ export const ForgotPassword = () => {
   const router = useRouter()
 
   const handleForgotPass = async () => {
-    try {
-      const response = await forgotPassword(email)
-      if (response?.status === 200) {
+    // FIXME: Matteus - I will refactor this in @feat/graceful-errors
+    await userAPI
+      .sendPasswordResetRequest(email)
+      .then(() => {
         toast({
           title: "Success",
           description: "Password reset link has been sent to your email",
@@ -31,7 +32,8 @@ export const ForgotPassword = () => {
           isClosable: true,
         })
         router.navigate({ to: "/login" })
-      } else {
+      })
+      .catch(() => {
         toast({
           title: "Error",
           description:
@@ -40,16 +42,15 @@ export const ForgotPassword = () => {
           duration: 9000,
           isClosable: true,
         })
-      }
-    } catch {
-      toast({
-        title: "Error",
-        description: "Something went wrong, please try again later",
-        status: "error",
-        duration: 9000,
-        isClosable: true,
       })
-    }
+
+    // toast({
+    //   title: "Error",
+    //   description: "Something went wrong, please try again later",
+    //   status: "error",
+    //   duration: 9000,
+    //   isClosable: true,
+    // })
   }
 
   return (

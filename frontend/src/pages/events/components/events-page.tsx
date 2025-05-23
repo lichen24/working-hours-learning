@@ -1,3 +1,5 @@
+import { eventAPI } from "@/services/API/event"
+import { Event } from "@/types/event/response"
 import {
   Box,
   Flex,
@@ -8,20 +10,8 @@ import {
   Tabs,
   Text,
 } from "@chakra-ui/react"
-import axios from "axios"
 import { useEffect, useState } from "react"
 import { Card } from "./card"
-
-// Define the type for your event
-interface Event {
-  id: string
-  title: string
-  description: string
-  type: string
-  location: string
-  startDate: string
-  endDate: string
-}
 
 export const EventsPage = () => {
   const [events, setEvents] = useState<Event[]>([])
@@ -37,8 +27,8 @@ export const EventsPage = () => {
   useEffect(() => {
     const fetchEvents = async () => {
       try {
-        const response = await axios.get("http://localhost:3001/api/v1/events")
-        setEvents(response.data)
+        const response = await eventAPI.getAll()
+        setEvents(response)
       } catch (error) {
         console.error("Error fetching events:", error)
       }
@@ -55,7 +45,8 @@ export const EventsPage = () => {
     (event) => new Date(event.startDate) >= currentDate
   )
   const pastEvents = events.filter(
-    (event) => new Date(event.endDate) < currentDate
+    (event) =>
+      (event.endDate != null ? new Date(event.endDate) : 0) < currentDate
   )
 
   return (
@@ -89,10 +80,14 @@ export const EventsPage = () => {
           <TabPanel width="100%">
             <Flex wrap="wrap" justify="center">
               {upcomingEvents.length > 0 ? (
-                upcomingEvents.map((event, index) => (
+                upcomingEvents.map((event) => (
                   <Card
-                    key={index}
-                    event={{ ...event, endDate: new Date(event.endDate) }}
+                    key={event.id}
+                    event={{
+                      ...event,
+                      endDate:
+                        event.endDate != null ? new Date(event.endDate) : null,
+                    }}
                   />
                 ))
               ) : (
@@ -124,10 +119,14 @@ export const EventsPage = () => {
           <TabPanel>
             <Flex wrap="wrap" ml="70px">
               {pastEvents.length > 0 ? (
-                pastEvents.map((event, index) => (
+                pastEvents.map((event) => (
                   <Card
-                    key={index}
-                    event={{ ...event, endDate: new Date(event.endDate) }}
+                    key={event.id}
+                    event={{
+                      ...event,
+                      endDate:
+                        event.endDate != null ? new Date(event.endDate) : null,
+                    }}
                   />
                 ))
               ) : (

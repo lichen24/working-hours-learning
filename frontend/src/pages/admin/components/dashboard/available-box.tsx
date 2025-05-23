@@ -1,20 +1,19 @@
-import { useState, useEffect } from "react"
-import { userServices } from "@/services/API/user"
-import { Box, Grid, Text, SimpleGrid } from "@chakra-ui/react"
+import { userAPI } from "@/services/API/user"
+import { StudentType } from "@/types/user/enums"
+import { Box, Grid, SimpleGrid, Text } from "@chakra-ui/react"
+import { useEffect, useState } from "react"
 export const StudentAvailability = () => {
   const [availableCount, setAvailableCount] = useState(0)
   const [unavailableCount, setUnavailableCount] = useState(0)
 
   useEffect(() => {
     const fetchAvailability = async () => {
-      try {
-        const { isAvailable, isUnavailable } =
-          await userServices.getCountOfAvailability()
-        setAvailableCount(isAvailable)
-        setUnavailableCount(isUnavailable)
-      } catch (error) {
-        console.log("Fetching failed:", error)
-      }
+      const { available, unavailable } = await userAPI.countAvailableForProject(
+        StudentType.AVAILABLE
+      )
+
+      setAvailableCount(available)
+      setUnavailableCount(unavailable)
     }
     fetchAvailability()
   }, [])
