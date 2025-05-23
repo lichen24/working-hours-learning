@@ -1,6 +1,6 @@
-import { Flex, Heading } from "@chakra-ui/react"
+import { AdminLayout } from "@/layouts/admin"
 import { AdminPanelContainer } from "@/pages/admin/components/adminpanel-container"
-import { AdminLayout } from "@/Layouts/admin"
+import { Flex, Heading } from "@chakra-ui/react"
 import { ResourcesTableContent } from "./components/resources-table-content"
 
 export const Resources = () => {

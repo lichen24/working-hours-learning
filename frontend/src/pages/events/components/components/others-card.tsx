@@ -1,4 +1,4 @@
-import { Box, Heading, Text, Image, Divider } from "@chakra-ui/react"
+import { Box, Divider, Heading, Image, Text } from "@chakra-ui/react"
 import discord from "../../../../assets/discord.png"
 import outlook from "../../../../assets/outlook.png"
 
@@ -34,9 +34,9 @@ export const OthersCard = () => {
           Through this group, each theFIRMA member will receive information
           about events and important notifications. You will be added to the
           group when you join theFIRMA. If not, ask the Student CEO/VP for more
-          information. Generally, only TUAS personnel, the Student CEO and the
-          rest of theFIRMA management team take care of the communication on
-          this channel.{" "}
+          information. Generally, only TUAS staff, the Student CEO and the rest
+          of theFIRMA management team take care of the communication on this
+          channel.{" "}
         </Text>
       </Box>
       <Divider mb={4} color="gray.300" />

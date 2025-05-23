@@ -1,9 +1,9 @@
-import { Button, Box, Flex, Heading } from "@chakra-ui/react"
+import { AdminLayout } from "@/layouts/admin"
+import { Box, Button, Flex, Heading } from "@chakra-ui/react"
 import { useState } from "react"
 import { AdminPanelContainer } from "../components/adminpanel-container"
 import { CreateEventModal } from "./components/create-event-modal"
 import { EventTable } from "./components/event-table"
-import { AdminLayout } from "@/Layouts/admin"
 
 export const Events = () => {
   const [openModal, setOpenModal] = useState(false)

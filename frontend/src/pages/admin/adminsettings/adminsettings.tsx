@@ -1,10 +1,10 @@
-import { Button, Box, Flex, Heading } from "@chakra-ui/react";
-import { useState } from "react";
-import { AdminLayout } from "@/Layouts/admin";
-import { AdminPanelContainer } from "../components/adminpanel-container";
-import { CreateRoleModal } from "./components/create-role-modal";
-import { CreateSkillModal } from "./components/create-skill-modal";
-import { AdminSettingsTable } from "./components/adminsettings-table";
+import { AdminLayout } from "@/layouts/admin"
+import { Box, Button, Flex, Heading } from "@chakra-ui/react"
+import { useState } from "react"
+import { AdminPanelContainer } from "../components/adminpanel-container"
+import { AdminSettingsTable } from "./components/adminsettings-table"
+import { CreateRoleModal } from "./components/create-role-modal"
+import { CreateSkillModal } from "./components/create-skill-modal"
 
 export const AdminSettings = () => {
   const [activeTab, setActiveTab] = useState("User Management")
@@ -21,14 +21,23 @@ export const AdminSettings = () => {
               h="50px"
               my="5"
               onClick={() => setOpenModal(true)}
-              display={activeTab === "User Management" ? "none" : "inline-block"}
+              display={
+                activeTab === "User Management" ? "none" : "inline-block"
+              }
             >
               {/* Only show button for Roles and Skills */}
-              {activeTab === "Roles" ? "Add Role" : activeTab === "Skills" ? "Add Skill" : null}
+              {activeTab === "Roles"
+                ? "Add Role"
+                : activeTab === "Skills"
+                  ? "Add Skill"
+                  : null}
             </Button>
           </Flex>
 
-          <AdminSettingsTable setActiveTab={setActiveTab} activeTab={activeTab} />
+          <AdminSettingsTable
+            setActiveTab={setActiveTab}
+            activeTab={activeTab}
+          />
 
           {/* Show the modal for Roles or Skills */}
           {openModal &&
@@ -40,5 +49,5 @@ export const AdminSettings = () => {
         </Flex>
       </AdminLayout>
     </AdminPanelContainer>
-  );
-};
+  )
+}

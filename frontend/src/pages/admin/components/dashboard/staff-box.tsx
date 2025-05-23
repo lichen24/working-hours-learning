@@ -24,7 +24,7 @@ export const StaffStats = () => {
       value: internCount || 0,
     },
     {
-      label: `Open Applications`,
+      label: "Open Applications",
       color: "#CCFFD4",
       colorTwo: "#2F953F",
     },

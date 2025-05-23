@@ -36,7 +36,7 @@ export const StudentTable = () => {
 
   // Sorts student table contents by last name or availability when sort icon is clicked
   const handleSort = (header: string) => {
-    let sortedStudents = [...students]
+    const sortedStudents = [...students]
 
     if (header === "Name") {
       sortedStudents.sort((a, b) => {

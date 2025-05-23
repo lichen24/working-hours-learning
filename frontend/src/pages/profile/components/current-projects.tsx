@@ -14,7 +14,7 @@ import { Link } from "@tanstack/react-router"
 import { useEffect, useState } from "react"
 
 interface Props {
-  profileId: String
+  profileId: string
 }
 
 interface CurrentProjects {
