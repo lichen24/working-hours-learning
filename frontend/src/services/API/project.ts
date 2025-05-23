@@ -1,69 +1,191 @@
-import { Application, Project } from "../../types/project"
+import {
+  NoteCreatePayload,
+  NoteUpdatePayload,
+  ProjectCreatePayload,
+  ProjectUpdatePayload,
+} from "@/types/project/request"
+import { Project, ProjectHistory, ProjectNote } from "@/types/project/response"
+import { safePathParam } from "@/utils/safe-path-param"
 import { API } from "../config"
 
-const getProjects = async () => {
-  const response = await API<Project[]>("/api/v1/project")
-    .then(({ data }) => {
-      return data
-    })
-    .catch(() => {
-      throw new Error("Failed to fetch projects.")
-    })
-
-  return response
-}
-
-export const getProjectById = async (projectId: string) => {
-  const response = await API<Project>(`/api/v1/project/${projectId}`)
-    .then(({ data }) => {
-      return data
-    })
-    .catch(() => {
-      throw new Error(`Failed to fetch project by project id: ${projectId}`)
+// Fetch all projects
+const getAll = async () =>
+  await API.get<Project[]>("/api/v1/project")
+    .then(({ data }) => data)
+    .catch((error) => {
+      console.error("Failed to fetch all projects:", error)
+      throw error
     })
 
-  return response
-}
-
-export const sendProjectApplication = async (data: Application) => {
-  /*try {
-    const response = await API.post(`/api/v1/application`, data)
-    return response.status
-  } catch (error: any) {
-    console.log(error)
-    console.log("Error details: ", error.response?.data)
-    const errorMessage = error.response?.data?.message
-    // Throw errors with detailed messages
-    throw new Error(`Failed to submit application: ${errorMessage}`)
-  }*/
-  try {
-    const response = await API.post("/api/v1/application", data)
-    return response.status
-  } catch (error: any) {
-    console.error("Error details:", error.response?.data)
-
-    const errorMessage =
-      error.response?.data?.message ||
-      "An error occurred during the submission."
-
-    throw new Error(`Failed to submit application: ${errorMessage}`)
-  }
-}
-
-export const getProjectForCurrentUser = async (userId: string) => {
-  const response = await API<Project[]>(`/api/v1/project/user/${userId}}`)
-    .then(({ data }) => {
-      return data
-    })
-    .catch(() => {
-      throw new Error("Failed to fetch current projects.")
+// Fetch all project notes
+const getNotes = async () =>
+  await API.get<ProjectNote[]>("/api/v1/project-notes")
+    .then(({ data }) => data)
+    .catch((error) => {
+      console.error("Failed to fetch all project notes:", error)
+      throw error
     })
 
-  return response
-}
+// Fetch a project by ID
+const getById = async (projectId: string) =>
+  await API.get<Project>(`/api/v1/project/${safePathParam(projectId)}`)
+    .then(({ data }) => data)
+    .catch((error) => {
+      console.error("Failed to fetch project by ID:", error)
+      throw error
+    })
 
-export const projectServices = {
-  getProjects,
-  getProjectById,
-  sendProjectApplication,
+// Fetch current week's project notes
+const getCurrentWeekNotes = async () =>
+  await API.get<ProjectNote[]>("/api/v1/project-notes/current-week")
+    .then(({ data }) => data)
+    .catch((error) => {
+      console.error("Failed to fetch current week's notes:", error)
+      throw error
+    })
+
+// Fetch project notes by project ID
+const getNotesByProject = async (projectId: string) =>
+  await API.get<ProjectNote[]>(
+    `/api/v1/project-notes/${safePathParam(projectId)}`
+  )
+    .then(({ data }) => data)
+    .catch((error) => {
+      console.error("Failed to fetch notes for project:", error)
+      throw error
+    })
+
+// Fetch projects by user ID
+const getByUserId = async (userId: string) =>
+  await API.get<Project[]>(`/api/v1/project/user/${safePathParam(userId)}`)
+    .then(({ data }) => data)
+    .catch((error) => {
+      console.error("Failed to fetch projects by user:", error)
+      throw error
+    })
+
+// Fetch project history by user ID
+const getHistory = async (userId: string) =>
+  await API.get<ProjectHistory[]>(
+    `/api/v1/project/user/${safePathParam(userId)}/history`
+  )
+    .then(({ data }) => data)
+    .catch((error) => {
+      console.error("Failed to fetch user project history:", error)
+      throw error
+    })
+
+// Create a new project
+const create = async (projectData: ProjectCreatePayload) =>
+  await API.post<void>("/api/v1/project", projectData)
+    .then(({ data }) => data)
+    .catch((error) => {
+      console.error("Failed to create project:", error)
+      throw error
+    })
+
+// Add a student to a project phase
+const addStudentToPhase = async (projectPhaseId: string) =>
+  await API.post<void>(
+    `/api/v1/project-phase/${safePathParam(projectPhaseId)}/add`
+  )
+    .then(({ data }) => data)
+    .catch((error) => {
+      console.error("Failed to add student to phase:", error)
+      throw error
+    })
+
+// Start a new phase for a project
+const startNewPhase = async (projectId: string) =>
+  await API.post<void>(
+    `/api/v1/project/${safePathParam(projectId)}/start-new-phase`
+  )
+    .then(({ data }) => data)
+    .catch((error) => {
+      console.error("Failed to start new phase:", error)
+      throw error
+    })
+
+// Add notes to a project
+const addNotes = async (projectId: string, noteData: NoteCreatePayload) =>
+  await API.post<void>(`/api/v1/project/${safePathParam(projectId)}`, noteData)
+    .then(({ data }) => data)
+    .catch((error) => {
+      console.error("Failed to add notes to project:", error)
+      throw error
+    })
+
+// Update an existing project without changing language
+const updateById = async (
+  projectId: string,
+  projectData: Partial<ProjectUpdatePayload>
+) =>
+  await API.put<void>(
+    `/api/v1/project/${safePathParam(projectId)}`,
+    projectData
+  )
+    .then(({ data }) => data)
+    .catch((error) => {
+      console.error("Failed to update project:", error)
+      throw error
+    })
+
+// Update an existing project note
+const updateNoteById = async (noteId: string, noteData: NoteUpdatePayload) =>
+  await API.put<void>(
+    `/api/v1/project-notes/${safePathParam(noteId)}`,
+    noteData
+  )
+    .then(({ data }) => data)
+    .catch((error) => {
+      console.error("Failed to update project note:", error)
+      throw error
+    })
+
+// Remove a student from a project phase
+const removeStudentFromPhase = async (projectPhaseId: string) =>
+  await API.delete<void>(
+    `/api/v1/project-phase/${safePathParam(projectPhaseId)}/remove`
+  )
+    .then(({ data }) => data)
+    .catch((error) => {
+      console.error("Failed to remove student from phase:", error)
+      throw error
+    })
+
+// Delete a project
+const deleteById = async (projectId: string) =>
+  await API.delete<void>(`/api/v1/project/${safePathParam(projectId)}`)
+    .then(({ data }) => data)
+    .catch((error) => {
+      console.error("Failed to delete project:", error)
+      throw error
+    })
+
+// Delete a project note
+const deleteNoteById = async (noteId: string) =>
+  await API.delete<void>(`/api/v1/project-notes/${safePathParam(noteId)}`)
+    .then(({ data }) => data)
+    .catch((error) => {
+      console.error("Failed to delete project note:", error)
+      throw error
+    })
+
+export const projectAPI = {
+  create,
+  addStudentToPhase,
+  startNewPhase,
+  addNotes,
+  getAll,
+  getNotes,
+  getById,
+  getCurrentWeekNotes,
+  getNotesByProject,
+  getByUserId,
+  getHistory,
+  updateById,
+  updateNoteById,
+  removeStudentFromPhase,
+  deleteById,
+  deleteNoteById,
 }
