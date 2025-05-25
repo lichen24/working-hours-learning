@@ -10,6 +10,8 @@ import {
   Thead,
   Tr,
 } from "@chakra-ui/react"
+import { Link } from "@tanstack/react-router"
+import { redirect } from "react-router-dom"
 
 interface CourseTableProps {
   courses: Course[]
@@ -17,6 +19,11 @@ interface CourseTableProps {
 
 export const CourseTable = ({ courses }: CourseTableProps) => {
   let no = 0
+
+  const handleEyeIconClick = (courseId: string) => {
+    throw redirect(`/admin/courses/${courseId}`)
+  }
+
   return (
     <Table marginTop="10px">
       <Thead
@@ -85,32 +92,35 @@ export const CourseTable = ({ courses }: CourseTableProps) => {
                 }
               </Td>
               <Td>
-                <IconButton
-                  aria-label="View Course"
-                  size="sm"
-                  variant="outline"
-                  border="none"
-                  color="#2B2E48"
-                  _hover={{ bg: "transparent" }}
-                  _focus={{
-                    bg: "transparent",
-                    boxShadow: "none",
-                    outline: "none",
-                  }}
-                  _active={{
-                    bg: "transparent",
-                    boxShadow: "none",
-                    outline: "none",
-                  }}
-                  icon={
-                    <Img
-                      src={InspectIcon}
-                      alt="Inspect course icon"
-                      h="20px"
-                      w="20px"
-                    />
-                  }
-                />
+                <Link to={`${course.id}`}>
+                  <IconButton
+                    aria-label="View Course"
+                    onClick={() => handleEyeIconClick(course.id)}
+                    size="sm"
+                    variant="outline"
+                    border="none"
+                    color="#2B2E48"
+                    _hover={{ bg: "transparent" }}
+                    _focus={{
+                      bg: "transparent",
+                      boxShadow: "none",
+                      outline: "none",
+                    }}
+                    _active={{
+                      bg: "transparent",
+                      boxShadow: "none",
+                      outline: "none",
+                    }}
+                    icon={
+                      <Img
+                        src={InspectIcon}
+                        alt="Inspect course icon"
+                        h="20px"
+                        w="20px"
+                      />
+                    }
+                  />
+                </Link>
               </Td>
             </Tr>
           )
