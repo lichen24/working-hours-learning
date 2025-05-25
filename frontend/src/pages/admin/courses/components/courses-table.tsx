@@ -16,6 +16,7 @@ interface CourseTableProps {
 }
 
 export const CourseTable = ({ courses }: CourseTableProps) => {
+  let no = 0
   return (
     <Table marginTop="10px">
       <Thead
@@ -39,9 +40,10 @@ export const CourseTable = ({ courses }: CourseTableProps) => {
       </Thead>
       <Tbody fontWeight={400} fontSize="14px">
         {courses.map((course) => {
+          no += 1
           return (
             <Tr key={course.id}>
-              <Td>1</Td>
+              <Td>{no}</Td>
               <Td>{course.name}</Td>
               <Td>TODO</Td>
               <Td>{course.requiredHours}h</Td>
