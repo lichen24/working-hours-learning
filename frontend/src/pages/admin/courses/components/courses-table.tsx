@@ -26,19 +26,21 @@ export const CourseTable = ({ courses }: CourseTableProps) => {
         fontSize="14px"
         color="#847B8B"
       >
-        <Td>No</Td>
-        <Td>Name</Td>
-        <Td>Teacher</Td>
-        <Td>Required hours</Td>
-        <Td>Participants</Td>
-        <Td>Internship</Td>
-        <Td>Course status</Td>
-        <Td>Action</Td>
+        <Tr>
+          <Td>No</Td>
+          <Td>Name</Td>
+          <Td>Teacher</Td>
+          <Td>Required hours</Td>
+          <Td>Participants</Td>
+          <Td>Internship</Td>
+          <Td>Course status</Td>
+          <Td>Action</Td>
+        </Tr>
       </Thead>
       <Tbody fontWeight={400} fontSize="14px">
         {courses.map((course) => {
           return (
-            <Tr>
+            <Tr key={course.id}>
               <Td>1</Td>
               <Td>{course.name}</Td>
               <Td>TODO</Td>
