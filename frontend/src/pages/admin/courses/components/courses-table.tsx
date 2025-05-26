@@ -11,7 +11,6 @@ import {
   Tr,
 } from "@chakra-ui/react"
 import { Link } from "@tanstack/react-router"
-import { redirect } from "react-router-dom"
 
 interface CourseTableProps {
   courses: Course[]
@@ -19,10 +18,6 @@ interface CourseTableProps {
 
 export const CourseTable = ({ courses }: CourseTableProps) => {
   let no = 0
-
-  const handleEyeIconClick = (courseId: string) => {
-    throw redirect(`/admin/courses/${courseId}`)
-  }
 
   return (
     <Table marginTop="10px">
@@ -95,7 +90,6 @@ export const CourseTable = ({ courses }: CourseTableProps) => {
                 <Link to={`${course.id}`}>
                   <IconButton
                     aria-label="View Course"
-                    onClick={() => handleEyeIconClick(course.id)}
                     size="sm"
                     variant="outline"
                     border="none"
