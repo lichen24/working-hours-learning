@@ -37,7 +37,6 @@ export const EventsPage = () => {
     fetchEvents()
   }, [])
 
-  // Get the current date
   const currentDate = new Date()
 
   // Separate the events into upcoming and past
