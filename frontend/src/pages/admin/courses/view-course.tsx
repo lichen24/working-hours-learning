@@ -12,7 +12,7 @@ export const ViewCourse = () => {
         <Flex w="40%">
           <InfoBox />
         </Flex>
-        <Flex maxW="891px" w="60%">
+        <Flex w="60%">
           <DescriptionBox />
         </Flex>
       </Flex>
