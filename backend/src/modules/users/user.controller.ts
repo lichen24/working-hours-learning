@@ -179,9 +179,19 @@ const updateUser = async (req: Request, res: Response) => {
   }
 
   const accountData = {
-    password: body.password,
+    OldPassword: body.OldPassword,
+    NewPassword: body.NewPassword,
   }
-
+  //check is password included
+  if (
+    (!accountData.OldPassword || !accountData.NewPassword) &&
+    (accountData.OldPassword || accountData.NewPassword)
+  ) {
+    throw new RequestError(
+      StatusCodes.BAD_REQUEST,
+      "missing current or new password"
+    )
+  }
   const userData = {
     firstName: body.firstName,
     lastName: body.lastName,

@@ -49,7 +49,8 @@ Content-Type: application/json
 {
     "firstName": "my",
     "lastName": "admin",
-    "password": "Password1!"
+    "OldPassword": "password",
+    "NewPassword": "Password1!"
 }
 
 
