@@ -93,7 +93,8 @@ const updateUserValidator = z.object({
   body: z.object({
     firstName: firstName.optional(),
     lastName: lastName.optional(),
-    password: password.optional(),
+    OldPassword: z.string().optional(),
+    NewPassword: password.optional(),
     bio: z.string().max(500).optional(),
     discordUsername: z.string().optional(),
     linkedInLink: z.string().optional(),

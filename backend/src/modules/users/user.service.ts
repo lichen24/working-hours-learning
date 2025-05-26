@@ -8,6 +8,7 @@ import { emailUtils } from "../../utils/email"
 import env from "../../utils/env"
 import { RequestError } from "../../utils/errors"
 import { userUtils } from "./user.utils"
+import { ChangePassword } from "./user.types"
 
 export const USER_PROFILE_IMAGES = path.join(
   process.cwd(),
@@ -238,18 +239,31 @@ const create = async (
 // Function to update user's info for currently logged in user
 const update = async (
   unique: Prisma.AccountWhereUniqueInput,
-  input: Prisma.AccountUpdateInput,
+  input: ChangePassword,
   userData: Prisma.UserUpdateInput
 ) => {
   const user = await client.account.findUniqueOrThrow({ where: unique })
   // This is to update the user password correctly
-  if (typeof input.password === "string") {
-    if (await userUtils.isCommonPassword(input.password)) {
+
+  if (
+    typeof input.NewPassword === "string" &&
+    typeof input.OldPassword === "string"
+  ) {
+    const isOldPasswordCorrect = await bcrypt.compare(
+      input.OldPassword,
+      user.password
+    )
+
+    if (!isOldPasswordCorrect) {
+      throw new RequestError(StatusCodes.BAD_REQUEST, "Incorrect password")
+    }
+
+    if (await userUtils.isCommonPassword(input.NewPassword)) {
       throw new RequestError(StatusCodes.BAD_REQUEST, "Password is too common")
     }
 
     const isPasswordSameAsOld = await bcrypt.compare(
-      input.password,
+      input.NewPassword,
       user.password
     )
 
@@ -260,13 +274,13 @@ const update = async (
       )
     }
 
-    input.password = await bcrypt.hash(input.password, 10)
+    input.NewPassword = await bcrypt.hash(input.NewPassword, 10)
   }
 
   await client.account.update({
     where: unique,
     data: {
-      ...input,
+      password: input.NewPassword,
       user: {
         update: userData,
       },
