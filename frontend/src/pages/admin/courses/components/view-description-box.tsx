@@ -117,14 +117,16 @@ export const DescriptionBox = () => {
       </Text>
 
       <Table mx="25px" w="402px" marginBottom="40px">
-        <Tr bg="#F8F9FA">
-          <Td border="1px" borderColor="#E9ECEF" w="50%" fontWeight={500}>
-            HOURS
-          </Td>
-          <Td border="1px" borderColor="#E9ECEF" fontWeight={500}>
-            {course.requiredHours}
-          </Td>
-        </Tr>
+        <Tbody>
+          <Tr bg="#F8F9FA">
+            <Td border="1px" borderColor="#E9ECEF" w="50%" fontWeight={500}>
+              HOURS
+            </Td>
+            <Td border="1px" borderColor="#E9ECEF" fontWeight={500}>
+              {course.requiredHours}
+            </Td>
+          </Tr>
+        </Tbody>
       </Table>
     </Box>
   )
