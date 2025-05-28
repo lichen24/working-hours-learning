@@ -1,3 +1,4 @@
+import { CountOfUsers } from "@/types/course"
 import {
   CoursePercents,
   CreateSkill,
@@ -26,6 +27,19 @@ export const updateStudentProfile = async (userId: string, data: Object) => {
   } catch (error) {
     throw new Error("Failed to update profile")
   }
+}
+
+export const getCountOfUsersOnCourse = async () => {
+  const response = await API<CountOfUsers[]>(
+    `/api/v1/course/count/UsersOnCourse`
+  )
+    .then(({ data }) => {
+      return data
+    })
+    .catch(() => {
+      throw new Error("Failed to fetch count of students")
+    })
+  return response
 }
 
 export const getPercentagesOnCourse = async () => {

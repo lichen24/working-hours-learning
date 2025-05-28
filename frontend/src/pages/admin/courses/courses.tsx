@@ -1,6 +1,7 @@
 import { AdminLayout } from "@/Layouts/admin"
+import { getCountOfUsersOnCourse } from "@/services/API/admin"
 import { courseServices } from "@/services/API/course"
-import { Course } from "@/types/course"
+import { CountOfUsers, Course } from "@/types/course"
 import { Box, Button, Flex, Heading } from "@chakra-ui/react"
 import { useEffect, useState } from "react"
 import { TableControls } from "./components/course-table-controls"
@@ -8,11 +9,14 @@ import { CourseTable } from "./components/courses-table"
 
 export const Courses = () => {
   const [courses, setCourses] = useState<Course[]>([])
+  const [participants, setParticipants] = useState<CountOfUsers[]>([])
 
   useEffect(() => {
     const fetchCourses = async () => {
       const courses = await courseServices.getAllCourses()
+      const participants = await getCountOfUsersOnCourse()
       setCourses(courses)
+      setParticipants(participants)
     }
 
     fetchCourses()
@@ -38,7 +42,7 @@ export const Courses = () => {
         </Flex>
 
         <TableControls />
-        <CourseTable courses={courses} />
+        <CourseTable courses={courses} participants={participants} />
         <Box h="1px" marginTop="50px" bgColor="#EBEDF0" />
       </Flex>
     </AdminLayout>

@@ -1,5 +1,5 @@
 import InspectIcon from "@/assets/admin-inspect-icon.png"
-import { Course } from "@/types/course"
+import { CountOfUsers, Course } from "@/types/course"
 import {
   IconButton,
   Img,
@@ -14,9 +14,10 @@ import { Link } from "@tanstack/react-router"
 
 interface CourseTableProps {
   courses: Course[]
+  participants: CountOfUsers[]
 }
 
-export const CourseTable = ({ courses }: CourseTableProps) => {
+export const CourseTable = ({ courses, participants }: CourseTableProps) => {
   let no = 0
 
   return (
@@ -49,7 +50,12 @@ export const CourseTable = ({ courses }: CourseTableProps) => {
               <Td>{course.name}</Td>
               <Td>TODO</Td>
               <Td>{course.requiredHours}h</Td>
-              <Td>TODO</Td>
+              <Td>
+                {
+                  participants.find((p) => p.courseId === course.id)
+                    ?.studentCount
+                }
+              </Td>
               <Td>
                 {
                   <Tag
