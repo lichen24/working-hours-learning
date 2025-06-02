@@ -1,42 +1,47 @@
-import React, { useState } from "react";
+import { skillAPI } from "@/services/API/skill"
 import {
-  Modal,
-  ModalOverlay,
-  ModalContent,
-  ModalHeader,
-  ModalBody,
-  ModalCloseButton,
-  ModalFooter,
+  Box,
   Button,
   Divider,
-  Box,
-  Text,
   Heading,
-} from "@chakra-ui/react";
-import { deleteSkill } from "@/services/API/admin";
+  Modal,
+  ModalBody,
+  ModalCloseButton,
+  ModalContent,
+  ModalFooter,
+  ModalHeader,
+  ModalOverlay,
+  Text,
+} from "@chakra-ui/react"
+import React, { useState } from "react"
 
 interface DeleteSkillModalProps {
-  isOpen: boolean;
-  onClose: () => void;
-  skillId: string;
-  onDeleteSuccess: (deletedId: string) => void;
+  isOpen: boolean
+  onClose: () => void
+  skillId: string
+  onDeleteSuccess: (deletedId: string) => void
 }
 
-export const DeleteSkillModal = ({ isOpen, onClose, skillId, onDeleteSuccess }: DeleteSkillModalProps) => {
-  const [isLoading, setIsLoading] = useState(false);
+export const DeleteSkillModal = ({
+  isOpen,
+  onClose,
+  skillId,
+  onDeleteSuccess,
+}: DeleteSkillModalProps) => {
+  const [isLoading, setIsLoading] = useState(false)
 
   const handleDelete = async () => {
-    setIsLoading(true);
+    setIsLoading(true)
     try {
-      await deleteSkill(skillId);
-      onDeleteSuccess(skillId);
-      onClose();
+      await skillAPI.deleteById(skillId)
+      onDeleteSuccess(skillId)
+      onClose()
     } catch (error) {
-      console.error("Failed to delete skill:", error);
+      console.error("Failed to delete skill:", error)
     } finally {
-      setIsLoading(false);
+      setIsLoading(false)
     }
-  };
+  }
 
   return (
     <Modal isOpen={isOpen} onClose={onClose} size="md">
@@ -98,5 +103,5 @@ export const DeleteSkillModal = ({ isOpen, onClose, skillId, onDeleteSuccess }: 
         </ModalFooter>
       </ModalContent>
     </Modal>
-  );
-};
+  )
+}

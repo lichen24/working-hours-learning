@@ -11,7 +11,7 @@ import {
   Img,
 } from "@chakra-ui/react"
 import InspectIcon from "@/assets/admin-inspect-icon.png"
-import { ExtendedApplicant } from "@/types/profile"
+import { ExtendedApplicant } from "@/types/user/response"
 
 interface ResourcesTableProps {
   groupedApplicants: { title: string; items: ExtendedApplicant[] }[]

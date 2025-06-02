@@ -1,23 +1,23 @@
+import LocationIcon from "@/assets/admin-location-icon.png"
+import { Event } from "@/types/event/response"
 import {
+  Box,
+  Divider,
+  Flex,
   Heading,
+  Img,
+  Input,
   Modal,
-  ModalOverlay,
-  ModalContent,
-  ModalHeader,
   ModalBody,
   ModalCloseButton,
-  Divider,
-  Box,
-  Flex,
+  ModalContent,
+  ModalHeader,
+  ModalOverlay,
   Select,
-  Input,
   Text,
   Textarea,
-  Img,
 } from "@chakra-ui/react"
-import { Event } from "@/types/event"
 import { modalStyles as styles } from "./create-event-modal-styles"
-import LocationIcon from "@/assets/admin-location-icon.png"
 import { CustomFileUpload } from "./custom-image-upload"
 
 interface Props {
@@ -101,7 +101,9 @@ export const ViewEventModal = ({ event, closeModal }: Props) => {
                   isReadOnly
                   type="date"
                   value={
-                    event[`${prefix}Date` as keyof Event]?.slice(0, 10) || ""
+                    event[`${prefix}Date` as keyof Event]
+                      ?.toString()
+                      ?.slice(0, 10) || ""
                   }
                   {...styles.dateInput}
                   color="#000000"
@@ -118,7 +120,9 @@ export const ViewEventModal = ({ event, closeModal }: Props) => {
                   isReadOnly
                   type="time"
                   value={
-                    event[`${prefix}Date` as keyof Event]?.slice(11, 16) || ""
+                    event[`${prefix}Date` as keyof Event]
+                      ?.toString()
+                      ?.slice(11, 16) || ""
                   }
                   {...styles.timeInput}
                   color="#000000"
@@ -138,7 +142,7 @@ export const ViewEventModal = ({ event, closeModal }: Props) => {
               <Input
                 isReadOnly
                 placeholder="Enter Event Location"
-                value={event.location}
+                value={event.location ?? ""}
                 {...styles.locationInput}
                 pr="40px"
                 color="#000000"

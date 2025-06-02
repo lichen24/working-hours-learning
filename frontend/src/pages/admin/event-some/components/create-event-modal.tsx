@@ -19,7 +19,6 @@ import {
   AlertIcon,
   Img,
 } from "@chakra-ui/react"
-import { EventType } from "@/types/event"
 import { CustomFileUpload } from "./custom-image-upload"
 import LocationIcon from "@/assets/admin-location-icon.png"
 
@@ -27,6 +26,7 @@ import {
   useCreateEventModal,
   modalStyles as styles,
 } from "./create-event-modal-styles"
+import { EventType } from "@/types/event/enums"
 
 interface Props {
   closeModal: (value: boolean) => void

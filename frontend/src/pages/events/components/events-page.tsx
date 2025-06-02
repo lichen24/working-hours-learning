@@ -1,5 +1,5 @@
-import { eventServices } from "@/services/API/event-some"
-import { Event } from "@/types/event"
+import { eventAPI } from "@/services/API/event"
+import { Event } from "@/types/event/response"
 import {
   Box,
   Flex,
@@ -27,7 +27,7 @@ export const EventsPage = () => {
   useEffect(() => {
     const fetchEvents = async () => {
       try {
-        const response = await eventServices.getAllEvents()
+        const response = await eventAPI.getAll()
         setEvents(response)
       } catch (error) {
         console.error("Error fetching events:", error)
@@ -44,7 +44,8 @@ export const EventsPage = () => {
     (event) => new Date(event.startDate) >= currentDate
   )
   const pastEvents = events.filter(
-    (event) => new Date(event.endDate) < currentDate
+    (event) =>
+      (event.endDate != null ? new Date(event.endDate) : 0) < currentDate
   )
 
   return (
@@ -78,10 +79,14 @@ export const EventsPage = () => {
           <TabPanel width="100%">
             <Flex wrap="wrap" justify="center">
               {upcomingEvents.length > 0 ? (
-                upcomingEvents.map((event, index) => (
+                upcomingEvents.map((event) => (
                   <Card
-                    key={index}
-                    event={{ ...event, endDate: new Date(event.endDate) }}
+                    key={event.id}
+                    event={{
+                      ...event,
+                      endDate:
+                        event.endDate != null ? new Date(event.endDate) : null,
+                    }}
                   />
                 ))
               ) : (
@@ -113,10 +118,14 @@ export const EventsPage = () => {
           <TabPanel>
             <Flex wrap="wrap" ml="70px">
               {pastEvents.length > 0 ? (
-                pastEvents.map((event, index) => (
+                pastEvents.map((event) => (
                   <Card
-                    key={index}
-                    event={{ ...event, endDate: new Date(event.endDate) }}
+                    key={event.id}
+                    event={{
+                      ...event,
+                      endDate:
+                        event.endDate != null ? new Date(event.endDate) : null,
+                    }}
                   />
                 ))
               ) : (

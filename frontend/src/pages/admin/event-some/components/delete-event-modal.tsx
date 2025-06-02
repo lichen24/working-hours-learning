@@ -1,18 +1,18 @@
+import { eventAPI } from "@/services/API/event"
+import { Event } from "@/types/event/response"
 import {
+  Button,
+  Text as ChakraText,
+  Divider,
+  Flex,
   Modal,
-  ModalOverlay,
-  ModalContent,
-  ModalHeader,
   ModalBody,
   ModalCloseButton,
+  ModalContent,
   ModalFooter,
-  Button,
-  Divider,
-  Text as ChakraText,
-  Flex,
+  ModalHeader,
+  ModalOverlay,
 } from "@chakra-ui/react"
-import { Event } from "@/types/event"
-import { eventServices } from "@/services/API/event-some"
 
 interface Props {
   event: Event
@@ -27,7 +27,7 @@ export const DeleteEventModal = ({
 }: Props) => {
   const handleDelete = async () => {
     try {
-      await eventServices.deleteEvent(event.id)
+      await eventAPI.deleteById(event.id)
       reloadEvents()
       closeModal(false)
     } catch (error) {
