@@ -22,7 +22,7 @@ const getApplicationsByUserIdValidator = z.object({
   }),
 })
 
-const getApplicationByProjectIdValidator = z.object({
+const getApplicationsByProjectIdValidator = z.object({
   params: z.object({
     projectId: z.string(),
   }),
@@ -31,6 +31,12 @@ const getApplicationByProjectIdValidator = z.object({
 const getOpenPositionValidator = z.object({
   params: z.object({
     openPositionId: z.string(),
+  }),
+})
+
+const getCountOfOpenPositionsOnProjectValidator = z.object({
+  params: z.object({
+    projectId: z.string(),
   }),
 })
 
@@ -62,11 +68,19 @@ const updateApplicationValidator = z.object({
   }),
 })
 
+const deleteApplicationValidator = z.object({
+  params: z.object({
+    applicationId: z.string(),
+  }),
+})
+
 export const applicationValidator = {
   getApplicationValidator,
   getApplicationsByUserIdValidator,
-  getApplicationByProjectIdValidator,
+  getApplicationsByProjectIdValidator,
   getOpenPositionValidator,
+  getCountOfOpenPositionsOnProjectValidator,
   createApplicationValidator,
   updateApplicationValidator,
+  deleteApplicationValidator,
 }

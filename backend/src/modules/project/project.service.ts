@@ -8,7 +8,6 @@ import { userProjectsUtils } from "./response-utils/userProjects.utils"
 
 export type LangCode = typeof languageMap
 
-//Function to get all projects
 const getAllProjects = async (query?: Prisma.ProjectWhereInput) => {
   const projects = await client.project.findMany({
     where: query,
@@ -16,22 +15,22 @@ const getAllProjects = async (query?: Prisma.ProjectWhereInput) => {
   })
 
   if (!projects.length) {
-    throw new RequestError(StatusCodes.NOT_FOUND, "No projects found!")
+    throw new RequestError(StatusCodes.NOT_FOUND, "No projects found")
   }
 
   return projects
 }
 
-//Function to get all project notes
 const getAllProjectNotes = async () => {
   const projectNotes = await client.projectNotes.findMany()
+
   if (!projectNotes.length) {
-    throw new RequestError(StatusCodes.NOT_FOUND, "No project notes found!")
+    throw new RequestError(StatusCodes.NOT_FOUND, "No project notes found")
   }
+
   return projectNotes
 }
 
-//Function to get project by its ID
 const getProjectById = async (unique: Prisma.ProjectWhereUniqueInput) => {
   const project = await client.project.findUnique({
     where: unique,
@@ -39,12 +38,12 @@ const getProjectById = async (unique: Prisma.ProjectWhereUniqueInput) => {
   })
 
   if (!project) {
-    throw new RequestError(StatusCodes.NOT_FOUND, "Project not found!")
+    throw new RequestError(StatusCodes.NOT_FOUND, "Project not found")
   }
+
   return project
 }
 
-// Function to get project notes by project ID
 const getProjectNotesByProjectId = async (
   projectId: Prisma.ProjectNotesWhereInput
 ) => {
@@ -52,16 +51,17 @@ const getProjectNotesByProjectId = async (
     where: projectId,
     orderBy: { createdAt: "desc" },
   })
+
   if (!projectNotes.length) {
     throw new RequestError(
       StatusCodes.NOT_FOUND,
-      "Project notes for project not found!"
+      "No project notes found for project"
     )
   }
+
   return projectNotes
 }
 
-//Function to get all projects by user's ID
 // TODO: Add check for user existing
 const getProjectByUserId = async (
   input: Prisma.ProjectMemberPositionWhereInput
@@ -80,16 +80,12 @@ const getProjectByUserId = async (
   })
 
   if (!projects.length) {
-    throw new RequestError(
-      StatusCodes.NOT_FOUND,
-      "No projects found for the user!"
-    )
+    throw new RequestError(StatusCodes.NOT_FOUND, "No projects found for user")
   }
 
   return projects
 }
 
-// Function to get project history by user's ID
 const getProjectHistoryByUserId = async (
   input: Prisma.ProjectMemberPositionWhereInput
 ) => {
@@ -107,13 +103,12 @@ const getProjectHistoryByUserId = async (
   })
 
   if (!projects.length) {
-    throw new RequestError(StatusCodes.NOT_FOUND, "No project history found!")
+    throw new RequestError(StatusCodes.NOT_FOUND, "No project history found")
   }
 
   return projects
 }
 
-// Function to get all project notes from the ongoing week
 const getProjectNotesCurrentWeek = async () => {
   const { currentDateISO, startOfWeekISO } = projectUtils.getCurrentWeekDates()
 
@@ -129,13 +124,13 @@ const getProjectNotesCurrentWeek = async () => {
   if (!projectNotes.length) {
     throw new RequestError(
       StatusCodes.NOT_FOUND,
-      "No project notes for current week!"
+      "No project notes found for current week"
     )
   }
+
   return projectNotes
 }
 
-//Function to create a new project
 const createProject = async (data: Prisma.ProjectCreateInput) => {
   await client.project.create({
     data,
@@ -150,7 +145,6 @@ const createProjectNotes = async (
   })
 }
 
-// Function to add student to project
 const addStudentOnProject = async (
   input: Prisma.ProjectMemberPositionUncheckedCreateInput
 ) => {
@@ -160,24 +154,25 @@ const addStudentOnProject = async (
       projectPhaseId: input.projectPhaseId,
     },
   })
-  if (existingMember) {
-    if (existingMember.leftAt) {
-      await client.projectMemberPosition.update({
-        where: { id: existingMember.id },
-        data: { leftAt: null },
-      })
-    } else {
-      throw new RequestError(
-        StatusCodes.BAD_REQUEST,
-        "User already in this project"
-      )
-    }
-  } else {
+
+  if (!existingMember) {
     await client.projectMemberPosition.create({ data: input })
+    return
   }
+
+  if (!existingMember.leftAt) {
+    throw new RequestError(
+      StatusCodes.CONFLICT,
+      "User is already in this project"
+    )
+  }
+
+  await client.projectMemberPosition.update({
+    where: { id: existingMember.id },
+    data: { leftAt: null },
+  })
 }
 
-// Update project notes by noteId
 const updateProjectNotes = async (
   unique: Prisma.ProjectNotesWhereUniqueInput,
   input: Prisma.ProjectNotesUpdateInput
@@ -185,15 +180,13 @@ const updateProjectNotes = async (
   await client.projectNotes.findUniqueOrThrow({
     where: unique,
   })
+
   await client.projectNotes.update({
     where: unique,
     data: input,
   })
 }
 
-//Function to start a new phase in a project
-//Updates previous phase's end date to be new phase's start date
-//Then creates a new phase
 const startNewPhase = async (id: string, startDate: string) => {
   const project = await client.project.findUnique({
     where: { id },
@@ -209,12 +202,13 @@ const startNewPhase = async (id: string, startDate: string) => {
   if (!project.projectPhases.length || !lastPhase) {
     throw new RequestError(
       StatusCodes.INTERNAL_SERVER_ERROR,
-      "No phases found, project should always have a phase"
+      "No phases found. A project should always have a phase"
     )
   }
 
   const newPhase = lastPhase.phase + 1
 
+  // Update previous phase's end date to be new phase's start date
   await client.projectPhase.update({
     where: {
       id: lastPhase.id,
@@ -231,7 +225,7 @@ const startNewPhase = async (id: string, startDate: string) => {
   })
 }
 
-// Function to update an existing project, without language
+// Update an existing project without language
 // TODO: Add update language
 const updateProject = async (
   unique: Prisma.ProjectWhereUniqueInput,
@@ -242,7 +236,7 @@ const updateProject = async (
   })
 
   if (!project) {
-    throw new RequestError(StatusCodes.NOT_FOUND, "Project not found!")
+    throw new RequestError(StatusCodes.NOT_FOUND, "Project not found")
   }
 
   await client.project.update({
@@ -251,7 +245,6 @@ const updateProject = async (
   })
 }
 
-// Function to remove student from project
 const removeStudentFromProject = async (
   input: Prisma.ProjectMemberPositionWhereInput
 ) => {
@@ -273,27 +266,25 @@ const removeStudentFromProject = async (
   })
 }
 
-//Function to delete a project by it's ID
-// ! Does not work
 const deleteProject = async (unique: Prisma.ProjectWhereUniqueInput) => {
   const project = await client.project.findUnique({
     where: unique,
   })
 
   if (!project) {
-    throw new RequestError(StatusCodes.NOT_FOUND, "Project not found!")
+    throw new RequestError(StatusCodes.NOT_FOUND, "Project not found")
   }
 
   await client.project.delete({ where: unique })
 }
 
-// Function to delete a note from a project by it's ID
 const deleteProjectNote = async (
   unique: Prisma.ProjectNotesWhereUniqueInput
 ) => {
   await client.projectNotes.findUniqueOrThrow({
     where: unique,
   })
+
   await client.projectNotes.delete({ where: unique })
 }
 

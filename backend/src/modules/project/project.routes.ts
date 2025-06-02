@@ -7,7 +7,7 @@ import { projectValidator } from "./project.validator"
 
 export const projectRouter = express.Router()
 
-// Get all projects
+// Fetch all projects
 projectRouter.get(
   "/",
   authMiddleware.verifyOrThrow,
@@ -15,7 +15,7 @@ projectRouter.get(
   projectController.getAllProjects
 )
 
-// Get all project notes
+// Fetch all project notes
 projectRouter.get(
   "/project-notes",
   authMiddleware.verifyOrThrow,
@@ -23,7 +23,7 @@ projectRouter.get(
   projectController.getAllProjectNotes
 )
 
-// Get a project by its ID
+// Fetch a project by ID
 projectRouter.get(
   "/:projectId",
   authMiddleware.verifyOrThrow,
@@ -31,7 +31,7 @@ projectRouter.get(
   projectController.getProjectById
 )
 
-// Get current weeks project notes
+// Fetch current week's project notes
 projectRouter.get(
   "/project-notes/current-week",
   authMiddleware.verifyOrThrow,
@@ -39,16 +39,16 @@ projectRouter.get(
   projectController.getProjectNotesCurrentWeek
 )
 
-// Get project notes by project ID
+// Fetch project notes by project ID
 projectRouter.get(
   "/project-notes/:projectId",
   authMiddleware.verifyOrThrow,
   permissionMiddleware.isPM,
   validator(projectValidator.getProjectByIdValidator),
-  projectController.getProjectNotesByProjectId
+  projectController.getProjectNotesById
 )
 
-// Get projects by user's ID
+// Fetch projects by user ID
 projectRouter.get(
   "/user/:userId",
   authMiddleware.verifyOrThrow,
@@ -56,7 +56,7 @@ projectRouter.get(
   projectController.getProjectsByUserId
 )
 
-// Get project history by user's ID
+// Fetch project history by user ID
 projectRouter.get(
   "/user/:userId/history",
   authMiddleware.verifyOrThrow,
@@ -73,31 +73,31 @@ projectRouter.post(
   projectController.createProject
 )
 
-// add student to project
+// Add a student to a project phase
 projectRouter.post(
   "/:projectPhaseId/add",
   authMiddleware.verifyOrThrow,
   permissionMiddleware.isAdmin,
   validator(projectValidator.addStudentOnProjectValidator),
-  projectController.addStudentOnProject
+  projectController.addStudentOnProjectByPhaseId
 )
 
-// Create a new phase for a project
+// Start a new phase for a project
 projectRouter.post(
   "/:projectId/start-new-phase",
   authMiddleware.verifyOrThrow,
   permissionMiddleware.isAdmin,
   validator(projectValidator.startNewPhaseValidator),
-  projectController.startNewPhase
+  projectController.startNewPhaseById
 )
 
-// Add Notes to a project
+// Add notes to a project
 projectRouter.post(
   "/:projectId",
   authMiddleware.verifyOrThrow,
   permissionMiddleware.isAdmin,
   validator(projectValidator.addNotesOnProjectValidator),
-  projectController.createProjectNotes
+  projectController.createProjectNotesById
 )
 
 // Update an existing project without changing language
@@ -109,24 +109,25 @@ projectRouter.put(
   projectController.updateProjectById
 )
 
-// Update existing project note
+// Update an existing project note
 projectRouter.put(
   "/project-notes/:noteId",
   authMiddleware.verifyOrThrow,
   permissionMiddleware.isAdmin,
   validator(projectValidator.updateProjectNotesValidator),
-  projectController.updateProjectNotes
+  projectController.updateProjectNotesByNoteId
 )
 
-// remove student from project
+// Remove a student from a project phase
 projectRouter.delete(
   "/:projectPhaseId/remove",
   authMiddleware.verifyOrThrow,
   permissionMiddleware.isAdmin,
   validator(projectValidator.addStudentOnProjectValidator),
-  projectController.removeStudentFromProject
+  projectController.removeStudentFromProjectByPhaseId
 )
 
+// Delete a project
 projectRouter.delete(
   "/:projectId",
   authMiddleware.verifyOrThrow,
@@ -141,5 +142,5 @@ projectRouter.delete(
   authMiddleware.verifyOrThrow,
   permissionMiddleware.isAdmin,
   validator(projectValidator.deleteProjectNotesValidator),
-  projectController.deleteProjectNote
+  projectController.deleteProjectNoteByNoteId
 )

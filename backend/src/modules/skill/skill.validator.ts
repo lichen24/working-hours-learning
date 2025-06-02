@@ -47,7 +47,7 @@ const addSkillOnUserValidator = z.object({
     userId: z.string(),
   }),
   body: z.object({
-    skill: z.string(),
+    skillId: z.string(),
     wantToLearn: z.boolean(),
   }),
 })
@@ -75,7 +75,7 @@ const removeSkillOnUserValidator = z.object({
     userId: z.string(),
   }),
   body: z.object({
-    skill: z.string(),
+    skillId: z.string(),
   }),
 })
 

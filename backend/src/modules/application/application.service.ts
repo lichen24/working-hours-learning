@@ -4,23 +4,23 @@ import { client } from "../../db/prisma"
 import { RequestError } from "../../utils/errors"
 import { applicationUtils } from "./application.utils"
 
-// Function to get all applications
 const getAllApplications = async () => {
   const applications = await client.applicationsOnProject.findMany({
     select: applicationUtils.applicationSelectInput,
   })
 
   if (!applications.length) {
-    throw new RequestError(StatusCodes.NOT_FOUND, "No applications found!")
+    throw new RequestError(StatusCodes.NOT_FOUND, "No applications found")
   }
+
   return applications
 }
 
-//Function to get all open applications
 const getOpenApplications = async () => {
   const getOpenApplications = await client.applicationsOnProject.findMany({
     where: { status: "OPEN" },
   })
+
   return getOpenApplications
 }
 
@@ -32,7 +32,6 @@ const getCountOfOpenApplications = async () => {
   return count
 }
 
-// Function to get all applications by user's ID
 const getApplicationsByUserId = async (
   input: Prisma.ApplicationsOnProjectWhereInput
 ) => {
@@ -44,14 +43,13 @@ const getApplicationsByUserId = async (
   if (!applications.length) {
     throw new RequestError(
       StatusCodes.NOT_FOUND,
-      "No applications found for user!"
+      "No applications found for user"
     )
   }
 
   return applications
 }
 
-// Function to get application by it's ID
 const getApplicationById = async (
   unique: Prisma.ApplicationsOnProjectWhereUniqueInput
 ) => {
@@ -61,13 +59,12 @@ const getApplicationById = async (
   })
 
   if (!application) {
-    throw new RequestError(StatusCodes.NOT_FOUND, "Application not found!")
+    throw new RequestError(StatusCodes.NOT_FOUND, "Application not found")
   }
 
   return application
 }
 
-// Function to get applications by project's ID
 const getApplicationsByProjectId = async (
   projectUniqueInput: Prisma.ProjectWhereUniqueInput
 ) => {
@@ -79,28 +76,30 @@ const getApplicationsByProjectId = async (
   })
 
   if (!applications.length) {
-    throw new RequestError(StatusCodes.NOT_FOUND, "No applications found!")
+    throw new RequestError(StatusCodes.NOT_FOUND, "No applications found")
   }
 
   return applications
 }
 
-// Function to get open position by it's ID
 const getOpenPositionById = async (
   unique: Prisma.OpenPositionsOnProjectWhereUniqueInput
 ) => {
-  const openPositionOnProject = await client.openPositionsOnProject.findUnique({
-    where: unique,
-  })
+  const openPositionOnProject =
+    await client.openPositionsOnProject.findUniqueOrThrow({
+      where: unique,
+    })
 
   if (!openPositionOnProject) {
-    throw new RequestError(StatusCodes.NOT_FOUND, "Open position not found.")
+    throw new RequestError(
+      StatusCodes.NOT_FOUND,
+      "No open positions found on project"
+    )
   }
 
   return openPositionOnProject
 }
 
-// Function to get the count of open positions on a project
 const getOpenPositionsOnProjectCount = async (
   input: Prisma.ProjectWhereUniqueInput
 ) => {
@@ -135,16 +134,17 @@ const getOpenPositionsOnProjectCount = async (
   )
 
   const openPositionsCount: Record<string, number> = {}
+
   openPositions.forEach((pos) => {
     const openPositionKey = pos.roleId
     const totalOpen = pos._sum.count ?? 0
     const filled = filledPositionsMap[pos.roleId] ?? 0
     openPositionsCount[openPositionKey] = Math.max(totalOpen - filled, 0)
   })
+
   return openPositionsCount
 }
 
-// Function to create a new application
 const createApplication = async (
   input: Prisma.ApplicationsOnProjectUncheckedCreateInput
 ) => {
@@ -160,7 +160,7 @@ const createApplication = async (
   if (checkExistingApplicationPriority.length) {
     throw new RequestError(
       StatusCodes.BAD_REQUEST,
-      "You already have a application with that priority or you have applied for that role!"
+      "You already have an application with that priority"
     )
   }
 
@@ -176,7 +176,7 @@ const createApplication = async (
   if (checkExistingApplicationForRole.length) {
     throw new RequestError(
       StatusCodes.BAD_REQUEST,
-      "You have already applied for that position!"
+      "You have already applied for that position"
     )
   }
 
@@ -185,7 +185,6 @@ const createApplication = async (
   })
 }
 
-// Function to update an application by its ID
 const updateApplicationById = async (
   unique: Prisma.ApplicationsOnProjectWhereUniqueInput,
   input: Pick<Prisma.ApplicationsOnProjectCreateInput, "priority" | "body">
@@ -204,7 +203,7 @@ const updateApplicationById = async (
   })
 
   if (!existingApplications) {
-    throw new RequestError(StatusCodes.NOT_FOUND, "No open applications found!")
+    throw new RequestError(StatusCodes.NOT_FOUND, "No open applications found")
   }
 
   for (let i = 0; i < existingApplications.length; i++) {
@@ -215,12 +214,15 @@ const updateApplicationById = async (
       break
     }
   }
+
   // Change the application that is edited in a list of all users all open applications
   for (let i = 0; i < existingApplications.length; i++) {
     const application = existingApplications[i]
+
     if (application && application.id === existingApplication.id) {
       application.priority = input.priority
       application.body = input.body
+
       await client.applicationsOnProject.update({
         where: { id: application.id },
         data: {
@@ -232,7 +234,7 @@ const updateApplicationById = async (
     }
   }
 }
-// Function to delete an application by its ID
+
 const deleteApplicationById = async (
   unique: Prisma.ApplicationsOnProjectWhereUniqueInput
 ) => {

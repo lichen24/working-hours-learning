@@ -1,28 +1,27 @@
+import { permissionMap } from "@/utils/permission"
 import { Privilege } from "@prisma/client"
 import { Request, Response } from "express"
 import { StatusCodes } from "http-status-codes"
 import { z } from "zod"
 import { RequestError } from "../../utils/errors"
-import { permissionMap } from "../../utils/permission"
 import { applicationService } from "./application.service"
 import { applicationValidator } from "./application.validator"
 
-// Function to get all applications
-const getAllApplications = async (_req: Request, res: Response) => {
+const getAllApplications = async (_: Request, res: Response) => {
   const applications = await applicationService.getAllApplications()
   res.status(StatusCodes.OK).json(applications)
 }
 
-//Function to get all open applications
-const getAllOpenApplications = async (_req: Request, res: Response) => {
+const getAllOpenApplications = async (_: Request, res: Response) => {
   const getOpenApplications = await applicationService.getOpenApplications()
   res.status(StatusCodes.OK).json(getOpenApplications)
 }
 
 //Function to get count of open applications
-const getCountOfOpenApplications = async (req: Request, res: Response) => {
-    const getCountOfOpenApplications = await applicationService.getCountOfOpenApplications();
-    res.status(StatusCodes.OK).json({ getCountOfOpenApplications });
+const getCountOfOpenApplications = async (_: Request, res: Response) => {
+  const getCountOfOpenApplications =
+    await applicationService.getCountOfOpenApplications()
+  res.status(StatusCodes.OK).json({ getCountOfOpenApplications })
 }
 
 // Function to get all applications by user's ID
@@ -35,12 +34,14 @@ const getApplicationsByUserId = async (req: Request, res: Response) => {
     typeof applicationValidator.getApplicationsByUserIdValidator
   >["query"]
 
+  // Only PM's and above are permitted to get other user's applications
   if (
-    userId !== req.user?.userId &&
-    !permissionMap[Privilege.PM].includes(req.user!.privilege)
+    !permissionMap[Privilege.PM].includes(req.user!.privilege) &&
+    userId !== req.user?.userId
   ) {
-    throw new RequestError(StatusCodes.FORBIDDEN, " Not allowed")
+    throw new RequestError(StatusCodes.FORBIDDEN, "Insufficient permissions")
   }
+
   const applications = await applicationService.getApplicationsByUserId({
     applicantId: userId,
     status,
@@ -49,9 +50,7 @@ const getApplicationsByUserId = async (req: Request, res: Response) => {
   res.status(StatusCodes.OK).json(applications)
 }
 
-// Function to get application by its ID
-// Takes application's ID from URL parameters
-const getApplication = async (req: Request, res: Response) => {
+const getApplicationById = async (req: Request, res: Response) => {
   const { applicationId } = req.params as z.infer<
     typeof applicationValidator.getApplicationValidator
   >["params"]
@@ -59,32 +58,30 @@ const getApplication = async (req: Request, res: Response) => {
   const application = await applicationService.getApplicationById({
     id: applicationId,
   })
+
+  // Only PM's and above are permitted to get other user's applications
   if (
-    application.applicant.id !== req.user?.userId &&
-    !permissionMap[Privilege.PM].includes(req.user!.privilege)
+    !permissionMap[Privilege.PM].includes(req.user!.privilege) &&
+    application.applicant.id !== req.user?.userId
   ) {
-    throw new RequestError(
-      StatusCodes.FORBIDDEN,
-      "You must be the creator, manager or admin!"
-    )
+    throw new RequestError(StatusCodes.FORBIDDEN, "Insufficient permissions")
   }
+
   res.status(StatusCodes.OK).json(application)
 }
 
-// Function to get applications by project's ID
-// Takes project's ID from URL parameters
 const getApplicationsByProjectId = async (req: Request, res: Response) => {
   const { projectId } = req.params as z.infer<
-    typeof applicationValidator.getApplicationByProjectIdValidator
+    typeof applicationValidator.getApplicationsByProjectIdValidator
   >["params"]
 
   const applications = await applicationService.getApplicationsByProjectId({
     id: projectId,
   })
+
   res.status(StatusCodes.OK).json(applications)
 }
 
-// Get a single open position data
 const getOpenPosition = async (req: Request, res: Response) => {
   const { openPositionId } = req.params as z.infer<
     typeof applicationValidator.getOpenPositionValidator
@@ -97,19 +94,21 @@ const getOpenPosition = async (req: Request, res: Response) => {
   res.status(StatusCodes.OK).json(openPosition)
 }
 
-// Function to get count of open positions in a project
-const getOpenPositionsOnProjectCount = async (req: Request, res: Response) => {
+const getCountOfOpenPositionsOnProject = async (
+  req: Request,
+  res: Response
+) => {
   const { projectId } = req.params as z.infer<
-    typeof applicationValidator.getApplicationByProjectIdValidator
+    typeof applicationValidator.getApplicationsByProjectIdValidator
   >["params"]
 
   const count = await applicationService.getOpenPositionsOnProjectCount({
     id: projectId,
   })
+
   res.status(StatusCodes.OK).json(count)
 }
 
-// Function to create new application to project
 const createApplication = async (req: Request, res: Response) => {
   const body = req.body as z.infer<
     typeof applicationValidator.createApplicationValidator
@@ -132,12 +131,11 @@ const createApplication = async (req: Request, res: Response) => {
   res.sendStatus(StatusCodes.CREATED)
 }
 
-// Function to update application by its ID
-// Takes application's ID from URL parameters
-const updateApplication = async (req: Request, res: Response) => {
+const updateApplicationById = async (req: Request, res: Response) => {
   const { applicationId } = req.params as z.infer<
     typeof applicationValidator.updateApplicationValidator
   >["params"]
+
   const body = req.body as z.infer<
     typeof applicationValidator.updateApplicationValidator
   >["body"]
@@ -147,12 +145,11 @@ const updateApplication = async (req: Request, res: Response) => {
   })
 
   await applicationService.updateApplicationById({ id: applicationId }, body)
-  res.sendStatus(StatusCodes.OK)
+
+  res.sendStatus(StatusCodes.NO_CONTENT)
 }
 
-// Delete application by its ID
-// Takes application's ID from URL parameters
-const deleteApplication = async (req: Request, res: Response) => {
+const deleteApplicationById = async (req: Request, res: Response) => {
   const { applicationId } = req.params as z.infer<
     typeof applicationValidator.getApplicationValidator
   >["params"]
@@ -162,14 +159,12 @@ const deleteApplication = async (req: Request, res: Response) => {
   })
 
   if (application.applicant.id !== req.user?.userId) {
-    throw new RequestError(
-      StatusCodes.FORBIDDEN,
-      "You must be the creator, manager or admin!"
-    )
+    throw new RequestError(StatusCodes.FORBIDDEN, "Insufficient permissions")
   }
 
   await applicationService.deleteApplicationById({ id: applicationId })
-  res.sendStatus(StatusCodes.OK)
+
+  res.sendStatus(StatusCodes.NO_CONTENT)
 }
 
 export const applicationController = {
@@ -177,11 +172,11 @@ export const applicationController = {
   getAllOpenApplications,
   getCountOfOpenApplications,
   getApplicationsByUserId,
-  getApplication,
+  getApplicationById,
   getApplicationsByProjectId,
   getOpenPosition,
-  getOpenPositionsOnProjectCount,
+  getCountOfOpenPositionsOnProject,
   createApplication,
-  updateApplication,
-  deleteApplication,
+  updateApplicationById,
+  deleteApplicationById,
 }

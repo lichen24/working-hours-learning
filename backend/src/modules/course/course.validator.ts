@@ -42,10 +42,17 @@ const updateCourseValidator = z.object({
   }),
 })
 
+const deleteCourseValidator = z.object({
+  params: z.object({
+    courseId: z.string(),
+  }),
+})
+
 export const courseValidator = {
   createCourseValidator,
   updateCourseValidator,
   getCourseValidator,
   getCourseByUserIdValidator,
   addStudentToCourseValidator,
+  deleteCourseValidator,
 }

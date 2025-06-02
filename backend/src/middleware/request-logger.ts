@@ -2,7 +2,7 @@ import { Request, Response, NextFunction } from "express"
 
 const requestLogger = (
   request: Request,
-  response: Response,
+  _: Response,
   next: NextFunction
 ) => {
   console.log("--------------------------------------------------------------")

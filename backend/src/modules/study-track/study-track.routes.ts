@@ -7,10 +7,10 @@ import { studyTrackValidator } from "./study-track.validator"
 
 export const studyTrackRouter = express.Router()
 
-// Get all study tracks
+// Fetch all study tracks
 studyTrackRouter.get("/", studyTrackController.getStudyTracks)
 
-// Get a study track by ID
+// Fetch a study track by it's ID
 studyTrackRouter.get(
   "/:studyTrackId",
   authMiddleware.verifyOrThrow,
@@ -27,12 +27,11 @@ studyTrackRouter.post(
   studyTrackController.createNewStudyTrack
 )
 
-// Delete an existing study track
-
+// Delete a study track by its ID
 studyTrackRouter.delete(
   "/:studyTrackId",
   authMiddleware.verifyOrThrow,
   permissionMiddleware.isAdmin,
   validator(studyTrackValidator.getStudyTrackByIdValidator),
-  studyTrackController.deleteStudyTrack
+  studyTrackController.deleteStudyTrackById
 )

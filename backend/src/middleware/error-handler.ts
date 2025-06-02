@@ -3,7 +3,7 @@ import { RequestError } from "../utils/errors"
 
 const errorHandler: ErrorRequestHandler = (
   err: RequestError,
-  _req,
+  _,
   res,
   _next
 ) => {

@@ -4,13 +4,11 @@ import { z } from "zod"
 import { competenceTrackService } from "./competence-track.service"
 import { competenceTrackValidator } from "./competence-track.validator"
 
-// Function to get all competence tracks
-const getAllCompetenceTracks = async (req: Request, res: Response) => {
+const getAllCompetenceTracks = async (_: Request, res: Response) => {
   const competenceTracks = await competenceTrackService.getAll()
   res.status(StatusCodes.OK).json(competenceTracks)
 }
 
-// Function to get competence track by it's ID
 const getCompetenceTrackById = async (req: Request, res: Response) => {
   const { competenceTrackId } = req.params as z.infer<
     typeof competenceTrackValidator.getCompetenceTrackValidator
@@ -19,21 +17,21 @@ const getCompetenceTrackById = async (req: Request, res: Response) => {
   const competenceTrack = await competenceTrackService.getById({
     id: competenceTrackId,
   })
+
   res.status(StatusCodes.OK).json(competenceTrack)
 }
 
-// Function to create a new competence track
 const createNewCompetenceTrack = async (req: Request, res: Response) => {
   const body = req.body as z.infer<
     typeof competenceTrackValidator.createCompetenceTrackValidator
   >["body"]
 
   await competenceTrackService.create(body)
+
   res.sendStatus(StatusCodes.CREATED)
 }
 
-// Function to update competence track's name as admin by it's ID
-const updateCompetenceTrack = async (req: Request, res: Response) => {
+const updateCompetenceTrackById = async (req: Request, res: Response) => {
   const body = req.body as z.infer<
     typeof competenceTrackValidator.updateCompetenceTrackValidator
   >["body"]
@@ -43,11 +41,11 @@ const updateCompetenceTrack = async (req: Request, res: Response) => {
   >["params"]
 
   await competenceTrackService.update({ id: competenceTrackId }, body)
-  res.sendStatus(StatusCodes.OK)
+
+  res.sendStatus(StatusCodes.NO_CONTENT)
 }
 
-// Function to delete an existing competence track as admin by its ID
-const deleteCompetenceTrack = async (req: Request, res: Response) => {
+const deleteCompetenceTrackById = async (req: Request, res: Response) => {
   const { competenceTrackId } = req.params as z.infer<
     typeof competenceTrackValidator.getCompetenceTrackValidator
   >["params"]
@@ -56,13 +54,14 @@ const deleteCompetenceTrack = async (req: Request, res: Response) => {
     { id: competenceTrackId },
     { competenceTrackId }
   )
-  res.sendStatus(StatusCodes.OK)
+
+  res.sendStatus(StatusCodes.NO_CONTENT)
 }
 
 export const competenceTrackController = {
   getAllCompetenceTracks,
   getCompetenceTrackById,
   createNewCompetenceTrack,
-  updateCompetenceTrack,
-  deleteCompetenceTrack,
+  updateCompetenceTrackById,
+  deleteCompetenceTrackById,
 }

@@ -6,7 +6,7 @@ import { RequestError } from "../utils/errors"
 // https://github.com/expressjs/multer#Usage
 
 export const multipartFormMiddleware = multer({
-  fileFilter(req, file, callback) {
+  fileFilter(_, file, callback) {
     if (!file.originalname.match(/\.(jpg|jpeg|gif|webp|svg)$/)) {
       return callback(
         new RequestError(

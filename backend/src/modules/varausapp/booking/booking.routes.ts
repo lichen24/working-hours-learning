@@ -6,50 +6,49 @@ import { bookingValidator } from "./booking.validator"
 
 export const bookingRouter = express.Router()
 
-// Get all bookings
+// Fetch all bookings
 bookingRouter.get(
   "/all",
   authMiddleware.verifyOrThrow,
-  bookingController.getBookings
+  bookingController.getAll
 )
 
-// Get a booking by Id
+// Fetch a booking by ID
 bookingRouter.get(
   "/by-booking/:bookingId",
   authMiddleware.verifyOrThrow,
   validator(bookingValidator.getBookingByIdValidator),
-  bookingController.getBookingById
+  bookingController.getById
 )
 
-// Get all bookings by the reserved item/space/computer
+// Fetch all bookings for a reservable item
 bookingRouter.get(
   "/by-reservable/:reservableId",
   authMiddleware.verifyOrThrow,
   validator(bookingValidator.getBookingsByReservableIdValidator),
-  bookingController.getBookingsByReservableId
+  bookingController.getByReservableId
 )
 
-// Get bookings by user id
+// Fetch all bookings by user ID
 bookingRouter.get(
   "/by-user/:userId",
   authMiddleware.verifyOrThrow,
   validator(bookingValidator.getBookingsByUserIdValidator),
-  bookingController.getBookingsByUserId
+  bookingController.getByUserId
 )
 
-// Create a booking
+// Create a new booking
 bookingRouter.post(
   "/:reservableId",
   authMiddleware.verifyOrThrow,
   validator(bookingValidator.createBookingValidator),
-  bookingController.createBooking
+  bookingController.createByReservableId
 )
 
-// Delete a booking
-// This route has permission check in controller.
+// Delete a booking by ID
 bookingRouter.delete(
   "/:bookingId",
   authMiddleware.verifyOrThrow,
   validator(bookingValidator.deleteBookingValidator),
-  bookingController.deleteBooking
+  bookingController.deleteById
 )

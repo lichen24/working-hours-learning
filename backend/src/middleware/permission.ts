@@ -9,72 +9,72 @@ Handles user permissions for list on which account have access to what check /ut
 */
 
 const hasPrivilege = (privilege: Privilege) => {
-  return (req: Request, res: Response, next: NextFunction) => {
+  return (req: Request, _: Response, next: NextFunction) => {
     const user = req.user
 
     if (!permissionMap[privilege].includes(user!.privilege)) {
-      throw new RequestError(StatusCodes.FORBIDDEN, "Invalid token")
+      throw new RequestError(StatusCodes.FORBIDDEN, "Insufficient permissions")
     }
 
     next()
   }
 }
 
-const isSome = (req: Request, res: Response, next: NextFunction) => {
+const isSome = (req: Request, _: Response, next: NextFunction) => {
   const user = req.user
 
   if (!permissionMap[Privilege.SOME].includes(user!.privilege)) {
-    throw new RequestError(StatusCodes.FORBIDDEN, "Invalid token")
+    throw new RequestError(StatusCodes.FORBIDDEN, "Insufficient permissions")
   }
 
   next()
 }
 
-const isQA = (req: Request, res: Response, next: NextFunction) => {
+const isQA = (req: Request, _: Response, next: NextFunction) => {
   const user = req.user
 
   if (!permissionMap[Privilege.QA].includes(user!.privilege)) {
-    throw new RequestError(StatusCodes.FORBIDDEN, "Invalid token")
+    throw new RequestError(StatusCodes.FORBIDDEN, "Insufficient permissions")
   }
 
   next()
 }
 
-const isPM = (req: Request, res: Response, next: NextFunction) => {
+const isPM = (req: Request, _: Response, next: NextFunction) => {
   const user = req.user
 
   if (!permissionMap[Privilege.PM].includes(user!.privilege)) {
-    throw new RequestError(StatusCodes.FORBIDDEN, "Invalid token")
+    throw new RequestError(StatusCodes.FORBIDDEN, "Insufficient permissions")
   }
 
   next()
 }
 
-const isAdmin = (req: Request, res: Response, next: NextFunction) => {
+const isAdmin = (req: Request, _: Response, next: NextFunction) => {
   const user = req.user
 
   if (!permissionMap[Privilege.ADMIN].includes(user!.privilege)) {
-    throw new RequestError(StatusCodes.FORBIDDEN, "Invalid token")
+    throw new RequestError(StatusCodes.FORBIDDEN, "Insufficient permissions")
   }
 
   next()
 }
 
-const isTeacher = (req: Request, res: Response, next: NextFunction) => {
+const isTeacher = (req: Request, _: Response, next: NextFunction) => {
   const user = req.user
 
   if (!permissionMap[Privilege.TEACHER].includes(user!.privilege)) {
-    throw new RequestError(StatusCodes.FORBIDDEN, "Invalid token")
+    throw new RequestError(StatusCodes.FORBIDDEN, "Insufficient permissions")
   }
 
   next()
 }
 
-const isSuperAdmin = (req: Request, res: Response, next: NextFunction) => {
+const isSuperAdmin = (req: Request, _: Response, next: NextFunction) => {
   const user = req.user
 
   if (!permissionMap[Privilege.SUPERADMIN].includes(user!.privilege)) {
-    throw new RequestError(StatusCodes.FORBIDDEN, "Invalid token")
+    throw new RequestError(StatusCodes.FORBIDDEN, "Insufficient permissions")
   }
 
   next()
