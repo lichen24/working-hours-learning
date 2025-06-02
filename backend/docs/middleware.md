@@ -19,7 +19,7 @@ If validation fails, the Zod Error object is send in the response with a message
 
 **Example:**
 
-```typescript
+```ts
 const createUserValidation = z.object({
   body: z.object({
     firstName: z.string().min(2).max(50);,
@@ -55,7 +55,7 @@ When throwing errors you should use the RequestError error object
 
 **Example:**
 
-```typescript
+```ts
 if (!user) {
   throw new RequestError(StatusCodes.BAD_REQUEST, "User not found.")
 }
@@ -84,7 +84,7 @@ For images you should use sharp to transform the images to a more optimized form
 
 **Example:**
 
-```typescript
+```ts
 const newImageBuffer = await sharp(imageBuffer)
   .resize(256, 256)
   .webp()
@@ -98,7 +98,7 @@ If it fails it will give error telling no authentication
 
 **Example:**
 
-```typescript
+```ts
 projectWeekRouter.post(
   "/projectWeek",
   authMiddleware.verifyOrThrow,
