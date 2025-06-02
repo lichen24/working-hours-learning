@@ -53,8 +53,8 @@ export const FormContent = ({
   studentPage,
 }: Props) => {
   return (
-    <Flex justifyContent="space-between" width="100%" gap="5" flexDir="column">
-      <Flex justifyContent="space-between" width="100%" gap="5">
+    <Flex justifyContent="space-between" width="100%" gap="1" flexDir="column">
+      <Flex justifyContent="space-between" width="100%" gap="1">
         <InputField
           label="First Name"
           placeholder="First Name"
@@ -62,6 +62,7 @@ export const FormContent = ({
           icon={NameIcon}
           value={firstName}
           onChange={(e) => setFirstName(e.target.value)}
+          
         />
 
         <InputField

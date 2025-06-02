@@ -52,7 +52,7 @@ export const InputField = ({
           border="1px solid #E9ECEF"
           borderRadius="full"
           fontSize="16px"
-          height="56px"
+          height="50px"
           pl="48px"
         />
       </InputGroup>

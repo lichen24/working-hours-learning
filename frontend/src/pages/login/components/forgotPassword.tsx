@@ -20,39 +20,36 @@ import {
   InputLeftElement,
 } from "@chakra-ui/react"
 
-export const forgotPassword = () => {
+export const ForgotPassword = () => {
   const [email, setEmail] = useState("")
-  const [bigScreen] = useMediaQuery("(min-width: 1600px)")
-  const [smallScreen] = useMediaQuery("(max-width: 1600px)")
+  const [isBigScreen] = useMediaQuery("(min-width: 1920px)")
 
   return (
     <Flex w="100%" maxW="1920px" h="940px">
-      {bigScreen && (
-        <Box display={{ base: "none", md: "block" }} w="50%" h="100%">
+      {isBigScreen && (
+        <Box width="960px" height="940px">
           <Image
             src={loginscreen}
             alt="A person with their face obscured is sitting in front of a laptop with lines of code on the screen,
               indicating they are programming. The environment suggests a modern 
               office setting with reflections of code on the glass surface behind them. There is also a disposable coffee cup on the table,
               adding to the work environment ambiance."
-            w="100%"
-            h="100%"
+            width="960px"
+            height="940px"
             objectFit="cover"
           />
         </Box>
       )}
-      {smallScreen && (
+      {!isBigScreen && (
         <Box position="absolute" top="16px" left="16px">
           <Image src={PGlogo} alt="Project Gate Logo" w="100%" />
         </Box>
       )}
-      <Center w={bigScreen ? "50%" : "100%"} h="100%">
+      <Center w={isBigScreen ? "calc(100% - 960px)" : "100%"} h="100%">
         <Box
           w="520px"
           h="auto"
           minHeight="643px"
-          position="absolute"
-          top="148px"
           pt="40px"
           display="flex"
           border="1px solid"

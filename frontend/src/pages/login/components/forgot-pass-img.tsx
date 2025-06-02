@@ -4,18 +4,18 @@ import forgotPassHero from "../../../assets/loginscreen.png"
 import projectGateLogo from "../../../assets/project-gate-full-logo.svg"
 
 export const ForgotPassImg = () => {
-  const [isBigScreen] = useMediaQuery("(min-width: 1600px)")
+  const [isBigScreen] = useMediaQuery("(min-width: 1920px)")
 
   return (
     <Flex minH="100vh">
       {isBigScreen && (
-        <Box overflow="hidden" position="relative">
+        <Box overflow="hidden" position="relative" width="960px" height="940px">
           <Image
             src={forgotPassHero}
             alt="Forgot password hero image"
             objectFit="cover"
-            height="full"
-            width="50vw"
+            width="960px"
+            height="940px"
           />
         </Box>
       )}
