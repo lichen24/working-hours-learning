@@ -38,12 +38,17 @@ export const Login = () => {
   const [bigScreen] = useMediaQuery("(min-width: 1600px)")
   const [smallScreen] = useMediaQuery("(max-width: 1600px)")
   const [openModal, setOpenModal] = useState(false)
+  const [tabIndex, setTabIndex] = useState(0) 
 
   const login = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault()
 
     try {
-      const success = await signIn(email, password)
+      const loginEmail = email
+      const loginPassword = password
+
+      // Attempt to sign in with the provided credentials
+      const success = await signIn(loginEmail, loginPassword)
       if (success) {
         await router.invalidate()
       } else {
@@ -114,13 +119,18 @@ export const Login = () => {
             alignItems="center"
           >
             <LoginHeader />
-            <Tabs isFitted variant="line" minW="440px">
+            <Tabs isFitted 
+              variant="line" 
+              minW="440px" 
+              index={tabIndex} 
+              onChange={setTabIndex}
+              >
               <TabList gap="8px">
                 <Tab fontWeight="600" fontSize="16px">
                   Project Gate 2.0
                 </Tab>
                 <Tab fontWeight="600" fontSize="16px" color="#8385A4">
-                  Varaus App
+                  Admin login
                 </Tab>
               </TabList>
             </Tabs>
@@ -140,7 +150,7 @@ export const Login = () => {
                       pl="48px"
                       h="56px"
                       type="email"
-                      placeholder="Enter your school e-mail"
+                      placeholder={tabIndex === 1 ? "Enter e-mail" : "Enter e-mail"}
                       value={email}
                       onChange={(e) => setEmail(e.target.value)}
                       borderRadius="150px"
@@ -192,7 +202,7 @@ export const Login = () => {
                     </Link>
                   </HStack>
                 </FormControl>
-              </VStack>
+            </VStack>
 
               <VStack>
                 <Button
