@@ -1,6 +1,6 @@
 import { useAuth } from "@/hooks/use-auth"
+import { Privilege } from "@/types/user/enums"
 import { useRouter } from "@tanstack/react-router"
-import { Privilege } from "@/types/auth"
 
 /*
 This component is used in routes to make sure user cannot access admin routes

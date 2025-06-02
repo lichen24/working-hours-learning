@@ -20,14 +20,14 @@ import {
   VStack,
 } from "@chakra-ui/react"
 import { useRouter } from "@tanstack/react-router"
-import { FormEvent, useState, useEffect } from "react"
+import { FormEvent, useEffect, useState } from "react"
 import lock from "../../assets/lock.png"
 import loginscreen from "../../assets/loginscreen.png"
 import PGlogo from "../../assets/project-gate-full-logo.svg"
 import sms from "../../assets/sms.png"
+import { ErrorMessage } from "../../components/error-message"
 import { useAuth } from "../../hooks/use-auth"
 import { LoginHeader } from "./components/loginHeader"
-import { ErrorMessage } from "../../components/error-message"
 
 export const Login = () => {
   const { signIn } = useAuth()
@@ -42,14 +42,12 @@ export const Login = () => {
   const login = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault()
 
+    // FIXME: Matteus - I will refactor this in @feat/graceful-errors
     try {
-      const success = await signIn(email, password)
-      if (success) {
-        await router.invalidate()
-      } else {
-        localStorage.setItem("openModal", "true")
-      }
+      await signIn(email, password)
+      await router.invalidate()
     } catch (error) {
+      // localStorage.setItem("openModal", "true")
       toast({
         title: "Unexpected error",
         description: "Something went wrong, please try again later.",

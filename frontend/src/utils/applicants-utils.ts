@@ -1,4 +1,4 @@
-import { ExtendedApplicant } from "@/types/profile"
+import { ExtendedApplicant } from "@/types/user/response"
 
 export const filterApplicants = (
   applicants: ExtendedApplicant[],

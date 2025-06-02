@@ -1,16 +1,15 @@
-import { Box, Text, Divider } from "@chakra-ui/react";
+import { Box, Text, Divider } from "@chakra-ui/react"
 
 export const InstagramCard = () => {
   return (
     <Box
-    background= "#FFF"
-    width="100px"
-    maxWidth="480px"
-    minWidth="326px"
-    margin="auto"
-    boxShadow="0 0 1px 0 rgba(0,0,0,0.5), 0 1px 10px 0 rgba(0,0,0,0.15)"
-    borderRadius="3px"
-      
+      background="#FFF"
+      width="100px"
+      maxWidth="480px"
+      minWidth="326px"
+      margin="auto"
+      boxShadow="0 0 1px 0 rgba(0,0,0,0.5), 0 1px 10px 0 rgba(0,0,0,0.15)"
+      borderRadius="3px"
     >
       <Text ml={4} my={3} size="md">
         Instagram Feeds
@@ -22,7 +21,6 @@ export const InstagramCard = () => {
         height="600px"
         frameBorder="0"
         scrolling="no"
-        allowTransparency
         style={{
           border: "none",
           overflow: "hidden",
@@ -30,5 +28,5 @@ export const InstagramCard = () => {
         }}
       ></iframe>
     </Box>
-  );
-};
+  )
+}

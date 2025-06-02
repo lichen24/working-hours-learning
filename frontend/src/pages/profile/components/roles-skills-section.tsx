@@ -1,12 +1,14 @@
+import { Role } from "@/types/role/response"
+import { RoleOnUser, SkillOnUser, User } from "@/types/user/response"
 import { Flex, FormControl, FormLabel } from "@chakra-ui/react"
 import { Dispatch, SetStateAction, useEffect, useState } from "react"
-import { Profile, RoleOnUser, SkillOnUser } from "../../../types/profile"
 import { MenuElement } from "./drop-down-menu-element"
+import { Skill } from "@/types/skill/response"
 
 interface RoleProps {
-  profile: Profile
-  setProfile: Dispatch<SetStateAction<Profile>>
-  roles: RoleOnUser[]
+  profile: User
+  setProfile: Dispatch<SetStateAction<User>>
+  roles: Role[]
 }
 
 export const SelectRoles = ({ profile, setProfile, roles }: RoleProps) => {
@@ -76,9 +78,9 @@ export const SelectRoles = ({ profile, setProfile, roles }: RoleProps) => {
 }
 
 interface SkillProps {
-  profile: Profile
-  setProfile: Dispatch<SetStateAction<Profile>>
-  skills: SkillOnUser[]
+  profile: User
+  setProfile: Dispatch<SetStateAction<User>>
+  skills: Skill[]
 }
 
 export const SelectSkills = ({ profile, setProfile, skills }: SkillProps) => {

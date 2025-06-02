@@ -1,8 +1,6 @@
 import { RouterProvider, createRouter } from "@tanstack/react-router"
 import { useAuth } from "./hooks/use-auth"
 import { routeTree } from "./routeTree.gen"
-import { eventServices } from "./services/API/event-some"
-import { useEffect } from "react"
 
 const router = createRouter({
   routeTree,

@@ -1,12 +1,13 @@
+import { userAPI } from "@/services/API/user"
+import { StudentStatus } from "@/types/user/enums"
+import { Student } from "@/types/user/response"
+import { useEffect, useState } from "react"
 import { AdminTable } from "../../components/admin-table"
-import { useState, useEffect } from "react"
 import {
-  StudentTableContent,
   GraduatedStudentTableContent,
+  StudentTableContent,
 } from "./student-table-content"
 import { TableControls } from "./student-table-controls"
-import { getStudents } from "@/services/API/admin"
-import { Student } from "@/types/admin"
 
 export const StudentTable = () => {
   const [active, setActive] = useState("Active Students")
@@ -17,12 +18,12 @@ export const StudentTable = () => {
   useEffect(() => {
     const fetchStudents = async () => {
       try {
-        const students = await getStudents(
+        const students = await userAPI.getActiveStudents(
           active.includes("Graduated")
-            ? "GRADUATED"
+            ? StudentStatus.GRADUATED
             : active.includes("Inactive")
-              ? "INACTIVE"
-              : "ACTIVE"
+              ? StudentStatus.INACTIVE
+              : StudentStatus.ACTIVE
         )
 
         setStudents(students)
@@ -35,13 +36,16 @@ export const StudentTable = () => {
 
   // Sorts student table contents by last name or availability when sort icon is clicked
   const handleSort = (header: string) => {
-    let sortedStudents = [...students]
+    const sortedStudents = [...students]
 
     if (header === "Name") {
       sortedStudents.sort((a, b) => {
+        const lastA = a.user?.lastName ?? ""
+        const lastB = b.user?.lastName ?? ""
+
         return sortByName === "asc"
-          ? a.user.lastName.localeCompare(b.user.lastName)
-          : b.user.lastName.localeCompare(a.user.lastName)
+          ? lastA.localeCompare(lastB)
+          : lastB.localeCompare(lastA)
       })
 
       setSortByName(sortByName === "asc" ? "desc" : "asc")
@@ -50,8 +54,8 @@ export const StudentTable = () => {
     if (header === "Available For Project") {
       sortedStudents.sort((a, b) => {
         return sortByAvailability === "asc"
-          ? Number(a.user.isAvailable) - Number(b.user.isAvailable)
-          : Number(b.user.isAvailable) - Number(a.user.isAvailable)
+          ? Number(a.user?.isAvailable) - Number(b.user?.isAvailable)
+          : Number(b.user?.isAvailable) - Number(a.user?.isAvailable)
       })
 
       setSortByAvailability(sortByAvailability === "asc" ? "desc" : "asc")

@@ -1,4 +1,4 @@
-import { AdminLayout } from "@/Layouts/admin"
+import { AdminLayout } from "@/layouts/admin"
 import { Flex, Heading } from "@chakra-ui/react"
 import { ResourcesTableContent } from "./components/resources-table-content"
 
