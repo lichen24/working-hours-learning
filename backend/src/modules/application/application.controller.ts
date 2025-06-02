@@ -19,6 +19,12 @@ const getAllOpenApplications = async (_req: Request, res: Response) => {
   res.status(StatusCodes.OK).json(getOpenApplications)
 }
 
+//Function to get count of open applications
+const getCountOfOpenApplications = async (req: Request, res: Response) => {
+    const getCountOfOpenApplications = await applicationService.getCountOfOpenApplications();
+    res.status(StatusCodes.OK).json({ getCountOfOpenApplications });
+}
+
 // Function to get all applications by user's ID
 const getApplicationsByUserId = async (req: Request, res: Response) => {
   const { userId } = req.params as z.infer<
@@ -169,6 +175,7 @@ const deleteApplication = async (req: Request, res: Response) => {
 export const applicationController = {
   getAllApplications,
   getAllOpenApplications,
+  getCountOfOpenApplications,
   getApplicationsByUserId,
   getApplication,
   getApplicationsByProjectId,

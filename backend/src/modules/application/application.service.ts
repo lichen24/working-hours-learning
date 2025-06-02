@@ -24,6 +24,14 @@ const getOpenApplications = async () => {
   return getOpenApplications
 }
 
+//Function to get count of open applications
+const getCountOfOpenApplications = async () => {
+  const count = await client.applicationsOnProject.count({
+    where: { status: "OPEN" },
+  })
+  return count
+}
+
 // Function to get all applications by user's ID
 const getApplicationsByUserId = async (
   input: Prisma.ApplicationsOnProjectWhereInput
@@ -240,6 +248,7 @@ const deleteApplicationById = async (
 export const applicationService = {
   getAllApplications,
   getOpenApplications,
+  getCountOfOpenApplications,
   getApplicationsByUserId,
   getApplicationById,
   getApplicationsByProjectId,

@@ -225,30 +225,30 @@ async function main() {
   }
 
   for (const memberPosition of hardcodedProjectPositions) {
-      try {
-        await client.projectMemberPosition.create({
-          data: {
-            ...memberPosition,
-            roles: {
-              createMany: {
-                data: memberPosition.roles.map((roleId) => ({
-                  roleId,
-                  projectPhaseId: memberPosition.projectPhaseId,
-                })),
-              },
+    try {
+      await client.projectMemberPosition.create({
+        data: {
+          ...memberPosition,
+          roles: {
+            createMany: {
+              data: memberPosition.roles.map((roleId) => ({
+                roleId,
+                projectPhaseId: memberPosition.projectPhaseId,
+              })),
             },
           },
-        })
-        console.log(
-          `Created member position "${memberPosition.userId}" on project for user "${memberPosition.userId}"`
-        )
-      } catch (err) {
-        console.log(err)
-        console.error(
-          `Failed to create member position "${memberPosition.userId}" on project for user "${memberPosition.userId}"`
-        )
-      }
+        },
+      })
+      console.log(
+        `Created member position "${memberPosition.userId}" on project for user "${memberPosition.userId}"`
+      )
+    } catch (err) {
+      console.log(err)
+      console.error(
+        `Failed to create member position "${memberPosition.userId}" on project for user "${memberPosition.userId}"`
+      )
     }
+  }
 
   const statusTypes = [
     ApplicationStatus.OPEN,
