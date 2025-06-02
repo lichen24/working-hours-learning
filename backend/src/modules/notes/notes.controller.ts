@@ -20,7 +20,7 @@ const getNotesByUser = async (req: Request, res: Response) => {
 const createNote = async (req: Request, res: Response) => {
   const body = req.body as z.infer<
     typeof notesValidator.createNoteValidator
-    >["body"]
+  >["body"]
   const noteData = {
     note: body.note,
     targetUsername: { connect: { id: body.userTarget } },

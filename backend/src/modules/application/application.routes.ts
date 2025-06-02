@@ -23,6 +23,14 @@ applicationRouter.get(
   applicationController.getAllOpenApplications
 )
 
+//Function to get count of open applications
+applicationRouter.get(
+  "/open/count",
+  authMiddleware.verifyOrThrow,
+  permissionMiddleware.isAdmin,
+  applicationController.getCountOfOpenApplications
+)
+
 // Function to get all applications for a user
 applicationRouter.get(
   "/user/:userId",

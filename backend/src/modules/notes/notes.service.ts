@@ -24,7 +24,7 @@ const createNote = async (input: Prisma.NoteCreateInput) => {
 }
 
 // Updates an existing note identified by noteId.
-const updateNote = async(
+const updateNote = async (
   unique: Prisma.NoteWhereUniqueInput,
   input: Prisma.NoteUpdateInput
 ) => {
