@@ -7,7 +7,7 @@ import { skillValidator } from "./skill.validator"
 
 export const skillRouter = express.Router()
 
-// Get all skills
+// Fetch all skills
 skillRouter.get("/", authMiddleware.verifyOrThrow, skillController.getAllSkills)
 
 // Create a new skill
@@ -19,77 +19,77 @@ skillRouter.post(
   skillController.createSkill
 )
 
-//Update a skill
-skillRouter.put(
-  "/:skillId",
-  authMiddleware.verifyOrThrow,
-  permissionMiddleware.isAdmin,
-  validator(skillValidator.updateSkillValidator),
-  skillController.updateSkill
-)
-
-// add skill on role
+// Add a skill to a role by skill ID
 skillRouter.post(
   "/:skillId/add",
   authMiddleware.verifyOrThrow,
   permissionMiddleware.isAdmin,
   validator(skillValidator.addSkillOnRoleValidator),
-  skillController.addSkillOnRole
+  skillController.addSkillOnRoleById
 )
 
-// add skill on project
+// Add a skill to a project by skill ID
 skillRouter.post(
   "/:skillId/add-on-project",
   authMiddleware.verifyOrThrow,
   permissionMiddleware.isAdmin,
   validator(skillValidator.addSkillOnProjectValidator),
-  skillController.addSkillOnProject
+  skillController.addSkillOnProjectById
 )
 
-//add skill on user
+// Update a skill by ID
+skillRouter.put(
+  "/:skillId",
+  authMiddleware.verifyOrThrow,
+  permissionMiddleware.isAdmin,
+  validator(skillValidator.updateSkillValidator),
+  skillController.updateSkillById
+)
+
+// Add a skill to a user by user ID
 skillRouter.put(
   "/:userId/add",
   authMiddleware.verifyOrThrow,
   validator(skillValidator.addSkillOnUserValidator),
-  skillController.addSkillOnUser
+  skillController.addSkillOnUserByUserId
 )
 
-// change skill type
+// Change the type of a skill by skill ID
 skillRouter.put(
   "/:skillId/change-type",
   authMiddleware.verifyOrThrow,
   permissionMiddleware.isAdmin,
   validator(skillValidator.getSkillByIdValidator),
-  skillController.changeSkillType
+  skillController.changeSkillTypeById
 )
 
-// remove skill from role
+// Remove a skill from a role by skill ID
 skillRouter.delete(
   "/remove-from-role/:skillId/",
   authMiddleware.verifyOrThrow,
   permissionMiddleware.isAdmin,
   validator(skillValidator.removeSkillOnRoleValidator),
-  skillController.removeSkillOnRole
+  skillController.removeSkillOnRoleById
 )
 
-// remove skill from project
+// Remove a skill from a project by skill ID
 skillRouter.delete(
   "/remove-from-project/:skillId",
   authMiddleware.verifyOrThrow,
   permissionMiddleware.isAdmin,
   validator(skillValidator.removeSkillOnProjectValidator),
-  skillController.removeSkillOnProject
+  skillController.removeSkillOnProjectById
 )
 
-//remove skill from user
+// Remove a skill from a user by user ID
 skillRouter.delete(
   "/remove-from-user/:userId/",
   authMiddleware.verifyOrThrow,
   validator(skillValidator.removeSkillOnUserValidator),
-  skillController.removeSkillOnUser
+  skillController.removeSkillOnUserByUserId
 )
 
-// Delete a skill
+// Delete a skill by ID
 skillRouter.delete(
   "/:skillId",
   authMiddleware.verifyOrThrow,

@@ -7,18 +7,18 @@ import { roleValidator } from "./role.validator"
 
 export const roleRouter = express.Router()
 
-// Get all roles
+// Fetch all roles
 roleRouter.get("/", authMiddleware.verifyOrThrow, roleController.getAllRoles)
 
-// Get role by ID
+// Fetch a role by ID
 roleRouter.get(
   "/:roleId",
   authMiddleware.verifyOrThrow,
   validator(roleValidator.getRoleValidator),
-  roleController.getRole
+  roleController.getRoleById
 )
 
-// Create a role
+// Create a new role
 roleRouter.post(
   "/",
   authMiddleware.verifyOrThrow,
@@ -27,36 +27,36 @@ roleRouter.post(
   roleController.createRole
 )
 
-//Update a role
+// Update a role by ID
 roleRouter.put(
   "/:roleId",
   authMiddleware.verifyOrThrow,
   permissionMiddleware.isAdmin,
   validator(roleValidator.updateRoleValidator),
-  roleController.updateRole
+  roleController.updateRoleById
 )
 
-//add role on a user
+// Add a role to a user by user ID
 roleRouter.put(
   "/:userId/add",
   authMiddleware.verifyOrThrow,
   validator(roleValidator.addRoleOnUserValidator),
-  roleController.addRoleOnUser
+  roleController.addRoleOnUserByUserId
 )
 
-//Remove role from user
+// Remove a role from a user by user ID
 roleRouter.delete(
   "/:userId/remove",
   authMiddleware.verifyOrThrow,
   validator(roleValidator.removeRoleOnUserValidator),
-  roleController.removeRoleOnUser
+  roleController.removeRoleOnUserByUserId
 )
 
-//Delete a role
+// Delete a role by ID
 roleRouter.delete(
   "/:roleId",
   authMiddleware.verifyOrThrow,
   permissionMiddleware.isAdmin,
-  validator(roleValidator.getRoleValidator),
-  roleController.deleteRole
+  validator(roleValidator.deleteRoleValidator),
+  roleController.deleteRoleById
 )

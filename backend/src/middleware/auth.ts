@@ -17,7 +17,7 @@ import {
  *
  * If verification fails, continue handling the request without the req.user having been set.
  */
-function verifyAndContinue(req: Request, res: Response, next: NextFunction) {
+const verifyAndContinue = (req: Request, res: Response, next: NextFunction) => {
   const token = req.cookies[JWT_ACCESS_TOKEN_COOKIE] as string
 
   if (!token) {
@@ -33,11 +33,13 @@ function verifyAndContinue(req: Request, res: Response, next: NextFunction) {
         res.clearCookie("auth-token")
         return next()
       }
+
       req.user = decoded as JwtTokenPayload
 
       const user = await client.user.findUnique({
         where: { id: req.user.userId },
       })
+
       if (!user) {
         res.clearCookie("auth-token")
         throw new RequestError(StatusCodes.UNAUTHORIZED, "Invalid token")
@@ -48,7 +50,7 @@ function verifyAndContinue(req: Request, res: Response, next: NextFunction) {
   )
 }
 
-function verifyOrThrow(req: Request, res: Response, next: NextFunction) {
+const verifyOrThrow = (req: Request, res: Response, next: NextFunction) => {
   const token = req.cookies[JWT_ACCESS_TOKEN_COOKIE] as string
 
   if (!token) {
@@ -64,11 +66,13 @@ function verifyOrThrow(req: Request, res: Response, next: NextFunction) {
         res.clearCookie("auth-token")
         throw new RequestError(StatusCodes.UNAUTHORIZED, "Invalid token")
       }
+
       req.user = decoded as JwtTokenPayload
 
       const user = await client.user.findUnique({
         where: { id: req.user.userId },
       })
+
       if (!user) {
         res.clearCookie("auth-token")
         throw new RequestError(StatusCodes.UNAUTHORIZED, "Invalid token")

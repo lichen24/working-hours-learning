@@ -3,29 +3,24 @@ import { StatusCodes } from "http-status-codes"
 import { client } from "../../../db/prisma"
 import { RequestError } from "../../../utils/errors"
 
-// Function to get all reservables
 const getAll = async (reservableType?: ReservableType) => {
   return await client.reservable.findMany({
     where: { type: reservableType },
   })
 }
 
-// Function to get reservable by its ID
 const getById = async (unique: Prisma.ReservableWhereUniqueInput) => {
   const existingReservable = await client.reservable.findUnique({
     where: unique,
   })
 
   if (!existingReservable) {
-    throw new RequestError(
-      StatusCodes.NOT_FOUND,
-      "Reservable with that ID not found!"
-    )
+    throw new RequestError(StatusCodes.NOT_FOUND, "Reservable not found")
   }
+
   return existingReservable
 }
 
-// Create a new reservable item
 const create = async (input: Prisma.ReservableCreateInput) => {
   const existingReservable = await client.reservable.findFirst({
     where: { name: input.name },
@@ -33,14 +28,14 @@ const create = async (input: Prisma.ReservableCreateInput) => {
 
   if (existingReservable) {
     throw new RequestError(
-      StatusCodes.BAD_REQUEST,
-      "There is a reservable with that name already!"
+      StatusCodes.CONFLICT,
+      "Reservable name already in use"
     )
   }
+
   return await client.reservable.create({ data: input })
 }
 
-// Function to update a reservable by its ID
 const update = async (
   unique: Prisma.ReservableWhereUniqueInput,
   input: Prisma.ReservableUpdateInput
@@ -50,10 +45,7 @@ const update = async (
   })
 
   if (!existingReservable) {
-    throw new RequestError(
-      StatusCodes.NOT_FOUND,
-      "Reservable with that ID not found!"
-    )
+    throw new RequestError(StatusCodes.NOT_FOUND, "Reservable not found")
   }
 
   return await client.reservable.update({
@@ -62,17 +54,13 @@ const update = async (
   })
 }
 
-// Function to delete a reservable by its ID
 const remove = async (unique: Prisma.ReservableWhereUniqueInput) => {
   const existingReservable = await client.reservable.findUnique({
     where: unique,
   })
 
   if (!existingReservable) {
-    throw new RequestError(
-      StatusCodes.NOT_FOUND,
-      "Reservable with that ID not found!"
-    )
+    throw new RequestError(StatusCodes.NOT_FOUND, "Reservable not found")
   }
 
   await client.reservable.delete({

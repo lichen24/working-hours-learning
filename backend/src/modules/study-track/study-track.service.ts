@@ -3,39 +3,35 @@ import { StatusCodes } from "http-status-codes"
 import { client } from "../../db/prisma"
 import { RequestError } from "../../utils/errors"
 
-// Function to get all study tracks
 const getAll = async () => {
   const studyTracks = await client.studyTrack.findMany()
 
   if (!studyTracks.length) {
-    throw new RequestError(StatusCodes.NOT_FOUND, "Study tracks not found!")
+    throw new RequestError(StatusCodes.NOT_FOUND, "No study tracks found")
   }
+
   return studyTracks
 }
 
-// Function to get a single study track by ID
 const getStudyTrackById = async (unique: Prisma.StudyTrackWhereUniqueInput) => {
   const studyTrack = await client.studyTrack.findUnique({
     where: unique,
   })
 
   if (!studyTrack) {
-    throw new RequestError(StatusCodes.NOT_FOUND, "Study track not found!")
+    throw new RequestError(StatusCodes.NOT_FOUND, "Study track not found")
   }
+
   return studyTrack
 }
 
-// Function to create a new study track
 const create = async (input: Prisma.StudyTrackUncheckedCreateInput) => {
   const existingStudyTrack = await client.studyTrack.findUnique({
     where: { fullName: input.fullName, shortName: input.shortName },
   })
 
   if (existingStudyTrack) {
-    throw new RequestError(
-      StatusCodes.BAD_REQUEST,
-      "Study track already exists!"
-    )
+    throw new RequestError(StatusCodes.CONFLICT, "Study track already exists")
   }
 
   await client.studyTrack.create({
@@ -52,7 +48,7 @@ const deleteById = async (
   })
 
   if (!existingStudyTrack) {
-    throw new RequestError(StatusCodes.NOT_FOUND, "Study track not found!")
+    throw new RequestError(StatusCodes.NOT_FOUND, "Study track not found")
   }
 
   await client.studentProfile.updateMany({

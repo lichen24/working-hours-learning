@@ -4,7 +4,6 @@ import cron from "node-cron"
 import { client } from "../../../db/prisma"
 import { RequestError } from "../../../utils/errors"
 
-// Function to get all bookings
 const getAll = async () => {
   return await client.booking.findMany({
     include: {
@@ -20,7 +19,6 @@ const getAll = async () => {
   })
 }
 
-// Function to get a booking by its ID
 const getById = async (unique: Prisma.BookingWhereUniqueInput) => {
   const booking = await client.booking.findUnique({
     where: unique,
@@ -31,12 +29,12 @@ const getById = async (unique: Prisma.BookingWhereUniqueInput) => {
   })
 
   if (!booking) {
-    throw new RequestError(StatusCodes.NOT_FOUND, "Booking not found!")
+    throw new RequestError(StatusCodes.NOT_FOUND, "Booking not found")
   }
+
   return booking
 }
 
-// Function to get all bookings by reservable's ID
 const getAllByReservableId = async (input: Prisma.BookingWhereInput) => {
   return await client.booking.findMany({
     where: input,
@@ -53,7 +51,6 @@ const getAllByReservableId = async (input: Prisma.BookingWhereInput) => {
   })
 }
 
-// Function to get bookings by user's ID
 const getByUserId = async (input: Prisma.BookingWhereInput) => {
   return await client.booking.findMany({
     where: input,
@@ -64,23 +61,19 @@ const getByUserId = async (input: Prisma.BookingWhereInput) => {
   })
 }
 
-// Function to create a new booking
 const create = async (input: Prisma.BookingUncheckedCreateInput) => {
   const reservable = await client.reservable.findUnique({
     where: { id: input.reservableId },
   })
 
   if (!reservable) {
-    throw new RequestError(
-      StatusCodes.NOT_FOUND,
-      `Reservable of ID '${input.reservableId}' not found`
-    )
+    throw new RequestError(StatusCodes.NOT_FOUND, "Reservable not found")
   }
 
   if (!reservable.isEnabled) {
     throw new RequestError(
       StatusCodes.BAD_REQUEST,
-      `Reservable of ID '${reservable.id}' cannot be reserved`
+      "Reservable cannot be reserved"
     )
   }
 
@@ -93,7 +86,7 @@ const create = async (input: Prisma.BookingUncheckedCreateInput) => {
     if (reservationDate > now) {
       throw new RequestError(
         StatusCodes.BAD_REQUEST,
-        "Cannot reserve anything past two weeks."
+        "Cannot reserve anything past two weeks"
       )
     }
   }
@@ -129,14 +122,13 @@ const create = async (input: Prisma.BookingUncheckedCreateInput) => {
   })
 }
 
-// Function to delete a booking
 const remove = async (unique: Prisma.BookingWhereUniqueInput) => {
   const reservation = await client.booking.findUnique({
     where: unique,
   })
 
   if (!reservation) {
-    throw new RequestError(StatusCodes.NOT_FOUND, `Booking not found`)
+    throw new RequestError(StatusCodes.NOT_FOUND, "Booking not found")
   }
 
   await client.booking.delete({
@@ -144,7 +136,6 @@ const remove = async (unique: Prisma.BookingWhereUniqueInput) => {
   })
 }
 
-// Function to delete old reservations
 const deleteOldReservations = async () => {
   const now = new Date()
   now.setHours(0, 0, 0, 0)

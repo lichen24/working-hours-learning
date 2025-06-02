@@ -7,16 +7,17 @@ import { courseValidator } from "./course.validator"
 
 export const courseRouter = express.Router()
 
-// Get all courses
+// Fetch all courses
 courseRouter.get("/", courseController.getAllCourses)
 
-// Get course by it's ID
+// Fetch a course by ID
 courseRouter.get(
   "/:courseId",
   validator(courseValidator.getCourseValidator),
   courseController.getCourseById
 )
 
+// Fetch courses by user ID
 courseRouter.get(
   "/user/:userId",
   authMiddleware.verifyOrThrow,
@@ -25,29 +26,20 @@ courseRouter.get(
   courseController.getCourseByUserId
 )
 
-// Get count of users on a course
+// Fetch count of users enrolled on a course
 courseRouter.get(
-  "/count/UsersOnCourse",
+  "/count/users-on-course",
   authMiddleware.verifyOrThrow,
   permissionMiddleware.isAdmin,
   courseController.getCountOfUsersOnCourse
 )
 
-// Get percentages of users on courses
+// Fetch enrollment percentages for courses
 courseRouter.get(
   "/percentages/users-on-course",
   authMiddleware.verifyOrThrow,
   permissionMiddleware.isAdmin,
   courseController.getPercentageOfUsersOnCourse
-)
-
-// Add student to a course
-courseRouter.post(
-  "/add-student/:courseId",
-  authMiddleware.verifyOrThrow,
-  permissionMiddleware.isTeacher,
-  validator(courseValidator.addStudentToCourseValidator),
-  courseController.addStudentToCourse
 )
 
 // Create a new course
@@ -59,20 +51,29 @@ courseRouter.post(
   courseController.createCourse
 )
 
-// Update a course as an admin by it's ID
+// Add a student to a course
+courseRouter.post(
+  "/add-student/:courseId",
+  authMiddleware.verifyOrThrow,
+  permissionMiddleware.isTeacher,
+  validator(courseValidator.addStudentToCourseValidator),
+  courseController.addStudentToCourseById
+)
+
+// Update a course by ID
 courseRouter.put(
   "/:courseId",
   authMiddleware.verifyOrThrow,
   permissionMiddleware.isAdmin,
   validator(courseValidator.updateCourseValidator),
-  courseController.updateCourse
+  courseController.updateCourseById
 )
 
-// Delete course as an admin by it's ID
+// Delete a course by ID
 courseRouter.delete(
   "/:courseId",
   authMiddleware.verifyOrThrow,
   permissionMiddleware.isAdmin,
-  validator(courseValidator.getCourseValidator),
-  courseController.deleteCourse
+  validator(courseValidator.deleteCourseValidator),
+  courseController.deleteCourseById
 )

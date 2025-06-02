@@ -5,24 +5,22 @@ import { RequestError } from "../../utils/errors"
 import { skillService } from "./skill.service"
 import { skillValidator } from "./skill.validator"
 
-// Function to get all skills
-const getAllSkills = async (_req: Request, res: Response) => {
+const getAllSkills = async (_: Request, res: Response) => {
   const skills = await skillService.getAllSkills()
   res.status(StatusCodes.OK).json(skills)
 }
 
-// Function to create a new skill
 const createSkill = async (req: Request, res: Response) => {
   const body = req.body as z.infer<
     typeof skillValidator.createSkillValidator
   >["body"]
 
   await skillService.create(body)
+
   res.sendStatus(StatusCodes.CREATED)
 }
 
-// Function to update a skill
-const updateSkill = async (req: Request, res: Response) => {
+const updateSkillById = async (req: Request, res: Response) => {
   const { skillId } = req.params as z.infer<
     typeof skillValidator.updateSkillValidator
   >["params"]
@@ -32,11 +30,11 @@ const updateSkill = async (req: Request, res: Response) => {
   >["body"]
 
   await skillService.updateSkill({ id: skillId }, body)
-  res.sendStatus(StatusCodes.OK)
+
+  res.sendStatus(StatusCodes.NO_CONTENT)
 }
 
-// Function to add skill on role
-const addSkillOnRole = async (req: Request, res: Response) => {
+const addSkillOnRoleById = async (req: Request, res: Response) => {
   const { skillId } = req.params as z.infer<
     typeof skillValidator.addSkillOnRoleValidator
   >["params"]
@@ -46,11 +44,11 @@ const addSkillOnRole = async (req: Request, res: Response) => {
   >["body"]
 
   await skillService.addSkillOnRole({ skillId, roleId: body.roleId })
+
   res.sendStatus(StatusCodes.CREATED)
 }
 
-// Function to add skill on a project
-const addSkillOnProject = async (req: Request, res: Response) => {
+const addSkillOnProjectById = async (req: Request, res: Response) => {
   const { skillId } = req.params as z.infer<
     typeof skillValidator.addSkillOnProjectValidator
   >["params"]
@@ -60,17 +58,17 @@ const addSkillOnProject = async (req: Request, res: Response) => {
   >["body"]
 
   await skillService.addSkillOnProject({ skillId, projectId: body.projectId })
+
   res.sendStatus(StatusCodes.CREATED)
 }
 
-// Function to add skill on a user
-const addSkillOnUser = async (req: Request, res: Response) => {
+const addSkillOnUserByUserId = async (req: Request, res: Response) => {
   const { userId } = req.params as z.infer<
     typeof skillValidator.addSkillOnUserValidator
   >["params"]
 
   if (req.user?.userId !== userId) {
-    throw new RequestError(StatusCodes.UNAUTHORIZED, " Not allowed")
+    throw new RequestError(StatusCodes.UNAUTHORIZED, "Insufficient permissions")
   }
 
   const body = req.body as z.infer<
@@ -79,23 +77,23 @@ const addSkillOnUser = async (req: Request, res: Response) => {
 
   await skillService.addSkillOnUser({ id: userId }, body, {
     userId: userId,
-    skillId: body.skill,
+    skillId: body.skillId,
   })
-  res.sendStatus(StatusCodes.OK)
+
+  res.sendStatus(StatusCodes.NO_CONTENT)
 }
 
-// Function to change skill type
-const changeSkillType = async (req: Request, res: Response) => {
+const changeSkillTypeById = async (req: Request, res: Response) => {
   const { skillId } = req.params as z.infer<
     typeof skillValidator.getSkillByIdValidator
   >["params"]
 
   await skillService.changeSkillType({ id: skillId })
-  res.sendStatus(StatusCodes.OK)
+
+  res.sendStatus(StatusCodes.NO_CONTENT)
 }
 
-// Function to remove skill from role
-const removeSkillOnRole = async (req: Request, res: Response) => {
+const removeSkillOnRoleById = async (req: Request, res: Response) => {
   const { skillId } = req.params as z.infer<
     typeof skillValidator.removeSkillOnRoleValidator
   >["params"]
@@ -108,11 +106,11 @@ const removeSkillOnRole = async (req: Request, res: Response) => {
     roleId,
     skillId,
   })
-  res.sendStatus(StatusCodes.OK)
+
+  res.sendStatus(StatusCodes.NO_CONTENT)
 }
 
-// Function to remove skill on project
-const removeSkillOnProject = async (req: Request, res: Response) => {
+const removeSkillOnProjectById = async (req: Request, res: Response) => {
   const { skillId } = req.params as z.infer<
     typeof skillValidator.removeSkillOnProjectValidator
   >["params"]
@@ -122,17 +120,17 @@ const removeSkillOnProject = async (req: Request, res: Response) => {
   >["body"]
 
   await skillService.removeSkillOnProject({ skillId, projectId })
-  res.sendStatus(StatusCodes.OK)
+
+  res.sendStatus(StatusCodes.NO_CONTENT)
 }
 
-//Function to remove skill from user
-const removeSkillOnUser = async (req: Request, res: Response) => {
+const removeSkillOnUserByUserId = async (req: Request, res: Response) => {
   const params = req.params as z.infer<
     typeof skillValidator.removeSkillOnUserValidator
   >["params"]
 
   if (req.user?.userId !== params.userId) {
-    throw new RequestError(StatusCodes.UNAUTHORIZED, " Not allowed")
+    throw new RequestError(StatusCodes.UNAUTHORIZED, "Insufficient permissions")
   }
 
   const body = req.body as z.infer<
@@ -141,31 +139,32 @@ const removeSkillOnUser = async (req: Request, res: Response) => {
 
   await skillService.removeSkillOnUser({
     userId: params.userId,
-    skillId: body.skill,
+    skillId: body.skillId,
   })
-  res.sendStatus(StatusCodes.OK)
+
+  res.sendStatus(StatusCodes.NO_CONTENT)
 }
 
-// Function to delete skill by its ID
 const deleteSkillById = async (req: Request, res: Response) => {
   const { skillId } = req.params as z.infer<
     typeof skillValidator.getSkillByIdValidator
   >["params"]
 
   await skillService.deleteSkillById({ id: skillId })
-  res.sendStatus(StatusCodes.OK)
+
+  res.sendStatus(StatusCodes.NO_CONTENT)
 }
 
 export const skillController = {
   getAllSkills,
   createSkill,
-  updateSkill,
-  addSkillOnRole,
-  addSkillOnProject,
-  addSkillOnUser,
-  changeSkillType,
-  removeSkillOnRole,
-  removeSkillOnProject,
-  removeSkillOnUser,
+  updateSkillById,
+  addSkillOnRoleById,
+  addSkillOnProjectById,
+  addSkillOnUserByUserId,
+  changeSkillTypeById,
+  removeSkillOnRoleById,
+  removeSkillOnProjectById,
+  removeSkillOnUserByUserId,
   deleteSkillById,
 }

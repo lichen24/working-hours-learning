@@ -7,18 +7,18 @@ import prismaErrorHandler from "./middleware/prisma-error-handler"
 import requestLogger from "./middleware/request-logger"
 import unknownEndpoint from "./middleware/unknown-endpoint"
 import { applicationRouter } from "./modules/application/application.routes"
-import { authRouter } from "./modules/authentication/auth.routes"
+import { authRouter } from "./modules/auth/auth.routes"
 import { competenceTrackRouter } from "./modules/competence-track/competence-track.routes"
 import { courseRouter } from "./modules/course/course.routes"
-import { eventRouter } from "./modules/events/event.routes"
-import { notesRouter } from "./modules/notes/notes.routes"
-import { notificationRouter } from "./modules/notifications/notification.routes"
-import { personnelRouter } from "./modules/personnel/personnel.routes"
+import { eventRouter } from "./modules/event/event.routes"
+import { notesRouter } from "./modules/note/note.routes"
+import { notificationRouter } from "./modules/notification/notification.routes"
 import { projectRouter } from "./modules/project/project.routes"
 import { roleRouter } from "./modules/role/role.routes"
 import { skillRouter } from "./modules/skill/skill.routes"
+import { staffRouter } from "./modules/staff/staff.routes"
 import { studyTrackRouter } from "./modules/study-track/study-track.routes"
-import { userRouter } from "./modules/users/user.routes"
+import { userRouter } from "./modules/user/user.routes"
 import { varausAppRouter } from "./modules/varausapp/varausapp.routes"
 
 dotenv.config()
@@ -42,14 +42,14 @@ apiRouter.use("/auth", authRouter)
 apiRouter.use("/user", userRouter)
 apiRouter.use("/project", projectRouter)
 apiRouter.use("/application", applicationRouter)
-apiRouter.use("/skills", skillRouter)
-apiRouter.use("/study-tracks", studyTrackRouter)
-apiRouter.use("/competence-tracks", competenceTrackRouter)
-apiRouter.use("/events", eventRouter)
-apiRouter.use("/notifications", notificationRouter)
-apiRouter.use("/personnel", personnelRouter)
+apiRouter.use("/skill", skillRouter)
+apiRouter.use("/study-track", studyTrackRouter)
+apiRouter.use("/competence-track", competenceTrackRouter)
+apiRouter.use("/event", eventRouter)
+apiRouter.use("/notification", notificationRouter)
+apiRouter.use("/staff", staffRouter)
 apiRouter.use("/role", roleRouter)
-apiRouter.use("/notes", notesRouter)
+apiRouter.use("/note", notesRouter)
 
 apiRouter.use("/varausapp", varausAppRouter)
 

@@ -7,7 +7,7 @@ import { applicationValidator } from "./application.validator"
 
 export const applicationRouter = express.Router()
 
-// Function to get all applications
+// Fetch all applications
 applicationRouter.get(
   "/",
   authMiddleware.verifyOrThrow,
@@ -15,7 +15,15 @@ applicationRouter.get(
   applicationController.getAllApplications
 )
 
-//Function to get all open applications
+// Fetch an application by ID
+applicationRouter.get(
+  "/:applicationId",
+  authMiddleware.verifyOrThrow,
+  validator(applicationValidator.getApplicationValidator),
+  applicationController.getApplicationById
+)
+
+// Fetch all open applications
 applicationRouter.get(
   "/open/",
   authMiddleware.verifyOrThrow,
@@ -31,7 +39,7 @@ applicationRouter.get(
   applicationController.getCountOfOpenApplications
 )
 
-// Function to get all applications for a user
+// Fetch all applications by user ID
 applicationRouter.get(
   "/user/:userId",
   authMiddleware.verifyOrThrow,
@@ -39,25 +47,17 @@ applicationRouter.get(
   applicationController.getApplicationsByUserId
 )
 
-// Get application by id
-applicationRouter.get(
-  "/:applicationId",
-  authMiddleware.verifyOrThrow,
-  validator(applicationValidator.getApplicationValidator),
-  applicationController.getApplication
-)
-
-// Get application by project's ID
 // TODO: Check that PM is on the project
+// Fetch all applications by project ID
 applicationRouter.get(
   "/project/:projectId",
   authMiddleware.verifyOrThrow,
   permissionMiddleware.isPM,
-  validator(applicationValidator.getApplicationByProjectIdValidator),
+  validator(applicationValidator.getApplicationsByProjectIdValidator),
   applicationController.getApplicationsByProjectId
 )
 
-// Get all open positions on a project
+// Fetch open position details by position ID
 applicationRouter.get(
   "/open-positions/:openPositionId",
   authMiddleware.verifyOrThrow,
@@ -66,16 +66,16 @@ applicationRouter.get(
   applicationController.getOpenPosition
 )
 
-// Get the count of open positions for each role in a project
+// Fetch open position count by role on a project
 applicationRouter.get(
   "/open-positions/count/:projectId",
   authMiddleware.verifyOrThrow,
   permissionMiddleware.isAdmin,
-  validator(applicationValidator.getApplicationByProjectIdValidator),
-  applicationController.getOpenPositionsOnProjectCount
+  validator(applicationValidator.getCountOfOpenPositionsOnProjectValidator),
+  applicationController.getCountOfOpenPositionsOnProject
 )
 
-// Create a new application for a project
+// Create a new application
 applicationRouter.post(
   "/",
   authMiddleware.verifyOrThrow,
@@ -83,18 +83,18 @@ applicationRouter.post(
   applicationController.createApplication
 )
 
-// Update an application by its ID
+// Update an application by ID
 applicationRouter.put(
   "/:applicationId",
   authMiddleware.verifyOrThrow,
   validator(applicationValidator.updateApplicationValidator),
-  applicationController.updateApplication
+  applicationController.updateApplicationById
 )
 
-// Delete an application by its ID
+// Delete an application by ID
 applicationRouter.delete(
   "/:applicationId",
   authMiddleware.verifyOrThrow,
-  validator(applicationValidator.getApplicationValidator),
-  applicationController.deleteApplication
+  validator(applicationValidator.deleteApplicationValidator),
+  applicationController.deleteApplicationById
 )
