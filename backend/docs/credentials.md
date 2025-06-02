@@ -1,7 +1,6 @@
 # Credentials
 
-These are the credentials created by the seed script.
-For every user the password is the same: `password`
+These are the credentials created by the seed script. For every user the password is the same: `password`
 
 **Student:**  
 `student@edu.turkuamk.fi`
@@ -15,11 +14,11 @@ For every user the password is the same: `password`
 **SOME:**  
 `some@edu.turkuamk.fi`
 
-**ADMIN:**  
+**Admin:**  
 `admin@turkuamk.fi`
 
-**TEACHER**
+**Teacher**:  
 `teacher@turkuamk.fi`
 
-**SUPER ADMIN:**  
+**SuperAdmin:**  
 `superadmin@turkuamk.fi`
