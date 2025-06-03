@@ -52,14 +52,21 @@ export const CreateEventModal = ({ closeModal, reloadEvents }: Props) => {
   return (
     <Modal isOpen={true} onClose={() => closeModal(false)} size="xl">
       <ModalOverlay bg="blackAlpha.600" />
-      <ModalContent borderRadius="none" maxW="700px" p="20px">
+      <ModalContent
+        borderRadius="none"
+        maxW="700px"
+        p="20px"
+        maxH="90vh"
+        height="auto"
+        overflow="hidden"
+      >
         <ModalHeader mt="20px">
           <ModalCloseButton />
           <Heading fontSize="30px">Create Event</Heading>
           <Divider my="15px" />
         </ModalHeader>
 
-        <ModalBody>
+        <ModalBody overflow="auto">
           {(errorMessage || successMessage) && (
             <Box mb={4}>
               <Alert status={errorMessage ? "error" : "success"}>
