@@ -38,14 +38,14 @@ export const Login = () => {
   const [bigScreen] = useMediaQuery("(min-width: 1600px)")
   const [smallScreen] = useMediaQuery("(max-width: 1600px)")
   const [openModal, setOpenModal] = useState(false)
-  const [tabIndex, setTabIndex] = useState(0) 
+  const [tabIndex, setTabIndex] = useState(0)
 
   const login = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault()
 
     // FIXME: Matteus - I will refactor this in @feat/graceful-errors
     try {
-      await signIn(email, password)
+      await signIn(email, password, tabIndex === 1) // Temporary admin login logic, refactor later
       await router.invalidate()
     } catch (error) {
       // localStorage.setItem("openModal", "true")
@@ -113,12 +113,13 @@ export const Login = () => {
             alignItems="center"
           >
             <LoginHeader />
-            <Tabs isFitted 
-              variant="line" 
-              minW="440px" 
-              index={tabIndex} 
+            <Tabs
+              isFitted
+              variant="line"
+              minW="440px"
+              index={tabIndex}
               onChange={setTabIndex}
-              >
+            >
               <TabList gap="8px">
                 <Tab fontWeight="600" fontSize="16px">
                   Project Gate 2.0
@@ -144,7 +145,9 @@ export const Login = () => {
                       pl="48px"
                       h="56px"
                       type="email"
-                      placeholder={tabIndex === 1 ? "Enter e-mail" : "Enter e-mail"}
+                      placeholder={
+                        tabIndex === 1 ? "Enter e-mail" : "Enter e-mail"
+                      }
                       value={email}
                       onChange={(e) => setEmail(e.target.value)}
                       borderRadius="150px"
@@ -196,7 +199,7 @@ export const Login = () => {
                     </Link>
                   </HStack>
                 </FormControl>
-            </VStack>
+              </VStack>
 
               <VStack>
                 <Button
@@ -226,7 +229,7 @@ export const Login = () => {
                 <Button
                   type="button"
                   onClick={async () => {
-                    await signIn("some@edu.turkuamk.fi", "password")
+                    await signIn("some@edu.turkuamk.fi", "password", false)
                     await router.invalidate()
                   }}
                 >
@@ -235,7 +238,7 @@ export const Login = () => {
                 <Button
                   type="button"
                   onClick={async () => {
-                    await signIn("superadmin@turkuamk.fi", "password")
+                    await signIn("superadmin@turkuamk.fi", "password", true)
                     await router.invalidate()
                   }}
                 >
