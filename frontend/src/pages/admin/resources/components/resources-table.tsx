@@ -1,17 +1,19 @@
-import {
-  Box,
-  Heading,
-  Table,
-  Tbody,
-  Thead,
-  Tr,
-  Th,
-  Td,
-  IconButton,
-  Img,
-} from "@chakra-ui/react"
 import InspectIcon from "@/assets/admin-inspect-icon.png"
 import { ExtendedApplicant } from "@/types/user/response"
+import {
+  Box,
+  Flex,
+  Heading,
+  IconButton,
+  Img,
+  Table,
+  Tbody,
+  Td,
+  Text,
+  Th,
+  Thead,
+  Tr,
+} from "@chakra-ui/react"
 
 interface ResourcesTableProps {
   groupedApplicants: { title: string; items: ExtendedApplicant[] }[]
@@ -51,17 +53,51 @@ export const ResourcesTable = ({
   return (
     <>
       {groupedApplicants.map((group, groupIndex) => (
-        <Box key={groupIndex} mb="8" borderRadius="8px" bg="#F8F9FA" p="4">
-          <Heading
-            as="h3"
-            fontSize="14px"
-            size="sm"
-            mb="4"
-            color="#847B8B"
-            bg="#F8F9FA"
-          >
-            {group.title}
-          </Heading>
+        <Box key={groupIndex} mb="8" borderRadius="8px" p="4">
+          <Box bg="#F8F9FA">
+            <Heading
+              as="h3"
+              fontSize="14px"
+              size="sm"
+              mb="2"
+              color="#847B8B"
+              bg="#F8F9FA"
+              h="53px"
+              ml="35px"
+              paddingTop="16px"
+            >
+              {group.title}
+            </Heading>
+          </Box>
+
+          <Flex justifyContent="flex-end" gap="60px" mx="50px">
+            <Flex
+              bg="#F8F9FA"
+              h="40px"
+              justifyContent="center"
+              alignItems="center"
+              w="50%"
+              maxW="466px"
+            >
+              <Text fontWeight={400} fontSize="14px" color="#847B8B">
+                Application Submitted By Student
+              </Text>
+            </Flex>
+
+            <Flex
+              bg="#F8F9FA"
+              h="40px"
+              justifyContent="center"
+              alignItems="center"
+              w="50%"
+              maxW="600px"
+            >
+              <Text fontWeight={400} fontSize="14px" color="#847B8B">
+                Current Project Status{" "}
+              </Text>
+            </Flex>
+          </Flex>
+
           <Table
             variant="simple"
             size="md"
@@ -111,7 +147,7 @@ export const ResourcesTable = ({
                   <Td>{applicant.project2}</Td>
                   <Td>{applicant.project3}</Td>
                   <Td>{applicant.notes}</Td>
-                  <Td>
+                  <Td w="40px">
                     <IconButton
                       aria-label="View Profile"
                       size="sm"

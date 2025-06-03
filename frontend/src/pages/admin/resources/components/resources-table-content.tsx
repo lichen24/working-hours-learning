@@ -133,7 +133,10 @@ export const ResourcesTableContent = () => {
             (a) =>
               (a.appliedAt ? String(a.appliedAt.getFullYear()) : "-") === opt
           )
-          return { title: `Year ${opt} (Total ${items.length})`, items }
+          return {
+            title: `Year ${opt} (Total ${items.length})`,
+            items,
+          }
         })
         .filter((g) => g.items.length > 0)
     }
