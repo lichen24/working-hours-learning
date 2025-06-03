@@ -1,4 +1,9 @@
+import { applicationAPI } from "@/services/API/application"
 import { noteAPI } from "@/services/API/note"
+import { projectAPI } from "@/services/API/project"
+import { userAPI } from "@/services/API/user"
+import { Project } from "@/types/project/response"
+import { StudentStatus } from "@/types/user/enums"
 import { ExtendedApplicant, Student } from "@/types/user/response"
 import { filterApplicants } from "@/utils/applicants-utils"
 import { Box, Center, Spinner } from "@chakra-ui/react"
@@ -22,10 +27,10 @@ export const ResourcesTableContent = () => {
       try {
         const [activeStudents, inactiveStudents, appData, projects] =
           await Promise.all([
-            getStudents("ACTIVE"),
-            getStudents("INACTIVE"),
-            applicationServices.getApplications(),
-            projectServices.getProjects(),
+            userAPI.getActiveStudents(StudentStatus.ACTIVE),
+            userAPI.getActiveStudents(StudentStatus.INACTIVE),
+            applicationAPI.getAll(),
+            projectAPI.getAll(),
           ])
         setStudents([...activeStudents, ...inactiveStudents])
         setApplications(appData)
