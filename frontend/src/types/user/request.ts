@@ -1,0 +1,31 @@
+export interface UserCreatePayload {
+  firstName: string
+  lastName: string
+  email: string
+  password: string
+  enrollmentYear: number
+  studyTrackId: string
+  competenceTrackId: string
+  studentId: string
+}
+
+export interface UserUpdatePayload {
+  firstName: string
+  lastName: string
+  password: string
+  bio: string | null
+  discordUsername: string | null
+  linkedInLink: string | null
+  isAvailable: boolean
+}
+
+export interface UserAdminCreatePayload {
+  firstName: string
+  lastName: string
+  email: string
+  password: string
+  enrollmentYear: number
+  studyTrackId: string
+  competenceTrackId: string
+  studentId: string
+}

@@ -1,6 +1,6 @@
-import { Img, Text, Tr, Td, Flex, Checkbox, Switch } from "@chakra-ui/react"
-import { Student } from "@/types/admin.ts"
-import { updateStudentProfile } from "./../../../../services/API/admin.ts"
+import { userAPI } from "@/services/API/user"
+import { Student } from "@/types/user/response"
+import { Checkbox, Flex, Img, Switch, Td, Text, Tr } from "@chakra-ui/react"
 import GraduateIcon from "../../../../assets/admin-graduate-icon.png"
 import InspectIcon from "../../../../assets/admin-inspect-icon.png"
 
@@ -15,7 +15,7 @@ export const StudentTableContent = ({ students }: Props) => {
     availableStatus: boolean
   ) => {
     try {
-      await updateStudentProfile(studentId, {
+      await userAPI.updateProfile(studentId, {
         isAvailable: availableStatus,
       })
     } catch (error) {
@@ -30,13 +30,13 @@ export const StudentTableContent = ({ students }: Props) => {
       </Td>
       <Td>{student.id}</Td>
       <Td>
-        {student.user.firstName} {student.user.lastName}
+        {student.user?.firstName} {student.user?.lastName}
       </Td>
       <Td>{student.username}</Td>
       <Td>
         <Switch
           variant="green"
-          defaultChecked={student.user.isAvailable}
+          defaultChecked={student.user?.isAvailable}
           onChange={(e) => {
             const studentId = student.id
             const availableStatus = e.target.checked
@@ -44,13 +44,13 @@ export const StudentTableContent = ({ students }: Props) => {
           }}
         />
       </Td>
-      <Td>{student.user.studentProfile.studyTrack.fullName}</Td>
+      <Td>{student.user?.studentProfile?.studyTrack?.fullName}</Td>
       <Td>
-        {student.user.coursesOnStudent.map((course, index) => (
+        {student.user?.coursesOnStudent.map((course, index) => (
           <Text key={index}>{course.course.name}</Text>
         ))}
       </Td>
-      <Td>{student.user.studentProfile.graduationDate ? "Yes" : "No"}</Td>
+      <Td>{student.user?.studentProfile?.graduationDate ? "Yes" : "No"}</Td>
       <Td>
         <Flex gap="10px">
           <Img src={InspectIcon} alt="Inspect student icon" h="20px" />
@@ -70,10 +70,10 @@ export const GraduatedStudentTableContent = ({ students }: Props) => {
       </Td>
       <Td>{student.id}</Td>
       <Td>
-        {student.user.firstName} {student.user.lastName}
+        {student.user?.firstName} {student.user?.lastName}
       </Td>
       <Td>{student.username}</Td>
-      <Td>{student.user.studentProfile.graduationDate ? "Yes" : "No"}</Td>
+      <Td>{student.user?.studentProfile?.graduationDate ? "Yes" : "No"}</Td>
     </Tr>
   ))
 }

@@ -1,3 +1,4 @@
+import { RoleOnUser, SkillOnUser, User } from "@/types/user/response"
 import { SmallCloseIcon } from "@chakra-ui/icons"
 import {
   Button,
@@ -13,19 +14,14 @@ import {
 import { Dispatch, SetStateAction, useState } from "react"
 import { BsChevronDown } from "react-icons/bs"
 import { IconBox } from "../../../components/icon-box"
-import {
-  CompetenceTrack,
-  Profile,
-  RoleOnUser,
-  SkillOnUser,
-} from "../../../types/profile"
+import { CompetenceTrack } from "@/types/competence-track/response"
 
 interface MenuWithIconProps {
   icon: React.ReactNode
   title: string
   defaultValue: string | undefined | number
   menuOptions: CompetenceTrack[] | string[]
-  setter: Dispatch<SetStateAction<Profile>> | null
+  setter: Dispatch<SetStateAction<User>> | null
   type: string
 }
 
@@ -52,7 +48,7 @@ export const MenuWithIcon = ({
           ...prev,
           studentProfile: {
             enrollmentYear: item as unknown as number,
-            hasGraduated: prev.studentProfile?.hasGraduated ?? false,
+            hasGraduated: prev.studentProfile?.hasGraduated ?? null,
             studyTrack: prev.studentProfile?.studyTrack || "",
             competenceTrack: prev.studentProfile?.competenceTrack || "",
             shortTrackName: "",
@@ -62,8 +58,8 @@ export const MenuWithIcon = ({
         setter((prev) => ({
           ...prev,
           studentProfile: {
-            enrollmentYear: prev.studentProfile?.enrollmentYear,
-            hasGraduated: prev.studentProfile?.hasGraduated ?? false,
+            enrollmentYear: prev.studentProfile?.enrollmentYear ?? 0,
+            hasGraduated: prev.studentProfile?.hasGraduated ?? null,
             studyTrack: prev.studentProfile?.studyTrack || "",
             competenceTrack: item.fullName,
             shortTrackName: "",
@@ -73,8 +69,8 @@ export const MenuWithIcon = ({
         setter((prev) => ({
           ...prev,
           studentProfile: {
-            enrollmentYear: prev.studentProfile?.enrollmentYear,
-            hasGraduated: prev.studentProfile?.hasGraduated ?? false,
+            enrollmentYear: prev.studentProfile?.enrollmentYear ?? 0,
+            hasGraduated: prev.studentProfile?.hasGraduated ?? null,
             studyTrack: item.fullName,
             competenceTrack: prev.studentProfile?.competenceTrack || "",
             shortTrackName: "",
@@ -139,7 +135,7 @@ export interface MenuProps {
   selectedItems: any
   setSelectedItems: Dispatch<SetStateAction<any>>
   values: any
-  profileData: Profile
+  profileData: User
 }
 
 export const MenuElement = ({

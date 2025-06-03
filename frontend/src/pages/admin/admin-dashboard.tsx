@@ -1,5 +1,5 @@
 import { Box, Flex } from "@chakra-ui/react"
-import { AdminLayout } from "../../Layouts/admin"
+import { AdminLayout } from "../../layouts/admin"
 import { StudentAvailability } from "./components/dashboard/available-box"
 import { ProjectStatbox } from "./components/dashboard/project-box"
 import { StaffStats } from "./components/dashboard/staff-box"

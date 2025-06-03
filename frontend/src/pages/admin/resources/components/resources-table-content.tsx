@@ -1,13 +1,13 @@
-import React, { useState, useEffect, useMemo } from "react"
+import { applicationAPI } from "@/services/API/application"
+import { noteAPI } from "@/services/API/note"
+import { userAPI } from "@/services/API/user"
+import { StudentStatus } from "@/types/user/enums"
+import { ExtendedApplicant, Student } from "@/types/user/response"
+import { filterApplicants } from "@/utils/applicants-utils"
 import { Box, Center, Spinner } from "@chakra-ui/react"
+import { useEffect, useMemo, useState } from "react"
 import { ResourcesControls } from "./resources-controls"
 import { ResourcesTable } from "./resources-table"
-import { getStudents } from "@/services/API/admin"
-import { applicationServices } from "@/services/API/application"
-import { notesServices } from "@/services/API/notes"
-import { Student } from "@/types/admin"
-import { ExtendedApplicant } from "@/types/profile"
-import { filterApplicants } from "@/utils/applicants-utils"
 
 export const ResourcesTableContent = () => {
   const [students, setStudents] = useState<Student[]>([])
@@ -22,11 +22,11 @@ export const ResourcesTableContent = () => {
   useEffect(() => {
     ;(async () => {
       try {
-        const [stuData, appData] = await Promise.all([
-          getStudents("ACTIVE"),
-          applicationServices.getApplications(),
+        const [studentData, appData] = await Promise.all([
+          userAPI.getActiveStudents(StudentStatus.ACTIVE),
+          applicationAPI.getAll(),
         ])
-        setStudents(stuData)
+        setStudents(studentData)
         setApplications(appData)
       } catch {
       } finally {
@@ -39,7 +39,7 @@ export const ResourcesTableContent = () => {
     if (!students.length) return
     ;(async () => {
       try {
-        const all = await notesServices.getAllNotes()
+        const all = await noteAPI.getAll()
         const map: Record<string, string> = {}
         all.forEach((n: any) => {
           map[n.userTarget] = n.note
@@ -58,13 +58,13 @@ export const ResourcesTableContent = () => {
         .sort((a, b) => a.priority - b.priority)
 
       const courseNames =
-        student.user.coursesOnStudent.map((cs) => cs.course.name).join(", ") ||
+        student.user?.coursesOnStudent.map((cs) => cs.course.name).join(", ") ||
         undefined
 
       return {
         id: student.id,
-        firstName: student.user.firstName,
-        lastName: student.user.lastName,
+        firstName: student.user?.firstName,
+        lastName: student.user?.lastName,
         course: courseNames,
         appliedAt: apps[0] ? new Date(apps[0].appliedAt) : undefined,
         primary: apps.find((a) => a.priority === 1)?.project?.name || "-",

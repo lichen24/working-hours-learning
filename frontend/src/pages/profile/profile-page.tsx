@@ -14,7 +14,13 @@ import {
 } from "@chakra-ui/react"
 import { useLocation } from "@tanstack/react-router"
 import { useEffect, useState } from "react"
-import { BsBook, BsEnvelope, BsEye, BsMortarboard } from "react-icons/bs"
+import {
+  BsBook,
+  BsEnvelope,
+  BsEye,
+  BsMortarboard,
+  BsPerson,
+} from "react-icons/bs"
 import defaultProfileBg from "../../assets/default-profile-bg.png"
 import { PageContainer } from "../../components/page-container"
 import { Route } from "../../routes/_auth/profile.$profileId"
@@ -138,6 +144,13 @@ export const Profile = () => {
                 text={profile.studentProfile?.hasGraduated ? "Yes" : "No"}
                 icon={BsMortarboard}
                 label={"Has graduated?"}
+              />
+
+              {/* TODO: Replace hardcoded student ID with backend data once available */}
+              <IconText
+                text={"12345678"}
+                icon={BsPerson}
+                label={"Student id"}
               />
 
               <IconText

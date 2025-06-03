@@ -1,17 +1,17 @@
-import { notificationsServices } from "@/services/API/notifications"
+import { notificationAPI } from "@/services/API/notification"
+import { Notification } from "@/types/notification/response"
 import {
   Box,
+  Divider,
   Flex,
   IconButton,
   Menu,
   MenuButton,
   MenuList,
   Text,
-  Divider
 } from "@chakra-ui/react"
 import { useEffect, useState } from "react"
 import { BsBell } from "react-icons/bs"
-import { Notification } from "../../types/notification"
 import { dateFormat } from "../../utils/date-utils"
 
 export const NotificationMenu = () => {
@@ -19,10 +19,10 @@ export const NotificationMenu = () => {
   const [unreadNotifications, setUnreadNotifications] = useState<number>(0)
 
   const fetchNotificationsData = async () => {
-    const data: Notification[] = await notificationsServices.getNotifications()
-    
+    const data: Notification[] = await notificationAPI.getAll()
+
     setNotifications(data)
-    
+
     setUnreadNotifications(
       data.filter((notification) => !notification.isRead).length
     )
@@ -31,41 +31,45 @@ export const NotificationMenu = () => {
   // single notification read
   const markNotificationAsRead = async (id: string, optional?: any) => {
     try {
-      await notificationsServices.markNotificationAsRead(id);
+      await notificationAPI.markAsReadById(id)
       setNotifications((prev) =>
-        prev.map((notif) => (notif.id === id ? { ...notif, isRead: true } : notif))
-      );
-      setUnreadNotifications((prev) => Math.max(0, prev - 1));
+        prev.map((notif) =>
+          notif.id === id ? { ...notif, isRead: true } : notif
+        )
+      )
+      setUnreadNotifications((prev) => Math.max(0, prev - 1))
 
       // Url checker
-      
-      const RedirectURL = extractUrls(optional.content);
+
+      const RedirectURL = extractUrls(optional.content)
       if (RedirectURL.length !== 0) {
         // window.location.href = RedirectURL[0];
         //if in content ONLY SINGLE url is avaible than redirect to the perticular url otherwise not redirect to multiple
-        window.open(RedirectURL[0], "_blank", "noopener,noreferrer"); 
+        window.open(RedirectURL[0], "_blank", "noopener,noreferrer")
       }
     } catch (error) {
-      console.error(`Error marking notification ${id} as read:`, error);
+      console.error(`Error marking notification ${id} as read:`, error)
     }
-  };
+  }
 
-   // All notification Read
+  // All notification Read
   const markAllNotificationsAsRead = async () => {
     try {
-      await notificationsServices.markAllNotificationsAsRead();
-      setNotifications((prev) => prev.map((notif) => ({ ...notif, isRead: true })));
-      setUnreadNotifications(0);
+      await notificationAPI.markAsReadAll()
+      setNotifications((prev) =>
+        prev.map((notif) => ({ ...notif, isRead: true }))
+      )
+      setUnreadNotifications(0)
     } catch (error) {
-      console.error("Error marking all notifications as read:", error);
+      console.error("Error marking all notifications as read:", error)
     }
-  };
+  }
 
   // URL Check
   const extractUrls = (text: string): string[] => {
-    const urlRegex = /(https?:\/\/[^\s]+)/g;
-    return text.match(urlRegex) || [];
-  };
+    const urlRegex = /(https?:\/\/[^\s]+)/g
+    return text.match(urlRegex) || []
+  }
 
   useEffect(() => {
     fetchNotificationsData()
@@ -115,7 +119,14 @@ export const NotificationMenu = () => {
             Notifications
           </Text>
 
-          <Text px={"14px"} pb={"10px"} cursor={"pointer"} color={"firma.main"} fontWeight={600} onClick={markAllNotificationsAsRead}>
+          <Text
+            px={"14px"}
+            pb={"10px"}
+            cursor={"pointer"}
+            color={"firma.main"}
+            fontWeight={600}
+            onClick={markAllNotificationsAsRead}
+          >
             Mark all as read
           </Text>
         </Flex>
@@ -134,7 +145,9 @@ export const NotificationMenu = () => {
                   boxShadow: "0px 0px 4px #6473FF50",
                   cursor: "pointer",
                 }}
-                onClick={() => markNotificationAsRead(notification.id, notification)}
+                onClick={() =>
+                  markNotificationAsRead(notification.id, notification)
+                }
               >
                 <Text fontWeight={500}>
                   {notification.title} - {notification.content}

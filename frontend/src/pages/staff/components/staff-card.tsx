@@ -1,19 +1,17 @@
+import { StaffProfile } from "@/types/staff/response"
 import { Box, Button, Flex, Image, Text, useClipboard } from "@chakra-ui/react"
 import { useState } from "react"
 import { BiMailSend } from "react-icons/bi"
 import { BsDiscord, BsLinkedin } from "react-icons/bs"
 import { GoMail } from "react-icons/go"
-import { StaffProfile } from "../../../types/staff"
 
 interface Props {
   profile: StaffProfile
 }
 
 export const StaffCard = ({ profile }: Props) => {
-  const { onCopy: onCopyEmail } = useClipboard(profile.user.account.username)
-  const { onCopy: onCopyDiscord } = useClipboard(
-    profile.user.discordUsername || ""
-  )
+  const { onCopy: onCopyEmail } = useClipboard(profile.account.username)
+  const { onCopy: onCopyDiscord } = useClipboard(profile.discordUsername || "")
   const [isHoveringEmail, setIsHoveringEmail] = useState(false)
   const [isHoveringDiscord, setIsHoveringDiscord] = useState(false)
   const [isHoveringlinkedIn, setIsHoveringLinkedIn] = useState(false)
@@ -28,7 +26,7 @@ export const StaffCard = ({ profile }: Props) => {
       justifyContent="center"
     >
       <Image
-        src={`http://localhost:3001/api/v1/user/image/${profile.user.id}`} // TODO - when backend is ready
+        src={`http://localhost:3001/api/v1/user/image/${profile.id}`} // TODO - when backend is ready
         h="140px"
         w="140px"
         bg={"white"}
@@ -39,7 +37,7 @@ export const StaffCard = ({ profile }: Props) => {
       />
 
       <Text marginTop="10px" fontWeight={600} textDecor={""}>
-        {profile.user.lastName} {profile.user.firstName}
+        {profile.lastName} {profile.firstName}
       </Text>
 
       <Box
@@ -49,7 +47,7 @@ export const StaffCard = ({ profile }: Props) => {
       >
         <Text
           as={"a"}
-          href={`mailto:${profile.user.account.username}`}
+          href={`mailto:${profile.account.username}`}
           target="_blank"
           rel="noopener noreferrer"
           fontSize={"14px"}
@@ -98,12 +96,12 @@ export const StaffCard = ({ profile }: Props) => {
                 <GoMail color="white" size={"15px"} />
               </Flex>
               <Text fontSize="11px" color={"white"} display={"flex"}>
-                copy {profile.user.account.username}
+                copy {profile.account.username}
               </Text>
             </Button>
             <Button
               as="a"
-              href={`mailto:${profile.user.account.username}`}
+              href={`mailto:${profile.account.username}`}
               aria-label="Send Email"
               size="sm"
               variant={"ghost"}
@@ -124,7 +122,7 @@ export const StaffCard = ({ profile }: Props) => {
         )}
       </Box>
 
-      {profile.user.discordUsername && (
+      {profile.discordUsername && (
         <Box
           position={"relative"}
           onMouseEnter={() => setIsHoveringDiscord(true)}
@@ -177,7 +175,7 @@ export const StaffCard = ({ profile }: Props) => {
                 h={"30px"}
               >
                 <Text fontSize="11px" color={"white"}>
-                  {profile.user.discordUsername}
+                  {profile.discordUsername}
                 </Text>
               </Button>
             </Flex>
@@ -185,7 +183,7 @@ export const StaffCard = ({ profile }: Props) => {
         </Box>
       )}
 
-      {profile.user.linkedInLink && (
+      {profile.linkedInLink && (
         <Box
           position={"relative"}
           onMouseEnter={() => setIsHoveringLinkedIn(true)}
@@ -193,7 +191,7 @@ export const StaffCard = ({ profile }: Props) => {
         >
           <Flex
             as={"a"}
-            href={profile.user.linkedInLink}
+            href={profile.linkedInLink}
             target="_blank"
             rel="noopener noreferrer"
             align={"center"}
@@ -228,7 +226,7 @@ export const StaffCard = ({ profile }: Props) => {
             >
               <Button
                 as="a"
-                href={profile.user.linkedInLink}
+                href={profile.linkedInLink}
                 aria-label="Go to Discord Profile"
                 size="sm"
                 variant={"ghost"}
@@ -241,7 +239,7 @@ export const StaffCard = ({ profile }: Props) => {
                 h={"30px"}
               >
                 <Text fontSize="11px" color={"white"}>
-                  {profile.user.linkedInLink}
+                  {profile.linkedInLink}
                 </Text>
               </Button>
             </Flex>

@@ -1,14 +1,14 @@
-import { getPercentagesOnCourse } from "@/services/API/admin"
-import { CoursePercents } from "@/types/admin"
+import { courseAPI } from "@/services/API/course"
+import { CourseEnrollmentPercentage } from "@/types/course/response"
 import { Box, Flex, Text } from "@chakra-ui/react"
 import { useEffect, useState } from "react"
 
 export const StudentStatistic = () => {
-  const [percentages, setPercentages] = useState<CoursePercents[]>()
+  const [percentages, setPercentages] = useState<CourseEnrollmentPercentage[]>()
 
   useEffect(() => {
     const fetchPercentages = async () => {
-      const percentages = await getPercentagesOnCourse()
+      const percentages = await courseAPI.getEnrollmentPercentages()
       setPercentages(percentages)
     }
     fetchPercentages()

@@ -1,6 +1,7 @@
-import { useState, useEffect } from "react"
+import { userAPI } from "@/services/API/user"
+import { StudentType } from "@/types/user/enums"
 import { Box, SimpleGrid, Text } from "@chakra-ui/react"
-import { userServices } from "@/services/API/user"
+import { useEffect, useState } from "react"
 /* Open applications is ON TODO */
 /* Vacancies is ?!?!?!? */
 
@@ -9,12 +10,8 @@ export const StaffStats = () => {
 
   useEffect(() => {
     const fetchInternCount = async () => {
-      try {
-        const isIntern = await userServices.getInternCount()
-        setInternCount(isIntern)
-      } catch (error) {
-        console.log("Fetching intern count failed", error)
-      }
+      const interns = await userAPI.countAvailableForProject(StudentType.INTERN)
+      setInternCount(interns)
     }
     fetchInternCount()
   }, [])
@@ -27,7 +24,7 @@ export const StaffStats = () => {
       value: internCount || 0,
     },
     {
-      label: `Open Applications`,
+      label: "Open Applications",
       color: "#CCFFD4",
       colorTwo: "#2F953F",
     },

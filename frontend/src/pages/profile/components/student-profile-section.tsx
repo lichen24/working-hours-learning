@@ -1,12 +1,14 @@
+import { CompetenceTrack } from "@/types/competence-track/response"
+import { StudyTrack } from "@/types/study-track/response"
+import { User } from "@/types/user/response"
 import { Flex } from "@chakra-ui/react"
 import { Dispatch, SetStateAction } from "react"
 import { BsBackpack, BsBook, BsCalendar } from "react-icons/bs"
-import { CompetenceTrack, Profile, StudyTrack } from "../../../types/profile"
 import { MenuWithIcon } from "./drop-down-menu-element"
 
 interface Props {
-  profile: Profile
-  setProfile: Dispatch<SetStateAction<Profile>>
+  profile: User
+  setProfile: Dispatch<SetStateAction<User>>
   studyTracks: StudyTrack[]
   competenceTracks: CompetenceTrack[]
 }
@@ -35,9 +37,7 @@ export const StudentProfileSection = ({
       <MenuWithIcon
         icon={<BsCalendar />}
         title={"Year of Starting Studies"}
-        defaultValue={
-          profile.studentProfile?.enrollmentYear as unknown as string
-        }
+        defaultValue={profile.studentProfile?.enrollmentYear}
         menuOptions={years}
         setter={setProfile}
         type="EnrollmentYear"

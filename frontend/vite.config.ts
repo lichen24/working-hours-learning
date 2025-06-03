@@ -14,7 +14,7 @@ const globalVendorPackages = [
 ]
 
 function renderChunks(deps: Record<string, string>) {
-  let chunks: { [key: string]: string[] } = {}
+  const chunks: { [key: string]: string[] } = {}
   Object.keys(deps).forEach((key) => {
     if (globalVendorPackages.includes(key)) return
     chunks[key] = [key]

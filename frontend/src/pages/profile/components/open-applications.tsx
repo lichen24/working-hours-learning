@@ -1,7 +1,10 @@
+import { applicationAPI } from "@/services/API/application"
+import { Application } from "@/types/application/response"
 import { DeleteIcon, EditIcon } from "@chakra-ui/icons"
-import { Image, IconButton } from "@chakra-ui/react"
 import {
   Flex,
+  IconButton,
+  Image,
   Table,
   TableContainer,
   Tbody,
@@ -12,39 +15,10 @@ import {
 } from "@chakra-ui/react"
 import { Link } from "@tanstack/react-router"
 import { useEffect, useState } from "react"
+import correct from "../../../assets/iconizer-correct.svg"
 import { Route } from "../../../routes/_auth/profile.$profileId/index"
-import {
-  fetchApplication,
-  deleteApplication,
-} from "../../../services/api-services"
 import { DeleteConfirmationModal } from "./delete-confirmation-modal"
 import { EditApplicationModal } from "./edit-application"
-import incorrect from "../../../assets/iconizer-close-circle.svg"
-import correct from "../../../assets/iconizer-correct.svg"
-
-interface Application {
-  id: string
-  status: string
-  body: string
-  priority: number
-  appliedAt: Date
-  applicant: {
-    id: string
-    firstName: string
-    lastName: string
-    email: string
-    bio: string
-  }
-  project: {
-    id: string
-    name: string
-  }
-  role: {
-    id: string
-    name: string
-    type: string
-  }
-}
 
 export const OpenApplications = () => {
   const user = Route.useLoaderData()
@@ -61,12 +35,8 @@ export const OpenApplications = () => {
 
   useEffect(() => {
     const loadApplications = async () => {
-      try {
-        const applications = await fetchApplication(user.id)
-        setOpenApplications(applications)
-      } catch (error) {
-        console.error(error)
-      }
+      const applications = await applicationAPI.getByUserId(user.id)
+      setOpenApplications(applications)
     }
 
     loadApplications()
@@ -80,7 +50,7 @@ export const OpenApplications = () => {
   const confirmDelete = async () => {
     if (applicationDelete) {
       try {
-        await deleteApplication(applicationDelete)
+        await applicationAPI.deleteById(applicationDelete)
         setOpenApplications((prev) =>
           prev.filter((app) => app.id !== applicationDelete)
         )
@@ -192,8 +162,8 @@ export const OpenApplications = () => {
                     </Td>
                     <Td border={border} py="2" pl="2" fontSize="15px">
                       <Link
-                        to={`/projects/${application.project.id}`}
-                        params={{ projectId: application.id }}
+                        to={"/projects/$projectId"}
+                        params={{ projectId: application.project.id }}
                       >
                         {application.project.name}
                       </Link>
@@ -359,8 +329,8 @@ export const OpenApplications = () => {
                     </Td>
                     <Td border={border} py="2" pl="2" fontSize="15px">
                       <Link
-                        to={`/projects/${application.project.id}`}
-                        params={{ projectId: application.id }}
+                        to={"/projects/$projectId"}
+                        params={{ projectId: application.project.id }}
                       >
                         {application.project.name}
                       </Link>

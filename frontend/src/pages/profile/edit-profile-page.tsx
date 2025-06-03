@@ -1,7 +1,9 @@
 import { Breadcrumbs } from "@/components/breadcrumbs"
-import { roleServices } from "@/services/API/roles"
-import { skillServices } from "@/services/API/skills"
-import { userServices } from "@/services/API/user"
+import { useAuth } from "@/hooks/use-auth"
+import { roleAPI } from "@/services/API/role"
+import { skillAPI } from "@/services/API/skill"
+import { studentProfileAPI } from "@/services/API/student-profile"
+import { userAPI } from "@/services/API/user"
 import {
   Button,
   Flex,
@@ -11,7 +13,7 @@ import {
   Textarea,
   useToast,
 } from "@chakra-ui/react"
-import { Link } from "@tanstack/react-router"
+import { Link, Router, useRouter } from "@tanstack/react-router"
 import { useEffect, useState } from "react"
 import { BsPerson } from "react-icons/bs"
 import { PageContainer } from "../../components/page-container"
@@ -26,6 +28,8 @@ export const EditProfile = () => {
     Route.useLoaderData()
   const [profileData, setProfileData] = useState(profile)
   const toast = useToast()
+  const router = useRouter()
+  const { user } = useAuth()
 
   useEffect(() => {
     window.scrollTo(0, 0)
@@ -34,13 +38,13 @@ export const EditProfile = () => {
   const removeSkillsAndRoles = async () => {
     profile.roles.forEach(async (role) => {
       if (!profileData.roles.some((r) => r.id === role.id)) {
-        await roleServices.removeRoleFromUser(profile.id, { role: role.id })
+        await roleAPI.removeFromUser(profile.id, { role: role.id })
       }
     })
 
     profile.skills.forEach(async (skill) => {
       if (!profileData.skills.some((s) => s.id === skill.id)) {
-        await skillServices.removeSkillFromUser(profile.id, { skill: skill.id })
+        await skillAPI.removeFromUser(profile.id, { skillId: skill.id })
       }
     })
   }
@@ -48,12 +52,12 @@ export const EditProfile = () => {
   const addSkillsAndRoles = async () => {
     profileData.roles.forEach(async (role) => {
       const roleData = { role: role.id, isInterested: role.isInterested }
-      await roleServices.addRoleForUser(profile.id, roleData)
+      await roleAPI.addToUser(profile.id, roleData)
     })
 
     profileData.skills.forEach(async (skill) => {
-      const skillData = { skill: skill.id, wantToLearn: skill.wantToLearn }
-      await skillServices.addSkillForUser(profile.id, skillData)
+      const skillData = { skillId: skill.id, wantToLearn: skill.wantToLearn }
+      await skillAPI.addToUser(profile.id, skillData)
     })
   }
 
@@ -78,16 +82,19 @@ export const EditProfile = () => {
       enrollmentYear: profileData.studentProfile?.enrollmentYear,
     }
 
-    const basicProfile = await userServices.editProfile(basic)
-    const studentProfileResult = await userServices.editStudentProfile(
-      profile.id,
-      studentProfile
-    )
+    // FIXME: Matteus - I will refactor this in @feat/graceful-errors
+    try {
+      if (!user?.id)
+        throw new Error(
+          "The user must be authenticated to update their profile."
+        )
 
-    removeSkillsAndRoles()
-    addSkillsAndRoles()
+      await userAPI.updateProfile(user.id, basic)
+      await studentProfileAPI.update(profile.id, studentProfile)
 
-    if (basicProfile === 200 && studentProfileResult === 200) {
+      removeSkillsAndRoles()
+      addSkillsAndRoles()
+
       toast({
         title: "Profile Saved",
         description: "Successfully saved your changes",
@@ -95,10 +102,14 @@ export const EditProfile = () => {
         duration: 1500,
         isClosable: true,
       })
-      setTimeout(() => {
-        window.location.href = `/profile/${profile.id}`
-      }, 1500)
-    } else {
+
+      router.navigate({
+        to: "/profile/$profileId",
+        params: {
+          profileId: profile.id,
+        },
+      })
+    } catch {
       toast({
         title: "Error",
         description: "There was an error saving profile",
@@ -213,7 +224,6 @@ export const EditProfile = () => {
                       bio: event.target.value,
                     }))
                   }
-                  required
                 />
               </Flex>
             </Flex>

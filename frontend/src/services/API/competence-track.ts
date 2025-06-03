@@ -1,18 +1,79 @@
-import { CompetenceTrack } from "../../types/profile"
+import { safePathParam } from "@/utils/safe-path-param"
+import {
+  CompetenceTrackCreatePayload,
+  CompetenceTrackUpdatePayload,
+} from "../../types/competence-track/request"
+import { CompetenceTrack } from "../../types/competence-track/response"
 import { API } from "../config"
 
-const getCompetenceTrack = async () => {
-  const response = await API<CompetenceTrack[]>("/api/v1/competence-tracks")
-    .then(({ data }) => {
-      return data
-    })
-    .catch(() => {
-      throw new Error("Failed to fetch competence tracks.")
+// Fetch all competence tracks
+const getAll = async () =>
+  await API.get<CompetenceTrack[]>("/api/v1/competence-track")
+    .then(({ data }) => data)
+    .catch((error) => {
+      console.error("Failed to fetch all competence tracks:", error)
+      throw error
     })
 
-  return response
-}
+// Fetch a competence track by ID
+const getById = async (competenceTrackId: string) =>
+  await API.get<CompetenceTrack>(
+    `/api/v1/competence-track/${safePathParam(competenceTrackId)}`
+  )
+    .then(({ data }) => data)
+    .catch((error) => {
+      console.error(
+        `Failed to fetch competence track with ID '${competenceTrackId}':`,
+        error
+      )
+      throw error
+    })
 
-export const competenceTrackServices = {
-  getCompetenceTrack,
+// Create a competence track
+const create = async (competenceTrackData: CompetenceTrackCreatePayload) =>
+  await API.post<void>("/api/v1/competence-track", competenceTrackData)
+    .then(({ data }) => data)
+    .catch((error) => {
+      console.error("Failed to create competence track:", error)
+      throw error
+    })
+
+// Update a competence track by ID
+const updateById = async (
+  competenceTrackId: string,
+  trackData: CompetenceTrackUpdatePayload
+) =>
+  await API.put<void>(
+    `/api/v1/competence-track/${safePathParam(competenceTrackId)}`,
+    trackData
+  )
+    .then(({ data }) => data)
+    .catch((error) => {
+      console.error(
+        `Failed to update competence track with ID '${competenceTrackId}':`,
+        error
+      )
+      throw error
+    })
+
+// Delete a competence track by ID
+const deleteById = async (competenceTrackId: string) =>
+  await API.delete<void>(
+    `/api/v1/competence-track/${safePathParam(competenceTrackId)}`
+  )
+    .then(({ data }) => data)
+    .catch((error) => {
+      console.error(
+        `Failed to delete competence track with ID '${competenceTrackId}':`,
+        error
+      )
+      throw error
+    })
+
+export const competenceTrackAPI = {
+  getAll,
+  getById,
+  create,
+  updateById,
+  deleteById,
 }
