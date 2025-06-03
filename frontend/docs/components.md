@@ -10,7 +10,7 @@
 Example:
 
 ```jsx
-import Footer from '../components/Footer'
+import Footer from "../components/Footer"
 
 function App() {
   return (
@@ -33,7 +33,7 @@ Various pages that requires a hero image, such as the homepage or project detail
 Example:
 
 ```jsx
-import HeroImage from '../components/HeroImage'
+import HeroImage from "../components/HeroImage"
 
 function HomePage() {
   return (
@@ -60,8 +60,8 @@ Components that need to display icons, such as buttons or navigation items.
 Example:
 
 ```jsx
-import { FaSearch } from 'react-icons/fa'
-import IconBox from '../components/IconBox'
+import { FaSearch } from "react-icons/fa"
+import IconBox from "../components/IconBox"
 
 function SearchBar() {
   return (
@@ -89,7 +89,7 @@ The inner element should have a width of 80% (except in certain cases, such as o
 Example 1:
 
 ```jsx
-import PageContainer from '../components/PageContainer'
+import PageContainer from "../components/PageContainer"
 
 function AboutPage() {
   return (
@@ -107,14 +107,14 @@ export default AboutPage
 Example 2:
 
 ```jsx
-import React from 'react'
-import PageContainer from '../components/PageContainer'
-import { Box } from '@chakra-ui/react'
+import React from "react"
+import PageContainer from "../components/PageContainer"
+import { Box } from "@chakra-ui/react"
 
 const ExamplePage = () => {
   return (
     <PageContainer>
-      <Box width={{ base: '100%', md: '80%' }}>
+      <Box width={{ base: "100%", md: "80%" }}>
         {/* Your content goes here */}
       </Box>
     </PageContainer>
@@ -138,7 +138,7 @@ Pages and components that display project information, such as project status or
 Example:
 
 ```jsx
-import Tag from '../components/Tag'
+import Tag from "../components/Tag"
 
 function ProjectDetails() {
   return (
@@ -168,7 +168,7 @@ All main pages of the application to facilitate navigation.
 Example:
 
 ```jsx
-import Navbar from '../components/Navbar'
+import Navbar from "../components/Navbar"
 
 function App() {
   return (
@@ -196,7 +196,7 @@ export default App
 Example:
 
 ```jsx
-import NavbarRoutes from './NavbarRoutes'
+import NavbarRoutes from "./NavbarRoutes"
 
 function Navbar() {
   return (

@@ -1,42 +1,43 @@
-import React, { useState } from "react";
+import { skillAPI } from "@/services/API/skill"
+import { SkillType } from "@/types/skill/enums"
 import {
-  Heading,
-  Modal,
-  ModalOverlay,
-  ModalContent,
-  ModalHeader,
-  ModalBody,
-  ModalCloseButton,
-  ModalFooter,
+  Box,
   Button,
   Divider,
-  Box,
+  Heading,
   Input,
-} from "@chakra-ui/react";
-import { SkillInputField, TextFieldLabel } from "./input-field";
-import { createSkill } from "@/services/API/admin"; // Import your API function
+  Modal,
+  ModalBody,
+  ModalCloseButton,
+  ModalContent,
+  ModalFooter,
+  ModalHeader,
+  ModalOverlay,
+} from "@chakra-ui/react"
+import React, { useState } from "react"
+import { SkillInputField, TextFieldLabel } from "./input-field"
 
 interface Props {
-  closeModal: (value: boolean) => void;
+  closeModal: (value: boolean) => void
 }
 
 export const CreateSkillModal = ({ closeModal }: Props) => {
   // Local state for the skill name and type
-  const [skillName, setSkillName] = useState("");
-  const [skillType, setSkillType] = useState("SOFTSKILL");
+  const [skillName, setSkillName] = useState("")
+  const [skillType, setSkillType] = useState(SkillType.SOFTSKILL)
 
   // Function to handle saving the new skill
   const handleSave = async () => {
     try {
       // Call your API to create the skill
-      await createSkill({ name: skillName, type: skillType });
+      await skillAPI.create({ name: skillName, type: skillType })
       // Optionally, display a success message (e.g., via a toast)
-      closeModal(false); // Close modal on success
+      closeModal(false) // Close modal on success
     } catch (error) {
-      console.error("Failed to create skill:", error);
+      console.error("Failed to create skill:", error)
       // Optionally, display an error message
     }
-  };
+  }
 
   return (
     <Modal isOpen={true} onClose={() => closeModal(false)} size="xl">
@@ -107,5 +108,5 @@ export const CreateSkillModal = ({ closeModal }: Props) => {
         </ModalFooter>
       </ModalContent>
     </Modal>
-  );
-};
+  )
+}

@@ -12,7 +12,7 @@ import {
 } from "@chakra-ui/react"
 import { Link } from "@tanstack/react-router"
 import { Tag } from "../../../components/tag"
-import { OpenPosition, ProjectMember } from "../../../types/project"
+import { OpenPositionOnProject, ProjectMember } from "@/types/project/response"
 
 interface Props {
   data: any
@@ -119,25 +119,31 @@ export const CreateTable = ({ data, topicTitle, isMember = false }: Props) => {
             </Thead>
 
             <Tbody>
-              {(data as OpenPosition[]).map(({ count, role, skills }) => {
-                return (
-                  <Tr key={role} bg={"white"}>
-                    <Td>{role}</Td>
+              {(data as OpenPositionOnProject[]).map(
+                ({ count, role, skills }) => {
+                  return (
+                    <Tr key={role} bg={"white"}>
+                      <Td>{role}</Td>
 
-                    <Td border={border}>
-                      <Flex wrap={"wrap"} left={"-10px"} position={"relative"}>
-                        {skills.map((skill: string) => {
-                          return <Tag key={skill} text={skill} />
-                        })}
-                      </Flex>
-                    </Td>
+                      <Td border={border}>
+                        <Flex
+                          wrap={"wrap"}
+                          left={"-10px"}
+                          position={"relative"}
+                        >
+                          {skills.map((skill: string) => {
+                            return <Tag key={skill} text={skill} />
+                          })}
+                        </Flex>
+                      </Td>
 
-                    <Td border={border} textAlign={"center"} fontWeight={600}>
-                      {count}
-                    </Td>
-                  </Tr>
-                )
-              })}
+                      <Td border={border} textAlign={"center"} fontWeight={600}>
+                        {count}
+                      </Td>
+                    </Tr>
+                  )
+                }
+              )}
             </Tbody>
           </Table>
         </TableContainer>

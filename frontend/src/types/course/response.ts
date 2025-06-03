@@ -1,0 +1,19 @@
+export interface Course {
+  id: string
+  name: string
+  isActive: boolean
+  isInternship: boolean
+  requiredHours: number
+  priorityIndex: number
+}
+
+export interface CourseUsersCount {
+  courseId: string
+  courseName: string
+  studentCount: number
+}
+
+export interface CourseEnrollmentPercentage {
+  courseName: string
+  percentage: number
+}

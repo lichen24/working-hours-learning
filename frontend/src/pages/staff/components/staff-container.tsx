@@ -1,3 +1,5 @@
+import { StaffRole } from "@/types/staff/enums"
+import { Staff, StaffProfile } from "@/types/staff/response"
 import {
   Flex,
   Tab,
@@ -8,7 +10,6 @@ import {
   Text,
 } from "@chakra-ui/react"
 import { useState } from "react"
-import { Staff, StaffProfile } from "../../../types/staff"
 import { StaffCard } from "./staff-card"
 
 interface Props {
@@ -21,12 +22,18 @@ export const StaffContainer = ({ staff, nameSearchValue }: Props) => {
     return <Text>No staff found</Text>
   }
 
-  const filterByName = (profiles: StaffProfile[]) => {
-    return profiles.filter((profiles) =>
-      `${profiles.user.lastName} ${profiles.user.firstName}`
-        .toLowerCase()
-        .includes(nameSearchValue.toLowerCase())
-    )
+  function filterByName<T extends StaffRole>(
+    profiles: Staff[T]
+  ): StaffProfile[] {
+    const q = nameSearchValue.toLowerCase().trim()
+
+    return profiles
+      .map((entry) => entry.user)
+      .filter((user) => user !== null)
+      .filter((user) => {
+        const fullName = `${user.lastName} ${user.firstName}`.toLowerCase()
+        return fullName.includes(q)
+      })
   }
   const [activeTabIndex, setActiveTabIndex] = useState(0)
   const renderCountBadge = (index: number, filteredList: StaffProfile[]) => {
@@ -88,7 +95,7 @@ export const StaffContainer = ({ staff, nameSearchValue }: Props) => {
             ) : (
               filterByName(staff.TEACHER).map((profile, index) => (
                 <StaffCard
-                  key={profile.user.id + "teacher" + index}
+                  key={profile.id + "teacher" + index}
                   profile={profile}
                 />
               ))
@@ -100,10 +107,7 @@ export const StaffContainer = ({ staff, nameSearchValue }: Props) => {
               <Text>No project managers found</Text>
             ) : (
               filterByName(staff.PM).map((profile, index) => (
-                <StaffCard
-                  key={profile.user.id + "pm" + index}
-                  profile={profile}
-                />
+                <StaffCard key={profile.id + "pm" + index} profile={profile} />
               ))
             )}
           </TabPanel>
@@ -113,10 +117,7 @@ export const StaffContainer = ({ staff, nameSearchValue }: Props) => {
               <Text>No developers found</Text>
             ) : (
               filterByName(staff.DEVELOPER).map((profile, index) => (
-                <StaffCard
-                  key={profile.user.id + "dev" + index}
-                  profile={profile}
-                />
+                <StaffCard key={profile.id + "dev" + index} profile={profile} />
               ))
             )}
           </TabPanel>
@@ -127,7 +128,7 @@ export const StaffContainer = ({ staff, nameSearchValue }: Props) => {
             ) : (
               filterByName(staff.DESIGNER).map((profile, index) => (
                 <StaffCard
-                  key={profile.user.id + "designer" + index}
+                  key={profile.id + "designer" + index}
                   profile={profile}
                 />
               ))
@@ -140,7 +141,7 @@ export const StaffContainer = ({ staff, nameSearchValue }: Props) => {
             ) : (
               filterByName(staff.MENTOR).map((profile, index) => (
                 <StaffCard
-                  key={profile.user.id + "mentor" + index}
+                  key={profile.id + "mentor" + index}
                   profile={profile}
                 />
               ))
@@ -152,10 +153,7 @@ export const StaffContainer = ({ staff, nameSearchValue }: Props) => {
               <Text>No QA found</Text>
             ) : (
               filterByName(staff.QA).map((profile, index) => (
-                <StaffCard
-                  key={profile.user.id + "qa" + index}
-                  profile={profile}
-                />
+                <StaffCard key={profile.id + "qa" + index} profile={profile} />
               ))
             )}
           </TabPanel>
@@ -165,7 +163,7 @@ export const StaffContainer = ({ staff, nameSearchValue }: Props) => {
               <Text>No some found</Text>
             ) : (
               filterByName(staff.SOME).map((profile) => (
-                <StaffCard key={profile.user.id + "some"} profile={profile} />
+                <StaffCard key={profile.id + "some"} profile={profile} />
               ))
             )}
           </TabPanel>

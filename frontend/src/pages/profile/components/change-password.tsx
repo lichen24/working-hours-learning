@@ -1,4 +1,5 @@
-import { userServices } from "@/services/API/user"
+import { useAuth } from "@/hooks/use-auth"
+import { userAPI } from "@/services/API/user"
 import {
   Box,
   Button,
@@ -19,36 +20,41 @@ import { ProfileBackground } from "./profile-background"
 export const ChangePassword = () => {
   const toast = useToast()
   const profile = Route.useLoaderData()
+  const { user } = useAuth()
 
   const [currentPassword, setCurrentPassword] = useState("")
   const [newPassword, setNewPassword] = useState("")
   const [confirmPassword, setConfirmPassword] = useState("")
 
   const handleSave = async () => {
-    try {
-      if (newPassword !== confirmPassword) {
-        toast({
-          title: "Passwords do not match.",
-          status: "error",
-          duration: 2000,
-          isClosable: true,
-        })
-        return
-      }
+    if (newPassword !== confirmPassword) {
+      toast({
+        title: "Passwords do not match.",
+        status: "error",
+        duration: 2000,
+        isClosable: true,
+      })
+      return
+    }
 
-      const success = await userServices.editProfile({ password: newPassword })
-      if (success === 200) {
-        toast({
-          title: "Password changed successfully.",
-          status: "success",
-          duration: 3000,
-          isClosable: true,
-        })
-        window.history.back()
-      } else {
-        throw new Error("Failed to reset password.")
-      }
-    } catch (error) {
+    // FIXME: Matteus - I will refactor this in @feat/graceful-errors
+    try {
+      if (!user?.id)
+        throw new Error(
+          "The user must be authenticated to update their profile."
+        )
+
+      await userAPI.updateProfile(user.id, { password: newPassword })
+
+      toast({
+        title: "Password changed successfully.",
+        status: "success",
+        duration: 3000,
+        isClosable: true,
+      })
+
+      window.history.back()
+    } catch {
       toast({
         title: "Failed to change password.",
         description: "An error occurred during the process.",

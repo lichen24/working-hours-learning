@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useState } from "react"
 import {
   Heading,
   Modal,
@@ -11,15 +11,16 @@ import {
   Button,
   Divider,
   Box,
-} from "@chakra-ui/react";
-import { InputField, SkillInputField, TextFieldLabel } from "./input-field";
+} from "@chakra-ui/react"
+import { InputField, SkillInputField, TextFieldLabel } from "./input-field"
+import { SkillType } from "@/types/skill/enums"
 
 interface Props {
-  closeModal: (value: boolean) => void;
+  closeModal: (value: boolean) => void
 }
 
 export const EditSkillModal = ({ closeModal }: Props) => {
-  const [skillType, setSkillType] = useState("SOFTSKILL");
+  const [skillType, setSkillType] = useState(SkillType.SOFTSKILL)
 
   return (
     <Modal isOpen={true} onClose={() => closeModal(false)} size="xl">
@@ -74,5 +75,5 @@ export const EditSkillModal = ({ closeModal }: Props) => {
         </ModalFooter>
       </ModalContent>
     </Modal>
-  );
-};
+  )
+}
