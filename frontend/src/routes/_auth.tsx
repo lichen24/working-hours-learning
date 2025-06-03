@@ -28,15 +28,10 @@ export const Route = createFileRoute("/_auth")({
 
       throw redirect({ to: location })
     }
-    /* if (context.auth.user.privilege === Privilege.SUPERADMIN) {
-      throw redirect({ to: "/admin/dashboard" })
-    } */
   },
   component: () => {
     const auth = useAuth()
-    /* if (auth?.user?.privilege !== Privilege.SUPERADMIN) {
-      return <StudentLayout />
-    } */
+
     if (!auth.adminLogin) {
       return <StudentLayout />
     }
