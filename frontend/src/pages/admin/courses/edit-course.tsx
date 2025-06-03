@@ -1,5 +1,5 @@
 import { Breadcrumbs } from "@/components/breadcrumbs"
-import { AdminLayout } from "@/Layouts/admin"
+import { AdminLayout } from "@/layouts/admin"
 import { Flex } from "@chakra-ui/react"
 import { EditDescriptionBox } from "./components/edit-description-box"
 import { EditInfoBox } from "./components/edit-info-box"

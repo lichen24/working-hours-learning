@@ -1,5 +1,5 @@
 import InspectIcon from "@/assets/admin-inspect-icon.png"
-import { CountOfUsers, Course } from "@/types/course"
+import { Course, CourseUsersCount } from "@/types/course/response"
 import {
   IconButton,
   Img,
@@ -14,7 +14,7 @@ import { Link } from "@tanstack/react-router"
 
 interface CourseTableProps {
   courses: Course[]
-  participants: CountOfUsers[]
+  participants: CourseUsersCount[]
 }
 
 export const CourseTable = ({ courses, participants }: CourseTableProps) => {

@@ -1,5 +1,5 @@
 import { Route } from "@/routes/admin/courses/$courseId"
-import { Course } from "@/types/course"
+import { Course } from "@/types/course/response"
 import { Box, Flex, Heading, Text } from "@chakra-ui/react"
 
 export const InfoBox = () => {

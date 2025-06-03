@@ -14,7 +14,7 @@ import {
 
 export const AddModal = () => {
   const closeModal = () => {
-    console.log("close")
+    console.log("TODO: implement close function")
   }
 
   return (
