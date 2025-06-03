@@ -21,7 +21,7 @@ interface Props {
 
 const formatTimeWithCustomMidnight = (dateString: string) => {
   const hour = dayjs.utc(dateString).hour()
-  const formatted = dayjs.utc(dateString).format("h:mm A")
+  const formatted = dayjs.utc(dateString).format("HH:mm")
   return hour === 0 ? formatted.replace("12:", "00:") : formatted
 }
 
