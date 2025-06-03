@@ -10,7 +10,13 @@ export const AdminAuth = (Component: React.ComponentType) => {
     const { user } = useAuth()
     const router = useRouter()
 
-    if (!user || user.privilege !== Privilege.SUPERADMIN) {
+    const allowedPrivileges = [
+      Privilege.SUPERADMIN,
+      Privilege.ADMIN,
+      Privilege.TEACHER,
+    ]
+
+    if (!user || !allowedPrivileges.includes(user.privilege)) {
       router.navigate({ to: "/login" })
       return null
     }

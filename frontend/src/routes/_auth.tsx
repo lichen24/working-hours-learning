@@ -1,5 +1,5 @@
-import { AdminLayout } from "@/layouts/admin"
-import { StudentLayout } from "@/layouts/student"
+import { AdminLayout } from "@/Layouts/admin"
+import { StudentLayout } from "@/Layouts/student"
 import { AdminDashboard } from "@/pages/admin/admin-dashboard"
 import { Privilege } from "@/types/user/enums"
 import { createFileRoute, redirect } from "@tanstack/react-router"
@@ -10,13 +10,34 @@ export const Route = createFileRoute("/_auth")({
     if (!context.auth.user) {
       throw redirect({ to: "/login" })
     }
-    if (context.auth.user.privilege === Privilege.SUPERADMIN) {
-      throw redirect({ to: "/admin/dashboard" })
+
+    if (context.auth.adminLogin) {
+      const privilege = context.auth.user.privilege
+
+      const redirectLocations: { [key in Privilege]: string } = {
+        SUPERADMIN: "/admin/dashboard",
+        ADMIN: "/admin/dashboard",
+        TEACHER: "/admin/dashboard",
+        PM: "/admin/projects",
+        SOME: "/admin/eventsNsome",
+        STUDENT: "/",
+        QA: "/",
+      }
+
+      const location: string = redirectLocations[privilege]
+
+      throw redirect({ to: location })
     }
-  } /* TODO MIGHT NEED REFACTORING, DOES THE JOB ATM */,
+    /* if (context.auth.user.privilege === Privilege.SUPERADMIN) {
+      throw redirect({ to: "/admin/dashboard" })
+    } */
+  },
   component: () => {
     const auth = useAuth()
-    if (auth?.user?.privilege !== Privilege.SUPERADMIN) {
+    /* if (auth?.user?.privilege !== Privilege.SUPERADMIN) {
+      return <StudentLayout />
+    } */
+    if (!auth.adminLogin) {
       return <StudentLayout />
     }
     return (
