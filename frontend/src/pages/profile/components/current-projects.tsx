@@ -1,3 +1,4 @@
+import { projectAPI } from "@/services/API/project"
 import {
   Flex,
   Table,
@@ -11,11 +12,9 @@ import {
 } from "@chakra-ui/react"
 import { Link } from "@tanstack/react-router"
 import { useEffect, useState } from "react"
-import { Tag } from "../../../components/tag"
-import { projectServices } from "@/services/API/project"
 
 interface Props {
-  profileId: String
+  profileId: string
 }
 
 interface CurrentProjects {
@@ -30,7 +29,7 @@ export const CurrentProjects = ({ profileId }: Props) => {
   const [currentProjects, setCurrentProjects] = useState<CurrentProjects[]>([])
 
   const getData = async () => {
-    const projects = await projectServices.getProjects()
+    const projects = await projectAPI.getAll()
 
     const current = projects.flatMap((project) =>
       project.projectMembers

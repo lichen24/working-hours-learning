@@ -1,16 +1,16 @@
-import { Tr, Td, Text, Flex, Img } from "@chakra-ui/react"
-import { useState, useEffect } from "react"
-import { eventServices } from "../../../../services/API/event-some"
-import { Event } from "@/types/event"
-import EditIcon from "../../../../assets/admin-edit-icon.png"
-import DeleteIcon from "../../../../assets/admin-delete-icon.png"
-import InspectIcon from "../../../../assets/admin-inspect-icon.png"
+import { Event } from "@/types/event/response"
+import { Flex, Img, Td, Text, Tr } from "@chakra-ui/react"
 import dayjs from "dayjs"
-import utc from "dayjs/plugin/utc"
 import localizedFormat from "dayjs/plugin/localizedFormat"
-import { EditEventModal } from "./edit-event-modal"
+import utc from "dayjs/plugin/utc"
+import { useEffect, useState } from "react"
+import DeleteIcon from "../../../../assets/admin-delete-icon.png"
+import EditIcon from "../../../../assets/admin-edit-icon.png"
+import InspectIcon from "../../../../assets/admin-inspect-icon.png"
 import { DeleteEventModal } from "./delete-event-modal"
+import { EditEventModal } from "./edit-event-modal"
 import { ViewEventModal } from "./view-event-modal"
+import { eventAPI } from "@/services/API/event"
 
 dayjs.extend(utc)
 dayjs.extend(localizedFormat)
@@ -19,9 +19,9 @@ interface Props {
   eventStatus: string
 }
 
-const formatTimeWithCustomMidnight = (dateString: string) => {
+const formatTimeWithCustomMidnight = (dateString: Date) => {
   const hour = dayjs.utc(dateString).hour()
-  const formatted = dayjs.utc(dateString).format("h:mm A")
+  const formatted = dayjs.utc(dateString).format("HH:mm")
   return hour === 0 ? formatted.replace("12:", "00:") : formatted
 }
 
@@ -34,7 +34,7 @@ export const EventTableContent = ({ eventStatus }: Props) => {
 
   const fetchEvents = async () => {
     try {
-      const allEvents = await eventServices.getAllEvents()
+      const allEvents = await eventAPI.getAll()
       const currentDate = new Date()
 
       const filteredEvents = allEvents.filter((event) => {
@@ -150,7 +150,7 @@ export const EventTableContent = ({ eventStatus }: Props) => {
       {/* Render Edit Modal if opened */}
       {editModalOpen && selectedEvent && (
         <EditEventModal
-          event={selectedEvent as Event}
+          event={selectedEvent}
           closeModal={setEditModalOpen}
           reloadEvents={fetchEvents}
         />
@@ -159,7 +159,7 @@ export const EventTableContent = ({ eventStatus }: Props) => {
       {/* Render Delete Modal if opened */}
       {deleteModalOpen && selectedEvent && (
         <DeleteEventModal
-          event={selectedEvent as Event}
+          event={selectedEvent}
           closeModal={setDeleteModalOpen}
           reloadEvents={fetchEvents}
         />

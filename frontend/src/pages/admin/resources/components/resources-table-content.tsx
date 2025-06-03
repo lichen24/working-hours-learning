@@ -1,10 +1,5 @@
-import { getStudents } from "@/services/API/admin"
-import { applicationServices } from "@/services/API/application"
-import { notesServices } from "@/services/API/notes"
-import { projectServices } from "@/services/API/project"
-import { Student } from "@/types/admin"
-import { ExtendedApplicant } from "@/types/profile"
-import { Project } from "@/types/project"
+import { noteAPI } from "@/services/API/note"
+import { ExtendedApplicant, Student } from "@/types/user/response"
 import { filterApplicants } from "@/utils/applicants-utils"
 import { Box, Center, Spinner } from "@chakra-ui/react"
 import { useEffect, useMemo, useState } from "react"
@@ -46,7 +41,7 @@ export const ResourcesTableContent = () => {
     if (!students.length) return
     ;(async () => {
       try {
-        const all = await notesServices.getAllNotes()
+        const all = await noteAPI.getAll()
         const map: Record<string, string> = {}
         all.forEach((n: any) => {
           map[n.userTarget] = n.note
@@ -65,7 +60,7 @@ export const ResourcesTableContent = () => {
         .sort((a, b) => a.priority - b.priority)
 
       const courseNames =
-        student.user.coursesOnStudent.map((cs) => cs.course.name).join(", ") ||
+        student.user?.coursesOnStudent.map((cs) => cs.course.name).join(", ") ||
         undefined
 
       const currentProjects = projects.flatMap((project) =>
@@ -82,8 +77,8 @@ export const ResourcesTableContent = () => {
 
       return {
         id: student.id,
-        firstName: student.user.firstName,
-        lastName: student.user.lastName,
+        firstName: student.user?.firstName,
+        lastName: student.user?.lastName,
         course: courseNames,
         appliedAt: apps[0] ? new Date(apps[0].appliedAt) : undefined,
         primary: apps.find((a) => a.priority === 0)?.project?.name || "-",

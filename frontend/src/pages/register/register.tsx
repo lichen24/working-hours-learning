@@ -1,22 +1,24 @@
-import { useState, useEffect } from "react"
+import { competenceTrackAPI } from "@/services/API/competence-track.ts"
+import { studyTrackAPI } from "@/services/API/study-track"
+import { userAPI } from "@/services/API/user.ts"
+import { CompetenceTrack } from "@/types/competence-track/response"
+import { StudyTrack } from "@/types/study-track/response"
+import { UserCreatePayload } from "@/types/user/request"
 import {
   Box,
-  Text,
+  Button,
   Flex,
   Heading,
   Link,
   List,
   ListItem,
-  Button,
+  Text,
   useToast,
 } from "@chakra-ui/react"
 import { useRouter } from "@tanstack/react-router"
+import { useEffect, useState } from "react"
 import { ForgotPassImg } from "../login/components/forgot-pass-img"
 import { FormContent } from "./components/form-content"
-import { CompetenceTrack, StudyTrack, RegisterUser } from "../../types/register"
-import { createUser } from "../../services/API/user.ts"
-import { competenceTrackServices } from "../../services/API/competence-track.ts"
-import { studyTrackServices } from "../../services/API/study-track.ts"
 
 export const Register = () => {
   const [firstName, setFirstName] = useState("")
@@ -39,12 +41,12 @@ export const Register = () => {
   useEffect(() => {
     try {
       const fetchCompetenceTracksData = async () => {
-        const data = await competenceTrackServices.getCompetenceTrack()
+        const data = await competenceTrackAPI.getAll()
         setCompetenceTracks(data)
       }
 
       const fetchStudyTracksData = async () => {
-        const data = await studyTrackServices.getStudyTracks()
+        const data = await studyTrackAPI.getAll()
         setStudyTracks(data)
       }
 
@@ -77,20 +79,21 @@ export const Register = () => {
       return
     }
 
-    try {
-      const userData: RegisterUser = {
-        firstName,
-        lastName,
-        email,
-        password,
-        studentId,
-        studyTrackId,
-        competenceTrackId,
-        enrollmentYear,
-      }
-      const response = await createUser(userData)
+    // FIXME: Matteus - I will refactor this in @feat/graceful-errors
+    const userData: UserCreatePayload = {
+      firstName,
+      lastName,
+      email,
+      password,
+      studentId,
+      studyTrackId,
+      competenceTrackId,
+      enrollmentYear,
+    }
 
-      if (response.status === 201) {
+    await userAPI
+      .create(userData)
+      .then(() => {
         toast({
           title: "Success",
           description:
@@ -100,14 +103,8 @@ export const Register = () => {
           isClosable: true,
         })
         router.navigate({ to: "/login" })
-      }
-    } catch ({ error, issues }: any) {
-      // When the error status is 400, map the specific issues to display more user friendly error messages
-      if (error?.status === 400) {
-        const errorMessages = issues.map((issue: any) => issue.message)
-        setErrorMessages(errorMessages)
-        window.scrollTo({ top: 0 })
-      } else {
+      })
+      .catch(() => {
         toast({
           title: "Error",
           description: "Something went wrong, please try again later.",
@@ -115,9 +112,25 @@ export const Register = () => {
           duration: 9000,
           isClosable: true,
         })
-        setErrorMessages([])
-      }
-    }
+      })
+
+    //   // When the error status is 400,
+    //   // map the specific issues to display more user friendly error messages
+    //   if (error?.status === 400) {
+    //     const errorMessages = issues.map((issue: any) => issue.message)
+    //     setErrorMessages(errorMessages)
+    //     window.scrollTo({ top: 0 })
+    //   } else {
+    //     toast({
+    //       title: "Error",
+    //       description: "Something went wrong, please try again later.",
+    //       status: "error",
+    //       duration: 9000,
+    //       isClosable: true,
+    //     })
+    //     setErrorMessages([])
+    //   }
+    // }
   }
 
   return (

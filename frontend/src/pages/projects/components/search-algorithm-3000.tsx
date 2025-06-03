@@ -6,7 +6,7 @@ import {
   roles,
   technologies,
 } from "../../../config/constants"
-import { Project } from "../../../types/project"
+import { Project } from "@/types/project/response"
 
 export const searchAlgorithm3000 = (
   projects: Project[],

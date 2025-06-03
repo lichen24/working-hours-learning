@@ -1,71 +1,75 @@
-import { Img, Text, Tr, Td, Flex } from "@chakra-ui/react";
-import { useState, useEffect } from "react";
-import { getUsers, getRoles, getSkills } from "@/services/API/admin";
-import { User, Role, Skill } from "@/types/admin";
-import { EditSkillModal } from "./edit-skill-modal";
-import { DeleteSkillModal } from "./delete-skill-modal"; 
-import DeleteIcon from "../../../../assets/admin-delete-icon.png";
-import EditIcon from "../../../../assets/admin-edit-icon.png";
+import { roleAPI } from "@/services/API/role"
+import { skillAPI } from "@/services/API/skill"
+import { userAPI } from "@/services/API/user"
+import { Role } from "@/types/role/response"
+import { Skill } from "@/types/skill/response"
+import { StudentStatus } from "@/types/user/enums"
+import { Student } from "@/types/user/response"
+import { Flex, Img, Td, Tr } from "@chakra-ui/react"
+import { useEffect, useState } from "react"
+import DeleteIcon from "../../../../assets/admin-delete-icon.png"
+import EditIcon from "../../../../assets/admin-edit-icon.png"
+import { DeleteSkillModal } from "./delete-skill-modal"
+import { EditSkillModal } from "./edit-skill-modal"
 
 interface Props {
-  dataType: string;
+  dataType: string
 }
 
 export const AdminTableContent = ({ dataType }: Props) => {
-  const [data, setData] = useState<(User | Role | Skill)[]>([]);
-  
+  const [data, setData] = useState<(Student | Role | Skill)[]>([])
+
   // Edit modal state
-  const [isEditModalOpen, setIsEditModalOpen] = useState(false);
+  const [isEditModalOpen, setIsEditModalOpen] = useState(false)
 
   // Delete modal state
-  const [isDeleteModalOpen, setIsDeleteModalOpen] = useState(false);
+  const [isDeleteModalOpen, setIsDeleteModalOpen] = useState(false)
 
   // Selected skill for deletion
-  const [selectedSkill, setSelectedSkill] = useState<Skill | null>(null);
+  const [selectedSkill, setSelectedSkill] = useState<Skill | null>(null)
 
   useEffect(() => {
     const fetchData = async () => {
       try {
-        let result: User[] | Role[] | Skill[] = [];
+        let result: Student[] | Role[] | Skill[] = []
 
         if (dataType === "User Management") {
-          result = await getUsers();
+          result = await userAPI.getActiveStudents(StudentStatus.ACTIVE)
         } else if (dataType === "Roles") {
-          result = await getRoles();
+          result = await roleAPI.getAll()
         } else if (dataType === "Skills") {
-          result = await getSkills();
+          result = await skillAPI.getAll()
         }
 
-        setData(result);
+        setData(result)
       } catch (error) {
-        console.error(`Failed to fetch ${dataType}:`, error);
+        console.error(`Failed to fetch ${dataType}:`, error)
       }
-    };
+    }
 
-    fetchData();
-  }, [dataType]);
+    fetchData()
+  }, [dataType])
 
   return (
     <>
       {data.map((item, index) => (
         <Tr key={index}>
           <Td>{index + 1}</Td> {/* Numeric order */}
-
           {/* Render User Full Name */}
-          {"firstName" in item && "lastName" in item ? (
-            <Td>{(item as User).firstName} {(item as User).lastName}</Td>
+          {"user" in item ? (
+            <Td>
+              {(item as Student).user?.firstName}{" "}
+              {(item as Student).user?.lastName}
+            </Td>
           ) : (
             <Td>{item.name}</Td>
           )}
-
           {dataType === "User Management" && <Td></Td>}
           {dataType === "Roles" && <Td></Td>}
-
           {/* Skills only: display type */}
           {dataType === "Skills" && "type" in item ? (
             <Td>{(item as Skill).type}</Td>
           ) : null}
-
           {/* Action buttons */}
           <Td>
             <Flex gap="10px">
@@ -92,8 +96,8 @@ export const AdminTableContent = ({ dataType }: Props) => {
                 onClick={
                   dataType === "Skills"
                     ? () => {
-                        setSelectedSkill(item as Skill);
-                        setIsDeleteModalOpen(true);
+                        setSelectedSkill(item as Skill)
+                        setIsDeleteModalOpen(true)
                       }
                     : undefined
                 }
@@ -113,18 +117,17 @@ export const AdminTableContent = ({ dataType }: Props) => {
         <DeleteSkillModal
           isOpen={isDeleteModalOpen}
           onClose={() => {
-            setIsDeleteModalOpen(false);
-            setSelectedSkill(null);
+            setIsDeleteModalOpen(false)
+            setSelectedSkill(null)
           }}
           skillId={selectedSkill.id}
           onDeleteSuccess={(deletedId: string) => {
             setData((prevData) =>
               prevData.filter((skill) => (skill as Skill).id !== deletedId)
-            );
+            )
           }}
         />
       )}
     </>
-  );
-};
-
+  )
+}

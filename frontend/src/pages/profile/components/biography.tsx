@@ -3,7 +3,7 @@ import { EditIcon } from "@chakra-ui/icons"
 import { Button, Center, Divider, Flex, Text } from "@chakra-ui/react"
 import { Link } from "@tanstack/react-router"
 import { Tag } from "../../../components/tag"
-import { RoleOnUser, SkillOnUser } from "../../../types/profile"
+import { RoleOnUser, SkillOnUser } from "@/types/user/response"
 
 interface Props {
   profileId: string

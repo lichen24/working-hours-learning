@@ -10,8 +10,8 @@ import {
   MenuList,
 } from "@chakra-ui/react"
 import { BsChevronDown } from "react-icons/bs"
-import { CompetenceTrack } from "../../../types/register"
 import { useState } from "react"
+import { CompetenceTrack } from "@/types/competence-track/response"
 
 interface Props {
   icon: string

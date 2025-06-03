@@ -1,4 +1,4 @@
-import { AdminLayout } from "@/Layouts/admin"
+import { AdminLayout } from "@/layouts/admin"
 import { Button, Flex, Heading } from "@chakra-ui/react"
 import { useState } from "react"
 import { CreateEventModal } from "./components/create-event-modal"

@@ -1,48 +1,28 @@
+import { projectAPI } from "@/services/API/project"
+import { Application } from "@/types/application/response"
 import {
-  Modal,
-  ModalOverlay,
-  ModalContent,
-  ModalHeader,
-  ModalCloseButton,
-  ModalBody,
-  ModalFooter,
   Button,
   FormControl,
   FormLabel,
-  Textarea,
-  Text,
+  Modal,
+  ModalBody,
+  ModalCloseButton,
+  ModalContent,
+  ModalFooter,
+  ModalHeader,
+  ModalOverlay,
   Select,
+  Text,
+  Textarea,
   VStack,
   useToast,
 } from "@chakra-ui/react"
-import { useState, useEffect } from "react"
-import { getProjectById } from "../../../../src/services/API/project"
+import { useEffect, useState } from "react"
 
 interface EditApplication {
   isOpen: boolean
   onClose: () => void
-  application: {
-    position?: string
-    body?: string
-    priority?: number
-    status?: string
-    applicant: {
-      id: string
-      firstName: string
-      lastName: string
-      email: string
-      bio: string
-    }
-    role: {
-      id: string
-      name: string
-      type: string
-    }
-    project: {
-      id: string
-      name: string
-    }
-  }
+  application: Application
   onSave: (updatedApplication: any) => void
   usedPriorities: number[]
 }
@@ -55,7 +35,7 @@ export const EditApplicationModal = ({
   usedPriorities,
 }: EditApplication) => {
   const [localApplication, setLocalApplication] = useState({
-    position: "",
+    // position: "",
     body: "",
     priority: 0,
   })
@@ -69,7 +49,7 @@ export const EditApplicationModal = ({
     const loadProjects = async () => {
       try {
         setIsLoading(true)
-        const project = await getProjectById(application.project.id)
+        const project = await projectAPI.getById(application.project.id)
         if (project && project.openPositionsOnProject) {
           setOpenPositions(project.openPositionsOnProject)
         } else {
@@ -84,7 +64,7 @@ export const EditApplicationModal = ({
 
     if (isOpen) {
       setLocalApplication({
-        position: application.position || "",
+        // position: application.position || "",
         body: application.body || "",
         priority: application.priority || 0,
       })
@@ -100,9 +80,9 @@ export const EditApplicationModal = ({
   }
 
   const handleSave = () => {
-    const { position, body, priority } = localApplication
+    const { /*position,*/ body, priority } = localApplication
 
-    if (!position || !body || !priority) {
+    if (/*!position ||*/ !body || !priority) {
       toast({
         title: "Error",
         description: "All fields are required.",
@@ -159,7 +139,7 @@ export const EditApplicationModal = ({
           Apply for position
         </ModalHeader>
         <Text>{application.priority}</Text>
-        <Text>{application.position}</Text>
+        {/* <Text>{application.position}</Text> */}
         <Text>{application.body}</Text>
         <ModalCloseButton />
         <ModalBody>
@@ -168,7 +148,7 @@ export const EditApplicationModal = ({
               <FormLabel fontWeight="700">Select Position</FormLabel>
               <Select
                 placeholder="Select position"
-                value={localApplication.position}
+                // value={localApplication.position}
                 onChange={(e) => handleChange("position", e.target.value)}
                 borderRadius="40px"
               >

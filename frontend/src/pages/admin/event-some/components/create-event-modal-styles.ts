@@ -1,6 +1,6 @@
-import { useState, useEffect } from "react"
-import { eventServices } from "@/services/API/event-some"
-import { EventType } from "@/types/event"
+import { eventAPI } from "@/services/API/event"
+import { EventType } from "@/types/event/enums"
+import { useEffect, useState } from "react"
 
 export const useCreateEventModal = () => {
   const [eventData, setEventData] = useState({
@@ -32,7 +32,7 @@ export const useCreateEventModal = () => {
     const local = new Date(`${date}T${time}`)
     const tzOffset = local.getTimezoneOffset()
     local.setMinutes(local.getMinutes() - tzOffset)
-    return local.toISOString()
+    return local
   }
 
   const handleSubmit = async (
@@ -52,7 +52,7 @@ export const useCreateEventModal = () => {
         image: eventData.image,
       }
 
-      await eventServices.createEvent(formattedData)
+      await eventAPI.create(formattedData)
       setSuccessMessage("Event created successfully!")
       setErrorMessage("")
       setTimeout(() => closeModal(false), 5000)
@@ -69,7 +69,7 @@ export const useCreateEventModal = () => {
   useEffect(() => {
     const fetchEvents = async () => {
       try {
-        const response = await eventServices.getAllEvents()
+        const response = await eventAPI.getAll()
         const uniqueLocations = Array.from(
           new Set(response.map((e: any) => e.location))
         )

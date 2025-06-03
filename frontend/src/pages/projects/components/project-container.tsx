@@ -1,6 +1,6 @@
+import { Project } from "@/types/project/response"
 import { Box, Center, Divider, Flex, Spacer, Text } from "@chakra-ui/react"
 import { Tag } from "../../../components/tag"
-import { Project } from "../../../types/project"
 import { GetProjectManager } from "./get-project-manager"
 
 interface Props {

@@ -1,7 +1,10 @@
-import { useState, forwardRef, useImperativeHandle } from "react"
-import { sendProjectApplication } from "../../../services/API/project"
+import { forwardRef, useImperativeHandle, useState } from "react"
 
+import { applicationAPI } from "@/services/API/application"
 import {
+  Alert,
+  AlertIcon,
+  Box,
   Flex,
   FormControl,
   FormLabel,
@@ -9,9 +12,6 @@ import {
   Text,
   Textarea,
   useColorModeValue,
-  Alert,
-  AlertIcon,
-  Box,
 } from "@chakra-ui/react"
 
 interface ApplyPositionFormProps {
@@ -56,7 +56,7 @@ export const ApplyPositionForm = forwardRef(
       }
 
       try {
-        await sendProjectApplication(data) // Attempts to submit application via API
+        await applicationAPI.create(data) // Attempts to submit application via API
         setSuccessMessage("Application submitted successfully!") // Sets success message if successful
 
         setErrorMessage("")

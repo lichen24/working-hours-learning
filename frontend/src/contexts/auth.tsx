@@ -1,49 +1,45 @@
+import { authAPI } from "@/services/API/auth"
+import { UserSimple } from "@/types/user/response"
 import { createContext, useEffect, useState } from "react"
-
-import { authServices } from "@/services/API/auth"
 import { Loading } from "../components/loading"
-import { User } from "../types/auth"
 
 export interface AuthContext {
-  user: User | null
+  user: UserSimple | null
 
-  signIn: (email: string, password: string) => Promise<boolean>
-  signOut: () => Promise<boolean>
+  signIn: (email: string, password: string) => Promise<void>
+  signOut: () => Promise<void>
 }
 
-export const AuthContext = createContext<AuthContext | null>(null)
+export const authContext = createContext<AuthContext | null>(null)
 
-interface Props {
-  children: React.ReactNode
-}
-
-export const AuthProvider = ({ children }: Props) => {
-  const [user, setUser] = useState<User | null>(null)
+export const AuthProvider = ({ children }: React.PropsWithChildren) => {
+  const [user, setUser] = useState<UserSimple | null>(null)
   const [isLoading, setLoading] = useState<boolean>(true)
 
-  const refreshAccessToken = async () => {
-    const refreshTokenResponse = await authServices.refreshAccessToken()
-    console.log("Refreshed access token")
-    if (refreshTokenResponse) {
-      console.log("Next refresh in", refreshTokenResponse.expiresIn)
-      setTimeout(async () => {
-        await refreshAccessToken()
-      }, refreshTokenResponse.expiresIn)
-    }
+  const refreshToken = async () => {
+    const { expiresIn } = await authAPI.refreshToken()
+    console.log(`Refreshed token. Next refresh in: ${expiresIn}ms`)
+
+    setTimeout(async () => {
+      await refreshToken()
+    }, expiresIn)
   }
 
   const initialize = async () => {
     setLoading(true)
     try {
-      await refreshAccessToken()
-      const heartbeatResponse = await authServices.heartbeat()
-      setUser(heartbeatResponse)
-    } catch {
-      console.error("Failed to initialize auth - heartbeat")
-      await authServices.logout()
+      await refreshToken()
+
+      const user = await authAPI.heartbeat()
+      setUser(user)
+    } catch (error) {
+      console.error("Failed to initialize:", error)
+
       setUser(null)
+      await signOut()
+    } finally {
+      setLoading(false)
     }
-    setLoading(false)
   }
 
   useEffect(() => {
@@ -53,44 +49,37 @@ export const AuthProvider = ({ children }: Props) => {
   const signIn = async (email: string, password: string) => {
     setLoading(true)
     try {
-      const response = await authServices.login(email, password)
-      console.log("response ", response)
-      setUser(response)
-
-      if (response) return true
+      await authAPI.login({ email, password })
+      const user = await authAPI.heartbeat()
+      setUser(user)
     } catch (error) {
-      console.error("Error during signing in:", error)
-      await authServices.logout()
+      console.error("Failed on signIn:", error)
+
       setUser(null)
+      await signOut()
     } finally {
       setLoading(false)
     }
-
-    console.error("Failed to sign in")
-    return false
   }
 
   const signOut = async () => {
     setLoading(true)
     try {
-      await authServices.logout()
+      await authAPI.logout()
+
       setUser(null)
+    } catch (error) {
+      console.error("Failed on signOut:", error)
+
+      setUser(null)
+    } finally {
       setLoading(false)
-      return true
-    } catch (err) {
-      console.error("Error during logout:", err)
     }
-
-    setUser(null)
-    setLoading(false)
-
-    console.error("Failed to sign out")
-    return false
   }
 
   return (
-    <AuthContext.Provider value={{ user, signIn, signOut }}>
+    <authContext.Provider value={{ user, signIn, signOut }}>
       {isLoading ? <Loading /> : children}
-    </AuthContext.Provider>
+    </authContext.Provider>
   )
 }

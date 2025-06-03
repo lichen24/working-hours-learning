@@ -1,6 +1,5 @@
 import { Dispatch, SetStateAction } from "react"
 import { Flex } from "@chakra-ui/react"
-import { CompetenceTrack, StudyTrack } from "../../../types/register"
 import { InputField } from "./input-field"
 import { DropdownList } from "./drop-down-list"
 import BookIcon from "../../../assets/register-book.png"
@@ -9,6 +8,8 @@ import UserTagIcon from "../../../assets/register-user-tag.png"
 import NameIcon from "../../../assets/register-icon.png"
 import LockIcon from "../../../assets/lock.png"
 import EmailIcon from "../../../assets/sms.png"
+import { StudyTrack } from "@/types/study-track/response"
+import { CompetenceTrack } from "@/types/competence-track/response"
 
 interface Props {
   studentPage?: boolean
