@@ -1,4 +1,5 @@
 import { authAPI } from "@/services/API/auth"
+import { Privilege } from "@/types/user/enums"
 import { UserSimple } from "@/types/user/response"
 import { createContext, useEffect, useState } from "react"
 import { Loading } from "../components/loading"
@@ -62,7 +63,12 @@ export const AuthProvider = ({ children }: React.PropsWithChildren) => {
       await authAPI.login({ email, password })
       const user = await authAPI.heartbeat()
       setUser(user)
-      setAdminLogin(adminLogin)
+
+      if (user.privilege === Privilege.STUDENT) {
+        setAdminLogin(false)
+      } else {
+        setAdminLogin(adminLogin)
+      }
     } catch (error) {
       console.error("Failed on signIn:", error)
 
