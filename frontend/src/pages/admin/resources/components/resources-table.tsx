@@ -70,14 +70,14 @@ export const ResourcesTable = ({
             </Heading>
           </Box>
 
-          <Flex justifyContent="flex-end" gap="60px" mx="50px">
+          <Flex justifyContent="center" gap="10%" ml="20%" mr="5%">
             <Flex
               bg="#F8F9FA"
               h="40px"
               justifyContent="center"
               alignItems="center"
-              w="50%"
-              maxW="466px"
+              w="40%"
+              maxW="400px"
             >
               <Text fontWeight={400} fontSize="14px" color="#847B8B">
                 Application Submitted By Student
@@ -89,8 +89,8 @@ export const ResourcesTable = ({
               h="40px"
               justifyContent="center"
               alignItems="center"
-              w="50%"
-              maxW="600px"
+              w="60%"
+              maxW="500px"
             >
               <Text fontWeight={400} fontSize="14px" color="#847B8B">
                 Current Project Status{" "}
