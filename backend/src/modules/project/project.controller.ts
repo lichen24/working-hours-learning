@@ -72,6 +72,20 @@ const getProjectNotesCurrentWeek = async (_: Request, res: Response) => {
   const projectNotes = await projectService.getProjectNotesCurrentWeek()
   res.status(StatusCodes.OK).json(projectNotes)
 }
+//get open position count
+const getCountOfOpenPositions = async (_req: Request, res: Response) => {
+  const positions = await projectService.getCountOffOpenPositions()
+  const totalPositionCount = positions.totalPositions
+  //for loop turns the object containing the numbers into a single int
+  let countOfTotalPositions = 0
+  for (const count of totalPositionCount) {
+    countOfTotalPositions = countOfTotalPositions + count.count
+  }
+
+  res
+    .status(StatusCodes.OK)
+    .json({ count: countOfTotalPositions - positions.countOfFilledPositions })
+}
 
 const createProject = async (req: Request, res: Response) => {
   const body = req.body as z.infer<
@@ -223,4 +237,5 @@ export const projectController = {
   removeStudentFromProjectByPhaseId,
   deleteProjectById,
   deleteProjectNoteByNoteId,
+  getCountOfOpenPositions,
 }
