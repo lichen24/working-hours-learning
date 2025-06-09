@@ -38,6 +38,13 @@ projectRouter.get(
   permissionMiddleware.isPM,
   projectController.getProjectNotesCurrentWeek
 )
+// Get count of all open position
+projectRouter.get(
+  "/open/position-count",
+  authMiddleware.verifyOrThrow,
+  permissionMiddleware.isAdmin,
+  projectController.getCountOfOpenPositions
+)
 
 // Fetch project notes by project ID
 projectRouter.get(

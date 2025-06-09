@@ -19,6 +19,9 @@ GET http://localhost:3001/api/v1/project/user/student/history
 ### Get all current weeks project notes
 GET http://localhost:3001/api/v1/project/project-notes/current-week
 
+### Get count of all open positions(single number)
+GET http://localhost:3001/api/v1/project/open/position-count
+
 ### Create a new project
 POST http://localhost:3001/api/v1/project
 Content-Type: application/json

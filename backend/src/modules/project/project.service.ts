@@ -130,6 +130,21 @@ const getProjectNotesCurrentWeek = async () => {
 
   return projectNotes
 }
+// Get count of all open position
+const getCountOffOpenPositions = async () => {
+  //gets the number positions in projects. in the database position numbers are
+  //stored per position ie."project_X_open_backend 4".this function returns an
+  //object containing all numbers
+  const totalPositions = await client.openPositionsOnProject.findMany({
+    select: { count: true },
+  })
+
+  const countOfFilledPositions = await client.projectMemberPosition.count({
+    where: { projectPhase: { endDate: null }, leftAt: null },
+  })
+
+  return { totalPositions, countOfFilledPositions }
+}
 
 const createProject = async (data: Prisma.ProjectCreateInput) => {
   await client.project.create({
@@ -305,4 +320,5 @@ export const projectService = {
   removeStudentFromProject,
   deleteProject,
   deleteProjectNote,
+  getCountOffOpenPositions,
 }

@@ -198,6 +198,36 @@ interface ProjectNote {
 }
 ```
 
+## get Count Of Open Positions
+
+### Endpoint
+
+`GET` `/open/position-count`
+
+### Permissions
+
+- Admin and up
+
+### Response
+
+#### Possible Status Codes:
+
+- 200 **OK**
+- 401 **Unauthorized**
+  - Invalid token
+  - Not logged in
+- 500 **Internal Server Error**
+
+#### Response body:
+
+```ts
+{
+  count: number
+}
+```
+
+---
+
 ## Fetch project notes by project ID
 
 ### Endpoint
