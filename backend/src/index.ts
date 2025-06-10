@@ -20,6 +20,7 @@ import { staffRouter } from "./modules/staff/staff.routes"
 import { studyTrackRouter } from "./modules/study-track/study-track.routes"
 import { userRouter } from "./modules/user/user.routes"
 import { varausAppRouter } from "./modules/varausapp/varausapp.routes"
+import { queryParser } from "./utils/query-parser"
 
 dotenv.config()
 const app = express()
@@ -32,6 +33,7 @@ app.use(
   })
 )
 app.use(express.json())
+app.set("query parser", queryParser)
 app.use(requestLogger)
 
 const apiRouter = express.Router()
@@ -55,7 +57,6 @@ apiRouter.use("/varausapp", varausAppRouter)
 
 apiRouter.use(prismaErrorHandler)
 
-//
 app.use("/api/v1", apiRouter)
 app.use(unknownEndpoint)
 app.use(errorHandler)
