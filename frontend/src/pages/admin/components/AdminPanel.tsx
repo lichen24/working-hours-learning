@@ -1,23 +1,64 @@
+import { Privilege } from "@/types/user/enums"
 import { Box, Button, Text } from "@chakra-ui/react"
 import { useLocation, useRouter } from "@tanstack/react-router"
 import { useAuth } from "../../../hooks/use-auth"
 
 export const AdminPanel = () => {
   const router = useRouter()
-  const { signOut } = useAuth()
+  const { signOut, user } = useAuth()
   const location = useLocation()
 
   const dashboardSections = [
-    { label: "Dashboard", path: "/admin/dashboard" },
-    { label: "Students", path: "/admin/students" },
-    { label: "Teachers", path: "/admin/teachers" },
-    { label: "Projects", path: "/admin/projects" },
-    { label: "Events & SoMe", path: "/admin/eventsNsome" },
-    { label: "Admin Settings", path: "/admin/settings" },
-    { label: "Resources", path: "/admin/resources" },
-    { label: "Working Hours", path: "/admin/workinghours" },
-    { label: "Assessments", path: "/admin/assessments" },
-    { label: "Courses", path: "/admin/courses" },
+    {
+      label: "Dashboard",
+      path: "/admin/dashboard",
+      privileges: [Privilege.ADMIN, Privilege.TEACHER],
+    },
+    {
+      label: "Students",
+      path: "/admin/students",
+      privileges: [Privilege.ADMIN, Privilege.TEACHER],
+    },
+    {
+      label: "Teachers",
+      path: "/admin/teachers",
+      privileges: [Privilege.SUPERADMIN],
+    },
+    {
+      label: "Projects",
+      path: "/admin/projects",
+      privileges: [Privilege.ADMIN, Privilege.TEACHER],
+    },
+    {
+      label: "Events & SoMe",
+      path: "/admin/eventsNsome",
+      privileges: [Privilege.ADMIN, Privilege.TEACHER, Privilege.SOME],
+    },
+    {
+      label: "Admin Settings",
+      path: "/admin/settings",
+      privileges: [Privilege.ADMIN, Privilege.TEACHER],
+    },
+    {
+      label: "Resources",
+      path: "/admin/resources",
+      privileges: [Privilege.ADMIN, Privilege.TEACHER],
+    },
+    {
+      label: "Working Hours",
+      path: "/admin/workinghours",
+      privileges: [Privilege.ADMIN, Privilege.TEACHER],
+    },
+    {
+      label: "Assessments",
+      path: "/admin/assessments",
+      privileges: [Privilege.ADMIN, Privilege.TEACHER],
+    },
+    {
+      label: "Courses",
+      path: "/admin/courses",
+      privileges: [Privilege.TEACHER],
+    },
   ]
 
   return (
@@ -52,28 +93,31 @@ export const AdminPanel = () => {
       >
         {dashboardSections.map((item) => {
           const isActive = location.pathname === item.path
-          return (
-            <Button
-              key={item.label}
-              w="90%"
-              maxW="300px"
-              h="50px"
-              bg={isActive ? "#5C59E8" : "#DEDEFA"}
-              color={isActive ? "#FFFFFF" : "#5C59E8"}
-              borderRadius="8px"
-              fontStyle="Poppins"
-              fontSize="25px"
-              mb="8px"
-              _hover={{ bg: "#5C59E8", color: "#FFFFFF" }}
-              onClick={() => {
-                if (item.path) {
-                  router.navigate({ to: item.path })
-                }
-              }}
-            >
-              {item.label}
-            </Button>
-          )
+          const privilege = user?.privilege
+          if (privilege && item.privileges?.includes(privilege)) {
+            return (
+              <Button
+                key={item.label}
+                w="90%"
+                maxW="300px"
+                h="50px"
+                bg={isActive ? "#5C59E8" : "#DEDEFA"}
+                color={isActive ? "#FFFFFF" : "#5C59E8"}
+                borderRadius="8px"
+                fontStyle="Poppins"
+                fontSize="25px"
+                mb="8px"
+                _hover={{ bg: "#5C59E8", color: "#FFFFFF" }}
+                onClick={() => {
+                  if (item.path) {
+                    router.navigate({ to: item.path })
+                  }
+                }}
+              >
+                {item.label}
+              </Button>
+            )
+          }
         })}
       </Box>
       <Box display="flex" justifyContent="center" mb="65px">
