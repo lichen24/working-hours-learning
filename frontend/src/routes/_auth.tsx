@@ -15,10 +15,10 @@ export const Route = createFileRoute("/_auth")({
       const privilege = context.auth.user.privilege
 
       const redirectLocations: { [key in Privilege]: string } = {
-        SUPERADMIN: "/admin/dashboard",
+        SUPERADMIN: "/admin/teachers",
         ADMIN: "/admin/dashboard",
         TEACHER: "/admin/dashboard",
-        PM: "/admin/projects",
+        PM: "/",
         SOME: "/admin/eventsNsome",
         STUDENT: "/",
         QA: "/",

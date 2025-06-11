@@ -6,11 +6,7 @@ export const Route = createFileRoute("/admin/settings")({
   beforeLoad: async ({ context }) => {
     const user = context.auth?.user
 
-    const allowedPrivileges = [
-      Privilege.SUPERADMIN,
-      Privilege.ADMIN,
-      Privilege.TEACHER,
-    ]
+    const allowedPrivileges = [Privilege.ADMIN, Privilege.TEACHER]
 
     if (!user || !allowedPrivileges.includes(user.privilege)) {
       throw redirect({ to: "/login" })

@@ -12,57 +12,52 @@ export const AdminPanel = () => {
     {
       label: "Dashboard",
       path: "/admin/dashboard",
-      privileges: [Privilege.SUPERADMIN, Privilege.ADMIN, Privilege.TEACHER],
+      privileges: [Privilege.ADMIN, Privilege.TEACHER],
     },
     {
       label: "Students",
       path: "/admin/students",
-      privileges: [Privilege.SUPERADMIN, Privilege.ADMIN, Privilege.TEACHER],
+      privileges: [Privilege.ADMIN, Privilege.TEACHER],
     },
     {
       label: "Teachers",
       path: "/admin/teachers",
-      privileges: [Privilege.SUPERADMIN, Privilege.ADMIN],
+      privileges: [Privilege.SUPERADMIN],
     },
     {
       label: "Projects",
       path: "/admin/projects",
-      privileges: [Privilege.SUPERADMIN, Privilege.ADMIN, Privilege.TEACHER],
+      privileges: [Privilege.ADMIN, Privilege.TEACHER],
     },
     {
       label: "Events & SoMe",
       path: "/admin/eventsNsome",
-      privileges: [
-        Privilege.SUPERADMIN,
-        Privilege.ADMIN,
-        Privilege.TEACHER,
-        Privilege.SOME,
-      ],
+      privileges: [Privilege.ADMIN, Privilege.TEACHER, Privilege.SOME],
     },
     {
       label: "Admin Settings",
       path: "/admin/settings",
-      privileges: [Privilege.SUPERADMIN, Privilege.ADMIN, Privilege.TEACHER],
+      privileges: [Privilege.ADMIN, Privilege.TEACHER],
     },
     {
       label: "Resources",
       path: "/admin/resources",
-      privileges: [Privilege.SUPERADMIN, Privilege.ADMIN, Privilege.TEACHER],
+      privileges: [Privilege.ADMIN, Privilege.TEACHER],
     },
     {
       label: "Working Hours",
       path: "/admin/workinghours",
-      privileges: [Privilege.SUPERADMIN, Privilege.ADMIN, Privilege.TEACHER],
+      privileges: [Privilege.ADMIN, Privilege.TEACHER],
     },
     {
       label: "Assessments",
       path: "/admin/assessments",
-      privileges: [Privilege.SUPERADMIN, Privilege.ADMIN, Privilege.TEACHER],
+      privileges: [Privilege.ADMIN, Privilege.TEACHER],
     },
     {
       label: "Courses",
       path: "/admin/courses",
-      privileges: [Privilege.SUPERADMIN, Privilege.ADMIN, Privilege.TEACHER],
+      privileges: [Privilege.TEACHER],
     },
   ]
 

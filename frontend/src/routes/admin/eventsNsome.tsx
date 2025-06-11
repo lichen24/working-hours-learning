@@ -7,7 +7,6 @@ export const Route = createFileRoute("/admin/eventsNsome")({
     const user = context.auth?.user
 
     const allowedPrivileges = [
-      Privilege.SUPERADMIN,
       Privilege.ADMIN,
       Privilege.SOME,
       Privilege.TEACHER,

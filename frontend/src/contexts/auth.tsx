@@ -23,6 +23,8 @@ export const AuthProvider = ({ children }: React.PropsWithChildren) => {
   const [isLoading, setLoading] = useState<boolean>(true)
   const [adminLogin, setAdminLogin] = useState<boolean>(false)
 
+  const normalUsers = [Privilege.STUDENT, Privilege.QA, Privilege.PM]
+
   const refreshToken = async () => {
     const { expiresIn } = await authAPI.refreshToken()
     console.log(`Refreshed token. Next refresh in: ${expiresIn}ms`)
@@ -39,6 +41,10 @@ export const AuthProvider = ({ children }: React.PropsWithChildren) => {
 
       const user = await authAPI.heartbeat()
       setUser(user)
+
+      if (user.privilege === Privilege.SUPERADMIN) {
+        await signOut()
+      }
     } catch (error) {
       console.error("Failed to initialize:", error)
 
@@ -64,10 +70,14 @@ export const AuthProvider = ({ children }: React.PropsWithChildren) => {
       const user = await authAPI.heartbeat()
       setUser(user)
 
-      if (user.privilege === Privilege.STUDENT) {
+      if (normalUsers.includes(user.privilege)) {
         setAdminLogin(false)
       } else {
         setAdminLogin(adminLogin)
+      }
+
+      if (user.privilege === Privilege.SUPERADMIN) {
+        setAdminLogin(true)
       }
     } catch (error) {
       console.error("Failed on signIn:", error)
