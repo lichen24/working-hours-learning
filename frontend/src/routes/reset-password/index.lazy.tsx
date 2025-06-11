@@ -1,6 +1,6 @@
 import { createLazyFileRoute } from "@tanstack/react-router"
-import { resetPassword } from "../../pages/login/components/resetPassword"
+import { ResetPassword } from "../../pages/login/components/resetPassword"
 
 export const Route = createLazyFileRoute("/reset-password/")({
-  component: resetPassword,
+  component: ResetPassword,
 })

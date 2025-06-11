@@ -35,8 +35,8 @@ export const Login = () => {
   const router = useRouter()
   const [email, setEmail] = useState("")
   const [password, setPassword] = useState("")
-  const [bigScreen] = useMediaQuery("(min-width: 1600px)")
-  const [smallScreen] = useMediaQuery("(max-width: 1600px)")
+  const [bigScreen] = useMediaQuery("(min-width: 1920px)")
+  const [smallScreen] = useMediaQuery("(max-width: 1919px)")
   const [openModal, setOpenModal] = useState(false)
   const [tabIndex, setTabIndex] = useState(0) 
 
@@ -79,8 +79,8 @@ export const Login = () => {
             indicating they are programming. The environment suggests a modern 
             office setting with reflections of code on the glass surface behind them. There is also a disposable coffee cup on the table,
             adding to the work environment ambiance."
-            w="100%"
-            h="100%"
+            w="960px"
+            h="940px"
             objectFit="cover"
           />
         </Box>
@@ -101,6 +101,7 @@ export const Login = () => {
           display="flex"
           border="1px solid"
           justifyContent="center"
+          alignItems="center"
           borderColor="#E9ECEF"
         >
           <Box
