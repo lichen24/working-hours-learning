@@ -17,6 +17,15 @@ const getAll = async () =>
       throw error
     })
 
+// Get count of all open positions in all projects
+const getOpenPositionsCount = async () =>
+  await API.get<{ count: number }>("/api/v1/project/open/position-count")
+    .then(({ data }) => data.count)
+    .catch((error) => {
+      console.error("Failed to fetch open applications count:", error)
+      throw error
+    })
+
 // Fetch all project notes
 const getNotes = async () =>
   await API.get<ProjectNote[]>("/api/v1/project-notes")
@@ -177,6 +186,7 @@ export const projectAPI = {
   startNewPhase,
   addNotes,
   getAll,
+  getOpenPositionsCount,
   getNotes,
   getById,
   getCurrentWeekNotes,

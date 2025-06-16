@@ -41,6 +41,17 @@ const getAllOpen = async () =>
       throw error
     })
 
+// Get count of all open applications
+const getCountOfOpenApplications = async () =>
+  await API.get<{ getCountOfOpenApplications: number }>(
+    "/api/v1/application/open/count"
+  )
+    .then(({ data }) => data.getCountOfOpenApplications)
+    .catch((error) => {
+      console.error("Failed to fetch open applications count:", error)
+      throw error
+    })
+
 // Fetch all applications by user ID
 const getByUserId = async (userId: string) =>
   await API.get<Application[]>(
@@ -143,6 +154,7 @@ export const applicationAPI = {
   updateById,
   deleteById,
   getAllOpen,
+  getCountOfOpenApplications,
   getByUserId,
   getByProjectId,
   getOpenPositionById,
