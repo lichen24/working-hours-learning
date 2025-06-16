@@ -1,4 +1,6 @@
 import { userAPI } from "@/services/API/user"
+import { applicationAPI } from "@/services/API/application"
+import { projectAPI } from "@/services/API/project"
 import { StudentType } from "@/types/user/enums"
 import { Box, SimpleGrid, Text } from "@chakra-ui/react"
 import { useEffect, useState } from "react"
@@ -7,13 +9,28 @@ import { useEffect, useState } from "react"
 
 export const StaffStats = () => {
   const [internCount, setInternCount] = useState(0)
+  const [openApplicationsCount, setOpenApplicationsCount] = useState(0)
+  const [openPositionsCount, setOpenPositionsCount] = useState(0)
 
   useEffect(() => {
     const fetchInternCount = async () => {
       const interns = await userAPI.countAvailableForProject(StudentType.INTERN)
       setInternCount(interns)
     }
+
+    const fetchOpenApplicationsCount = async () => {
+      const openApplications = await applicationAPI.getCountOfOpenApplications()
+      setOpenApplicationsCount(openApplications)
+    }
+
+    const fetchOpenPositionsCount = async () => {
+      const openPositions = await projectAPI.getOpenPositionsCount()
+      setOpenPositionsCount(openPositions)
+    }
+
     fetchInternCount()
+    fetchOpenApplicationsCount()
+    fetchOpenPositionsCount()
   }, [])
 
   const statBoxes = [
@@ -27,11 +44,13 @@ export const StaffStats = () => {
       label: "Open Applications",
       color: "#CCFFD4",
       colorTwo: "#2F953F",
+      value: openApplicationsCount || 0,
     },
     {
       label: "Vacancies",
       color: "#FFEECC",
       colorTwo: "#DE9E21",
+      value: openPositionsCount || 0,
     },
     {
       label: "BLANK CARD",
