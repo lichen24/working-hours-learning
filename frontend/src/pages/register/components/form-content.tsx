@@ -1,15 +1,15 @@
-import { Dispatch, SetStateAction } from "react"
+import { CompetenceTrack } from "@/types/competence-track/response"
+import { StudyTrack } from "@/types/study-track/response"
 import { Flex } from "@chakra-ui/react"
-import { InputField } from "./input-field"
-import { DropdownList } from "./drop-down-list"
+import { Dispatch, SetStateAction } from "react"
+import LockIcon from "../../../assets/lock.png"
 import BookIcon from "../../../assets/register-book.png"
 import CalendarIcon from "../../../assets/register-calendar.png"
-import UserTagIcon from "../../../assets/register-user-tag.png"
 import NameIcon from "../../../assets/register-icon.png"
-import LockIcon from "../../../assets/lock.png"
+import UserTagIcon from "../../../assets/register-user-tag.png"
 import EmailIcon from "../../../assets/sms.png"
-import { StudyTrack } from "@/types/study-track/response"
-import { CompetenceTrack } from "@/types/competence-track/response"
+import { DropdownList } from "./drop-down-list"
+import { InputField } from "./input-field"
 
 interface Props {
   studentPage?: boolean
@@ -63,7 +63,7 @@ export const FormContent = ({
           icon={NameIcon}
           value={firstName}
           onChange={(e) => setFirstName(e.target.value)}
-          
+          isRequired
         />
 
         <InputField
@@ -73,6 +73,7 @@ export const FormContent = ({
           icon={NameIcon}
           value={lastName}
           onChange={(e) => setLastName(e.target.value)}
+          isRequired
         />
       </Flex>
       <InputField
@@ -82,6 +83,7 @@ export const FormContent = ({
         icon={EmailIcon}
         value={email}
         onChange={(e) => setEmail(e.target.value)}
+        isRequired
       />
       <InputField
         label="Password"
@@ -90,6 +92,7 @@ export const FormContent = ({
         icon={LockIcon}
         value={password}
         onChange={(e) => setPassword(e.target.value)}
+        isRequired
       />
       <InputField
         label="Re-Password"
@@ -98,6 +101,7 @@ export const FormContent = ({
         icon={LockIcon}
         value={confirmPassword}
         onChange={(e) => setConfirmPassword(e.target.value)}
+        isRequired
       />
       <InputField
         label="Student ID number"
@@ -106,6 +110,7 @@ export const FormContent = ({
         icon={UserTagIcon}
         value={studentId}
         onChange={(e) => setStudentId(e.target.value)}
+        isRequired
       />
 
       <DropdownList
@@ -113,18 +118,21 @@ export const FormContent = ({
         heading="Competence Track"
         dropDownOptions={competenceTracks}
         onChange={(e) => setCompetenceTrackId(e.toString())}
+        isRequired
       />
       <DropdownList
         icon={UserTagIcon}
         heading="Class Code"
         dropDownOptions={studyTracks}
         onChange={(e) => setStudyTrackId(e.toString())}
+        isRequired
       />
       <DropdownList
         icon={CalendarIcon}
         dropDownOptions={[]}
         heading="Year of Starting Studies"
         onChange={(e) => setEnrollmentYear(parseInt(e))}
+        isRequired
       />
     </Flex>
   )
