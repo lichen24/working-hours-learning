@@ -1,0 +1,139 @@
+import { CompetenceTrack } from "@/types/competence-track/response"
+import { StudyTrack } from "@/types/study-track/response"
+import { Flex } from "@chakra-ui/react"
+import { Dispatch, SetStateAction } from "react"
+import LockIcon from "../../../assets/lock.png"
+import BookIcon from "../../../assets/register-book.png"
+import CalendarIcon from "../../../assets/register-calendar.png"
+import NameIcon from "../../../assets/register-icon.png"
+import UserTagIcon from "../../../assets/register-user-tag.png"
+import EmailIcon from "../../../assets/sms.png"
+import { DropdownList } from "./drop-down-list"
+import { InputField } from "./input-field"
+
+interface Props {
+  studentPage?: boolean
+  firstName: string
+  lastName: string
+  email: string
+  password: string
+  confirmPassword: string
+  studentId: string
+  studyTracks: StudyTrack[]
+  competenceTracks: CompetenceTrack[]
+  enrollmentYear: number
+  setFirstName: Dispatch<SetStateAction<string>>
+  setLastName: Dispatch<SetStateAction<string>>
+  setEmail: Dispatch<SetStateAction<string>>
+  setPassword: Dispatch<SetStateAction<string>>
+  setConfirmPassword: Dispatch<SetStateAction<string>>
+  setStudentId: Dispatch<SetStateAction<string>>
+  setStudyTrackId: Dispatch<SetStateAction<string>>
+  setCompetenceTrackId: Dispatch<SetStateAction<string>>
+  setEnrollmentYear: Dispatch<SetStateAction<number>>
+}
+
+export const FormContent = ({
+  firstName,
+  lastName,
+  email,
+  password,
+  confirmPassword,
+  studentId,
+  studyTracks,
+  competenceTracks,
+  setFirstName,
+  setLastName,
+  setEmail,
+  setPassword,
+  setStudentId,
+  setConfirmPassword,
+  setCompetenceTrackId,
+  setStudyTrackId,
+  setEnrollmentYear,
+  studentPage,
+}: Props) => {
+  return (
+    <Flex justifyContent="space-between" width="100%" gap="1" flexDir="column">
+      <Flex justifyContent="space-between" width="100%" gap="1">
+        <InputField
+          label="First Name"
+          placeholder="First Name"
+          type="text"
+          icon={NameIcon}
+          value={firstName}
+          onChange={(e) => setFirstName(e.target.value)}
+          isRequired
+        />
+
+        <InputField
+          label="Last Name"
+          placeholder="Last Name"
+          type="text"
+          icon={NameIcon}
+          value={lastName}
+          onChange={(e) => setLastName(e.target.value)}
+          isRequired
+        />
+      </Flex>
+      <InputField
+        label="E-mail"
+        placeholder="Enter your School e-mail"
+        type="email"
+        icon={EmailIcon}
+        value={email}
+        onChange={(e) => setEmail(e.target.value)}
+        isRequired
+      />
+      <InputField
+        label="Password"
+        placeholder="Enter your password"
+        type="password"
+        icon={LockIcon}
+        value={password}
+        onChange={(e) => setPassword(e.target.value)}
+        isRequired
+      />
+      <InputField
+        label="Re-Password"
+        placeholder="Enter your password again"
+        type="password"
+        icon={LockIcon}
+        value={confirmPassword}
+        onChange={(e) => setConfirmPassword(e.target.value)}
+        isRequired
+      />
+      <InputField
+        label="Student ID number"
+        placeholder={studentPage ? "-" : "Enter student ID number"}
+        type="text"
+        icon={UserTagIcon}
+        value={studentId}
+        onChange={(e) => setStudentId(e.target.value)}
+        isRequired
+      />
+
+      <DropdownList
+        icon={BookIcon}
+        heading="Competence Track"
+        dropDownOptions={competenceTracks}
+        onChange={(e) => setCompetenceTrackId(e.toString())}
+        isRequired
+      />
+      <DropdownList
+        icon={UserTagIcon}
+        heading="Class Code"
+        dropDownOptions={studyTracks}
+        onChange={(e) => setStudyTrackId(e.toString())}
+        isRequired
+      />
+      <DropdownList
+        icon={CalendarIcon}
+        dropDownOptions={[]}
+        heading="Year of Starting Studies"
+        onChange={(e) => setEnrollmentYear(parseInt(e))}
+        isRequired
+      />
+    </Flex>
+  )
+}

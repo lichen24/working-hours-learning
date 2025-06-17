@@ -1,0 +1,45 @@
+import { Button, Flex } from "@chakra-ui/react"
+import { EntriesDropDown } from "../../components/entries-drop-down"
+import { SearchBar } from "../../components/searchbar"
+import { DropDownMenu } from "./drop-down-menu.tsx"
+
+interface Props {
+  studentStatus: string
+  setStudentStatus: (status: string) => void
+}
+
+export const TableControls = ({ studentStatus, setStudentStatus }: Props) => {
+  const studentStatusOption = [
+    "Active Students",
+    "Inactive Students",
+    "Graduated Students",
+  ]
+
+  return (
+    <Flex gap="8" alignItems="center" py="10px" wrap="wrap" w="100%">
+      <EntriesDropDown />
+      {studentStatusOption.map((status, index) => (
+        <Button
+          key={index}
+          isActive={studentStatus === status}
+          onClick={() => setStudentStatus(status)}
+          variant={studentStatus === status ? "blue" : "white"}
+          maxW="180px"
+          h="50px"
+          m="none"
+        >
+          {status}
+        </Button>
+      ))}
+      <SearchBar />
+
+      {/* TODO: Add the course dropdown options */}
+      {studentStatus !== "Graduated Students" && (
+        <Flex gap="8" wrap="wrap">
+          <DropDownMenu title="Course" items={["Course 1", "Course 2"]} />
+          <DropDownMenu title="Mark as" items={["Graduate", "Inactive"]} />
+        </Flex>
+      )}
+    </Flex>
+  )
+}

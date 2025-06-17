@@ -1,0 +1,219 @@
+import { RoleOnUser, SkillOnUser, User } from "@/types/user/response"
+import { SmallCloseIcon } from "@chakra-ui/icons"
+import {
+  Button,
+  Flex,
+  Menu,
+  MenuButton,
+  MenuItem,
+  MenuItemOption,
+  MenuList,
+  MenuOptionGroup,
+  Text,
+} from "@chakra-ui/react"
+import { Dispatch, SetStateAction, useState } from "react"
+import { BsChevronDown } from "react-icons/bs"
+import { IconBox } from "../../../components/icon-box"
+import { CompetenceTrack } from "@/types/competence-track/response"
+
+interface MenuWithIconProps {
+  icon: React.ReactNode
+  title: string
+  defaultValue: string | undefined | number
+  menuOptions: CompetenceTrack[] | string[]
+  setter: Dispatch<SetStateAction<User>> | null
+  type: string
+}
+
+export const MenuWithIcon = ({
+  icon,
+  title,
+  defaultValue,
+  menuOptions,
+  setter,
+  type,
+}: MenuWithIconProps) => {
+  const [value, setValue] = useState(defaultValue)
+
+  const isTrack = (item: CompetenceTrack | string): item is CompetenceTrack => {
+    return (item as CompetenceTrack).fullName !== undefined
+  }
+
+  const handleMenuItemClick = (item: CompetenceTrack | string) => {
+    setValue(isTrack(item) ? item.fullName : item)
+
+    if (setter) {
+      if (!isTrack(item)) {
+        setter((prev) => ({
+          ...prev,
+          studentProfile: {
+            enrollmentYear: item as unknown as number,
+            hasGraduated: prev.studentProfile?.hasGraduated ?? null,
+            studyTrack: prev.studentProfile?.studyTrack || "",
+            competenceTrack: prev.studentProfile?.competenceTrack || "",
+            shortTrackName: "",
+          },
+        }))
+      } else if (type === "CompetenceTrack") {
+        setter((prev) => ({
+          ...prev,
+          studentProfile: {
+            enrollmentYear: prev.studentProfile?.enrollmentYear ?? 0,
+            hasGraduated: prev.studentProfile?.hasGraduated ?? null,
+            studyTrack: prev.studentProfile?.studyTrack || "",
+            competenceTrack: item.fullName,
+            shortTrackName: "",
+          },
+        }))
+      } else {
+        setter((prev) => ({
+          ...prev,
+          studentProfile: {
+            enrollmentYear: prev.studentProfile?.enrollmentYear ?? 0,
+            hasGraduated: prev.studentProfile?.hasGraduated ?? null,
+            studyTrack: item.fullName,
+            competenceTrack: prev.studentProfile?.competenceTrack || "",
+            shortTrackName: "",
+          },
+        }))
+      }
+    }
+  }
+
+  return (
+    <Flex mt={"22.5px"} mr={"15px"} wrap={"wrap"}>
+      <Menu>
+        <IconBox icon={icon} size={"45px"} />
+
+        <MenuButton
+          as={Button}
+          rightIcon={<BsChevronDown />}
+          variant={"white"}
+          bg={"transparent"}
+          border={"none"}
+          color={"firma.text"}
+          h={"50px"}
+          w={{ lg: "235px" }}
+          textAlign={"left"}
+          _hover={{ boxShadow: "none" }}
+        >
+          <Text
+            color={"firma.shade"}
+            fontSize={"15px"}
+            position={"relative"}
+            top={"-5px"}
+          >
+            {title}
+          </Text>
+          <Text
+            id={title}
+            whiteSpace={"nowrap"}
+            overflow={"hidden"}
+            textOverflow={"ellipsis"}
+            pb={"1rem"}
+            w={{ lg: "180px" }}
+          >
+            {value}
+          </Text>
+        </MenuButton>
+
+        <MenuList>
+          {menuOptions.map((item, index) => {
+            return (
+              <MenuItem key={index} onClick={() => handleMenuItemClick(item)}>
+                {isTrack(item) ? `${item.fullName} (${item.shortName})` : item}
+              </MenuItem>
+            )
+          })}
+        </MenuList>
+      </Menu>
+    </Flex>
+  )
+}
+
+export interface MenuProps {
+  selectedItems: any
+  setSelectedItems: Dispatch<SetStateAction<any>>
+  values: any
+  profileData: User
+}
+
+export const MenuElement = ({
+  values,
+  selectedItems,
+  setSelectedItems,
+  profileData,
+}: MenuProps) => {
+  const removeItem = (item: RoleOnUser) => {
+    setSelectedItems(selectedItems.filter((i: any) => i.id !== item.id))
+  }
+
+  const handleMenuItemClick = (item: RoleOnUser) => {
+    if (selectedItems.some((i: RoleOnUser) => i.id === item.id)) {
+      removeItem(item)
+      return
+    }
+    setSelectedItems([...selectedItems, item])
+  }
+
+  return (
+    <>
+      <Menu closeOnSelect={false}>
+        <MenuButton
+          as={Button}
+          rightIcon={<BsChevronDown />}
+          bg={"white"}
+          borderColor={"#E9ECEF"}
+          color={"firma.text"}
+          _hover={{ boxShadow: "none" }}
+          width={"95%"}
+        >
+          select...
+        </MenuButton>
+
+        <MenuList>
+          <MenuOptionGroup
+            type="checkbox"
+            value={selectedItems.map((i: any) => i.name)}
+          >
+            {values.map((value: any) => {
+              return (
+                <MenuItemOption
+                  value={value.name}
+                  key={value.id}
+                  onClick={() => handleMenuItemClick(value)}
+                  isDisabled={
+                    (profileData.roles.some(
+                      (role: RoleOnUser) => role.id === value.id
+                    ) ||
+                      profileData.skills.some(
+                        (skill: SkillOnUser) => skill.id === value.id
+                      )) &&
+                    !selectedItems.some((item: any) => item.id === value.id)
+                  }
+                >
+                  {value.name}
+                </MenuItemOption>
+              )
+            })}
+          </MenuOptionGroup>
+        </MenuList>
+      </Menu>
+
+      <Flex minH={"50px"} w={"100%"} wrap={"wrap"}>
+        {selectedItems.map((value: any) => {
+          return (
+            <Button
+              key={value.id}
+              variant={"gentleWhite"}
+              rightIcon={<SmallCloseIcon />}
+              onClick={() => removeItem(value)}
+            >
+              {value.name}
+            </Button>
+          )
+        })}
+      </Flex>
+    </>
+  )
+}

@@ -1,0 +1,26 @@
+# Setting up backend on Windows
+
+1. Before everything else make sure you have an PostgreSQL database installed on your machine. The recommended database to use is `PostgreSQL`, but in the end it's up to your own preference, as long as the database is SQL.
+
+   Here is the required database:
+
+   - [PostgreSQL](https://www.postgresql.org/download/)
+
+2. Now you can start setting up the project from `Git`.
+
+   - We are using [feature branches](../git/feature_branches.md).
+
+   - Open **GitBash** and run the commands below to clone the `GitLab` repository to your machine.
+
+   ```bash
+   git clone https://git.dc.turkuamk.fi/cataclysm/pg2.0-backend.git # Clone this repository
+   cd pg2.0-backend # Go into the backend directory
+   ```
+
+3. Once you have successfully cloned the repository and navigated to the backend directory you will need to run `./setup.sh` shell script.
+
+   - Make sure you have **GitBash** open and that you are in the correct directory, which is `pg2.0-backend`.
+   - Run `./setup.sh postgresql postgres:password@localhost:5432/projectgate` command in the **GitBash**.
+     - **Note**: Change `password` to match the ones used while installing the database.
+
+⚠️ **IMPORTANT**: When the console asks you about a `JWT` passkey, leave it empty or the database will not function properly.
