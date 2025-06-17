@@ -1,0 +1,153 @@
+import { validator } from "@/middleware/validator"
+import express from "express"
+import { authMiddleware } from "../../middleware/auth"
+import { permissionMiddleware } from "../../middleware/permission"
+import { projectController } from "./project.controller"
+import { projectValidator } from "./project.validator"
+
+export const projectRouter = express.Router()
+
+// Fetch all projects
+projectRouter.get(
+  "/",
+  authMiddleware.verifyOrThrow,
+  validator(projectValidator.getAllProjectsValidator),
+  projectController.getAllProjects
+)
+
+// Fetch all project notes
+projectRouter.get(
+  "/project-notes",
+  authMiddleware.verifyOrThrow,
+  permissionMiddleware.isPM,
+  projectController.getAllProjectNotes
+)
+
+// Fetch a project by ID
+projectRouter.get(
+  "/:projectId",
+  authMiddleware.verifyOrThrow,
+  validator(projectValidator.getProjectByIdValidator),
+  projectController.getProjectById
+)
+
+// Fetch current week's project notes
+projectRouter.get(
+  "/project-notes/current-week",
+  authMiddleware.verifyOrThrow,
+  permissionMiddleware.isPM,
+  projectController.getProjectNotesCurrentWeek
+)
+// Get count of all open position
+projectRouter.get(
+  "/open/position-count",
+  authMiddleware.verifyOrThrow,
+  permissionMiddleware.isAdmin,
+  projectController.getCountOfOpenPositions
+)
+
+// Fetch project notes by project ID
+projectRouter.get(
+  "/project-notes/:projectId",
+  authMiddleware.verifyOrThrow,
+  permissionMiddleware.isPM,
+  validator(projectValidator.getProjectByIdValidator),
+  projectController.getProjectNotesById
+)
+
+// Fetch projects by user ID
+projectRouter.get(
+  "/user/:userId",
+  authMiddleware.verifyOrThrow,
+  validator(projectValidator.getProjectByUserIdValidator),
+  projectController.getProjectsByUserId
+)
+
+// Fetch project history by user ID
+projectRouter.get(
+  "/user/:userId/history",
+  authMiddleware.verifyOrThrow,
+  validator(projectValidator.getProjectByUserIdValidator),
+  projectController.getProjectHistoryByUserId
+)
+
+// Create a new project
+projectRouter.post(
+  "/",
+  authMiddleware.verifyOrThrow,
+  permissionMiddleware.isAdmin,
+  validator(projectValidator.createProjectValidator),
+  projectController.createProject
+)
+
+// Add a student to a project phase
+projectRouter.post(
+  "/:projectPhaseId/add",
+  authMiddleware.verifyOrThrow,
+  permissionMiddleware.isAdmin,
+  validator(projectValidator.addStudentOnProjectValidator),
+  projectController.addStudentOnProjectByPhaseId
+)
+
+// Start a new phase for a project
+projectRouter.post(
+  "/:projectId/start-new-phase",
+  authMiddleware.verifyOrThrow,
+  permissionMiddleware.isAdmin,
+  validator(projectValidator.startNewPhaseValidator),
+  projectController.startNewPhaseById
+)
+
+// Add notes to a project
+projectRouter.post(
+  "/:projectId",
+  authMiddleware.verifyOrThrow,
+  permissionMiddleware.isAdmin,
+  validator(projectValidator.addNotesOnProjectValidator),
+  projectController.createProjectNotesById
+)
+
+// Update an existing project without changing language
+projectRouter.put(
+  "/:projectId",
+  authMiddleware.verifyOrThrow,
+  permissionMiddleware.isAdmin,
+  validator(projectValidator.updateProjectValidator),
+  projectController.updateProjectById
+)
+
+// Update an existing project note
+projectRouter.put(
+  "/project-notes/:noteId",
+  authMiddleware.verifyOrThrow,
+  permissionMiddleware.isAdmin,
+  validator(projectValidator.updateProjectNotesValidator),
+  projectController.updateProjectNotesByNoteId
+)
+
+// Remove a student from a project phase
+projectRouter.delete(
+  "/:projectPhaseId/remove",
+  authMiddleware.verifyOrThrow,
+  permissionMiddleware.isAdmin,
+  validator(projectValidator.addStudentOnProjectValidator),
+  projectController.removeStudentFromProjectByPhaseId
+)
+
+// Delete a project
+projectRouter.delete(
+  "/:projectId",
+  authMiddleware.verifyOrThrow,
+  permissionMiddleware.isAdmin,
+  validator(projectValidator.getProjectByIdValidator),
+  projectController.deleteProjectById
+)
+
+// Delete a project note
+projectRouter.delete(
+  "/project-notes/:noteId",
+  authMiddleware.verifyOrThrow,
+  permissionMiddleware.isAdmin,
+  validator(projectValidator.deleteProjectNotesValidator),
+  projectController.deleteProjectNoteByNoteId
+)

@@ -1,0 +1,155 @@
+model User {
+    // Basic info
+    id        String @unique
+    firstName String
+    lastName  String
+
+    // Socials
+    discordUsername String?
+    linkedInLink    String?
+
+    // Misc
+    bio         String? @db.VarChar(500)
+    isAvailable Boolean @default(false)
+
+    updatedAt DateTime @updatedAt
+
+    // Student profile
+    studentProfile StudentProfile? @relation()
+
+    // Relations
+    account           Account                 @relation(fields: [id], references: [id])
+    skills            SkillsOnUser[]
+    roles             RolesOnUser[]
+    positions         ProjectMemberPosition[]
+    applications      ApplicationsOnProject[]
+    coursesOnStudent  CoursesOnStudent[]
+    assessor          PeerAssessment[]        @relation("assessor")
+    assessed          PeerAssessment[]        @relation("assessed")
+    selfAssessments   SelfAssessment[]
+    projectWeeks      ProjectWeek[]
+    playBookEntries   PlayBookEntry[]
+    booking           Booking[]
+    notification      Notification[]
+    management        ManagementOnUser[]
+    usersOnNDAProject UsersOnNDAProject[]
+    refreshToken      RefreshToken[]
+
+    userSettings UserSettings?
+
+    @@id(id)
+    @@map("users")
+}
+
+model AccountConfirmationToken {
+    token String                       @id
+    type  AccountConfirmationTokenType
+
+    accountId String
+    account   Account @relation(fields: [accountId], references: [id])
+
+    createdAt DateTime  @default(now())
+    expiredAt DateTime?
+
+    @@map("user_confirmation_tokens")
+}
+
+enum AccountConfirmationTokenType {
+    FORGOT_PASSWORD
+    EMAIL_CONFIRMATION
+}
+
+model Account {
+    id       String @id @default(uuid())
+    username String @unique @db.VarChar(50)
+    password String
+
+    // Email confirmation
+    isEmailConfirmed Boolean   @default(false)
+    privilege        Privilege @default(STUDENT)
+    lastLogin        DateTime  @default(now())
+
+    updatedAt DateTime @updatedAt
+    createdAt DateTime @default(now())
+
+    // Relations
+    AccountConfirmationToken AccountConfirmationToken[]
+    accountId                Sudo[]                     @relation("accountId")
+    accountUsername          Sudo[]                     @relation("accountUsername")
+    targetUsername           Note[]                     @relation("targetUsername")
+    writerUsername           Note[]                     @relation("writerUsername")
+    user                     User?                      @relation()
+    Note                     Note[]
+}
+
+model Sudo {
+    id        Account @relation(name: "accountId", fields: [accountId], references: [id])
+    account   Account @relation(name: "accountUsername", fields: [username], references: [username])
+    accountId String
+    username  String
+
+    createdAt DateTime @default(now())
+    updateAt  DateTime @updatedAt
+
+    @@unique([accountId])
+}
+
+model Note {
+    id             String  @id @default(uuid())
+    userTarget     String
+    userWriter     String
+    targetUsername Account @relation(name: "targetUsername", fields: [userTarget], references: [id])
+    writerUsername Account @relation(name: "writerUsername", fields: [userWriter], references: [id])
+
+    note String
+
+    updatedAt DateTime @updatedAt
+    createdAt DateTime @default(now())
+    Account   Account? @relation(fields: [accountId], references: [id])
+    accountId String?
+}
+
+model StudentProfile {
+    id   String @id @default(uuid())
+    user User   @relation(fields: [id], references: [id])
+
+    graduationDate DateTime?
+    enrollmentYear Int
+    studentId      String
+
+    studyTrackId String?
+    studyTrack   StudyTrack? @relation(fields: [studyTrackId], references: [id])
+
+    competenceTrack   CompetenceTrack? @relation(fields: [competenceTrackId], references: [id])
+    competenceTrackId String?
+
+    @@map("student_profiles")
+}
+
+model StudyTrack {
+    id             String           @id @default(uuid())
+    fullName       String
+    shortName      String           @unique
+    studentProfile StudentProfile[]
+
+    @@map("study_tracks")
+}
+
+model CompetenceTrack {
+    id             String           @id @default(uuid())
+    fullName       String           @unique
+    shortName      String           @unique
+    studentProfile StudentProfile[]
+
+    @@map("competence_tracks")
+}
+
+enum Privilege {
+    ADMIN
+    STUDENT
+    SOME
+    QA
+    PM
+    TEACHER
+    SUPERADMIN
+}

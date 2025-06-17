@@ -1,0 +1,98 @@
+### Get all projects
+GET http://localhost:3001/api/v1/project
+
+### Get all project notes
+GET http://localhost:3001/api/v1/project/project-notes
+
+### Get a project by its ID
+GET http://localhost:3001/api/v1/project/project_one
+
+### Get project notes by project ID
+GET http://localhost:3001/api/v1/project/project-notes/project_four
+
+### Get a projects by user's ID
+GET http://localhost:3001/api/v1/project/user/student
+
+### Get a projects history by user ID
+GET http://localhost:3001/api/v1/project/user/student/history
+
+### Get all current weeks project notes
+GET http://localhost:3001/api/v1/project/project-notes/current-week
+
+### Get count of all open positions(single number)
+GET http://localhost:3001/api/v1/project/open/position-count
+
+### Create a new project
+POST http://localhost:3001/api/v1/project
+Content-Type: application/json
+
+{
+    "name": "Cataclysm",
+    "description": "Paulatim amissio vado decipio aro utique. Basium reiciendis vapulus tabgo. Theatrum cariosus defendo adflicto odio sunt caelum trucido solvo.",
+    "isUnderNDA": true,
+    "type": "INTERNAL",
+    "status": "ONGOING",
+    "startDate": "2023-11-21T00:00:00Z",
+    "endDate": "2024-11-21T00:00:00Z",
+    "languages": ["fin"]
+}
+
+### Add student to project
+POST http://localhost:3001/api/v1/project/project_one_phase_one/add
+Content-Type: application/json
+
+{
+    "userId": "qa"
+}
+
+### Create a new phase for a project
+POST http://localhost:3001/api/v1/project/project_four/start-new-phase
+Content-Type: application/json
+
+{
+    "startDate": "2023-11-23T00:00:00Z"
+}
+
+### Add notes to a project
+POST http://localhost:3001/api/v1/project/project_four
+Content-Type: application/json
+
+{
+    "note": "test notes"
+}
+
+### Update an existing project by ID
+PUT http://localhost:3001/api/v1/project/project_four
+Content-Type: application/json
+
+{
+    "name": "Clockwork",
+    "description": "Ipsum",
+    "type": "EXTERNAL",
+    "status": "COMPLETED",
+    "isUnderNDA": true
+}
+
+### Update existing project notes by noteId
+PUT http://localhost:3001/api/v1/project/project-notes/d5d0325f-18d0-411b-bf64-6b3975def4b7
+Content-Type: application/json
+
+{
+    "note": "update test"
+}
+
+### Remove student from project
+DELETE http://localhost:3001/api/v1/project/project_one_phase_one/remove
+Content-Type: application/json
+
+{
+    "userId": "qa"
+}
+
+### Delete an existing project by it's ID
+### ! Does not work
+DELETE http://localhost:3001/api/v1/project/project_four
+
+
+### Delete a project note by noteId
+DELETE http://localhost:3001/api/v1/project/project-notes/ef9e9c5f-31f0-48d0-927c-5fa9a24f2e57

@@ -1,0 +1,107 @@
+import { Request, Response } from "express"
+import { StatusCodes } from "http-status-codes"
+import { z } from "zod"
+import { RequestError } from "../../utils/errors"
+import { roleService } from "./role.service"
+import { roleValidator } from "./role.validator"
+
+const getAllRoles = async (_: Request, res: Response) => {
+  const roles = await roleService.getAllRoles()
+  res.status(StatusCodes.OK).json(roles)
+}
+
+const getRoleById = async (req: Request, res: Response) => {
+  const { roleId } = req.params as z.infer<
+    typeof roleValidator.getRoleValidator
+  >["params"]
+
+  const role = await roleService.getRoleById({ id: roleId })
+
+  res.status(StatusCodes.OK).json(role)
+}
+
+const createRole = async (req: Request, res: Response) => {
+  const body = req.body as z.infer<
+    typeof roleValidator.createRoleValidator
+  >["body"]
+
+  await roleService.createRole(body)
+
+  res.sendStatus(StatusCodes.CREATED)
+}
+
+const updateRoleById = async (req: Request, res: Response) => {
+  const { roleId } = req.params as z.infer<
+    typeof roleValidator.updateRoleValidator
+  >["params"]
+
+  const body = req.body as z.infer<
+    typeof roleValidator.updateRoleValidator
+  >["body"]
+
+  await roleService.updateRole({ id: roleId }, body)
+
+  res.sendStatus(StatusCodes.NO_CONTENT)
+}
+
+const addRoleOnUserByUserId = async (req: Request, res: Response) => {
+  const { userId } = req.params as z.infer<
+    typeof roleValidator.addRoleOnUserValidator
+  >["params"]
+
+  if (req.user?.userId !== userId) {
+    throw new RequestError(StatusCodes.UNAUTHORIZED, "Insufficient permissions")
+  }
+
+  const body = req.body as z.infer<
+    typeof roleValidator.addRoleOnUserValidator
+  >["body"]
+
+  await roleService.addRoleOnUser({ id: userId }, body, {
+    userId: userId,
+    roleId: body.role,
+  })
+
+  res.sendStatus(StatusCodes.NO_CONTENT)
+}
+
+const removeRoleOnUserByUserId = async (req: Request, res: Response) => {
+  const params = req.params as z.infer<
+    typeof roleValidator.removeRoleOnUserValidator
+  >["params"]
+
+  if (req.user?.userId !== params.userId) {
+    throw new RequestError(StatusCodes.UNAUTHORIZED, "Insufficient permissions")
+  }
+
+  const body = req.body as z.infer<
+    typeof roleValidator.removeRoleOnUserValidator
+  >["body"]
+
+  await roleService.removeRoleOnUser({
+    userId: params.userId,
+    roleId: body.role,
+  })
+
+  res.sendStatus(StatusCodes.NO_CONTENT)
+}
+
+const deleteRoleById = async (req: Request, res: Response) => {
+  const { roleId } = req.params as z.infer<
+    typeof roleValidator.getRoleValidator
+  >["params"]
+
+  await roleService.deleteRole({ id: roleId })
+
+  res.sendStatus(StatusCodes.NO_CONTENT)
+}
+
+export const roleController = {
+  getAllRoles,
+  getRoleById,
+  createRole,
+  updateRoleById,
+  addRoleOnUserByUserId,
+  removeRoleOnUserByUserId,
+  deleteRoleById,
+}

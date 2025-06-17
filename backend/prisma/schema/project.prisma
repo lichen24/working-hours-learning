@@ -1,0 +1,108 @@
+model Project {
+    id          String        @id @default(uuid())
+    name        String        @unique @db.VarChar(50)
+    description String        @db.VarChar(500)
+    type        ProjectType   @default(INTERNAL)
+    status      ProjectStatus
+    isUnderNDA  Boolean
+
+    // Dates and phases
+    startDate     DateTime       @db.Date
+    endDate       DateTime?      @db.Date
+    deadLine      DateTime       @db.Date
+    projectPhases ProjectPhase[]
+
+    skillsInProject SkillOnProject[]
+
+    applications           ApplicationsOnProject[]
+    languages              LanguagesOnProject[]
+    openPositionsOnProject OpenPositionsOnProject[]
+    peerAssessments        PeerAssessment[]
+    selfAssessments        SelfAssessment[]
+    projectWorks           ProjectWork[]
+    projectWeeks           ProjectWeek[]
+    UsersOnNDAProject      UsersOnNDAProject[]
+    ProjectNotes           ProjectNotes[]
+
+    @@map("projects")
+}
+
+model ProjectPhase {
+    id String @id @default(uuid())
+
+    phase     Int       @default(0)
+    startDate DateTime  @db.Date
+    endDate   DateTime? @db.Date
+
+    projectMembers ProjectMemberPosition[]
+
+    projectId String
+    project   Project @relation(fields: [projectId], references: [id])
+
+    @@map("project_phases")
+}
+
+enum ProjectType {
+    INTERNAL
+    EXTERNAL
+}
+
+enum ProjectStatus {
+    UPCOMING
+    ONGOING
+    COMPLETED
+}
+
+model ProjectMemberPosition {
+    id String @id @default(uuid())
+
+    user   User   @relation(fields: [userId], references: [id])
+    userId String
+
+    projectPhase   ProjectPhase @relation(fields: [projectPhaseId], references: [id])
+    projectPhaseId String
+
+    roles RolesOnProjectMembers[]
+
+    joinedAt DateTime  @default(now())
+    leftAt   DateTime?
+
+
+    @@map("users_positions")
+}
+
+model RolesOnProjectMembers {
+    projectMember   ProjectMemberPosition @relation(fields: [projectMemberId ], references: [id])
+    projectMemberId String
+    projectPhaseId  String
+
+    role   Role   @relation(fields: [roleId], references: [id])
+    roleId String
+
+    @@id([projectMemberId, roleId])
+    @@map("projectMember_roles")
+}
+
+model UsersOnNDAProject {
+    userId String
+    user   User   @relation(fields: [userId], references: [id])
+
+    projectId String
+    project   Project @relation(fields: [projectId], references: [id])
+
+    @@id([userId, projectId])
+    @@map("users_on_nda_projects")
+}
+
+model ProjectNotes {
+    noteId String @unique @default(uuid())
+    note   String
+
+    createdAt DateTime @default(now())
+    editedAt  DateTime @default(now())
+
+    projectId String
+    project   Project @relation(fields: [projectId], references: [id])
+
+    @@map("project_notes")
+}

@@ -1,0 +1,28 @@
+### These may not work properly currently as there is UUID validation for IDs
+
+### Get all bookings on Varausapp
+GET http://localhost:3001/api/v1/varausapp/booking/all
+
+### Get a booking by booking ID
+GET http://localhost:3001/api/v1/varausapp/booking/by-booking/062e4dd1-3a63-40bd-b4e8-b05af5338f02
+
+### Get all bookings by the reservable item/space/computer ID
+GET http://localhost:3001/api/v1/varausapp/booking/by-reservable/f4a9014a-5a4a-4d17-b1fa-9a04f3385f5
+
+### Get bookings by user ID
+GET http://localhost:3001/api/v1/varausapp/booking/by-user/07d67052-1c71-45f0-9f90-2b9366450b6a
+
+### Create a new booking, ID in url is reservable ID
+POST http://localhost:3001/api/v1/varausapp/booking/20707b7d-abb5-4a4d-a1ca-a117f8001f27
+Content-Type: application/json
+
+{
+    "userId": "admin",
+    "date": "2024-07-15T00:00:00.000Z",
+    "startTime": 12,
+    "endTime": 14
+}
+
+### Delete a booking by booking ID, permissions get checked in controller
+DELETE http://localhost:3001/api/v1/varausapp/booking/94a3b5ff-923c-4080-8273-a6009c414559
+Content-Type: application/json

@@ -1,0 +1,15 @@
+### Heartbeat request
+GET http://localhost:3001/api/v1/auth/heartbeat
+
+### Login request
+POST http://localhost:3001/api/v1/auth/login
+Content-Type: application/json
+
+{
+  "email": "admin@turkuamk.fi",
+  "password": "password"
+}
+  
+### Logout request
+DELETE http://localhost:3001/api/v1/auth/logout
+Content-Type: application/json

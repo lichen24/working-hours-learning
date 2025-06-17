@@ -1,0 +1,97 @@
+### Get user by user's ID
+GET http://localhost:3001/api/v1/user/admin
+
+
+### Get user's profile image
+GET http://localhost:3001/api/v1/user/image/super_admin
+
+### Get counts for isIntern or isAvailable
+GET http://localhost:3001/api/v1/user/count/availableCount?countOf=AVAILABLE
+
+### Get all active users for admin
+GET http://localhost:3001/api/v1/user/admin/GRADUATED
+
+### Create a new user aka. register
+POST http://localhost:3001/api/v1/user/
+Content-Type: application/json
+
+{
+    "firstName" : "my",
+    "lastName" : "admin",
+    "email" : "my.admin@turkuamk.fi",
+    "password" : "Password1!",
+    "enrollmentYear" : 2023,
+    "studyTrackId": "ptiets",
+    "competenceTrackId": "sepm",
+    "studentId":"1"
+}
+
+### Create user as admin
+POST http://localhost:3001/api/v1/user/admin/create
+Content-Type: application/json
+
+{
+    "firstName" : "test",
+    "lastName" : "123",
+    "email" : "test@turkuamk.fi",
+    "password" : "Password!?2351",
+    "enrollmentYear" : 2023,
+    "studyTrackId": "ptiets",
+    "competenceTrackId": "sepm",
+    "studentId":"1"
+}
+
+
+### Update user
+PUT http://localhost:3001/api/v1/user/update
+Content-Type: application/json
+
+{
+    "firstName": "my",
+    "lastName": "admin",
+    "OldPassword": "password",
+    "NewPassword": "Password1!"
+}
+
+
+### Email confirmation route // Currently not functional
+PUT http://localhost:3001/api/v1/user/confirm-email
+Content-Type: application/json
+
+{
+    "token": "fakeToken",
+    "userId": "superAdmin"
+}
+
+### Delete user
+DELETE http://localhost:3001/api/v1/user/delete/super_admin
+
+
+### Get user's profile
+GET http://localhost:3001/api/v1/user/student-profile/super_admin
+
+
+### Edit user profile
+PUT http://localhost:3001/api/v1/user/student-profile/admin
+Content-Type: application/json
+
+{
+    "hasGraduated": false
+}
+
+### Request password reset // Currently not functional
+
+POST http://localhost:3001/api/v1/user/request-password-reset
+Content-Type: application/json
+
+{
+    "email": "my.admin@turkuamk.fi"
+}
+### Reset password // Currently not functional
+POST http://localhost:3001/api/v1/user/reset-password
+Content-Type: application/json
+
+{
+    "resetToken": "fakeToken",
+    "newPassword": "Password1!"
+}

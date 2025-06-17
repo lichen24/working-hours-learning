@@ -1,0 +1,17 @@
+### Get all study tracks
+GET http://localhost:3001/api/v1/study-tracks
+
+### Get a study track by ID
+GET http://localhost:3001/api/v1/study-tracks/ptivis
+
+### Create a study track
+POST http://localhost:3001/api/v1/study-tracks
+Content-Type: application/json
+
+{
+    "fullName": "tietojekäsittely",
+    "shortName": "ptiets"
+}
+
+### Delete an existing study track
+DELETE http://localhost:3001/api/v1/study-tracks/pinfok

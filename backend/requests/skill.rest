@@ -1,0 +1,75 @@
+### Get all skills
+GET http://localhost:3001/api/v1/skills
+
+
+### create a skill
+POST http://localhost:3001/api/v1/skills
+Content-Type: application/json
+
+{
+    "name": "Programming"
+}
+
+### Update a skill
+PUT http://localhost:3001/api/v1/skills/leadership
+Content-Type: application/json
+
+{
+    "name" : "Leadership",
+    "type" : "SOFTSKILL"
+}
+
+### add skill for user
+PUT http://localhost:3001/api/v1/skills/admin/add
+Content-Type: application/json
+
+{
+    "skill": "leadership",
+    "wantToLearn": false
+}
+
+### add skill on role
+POST http://localhost:3001/api/v1/skills/figma/add
+Content-Type: application/json
+
+{
+    "roleId": "backend"
+}
+
+### add skill on project
+POST http://localhost:3001/api/v1/skills/figma/add-on-project
+Content-Type: application/json
+
+{
+    "projectId": "project_one"
+}
+
+### change skill type
+PUT http://localhost:3001/api/v1/skills/figma/change-type
+
+###remove skill from user
+DELETE http://localhost:3001/api/v1/skills/remove-from-user/admin
+Content-Type: application/json
+
+{
+    "skill": "leadership"
+}
+
+### remove skill on role
+DELETE http://localhost:3001/api/v1/skills/remove-from-role/figma
+Content-Type: application/json
+
+{
+    "roleId": "backend"
+}
+
+### remove skill from project
+DELETE http://localhost:3001/api/v1/skills/remove-from-project/figma
+Content-Type: application/json
+
+{
+    "projectId": "project_one"
+}
+
+### delete a skill
+DELETE http://localhost:3001/api/v1/skills/2295d55f-0c69-48dd-91ea-80c8621a2c5b

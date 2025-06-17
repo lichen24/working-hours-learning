@@ -1,0 +1,49 @@
+### Get all courses
+GET http://localhost:3001/api/v1/course
+
+### Get course by it's ID
+GET http://localhost:3001/api/v1/course/ICT
+
+### Get course by user ID
+GET http://localhost:3001/api/v1/course/user/admin
+
+### Get count of users on a course
+GET http://localhost:3001/api/v1/course/count/UsersOnCourse
+
+### Get percentages of users on courses
+GET http://localhost:3001/api/v1/course/percentages/users-on-course
+
+### Add student on a course
+POST http://localhost:3001/api/v1/course/add-student/free_hours
+Content-Type: application/json
+
+{
+    "userId": "01db735a-b3a6-4cb8-9cf8-7c3c5d108270" 
+}
+
+### Create a new course
+POST http://localhost:3001/api/v1/course
+Content-Type: application/json
+
+{
+    "name": "Technical Sales",
+    "isActive": false,
+    "isInternship": false,
+    "requiredHours": 128
+}
+
+
+### Update a course as a teacher by it's ID
+PUT http://localhost:3001/api/v1/course/ICT
+Content-Type: application/json
+
+{
+    "name": "ICT Projects",
+    "isActive": false,
+    "isInternship": false,
+    "requiredHours": 130
+}
+
+
+### Delete course as a teacher by it's ID
+DELETE http://localhost:3001/api/v1/course/ICT

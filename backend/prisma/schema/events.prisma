@@ -1,0 +1,31 @@
+model Event {
+    id String @id @default(uuid())
+
+    title       String
+    description String
+
+    eventType   EventType @relation(fields: [eventTypeId], references: [id])
+    eventTypeId String
+
+    location  String?
+    startDate DateTime
+    endDate   DateTime?
+
+    createdAt DateTime @default(now())
+    updatedAt DateTime @updatedAt
+
+    @@map("events")
+}
+
+model EventType {
+    id String @id @default(uuid())
+
+    name String
+
+    // NOTE: Not being used currenltly, so use a temp image for events
+    image String?
+
+    events Event[]
+
+    @@map("event_types")
+}

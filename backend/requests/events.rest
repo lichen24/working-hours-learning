@@ -1,0 +1,34 @@
+### get all events
+GET http://localhost:3001/api/v1/events
+
+### create an event
+POST http://localhost:3001/api/v1/events
+Content-Type: application/json
+
+{
+    "title": "Nokia Hackathon",
+    "description": "A weekend of coding and innovation.",
+    "location": "EduCity",
+    "eventTypeId": "TECH-CLUB",
+    "startDate": "2024-07-18T01:39:45Z"
+}
+
+### create an event type
+POST http://localhost:3001/api/v1/events/event-type
+Content-Type: application/json
+
+{
+    "name": "new"
+}
+
+### update an event
+PUT http://localhost:3001/api/v1/events/guest_lecture
+Content-Type: application/json
+
+{
+    "eventTypeId": "BREAD-AND-GAMES"
+}
+
+
+### delete an event
+DELETE http://localhost:3001/api/v1/events/guest_lecture

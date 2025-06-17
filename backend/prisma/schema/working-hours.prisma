@@ -1,0 +1,67 @@
+model ProjectWeek {
+    weekId        String        @unique @default(uuid())
+    student       User          @relation(fields: [userId], references: [id])
+    userId        String
+    course        Course        @relation(fields: [courseId], references: [id])
+    projects      Project       @relation(fields: [projectId], references: [id])
+    projectId     String
+    courseId      String
+    week          Int
+    createdAt     DateTime      @default(now())
+    updatedAt     DateTime      @updatedAt
+    adminsComment String?
+    accepted      Boolean       @default(false)
+    sent          Boolean       @default(false)
+    projectWorks  ProjectWork[]
+
+    @@id([courseId, userId, weekId, projectId])
+    @@map("project_weeks")
+}
+
+model ProjectWork {
+    id              String      @id @default(uuid())
+    projects        Project     @relation(fields: [projectId], references: [id])
+    projectId       String
+    projectWeeks    ProjectWeek @relation(fields: [courseId, userId, weekId, projectId], references: [courseId, userId, weekId, projectId])
+    weekId          String
+    courseId        String
+    userId          String
+    workType        WorkType
+    roles           Role        @relation(fields: [roleId], references: [id])
+    roleId          String
+    workDescription String
+    startTime       DateTime
+    endTime         DateTime
+    workDuration    Int
+    adminsComment   String?
+    accepted        Boolean     @default(false)
+    sent            Boolean     @default(false)
+
+    @@map("project_works")
+}
+
+enum WorkType {
+    ONSITE
+    REMOTE
+}
+
+enum Semester {
+    SPRING
+    SUMMER
+    AUTUMN
+}
+
+model PlayBookEntry {
+    id               String   @id @default(uuid())
+    semester         Semester
+    isIntern         Boolean
+    accepted         Boolean  @default(false)
+    course           Course   @relation(fields: [courseId], references: [id])
+    courseId         String
+    student          User     @relation(fields: [studentId], references: [id])
+    studentId        String
+    internshipLength Int?
+    createdAt        DateTime @default(now())
+
+    @@map("playbook_entries")
+}

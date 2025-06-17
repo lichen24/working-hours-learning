@@ -1,0 +1,28 @@
+model Course {
+    id   String @id @default(uuid())
+    name String @unique
+
+    isActive      Boolean
+    isInternship  Boolean
+    priorityIndex Int     @unique @default(autoincrement())
+    requiredHours Int
+
+    coursesOnStudent CoursesOnStudent[]
+    peerAssessments  PeerAssessment[]
+    selfAssessments  SelfAssessment[]
+    projectWeeks     ProjectWeek[]
+    playBookEntrys   PlayBookEntry[]
+
+    @@map("courses")
+}
+
+model CoursesOnStudent {
+    courseId String
+    course   Course @relation(fields: [courseId], references: [id])
+
+    studentId String
+    student   User   @relation(fields: [studentId], references: [id])
+
+    @@unique([courseId, studentId])
+    @@map("course_students")
+}

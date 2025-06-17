@@ -1,0 +1,182 @@
+import { permissionMap } from "@/utils/permission"
+import { Privilege } from "@prisma/client"
+import { Request, Response } from "express"
+import { StatusCodes } from "http-status-codes"
+import { z } from "zod"
+import { RequestError } from "../../utils/errors"
+import { applicationService } from "./application.service"
+import { applicationValidator } from "./application.validator"
+
+const getAllApplications = async (_: Request, res: Response) => {
+  const applications = await applicationService.getAllApplications()
+  res.status(StatusCodes.OK).json(applications)
+}
+
+const getAllOpenApplications = async (_: Request, res: Response) => {
+  const getOpenApplications = await applicationService.getOpenApplications()
+  res.status(StatusCodes.OK).json(getOpenApplications)
+}
+
+//Function to get count of open applications
+const getCountOfOpenApplications = async (_: Request, res: Response) => {
+  const getCountOfOpenApplications =
+    await applicationService.getCountOfOpenApplications()
+  res.status(StatusCodes.OK).json({ getCountOfOpenApplications })
+}
+
+// Function to get all applications by user's ID
+const getApplicationsByUserId = async (req: Request, res: Response) => {
+  const { userId } = req.params as z.infer<
+    typeof applicationValidator.getApplicationsByUserIdValidator
+  >["params"]
+
+  const { status } = req.query as z.infer<
+    typeof applicationValidator.getApplicationsByUserIdValidator
+  >["query"]
+
+  // Only PM's and above are permitted to get other user's applications
+  if (
+    !permissionMap[Privilege.PM].includes(req.user!.privilege) &&
+    userId !== req.user?.userId
+  ) {
+    throw new RequestError(StatusCodes.FORBIDDEN, "Insufficient permissions")
+  }
+
+  const applications = await applicationService.getApplicationsByUserId({
+    applicantId: userId,
+    status,
+  })
+
+  res.status(StatusCodes.OK).json(applications)
+}
+
+const getApplicationById = async (req: Request, res: Response) => {
+  const { applicationId } = req.params as z.infer<
+    typeof applicationValidator.getApplicationValidator
+  >["params"]
+
+  const application = await applicationService.getApplicationById({
+    id: applicationId,
+  })
+
+  // Only PM's and above are permitted to get other user's applications
+  if (
+    !permissionMap[Privilege.PM].includes(req.user!.privilege) &&
+    application.applicant.id !== req.user?.userId
+  ) {
+    throw new RequestError(StatusCodes.FORBIDDEN, "Insufficient permissions")
+  }
+
+  res.status(StatusCodes.OK).json(application)
+}
+
+const getApplicationsByProjectId = async (req: Request, res: Response) => {
+  const { projectId } = req.params as z.infer<
+    typeof applicationValidator.getApplicationsByProjectIdValidator
+  >["params"]
+
+  const applications = await applicationService.getApplicationsByProjectId({
+    id: projectId,
+  })
+
+  res.status(StatusCodes.OK).json(applications)
+}
+
+const getOpenPosition = async (req: Request, res: Response) => {
+  const { openPositionId } = req.params as z.infer<
+    typeof applicationValidator.getOpenPositionValidator
+  >["params"]
+
+  const openPosition = await applicationService.getOpenPositionById({
+    id: openPositionId,
+  })
+
+  res.status(StatusCodes.OK).json(openPosition)
+}
+
+const getCountOfOpenPositionsOnProject = async (
+  req: Request,
+  res: Response
+) => {
+  const { projectId } = req.params as z.infer<
+    typeof applicationValidator.getApplicationsByProjectIdValidator
+  >["params"]
+
+  const count = await applicationService.getOpenPositionsOnProjectCount({
+    id: projectId,
+  })
+
+  res.status(StatusCodes.OK).json(count)
+}
+
+const createApplication = async (req: Request, res: Response) => {
+  const body = req.body as z.infer<
+    typeof applicationValidator.createApplicationValidator
+  >["body"]
+
+  const openPositionOnProject = await applicationService.getOpenPositionById({
+    id: body.openPositionId,
+  })
+
+  const data = {
+    body: body.body,
+    priority: body.priority,
+    projectId: openPositionOnProject.projectId,
+    applicantId: req.user!.userId,
+    roleId: openPositionOnProject.roleId,
+  }
+
+  await applicationService.createApplication(data)
+
+  res.sendStatus(StatusCodes.CREATED)
+}
+
+const updateApplicationById = async (req: Request, res: Response) => {
+  const { applicationId } = req.params as z.infer<
+    typeof applicationValidator.updateApplicationValidator
+  >["params"]
+
+  const body = req.body as z.infer<
+    typeof applicationValidator.updateApplicationValidator
+  >["body"]
+
+  await applicationService.getApplicationById({
+    id: applicationId,
+  })
+
+  await applicationService.updateApplicationById({ id: applicationId }, body)
+
+  res.sendStatus(StatusCodes.NO_CONTENT)
+}
+
+const deleteApplicationById = async (req: Request, res: Response) => {
+  const { applicationId } = req.params as z.infer<
+    typeof applicationValidator.getApplicationValidator
+  >["params"]
+
+  const application = await applicationService.getApplicationById({
+    id: applicationId,
+  })
+
+  if (application.applicant.id !== req.user?.userId) {
+    throw new RequestError(StatusCodes.FORBIDDEN, "Insufficient permissions")
+  }
+
+  await applicationService.deleteApplicationById({ id: applicationId })
+
+  res.sendStatus(StatusCodes.NO_CONTENT)
+}
+
+export const applicationController = {
+  getAllApplications,
+  getAllOpenApplications,
+  getCountOfOpenApplications,
+  getApplicationsByUserId,
+  getApplicationById,
+  getApplicationsByProjectId,
+  getOpenPosition,
+  getCountOfOpenPositionsOnProject,
+  createApplication,
+  updateApplicationById,
+  deleteApplicationById,
+}
