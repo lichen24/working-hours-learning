@@ -21,10 +21,13 @@ fi
 echo "Using database provider: $DB_PROVIDER"
 echo "Using database URI: $DB_URI"
 
-sh ./scripts/setup/install-dependencies.sh
-sh ./scripts/setup/create-env.sh $DB_PROVIDER $DB_URI
-sh ./scripts/setup/generate-and-seed-database.sh
-sh ./scripts/setup/generate-jwt-keys.sh
+sh ./backend/scripts/setup/install-dependencies.sh
+sh ./backend/scripts/setup/create-env.sh $DB_PROVIDER $DB_URI
+sh ./backend/scripts/setup/generate-and-seed-database.sh
+sh ./backend/scripts/setup/generate-jwt-keys.sh
+echo VITE_SERVER_BASE_URL=http://localhost:3001 > frontend/.env
+cd frontend
+npm install
 
 echo "Setup completed successfully!"
 

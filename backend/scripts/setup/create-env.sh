@@ -10,4 +10,4 @@ if [ $# -lt 2 ]; then
 fi
 
 echo "Creating .env file..."
-echo "DATABASE_URL=\"$1://$2\"" > .env # Create env. Remember to put your own url inside the parenthesis
+echo "DATABASE_URL=\"$1://$2\"" > backend/.env # Create env. Remember to put your own url inside the parenthesis
