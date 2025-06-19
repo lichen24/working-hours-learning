@@ -8,7 +8,7 @@ You are **required** to `pull` changes from and `merge` your working changes int
 
 In case this document is confusing or you would like more information about `conventional commits` there are some [references](#references) below.
 
-`VSCode` has an extension named `Conventional Commits` which can make this whole process more streamlined. If you are interested in taking this extension into use, you can find our guide [here](./conventional_commits_extension.md)
+`VSCode` has an extension named `Conventional Commits` which can make this whole process more streamlined. If you are interested in taking this extension into use, you can find our guide [here](../../../frontend/docs/git-commits/conventional-commits-extension.md).
 
 ## Default commit message
 
@@ -89,15 +89,15 @@ This site contains more information about conventional commits:
 ## Examples
 
 **Bad examples:**  
-![Bad example 1](./img/bad_1.png)  
-![Bad example 2](./img/bad_2.png)
-![Bad example 3](./img/bad_3.png)
+![Bad example 1](./img/bad-1.png)  
+![Bad example 2](./img/bad-2.png)
+![Bad example 3](./img/bad-3.png)
 
 **Good examples:**
 
-![Good example 1](./img/good_1.png)  
-![Good example 2](./img/good_2.png)
-![Good example 3](./img/good_3.png)
+![Good example 1](./img/good-1.png)  
+![Good example 2](./img/good-2.png)
+![Good example 3](./img/good-3.png)
 
 ---
 

@@ -38,8 +38,8 @@ This page contains information about the technologies we use and guides on how t
 
 The links below contain system specific guides on setting up the backend on your machine. There have been problems and misunderstandings with the setup, so make sure you **read the guides properly**.
 
-- [Windows](./windows_guide.md)
-- [Linux / Mac](./linux_mac_guide.md)
+- [Windows](./windows-guide.md)
+- [Linux / Mac](./linux-mac-guide.md)
 - [Docker](./docker-setup.md)
 
 ## Npm commands
@@ -69,7 +69,7 @@ npx prisma generate # Generate Prisma client, should run after each change in th
 
 Seed script will populate the database with our own fake data to use for debugging. Seed helps keep the data constant for every developer, so when a bug or a problem is encountered it should be the same for everyone. For this project we use a custom seed script due to the nature of our data.
 
-Our seeding [documentation](../getting_started/seeding.md)
+Our seeding [documentation](../getting-started/seeding.md)
 
 ```bash
 npm run seed:up     # Seed the database with pre-generated data

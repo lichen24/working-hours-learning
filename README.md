@@ -2,7 +2,7 @@
 
 This is the root repository where you can find the folders for the backend and the frontend as well as the setup script. Links to the right guides can also be found in this README.
 
-## What is project Gate 2.0
+## About Project Gate 2.0
 
 Project Gate 2.0 is our next generation project management environment for TheFIRMA. The goal of the project is to develop a modern software to replace our old environment that is less than ideal. The new version will include greater visuals, more features, better usability and higher security.
 
@@ -32,19 +32,17 @@ First off be sure to read the style guide and git commits documentation:
 - [Style guide](./frontend/docs/style-guide/style-guide.md)
 - [Git commit documentation](./frontend/docs/git-commits/conventional-git-commits.md)
 
-Also be sure to familiarize yourself with the technologies used and how to use them.
-
 To get started with the project, follow these steps:
 
-1. Familiarize yourself with the technologies used and how to use them.
+1. Familiarize yourself with the technologies used.
 2. Read this README file thoroughly.
-3. Set up your coding environment by cloning the repository and installing dependencies:
+3. Set up your coding environment by cloning the repository and installing the dependencies:
 
-````bash
-# if you want to use ssh
+```bash
+# If you want to use SSH
 git clone git@git.dc.turkuamk.fi:thefirma/internal/project-gate-2.0.git
 
-# if you want to use https(easiest if you aren't sure what you're doing)
+# If you want to use HTTPS (easiest if you're new)
 git clone https://git.dc.turkuamk.fi/thefirma/internal/project-gate-2.0.git
 
 cd project-gate-2.0
@@ -53,15 +51,14 @@ npm install
 
 Run the React app on your machine:
 
-```bash
 npm run dev
-````
+```
 
 ### Running ESLint
 
 To run ESLint, you have two options:
 
-1. (Recommended) Install the ESLint extension on VSCode and follow the recommended settings.
+1. **Recommended** - Install the ESLint extension on VSCode and follow the recommended settings.
 2. Run the following command:
 
 ```bash
@@ -72,7 +69,7 @@ npm run lint
 
 To run Prettier, you have two options:
 
-1. (Recommended) Install the Prettier extension on VS Code and configure it to format the code on save. Here is a guide on how to do it. [How to Use Prettier in Visual Studio Code](https://www.freecodecamp.org/news/how-to-use-prettier-in-visual-studio-code/)
+1. **Recommended** - Install the Prettier extension on VS Code and configure it to format the code on save. Here is a guide on how to do it: [How to Use Prettier in Visual Studio Code](https://www.freecodecamp.org/news/how-to-use-prettier-in-visual-studio-code/)
 2. Run the following command:
 
 ```bash
@@ -82,13 +79,11 @@ npm run prettier
 ## Git
 
 - Do not code in the `main` or `dev` branch!
-- Make sure you use `feature branches` and code in there:
-
-Follow the documentation
+- All coding should be done within `feature branches`.
 
 Branches:
 
-- `main` is protected. Only the git owner(s) can merge there. The code in `main` should always be error-free.
+- `main` is protected. Only the Git owner(s) can merge there. The code in `main` should always be error-free.
 - Everyone should send merge requests to `dev`.
 
 ## Troubleshooting
@@ -102,4 +97,4 @@ If you encounter any issues, try the following steps:
 
 ## Final words
 
-Good luck,have fun and remember, coding takes time and theres no need to rush. Prefer good code over fast solutions, you(and everyone else) will thank you later. And if you can't do something, you can always ask for help.
+Good luck, have fun, and remember that coding takes time, and there's no need to rush. Prefer good code over fast solutions; you (and everyone else) will thank you later. And if you ever get stuck, you can always ask for help.

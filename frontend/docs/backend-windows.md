@@ -8,7 +8,7 @@
 
 2. Now you can start setting up the project from `Git`.
 
-   - We are using [feature branches](../git/feature_branches.md).
+   - We are using [feature branches](./git-commits/feature-branches.md).
 
    - Open **GitBash** and run the commands below to clone the `GitLab` repository to your machine.
 

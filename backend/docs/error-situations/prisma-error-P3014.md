@@ -1,6 +1,6 @@
 # Solution to Prisma error P3014 when using npx prisma migrate command on mac
 
-During setup of the backend a developer encountered this problem while running the [setup.sh script](../getting_started/linux_mac_guide.md#configure-setupsh)
+During setup of the backend a developer encountered this problem while running the [setup.sh script](../getting-started/linux-mac-guide.md#4-configure-setup-script)
 
 Here is how the problem was solved incase it happens again on another developer.
 
@@ -23,7 +23,7 @@ Error message:
 
 ## The cause for the error
 
-In [setup.sh script](../getting_started/linux_mac_guide.md#configure-setupsh) it runs npx prisma migrate command which wasn't able to create a [shadow database.](https://www.prisma.io/docs/orm/prisma-migrate/understanding-prisma-migrate/shadow-database)
+In [setup.sh script](../getting-started/linux-mac-guide.md#4-configure-setup-script) it runs npx prisma migrate command which wasn't able to create a [shadow database.](https://www.prisma.io/docs/orm/prisma-migrate/understanding-prisma-migrate/shadow-database)
 
 This didn't succeed in this situation because the database server was running on the background and blocked the creation or access to the new database.
 
@@ -37,7 +37,7 @@ First he ran command to shut down the database server:
 mysqladmin shutdown
 ```
 
-and then run the [setup.sh script](../getting_started/linux_mac_guide.md#configure-setupsh) again. Remember to swap the password part of the command to your own password.
+and then run the [setup.sh script](../getting-started/linux-mac-guide.md#4-configure-setup-script) again. Remember to swap the password part of the command to your own password.
 
 ```bash
 ./setup.sh mysql root:"yourrootpasswordhere@localhost:3306/projectgate
@@ -69,7 +69,7 @@ ALTER USER 'root'@'localhost' IDENTIFIED BY 'newrootpassword';
 
 Typing `quit` closes the mySQL from the terminal
 
-Then in the backend folder set the [setup.sh script](../getting_started/linux_mac_guide.md#configure-setupsh) again and run it.
+Then in the backend folder set the [setup.sh script](../getting-started/linux-mac-guide.md#4-configure-setup-script) again and run it.
 
 ```bash
 chmod +x setup.sh
