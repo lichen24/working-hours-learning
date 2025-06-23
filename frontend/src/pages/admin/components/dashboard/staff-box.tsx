@@ -2,10 +2,8 @@ import { userAPI } from "@/services/API/user"
 import { applicationAPI } from "@/services/API/application"
 import { projectAPI } from "@/services/API/project"
 import { StudentType } from "@/types/user/enums"
-import { Box, SimpleGrid, Text } from "@chakra-ui/react"
+import { Box, Text } from "@chakra-ui/react"
 import { useEffect, useState } from "react"
-/* Open applications is ON TODO */
-/* Vacancies is ?!?!?!? */
 
 export const StaffStats = () => {
   const [internCount, setInternCount] = useState(0)
@@ -45,6 +43,7 @@ export const StaffStats = () => {
       color: "#CCFFD4",
       colorTwo: "#2F953F",
       value: openApplicationsCount || 0,
+      width: "170px",
     },
     {
       label: "Vacancies",
@@ -62,7 +61,7 @@ export const StaffStats = () => {
 
   return (
     <Box
-      w="664px"
+      w="675px"
       h="172px"
       bg="#F8F9FA"
       border="1px solid #EBEDF0"
@@ -79,12 +78,15 @@ export const StaffStats = () => {
       >
         Current Staff
       </Text>
-
-      <SimpleGrid columns={4} spacing={1}>
+      <Box
+        display="grid"
+        gridTemplateColumns="147px 190px 147px 147px"
+        gap="4px"
+      >
         {statBoxes.map((box, index) => (
           <Box
             key={index}
-            w="147px"
+            w="100%"
             h="93px"
             bg={box.color}
             display="flex"
@@ -116,7 +118,7 @@ export const StaffStats = () => {
             </Text>
           </Box>
         ))}
-      </SimpleGrid>
+      </Box>
     </Box>
   )
 }

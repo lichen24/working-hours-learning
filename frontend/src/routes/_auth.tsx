@@ -1,5 +1,5 @@
-import { AdminLayout } from "@/Layouts/admin"
-import { StudentLayout } from "@/Layouts/student"
+import { AdminLayout } from "@/layouts/admin"
+import { StudentLayout } from "@/layouts/student"
 import { AdminDashboard } from "@/pages/admin/admin-dashboard"
 import { Privilege } from "@/types/user/enums"
 import { createFileRoute, redirect } from "@tanstack/react-router"
