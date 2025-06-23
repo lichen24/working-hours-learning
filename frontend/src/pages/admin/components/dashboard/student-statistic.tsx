@@ -100,7 +100,7 @@ export const StudentStatistic = () => {
               ))}
           </svg>
           <img
-            src="/src/assets/people-small.png"
+            src="/src/assets/peoplesmall.png"
             alt="Student Statistics"
             style={{
               position: "absolute",
