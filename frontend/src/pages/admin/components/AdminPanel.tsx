@@ -45,14 +45,18 @@ export const AdminPanel = () => {
       privileges: [Privilege.ADMIN, Privilege.TEACHER],
     },
     {
+      /** {
       label: "Working Hours",
       path: "/admin/workinghours",
       privileges: [Privilege.ADMIN, Privilege.TEACHER],
+    },**/
     },
     {
+      /**
       label: "Assessments",
       path: "/admin/assessments",
-      privileges: [Privilege.ADMIN, Privilege.TEACHER],
+      privileges: [Privilege.TEACHER],
+        **/
     },
     {
       label: "Courses",
