@@ -2,7 +2,7 @@
 set -e
 
 # Check if we should use Docker configuration automatically
-if [ -f "docker-compose.yaml" ] && docker ps | grep -q "postgres"; then
+if [ -f "./backend/docker-compose.yaml" ] && docker ps | grep -q "postgres"; then
     echo "Docker PostgreSQL container running."
     DB_PROVIDER="postgresql"
     DB_URI="postgres:password@localhost:5432/projectgate"
