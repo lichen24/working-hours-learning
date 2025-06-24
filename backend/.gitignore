@@ -35,3 +35,6 @@ yarn-error.log*
 /dist
 certs/JWT_RS256.key.pub
 certs/JWT_RS256.key
+
+# editor directories
+/.idea
