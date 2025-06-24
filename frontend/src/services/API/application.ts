@@ -110,7 +110,7 @@ const getOpenPositionsCountByProjectId = async (projectId: string) =>
 
 // Create a new application
 const create = async (applicationData: ApplicationCreatePayload) =>
-  await API.post<void>("/", applicationData)
+  await API.post<void>("/api/v1/application/", applicationData)
     .then(({ data }) => data)
     .catch((error) => {
       console.error("Failed to create application:", error)
