@@ -1,3 +1,4 @@
+import { CheckIcon } from "@chakra-ui/icons"
 import {
   Box,
   Checkbox,
@@ -22,14 +23,11 @@ interface Props {
 
 export const AdminTable = ({
   headers = [],
-  checkbox = false,
+  checkbox,
   contents,
   controls,
   onSort,
 }: Props) => {
-  // If the screen width is smaller than 1880px, the table gets horizontal scroll
-  // (1880 = width of the table + width of the sidebar)
-
   return (
     <Box border="1px solid #E4E7EB" w="100%">
       <Flex fontWeight="500" direction="column">
@@ -49,11 +47,16 @@ export const AdminTable = ({
             }}
           >
             {/* Table headers */}
-            <Thead bg="#F8F9FA" p="none">
+            <Thead p="0" bg="#F8F9FA">
               <Tr>
                 {checkbox && (
-                  <Th key="checkbox" w="10px" maxH="21px">
-                    <Checkbox size="md" defaultChecked disabled />
+                  <Th w="10px" maxH="20px">
+                    <Checkbox
+                      size="lg"
+                      variant="rounded"
+                      icon={<CheckIcon boxSize="70%" color="shade.500" />}
+                      pointerEvents="none"
+                    />
                   </Th>
                 )}
 

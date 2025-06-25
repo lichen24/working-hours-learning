@@ -1,6 +1,7 @@
 import { extendTheme } from "@chakra-ui/react"
 import { Button } from "./components/button"
 import { Card } from "./components/card"
+import { Checkbox } from "./components/checkbox"
 import { Heading } from "./components/heading"
 import { IconButton } from "./components/iconButton"
 import { Menu } from "./components/menu"
@@ -28,6 +29,7 @@ const overrides = {
     Menu,
     Tabs,
     Switch,
+    Checkbox,
   },
 }
 

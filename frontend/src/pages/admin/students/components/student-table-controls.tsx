@@ -1,19 +1,49 @@
+import { courseAPI } from "@/services/API/course"
+import { Course } from "@/types/course/response"
 import { Button, Flex } from "@chakra-ui/react"
+import { useEffect, useState } from "react"
 import { EntriesDropDown } from "../../components/entries-drop-down"
 import { SearchBar } from "../../components/searchbar"
-import { DropDownMenu } from "./drop-down-menu.tsx"
+import { DropdownMenu } from "./drop-down-menu.tsx"
+import { TwoColumnDropdownMenu } from "./two-column-drop-down-menu.tsx"
 
 interface Props {
   studentStatus: string
   setStudentStatus: (status: string) => void
+  markStudentAs: string | null
+  setMarkStudentAs: (status: string | null) => void
 }
 
-export const TableControls = ({ studentStatus, setStudentStatus }: Props) => {
+export const TableControls = ({
+  studentStatus,
+  setStudentStatus,
+  markStudentAs,
+  setMarkStudentAs,
+}: Props) => {
   const studentStatusOption = [
     "Active Students",
     "Inactive Students",
     "Graduated Students",
   ]
+  const [courses, setCourses] = useState<Course[]>([])
+  const years = []
+  const currentYear = new Date().getFullYear()
+  const pastYears = 8
+  for (let i = 0; i < pastYears; i++) {
+    years.push(String(currentYear - i))
+  }
+
+  useEffect(() => {
+    const fetchCourses = async () => {
+      try {
+        const courses = await courseAPI.getAll()
+        setCourses(courses)
+      } catch (error) {
+        console.error("Failed to fetch courses:", error)
+      }
+    }
+    fetchCourses()
+  }, [])
 
   return (
     <Flex gap="8" alignItems="center" py="10px" wrap="wrap" w="100%">
@@ -33,11 +63,21 @@ export const TableControls = ({ studentStatus, setStudentStatus }: Props) => {
       ))}
       <SearchBar />
 
-      {/* TODO: Add the course dropdown options */}
+      {/* TODO: Functionality for dropdowns when backend is ready */}
       {studentStatus !== "Graduated Students" && (
         <Flex gap="8" wrap="wrap">
-          <DropDownMenu title="Course" items={["Course 1", "Course 2"]} />
-          <DropDownMenu title="Mark as" items={["Graduate", "Inactive"]} />
+          <TwoColumnDropdownMenu
+            title="Course"
+            column1={courses.map((course) => course.name)}
+            column2={years}
+          />
+          <DropdownMenu
+            title="Mark as"
+            items={["Graduate", "Inactive", "Active"]}
+            selected={markStudentAs}
+            setSelected={setMarkStudentAs}
+            studentStatus={studentStatus}
+          />
         </Flex>
       )}
     </Flex>
