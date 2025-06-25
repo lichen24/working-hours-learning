@@ -12,7 +12,8 @@ export interface UserCreatePayload {
 export interface UserUpdatePayload {
   firstName: string
   lastName: string
-  password: string
+  NewPassword: string
+  OldPassword: string
   bio: string | null
   discordUsername: string | null
   linkedInLink: string | null
