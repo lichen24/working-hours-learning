@@ -1,15 +1,22 @@
 import { userAPI } from "@/services/API/user"
 import { Student } from "@/types/user/response"
+import { CheckIcon } from "@chakra-ui/icons"
 import { Checkbox, Flex, Img, Switch, Td, Text, Tr } from "@chakra-ui/react"
 import GraduateIcon from "../../../../assets/admin-graduate-icon.png"
 import InspectIcon from "../../../../assets/admin-inspect-icon.png"
 
 interface Props {
   students: Student[]
+  selectedStudents: string[]
+  setSelectedStudents: (ids: string[]) => void
 }
 
 // Table contents for active and inactive students
-export const StudentTableContent = ({ students }: Props) => {
+export const StudentTableContent = ({
+  students,
+  selectedStudents,
+  setSelectedStudents,
+}: Props) => {
   const handleAvailabilitySwitch = async (
     studentId: string,
     availableStatus: boolean
@@ -24,9 +31,33 @@ export const StudentTableContent = ({ students }: Props) => {
   }
 
   return students.map((student) => (
-    <Tr key={student.id}>
+    <Tr
+      key={student.id}
+      bg={selectedStudents.includes(student.id) ? "shade.400" : "white"}
+      border={
+        selectedStudents.includes(student.id) ? "1px solid white" : "none"
+      }
+    >
       <Td>
-        <Checkbox />
+        <Checkbox
+          size="lg"
+          variant="rounded"
+          icon={<CheckIcon boxSize="70%" />}
+          iconColor={
+            selectedStudents.includes(student.id) ? "white" : "shade.500"
+          }
+          isChecked={selectedStudents.includes(student.id)}
+          onChange={(e) => {
+            const isChecked = e.target.checked
+
+            // If checkbox is unchecked, remove the student ID from selection array
+            setSelectedStudents(
+              isChecked
+                ? [...selectedStudents, student.id]
+                : selectedStudents.filter((id: string) => id !== student.id)
+            )
+          }}
+        />
       </Td>
       <Td>{student.id}</Td>
       <Td>
@@ -38,9 +69,7 @@ export const StudentTableContent = ({ students }: Props) => {
           variant="green"
           defaultChecked={student.user?.isAvailable}
           onChange={(e) => {
-            const studentId = student.id
-            const availableStatus = e.target.checked
-            handleAvailabilitySwitch(studentId, availableStatus)
+            handleAvailabilitySwitch(student.id, e.target.checked)
           }}
         />
       </Td>
@@ -61,13 +90,16 @@ export const StudentTableContent = ({ students }: Props) => {
   ))
 }
 
+interface GraduatedStudentProps {
+  students: Student[]
+}
+
 // Table contents for graduated students
-export const GraduatedStudentTableContent = ({ students }: Props) => {
+export const GraduatedStudentTableContent = ({
+  students,
+}: GraduatedStudentProps) => {
   return students.map((student) => (
     <Tr key={student.id}>
-      <Td w="10px">
-        <Checkbox />
-      </Td>
       <Td>{student.id}</Td>
       <Td>
         {student.user?.firstName} {student.user?.lastName}

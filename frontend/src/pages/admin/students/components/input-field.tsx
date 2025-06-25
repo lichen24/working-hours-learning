@@ -1,4 +1,4 @@
-import { Input, Text, Box, Flex } from "@chakra-ui/react"
+import { Box, Flex, Input, Text } from "@chakra-ui/react"
 
 interface Props {
   placeholder: string

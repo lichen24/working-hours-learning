@@ -1,42 +1,50 @@
 import {
-  Button,
   Box,
-  Text,
+  Button,
+  Checkbox,
+  Circle,
   Flex,
   Menu,
-  MenuItem,
   MenuButton,
+  MenuItem,
   MenuList,
+  Text,
 } from "@chakra-ui/react"
-import { useState } from "react"
 import { BsChevronDown } from "react-icons/bs"
 
 interface Props {
   title: string
   items: string[]
+  studentStatus: string
+  selected: string | null
+  setSelected: (status: string | null) => void
 }
 
-export const DropDownMenu = ({ title, items }: Props) => {
-  const [value, setValue] = useState("Select")
-
-  const handleValueChange = (item: string) => {
-    setValue(item)
+export const DropdownMenu = ({
+  title,
+  items,
+  selected,
+  setSelected,
+  studentStatus,
+}: Props) => {
+  const handleSelect = (status: string) => {
+    status === selected ? setSelected(null) : setSelected(status)
   }
+  // Remove mark as active if active students are selected
+  const filteredStatus =
+    studentStatus === "Active Students"
+      ? items.filter((item) => item !== "Active")
+      : studentStatus === "Inactive Students"
+        ? items.filter((item) => item !== "Inactive")
+        : items
 
   return (
-    <Flex
-      borderRadius="80px"
-      w="200px"
-      h="50px"
-      justifyContent="center"
-      alignItems="center"
-      overflow="visible"
-    >
+    <Box>
       <Menu>
         <MenuButton
           as={Button}
           variant="white"
-          border="1px solid #EBEDF0"
+          borderColor="shade.200"
           color="firma.text"
           h="50px"
           w="200px"
@@ -45,30 +53,55 @@ export const DropDownMenu = ({ title, items }: Props) => {
           m="none"
         >
           <Flex
-            fontSize="14px"
-            fontWeight="400"
-            justifyContent={"space-between"}
+            fontSize="sm"
+            fontWeight="normal"
+            justifyContent="space-between"
             alignItems="center"
           >
-            <Flex gap="2">
-              <Text color="#8A9099">{title} :</Text>
-              <Text color="#5C6066" maxWidth="175px" isTruncated>
-                {value}
+            <Flex gap="2" overflow="hidden">
+              <Text color="firma.shade">{title} :</Text>
+              <Text color="firma.text" isTruncated whiteSpace="nowrap">
+                {selected ? selected : "Select"}
               </Text>
             </Flex>
-            <Box mr="2">
+            <Box w="1/10">
               <BsChevronDown />
             </Box>
           </Flex>
         </MenuButton>
-        <MenuList>
-          {items.map((item) => (
-            <MenuItem key={item} onClick={() => handleValueChange(item)}>
-              {item}
+
+        <MenuList p="0" border="1px solid #E9ECEF" overflow="auto">
+          {filteredStatus.map((status) => (
+            <MenuItem
+              key={status}
+              onClick={() => handleSelect(status)}
+              borderBottom="1px solid #E9ECEF"
+              justifyContent="center"
+              p="5%"
+              gap="2"
+            >
+              <Checkbox
+                variant="circular"
+                size="lg"
+                icon={
+                  <Circle
+                    size="50%"
+                    bg={status === selected ? "firma.main" : "transparent"}
+                  />
+                }
+                pointerEvents="none"
+                isChecked={status === selected}
+              />
+              <Text
+                color={status === selected ? "firma.main" : "firma.shade"}
+                fontWeight="medium"
+              >
+                {status}
+              </Text>
             </MenuItem>
           ))}
         </MenuList>
       </Menu>
-    </Flex>
+    </Box>
   )
 }
