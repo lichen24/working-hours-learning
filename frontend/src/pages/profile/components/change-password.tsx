@@ -44,7 +44,10 @@ export const ChangePassword = () => {
           "The user must be authenticated to update their profile."
         )
 
-      await userAPI.updateProfile(user.id, { password: newPassword })
+      await userAPI.updateProfile(user.id, {
+        OldPassword: currentPassword,
+        NewPassword: newPassword,
+      })
 
       toast({
         title: "Password changed successfully.",
