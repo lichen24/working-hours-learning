@@ -30,7 +30,7 @@ export const StudentTableContent = ({
     }
   }
 
-  return students.map((student) => (
+  return students.map((student, index) => (
     <Tr
       key={student.id}
       bg={selectedStudents.includes(student.id) ? "shade.400" : "white"}
@@ -59,7 +59,7 @@ export const StudentTableContent = ({
           }}
         />
       </Td>
-      <Td>{student.id}</Td>
+      <Td>{index + 1}</Td>
       <Td>
         {student.user?.firstName} {student.user?.lastName}
       </Td>
@@ -98,9 +98,9 @@ interface GraduatedStudentProps {
 export const GraduatedStudentTableContent = ({
   students,
 }: GraduatedStudentProps) => {
-  return students.map((student) => (
+  return students.map((student, index) => (
     <Tr key={student.id}>
-      <Td>{student.id}</Td>
+      <Td>{index + 1}</Td>
       <Td>
         {student.user?.firstName} {student.user?.lastName}
       </Td>
