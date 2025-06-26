@@ -9,10 +9,6 @@ const getAllApplications = async () => {
     select: applicationUtils.applicationSelectInput,
   })
 
-  if (!applications.length) {
-    throw new RequestError(StatusCodes.NOT_FOUND, "No applications found")
-  }
-
   return applications
 }
 
@@ -40,27 +36,16 @@ const getApplicationsByUserId = async (
     select: applicationUtils.applicationSelectInput,
   })
 
-  if (!applications.length) {
-    throw new RequestError(
-      StatusCodes.NOT_FOUND,
-      "No applications found for user"
-    )
-  }
-
   return applications
 }
 
 const getApplicationById = async (
   unique: Prisma.ApplicationsOnProjectWhereUniqueInput
 ) => {
-  const application = await client.applicationsOnProject.findUnique({
+  const application = await client.applicationsOnProject.findUniqueOrThrow({
     where: unique,
     select: applicationUtils.applicationSelectInput,
   })
-
-  if (!application) {
-    throw new RequestError(StatusCodes.NOT_FOUND, "Application not found")
-  }
 
   return application
 }
@@ -75,10 +60,6 @@ const getApplicationsByProjectId = async (
     select: applicationUtils.applicationSelectInput,
   })
 
-  if (!applications.length) {
-    throw new RequestError(StatusCodes.NOT_FOUND, "No applications found")
-  }
-
   return applications
 }
 
@@ -89,13 +70,6 @@ const getOpenPositionById = async (
     await client.openPositionsOnProject.findUniqueOrThrow({
       where: unique,
     })
-
-  if (!openPositionOnProject) {
-    throw new RequestError(
-      StatusCodes.NOT_FOUND,
-      "No open positions found on project"
-    )
-  }
 
   return openPositionOnProject
 }
