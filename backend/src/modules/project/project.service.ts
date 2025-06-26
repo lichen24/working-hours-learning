@@ -14,32 +14,20 @@ const getAllProjects = async (query?: Prisma.ProjectWhereInput) => {
     select: projectUtils.projectSelectInput,
   })
 
-  if (!projects.length) {
-    throw new RequestError(StatusCodes.NOT_FOUND, "No projects found")
-  }
-
   return projects
 }
 
 const getAllProjectNotes = async () => {
   const projectNotes = await client.projectNotes.findMany()
 
-  if (!projectNotes.length) {
-    throw new RequestError(StatusCodes.NOT_FOUND, "No project notes found")
-  }
-
   return projectNotes
 }
 
 const getProjectById = async (unique: Prisma.ProjectWhereUniqueInput) => {
-  const project = await client.project.findUnique({
+  const project = await client.project.findUniqueOrThrow({
     where: unique,
     select: projectUtils.projectSelectInput,
   })
-
-  if (!project) {
-    throw new RequestError(StatusCodes.NOT_FOUND, "Project not found")
-  }
 
   return project
 }
@@ -51,13 +39,6 @@ const getProjectNotesByProjectId = async (
     where: projectId,
     orderBy: { createdAt: "desc" },
   })
-
-  if (!projectNotes.length) {
-    throw new RequestError(
-      StatusCodes.NOT_FOUND,
-      "No project notes found for project"
-    )
-  }
 
   return projectNotes
 }
@@ -79,10 +60,6 @@ const getProjectByUserId = async (
     select: userProjectsUtils.userProjectSelectInput,
   })
 
-  if (!projects.length) {
-    throw new RequestError(StatusCodes.NOT_FOUND, "No projects found for user")
-  }
-
   return projects
 }
 
@@ -102,10 +79,6 @@ const getProjectHistoryByUserId = async (
     select: userProjectsUtils.userProjectSelectInput,
   })
 
-  if (!projects.length) {
-    throw new RequestError(StatusCodes.NOT_FOUND, "No project history found")
-  }
-
   return projects
 }
 
@@ -120,13 +93,6 @@ const getProjectNotesCurrentWeek = async () => {
       },
     },
   })
-
-  if (!projectNotes.length) {
-    throw new RequestError(
-      StatusCodes.NOT_FOUND,
-      "No project notes found for current week"
-    )
-  }
 
   return projectNotes
 }
