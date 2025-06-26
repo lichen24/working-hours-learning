@@ -5,13 +5,7 @@ import { RequestError } from "../../utils/errors"
 import { updateSkillOnUser } from "./skill.types"
 
 const getAllSkills = async () => {
-  const skills = await client.skill.findMany()
-
-  if (!skills.length) {
-    throw new RequestError(StatusCodes.NOT_FOUND, "No skills found")
-  }
-
-  return skills
+  return await client.skill.findMany()
 }
 
 const create = async (input: Prisma.SkillUncheckedCreateInput) => {
