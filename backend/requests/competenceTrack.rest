@@ -1,8 +1,8 @@
 ### Get all competence tracks
-GET http://localhost:3001/api/v1/competence-tracks
+GET http://localhost:3001/api/v1/competence-track
 
 ### Get competence track by it's ID
-GET http://localhost:3001/api/v1/competence-tracks/deai
+GET http://localhost:3001/api/v1/competence-track/deai
 
 ### Create a new competence track
 POST http://localhost:3001/api/v1/competence-tracks
