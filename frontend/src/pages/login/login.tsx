@@ -227,24 +227,28 @@ export const Login = () => {
                     Register
                   </Link>
                 </Text>
-                <Button
-                  type="button"
-                  onClick={async () => {
-                    await signIn("some@edu.turkuamk.fi", "password", false)
-                    await router.invalidate()
-                  }}
-                >
-                  Login - DEBUG BTN
-                </Button>
-                <Button
-                  type="button"
-                  onClick={async () => {
-                    await signIn("superadmin@turkuamk.fi", "password", true)
-                    await router.invalidate()
-                  }}
-                >
-                  ADMIN - DEBUG BTN
-                </Button>
+                {import.meta.env.MODE === "development" && (
+                  <>
+                    <Button
+                      type="button"
+                      onClick={async () => {
+                        await signIn("some@edu.turkuamk.fi", "password", false)
+                        await router.invalidate()
+                      }}
+                    >
+                      Login - DEBUG BTN
+                    </Button>
+                    <Button
+                      type="button"
+                      onClick={async () => {
+                        await signIn("superadmin@turkuamk.fi", "password", true)
+                        await router.invalidate()
+                      }}
+                    >
+                      ADMIN - DEBUG BTN
+                    </Button>
+                  </>
+                )}
               </VStack>
             </form>
           </Box>
