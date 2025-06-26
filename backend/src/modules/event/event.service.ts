@@ -6,19 +6,11 @@ import { RequestError } from "../../utils/errors"
 const getAllEvents = async () => {
   const events = await client.event.findMany()
 
-  if (!events.length) {
-    throw new RequestError(StatusCodes.NOT_FOUND, "No events found")
-  }
-
   return events
 }
 
 const getAllEventTypes = async () => {
   const eventTypes = await client.eventType.findMany()
-
-  if (!eventTypes.length) {
-    throw new RequestError(StatusCodes.NOT_FOUND, "No event types found")
-  }
 
   return eventTypes
 }
