@@ -14,7 +14,7 @@ GET http://localhost:3001/api/v1/application/project/project_one
 GET http://localhost:3001/api/v1/application/open-positions/count/project_one_open_back
 
 ### Get an open position
-GET http://localhost:3001/api/v1/application/open-positions/project_one_open_back
+GET http://localhost:3001/api/v1/application/open-positions/count/project_one
 
 ### Get the count of open positions for each role in a project.
 GET http://localhost:3001/api/v1/application/open-positions/count/project_one
