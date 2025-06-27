@@ -7,8 +7,8 @@ import { client } from "../../db/prisma"
 import { emailUtils } from "../../utils/email"
 import env from "../../utils/env"
 import { RequestError } from "../../utils/errors"
-import { userUtils } from "./user.utils"
 import { ChangePassword } from "./user.types"
+import { userUtils } from "./user.utils"
 
 export const USER_PROFILE_IMAGES = path.join(
   process.cwd(),
@@ -17,16 +17,10 @@ export const USER_PROFILE_IMAGES = path.join(
 )
 
 const getUser = async (unique: Prisma.AccountWhereUniqueInput) => {
-  const user = await client.account.findUnique({
+  return await client.account.findUniqueOrThrow({
     where: unique,
     select: userUtils.accountSelectInput,
   })
-
-  if (!user) {
-    throw new RequestError(StatusCodes.NOT_FOUND, "User not found")
-  }
-
-  return user
 }
 
 const getUsers = async (input: Prisma.UserWhereInput) => {
@@ -37,16 +31,10 @@ const getUsers = async (input: Prisma.UserWhereInput) => {
 }
 
 const getUserSimple = async (unique: Prisma.AccountWhereUniqueInput) => {
-  const user = await client.account.findUnique({
+  return await client.account.findUniqueOrThrow({
     where: unique,
     select: userUtils.accountSimpleSelectInput,
   })
-
-  if (!user) {
-    throw new RequestError(StatusCodes.NOT_FOUND, "User not found")
-  }
-
-  return user
 }
 
 const getUsersSimple = async (input: Prisma.AccountWhereInput) => {
@@ -57,34 +45,22 @@ const getUsersSimple = async (input: Prisma.AccountWhereInput) => {
 }
 
 const getUserLogo = async (unique: Prisma.UserWhereUniqueInput) => {
-  const user = await client.user.findUnique({
+  return await client.user.findUniqueOrThrow({
     where: unique,
     select: {
       id: true,
     },
   })
-
-  if (!user) {
-    throw new RequestError(StatusCodes.NOT_FOUND, "User not found")
-  }
-
-  return user
 }
 
 const getPrivilege = async (unique: Prisma.AccountWhereUniqueInput) => {
-  const user = await client.account.findUnique({
+  return await client.account.findUniqueOrThrow({
     where: unique,
     select: {
       id: true,
       privilege: true,
     },
   })
-
-  if (!user) {
-    throw new RequestError(StatusCodes.NOT_FOUND, "User not found")
-  }
-
-  return user
 }
 
 const getIsAvailableCount = async () => {
@@ -100,7 +76,7 @@ const getIsAvailableCount = async () => {
 }
 
 const getActiveStudents = async () => {
-  const activeStudents = await client.account.findMany({
+  return await client.account.findMany({
     distinct: ["id"],
     where: {
       user: {
@@ -113,12 +89,10 @@ const getActiveStudents = async () => {
     },
     select: userUtils.accountAdminSelectInput,
   })
-
-  return activeStudents
 }
 
 const getInactiveStudents = async () => {
-  const inactiveStudents = await client.account.findMany({
+  return client.account.findMany({
     distinct: ["id"],
     where: {
       user: {
@@ -133,12 +107,10 @@ const getInactiveStudents = async () => {
     },
     select: userUtils.accountAdminSelectInput,
   })
-
-  return inactiveStudents
 }
 
 const getGraduatedStudents = async () => {
-  const graduatedStudents = await client.account.findMany({
+  return await client.account.findMany({
     where: {
       user: {
         studentProfile: {
@@ -148,8 +120,6 @@ const getGraduatedStudents = async () => {
     },
     select: userUtils.accountAdminSelectInput,
   })
-
-  return graduatedStudents
 }
 
 const create = async (
