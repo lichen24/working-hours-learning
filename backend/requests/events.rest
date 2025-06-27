@@ -1,8 +1,8 @@
 ### get all events
-GET http://localhost:3001/api/v1/events
+GET http://localhost:3001/api/v1/event
 
 ### create an event
-POST http://localhost:3001/api/v1/events
+POST http://localhost:3001/api/v1/event
 Content-Type: application/json
 
 {
@@ -14,7 +14,7 @@ Content-Type: application/json
 }
 
 ### create an event type
-POST http://localhost:3001/api/v1/events/event-type
+POST http://localhost:3001/api/v1/event/event-type
 Content-Type: application/json
 
 {
@@ -22,7 +22,7 @@ Content-Type: application/json
 }
 
 ### update an event
-PUT http://localhost:3001/api/v1/events/guest_lecture
+PUT http://localhost:3001/api/v1/event/guest_lecture
 Content-Type: application/json
 
 {
@@ -31,4 +31,4 @@ Content-Type: application/json
 
 
 ### delete an event
-DELETE http://localhost:3001/api/v1/events/guest_lecture
+DELETE http://localhost:3001/api/v1/event/guest_lecture
