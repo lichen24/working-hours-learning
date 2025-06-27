@@ -7,21 +7,13 @@ import { RequestError } from "../../utils/errors"
 const getAll = async () => {
   const competenceTracks = await client.competenceTrack.findMany()
 
-  if (!competenceTracks.length) {
-    throw new RequestError(StatusCodes.NOT_FOUND, "No competence tracks found")
-  }
-
   return competenceTracks
 }
 
 const getById = async (unique: Prisma.CompetenceTrackWhereUniqueInput) => {
-  const competenceTrack = await client.competenceTrack.findUnique({
+  const competenceTrack = await client.competenceTrack.findUniqueOrThrow({
     where: unique,
   })
-
-  if (!competenceTrack) {
-    throw new RequestError(StatusCodes.NOT_FOUND, "Competence track not found")
-  }
 
   return competenceTrack
 }
