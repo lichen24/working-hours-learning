@@ -10,13 +10,9 @@ const getAll = async (reservableType?: ReservableType) => {
 }
 
 const getById = async (unique: Prisma.ReservableWhereUniqueInput) => {
-  const existingReservable = await client.reservable.findUnique({
+  const existingReservable = await client.reservable.findUniqueOrThrow({
     where: unique,
   })
-
-  if (!existingReservable) {
-    throw new RequestError(StatusCodes.NOT_FOUND, "Reservable not found")
-  }
 
   return existingReservable
 }

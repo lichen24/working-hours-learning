@@ -20,17 +20,13 @@ const getAll = async () => {
 }
 
 const getById = async (unique: Prisma.BookingWhereUniqueInput) => {
-  const booking = await client.booking.findUnique({
+  const booking = await client.booking.findUniqueOrThrow({
     where: unique,
     include: {
       reservable: true,
       user: { select: { id: true, firstName: true, lastName: true } },
     },
   })
-
-  if (!booking) {
-    throw new RequestError(StatusCodes.NOT_FOUND, "Booking not found")
-  }
 
   return booking
 }
