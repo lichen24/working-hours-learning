@@ -1,15 +1,8 @@
 import { client } from "@/db/prisma"
-import { RequestError } from "@/utils/errors"
 import { Prisma } from "@prisma/client"
-import { StatusCodes } from "http-status-codes"
 
 const getAllNotes = async () => {
   const notes = await client.note.findMany()
-
-  if (!notes.length) {
-    throw new RequestError(StatusCodes.NOT_FOUND, "No notes found")
-  }
-
   return notes
 }
 
