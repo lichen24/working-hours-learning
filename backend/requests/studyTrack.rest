@@ -1,8 +1,8 @@
 ### Get all study tracks
-GET http://localhost:3001/api/v1/study-tracks
+GET http://localhost:3001/api/v1/study-track
 
 ### Get a study track by ID
-GET http://localhost:3001/api/v1/study-tracks/ptivis
+GET http://localhost:3001/api/v1/study-track/ptivis
 
 ### Create a study track
 POST http://localhost:3001/api/v1/study-tracks

@@ -6,21 +6,13 @@ import { RequestError } from "../../utils/errors"
 const getAll = async () => {
   const studyTracks = await client.studyTrack.findMany()
 
-  if (!studyTracks.length) {
-    throw new RequestError(StatusCodes.NOT_FOUND, "No study tracks found")
-  }
-
   return studyTracks
 }
 
 const getStudyTrackById = async (unique: Prisma.StudyTrackWhereUniqueInput) => {
-  const studyTrack = await client.studyTrack.findUnique({
+  const studyTrack = await client.studyTrack.findUniqueOrThrow({
     where: unique,
   })
-
-  if (!studyTrack) {
-    throw new RequestError(StatusCodes.NOT_FOUND, "Study track not found")
-  }
 
   return studyTrack
 }
