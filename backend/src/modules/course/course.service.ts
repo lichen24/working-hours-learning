@@ -6,19 +6,11 @@ import { RequestError } from "../../utils/errors"
 const getAll = async () => {
   const courses = await client.course.findMany()
 
-  if (!courses.length) {
-    throw new RequestError(StatusCodes.NOT_FOUND, "No courses found")
-  }
-
   return courses
 }
 
 const getById = async (unique: Prisma.CourseWhereUniqueInput) => {
-  const course = await client.course.findUnique({ where: unique })
-
-  if (!course) {
-    throw new RequestError(StatusCodes.NOT_FOUND, "Course not found")
-  }
+  const course = await client.course.findUniqueOrThrow({ where: unique })
 
   return course
 }
