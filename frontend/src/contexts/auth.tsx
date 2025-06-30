@@ -14,7 +14,7 @@ export interface AuthContext {
     adminLogin: boolean
   ) => Promise<void>
   signOut: () => Promise<void>
-  updateUser: (user: UserSimple) => Promise<void>
+  updateUser: (user: UserSimple) => void
 }
 
 export const authContext = createContext<AuthContext | null>(null)
