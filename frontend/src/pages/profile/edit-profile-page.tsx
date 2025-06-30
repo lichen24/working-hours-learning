@@ -29,11 +29,15 @@ export const EditProfile = () => {
   const [profileData, setProfileData] = useState(profile)
   const toast = useToast()
   const router = useRouter()
-  const { user } = useAuth()
+  const { user, updateUser } = useAuth()
 
   useEffect(() => {
     window.scrollTo(0, 0)
   }, [])
+
+  useEffect(() => {
+    setProfileData(profile);
+  }, [profile]);
 
   const removeSkillsAndRoles = async () => {
     profile.roles.forEach(async (role) => {
@@ -92,6 +96,11 @@ export const EditProfile = () => {
       await userAPI.updateProfile(user.id, basic)
       await studentProfileAPI.update(profile.id, studentProfile)
 
+      updateUser({
+        ...user,
+        ...basic,
+      })
+
       removeSkillsAndRoles()
       addSkillsAndRoles()
 
@@ -132,7 +141,7 @@ export const EditProfile = () => {
       <Flex w={{ sm: "100%", md: "80%" }}>
         <ProfileBackground profile={profile} />
       </Flex>
-
+      
       <Flex
         w={{ sm: "100%", md: "80%" }}
         border={"1px solid #E9ECEF"}
@@ -159,12 +168,12 @@ export const EditProfile = () => {
               <Flex wrap={"wrap"}>
                 <Flex flexShrink={0} mr={"60px"}>
                   <Image
-                    src={profile.profileImage}
+                    src={profileData.profileImage}
                     bg={"white"}
                     borderRadius={"full"}
                     border={"4px solid"}
                     borderColor={"firma.whiteBg"}
-                    alt={profile.firstName + " profile picture"}
+                    alt={profileData.firstName + " profile picture"}
                     h={"150px"}
                   />
                 </Flex>
@@ -175,13 +184,13 @@ export const EditProfile = () => {
                   <Flex direction={"row"} gap={"12px"}>
                     <InputElement
                       text={"First Name"}
-                      value={profile.firstName}
+                      value={profileData.firstName}
                       icon={<BsPerson />}
                       setter={setProfileData}
                     />
                     <InputElement
                       text={"Last Name"}
-                      value={profile.lastName}
+                      value={profileData.lastName}
                       icon={<BsPerson />}
                       setter={setProfileData}
                     />
@@ -213,7 +222,7 @@ export const EditProfile = () => {
                   bg={"#F8F9FA"}
                   border={"1px solid #E9ECEF"}
                   borderRadius={"16px"}
-                  defaultValue={profile.bio ?? ""}
+                  value={profileData.bio ?? ""}
                   maxH={"200px"}
                   width={"95%"}
                   minLength={50}
