@@ -14,6 +14,7 @@ export interface AuthContext {
     adminLogin: boolean
   ) => Promise<void>
   signOut: () => Promise<void>
+  updateUser: (user: UserSimple) => Promise<void>
 }
 
 export const authContext = createContext<AuthContext | null>(null)
@@ -107,8 +108,13 @@ export const AuthProvider = ({ children }: React.PropsWithChildren) => {
     }
   }
 
+  const updateUser = (updatedUser: UserSimple) => {
+    setUser(updatedUser)
+  }
+
+
   return (
-    <authContext.Provider value={{ user, signIn, signOut, adminLogin }}>
+    <authContext.Provider value={{ user, signIn, signOut, adminLogin, updateUser }}>
       {isLoading ? <Loading /> : children}
     </authContext.Provider>
   )

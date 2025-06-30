@@ -41,7 +41,7 @@ export const InputElement = ({
           bg={"#F8F9FA"}
           border={"1px solid #E9ECEF"}
           borderRadius={"full"}
-          defaultValue={value}
+          value={value}
           w={{ lg: "364px" }}
           h={"50px"}
           onChange={(event) =>
