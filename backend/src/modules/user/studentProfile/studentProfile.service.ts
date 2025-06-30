@@ -6,15 +6,9 @@ import { RequestError } from "../../../utils/errors"
 const getStudentProfileByUserId = async (
   unique: Prisma.StudentProfileWhereUniqueInput
 ) => {
-  const studentProfile = await client.studentProfile.findUnique({
+  return await client.studentProfile.findUniqueOrThrow({
     where: unique,
   })
-
-  if (!studentProfile) {
-    throw new RequestError(StatusCodes.NOT_FOUND, "Student profile not found")
-  }
-
-  return studentProfile
 }
 
 const updateStudentProfile = async (
