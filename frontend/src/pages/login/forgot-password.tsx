@@ -84,7 +84,7 @@ export const ForgotPassword = () => {
           </Flex>
 
           <InputField
-            placeholder="Enter your School e-mail"
+            placeholder="Enter your school e-mail"
             type="email"
             icon={EmailIcon}
             value={email}
