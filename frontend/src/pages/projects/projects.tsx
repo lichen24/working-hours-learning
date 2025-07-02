@@ -59,7 +59,7 @@ export const Projects = () => {
                 Available for a new project:
               </Text>
 
-              <Switch size="md" />
+              <Switch size="md" variant="green"/>
             </Flex>
           </Flex>
 
