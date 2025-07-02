@@ -6,8 +6,6 @@ import { StaffStats } from "./components/dashboard/staff-box"
 import { StudentStatistic } from "./components/dashboard/student-statistic"
 import { DashboardHeader } from "./components/dashboardheader"
 
-/* AdminPanelContainer needs to be outermost component to render right */
-
 export const AdminDashboard = () => {
   return (
     <AdminLayout>
@@ -35,10 +33,6 @@ export const AdminDashboard = () => {
             </Flex>
           </Flex>
         </Flex>
-        {/* To be added later */}
-        {/* <Box position="absolute" top="74px" right="0" hideBelow={["1910px"]}>
-            <RecentActivity />
-          </Box> */}
       </Box>
     </AdminLayout>
   )
