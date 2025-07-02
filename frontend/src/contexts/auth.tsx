@@ -28,7 +28,6 @@ export const AuthProvider = ({ children }: React.PropsWithChildren) => {
 
   const refreshToken = async () => {
     const { expiresIn } = await authAPI.refreshToken()
-    console.log(`Refreshed token. Next refresh in: ${expiresIn}ms`)
 
     setTimeout(async () => {
       await refreshToken()
