@@ -137,7 +137,7 @@ const deleteOldReservations = async () => {
   now.setHours(0, 0, 0, 0)
 
   const oneWeekAgo = new Date(now)
-  oneWeekAgo.setDate(now.getDate() - 7)
+  oneWeekAgo.setDate(now.getDay() - 7)
 
   await client.booking.deleteMany({ where: { date: { lte: oneWeekAgo } } })
 }

@@ -53,6 +53,7 @@ export const NavbarRoutes = ({ direction = "row" }: Props) => {
       <LinkElement to={"/staff"} label={"Staff"} />
       <LinkElement to={"/events"} label={"Social & Events"} />
       <LinkElement to={"/working-hours"} label={"Working Hours"} />
+      <LinkElement to={"/varaus-app"} label={"VarausApp"} />
     </Flex>
   )
 }

@@ -1,7 +1,7 @@
 import { RepeatIcon, SearchIcon } from "@chakra-ui/icons"
 import { Button, Flex, IconButton, Input, Text } from "@chakra-ui/react"
 import { useRef } from "react"
-import { IconBox } from "../../../components/icon-box"
+import { IconBox } from "../icon-box"
 
 interface Props {
   setSortingValues: (value: string[]) => void
