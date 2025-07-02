@@ -94,8 +94,17 @@ projectRouter.post(
   "/:projectId/start-new-phase",
   authMiddleware.verifyOrThrow,
   permissionMiddleware.isAdmin,
-  validator(projectValidator.startNewPhaseValidator),
+  validator(projectValidator.projectIdValidator),
   projectController.startNewPhaseById
+)
+
+// End project
+projectRouter.post(
+  "/:projectId/end-project",
+  authMiddleware.verifyOrThrow,
+  permissionMiddleware.isAdmin,
+  validator(projectValidator.projectIdValidator),
+  projectController.endProjectById
 )
 
 // Add notes to a project

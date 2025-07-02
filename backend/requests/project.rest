@@ -47,11 +47,9 @@ Content-Type: application/json
 
 ### Create a new phase for a project
 POST http://localhost:3001/api/v1/project/project_four/start-new-phase
-Content-Type: application/json
 
-{
-    "startDate": "2023-11-23T00:00:00Z"
-}
+### End project
+POST http://localhost:3001/api/v1/project/project_three/end-project
 
 ### Add notes to a project
 POST http://localhost:3001/api/v1/project/project_four

@@ -60,10 +60,7 @@ const addStudentOnProjectValidator = z.object({
   }),
 })
 
-const startNewPhaseValidator = z.object({
-  body: z.object({
-    startDate: z.string().datetime(),
-  }),
+const projectIdValidator = z.object({
   params: z.object({
     projectId: z.string(),
   }),
@@ -112,7 +109,7 @@ export const projectValidator = {
   addNotesOnProjectValidator,
   addStudentOnProjectValidator,
   createProjectValidator,
-  startNewPhaseValidator,
+  projectIdValidator,
   updateProjectValidator,
   updateProjectNotesValidator,
   deleteProjectNotesValidator,
