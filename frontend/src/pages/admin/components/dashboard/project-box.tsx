@@ -35,7 +35,8 @@ export const ProjectStatbox = () => {
           ).length,
         })
       } catch (error) {
-        console.log("Failed to fetch projects:", error)
+        console.error("Failed to fetch projects:", error)
+        throw error
       }
     }
 
