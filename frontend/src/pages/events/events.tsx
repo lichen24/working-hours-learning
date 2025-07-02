@@ -2,10 +2,10 @@ import { Box, Flex, Heading, Text } from "@chakra-ui/react"
 import projectsPageHero from "../../assets/projects-page-hero.png"
 import { HeroImage } from "../../components/hero-image"
 import { PageContainer } from "../../components/page-container"
-import { FacebookCard } from "./components/components/facebook-card"
-import { InstagramCard } from "./components/components/instagram-card"
-import { OthersCard } from "./components/components/others-card"
-import { EventsPage } from "./components/events-page"
+import { FacebookCard } from "./components/facebook-card"
+import { InstagramCard } from "./components/instagram-card"
+import { OthersCard } from "./components/others-card"
+import { EventsPage } from "./events-page"
 
 export const Events = () => {
   return (
