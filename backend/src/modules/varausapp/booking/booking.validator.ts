@@ -2,19 +2,19 @@ import { z } from "zod"
 
 const getBookingByIdValidator = z.object({
   params: z.object({
-    bookingId: z.string().uuid(),
+    bookingId: z.string(),
   }),
 })
 
 const getBookingsByReservableIdValidator = z.object({
   params: z.object({
-    reservableId: z.string().uuid(),
+    reservableId: z.string(),
   }),
 })
 
 const getBookingsByUserIdValidator = z.object({
   params: z.object({
-    userId: z.string().uuid(),
+    userId: z.string(),
   }),
 })
 
@@ -25,13 +25,13 @@ const createBookingValidator = z.object({
     endTime: z.number().min(0).max(23),
   }),
   params: z.object({
-    reservableId: z.string().uuid(),
+    reservableId: z.string(),
   }),
 })
 
 const deleteBookingValidator = z.object({
   params: z.object({
-    bookingId: z.string().uuid(),
+    bookingId: z.string(),
   }),
 })
 

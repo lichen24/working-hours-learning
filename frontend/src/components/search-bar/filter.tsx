@@ -9,7 +9,7 @@ import {
   MenuOptionGroup,
   Text,
 } from "@chakra-ui/react"
-import { IconBox } from "../../../components/icon-box"
+import { IconBox } from "../icon-box"
 
 interface Props {
   icon: React.ReactNode
