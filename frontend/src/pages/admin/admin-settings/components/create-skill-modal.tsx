@@ -1,5 +1,7 @@
+import { toastBaseConfig } from "@/config/toast"
 import { skillAPI } from "@/services/API/skill"
 import { SkillType } from "@/types/skill/enums"
+import { displayErrorToast } from "@/utils/toast-manager"
 import {
   Box,
   Button,
@@ -13,8 +15,10 @@ import {
   ModalFooter,
   ModalHeader,
   ModalOverlay,
+  useToast,
 } from "@chakra-ui/react"
-import React, { useState } from "react"
+import { HttpStatusCode } from "axios"
+import { useState } from "react"
 import { SkillInputField, TextFieldLabel } from "./input-field"
 
 interface Props {
@@ -22,20 +26,29 @@ interface Props {
 }
 
 export const CreateSkillModal = ({ closeModal }: Props) => {
-  // Local state for the skill name and type
+  const toast = useToast()
+
   const [skillName, setSkillName] = useState("")
   const [skillType, setSkillType] = useState(SkillType.SOFTSKILL)
 
-  // Function to handle saving the new skill
   const handleSave = async () => {
     try {
-      // Call your API to create the skill
       await skillAPI.create({ name: skillName, type: skillType })
-      // Optionally, display a success message (e.g., via a toast)
-      closeModal(false) // Close modal on success
+
+      closeModal(false)
+
+      toast({
+        ...toastBaseConfig.success,
+        title: "Skill created",
+        description: "The skill has been created successfully",
+      })
     } catch (error) {
-      console.error("Failed to create skill:", error)
-      // Optionally, display an error message
+      displayErrorToast(error, {
+        [HttpStatusCode.Conflict]: {
+          title: "Duplicate skill",
+          description: "Please choose a different skill name",
+        },
+      })
     }
   }
 

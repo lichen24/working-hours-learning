@@ -1,34 +1,40 @@
-import { userAPI } from "@/services/API/user"
+import { useAuth } from "@/hooks/use-auth"
 import { applicationAPI } from "@/services/API/application"
 import { projectAPI } from "@/services/API/project"
+import { userAPI } from "@/services/API/user"
 import { StudentType } from "@/types/user/enums"
-import { Box, Text } from "@chakra-ui/react"
+import { displayErrorToast } from "@/utils/toast-manager"
+import { Box, Flex, Text } from "@chakra-ui/react"
 import { useEffect, useState } from "react"
 
 export const StaffStats = () => {
+  const { user } = useAuth()
   const [internCount, setInternCount] = useState(0)
   const [openApplicationsCount, setOpenApplicationsCount] = useState(0)
   const [openPositionsCount, setOpenPositionsCount] = useState(0)
 
   useEffect(() => {
-    const fetchInternCount = async () => {
-      const interns = await userAPI.countAvailableForProject(StudentType.INTERN)
-      setInternCount(interns)
+    const loadData = async () => {
+      try {
+        const [interns, openApplications, openPositions] = await Promise.all([
+          userAPI.countAvailableForProject(StudentType.INTERN),
+          applicationAPI.getCountOfOpenApplications(),
+          projectAPI.getOpenPositionsCount(),
+        ])
+
+        setInternCount(interns)
+        setOpenApplicationsCount(openApplications)
+        setOpenPositionsCount(openPositions)
+      } catch (error) {
+        displayErrorToast(error, null, {
+          title: "Something went wrong",
+          description:
+            "Failed to load staff statistics, please refresh the page to try again",
+        })
+      }
     }
 
-    const fetchOpenApplicationsCount = async () => {
-      const openApplications = await applicationAPI.getCountOfOpenApplications()
-      setOpenApplicationsCount(openApplications)
-    }
-
-    const fetchOpenPositionsCount = async () => {
-      const openPositions = await projectAPI.getOpenPositionsCount()
-      setOpenPositionsCount(openPositions)
-    }
-
-    fetchInternCount()
-    fetchOpenApplicationsCount()
-    fetchOpenPositionsCount()
+    if (user) loadData()
   }, [])
 
   const statBoxes = [
@@ -37,13 +43,14 @@ export const StaffStats = () => {
       color: "#CCEDFF",
       colorTwo: "#34789E",
       value: internCount || 0,
+      w: "130px",
     },
     {
       label: "Open Applications",
       color: "#CCFFD4",
       colorTwo: "#2F953F",
       value: openApplicationsCount || 0,
-      width: "170px",
+      w: "179px",
     },
     {
       label: "Vacancies",
@@ -61,7 +68,7 @@ export const StaffStats = () => {
 
   return (
     <Box
-      w="675px"
+      w="664px"
       h="172px"
       bg="#F8F9FA"
       border="1px solid #EBEDF0"
@@ -78,47 +85,44 @@ export const StaffStats = () => {
       >
         Current Staff
       </Text>
-      <Box
-        display="grid"
-        gridTemplateColumns="147px 190px 147px 147px"
-        gap="4px"
-      >
-        {statBoxes.map((box, index) => (
+
+      <Flex gap="8px" flexWrap="wrap">
+        {statBoxes.map(({ color, colorTwo, value, label, w }, index) => (
           <Box
             key={index}
-            w="100%"
+            w={w || "147px"}
             h="93px"
-            bg={box.color}
+            bg={color}
             display="flex"
             justifyContent="center"
             position="relative"
             alignItems="flex-end"
             padding="10px"
             borderRadius="8px"
-            border={`1px solid ${box.colorTwo}`}
+            border={`1px solid ${colorTwo}`}
           >
             <Text
               top="15px"
               left="20px"
               fontSize="24px"
               fontWeight="500"
-              color={box.colorTwo}
+              color={colorTwo}
               fontStyle="Poppins"
               position="absolute"
             >
-              {box.value}
+              {value}
             </Text>
             <Text
               fontSize="16px"
-              color={box.colorTwo}
+              color={colorTwo}
               fontWeight="500"
               fontStyle="Poppins"
             >
-              {box.label}
+              {label}
             </Text>
           </Box>
         ))}
-      </Box>
+      </Flex>
     </Box>
   )
 }

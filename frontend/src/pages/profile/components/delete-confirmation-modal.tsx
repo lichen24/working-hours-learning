@@ -1,17 +1,18 @@
-import incorrect from "../../../assets/iconizer-close-circle.svg"
-import { useToast } from "@chakra-ui/react"
+import { toastBaseConfig } from "@/config/toast"
 import {
-  Modal,
-  ModalOverlay,
-  ModalContent,
-  ModalHeader,
-  Divider,
-  ModalBody,
-  ModalFooter,
   Button,
-  Text,
+  Divider,
   Image,
+  Modal,
+  ModalBody,
+  ModalContent,
+  ModalFooter,
+  ModalHeader,
+  ModalOverlay,
+  Text,
+  useToast,
 } from "@chakra-ui/react"
+import incorrect from "../../../assets/iconizer-close-circle.svg"
 
 interface DeleteConfirmationModalProps {
   isOpen: boolean
@@ -28,13 +29,13 @@ export const DeleteConfirmationModal = ({
 
   const handleDelete = () => {
     onConfirm()
+
     toast({
-      title: "Project Deleted",
-      description: "The project has been successfully deleted",
-      status: "success",
-      duration: 3000,
-      isClosable: true,
+      ...toastBaseConfig.success,
+      title: "Project deleted",
+      description: "The project was deleted successfully",
     })
+
     onClose()
   }
 

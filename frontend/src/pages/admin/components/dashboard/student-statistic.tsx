@@ -1,17 +1,29 @@
+import { useAuth } from "@/hooks/use-auth"
 import { courseAPI } from "@/services/API/course"
 import { CourseEnrollmentPercentage } from "@/types/course/response"
+import { displayErrorToast } from "@/utils/toast-manager"
 import { Box, Flex, Text } from "@chakra-ui/react"
 import { useEffect, useState } from "react"
 
 export const StudentStatistic = () => {
+  const { user } = useAuth()
   const [percentages, setPercentages] = useState<CourseEnrollmentPercentage[]>()
 
   useEffect(() => {
-    const fetchPercentages = async () => {
-      const percentages = await courseAPI.getEnrollmentPercentages()
-      setPercentages(percentages)
+    const loadData = async () => {
+      try {
+        const percentages = await courseAPI.getEnrollmentPercentages()
+        setPercentages(percentages)
+      } catch (error) {
+        displayErrorToast(error, null, {
+          title: "Something went wrong",
+          description:
+            "Failed to load student statistics, please refresh the page to try again",
+        })
+      }
     }
-    fetchPercentages()
+
+    if (user) loadData()
   }, [])
 
   // Hardcoded for now, need to come up with better idea

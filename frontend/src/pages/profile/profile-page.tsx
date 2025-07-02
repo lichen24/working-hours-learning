@@ -23,11 +23,11 @@ import {
 } from "react-icons/bs"
 import defaultProfileBg from "../../assets/default-profile-bg.png"
 import { PageContainer } from "../../components/page-container"
-import { Route } from "../../routes/_auth/profile.$profileId"
 import { Biography } from "./components/biography"
 import { CurrentProjects } from "./components/current-projects"
 import { OpenApplications } from "./components/open-applications"
 import { ProjectHistory } from "./components/project-history"
+import { Route } from "@/routes/_auth/profile.$profileId"
 
 interface IconTextProps {
   text: string
@@ -51,14 +51,9 @@ const IconText = ({ text, icon: IconComponent, label }: IconTextProps) => {
 }
 
 export const Profile = () => {
-  const profile = Route.useLoaderData()
+  const { user } = Route.useLoaderData()
   const [selectedTab, setSelectedTab] = useState(0)
-  const name = `${profile.firstName} ${profile.lastName}`
   const location = useLocation()
-
-  useEffect(() => {
-    window.scrollTo(0, 0)
-  }, [])
 
   useEffect(() => {
     const urlParams = new URLSearchParams(location.search)
@@ -70,6 +65,8 @@ export const Profile = () => {
       setSelectedTab(0)
     }
   }, [location.search])
+
+  const name = `${user.firstName} ${user.lastName}`
 
   return (
     <PageContainer>
@@ -94,7 +91,7 @@ export const Profile = () => {
           align={"center"}
         >
           <Image
-            src={profile.profileImage}
+            src={user.profileImage}
             bg={"white"}
             borderRadius={"full"}
             border={"4px solid"}
@@ -130,18 +127,18 @@ export const Profile = () => {
                     textDecoration: "underline #6473FF",
                   }}
                 >
-                  <a href={`mailto:${profile.username}`}>{profile.username}</a>
+                  <a href={`mailto:${user.username}`}>{user.username}</a>
                 </Text>
               </Flex>
 
               <IconText
-                text={`${profile.studentProfile?.studyTrack}${String(profile.studentProfile?.enrollmentYear).slice(2)}`}
+                text={`${user.studentProfile?.studyTrack}${String(user.studentProfile?.enrollmentYear).slice(2)}`}
                 icon={BsBook}
                 label={"Study track and enrollment year"}
               />
 
               <IconText
-                text={profile.studentProfile?.hasGraduated ? "Yes" : "No"}
+                text={user.studentProfile?.hasGraduated ? "Yes" : "No"}
                 icon={BsMortarboard}
                 label={"Has graduated?"}
               />
@@ -154,7 +151,7 @@ export const Profile = () => {
               />
 
               <IconText
-                text={profile.isAvailable ? "Yes" : "No"}
+                text={user.isAvailable ? "Yes" : "No"}
                 icon={BsEye}
                 label={"Is available for a new project?"}
               />
@@ -216,16 +213,15 @@ export const Profile = () => {
             <TabPanels>
               <TabPanel>
                 <Biography
-                  profileId={profile.id}
-                  // TODO: placeholder for bio
-                  bio={profile.bio || "no bio :("}
-                  roles={profile.roles}
-                  skills={profile.skills}
+                  profileId={user.id}
+                  bio={user.bio ?? "No bio"}
+                  roles={user.roles}
+                  skills={user.skills}
                 />
               </TabPanel>
 
               <TabPanel>
-                <ProjectHistory profileId={profile.id} />
+                <ProjectHistory profileId={user.id} />
               </TabPanel>
 
               <TabPanel>
@@ -233,7 +229,7 @@ export const Profile = () => {
               </TabPanel>
 
               <TabPanel>
-                <CurrentProjects profileId={profile.id} />
+                <CurrentProjects profileId={user.id} />
               </TabPanel>
             </TabPanels>
           </Tabs>

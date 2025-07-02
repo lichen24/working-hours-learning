@@ -1,5 +1,8 @@
+import { toastBaseConfig } from "@/config/toast"
 import { projectAPI } from "@/services/API/project"
 import { Application } from "@/types/application/response"
+import { OpenPositionOnProject } from "@/types/project/response"
+import { displayErrorToast } from "@/utils/toast-manager"
 import {
   Button,
   FormControl,
@@ -23,10 +26,16 @@ interface EditApplication {
   isOpen: boolean
   onClose: () => void
   application: Application
-  onSave: (updatedApplication: any) => void
+  onSave: (updatedApplication: Application) => void
   usedPriorities: number[]
 }
 
+/*
+TODO: this page needs to be refactored
+
+- there are styling issues
+- there's no request to the backend to save the edited application
+*/
 export const EditApplicationModal = ({
   isOpen,
   onClose,
@@ -34,29 +43,29 @@ export const EditApplicationModal = ({
   onSave,
   usedPriorities,
 }: EditApplication) => {
+  const toast = useToast()
+
   const [localApplication, setLocalApplication] = useState({
     // position: "",
     body: "",
     priority: 0,
   })
-  const [openPositions, setOpenPositions] = useState<
-    { id: string; role: string }[]
-  >([])
-  const [isLoading, setIsLoading] = useState(true)
-  const toast = useToast()
+  const [openPositions, setOpenPositions] = useState<OpenPositionOnProject[]>(
+    []
+  )
+  const [_, setIsLoading] = useState(true)
 
   useEffect(() => {
-    const loadProjects = async () => {
+    const loadProject = async () => {
       try {
-        setIsLoading(true)
         const project = await projectAPI.getById(application.project.id)
-        if (project && project.openPositionsOnProject) {
-          setOpenPositions(project.openPositionsOnProject)
-        } else {
-          setOpenPositions([])
-        }
+        setOpenPositions(project.openPositionsOnProject)
       } catch (error) {
-        console.error("Error fetching project details:", error)
+        displayErrorToast(error, null, {
+          title: "Something went wrong",
+          description:
+            "Failed to load project, please refresh the page to try again",
+        })
       } finally {
         setIsLoading(false)
       }
@@ -68,7 +77,7 @@ export const EditApplicationModal = ({
         body: application.body || "",
         priority: application.priority || 0,
       })
-      loadProjects()
+      loadProject()
     }
   }, [isOpen, application])
 
@@ -84,11 +93,9 @@ export const EditApplicationModal = ({
 
     if (/*!position ||*/ !body || !priority) {
       toast({
-        title: "Error",
-        description: "All fields are required.",
-        status: "error",
-        duration: 2000,
-        isClosable: true,
+        ...toastBaseConfig.error,
+        title: "Incomplete form",
+        description: "Please fill in all required fields",
       })
       return
     }
@@ -98,37 +105,26 @@ export const EditApplicationModal = ({
       usedPriorities.includes(priority)
     ) {
       toast({
-        title: "Priority Unavailable",
-        description: "This priority is taken. Please choose another",
-        status: "warning",
-        duration: 2000,
-        isClosable: true,
+        ...toastBaseConfig.error,
+        title: "Priority unavailable",
+        description:
+          "This priority is already taken, please choose a different one",
       })
       return
     }
 
-    try {
-      onSave({
-        ...application,
-        ...localApplication,
-      })
-      toast({
-        title: "Application Updated",
-        description: "The application was successfully updated.",
-        status: "success",
-        duration: 2000,
-        isClosable: true,
-      })
-      onClose()
-    } catch (error) {
-      toast({
-        title: "Error",
-        description: "Failed to update the application.",
-        status: "error",
-        duration: 2000,
-        isClosable: true,
-      })
-    }
+    onSave({
+      ...application,
+      ...localApplication,
+    })
+
+    toast({
+      ...toastBaseConfig.success,
+      title: "Application updated",
+      description: "The application was updated successfully",
+    })
+
+    onClose()
   }
 
   return (

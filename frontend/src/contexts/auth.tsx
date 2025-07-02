@@ -7,7 +7,6 @@ import { Loading } from "../components/loading"
 export interface AuthContext {
   user: UserSimple | null
   adminLogin: boolean
-
   signIn: (
     email: string,
     password: string,
@@ -19,6 +18,21 @@ export interface AuthContext {
 
 export const authContext = createContext<AuthContext | null>(null)
 
+let globalSignOut: (() => Promise<void>) | null = null
+
+export const registerGlobalSignOut = (signOutFn: () => Promise<void>) => {
+  globalSignOut = signOutFn
+}
+
+export const invokeGlobalSignOut = async () => {
+  if (!globalSignOut) {
+    console.warn("Global sign-out function is not registered")
+    return
+  }
+
+  await globalSignOut()
+}
+
 export const AuthProvider = ({ children }: React.PropsWithChildren) => {
   const [user, setUser] = useState<UserSimple | null>(null)
   const [isLoading, setLoading] = useState<boolean>(true)
@@ -27,11 +41,19 @@ export const AuthProvider = ({ children }: React.PropsWithChildren) => {
   const normalUsers = [Privilege.STUDENT, Privilege.QA, Privilege.PM]
 
   const refreshToken = async () => {
-    const { expiresIn } = await authAPI.refreshToken()
+    try {
+      const { expiresIn } = await authAPI.refreshToken()
 
-    setTimeout(async () => {
-      await refreshToken()
-    }, expiresIn)
+      setTimeout(async () => {
+        await refreshToken()
+      }, expiresIn)
+    } catch (error) {
+      console.warn(
+        "Failed to refresh token - possible reasons: user not logged in or token is invalid."
+      )
+
+      throw error
+    }
   }
 
   const initialize = async () => {
@@ -46,17 +68,22 @@ export const AuthProvider = ({ children }: React.PropsWithChildren) => {
         await signOut()
       }
     } catch (error) {
-      console.error("Failed to initialize:", error)
-
-      setUser(null)
       await signOut()
+
+      throw error
     } finally {
       setLoading(false)
     }
   }
 
   useEffect(() => {
-    initialize()
+    ;(async () => {
+      try {
+        await initialize()
+      } catch {
+        console.warn("Auth initialization failed - likely safe to ignore.")
+      }
+    })()
   }, [])
 
   const signIn = async (
@@ -67,8 +94,11 @@ export const AuthProvider = ({ children }: React.PropsWithChildren) => {
     setLoading(true)
     try {
       await authAPI.login({ email, password })
+
       const user = await authAPI.heartbeat()
       setUser(user)
+
+      await refreshToken()
 
       if (normalUsers.includes(user.privilege)) {
         setAdminLogin(false)
@@ -80,11 +110,10 @@ export const AuthProvider = ({ children }: React.PropsWithChildren) => {
         setAdminLogin(true)
       }
     } catch (error) {
-      console.error("Failed on signIn:", error)
-
-      setUser(null)
       await signOut()
       setAdminLogin(false)
+
+      throw error
     } finally {
       setLoading(false)
     }
@@ -98,11 +127,11 @@ export const AuthProvider = ({ children }: React.PropsWithChildren) => {
       setUser(null)
       setAdminLogin(false)
     } catch (error) {
-      console.error("Failed on signOut:", error)
-
       setUser(null)
-      setAdminLogin(false)
+
+      throw error
     } finally {
+      setAdminLogin(false)
       setLoading(false)
     }
   }
@@ -111,9 +140,10 @@ export const AuthProvider = ({ children }: React.PropsWithChildren) => {
     setUser(updatedUser)
   }
 
-
   return (
-    <authContext.Provider value={{ user, signIn, signOut, adminLogin, updateUser }}>
+    <authContext.Provider
+      value={{ user, signIn, signOut, adminLogin, updateUser }}
+    >
       {isLoading ? <Loading /> : children}
     </authContext.Provider>
   )

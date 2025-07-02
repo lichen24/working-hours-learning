@@ -23,8 +23,7 @@ import { ProjectContainer } from "./components/project-container.tsx"
 import { searchAlgorithm3000 } from "./components/search-algorithm-3000.tsx"
 
 export const Projects = () => {
-  const projects = Route.useLoaderData()
-
+  const { projects } = Route.useLoaderData()
   const [sortingValues, setSortingValues] = useState<string[]>([])
   const [nameSearchValue, setNameSearchValue] = useState("")
   const [memberName, setMemberName] = useState("")

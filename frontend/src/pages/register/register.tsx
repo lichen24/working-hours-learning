@@ -1,30 +1,34 @@
-import { competenceTrackAPI } from "@/services/API/competence-track.ts"
-import { studyTrackAPI } from "@/services/API/study-track"
+import { toastBaseConfig } from "@/config/toast"
+import { Route } from "@/routes/register"
 import { userAPI } from "@/services/API/user.ts"
-import { CompetenceTrack } from "@/types/competence-track/response"
-import { StudyTrack } from "@/types/study-track/response"
 import { UserCreatePayload } from "@/types/user/request"
+import { displayErrorToast } from "@/utils/toast-manager"
 import {
   Box,
   Button,
+  Center,
   Flex,
   Heading,
+  Image,
   Link,
   List,
   ListItem,
   Text,
-  useToast,
   useMediaQuery,
-  Center,
-  Image,
+  useToast,
 } from "@chakra-ui/react"
 import { useRouter } from "@tanstack/react-router"
-import { useEffect, useState } from "react"
+import { HttpStatusCode, isAxiosError } from "axios"
+import { useState } from "react"
+import { ZodIssue } from "zod"
+import PGlogo from "../../assets/project-gate-full-logo.svg"
 import { ForgotPassImg } from "../login/components/forgot-pass-img"
 import { FormContent } from "./components/form-content"
-import PGlogo from "../../assets/project-gate-full-logo.svg"
 
 export const Register = () => {
+  const { competenceTracks, studyTracks } = Route.useLoaderData()
+  const toast = useToast()
+  const router = useRouter()
   const [firstName, setFirstName] = useState("")
   const [lastName, setLastName] = useState("")
   const [email, setEmail] = useState("")
@@ -34,34 +38,8 @@ export const Register = () => {
   const [competenceTrackId, setCompetenceTrackId] = useState("")
   const [studyTrackId, setStudyTrackId] = useState("")
   const [enrollmentYear, setEnrollmentYear] = useState(0)
-  const [studyTracks, setStudyTracks] = useState<StudyTrack[]>([])
-  const [competenceTracks, setCompetenceTracks] = useState<CompetenceTrack[]>(
-    []
-  )
-  const [errorMessages, setErrorMessages] = useState([])
-  const toast = useToast()
-  const router = useRouter()
+  const [errorMessages, setErrorMessages] = useState<string[]>([])
   const [isBigScreen] = useMediaQuery("(min-width: 1920px)")
-
-  useEffect(() => {
-    try {
-      const fetchCompetenceTracksData = async () => {
-        const data = await competenceTrackAPI.getAll()
-        setCompetenceTracks(data)
-      }
-
-      const fetchStudyTracksData = async () => {
-        const data = await studyTrackAPI.getAll()
-        setStudyTracks(data)
-      }
-
-      fetchCompetenceTracksData()
-      fetchStudyTracksData()
-    } catch (error) {
-      console.error(error)
-      throw error
-    }
-  }, [])
 
   const isFormFilled =
     firstName &&
@@ -76,16 +54,13 @@ export const Register = () => {
   const handleRegister = async () => {
     if (password !== confirmPassword) {
       toast({
-        title: "Error",
-        description: "Passwords don't match.",
-        status: "error",
-        duration: 9000,
-        isClosable: true,
+        ...toastBaseConfig.error,
+        title: "Password mismatch",
+        description: "Passwords don't match, please try again",
       })
       return
     }
 
-    // FIXME: Matteus - I will refactor this in @feat/graceful-errors
     const userData: UserCreatePayload = {
       firstName,
       lastName,
@@ -97,46 +72,49 @@ export const Register = () => {
       enrollmentYear,
     }
 
-    await userAPI
-      .create(userData)
-      .then(() => {
-        toast({
-          title: "Success",
-          description:
-            "Registeration was succesfull. Please confirm your email before logging in.",
-          status: "success",
-          duration: 9000,
-          isClosable: true,
-        })
-        router.navigate({ to: "/login" })
-      })
-      .catch(() => {
-        toast({
-          title: "Error",
-          description: "Something went wrong, please try again later.",
-          status: "error",
-          duration: 9000,
-          isClosable: true,
-        })
+    try {
+      await userAPI.create(userData)
+      setErrorMessages([])
+
+      toast({
+        ...toastBaseConfig.success,
+        title: "Account created",
+        description:
+          "Please check your email to confirm your account before logging in",
       })
 
-    //   // When the error status is 400,
-    //   // map the specific issues to display more user friendly error messages
-    //   if (error?.status === 400) {
-    //     const errorMessages = issues.map((issue: any) => issue.message)
-    //     setErrorMessages(errorMessages)
-    //     window.scrollTo({ top: 0 })
-    //   } else {
-    //     toast({
-    //       title: "Error",
-    //       description: "Something went wrong, please try again later.",
-    //       status: "error",
-    //       duration: 9000,
-    //       isClosable: true,
-    //     })
-    //     setErrorMessages([])
-    //   }
-    // }
+      await router.navigate({ to: "/login" })
+    } catch (error) {
+      if (isAxiosError(error)) {
+        const { response } = error
+
+        if (response) {
+          const {
+            data: { error },
+          } = response
+
+          if (error.name === "ZodError") {
+            const { issues }: { issues: ZodIssue[] } = error
+
+            // Map the issues to display more user friendly error messages
+            const errorMessages = issues.map((issue) => issue.message)
+            setErrorMessages(errorMessages)
+            window.scrollTo({ top: 0 })
+          }
+        }
+      }
+
+      displayErrorToast(error, {
+        [HttpStatusCode.BadRequest]: {
+          title: "Registration failed",
+          description: "Please correct the invalid information and try again",
+        },
+        [HttpStatusCode.Conflict]: {
+          title: "Username unavailable",
+          description: "Please choose a different username",
+        },
+      })
+    }
   }
 
   return (
@@ -185,9 +163,11 @@ export const Register = () => {
 
             {/* List error messages if there are any */}
             {errorMessages.length > 0 && (
-              <Box bg="red.100" p="4" mb="1" color="red.500" textAlign="left">
+              <Box bg="red.100" p="4" mb="4" color="red.500" textAlign="left">
                 <Text fontWeight="bold">Error</Text>
-                <List>
+                <List
+                  style={{ listStylePosition: "inside", listStyleType: "disc" }}
+                >
                   {errorMessages.map((message, index) => (
                     <ListItem key={index}>{message}</ListItem>
                   ))}
@@ -218,9 +198,9 @@ export const Register = () => {
 
             <Button
               width="100%"
-              mt="4"
+              mt="10"
               p="6"
-              h="50px"
+              h="56px"
               fontWeight="600"
               // If form is not fully filled, show an error message and disable the button
               onClick={
@@ -229,11 +209,10 @@ export const Register = () => {
                   : () => {
                       setErrorMessages([])
                       toast({
-                        title: "Error",
-                        description: "Please fill in all fields and try again.",
-                        status: "error",
-                        duration: 9000,
-                        isClosable: true,
+                        ...toastBaseConfig.error,
+                        title: "Incomplete form",
+                        description:
+                          "Please fill out all fields before submitting",
                       })
                     }
               }

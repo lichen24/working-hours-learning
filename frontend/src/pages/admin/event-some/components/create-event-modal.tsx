@@ -15,8 +15,6 @@ import {
   Input,
   Text,
   Textarea,
-  Alert,
-  AlertIcon,
   Img,
 } from "@chakra-ui/react"
 import { CustomFileUpload } from "./custom-image-upload"
@@ -34,19 +32,12 @@ interface Props {
 }
 
 export const CreateEventModal = ({ closeModal, reloadEvents }: Props) => {
-  const {
-    eventData,
-    setEventData,
-    locations,
-    successMessage,
-    errorMessage,
-    handleChange,
-    handleSubmit,
-  } = useCreateEventModal()
+  const { eventData, setEventData, locations, handleChange, handleSubmit } =
+    useCreateEventModal()
 
   const handleSubmitAndReload = async () => {
-    const success = await handleSubmit(closeModal)
-    if (success) reloadEvents()
+    await handleSubmit(closeModal)
+    reloadEvents()
   }
 
   return (
@@ -66,16 +57,7 @@ export const CreateEventModal = ({ closeModal, reloadEvents }: Props) => {
           <Divider my="15px" />
         </ModalHeader>
 
-        <ModalBody overflow="auto">
-          {(errorMessage || successMessage) && (
-            <Box mb={4}>
-              <Alert status={errorMessage ? "error" : "success"}>
-                <AlertIcon />
-                {errorMessage || successMessage}
-              </Alert>
-            </Box>
-          )}
-
+        <ModalBody>
           {["title", "description"].map((field) => (
             <Box mb="15px" key={field}>
               <Text {...styles.header}>

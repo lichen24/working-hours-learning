@@ -1,21 +1,33 @@
+import { useAuth } from "@/hooks/use-auth"
 import { userAPI } from "@/services/API/user"
 import { StudentType } from "@/types/user/enums"
+import { displayErrorToast } from "@/utils/toast-manager"
 import { Box, Grid, SimpleGrid, Text } from "@chakra-ui/react"
 import { useEffect, useState } from "react"
+
 export const StudentAvailability = () => {
+  const { user } = useAuth()
   const [availableCount, setAvailableCount] = useState(0)
   const [unavailableCount, setUnavailableCount] = useState(0)
 
   useEffect(() => {
-    const fetchAvailability = async () => {
-      const { available, unavailable } = await userAPI.countAvailableForProject(
-        StudentType.AVAILABLE
-      )
+    const loadData = async () => {
+      try {
+        const { available, unavailable } =
+          await userAPI.countAvailableForProject(StudentType.AVAILABLE)
 
-      setAvailableCount(available)
-      setUnavailableCount(unavailable)
+        setAvailableCount(available)
+        setUnavailableCount(unavailable)
+      } catch (error) {
+        displayErrorToast(error, null, {
+          title: "Something went wrong",
+          description:
+            "Failed to load availability statistics, please refresh the page to try again",
+        })
+      }
     }
-    fetchAvailability()
+
+    if (user) loadData()
   }, [])
 
   const statusBox = [

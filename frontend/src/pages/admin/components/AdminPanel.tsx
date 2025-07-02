@@ -112,9 +112,9 @@ export const AdminPanel = () => {
                 fontSize="25px"
                 mb="8px"
                 _hover={{ bg: "#5C59E8", color: "#FFFFFF" }}
-                onClick={() => {
+                onClick={async () => {
                   if (item.path) {
-                    router.navigate({ to: item.path })
+                    await router.navigate({ to: item.path })
                   }
                 }}
               >
@@ -136,7 +136,6 @@ export const AdminPanel = () => {
           fontSize="25px"
           onClick={async () => {
             await signOut()
-            router.invalidate()
           }}
         >
           Logout

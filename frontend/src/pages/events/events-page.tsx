@@ -1,42 +1,29 @@
-import { eventAPI } from "@/services/API/event"
-import { Event } from "@/types/event/response"
+import { Route } from "@/routes/_auth/events"
 import {
   Box,
   Flex,
+  SimpleGrid,
   Tab,
   TabList,
   TabPanel,
   TabPanels,
   Tabs,
   Text,
-  SimpleGrid
 } from "@chakra-ui/react"
-import { useEffect, useState } from "react"
+import { useState } from "react"
 import { Card } from "./components/card"
 
 export const EventsPage = () => {
-  const [events, setEvents] = useState<Event[]>([])
+  const { events } = Route.useLoaderData()
   const [isOpen, setIsOpen] = useState(false)
 
-  function handleOpenClick() {
+  const handleOpenClick = () => {
     setIsOpen(true)
   }
-  function handleCloseClick() {
+
+  const handleCloseClick = () => {
     setIsOpen(false)
   }
-
-  useEffect(() => {
-    const fetchEvents = async () => {
-      try {
-        const response = await eventAPI.getAll()
-        setEvents(response)
-      } catch (error) {
-        console.error("Error fetching events:", error)
-      }
-    }
-
-    fetchEvents()
-  }, [])
 
   const currentDate = new Date()
 

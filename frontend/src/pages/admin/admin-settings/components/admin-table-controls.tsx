@@ -1,14 +1,15 @@
 import { Flex, Button } from "@chakra-ui/react"
 import { SearchBar } from "../../components/searchbar"
 import { EntriesDropDown } from "../../components/entries-drop-down"
+import { Tabs } from "./admin-settings-table"
 
 interface Props {
   dataType: string
-  setDataType: (type: string) => void
+  setDataType: (type: Tabs) => void
 }
 
 export const AdminTableControls = ({ dataType, setDataType }: Props) => {
-  const options = ["User Management", "Roles", "Skills"]
+  const options = Object.values(Tabs)
 
   return (
     <Flex gap="8">

@@ -1,15 +1,15 @@
-import { Privilege } from "@/types/user/enums"
 import { createFileRoute, redirect } from "@tanstack/react-router"
 import { Events } from "../../pages/admin/event-some/events"
+import { Privilege } from "@/types/user/enums"
 
 export const Route = createFileRoute("/admin/eventsNsome")({
-  beforeLoad: async ({ context }) => {
-    const user = context.auth?.user
+  beforeLoad: ({ context }) => {
+    const user = context.auth.user
 
     const allowedPrivileges = [
       Privilege.ADMIN,
-      Privilege.SOME,
       Privilege.TEACHER,
+      Privilege.SOME,
     ]
 
     if (!user || !allowedPrivileges.includes(user.privilege)) {

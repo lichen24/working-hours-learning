@@ -1,13 +1,13 @@
 import LocationIcon from "@/assets/admin-location-icon.png"
+import { toastBaseConfig } from "@/config/toast"
+import { useAuth } from "@/hooks/use-auth"
 import { eventAPI } from "@/services/API/event"
 import { EventType } from "@/types/event/enums"
 import { Event } from "@/types/event/response"
+import { displayErrorToast } from "@/utils/toast-manager"
 import {
-  Alert,
-  AlertIcon,
   Box,
   Button,
-  Text as ChakraText,
   Divider,
   Flex,
   Heading,
@@ -23,6 +23,7 @@ import {
   Select,
   Text,
   Textarea,
+  useToast,
 } from "@chakra-ui/react"
 import { useEffect, useState } from "react"
 import { modalStyles as styles } from "./create-event-modal-styles"
@@ -35,6 +36,8 @@ interface Props {
 }
 
 export const EditEventModal = ({ event, closeModal, reloadEvents }: Props) => {
+  const { user } = useAuth()
+  const toast = useToast()
   const [eventData, setEventData] = useState({
     title: event.title,
     description: event.description,
@@ -46,10 +49,7 @@ export const EditEventModal = ({ event, closeModal, reloadEvents }: Props) => {
     endTime: event.endDate?.toString()?.slice(11, 16) || "",
     image: null as File | null,
   })
-
   const [locations, setLocations] = useState<string[]>([])
-  const [successMessage, setSuccessMessage] = useState("")
-  const [errorMessage, setErrorMessage] = useState("")
   const [confirmOpen, setConfirmOpen] = useState(false)
 
   const handleChange = (
@@ -88,33 +88,42 @@ export const EditEventModal = ({ event, closeModal, reloadEvents }: Props) => {
       }
 
       await eventAPI.updateById(event.id, formattedData)
-      setSuccessMessage("Event updated successfully!")
-      setErrorMessage("")
+
+      closeModal(false)
       reloadEvents()
-      setTimeout(() => closeModal(false), 3000)
-    } catch (error: any) {
-      console.error("Failed to update event:", error)
-      setErrorMessage(error.message || "Failed to update event.")
-      setSuccessMessage("")
+
+      toast({
+        ...toastBaseConfig.success,
+        title: "Event updated",
+        description: "The event was updated successfully",
+      })
+    } catch (error) {
+      displayErrorToast(error, null)
     } finally {
       setConfirmOpen(false)
     }
   }
 
   useEffect(() => {
-    const fetchEvents = async () => {
+    const loadData = async () => {
       try {
-        const response = await eventAPI.getAll()
+        const events = await eventAPI.getAll()
         const uniqueLocations = Array.from(
-          new Set(response.map((e: any) => e.location))
+          new Set(
+            events.map(({ location }) => location).filter((loc) => loc != null)
+          )
         )
         setLocations(uniqueLocations)
       } catch (error) {
-        console.error("Failed to fetch events for locations:", error)
+        displayErrorToast(error, null, {
+          title: "Something went wrong",
+          description:
+            "Failed to load events, please refresh the page to try again",
+        })
       }
     }
 
-    fetchEvents()
+    if (user) loadData()
   }, [])
 
   return (
@@ -129,15 +138,6 @@ export const EditEventModal = ({ event, closeModal, reloadEvents }: Props) => {
           </ModalHeader>
 
           <ModalBody>
-            {(errorMessage || successMessage) && (
-              <Box mb={4}>
-                <Alert status={errorMessage ? "error" : "success"}>
-                  <AlertIcon />
-                  {errorMessage || successMessage}
-                </Alert>
-              </Box>
-            )}
-
             {["title", "description"].map((field) => (
               <Box mb="15px" key={field}>
                 <Text {...styles.header}>
@@ -151,7 +151,7 @@ export const EditEventModal = ({ event, closeModal, reloadEvents }: Props) => {
                     placeholder={`Enter ${field}`}
                     _placeholder={{ color: "#AEB4BD" }}
                     name={field}
-                    value={(eventData as any)[field]}
+                    value={eventData.description}
                     onChange={handleChange}
                     {...styles.textarea}
                   />
@@ -324,13 +324,13 @@ export const EditEventModal = ({ event, closeModal, reloadEvents }: Props) => {
               justifyContent="center"
               flex="1"
             >
-              <ChakraText fontSize="24px" fontWeight="400">
+              <Text fontSize="24px" fontWeight="400">
                 Are you sure, you want to{" "}
                 <span style={{ color: "#6473FF", fontWeight: "bold" }}>
                   Change{" "}
                 </span>{" "}
                 this event details?
-              </ChakraText>
+              </Text>
             </ModalBody>
             <ModalFooter justifyContent="center" flexDirection="column">
               <Divider />

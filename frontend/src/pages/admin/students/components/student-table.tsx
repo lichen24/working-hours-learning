@@ -1,7 +1,9 @@
+import { useAuth } from "@/hooks/use-auth"
 import { userAPI } from "@/services/API/user"
 import { StudentStatus } from "@/types/user/enums"
 import { Student } from "@/types/user/response"
-import { Box, useToast } from "@chakra-ui/react"
+import { displayErrorToast } from "@/utils/toast-manager"
+import { Box } from "@chakra-ui/react"
 import { useEffect, useState } from "react"
 import { AdminTable } from "../../components/admin-table"
 import { ConfirmationModal } from "./confirmation-modal"
@@ -12,28 +14,35 @@ import {
 import { TableControls } from "./student-table-controls"
 
 export const StudentTable = () => {
-  const [active, setActive] = useState("Active Students")
+  const { user } = useAuth()
+  const [active, setActive] = useState<StudentStatus>(StudentStatus.ACTIVE)
   const [students, setStudents] = useState<Student[]>([])
-  const [sortByAvailability, setSortByAvailability] = useState("asc")
-  const [sortByName, setSortByName] = useState("asc")
+  const [sortByAvailability, setSortByAvailability] = useState<"asc" | "desc">(
+    "asc"
+  )
+  const [sortByName, setSortByName] = useState<"asc" | "desc">("asc")
 
   useEffect(() => {
-    const fetchStudents = async () => {
+    const loadData = async () => {
       try {
         const students = await userAPI.getActiveStudents(
-          active.includes("Graduated")
+          active === StudentStatus.GRADUATED
             ? StudentStatus.GRADUATED
-            : active.includes("Inactive")
+            : active === StudentStatus.INACTIVE
               ? StudentStatus.INACTIVE
               : StudentStatus.ACTIVE
         )
 
         setStudents(students)
       } catch (error) {
-        console.error("Failed to fetch students:", error)
+        displayErrorToast(error, null, {
+          title: "Something went wrong",
+          description:
+            "Failed to load student data, please refresh the page to try again",
+        })
       }
     }
-    fetchStudents()
+    if (user) loadData()
   }, [active])
 
   // Sorts student table contents by last name or availability when sort icon is clicked
@@ -69,7 +78,6 @@ export const StudentTable = () => {
   const [selectedStudents, setSelectedStudents] = useState<string[]>([])
   const [markStudentAs, setMarkStudentAs] = useState<string | null>(null)
   const [openModal, setOpenModal] = useState(false)
-  const toast = useToast()
 
   // Unselect students and mark as if student table content changes
   useEffect(() => {
@@ -79,13 +87,6 @@ export const StudentTable = () => {
 
   useEffect(() => {
     if (selectedStudents.length === 0 && markStudentAs) {
-      toast({
-        title: "No students selected",
-        description:
-          "Please select student/s before marking as " + markStudentAs,
-        status: "error",
-        duration: 5000,
-      })
       setMarkStudentAs(null)
     } else if (selectedStudents.length > 0 && markStudentAs) {
       setOpenModal(true)
@@ -108,7 +109,7 @@ export const StudentTable = () => {
 
   // Table headers for graduated, active and inactive students
   const headers =
-    active === "Graduated Students"
+    active === StudentStatus.GRADUATED
       ? [
           { title: "No" },
           { title: "Name", icon: true },
@@ -130,10 +131,10 @@ export const StudentTable = () => {
   return (
     <Box>
       <AdminTable
-        checkbox={active !== "Graduated Students"}
+        checkbox={active !== StudentStatus.GRADUATED}
         headers={headers}
         contents={
-          active === "Graduated Students" ? (
+          active === StudentStatus.GRADUATED ? (
             <GraduatedStudentTableContent students={students} />
           ) : (
             <StudentTableContent
@@ -145,7 +146,7 @@ export const StudentTable = () => {
         }
         controls={
           <TableControls
-            studentStatus={active}
+            activeStatus={active}
             setStudentStatus={setActive}
             markStudentAs={markStudentAs}
             setMarkStudentAs={setMarkStudentAs}

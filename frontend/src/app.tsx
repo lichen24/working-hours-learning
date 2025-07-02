@@ -1,6 +1,10 @@
+import { useToast } from "@chakra-ui/react"
 import { RouterProvider, createRouter } from "@tanstack/react-router"
+import { useEffect } from "react"
 import { useAuth } from "./hooks/use-auth"
 import { routeTree } from "./routeTree.gen"
+import { registerGlobalToast } from "./utils/toast-manager"
+import { registerGlobalSignOut } from "./contexts/auth"
 
 const router = createRouter({
   routeTree,
@@ -20,6 +24,15 @@ declare module "@tanstack/react-router" {
 
 export const App = () => {
   const auth = useAuth()
+  const toast = useToast()
+
+  useEffect(() => {
+    registerGlobalToast(toast)
+  }, [toast])
+
+  useEffect(() => {
+    registerGlobalSignOut(auth.signOut)
+  }, [auth.signOut])
 
   return <RouterProvider router={router} context={{ auth }} />
 }

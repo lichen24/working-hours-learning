@@ -1,5 +1,6 @@
-import { useAuth } from "@/hooks/use-auth"
+import { toastBaseConfig } from "@/config/toast"
 import { userAPI } from "@/services/API/user"
+import { displayErrorToast } from "@/utils/toast-manager"
 import {
   Box,
   Button,
@@ -12,15 +13,24 @@ import {
   VStack,
   useToast,
 } from "@chakra-ui/react"
+import { useRouter } from "@tanstack/react-router"
+import { HttpStatusCode } from "axios"
 import { useState } from "react"
 import { PageContainer } from "../../../components/page-container"
-import { Route } from "../../../routes/_auth/profile.$profileId/changepassword"
+import { Route } from "../../../routes/_auth/profile.$profileId/change-password"
 import { ProfileBackground } from "./profile-background"
 
+/*
+TODO: this page needs to be refactored
+
+it should tell the user what the requirements are for a strong password,
+as well as validating it and giving the user visual feedback,
+if the password is not strong enough
+*/
 export const ChangePassword = () => {
   const toast = useToast()
-  const profile = Route.useLoaderData()
-  const { user } = useAuth()
+  const { user } = Route.useLoaderData()
+  const router = useRouter()
 
   const [currentPassword, setCurrentPassword] = useState("")
   const [newPassword, setNewPassword] = useState("")
@@ -29,52 +39,42 @@ export const ChangePassword = () => {
   const handleSave = async () => {
     if (newPassword !== confirmPassword) {
       toast({
-        title: "Passwords do not match.",
-        status: "error",
-        duration: 2000,
-        isClosable: true,
+        ...toastBaseConfig.error,
+        title: "Passwords do not match",
+        description:
+          "Please ensure both password fields are the same and try again",
       })
       return
     }
 
-    // FIXME: Matteus - I will refactor this in @feat/graceful-errors
     try {
-      if (!user?.id)
-        throw new Error(
-          "The user must be authenticated to update their profile."
-        )
-
-      await userAPI.updateProfile(user.id, {
-        OldPassword: currentPassword,
-        NewPassword: newPassword,
-      })
+      await userAPI.updateProfile(user!.id, { password: newPassword })
 
       toast({
-        title: "Password changed successfully.",
-        status: "success",
-        duration: 3000,
-        isClosable: true,
+        ...toastBaseConfig.success,
+        title: "Password updated",
+        description: "Your password has been changed successfully",
       })
 
-      window.history.back()
-    } catch {
-      toast({
-        title: "Failed to change password.",
-        description: "An error occurred during the process.",
-        status: "error",
-        duration: 3000,
-        isClosable: true,
+      router.history.back()
+    } catch (error) {
+      displayErrorToast(error, {
+        [HttpStatusCode.BadRequest]: {
+          title: "Password change failed",
+          description:
+            "Please ensure your new password meets the requirements and try again",
+        },
       })
     }
   }
 
   const handleCancel = () => {
-    window.history.back()
+    router.history.back()
   }
 
   return (
     <PageContainer>
-      <ProfileBackground profile={profile} />
+      <ProfileBackground profile={user} />
       <Box
         border="1px solid"
         borderColor="gray.200"

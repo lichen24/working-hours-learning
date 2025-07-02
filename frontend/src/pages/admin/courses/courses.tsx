@@ -1,25 +1,11 @@
 import { AdminLayout } from "@/layouts/admin"
-import { courseAPI } from "@/services/API/course"
-import { Course, CourseUsersCount } from "@/types/course/response"
+import { Route } from "@/routes/admin/courses"
 import { Box, Button, Flex, Heading } from "@chakra-ui/react"
-import { useEffect, useState } from "react"
 import { TableControls } from "./components/course-table-controls"
 import { CourseTable } from "./components/courses-table"
 
 export const Courses = () => {
-  const [courses, setCourses] = useState<Course[]>([])
-  const [participants, setParticipants] = useState<CourseUsersCount[]>([])
-
-  useEffect(() => {
-    const fetchCourses = async () => {
-      const courses = await courseAPI.getAll()
-      const participants = await courseAPI.getUsersCount()
-      setCourses(courses)
-      setParticipants(participants)
-    }
-
-    fetchCourses()
-  }, [])
+  const { courses, participants } = Route.useLoaderData()
 
   return (
     <AdminLayout>

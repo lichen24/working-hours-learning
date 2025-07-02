@@ -2,12 +2,12 @@ import { AdminLayout } from "@/layouts/admin"
 import { Button, Flex, Heading } from "@chakra-ui/react"
 import { useState } from "react"
 
-import { AdminSettingsTable } from "./components/adminsettings-table"
+import { AdminSettingsTable, Tabs } from "./components/admin-settings-table"
 import { CreateRoleModal } from "./components/create-role-modal"
 import { CreateSkillModal } from "./components/create-skill-modal"
 
 export const AdminSettings = () => {
-  const [activeTab, setActiveTab] = useState("User Management")
+  const [activeTab, setActiveTab] = useState<Tabs>(Tabs.USER_MANAGEMENT)
   const [openModal, setOpenModal] = useState(false)
 
   return (
@@ -20,7 +20,9 @@ export const AdminSettings = () => {
             h="50px"
             my="5"
             onClick={() => setOpenModal(true)}
-            display={activeTab === "User Management" ? "none" : "inline-block"}
+            display={
+              activeTab === Tabs.USER_MANAGEMENT ? "none" : "inline-block"
+            }
           >
             {/* Only show button for Roles and Skills */}
             {activeTab === "Roles"

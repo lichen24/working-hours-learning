@@ -1,25 +1,28 @@
 import { AdminTable } from "../../components/admin-table"
-import { useState } from "react"
 import { AdminTableContent } from "./admin-table-content"
 import { AdminTableControls } from "./admin-table-controls"
 
-// Define the prop types for AdminSettingsTable
+export enum Tabs {
+  USER_MANAGEMENT = "User Management",
+  ROLES = "Roles",
+  SKILLS = "Skills",
+}
+
 interface Props {
-  setActiveTab: (tab: string) => void
-  activeTab: string
+  setActiveTab: (tab: Tabs) => void
+  activeTab: Tabs
 }
 
 export const AdminSettingsTable = ({ setActiveTab, activeTab }: Props) => {
-  // Define headers based on activeTab
   const headers =
-    activeTab === "User Management"
+    activeTab === Tabs.USER_MANAGEMENT
       ? [
           { title: "No" },
           { title: "Name", icon: true },
           { title: "User Group" },
           { title: "Action" },
         ]
-      : activeTab === "Roles"
+      : activeTab === Tabs.ROLES
         ? [
             { title: "No" },
             { title: "Name", icon: true },
@@ -36,7 +39,7 @@ export const AdminSettingsTable = ({ setActiveTab, activeTab }: Props) => {
   return (
     <AdminTable
       headers={headers}
-      contents={<AdminTableContent dataType={activeTab} />}
+      contents={<AdminTableContent activeTab={activeTab} />}
       controls={
         <AdminTableControls dataType={activeTab} setDataType={setActiveTab} />
       }

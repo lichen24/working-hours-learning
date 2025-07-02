@@ -1,8 +1,15 @@
+import { toastBaseConfig } from "@/config/toast"
+import { useAuth } from "@/hooks/use-auth"
 import { eventAPI } from "@/services/API/event"
 import { EventType } from "@/types/event/enums"
+import { displayErrorToast } from "@/utils/toast-manager"
+import { useToast } from "@chakra-ui/react"
 import { useEffect, useState } from "react"
 
 export const useCreateEventModal = () => {
+  const toast = useToast()
+  const { user } = useAuth()
+
   const [eventData, setEventData] = useState({
     title: "",
     description: "",
@@ -14,10 +21,29 @@ export const useCreateEventModal = () => {
     endTime: "",
     image: null as File | null,
   })
-
   const [locations, setLocations] = useState<string[]>([])
-  const [successMessage, setSuccessMessage] = useState("")
-  const [errorMessage, setErrorMessage] = useState("")
+
+  useEffect(() => {
+    const loadData = async () => {
+      try {
+        const events = await eventAPI.getAll()
+        const uniqueLocations = Array.from(
+          new Set(
+            events.map(({ location }) => location).filter((loc) => loc != null)
+          )
+        )
+        setLocations(uniqueLocations)
+      } catch (error) {
+        displayErrorToast(error, null, {
+          title: "Something went wrong",
+          description:
+            "Failed to load events, please refresh the page to try again",
+        })
+      }
+    }
+
+    if (user) loadData()
+  }, [])
 
   const handleChange = (
     e: React.ChangeEvent<
@@ -35,9 +61,7 @@ export const useCreateEventModal = () => {
     return local
   }
 
-  const handleSubmit = async (
-    closeModal: (value: boolean) => void
-  ): Promise<boolean> => {
+  const handleSubmit = async (closeModal: (value: boolean) => void) => {
     try {
       const formattedData = {
         title: eventData.title,
@@ -53,41 +77,23 @@ export const useCreateEventModal = () => {
       }
 
       await eventAPI.create(formattedData)
-      setSuccessMessage("Event created successfully!")
-      setErrorMessage("")
-      setTimeout(() => closeModal(false), 5000)
-      return true
-    } catch (error: any) {
-      console.error(" Failed to create event:", error)
-      setErrorMessage(error.message || "Failed to create event.")
-      setSuccessMessage("")
-      return false
+
+      closeModal(false)
+
+      toast({
+        ...toastBaseConfig.success,
+        title: "Event created",
+        description: "The event has been created successfully",
+      })
+    } catch (error) {
+      displayErrorToast(error, null)
     }
   }
-
-  // get available location
-  useEffect(() => {
-    const fetchEvents = async () => {
-      try {
-        const response = await eventAPI.getAll()
-        const uniqueLocations = Array.from(
-          new Set(response.map((e: any) => e.location))
-        )
-        setLocations(uniqueLocations)
-      } catch (error) {
-        console.error("Failed to fetch events for locations:", error)
-      }
-    }
-
-    fetchEvents()
-  }, [])
 
   return {
     eventData,
     setEventData,
     locations,
-    successMessage,
-    errorMessage,
     handleChange,
     handleSubmit,
   }

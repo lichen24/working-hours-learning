@@ -1,62 +1,29 @@
-import { applicationAPI } from "@/services/API/application"
-import { noteAPI } from "@/services/API/note"
-import { projectAPI } from "@/services/API/project"
-import { userAPI } from "@/services/API/user"
-import { Project } from "@/types/project/response"
-import { StudentStatus } from "@/types/user/enums"
-import { ExtendedApplicant, Student } from "@/types/user/response"
+import { Route } from "@/routes/admin/resources"
+import { ExtendedApplicant } from "@/types/user/response"
 import { filterApplicants } from "@/utils/applicants-utils"
-import { Box, Center, Spinner } from "@chakra-ui/react"
+import { Box } from "@chakra-ui/react"
 import { useEffect, useMemo, useState } from "react"
 import { ResourcesControls } from "./resources-controls"
 import { ResourcesTable } from "./resources-table"
 
 export const ResourcesTableContent = () => {
-  const [students, setStudents] = useState<Student[]>([])
-  const [applications, setApplications] = useState<any[]>([])
-  const [projects, setProjects] = useState<Project[]>([])
+  const { activeStudents, applications, inactiveStudents, projects, notes } =
+    Route.useLoaderData()
   const [notesMap, setNotesMap] = useState<Record<string, string>>({})
-  const [loading, setLoading] = useState(true)
-
   const [viewMode, setViewMode] = useState<"course" | "year">("course")
   const [searchTerm, setSearchTerm] = useState("")
   const [selectedFilters, setSelectedFilters] = useState<string[]>([])
 
-  useEffect(() => {
-    ;(async () => {
-      try {
-        const [activeStudents, inactiveStudents, appData, projects] =
-          await Promise.all([
-            userAPI.getActiveStudents(StudentStatus.ACTIVE),
-            userAPI.getActiveStudents(StudentStatus.INACTIVE),
-            applicationAPI.getAll(),
-            projectAPI.getAll(),
-          ])
-        setStudents([...activeStudents, ...inactiveStudents])
-        setApplications(appData)
-        setProjects(projects)
-      } catch {
-      } finally {
-        setLoading(false)
-      }
-    })()
-  }, [])
+  const students = [...activeStudents, ...inactiveStudents]
 
   useEffect(() => {
-    if (!students.length) return
-    ;(async () => {
-      try {
-        const all = await noteAPI.getAll()
-        const map: Record<string, string> = {}
-        all.forEach((n: any) => {
-          map[n.userTarget] = n.note
-        })
-        setNotesMap(map)
-      } catch {
-        setNotesMap({})
-      }
-    })()
-  }, [students])
+    const map: Record<string, string> = {}
+    notes.forEach(({ userTarget, note }) => {
+      map[userTarget] = note
+    })
+
+    setNotesMap(map)
+  }, [])
 
   const mergedApplicants = useMemo<ExtendedApplicant[]>(() => {
     return students.map((student) => {
@@ -141,14 +108,6 @@ export const ResourcesTableContent = () => {
         .filter((g) => g.items.length > 0)
     }
   }, [filteredApplicants, filterOptions, viewMode])
-
-  if (loading) {
-    return (
-      <Center h="200px">
-        <Spinner size="xl" />
-      </Center>
-    )
-  }
 
   return (
     <Box>

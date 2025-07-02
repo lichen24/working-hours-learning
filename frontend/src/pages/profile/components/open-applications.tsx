@@ -1,5 +1,6 @@
 import { applicationAPI } from "@/services/API/application"
 import { Application } from "@/types/application/response"
+import { displayErrorToast } from "@/utils/toast-manager"
 import { DeleteIcon, EditIcon } from "@chakra-ui/icons"
 import {
   Flex,
@@ -14,16 +15,17 @@ import {
   Tr,
 } from "@chakra-ui/react"
 import { Link } from "@tanstack/react-router"
-import { useEffect, useState } from "react"
+import { useState } from "react"
 import correct from "../../../assets/iconizer-correct.svg"
 import { Route } from "../../../routes/_auth/profile.$profileId/index"
 import { DeleteConfirmationModal } from "./delete-confirmation-modal"
 import { EditApplicationModal } from "./edit-application"
 
 export const OpenApplications = () => {
-  const user = Route.useLoaderData()
-  const border = "1px solid #E9ECEF"
-  const [openApplications, setOpenApplications] = useState<Application[]>([])
+  const { applications } = Route.useLoaderData()
+
+  const [openApplications, setOpenApplications] =
+    useState<Application[]>(applications)
   const [isDeleteModalOpen, setDeleteModalOpen] = useState(false)
   const [applicationDelete, setApplicationDelete] = useState<string | null>(
     null
@@ -32,15 +34,6 @@ export const OpenApplications = () => {
   const [applicationEdit, setApplicationEdit] = useState<Application | null>(
     null
   )
-
-  useEffect(() => {
-    const loadApplications = async () => {
-      const applications = await applicationAPI.getByUserId(user.id)
-      setOpenApplications(applications)
-    }
-
-    loadApplications()
-  }, [user.id])
 
   const handleDelete = (id: string) => {
     setApplicationDelete(id)
@@ -55,13 +48,14 @@ export const OpenApplications = () => {
           prev.filter((app) => app.id !== applicationDelete)
         )
       } catch (error) {
-        console.error("Failed to delete application:", error)
+        displayErrorToast(error, null)
       } finally {
         setDeleteModalOpen(false)
         setApplicationDelete(null)
       }
     }
   }
+
   const handleEdit = (application: Application) => {
     setApplicationEdit(application)
     setEditModalOpen(true)
@@ -75,10 +69,13 @@ export const OpenApplications = () => {
     )
     setEditModalOpen(false)
   }
+
   const usedPriorities = openApplications.map((app) => app.priority)
   const rejectedApplications = openApplications.filter(
     (application) => application.status === "REJECTED"
   )
+  const border = "1px solid #E9ECEF"
+
   return (
     <Flex direction={"column"} pt={"20px"} width={"100%"}>
       <Text color={"firma.shade"} fontSize="16px" fontWeight="500">

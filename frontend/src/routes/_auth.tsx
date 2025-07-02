@@ -6,15 +6,15 @@ import { createFileRoute, redirect } from "@tanstack/react-router"
 import { useAuth } from "../hooks/use-auth"
 
 export const Route = createFileRoute("/_auth")({
-  beforeLoad: async ({ context }) => {
-    if (!context.auth.user) {
+  beforeLoad: ({ context }) => {
+    const user = context.auth.user
+
+    if (!user) {
       throw redirect({ to: "/login" })
     }
 
     if (context.auth.adminLogin) {
-      const privilege = context.auth.user.privilege
-
-      const redirectLocations: { [key in Privilege]: string } = {
+      const redirectLocations: Record<Privilege, string> = {
         SUPERADMIN: "/admin/teachers",
         ADMIN: "/admin/dashboard",
         TEACHER: "/admin/dashboard",
@@ -24,8 +24,7 @@ export const Route = createFileRoute("/_auth")({
         QA: "/",
       }
 
-      const location: string = redirectLocations[privilege]
-
+      const location = redirectLocations[user.privilege]
       throw redirect({ to: location })
     }
   },
@@ -35,6 +34,7 @@ export const Route = createFileRoute("/_auth")({
     if (!auth.adminLogin) {
       return <StudentLayout />
     }
+
     return (
       <AdminLayout>
         <AdminDashboard />

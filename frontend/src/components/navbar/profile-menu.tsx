@@ -16,7 +16,7 @@ import {
   faUser,
 } from "@fortawesome/free-solid-svg-icons"
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome"
-import { Link, useRouter } from "@tanstack/react-router"
+import { Link } from "@tanstack/react-router"
 import { useAuth } from "../../hooks/use-auth"
 
 interface Props {
@@ -25,7 +25,6 @@ interface Props {
 }
 
 export const ProfileMenu = ({ available, setAvailable }: Props) => {
-  const router = useRouter()
   const { user, signOut } = useAuth()
 
   return (
@@ -88,7 +87,6 @@ export const ProfileMenu = ({ available, setAvailable }: Props) => {
         <MenuItem
           onClick={async () => {
             await signOut()
-            router.invalidate()
           }}
         >
           Logout
