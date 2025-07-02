@@ -229,6 +229,13 @@ const update = async (
   })
 }
 
+const updateManyUserAvailability = async (
+  where: Prisma.UserWhereInput,
+  data: Prisma.UserUpdateInput
+) => {
+  await client.user.updateMany({ where, data })
+}
+
 const confirmUserEmail = async (userId: string, token: string) => {
   await client.account.update({
     where: { id: userId },
@@ -362,6 +369,7 @@ export const userService = {
   getGraduatedStudents,
   create,
   update,
+  updateManyUserAvailability,
   confirmUserEmail,
   remove,
   requestPasswordReset,

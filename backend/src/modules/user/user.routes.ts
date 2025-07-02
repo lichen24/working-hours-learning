@@ -74,6 +74,15 @@ userRouter.put(
   userController.updateUserById
 )
 
+// Update multiple user's availability status
+userRouter.put(
+  "/many/availability",
+  authMiddleware.verifyOrThrow,
+  permissionMiddleware.isAdmin,
+  validator(userValidator.updateManyUserAvailabilityValidator),
+  userController.updateManyUserAvailability
+)
+
 // Confirm a user's email
 userRouter.put(
   "/confirm-email",

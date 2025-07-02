@@ -102,6 +102,13 @@ const updateUserValidator = z.object({
   }),
 })
 
+const updateManyUserAvailabilityValidator = z.object({
+  body: z.object({
+    isAvailable: z.boolean(),
+    users: z.string().array(),
+  }),
+})
+
 const confirmUserEmailValidator = z.object({
   query: z.object({
     token: z.string(),
@@ -131,6 +138,7 @@ export const userValidator = {
   createUserValidator,
   adminCreateUserValidator,
   updateUserValidator,
+  updateManyUserAvailabilityValidator,
   confirmUserEmailValidator,
   requestPasswordResetValidator,
   resetPasswordValidator,
