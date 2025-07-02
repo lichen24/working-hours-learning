@@ -156,15 +156,20 @@ const addStudentOnProjectByPhaseId = async (req: Request, res: Response) => {
 }
 
 const startNewPhaseById = async (req: Request, res: Response) => {
-  const { startDate } = req.body as z.infer<
-    typeof projectValidator.startNewPhaseValidator
-  >["body"]
-
   const { projectId } = req.params as z.infer<
-    typeof projectValidator.startNewPhaseValidator
+    typeof projectValidator.projectIdValidator
   >["params"]
 
-  await projectService.startNewPhase(projectId, startDate)
+  await projectService.startNewPhase({ id: projectId })
+  res.sendStatus(StatusCodes.NO_CONTENT)
+}
+
+const endProjectById = async (req: Request, res: Response) => {
+  const { projectId } = req.params as z.infer<
+    typeof projectValidator.projectIdValidator
+  >["params"]
+
+  await projectService.endProject({ id: projectId })
 
   res.sendStatus(StatusCodes.NO_CONTENT)
 }
@@ -233,6 +238,7 @@ export const projectController = {
   updateProjectNotesByNoteId,
   addStudentOnProjectByPhaseId,
   startNewPhaseById,
+  endProjectById,
   updateProjectById,
   removeStudentFromProjectByPhaseId,
   deleteProjectById,

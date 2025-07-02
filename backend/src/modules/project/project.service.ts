@@ -1,4 +1,4 @@
-import { Prisma } from "@prisma/client"
+import { Prisma, ProjectStatus } from "@prisma/client"
 import { StatusCodes } from "http-status-codes"
 import { languageMap } from "../../db/languages"
 import { client } from "../../db/prisma"
@@ -202,40 +202,56 @@ const updateProjectNotes = async (
   })
 }
 
-const startNewPhase = async (id: string, startDate: string) => {
-  const project = await client.project.findUnique({
-    where: { id },
+const startNewPhase = async (unique: Prisma.ProjectWhereUniqueInput) => {
+  const project = await client.project.findUniqueOrThrow({
+    where: unique,
     select: { id: true, projectPhases: { orderBy: { phase: "desc" } } },
   })
 
-  if (!project) {
-    throw new RequestError(StatusCodes.NOT_FOUND, "Project not found")
-  }
-
   const lastPhase = project.projectPhases[0]
+  let newPhase = 1
 
-  if (!project.projectPhases.length || !lastPhase) {
-    throw new RequestError(
-      StatusCodes.INTERNAL_SERVER_ERROR,
-      "No phases found. A project should always have a phase"
-    )
+  if (lastPhase) {
+    await client.projectPhase.update({
+      where: {
+        id: lastPhase.id,
+      },
+      data: { endDate: new Date() },
+    })
+    newPhase = lastPhase.phase + 1
   }
-
-  const newPhase = lastPhase.phase + 1
-
-  // Update previous phase's end date to be new phase's start date
-  await client.projectPhase.update({
-    where: {
-      id: lastPhase.id,
-    },
-    data: { endDate: startDate },
-  })
 
   await client.projectPhase.create({
     data: {
-      startDate,
+      startDate: new Date(),
       phase: newPhase,
-      projectId: id,
+      projectId: project.id,
+    },
+  })
+}
+
+const endProject = async (unique: Prisma.ProjectWhereUniqueInput) => {
+  const project = await client.project.findUniqueOrThrow({
+    where: unique,
+    select: { id: true, projectPhases: { orderBy: { phase: "desc" } } },
+  })
+
+  const lastPhase = project.projectPhases[0]
+
+  if (lastPhase) {
+    await client.projectPhase.update({
+      where: {
+        id: lastPhase.id,
+      },
+      data: { endDate: new Date() },
+    })
+  }
+
+  await client.project.update({
+    where: unique,
+    data: {
+      endDate: new Date(),
+      status: ProjectStatus.COMPLETED,
     },
   })
 }
@@ -316,6 +332,7 @@ export const projectService = {
   updateProjectNotes,
   addStudentOnProject,
   startNewPhase,
+  endProject,
   updateProject,
   removeStudentFromProject,
   deleteProject,
