@@ -147,7 +147,7 @@ export const Login = () => {
                       h="56px"
                       type="email"
                       placeholder={
-                        tabIndex === 1 ? "Enter e-mail" : "Enter e-mail"
+                        tabIndex === 1 ? "Enter your school e-mail" : "Enter your school e-mail"
                       }
                       value={email}
                       onChange={(e) => setEmail(e.target.value)}
