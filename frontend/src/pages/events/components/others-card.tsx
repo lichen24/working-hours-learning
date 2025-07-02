@@ -1,6 +1,6 @@
 import { Box, Divider, Heading, Image, Text } from "@chakra-ui/react"
-import discord from "../../../../assets/discord.png"
-import outlook from "../../../../assets/outlook.png"
+import discord from "../../../assets/discord.png"
+import outlook from "../../../assets/outlook.png"
 
 export const OthersCard = () => {
   return (

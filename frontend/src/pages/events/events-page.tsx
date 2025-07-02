@@ -9,9 +9,10 @@ import {
   TabPanels,
   Tabs,
   Text,
+  SimpleGrid
 } from "@chakra-ui/react"
 import { useEffect, useState } from "react"
-import { Card } from "./card"
+import { Card } from "./components/card"
 
 export const EventsPage = () => {
   const [events, setEvents] = useState<Event[]>([])
@@ -77,7 +78,7 @@ export const EventsPage = () => {
         <TabPanels width="100%">
           {/* Upcoming Events */}
           <TabPanel width="100%">
-            <Flex wrap="wrap" justify="center">
+            <SimpleGrid columns={{ base: 1, sm: 2, md: 3 }} spacing={4}>
               {upcomingEvents.length > 0 ? (
                 upcomingEvents.map((event) => (
                   <Card
@@ -92,7 +93,7 @@ export const EventsPage = () => {
               ) : (
                 <Text>No upcoming events</Text>
               )}
-            </Flex>
+            </SimpleGrid>
             <Flex justifyContent="flex-end" mt="15px" width="100%">
               <Text
                 fontWeight="600"
@@ -116,7 +117,7 @@ export const EventsPage = () => {
 
           {/* Past Events */}
           <TabPanel>
-            <Flex wrap="wrap" ml="70px">
+            <SimpleGrid columns={{ base: 1, sm: 2, md: 3 }} spacing={4}>
               {pastEvents.length > 0 ? (
                 pastEvents.map((event) => (
                   <Card
@@ -131,7 +132,7 @@ export const EventsPage = () => {
               ) : (
                 <Text>No past events</Text>
               )}
-            </Flex>
+            </SimpleGrid>
             <Box width="100%" mt="15px">
               <Text
                 fontWeight="600"
