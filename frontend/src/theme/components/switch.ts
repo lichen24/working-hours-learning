@@ -26,6 +26,16 @@ const greenBaseStyle = definePartsStyle({
     bg: "#9EACAE",
     _checked: {
       bg: "white",
+      _after: {
+        content: '"✔"',
+        display: "flex",
+        alignItems: "center",
+        justifyContent: "center",
+        fontSize: "15px",
+        color: "firma.green",
+        width: "100%",
+        height: "100%",
+      },
     },
   },
   track: {
