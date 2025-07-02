@@ -12,8 +12,8 @@ export const PageContainer = ({ children }: React.PropsWithChildren) => {
       alignItems="center"
       width="100%"
       maxWidth="1520px"
-      minH="calc(100vh - 80px)" // subtract height of the navbar
-      paddingBottom="10"
+      minHeight="100dvh"
+      paddingBottom="2rem"
       margin={isLargerThanBreakpointWidth ? "0 auto" : "0"}
     >
       {children}

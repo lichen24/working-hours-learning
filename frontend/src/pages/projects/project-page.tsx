@@ -14,7 +14,7 @@ import {
   Spacer,
   Text,
 } from "@chakra-ui/react"
-import { useEffect, useRef, useState } from "react"
+import { useRef, useState } from "react"
 import { BsCalendar } from "react-icons/bs"
 import { PageContainer } from "../../components/page-container"
 import { Tag } from "../../components/tag"
@@ -25,7 +25,7 @@ import { ApplyPositionForm } from "./components/apply-position-form"
 import { CreateTable } from "./components/create-table"
 
 export const ProjectPage = () => {
-  const project = Route.useLoaderData()
+  const { project } = Route.useLoaderData()
   const [currentProjectMembers, setCurrentProjectMembers] = useState(true)
   const { user } = useAuth()
   const [isOpen, setIsOpen] = useState(false)
@@ -43,10 +43,6 @@ export const ProjectPage = () => {
   const currentDate = new Date()
   const projectEndDate = project.endDate ? new Date(project.endDate) : null
   const isDeadlinePassed = projectEndDate && currentDate >= projectEndDate
-
-  useEffect(() => {
-    window.scrollTo(0, 0)
-  }, [])
 
   return (
     <PageContainer>

@@ -1,5 +1,8 @@
+import { useAuth } from "@/hooks/use-auth"
+import { eventAPI } from "@/services/API/event"
 import { Event } from "@/types/event/response"
-import { Flex, Img, Td, Text, Tr } from "@chakra-ui/react"
+import { displayErrorToast } from "@/utils/toast-manager"
+import { Flex, Img, Td, Tr } from "@chakra-ui/react"
 import dayjs from "dayjs"
 import localizedFormat from "dayjs/plugin/localizedFormat"
 import utc from "dayjs/plugin/utc"
@@ -10,7 +13,6 @@ import InspectIcon from "../../../../assets/admin-inspect-icon.png"
 import { DeleteEventModal } from "./delete-event-modal"
 import { EditEventModal } from "./edit-event-modal"
 import { ViewEventModal } from "./view-event-modal"
-import { eventAPI } from "@/services/API/event"
 
 dayjs.extend(utc)
 dayjs.extend(localizedFormat)
@@ -26,6 +28,7 @@ const formatTimeWithCustomMidnight = (dateString: Date) => {
 }
 
 export const EventTableContent = ({ eventStatus }: Props) => {
+  const { user } = useAuth()
   const [events, setEvents] = useState<Event[]>([])
   const [editModalOpen, setEditModalOpen] = useState(false)
   const [selectedEvent, setSelectedEvent] = useState<Event | null>(null)
@@ -34,10 +37,10 @@ export const EventTableContent = ({ eventStatus }: Props) => {
 
   const fetchEvents = async () => {
     try {
-      const allEvents = await eventAPI.getAll()
+      const events = await eventAPI.getAll()
       const currentDate = new Date()
 
-      const filteredEvents = allEvents.filter((event) => {
+      const filteredEvents = events.filter((event) => {
         const eventStartDate = new Date(event.startDate)
         const eventEndDate = event.endDate ? new Date(event.endDate) : null
 
@@ -53,12 +56,16 @@ export const EventTableContent = ({ eventStatus }: Props) => {
 
       setEvents(filteredEvents)
     } catch (error) {
-      console.error("Failed to fetch events:", error)
+      displayErrorToast(error, null, {
+        title: "Something went wrong",
+        description:
+          "Failed to load events, please refresh the page to try again",
+      })
     }
   }
 
   useEffect(() => {
-    fetchEvents()
+    if (user) fetchEvents()
   }, [eventStatus])
 
   // Open Edit Modal with selected event

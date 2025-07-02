@@ -1,4 +1,6 @@
+import { toastBaseConfig } from "@/config/toast"
 import { skillAPI } from "@/services/API/skill"
+import { displayErrorToast } from "@/utils/toast-manager"
 import {
   Box,
   Button,
@@ -12,8 +14,9 @@ import {
   ModalHeader,
   ModalOverlay,
   Text,
+  useToast,
 } from "@chakra-ui/react"
-import React, { useState } from "react"
+import { useState } from "react"
 
 interface DeleteSkillModalProps {
   isOpen: boolean
@@ -28,16 +31,25 @@ export const DeleteSkillModal = ({
   skillId,
   onDeleteSuccess,
 }: DeleteSkillModalProps) => {
+  const toast = useToast()
+
   const [isLoading, setIsLoading] = useState(false)
 
   const handleDelete = async () => {
     setIsLoading(true)
     try {
       await skillAPI.deleteById(skillId)
+
       onDeleteSuccess(skillId)
       onClose()
+
+      toast({
+        ...toastBaseConfig.success,
+        title: "Skill deleted",
+        description: "The skill was deleted successfully",
+      })
     } catch (error) {
-      console.error("Failed to delete skill:", error)
+      displayErrorToast(error, null)
     } finally {
       setIsLoading(false)
     }

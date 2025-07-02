@@ -1,9 +1,9 @@
 import { Route } from "@/routes/admin/courses/$courseId"
-import { Course } from "@/types/course/response"
 import { Box, Flex, Heading, Text } from "@chakra-ui/react"
 
 export const InfoBox = () => {
-  const course: Course = Route.useLoaderData()
+  const { course } = Route.useLoaderData()
+
   return (
     <Box w="70%">
       <Heading fontWeight={600} fontSize="35px">

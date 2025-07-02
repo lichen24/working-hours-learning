@@ -1,5 +1,5 @@
 import { Flex, Spacer, Text, useMediaQuery } from "@chakra-ui/react"
-import { Link } from "@tanstack/react-router"
+import { Link, useLocation } from "@tanstack/react-router"
 import { useState } from "react"
 import { HamburgerMenu } from "./hamburger-menu"
 import { NavbarRoutes } from "./navbar-routes"
@@ -7,7 +7,8 @@ import { NotificationMenu } from "./notification-menu"
 import { ProfileMenu } from "./profile-menu"
 
 export const Navbar = () => {
-  // TODO - only for debug
+  const location = useLocation()
+  // TODO: only for debug
   const [available, setAvailable] = useState(true)
 
   // Drawer attributes
@@ -16,14 +17,15 @@ export const Navbar = () => {
     `(min-width: ${menuDrawerBreakpointWidth}px)`
   )
 
-  // don't show navbar on login page
-  if (
-    window.location.pathname.startsWith("/login") ||
-    window.location.pathname.startsWith("/forgot-password") ||
-    window.location.pathname.startsWith("/reset-password") ||
-    window.location.pathname.startsWith("/register")
-  )
-    return null
+  // Don't show navbar on the following routes
+  const isAuthRoute = [
+    "/login",
+    "/register",
+    "/forgot-password",
+    "/reset-password",
+  ].some((path) => location.pathname.startsWith(path))
+
+  if (isAuthRoute) return null
 
   return (
     <Flex

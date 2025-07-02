@@ -1,10 +1,15 @@
+import { Error } from "@/components/error"
+import { Loading } from "@/components/loading"
 import { projectAPI } from "@/services/API/project"
 import { createFileRoute } from "@tanstack/react-router"
-import { Loading } from "../../../components/loading"
 import { Projects } from "../../../pages/projects/projects"
 
 export const Route = createFileRoute("/_auth/projects/")({
-  loader: async () => await projectAPI.getAll(),
+  loader: async () => {
+    const projects = await projectAPI.getAll()
+    return { projects }
+  },
+  errorComponent: Error,
   pendingComponent: Loading,
   component: Projects,
 })

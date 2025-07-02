@@ -1,5 +1,6 @@
 import { userAPI } from "@/services/API/user"
 import { Student } from "@/types/user/response"
+import { displayErrorToast } from "@/utils/toast-manager"
 import { CheckIcon } from "@chakra-ui/icons"
 import { Checkbox, Flex, Img, Switch, Td, Text, Tr } from "@chakra-ui/react"
 import GraduateIcon from "../../../../assets/admin-graduate-icon.png"
@@ -26,7 +27,11 @@ export const StudentTableContent = ({
         isAvailable: availableStatus,
       })
     } catch (error) {
-      console.error("Error updating student availability:", error)
+      displayErrorToast(error, null, {
+        title: "Something went wrong",
+        description:
+          "Failed to update student availability, please try again later",
+      })
     }
   }
 

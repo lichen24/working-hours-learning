@@ -1,5 +1,7 @@
+import { useAuth } from "@/hooks/use-auth"
 import { notificationAPI } from "@/services/API/notification"
 import { Notification } from "@/types/notification/response"
+import { displayErrorToast } from "@/utils/toast-manager"
 import {
   Box,
   Divider,
@@ -15,65 +17,67 @@ import { BsBell } from "react-icons/bs"
 import { dateFormat } from "../../utils/date-utils"
 
 export const NotificationMenu = () => {
+  const { user } = useAuth()
   const [notifications, setNotifications] = useState<Notification[]>([])
   const [unreadNotifications, setUnreadNotifications] = useState<number>(0)
 
-  const fetchNotificationsData = async () => {
-    const data: Notification[] = await notificationAPI.getAll()
+  useEffect(() => {
+    const loadData = async () => {
+      try {
+        const notifications = await notificationAPI.getAll()
+        setNotifications(notifications)
+        setUnreadNotifications(
+          notifications.filter((notification) => !notification.isRead).length
+        )
+      } catch (error) {
+        displayErrorToast(error, null, {
+          title: "Something went wrong",
+          description:
+            "Failed to load notifications, please refresh the page to try again",
+        })
+      }
+    }
 
-    setNotifications(data)
+    if (user) loadData()
+  }, [])
 
-    setUnreadNotifications(
-      data.filter((notification) => !notification.isRead).length
-    )
-  }
-
-  // single notification read
-  const markNotificationAsRead = async (id: string, optional?: any) => {
+  const markNotificationAsRead = async ({ id }: Notification) => {
     try {
       await notificationAPI.markAsReadById(id)
+
       setNotifications((prev) =>
-        prev.map((notif) =>
-          notif.id === id ? { ...notif, isRead: true } : notif
+        prev.map((notification) =>
+          notification.id === id
+            ? { ...notification, isRead: true }
+            : notification
         )
       )
+
       setUnreadNotifications((prev) => Math.max(0, prev - 1))
-
-      // Url checker
-
-      const RedirectURL = extractUrls(optional.content)
-      if (RedirectURL.length !== 0) {
-        // window.location.href = RedirectURL[0];
-        //if in content ONLY SINGLE url is avaible than redirect to the perticular url otherwise not redirect to multiple
-        window.open(RedirectURL[0], "_blank", "noopener,noreferrer")
-      }
     } catch (error) {
-      console.error(`Error marking notification ${id} as read:`, error)
+      displayErrorToast(error, null, {
+        title: "Something went wrong",
+        description: "Failed to mark notification as read",
+      })
     }
   }
 
-  // All notification Read
   const markAllNotificationsAsRead = async () => {
     try {
       await notificationAPI.markAsReadAll()
+
       setNotifications((prev) =>
-        prev.map((notif) => ({ ...notif, isRead: true }))
+        prev.map((notification) => ({ ...notification, isRead: true }))
       )
+
       setUnreadNotifications(0)
     } catch (error) {
-      console.error("Error marking all notifications as read:", error)
+      displayErrorToast(error, null, {
+        title: "Something went wrong",
+        description: "Failed to mark notifications as read",
+      })
     }
   }
-
-  // URL Check
-  const extractUrls = (text: string): string[] => {
-    const urlRegex = /(https?:\/\/[^\s]+)/g
-    return text.match(urlRegex) || []
-  }
-
-  useEffect(() => {
-    fetchNotificationsData()
-  }, [])
 
   return (
     <Menu isLazy>
@@ -145,9 +149,7 @@ export const NotificationMenu = () => {
                   boxShadow: "0px 0px 4px #6473FF50",
                   cursor: "pointer",
                 }}
-                onClick={() =>
-                  markNotificationAsRead(notification.id, notification)
-                }
+                onClick={() => markNotificationAsRead(notification)}
               >
                 <Text fontWeight={500}>
                   {notification.title} - {notification.content}

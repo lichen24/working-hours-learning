@@ -1,3 +1,4 @@
+import { toastBaseConfig } from "@/config/toast"
 import { Box, Button, Center, Container, useToast } from "@chakra-ui/react"
 import { useEffect, useState } from "react"
 import {
@@ -84,20 +85,17 @@ export const PlaybookTerms = ({ status }: Props) => {
     if (!allChecked) {
       setSubmitted(true)
       toast({
-        description: "Please check all boxes before submitting.",
-        status: "error",
-        duration: 3000,
-        isClosable: true,
+        ...toastBaseConfig.error,
+        title: "Incomplete form",
+        description: "Please fill out all fields before submitting",
       })
       return
     }
 
     toast({
-      title: "Success",
-      description: "Form submitted successfully.",
-      status: "success",
-      duration: 3000,
-      isClosable: true,
+      ...toastBaseConfig.success,
+      title: "Form submitted",
+      description: "The form was submitted successfully",
     })
   }
 

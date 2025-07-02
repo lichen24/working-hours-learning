@@ -1,4 +1,7 @@
+import { useAuth } from "@/hooks/use-auth"
 import { projectAPI } from "@/services/API/project"
+import { ProjectStatus } from "@/types/project/enums"
+import { displayErrorToast } from "@/utils/toast-manager"
 import { Box, SimpleGrid, Text } from "@chakra-ui/react"
 import { useEffect, useState } from "react"
 
@@ -10,6 +13,7 @@ interface ProjectStats {
 }
 
 export const ProjectStatbox = () => {
+  const { user } = useAuth()
   const [projectStats, setProjectStats] = useState<ProjectStats>({
     total: 0,
     ongoing: 0,
@@ -18,29 +22,32 @@ export const ProjectStatbox = () => {
   })
 
   useEffect(() => {
-    const getProjects = async () => {
+    const loadData = async () => {
       try {
         const projects = await projectAPI.getAll()
 
         setProjectStats({
           total: projects.length,
           ongoing: projects.filter(
-            (project: any) => project.status === "ONGOING"
+            (project) => project.status === ProjectStatus.ONGOING
           ).length,
           upcoming: projects.filter(
-            (project: any) => project.status === "UPCOMING"
+            (project) => project.status === ProjectStatus.UPCOMING
           ).length,
           completed: projects.filter(
-            (project: any) => project.status === "COMPLETED"
+            (project) => project.status === ProjectStatus.COMPLETED
           ).length,
         })
       } catch (error) {
-        console.error("Failed to fetch projects:", error)
-        throw error
+        displayErrorToast(error, null, {
+          title: "Something went wrong",
+          description:
+            "Failed to load projects, please refresh the page to try again",
+        })
       }
     }
 
-    getProjects()
+    if (user) loadData()
   }, [])
 
   const boxOne = [

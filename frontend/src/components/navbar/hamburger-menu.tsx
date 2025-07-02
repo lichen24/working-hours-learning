@@ -70,9 +70,9 @@ export const HamburgerMenu = ({ available, setAvailable }: Props) => {
                     justifyContent={"center"}
                     onClick={onClose}
                   >
-                    {user?.profileImage ? (
+                    {user.profileImage ? (
                       <Image
-                        src={user?.profileImage}
+                        src={user.profileImage}
                         borderRadius="full"
                         boxSize="40px"
                       />
@@ -80,7 +80,7 @@ export const HamburgerMenu = ({ available, setAvailable }: Props) => {
                       <FontAwesomeIcon icon={faUser} size="lg" />
                     )}
 
-                    <Text>{`${user?.firstName} ${user?.lastName}`}</Text>
+                    <Text>{`${user.firstName} ${user.lastName}`}</Text>
                   </Flex>
                 </Link>
               )}
@@ -100,7 +100,6 @@ export const HamburgerMenu = ({ available, setAvailable }: Props) => {
               <Flex
                 onClick={async () => {
                   await signOut()
-                  await router.invalidate()
                 }}
                 align={"center"}
                 gap={2}

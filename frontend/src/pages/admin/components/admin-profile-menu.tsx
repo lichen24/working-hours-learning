@@ -67,7 +67,6 @@ export const AdminProfileMenu = () => {
         <MenuItem
           onClick={async () => {
             await signOut()
-            router.invalidate()
           }}
         >
           Logout

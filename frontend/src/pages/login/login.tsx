@@ -1,3 +1,4 @@
+import { displayErrorToast } from "@/utils/toast-manager"
 import {
   Box,
   Button,
@@ -16,58 +17,52 @@ import {
   Tabs,
   Text,
   useMediaQuery,
-  useToast,
   VStack,
 } from "@chakra-ui/react"
-import { useRouter } from "@tanstack/react-router"
-import { FormEvent, useEffect, useState } from "react"
+import { HttpStatusCode } from "axios"
+import { FormEvent, useState } from "react"
 import lock from "../../assets/lock.png"
 import loginscreen from "../../assets/loginscreen.png"
 import PGlogo from "../../assets/project-gate-full-logo.svg"
 import sms from "../../assets/sms.png"
-import { ErrorMessage } from "../../components/error-message"
 import { useAuth } from "../../hooks/use-auth"
 import { LoginHeader } from "./components/loginHeader"
 
 export const Login = () => {
   const { signIn } = useAuth()
-  const toast = useToast()
-  const router = useRouter()
   const [email, setEmail] = useState("")
   const [password, setPassword] = useState("")
   const [bigScreen] = useMediaQuery("(min-width: 1920px)")
   const [smallScreen] = useMediaQuery("(max-width: 1919px)")
-  const [openModal, setOpenModal] = useState(false)
   const [tabIndex, setTabIndex] = useState(0)
 
   const login = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault()
 
-    // FIXME: Matteus - I will refactor this in @feat/graceful-errors
     try {
-      await signIn(email, password, tabIndex === 1) // Temporary admin login logic, refactor later
-      await router.invalidate()
+      // TODO: Temporary admin login logic, refactor later
+      await signIn(email, password, tabIndex === 1)
     } catch (error) {
-      // localStorage.setItem("openModal", "true")
-      toast({
-        title: "Unexpected error",
-        description: "Something went wrong, please try again later.",
-        status: "error",
-        duration: 9000,
-        isClosable: true,
+      displayErrorToast(error, {
+        [HttpStatusCode.BadRequest]: {
+          title: "Login failed",
+          description: "Please enter both your email and password",
+        },
+        [HttpStatusCode.Unauthorized]: {
+          title: "Login failed",
+          description: "Please check your credentials and try again",
+        },
+        [HttpStatusCode.Forbidden]: {
+          title: "Email not confirmed",
+          description: "Please confirm your email to continue",
+        },
+        [HttpStatusCode.NotFound]: {
+          title: "Login failed",
+          description: "Please check your credentials and try again",
+        },
       })
     }
   }
-
-  // Open the modal even when the page is refreshed by utilizing local storage
-  useEffect(() => {
-    const shouldOpen = localStorage.getItem("openModal")
-
-    if (shouldOpen === "true") {
-      setOpenModal(true)
-      localStorage.removeItem("openModal")
-    }
-  }, [])
 
   return (
     <Flex w="100%" maxW="1920px" h="940px">
@@ -147,7 +142,9 @@ export const Login = () => {
                       h="56px"
                       type="email"
                       placeholder={
-                        tabIndex === 1 ? "Enter your school e-mail" : "Enter your school e-mail"
+                        tabIndex === 1
+                          ? "Enter your school e-mail"
+                          : "Enter your school e-mail"
                       }
                       value={email}
                       onChange={(e) => setEmail(e.target.value)}
@@ -233,7 +230,6 @@ export const Login = () => {
                       type="button"
                       onClick={async () => {
                         await signIn("some@edu.turkuamk.fi", "password", false)
-                        await router.invalidate()
                       }}
                     >
                       Login - DEBUG BTN
@@ -242,7 +238,6 @@ export const Login = () => {
                       type="button"
                       onClick={async () => {
                         await signIn("superadmin@turkuamk.fi", "password", true)
-                        await router.invalidate()
                       }}
                     >
                       ADMIN - DEBUG BTN
@@ -254,15 +249,6 @@ export const Login = () => {
           </Box>
         </Box>
       </Center>
-      {/* Modal for error message */}
-      {openModal && (
-        <ErrorMessage
-          title="Login failed"
-          description="Username or password incorrect. Please try again."
-          closeModal={setOpenModal}
-          w="440px"
-        />
-      )}
     </Flex>
   )
 }

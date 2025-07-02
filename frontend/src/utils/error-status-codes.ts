@@ -1,0 +1,45 @@
+import { HttpStatusCode } from "axios"
+
+export type HttpErrorStatusCode =
+  // 4xx: Client Errors
+  | HttpStatusCode.BadRequest // 400
+  | HttpStatusCode.Unauthorized // 401
+  | HttpStatusCode.PaymentRequired // 402
+  | HttpStatusCode.Forbidden // 403
+  | HttpStatusCode.NotFound // 404
+  | HttpStatusCode.MethodNotAllowed // 405
+  | HttpStatusCode.NotAcceptable // 406
+  | HttpStatusCode.ProxyAuthenticationRequired // 407
+  | HttpStatusCode.RequestTimeout // 408
+  | HttpStatusCode.Conflict // 409
+  | HttpStatusCode.Gone // 410
+  | HttpStatusCode.LengthRequired // 411
+  | HttpStatusCode.PreconditionFailed // 412
+  | HttpStatusCode.PayloadTooLarge // 413
+  | HttpStatusCode.UriTooLong // 414
+  | HttpStatusCode.UnsupportedMediaType // 415
+  | HttpStatusCode.RangeNotSatisfiable // 416
+  | HttpStatusCode.ExpectationFailed // 417
+  | HttpStatusCode.ImATeapot // 418
+  | HttpStatusCode.MisdirectedRequest // 421
+  | HttpStatusCode.UnprocessableEntity // 422
+  | HttpStatusCode.Locked // 423
+  | HttpStatusCode.FailedDependency // 424
+  | HttpStatusCode.TooEarly // 425
+  | HttpStatusCode.UpgradeRequired // 426
+  | HttpStatusCode.PreconditionRequired // 428
+  | HttpStatusCode.TooManyRequests // 429
+  | HttpStatusCode.RequestHeaderFieldsTooLarge // 431
+  | HttpStatusCode.UnavailableForLegalReasons // 451
+  // 5xx: Server Errors
+  | HttpStatusCode.InternalServerError // 500
+  | HttpStatusCode.NotImplemented // 501
+  | HttpStatusCode.BadGateway // 502
+  | HttpStatusCode.ServiceUnavailable // 503
+  | HttpStatusCode.GatewayTimeout // 504
+  | HttpStatusCode.HttpVersionNotSupported // 505
+  | HttpStatusCode.VariantAlsoNegotiates // 506
+  | HttpStatusCode.InsufficientStorage // 507
+  | HttpStatusCode.LoopDetected // 508
+  | HttpStatusCode.NotExtended // 510
+  | HttpStatusCode.NetworkAuthenticationRequired // 511

@@ -12,7 +12,7 @@ const getAll = async () => {
   try {
     const response = await API.get<Notification[]>("/api/v1/notification")
     return response.data
-  } catch(error) {
+  } catch (error) {
     console.error("Failed to fetch all notifications:", error)
     throw error
   }
@@ -21,9 +21,12 @@ const getAll = async () => {
 // Create a new notification (omit userId to create a global notification)
 const create = async (notificationData: NotificationCreatePayload) => {
   try {
-    const response = await API.post<void>("/api/v1/notification", notificationData)
+    const response = await API.post<void>(
+      "/api/v1/notification",
+      notificationData
+    )
     return response.data
-  } catch(error) {
+  } catch (error) {
     console.error("Failed to create notification:", error)
     throw error
   }
@@ -34,7 +37,7 @@ const markAsReadAll = async () => {
   try {
     const response = await API.put<void>("/api/v1/notification")
     return response.data
-  } catch(error) {
+  } catch (error) {
     console.error("Failed to update all notifications:", error)
     throw error
   }
@@ -43,9 +46,11 @@ const markAsReadAll = async () => {
 // Update a notification by ID of authenticated user
 const markAsReadById = async (notificationId: string) => {
   try {
-    const response = await API.put<void>(`/api/v1/notification/${safePathParam(notificationId)}`)
+    const response = await API.put<void>(
+      `/api/v1/notification/${safePathParam(notificationId)}`
+    )
     return response.data
-  } catch(error) {
+  } catch (error) {
     console.error(
       `Failed to update notification with ID '${notificationId}':`,
       error
@@ -65,7 +70,7 @@ const deleteById = async (
       { data: { body: notificationData } }
     )
     return response.data
-  } catch(error) {
+  } catch (error) {
     console.error(
       `Failed to delete notification with ID '${notificationId}':`,
       error
@@ -83,7 +88,7 @@ const deleteMultiple = async (
       data: { body: notificationData },
     })
     return response.data
-  } catch(error) {
+  } catch (error) {
     console.error("Failed to delete multiple notifications:", error)
     throw error
   }

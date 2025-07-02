@@ -1,34 +1,27 @@
-import { useRouter } from "@tanstack/react-router"
-import { useAuth } from "../../../hooks/use-auth"
-import { useState } from "react"
-import loginscreen from "../../../assets/loginscreen.png"
-import { LoginHeader } from "./loginHeader"
-import PGlogo from "../../../assets/project-gate-full-logo.svg"
-import lock from "../../../assets/lock.png"
-import sms from "../../../assets/sms.png"
 import {
-  HStack,
-  Button,
   Box,
-  Flex,
+  Button,
   Center,
-  Image,
-  Text,
+  Flex,
   FormControl,
   FormLabel,
+  Image,
   Input,
-  VStack,
-  Link,
-  useMediaQuery,
-  useToast,
   InputGroup,
   InputLeftElement,
+  Link,
+  Text,
+  useMediaQuery,
+  VStack,
 } from "@chakra-ui/react"
+import { useState } from "react"
+import lock from "../../../assets/lock.png"
+import loginscreen from "../../../assets/loginscreen.png"
+import PGlogo from "../../../assets/project-gate-full-logo.svg"
+import sms from "../../../assets/sms.png"
+import { LoginHeader } from "./loginHeader"
 
 export const ResetPassword = () => {
-  const { signIn } = useAuth()
-  const toast = useToast()
-  const router = useRouter()
   const [email, setEmail] = useState("")
   const [password, setPassword] = useState("")
   const [bigScreen] = useMediaQuery("(min-width: 1920px)")

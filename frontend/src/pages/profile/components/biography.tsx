@@ -126,7 +126,7 @@ export const Biography = ({ profileId, bio, roles, skills }: Props) => {
             Peer Assessment
           </Button>
         </Link>
-        <Link to={"/profile/$profileId/changepassword"} params={{ profileId }}>
+        <Link to={"/profile/$profileId/change-password"} params={{ profileId }}>
           <Button backgroundColor="firma.main" mt={"auto"}>
             Change Password
           </Button>

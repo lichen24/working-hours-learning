@@ -8,7 +8,7 @@ import { SearchBar } from "./components/search-bar"
 import { StaffContainer } from "./components/staff-container"
 
 export const Staff = () => {
-  const staff = Route.useLoaderData() // Type: Staff renamed to StaffTypes
+  const { staff } = Route.useLoaderData()
   const [nameSearchValue, setNameSearchValue] = useState<string>("")
 
   return (

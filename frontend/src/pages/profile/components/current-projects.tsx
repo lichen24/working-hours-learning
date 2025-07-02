@@ -1,4 +1,4 @@
-import { projectAPI } from "@/services/API/project"
+import { Route } from "@/routes/_auth/profile.$profileId"
 import {
   Flex,
   Table,
@@ -26,11 +26,10 @@ interface CurrentProjects {
 }
 
 export const CurrentProjects = ({ profileId }: Props) => {
+  const { projects } = Route.useLoaderData()
   const [currentProjects, setCurrentProjects] = useState<CurrentProjects[]>([])
 
-  const getData = async () => {
-    const projects = await projectAPI.getAll()
-
+  useEffect(() => {
     const current = projects.flatMap((project) =>
       project.projectMembers
         .filter(
@@ -46,11 +45,8 @@ export const CurrentProjects = ({ profileId }: Props) => {
           startDate: projectMembers.joinedAt,
         }))
     )
-    setCurrentProjects(current)
-  }
 
-  useEffect(() => {
-    getData()
+    setCurrentProjects(current)
   }, [])
 
   const border = "1px solid #E9ECEF"

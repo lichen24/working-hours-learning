@@ -8,7 +8,7 @@ const getAll = async () => {
   try {
     const response = await API.get<Note[]>("/api/v1/note")
     return response.data
-  } catch(error) {
+  } catch (error) {
     console.error("Failed to fetch all notes:", error)
     throw error
   }
@@ -17,9 +17,11 @@ const getAll = async () => {
 // Fetch notes for a specific user by ID
 const getByUserId = async (userId: string) => {
   try {
-    const response = await API.get<Note[]>(`/api/v1/note/${safePathParam(userId)}`)
+    const response = await API.get<Note[]>(
+      `/api/v1/note/${safePathParam(userId)}`
+    )
     return response.data
-  } catch(error) {
+  } catch (error) {
     console.error(`Failed to fetch notes for user ID '${userId}':`, error)
     throw error
   }
@@ -30,7 +32,7 @@ const create = async (noteData: NoteCreatePayload) => {
   try {
     const response = await API.post<void>("/api/v1/note", noteData)
     return response.data
-  } catch(error) {
+  } catch (error) {
     console.error("Failed to create note:", error)
     throw error
   }
@@ -39,9 +41,12 @@ const create = async (noteData: NoteCreatePayload) => {
 // Update a note by ID
 const updateById = async (noteId: string, noteData: NoteUpdatePayload) => {
   try {
-    const response = await API.put<void>(`/api/v1/note/${safePathParam(noteId)}`, noteData)
+    const response = await API.put<void>(
+      `/api/v1/note/${safePathParam(noteId)}`,
+      noteData
+    )
     return response.data
-  } catch(error) {
+  } catch (error) {
     console.error(`Failed to update note with ID '${noteId}':`, error)
     throw error
   }
@@ -50,9 +55,11 @@ const updateById = async (noteId: string, noteData: NoteUpdatePayload) => {
 // Delete a note by ID
 const deleteById = async (noteId: string) => {
   try {
-    const response = await API.delete<void>(`/api/v1/note/${safePathParam(noteId)}`)
+    const response = await API.delete<void>(
+      `/api/v1/note/${safePathParam(noteId)}`
+    )
     return response.data
-  } catch(error) {
+  } catch (error) {
     console.error(`Failed to delete note with ID '${noteId}':`, error)
     throw error
   }

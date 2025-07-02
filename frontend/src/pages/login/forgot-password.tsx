@@ -1,4 +1,6 @@
+import { toastBaseConfig } from "@/config/toast"
 import { userAPI } from "@/services/API/user"
+import { displayErrorToast } from "@/utils/toast-manager"
 import {
   Box,
   Button,
@@ -9,6 +11,7 @@ import {
   useToast,
 } from "@chakra-ui/react"
 import { useRouter } from "@tanstack/react-router"
+import { HttpStatusCode } from "axios"
 import { useState } from "react"
 import EmailIcon from "../../assets/sms.png"
 import { InputField } from "../register/components/input-field"
@@ -20,37 +23,25 @@ export const ForgotPassword = () => {
   const router = useRouter()
 
   const handleForgotPass = async () => {
-    // FIXME: Matteus - I will refactor this in @feat/graceful-errors
-    await userAPI
-      .sendPasswordResetRequest(email)
-      .then(() => {
-        toast({
-          title: "Success",
-          description: "Password reset link has been sent to your email",
-          status: "success",
-          duration: 9000,
-          isClosable: true,
-        })
-        router.navigate({ to: "/login" })
-      })
-      .catch(() => {
-        toast({
-          title: "Error",
-          description:
-            "Please make sure that your email is correct and try again",
-          status: "error",
-          duration: 9000,
-          isClosable: true,
-        })
+    try {
+      await userAPI.sendPasswordResetRequest(email)
+
+      toast({
+        ...toastBaseConfig.success,
+        title: "Reset link sent",
+        description:
+          "A password reset link has been sent to your email address",
       })
 
-    // toast({
-    //   title: "Error",
-    //   description: "Something went wrong, please try again later",
-    //   status: "error",
-    //   duration: 9000,
-    //   isClosable: true,
-    // })
+      await router.navigate({ to: "/login" })
+    } catch (error) {
+      displayErrorToast(error, {
+        [HttpStatusCode.BadRequest]: {
+          title: "Unrecognized email",
+          description: "Please double-check your email address and try again",
+        },
+      })
+    }
   }
 
   return (

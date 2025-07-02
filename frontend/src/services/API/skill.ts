@@ -17,7 +17,7 @@ const getAll = async () => {
   try {
     const response = await API.get<Skill[]>("/api/v1/skill")
     return response.data
-  } catch(error) {
+  } catch (error) {
     console.error("Failed to fetch all skills:", error)
     throw error
   }
@@ -28,7 +28,7 @@ const create = async (skillData: SkillCreatePayload) => {
   try {
     const response = await API.post<void>("/api/v1/skill", skillData)
     return response.data
-  } catch(error) {
+  } catch (error) {
     console.error("Failed to create skill:", error)
     throw error
   }
@@ -37,9 +37,12 @@ const create = async (skillData: SkillCreatePayload) => {
 // Add a skill to a role by skill ID
 const addToRole = async (skillId: string, roleData: SkillUpdateRolePayload) => {
   try {
-    const response = await API.post<void>(`/api/v1/skill/${safePathParam(skillId)}/add`, roleData)
+    const response = await API.post<void>(
+      `/api/v1/skill/${safePathParam(skillId)}/add`,
+      roleData
+    )
     return response.data
-  } catch(error) {
+  } catch (error) {
     console.error(`Failed to add skill ID '${skillId}' to role:`, error)
     throw error
   }
@@ -56,7 +59,7 @@ const addOnProject = async (
       projectData
     )
     return response.data
-  } catch(error) {
+  } catch (error) {
     console.error(`Failed to add skill ID '${skillId}' to project:`, error)
     throw error
   }
@@ -65,9 +68,12 @@ const addOnProject = async (
 // Update a skill by ID
 const updateById = async (skillId: string, skillData: SkillUpdatePayload) => {
   try {
-    const response = await API.put<void>(`/api/v1/skill/${safePathParam(skillId)}`, skillData)
+    const response = await API.put<void>(
+      `/api/v1/skill/${safePathParam(skillId)}`,
+      skillData
+    )
     return response.data
-  } catch(error) {
+  } catch (error) {
     console.error(`Failed to update skill with ID '${skillId}':`, error)
     throw error
   }
@@ -76,9 +82,12 @@ const updateById = async (skillId: string, skillData: SkillUpdatePayload) => {
 // Add a skill to a user by user ID
 const addToUser = async (userId: string, userData: SkillUpdateUserPayload) => {
   try {
-    const response = await API.put<void>(`/api/v1/skill/${safePathParam(userId)}/add`, userData)
+    const response = await API.put<void>(
+      `/api/v1/skill/${safePathParam(userId)}/add`,
+      userData
+    )
     return response.data
-  } catch(error) {
+  } catch (error) {
     console.error(`Failed to add skill to user ID '${userId}':`, error)
     throw error
   }
@@ -87,9 +96,11 @@ const addToUser = async (userId: string, userData: SkillUpdateUserPayload) => {
 // Change the type of a skill by skill ID
 const changeType = async (skillId: string) => {
   try {
-    const response = await API.put<void>(`/api/v1/skill/${safePathParam(skillId)}/change-type`)
+    const response = await API.put<void>(
+      `/api/v1/skill/${safePathParam(skillId)}/change-type`
+    )
     return response.data
-  } catch(error) {
+  } catch (error) {
     console.error(`Failed to change type of skill ID '${skillId}':`, error)
     throw error
   }
@@ -108,7 +119,7 @@ const removeFromRole = async (
       }
     )
     return response.data
-  } catch(error) {
+  } catch (error) {
     console.error(`Failed to remove skill ID '${skillId}' from role:`, error)
     throw error
   }
@@ -125,11 +136,8 @@ const removeFromProject = async (
       { data: { body: projectData } }
     )
     return response.data
-  } catch(error) {
-    console.error(
-      `Failed to remove skill ID '${skillId}' from project:`,
-      error
-    )
+  } catch (error) {
+    console.error(`Failed to remove skill ID '${skillId}' from project:`, error)
     throw error
   }
 }
@@ -147,7 +155,7 @@ const removeFromUser = async (
       }
     )
     return response.data
-  } catch(error) {
+  } catch (error) {
     console.error(`Failed to remove skill from user ID '${userId}':`, error)
     throw error
   }
@@ -156,9 +164,11 @@ const removeFromUser = async (
 // Delete a skill by ID
 const deleteById = async (skillId: string) => {
   try {
-    const response = await API.delete<void>(`/api/v1/skill/${safePathParam(skillId)}`)
+    const response = await API.delete<void>(
+      `/api/v1/skill/${safePathParam(skillId)}`
+    )
     return response.data
-  } catch(error) {
+  } catch (error) {
     console.error(`Failed to delete skill with ID '${skillId}':`, error)
     throw error
   }

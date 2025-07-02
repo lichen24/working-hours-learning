@@ -1,9 +1,10 @@
 import { Breadcrumbs } from "@/components/breadcrumbs"
-import { useAuth } from "@/hooks/use-auth"
+import { toastBaseConfig } from "@/config/toast"
 import { roleAPI } from "@/services/API/role"
 import { skillAPI } from "@/services/API/skill"
 import { studentProfileAPI } from "@/services/API/student-profile"
 import { userAPI } from "@/services/API/user"
+import { displayErrorToast } from "@/utils/toast-manager"
 import {
   Button,
   Flex,
@@ -13,8 +14,8 @@ import {
   Textarea,
   useToast,
 } from "@chakra-ui/react"
-import { Link, Router, useRouter } from "@tanstack/react-router"
-import { useEffect, useState } from "react"
+import { Link } from "@tanstack/react-router"
+import { useState } from "react"
 import { BsPerson } from "react-icons/bs"
 import { PageContainer } from "../../components/page-container"
 import { Route } from "../../routes/_auth/profile.$profileId/edit"
@@ -28,41 +29,33 @@ export const EditProfile = () => {
     Route.useLoaderData()
   const [profileData, setProfileData] = useState(profile)
   const toast = useToast()
-  const router = useRouter()
-  const { user, updateUser } = useAuth()
-
-  useEffect(() => {
-    window.scrollTo(0, 0)
-  }, [])
-
-  useEffect(() => {
-    setProfileData(profile);
-  }, [profile]);
 
   const removeSkillsAndRoles = async () => {
-    profile.roles.forEach(async (role) => {
-      if (!profileData.roles.some((r) => r.id === role.id)) {
-        await roleAPI.removeFromUser(profile.id, { role: role.id })
-      }
-    })
+    const roleRemovals = profile!.roles
+      .filter((role) => !profileData!.roles.some(({ id }) => id === role.id))
+      .map((role) => roleAPI.removeFromUser(profile!.id, { role: role.id }))
 
-    profile.skills.forEach(async (skill) => {
-      if (!profileData.skills.some((s) => s.id === skill.id)) {
-        await skillAPI.removeFromUser(profile.id, { skillId: skill.id })
-      }
-    })
+    const skillRemovals = profile!.skills
+      .filter((skill) => !profileData!.skills.some(({ id }) => id === skill.id))
+      .map((skill) =>
+        skillAPI.removeFromUser(profile!.id, { skillId: skill.id })
+      )
+
+    await Promise.all([...roleRemovals, ...skillRemovals])
   }
 
   const addSkillsAndRoles = async () => {
-    profileData.roles.forEach(async (role) => {
-      const roleData = { role: role.id, isInterested: role.isInterested }
-      await roleAPI.addToUser(profile.id, roleData)
-    })
+    if (profileData) {
+      const rolePromises = profileData.roles.map(({ id, isInterested }) =>
+        roleAPI.addToUser(profile!.id, { role: id, isInterested })
+      )
 
-    profileData.skills.forEach(async (skill) => {
-      const skillData = { skillId: skill.id, wantToLearn: skill.wantToLearn }
-      await skillAPI.addToUser(profile.id, skillData)
-    })
+      const skillPromises = profileData.skills.map(({ id, wantToLearn }) =>
+        skillAPI.addToUser(profile!.id, { skillId: id, wantToLearn })
+      )
+
+      await Promise.all([...rolePromises, ...skillPromises])
+    }
   }
 
   const handleSubmit = async () => {
@@ -86,45 +79,24 @@ export const EditProfile = () => {
       enrollmentYear: profileData.studentProfile?.enrollmentYear,
     }
 
-    // FIXME: Matteus - I will refactor this in @feat/graceful-errors
     try {
-      if (!user?.id)
-        throw new Error(
-          "The user must be authenticated to update their profile."
-        )
+      if (!profile) return
 
-      await userAPI.updateProfile(user.id, basic)
+      await userAPI.updateProfile(profile.id, basic)
       await studentProfileAPI.update(profile.id, studentProfile)
 
-      updateUser({
-        ...user,
-        ...basic,
-      })
-
-      removeSkillsAndRoles()
-      addSkillsAndRoles()
+      await removeSkillsAndRoles()
+      await addSkillsAndRoles()
 
       toast({
-        title: "Profile Saved",
-        description: "Successfully saved your changes",
-        status: "success",
-        duration: 1500,
-        isClosable: true,
+        ...toastBaseConfig.success,
+        title: "Profile saved",
+        description: "Changes saved successfully",
       })
-
-      router.navigate({
-        to: "/profile/$profileId",
-        params: {
-          profileId: profile.id,
-        },
-      })
-    } catch {
-      toast({
-        title: "Error",
-        description: "There was an error saving profile",
-        status: "error",
-        duration: 2500,
-        isClosable: true,
+    } catch (error) {
+      displayErrorToast(error, null, {
+        title: "Something went wrong",
+        description: "Failed to update, please refresh the page to try again",
       })
     }
   }
@@ -141,7 +113,7 @@ export const EditProfile = () => {
       <Flex w={{ sm: "100%", md: "80%" }}>
         <ProfileBackground profile={profile} />
       </Flex>
-      
+
       <Flex
         w={{ sm: "100%", md: "80%" }}
         border={"1px solid #E9ECEF"}
@@ -181,16 +153,17 @@ export const EditProfile = () => {
                   <Heading fontWeight={500} fontSize={"24px"}>
                     Fill Details
                   </Heading>
+
                   <Flex direction={"row"} gap={"12px"}>
                     <InputElement
                       text={"First Name"}
-                      value={profileData.firstName}
+                      value={profile.firstName ?? ""}
                       icon={<BsPerson />}
                       setter={setProfileData}
                     />
                     <InputElement
                       text={"Last Name"}
-                      value={profileData.lastName}
+                      value={profile.lastName ?? ""}
                       icon={<BsPerson />}
                       setter={setProfileData}
                     />
@@ -225,7 +198,6 @@ export const EditProfile = () => {
                   value={profileData.bio ?? ""}
                   maxH={"200px"}
                   width={"95%"}
-                  minLength={50}
                   maxLength={500}
                   onChange={(event) =>
                     setProfileData((prev) => ({

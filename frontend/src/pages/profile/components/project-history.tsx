@@ -1,6 +1,8 @@
+import { useAuth } from "@/hooks/use-auth"
+import { Route } from "@/routes/_auth/profile.$profileId"
 import { projectAPI } from "@/services/API/project"
+import { displayErrorToast } from "@/utils/toast-manager"
 import {
-  Box,
   Flex,
   Table,
   TableContainer,
@@ -28,29 +30,25 @@ interface ProjectHistory {
 }
 
 export const ProjectHistory = ({ profileId }: Props) => {
-  const border = "1px solid #E9ECEF"
+  const { projects } = Route.useLoaderData()
   const [projectHistory, setProjectHistory] = useState<ProjectHistory[]>([])
 
-  const getData = async () => {
-    const projects = await projectAPI.getAll()
+  const border = "1px solid #E9ECEF"
 
-    const history = projects.flatMap((project) =>
-      project.projectMembers
-        .filter((projectMembers) => projectMembers.userId === profileId)
-        .map((projectMembers) => ({
-          id: project.id,
-          projectName: project.name,
-          status: project.status,
-          role: projectMembers.roles,
-          startDate: projectMembers.joinedAt,
-          endDate: projectMembers.leftAt,
+  useEffect(() => {
+    const history = projects.flatMap(({ id, name, status, projectMembers }) =>
+      projectMembers
+        .filter(({ userId }) => userId === profileId)
+        .map(({ roles, joinedAt, leftAt }) => ({
+          id,
+          projectName: name,
+          status,
+          role: roles,
+          startDate: joinedAt,
+          endDate: leftAt,
         }))
     )
     setProjectHistory(history)
-  }
-
-  useEffect(() => {
-    getData()
   }, [])
 
   if (!projectHistory.length) {

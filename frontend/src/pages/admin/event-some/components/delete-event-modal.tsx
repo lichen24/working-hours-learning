@@ -1,5 +1,7 @@
+import { toastBaseConfig } from "@/config/toast"
 import { eventAPI } from "@/services/API/event"
 import { Event } from "@/types/event/response"
+import { displayErrorToast } from "@/utils/toast-manager"
 import {
   Button,
   Text as ChakraText,
@@ -12,6 +14,7 @@ import {
   ModalFooter,
   ModalHeader,
   ModalOverlay,
+  useToast,
 } from "@chakra-ui/react"
 
 interface Props {
@@ -25,13 +28,22 @@ export const DeleteEventModal = ({
   closeModal,
   reloadEvents,
 }: Props) => {
+  const toast = useToast()
+
   const handleDelete = async () => {
     try {
       await eventAPI.deleteById(event.id)
+
       reloadEvents()
       closeModal(false)
+
+      toast({
+        ...toastBaseConfig.success,
+        title: "Event deleted",
+        description: "The event was deleted successfully",
+      })
     } catch (error) {
-      console.error("Failed to delete event:", error)
+      displayErrorToast(error, null)
     }
   }
 
