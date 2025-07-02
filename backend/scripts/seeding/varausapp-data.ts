@@ -1,29 +1,42 @@
 import { ReservableType } from "@prisma/client"
 
+const itemNames = [
+  "Android Phone",
+  "iPhone",
+  "iPad",
+  "Jabra",
+  "Apple Workstation",
+  "Microphone Lark M2",
+]
+
+const meetingspaceNames = ["Red couches", "Blue couches"]
+
 export const generateReservables = () => {
-  const items = Array.from({ length: 5 }).map((val, index) => {
+  const items = Array.from({ length: itemNames.length }).map((val, index) => {
     return {
-      name: `Item ${index}`,
+      name: `${itemNames[index]}`,
       location: "theFirma",
       type: ReservableType.Item,
     }
   })
 
-  const computers = Array.from({ length: 30 }).map((val, index) => {
+  const computers = Array.from({ length: 25 }).map((val, index) => {
     return {
-      name: `Computer ${index}`,
-      location: `Computer ${index}`,
+      name: `Computer ${index + 1}`,
+      location: `Computer ${index + 1}`,
       type: ReservableType.Computer,
     }
   })
 
-  const meetingspaces = Array.from({ length: 3 }).map((val, index) => {
-    return {
-      name: `Meeting Space ${index}`,
-      location: "theFirma",
-      type: ReservableType.MeetingSpace,
+  const meetingspaces = Array.from({ length: meetingspaceNames.length }).map(
+    (val, index) => {
+      return {
+        name: `${meetingspaceNames[index]}`,
+        location: "theFirma",
+        type: ReservableType.MeetingSpace,
+      }
     }
-  })
+  )
 
   return [...items, ...computers, ...meetingspaces]
 }
