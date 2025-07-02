@@ -11,10 +11,10 @@ interface AdminLayoutProps {
 
 export const AdminLayout = ({ children }: AdminLayoutProps) => {
   return (
-    <Flex bg="white" minH="100vh" w="100%">
-      <Flex maxW="1920px" w="100%">
+    <Flex bg="white" minH="100vh" w="100%" justify="center">
+      <Flex maxW="1920px" mx="auto" flex="1" w="100%" minH="0">
         <AdminPanel />
-        <Flex direction="column" px="20px" flex="1" minW="300px">
+        <Flex direction="column" px="20px" minW="300px">
           <Flex mt="27px" align="center" justify="space-between" gap="10px">
             <SearchBar />
             <Flex gap="10px">
@@ -22,7 +22,7 @@ export const AdminLayout = ({ children }: AdminLayoutProps) => {
               <AdminProfileMenu />
             </Flex>
           </Flex>
-          <Box mt="20px">{children}</Box>
+          <Box mt="20px" flex="1" overflow="auto">{children}</Box>
         </Flex>
       </Flex>
     </Flex>
