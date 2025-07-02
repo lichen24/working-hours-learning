@@ -184,6 +184,19 @@ const updateUserById = async (req: Request, res: Response) => {
   res.sendStatus(StatusCodes.NO_CONTENT)
 }
 
+const updateManyUserAvailability = async (req: Request, res: Response) => {
+  const body = req.body as z.infer<
+    typeof userValidator.updateManyUserAvailabilityValidator
+  >["body"]
+
+  await userService.updateManyUserAvailability(
+    { id: { in: body.users } },
+    { isAvailable: body.isAvailable }
+  )
+
+  res.sendStatus(StatusCodes.NO_CONTENT)
+}
+
 const confirmUserEmail = async (req: Request, res: Response) => {
   const query = req.body as z.infer<
     typeof userValidator.confirmUserEmailValidator
@@ -228,6 +241,7 @@ const resetPassword = async (req: Request, res: Response) => {
   res.sendStatus(StatusCodes.NO_CONTENT)
 }
 
+
 export const userController = {
   getUserById,
   getUserProfileImageById,
@@ -235,6 +249,7 @@ export const userController = {
   getUsersAdminByActivityStatus,
   createAccount,
   updateUserById,
+  updateManyUserAvailability,
   confirmUserEmail,
   deleteUserById,
   requestPasswordReset,

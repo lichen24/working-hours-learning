@@ -95,3 +95,15 @@ Content-Type: application/json
     "resetToken": "fakeToken",
     "newPassword": "Password1!"
 }
+
+### Set many users available/not available
+PUT http://localhost:3001/api/v1/user/many/availability
+Content-Type: application/json
+
+{
+    "isAvailable": false,
+    "users": [
+        "181bd3f0-20d6-42a8-af51-52ebe2b7a9d8",
+        "21516f73-de17-42a9-8c6b-bedf66c75dc8"
+    ]
+}
