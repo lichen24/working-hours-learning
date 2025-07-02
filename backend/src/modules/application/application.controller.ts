@@ -75,6 +75,19 @@ const getApplicationsByProjectId = async (req: Request, res: Response) => {
     typeof applicationValidator.getApplicationsByProjectIdValidator
   >["params"]
 
+  // If permission is PM, check that he is active in current project.
+  if (req.user?.privilege === Privilege.PM) {
+    const managerPosition =
+      await applicationService.getUserManagerPositionInProject(
+        { id: projectId },
+        { userId: req.user?.userId }
+      )
+    if (!managerPosition) {
+      res.status(StatusCodes.OK).json(null)
+      return
+    }
+  }
+
   const applications = await applicationService.getApplicationsByProjectId({
     id: projectId,
   })

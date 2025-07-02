@@ -50,17 +50,32 @@ const getApplicationById = async (
   return application
 }
 
+const getUserManagerPositionInProject = async (
+  projectUniqueInput: Prisma.ProjectWhereUniqueInput,
+  manager: Prisma.ProjectMemberPositionWhereInput
+) => {
+  return await client.projectMemberPosition.findFirst({
+    where: {
+      userId: manager.userId,
+      roles: { some: { roleId: "manager" } },
+      leftAt: null,
+      projectPhase: {
+        projectId: projectUniqueInput.id,
+        endDate: null,
+      },
+    },
+  })
+}
+
 const getApplicationsByProjectId = async (
   projectUniqueInput: Prisma.ProjectWhereUniqueInput
 ) => {
-  const applications = await client.applicationsOnProject.findMany({
+  return await client.applicationsOnProject.findMany({
     where: {
       project: projectUniqueInput,
     },
     select: applicationUtils.applicationSelectInput,
   })
-
-  return applications
 }
 
 const getOpenPositionById = async (
@@ -227,6 +242,7 @@ export const applicationService = {
   getCountOfOpenApplications,
   getApplicationsByUserId,
   getApplicationById,
+  getUserManagerPositionInProject,
   getApplicationsByProjectId,
   getOpenPositionById,
   getOpenPositionsOnProjectCount,

@@ -47,7 +47,6 @@ applicationRouter.get(
   applicationController.getApplicationsByUserId
 )
 
-// TODO: Check that PM is on the project
 // Fetch all applications by project ID
 applicationRouter.get(
   "/project/:projectId",
