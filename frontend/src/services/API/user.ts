@@ -25,7 +25,9 @@ const getById = async <T extends FormatType>(userId: string, format: T) => {
 // Fetch a user's profile image by ID
 const getProfileImageById = async (userId: string) => {
   try {
-    const response = await API.get<string>(`/api/v1/user/image/${safePathParam(userId)}`)
+    const response = await API.get<string>(
+      `/api/v1/user/image/${safePathParam(userId)}`
+    )
     return response.data
   } catch (error) {
     console.error(
@@ -51,11 +53,8 @@ const countAvailableForProject = async <T extends StudentType>(
       { params: { countOf: studentStatus } }
     )
     return response.data
-  } catch(error) {
-    console.error(
-      `Failed to count users for status '${studentStatus}':`,
-      error
-    )
+  } catch (error) {
+    console.error(`Failed to count users for status '${studentStatus}':`, error)
     throw error
   }
 }
@@ -63,9 +62,11 @@ const countAvailableForProject = async <T extends StudentType>(
 // Fetch active students filtered by status
 const getActiveStudents = async (status: StudentStatus) => {
   try {
-    const response = await API.get<Student[]>(`/api/v1/user/admin/${safePathParam(status)}`)
+    const response = await API.get<Student[]>(
+      `/api/v1/user/admin/${safePathParam(status)}`
+    )
     return response.data
-  } catch(error) {
+  } catch (error) {
     console.error(
       `Failed to fetch active students with status '${status}':`,
       error
@@ -79,8 +80,7 @@ const create = async (userData: UserCreatePayload) => {
   try {
     const response = await API.post<void>("/api/v1/user", userData)
     return response.data
-  } catch(error) {
-    console.error("Failed to create a new user:", error)
+  } catch (error) {
     throw error
   }
 }
@@ -88,9 +88,12 @@ const create = async (userData: UserCreatePayload) => {
 // Send password reset request
 const sendPasswordResetRequest = async (email: string) => {
   try {
-    const response = await API.post<void>("/api/v1/user/request-password-reset", { email })
+    const response = await API.post<void>(
+      "/api/v1/user/request-password-reset",
+      { email }
+    )
     return response.data
-  } catch(error) {
+  } catch (error) {
     console.error(
       `Failed to send password reset request for '${email}':`,
       error
@@ -105,9 +108,12 @@ const resetPasswordWithToken = async (resetData: {
   newPassword: string
 }) => {
   try {
-    const response = await API.post<void>("/api/v1/user/reset-password", resetData)
+    const response = await API.post<void>(
+      "/api/v1/user/reset-password",
+      resetData
+    )
     return response.data
-  } catch(error) {
+  } catch (error) {
     console.error(
       `Failed to reset password with token '${resetData.resetToken}':`,
       error
@@ -122,9 +128,12 @@ const updateProfile = async (
   userData: Partial<UserUpdatePayload>
 ) => {
   try {
-    const response = await API.put<void>(`/api/v1/user/${safePathParam(userId)}`, userData)
+    const response = await API.put<void>(
+      `/api/v1/user/${safePathParam(userId)}`,
+      userData
+    )
     return response.data
-  } catch(error) {
+  } catch (error) {
     console.error(`Failed to update profile for user ID '${userId}':`, error)
     throw error
   }
@@ -137,7 +146,7 @@ const confirmEmail = async (userId: string, token: string) => {
       params: { userId, token },
     })
     return response.data
-  } catch(error) {
+  } catch (error) {
     console.error(
       `Failed to confirm email for user ID '${userId}' with token '${token}':`,
       error
@@ -149,9 +158,11 @@ const confirmEmail = async (userId: string, token: string) => {
 // Delete a user by ID
 const deleteById = async (userId: string) => {
   try {
-    const response = await API.delete<void>(`/api/v1/user/${safePathParam(userId)}`)
+    const response = await API.delete<void>(
+      `/api/v1/user/${safePathParam(userId)}`
+    )
     return response.data
-  } catch(error) {
+  } catch (error) {
     console.error(`Failed to delete user with ID '${userId}':`, error)
     throw error
   }
