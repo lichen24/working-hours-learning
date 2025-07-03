@@ -15,7 +15,7 @@ import { TableControls } from "./student-table-controls"
 
 export const StudentTable = () => {
   const { user } = useAuth()
-  const [active, setActive] = useState<StudentStatus>(StudentStatus.ACTIVE)
+  const [status, setStatus] = useState<StudentStatus>(StudentStatus.ACTIVE)
   const [students, setStudents] = useState<Student[]>([])
   const [sortByAvailability, setSortByAvailability] = useState<"asc" | "desc">(
     "asc"
@@ -25,14 +25,7 @@ export const StudentTable = () => {
   useEffect(() => {
     const loadData = async () => {
       try {
-        const students = await userAPI.getActiveStudents(
-          active === StudentStatus.GRADUATED
-            ? StudentStatus.GRADUATED
-            : active === StudentStatus.INACTIVE
-              ? StudentStatus.INACTIVE
-              : StudentStatus.ACTIVE
-        )
-
+        const students = await userAPI.getActiveStudents(status)
         setStudents(students)
       } catch (error) {
         displayErrorToast(error, null, {
@@ -43,7 +36,7 @@ export const StudentTable = () => {
       }
     }
     if (user) loadData()
-  }, [active])
+  }, [status])
 
   // Sorts student table contents by last name or availability when sort icon is clicked
   const handleSort = (header: string) => {
@@ -83,7 +76,7 @@ export const StudentTable = () => {
   useEffect(() => {
     setSelectedStudents([])
     setMarkStudentAs(null)
-  }, [active])
+  }, [status])
 
   useEffect(() => {
     if (selectedStudents.length === 0 && markStudentAs) {
@@ -109,7 +102,7 @@ export const StudentTable = () => {
 
   // Table headers for graduated, active and inactive students
   const headers =
-    active === StudentStatus.GRADUATED
+    status === StudentStatus.GRADUATED
       ? [
           { title: "No" },
           { title: "Name", icon: true },
@@ -131,10 +124,10 @@ export const StudentTable = () => {
   return (
     <Box>
       <AdminTable
-        checkbox={active !== StudentStatus.GRADUATED}
+        checkbox={status !== StudentStatus.GRADUATED}
         headers={headers}
         contents={
-          active === StudentStatus.GRADUATED ? (
+          status === StudentStatus.GRADUATED ? (
             <GraduatedStudentTableContent students={students} />
           ) : (
             <StudentTableContent
@@ -146,8 +139,8 @@ export const StudentTable = () => {
         }
         controls={
           <TableControls
-            activeStatus={active}
-            setStudentStatus={setActive}
+            studentStatus={status}
+            setStudentStatus={setStatus}
             markStudentAs={markStudentAs}
             setMarkStudentAs={setMarkStudentAs}
           />
