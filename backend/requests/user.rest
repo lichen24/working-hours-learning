@@ -26,6 +26,21 @@ Content-Type: application/json
     "studentId":"1"
 }
 
+### Create a new teacher
+POST http://localhost:3001/api/v1/user/super-admin/teacher
+Content-Type: application/json
+
+{
+    "firstName" : "new",
+    "lastName" : "teach",
+    "email" : "new.teach@turkuamk.fi",
+    "password" : "Password1!",
+    "enrollmentYear" : 2023,
+    "studyTrackId": "ptiets",
+    "competenceTrackId": "sepm",
+    "studentId":"1"
+}
+
 ### Create user as admin
 POST http://localhost:3001/api/v1/user/admin/create
 Content-Type: application/json
