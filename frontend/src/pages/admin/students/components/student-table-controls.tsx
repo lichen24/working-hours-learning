@@ -1,5 +1,6 @@
 import { courseAPI } from "@/services/API/course"
 import { Course } from "@/types/course/response"
+import { StudentStatus } from "@/types/user/enums"
 import { Button, Flex } from "@chakra-ui/react"
 import { useEffect, useState } from "react"
 import { EntriesDropDown } from "../../components/entries-drop-down"
@@ -8,11 +9,17 @@ import { DropdownMenu } from "./drop-down-menu.tsx"
 import { TwoColumnDropdownMenu } from "./two-column-drop-down-menu.tsx"
 
 interface Props {
-  studentStatus: string
-  setStudentStatus: (status: string) => void
+  studentStatus: StudentStatus
+  setStudentStatus: (status: StudentStatus) => void
   markStudentAs: string | null
   setMarkStudentAs: (status: string | null) => void
 }
+
+const studentStatusOptions = [
+  { label: "Active Students", status: StudentStatus.ACTIVE },
+  { label: "Inactive Students", status: StudentStatus.INACTIVE },
+  { label: "Graduated Students", status: StudentStatus.GRADUATED },
+]
 
 export const TableControls = ({
   studentStatus,
@@ -20,11 +27,6 @@ export const TableControls = ({
   markStudentAs,
   setMarkStudentAs,
 }: Props) => {
-  const studentStatusOption = [
-    "Active Students",
-    "Inactive Students",
-    "Graduated Students",
-  ]
   const [courses, setCourses] = useState<Course[]>([])
   const years = []
   const currentYear = new Date().getFullYear()
@@ -48,23 +50,21 @@ export const TableControls = ({
   return (
     <Flex gap="8" alignItems="center" py="10px" wrap="wrap" w="100%">
       <EntriesDropDown />
-      {studentStatusOption.map((status, index) => (
+      {studentStatusOptions.map(({ status, label }) => (
         <Button
-          key={index}
-          isActive={studentStatus === status}
+          key={label}
           onClick={() => setStudentStatus(status)}
-          variant={studentStatus === status ? "blue" : "white"}
+          variant={studentStatus === status ? "firma.main" : "white"}
           maxW="180px"
           h="50px"
           m="none"
         >
-          {status}
+          {label}
         </Button>
       ))}
       <SearchBar />
 
-      {/* TODO: Functionality for dropdowns when backend is ready */}
-      {studentStatus !== "Graduated Students" && (
+      {studentStatus !== StudentStatus.GRADUATED && (
         <Flex gap="8" wrap="wrap">
           <TwoColumnDropdownMenu
             title="Course"
