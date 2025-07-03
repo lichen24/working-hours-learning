@@ -29,7 +29,7 @@ interface StudyTrack {
 }
 ```
 
-## Fetch a study track by it's ID
+## Fetch a study track by ID
 
 ### Endpoint
 
@@ -101,7 +101,7 @@ interface StudyTrack {
   - Study track already exists
 - 500 **Internal Server Error**
 
-## Delete a study track by its ID
+## Delete a study track by ID
 
 ### Endpoint
 

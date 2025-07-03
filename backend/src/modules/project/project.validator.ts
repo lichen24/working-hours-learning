@@ -42,7 +42,7 @@ const createProjectValidator = z.object({
   }),
 })
 
-const addNotesOnProjectValidator = z.object({
+const addNoteOnProjectValidator = z.object({
   params: z.object({
     projectId: z.string(),
   }),
@@ -106,7 +106,7 @@ export const projectValidator = {
   getAllProjectsValidator,
   getProjectByIdValidator,
   getProjectByUserIdValidator,
-  addNotesOnProjectValidator,
+  addNoteOnProjectValidator,
   addStudentOnProjectValidator,
   createProjectValidator,
   projectIdValidator,

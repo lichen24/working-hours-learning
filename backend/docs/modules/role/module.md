@@ -108,7 +108,7 @@ interface Role {
   - Role name already in use
 - 500 **Internal Server Error**
 
-## Update a role
+## Update a role by ID
 
 ### Endpoint
 
@@ -140,7 +140,7 @@ interface Role {
   - Role not found
 - 500 **Internal Server Error**
 
-## Add role to user
+## Add role to a user by user ID
 
 ### Endpoint
 
@@ -171,7 +171,7 @@ interface Role {
   - Insufficient permissions
 - 500 **Internal Server Error**
 
-## Remove role from user
+## Remove a role from a user by user ID
 
 ### Endpoint
 
@@ -203,7 +203,7 @@ interface Role {
   - No such role found on user
 - 500 **Internal Server Error**
 
-## Delete a role
+## Delete a role by ID
 
 ### Endpoint
 

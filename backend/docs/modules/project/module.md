@@ -274,7 +274,7 @@ interface ProjectNote {
 }
 ```
 
-## Fetch all projects for a user
+## Fetch projects by user ID
 
 ### Endpoint
 
@@ -335,7 +335,7 @@ interface Project {
 - openPositionsOnProject: [OpenPositionOnProject](subtypes.md#OpenPositionOnProject)
 - projectPhases: [PhaseOnProject](subtypes.md#PhaseOnProject)
 
-## Fetch project history for a user
+## Fetch project history by user ID
 
 ### Endpoint
 
@@ -391,7 +391,7 @@ interface ProjectHistory {
 - languages: [LanguageOnProjectHistory](subtypes.md#LanguageOnProjectHistory)
 - projectMembers: [ProjectMember](subtypes.md#ProjectMember)
 
-## Create a project
+## Create a new project
 
 ### Endpoint
 
@@ -482,7 +482,7 @@ interface ProjectHistory {
 - 500 **Internal Server Error**
   - No phases found. A project should always have a phase
 
-## Create a project note for a project
+## Create a project note
 
 ### Endpoint
 
@@ -512,7 +512,7 @@ interface ProjectHistory {
   - Not logged in
 - 500 **Internal Server Error**
 
-## Update a project
+## Update a project (without changing language)
 
 ### Endpoint
 
@@ -576,7 +576,7 @@ interface ProjectHistory {
   - No such record (findUniqueOrThrow)
 - 500 **Internal Server Error**
 
-## Remove a user from a project phase
+## Remove a student from a project phase
 
 ### Endpoint
 
@@ -608,7 +608,7 @@ interface ProjectHistory {
   - No such record (findFirstOrThrow)
 - 500 **Internal Server Error**
 
-## Delete a project
+## Delete a project by ID
 
 ### Endpoint
 
@@ -640,7 +640,7 @@ interface ProjectHistory {
   - Project not found
 - 500 **Internal Server Error**
 
-## Delete a project note
+## Delete a project note by note ID
 
 ### Endpoint
 

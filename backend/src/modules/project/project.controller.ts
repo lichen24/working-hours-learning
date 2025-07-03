@@ -113,13 +113,13 @@ const createProject = async (req: Request, res: Response) => {
   res.sendStatus(StatusCodes.CREATED)
 }
 
-const createProjectNotesById = async (req: Request, res: Response) => {
+const createProjectNoteById = async (req: Request, res: Response) => {
   const { projectId } = req.params as z.infer<
-    typeof projectValidator.addNotesOnProjectValidator
+    typeof projectValidator.addNoteOnProjectValidator
   >["params"]
 
   const body = req.body as z.infer<
-    typeof projectValidator.addNotesOnProjectValidator
+    typeof projectValidator.addNoteOnProjectValidator
   >["body"]
 
   await projectService.createProjectNotes({ projectId, note: body.note })
@@ -234,7 +234,7 @@ export const projectController = {
   getProjectHistoryByUserId,
   getProjectNotesCurrentWeek,
   createProject,
-  createProjectNotesById,
+  createProjectNoteById,
   updateProjectNotesByNoteId,
   addStudentOnProjectByPhaseId,
   startNewPhaseById,

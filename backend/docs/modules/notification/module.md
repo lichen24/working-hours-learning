@@ -2,7 +2,7 @@
 
 `/api/v1/notification`
 
-## Fetch all notifications
+## Fetch all notifications of authenticated user
 
 ### Endpoint
 
@@ -38,7 +38,7 @@ interface Notification {
 }
 ```
 
-## Create a new notification
+## Create a new notification (omit userId to create a global notification)
 
 ### Endpoint
 

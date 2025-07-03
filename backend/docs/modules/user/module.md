@@ -91,7 +91,7 @@ interface UserSimple {
 
 - studentProfile: [StudentProfileOnUserSimple](subtypes.md#StudentProfileOnUserSimple)
 
-## Fetch a user's image
+## Fetch a user's profile image by ID
 
 ### Endpoint
 
@@ -129,7 +129,7 @@ interface UserSimple {
 string
 ```
 
-## Fetch available user count
+## Fetch count of users available for a project
 
 ### Endpoint
 
@@ -234,7 +234,7 @@ interface User {
 - skills: [SkillOnUser](subtypes.md#SkillOnUser)
 - studentProfile: [StudentProfileOnUser](subtypes.md#StudentProfileOnUser)
 
-## Create a user
+## Create a new user
 
 ### Endpoint
 
@@ -256,7 +256,7 @@ interface User {
   - Username already in use
 - 500 **Internal Server Error**
 
-## Request password reset
+## Send password reset request email
 
 ### Endpoint
 
@@ -297,7 +297,7 @@ interface User {
   - New password cannot be the same as the old one
 - 500 **Internal Server Error**
 
-## Update a user
+## Update a user by ID
 
 ### Endpoint
 
@@ -333,7 +333,7 @@ interface User {
   - No such record _(findUniqueOrThrow)_
 - 500 **Internal Server Error**
 
-## Confirm email
+## Confirm a user's email
 
 ### Endpoint
 
@@ -361,7 +361,7 @@ userId: string
   - Request validation failed
 - 500 **Internal Server Error**
 
-## Delete a user
+## Delete a user by ID
 
 ### Endpoint
 

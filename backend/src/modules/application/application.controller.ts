@@ -17,14 +17,12 @@ const getAllOpenApplications = async (_: Request, res: Response) => {
   res.status(StatusCodes.OK).json(getOpenApplications)
 }
 
-//Function to get count of open applications
-const getCountOfOpenApplications = async (_: Request, res: Response) => {
+const getCountOfOpenApplications = async (_req: Request, res: Response) => {
   const getCountOfOpenApplications =
     await applicationService.getCountOfOpenApplications()
-  res.status(StatusCodes.OK).json({ getCountOfOpenApplications })
+  res.status(StatusCodes.OK).json({ count: getCountOfOpenApplications })
 }
 
-// Function to get all applications by user's ID
 const getApplicationsByUserId = async (req: Request, res: Response) => {
   const { userId } = req.params as z.infer<
     typeof applicationValidator.getApplicationsByUserIdValidator
