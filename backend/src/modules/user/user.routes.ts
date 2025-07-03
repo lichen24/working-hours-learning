@@ -52,6 +52,15 @@ userRouter.post(
   userController.createAccount
 )
 
+// Create a new teacher
+userRouter.post(
+  "/super-admin/teacher",
+  authMiddleware.verifyOrThrow,
+  permissionMiddleware.isSuperAdmin,
+  validator(userValidator.createUserValidator),
+  userController.createAccount
+)
+
 // Send password reset request email
 userRouter.post(
   "/request-password-reset",
