@@ -220,38 +220,6 @@ interface Skill {
   - No such record _(findUniqueOrThrow)_
 - 500 **Internal Server Error**
 
-## Change the type of a skill by skill ID
-
-### Endpoint
-
-`PUT` `/:skillId/change-type`
-
-### Path Parameters
-
-- `:skillId` - the UUID of a skill
-
-### Permissions
-
-- Admin and up
-
-### Validator
-
-- [getSkillByIdValidator](validators.md#getSkillByIdValidator)
-
-### Response
-
-#### Possible Status Codes:
-
-- 204 **No Content**
-- 400 **Bad Request**
-  - Request validation failed
-- 401 **Unauthorized**
-  - Invalid token
-  - Not logged in
-- 404 **Not Found**
-  - No such record _(findUniqueOrThrow)_
-- 500 **Internal Server Error**
-
 ## Remove a skill from a role by skill ID
 
 ### Endpoint

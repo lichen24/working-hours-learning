@@ -31,7 +31,7 @@ projectRouter.get(
   projectController.getProjectById
 )
 
-// Fetch current week's project notes
+// Fetch project notes for the current week
 projectRouter.get(
   "/project-notes/current-week",
   authMiddleware.verifyOrThrow,
@@ -112,11 +112,12 @@ projectRouter.post(
   "/:projectId",
   authMiddleware.verifyOrThrow,
   permissionMiddleware.isAdmin,
-  validator(projectValidator.addNotesOnProjectValidator),
-  projectController.createProjectNotesById
+  validator(projectValidator.addNoteOnProjectValidator),
+  projectController.createProjectNoteById
 )
 
-// Update an existing project without changing language
+// TODO: Add update language
+// Update a project (without changing language)
 projectRouter.put(
   "/:projectId",
   authMiddleware.verifyOrThrow,
@@ -125,7 +126,7 @@ projectRouter.put(
   projectController.updateProjectById
 )
 
-// Update an existing project note
+// Update a project note
 projectRouter.put(
   "/project-notes/:noteId",
   authMiddleware.verifyOrThrow,
@@ -143,7 +144,7 @@ projectRouter.delete(
   projectController.removeStudentFromProjectByPhaseId
 )
 
-// Delete a project
+// Delete a project by ID
 projectRouter.delete(
   "/:projectId",
   authMiddleware.verifyOrThrow,
@@ -152,7 +153,7 @@ projectRouter.delete(
   projectController.deleteProjectById
 )
 
-// Delete a project note
+// Delete a project note by note ID
 projectRouter.delete(
   "/project-notes/:noteId",
   authMiddleware.verifyOrThrow,

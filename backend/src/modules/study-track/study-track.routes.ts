@@ -10,7 +10,7 @@ export const studyTrackRouter = express.Router()
 // Fetch all study tracks
 studyTrackRouter.get("/", studyTrackController.getStudyTracks)
 
-// Fetch a study track by it's ID
+// Fetch a study track by ID
 studyTrackRouter.get(
   "/:studyTrackId",
   authMiddleware.verifyOrThrow,

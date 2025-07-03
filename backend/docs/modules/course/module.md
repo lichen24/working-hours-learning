@@ -32,7 +32,7 @@ interface Course {
 }
 ```
 
-## Get a course by ID
+## Fetch a course by ID
 
 ### Endpoint
 
@@ -75,7 +75,7 @@ interface Course {
 }
 ```
 
-## Get all courses for a user
+## Fetch all courses by user ID
 
 ### Endpoint
 
@@ -120,7 +120,7 @@ interface Course {
 }
 ```
 
-## Count of users per course
+## Fetch count of users enrolled on a course
 
 ### Endpoint
 
@@ -140,7 +140,7 @@ interface Course {
   - Not logged in
 - 500 **Internal Server Error**
 
-## Percentages of users per course
+## Fetch enrollment percentages for courses
 
 ### Endpoint
 
@@ -223,7 +223,7 @@ interface Course {
   - User is already enrolled in this course
 - 500 **Internal Server Error**
 
-## Update a course
+## Update a course by ID
 
 ### Endpoint
 
@@ -255,7 +255,7 @@ interface Course {
   - Course not found
 - 500 **Internal Server Error**
 
-## Delete a course
+## Delete a course by ID
 
 ### Endpoint
 

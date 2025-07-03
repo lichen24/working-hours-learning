@@ -17,7 +17,7 @@ courseRouter.get(
   courseController.getCourseById
 )
 
-// Fetch courses by user ID
+// Fetch all courses by user ID
 courseRouter.get(
   "/user/:userId",
   authMiddleware.verifyOrThrow,

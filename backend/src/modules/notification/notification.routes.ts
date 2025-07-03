@@ -22,14 +22,14 @@ notificationRouter.post(
   notificationController.createNotification
 )
 
-// Update all notifications of authenticated user
+// Mark all notifications as read for authenticated user
 notificationRouter.put(
   "/",
   authMiddleware.verifyOrThrow,
   notificationController.updateAllNotifications
 )
 
-// Update a notification by ID of authenticated user
+// Mark a single notification as read for authenticated user
 notificationRouter.put(
   "/:notificationId",
   authMiddleware.verifyOrThrow,

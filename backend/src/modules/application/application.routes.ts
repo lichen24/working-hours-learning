@@ -25,13 +25,13 @@ applicationRouter.get(
 
 // Fetch all open applications
 applicationRouter.get(
-  "/open/",
+  "/open",
   authMiddleware.verifyOrThrow,
   permissionMiddleware.isAdmin,
   applicationController.getAllOpenApplications
 )
 
-//Function to get count of open applications
+// Fetch count of open applications
 applicationRouter.get(
   "/open/count",
   authMiddleware.verifyOrThrow,
@@ -65,7 +65,7 @@ applicationRouter.get(
   applicationController.getOpenPosition
 )
 
-// Fetch open position count by role on a project
+// Fetch open position count of a project
 applicationRouter.get(
   "/open-positions/count/:projectId",
   authMiddleware.verifyOrThrow,

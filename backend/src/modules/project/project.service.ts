@@ -222,7 +222,7 @@ const endProject = async (unique: Prisma.ProjectWhereUniqueInput) => {
   })
 }
 
-// Update an existing project without language
+// Update a project (without changing language)
 // TODO: Add update language
 const updateProject = async (
   unique: Prisma.ProjectWhereUniqueInput,

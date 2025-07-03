@@ -27,7 +27,7 @@ userRouter.get(
   userController.getUserProfileImageById
 )
 
-// Get count of users available for a project
+// Fetch count of users available for a project
 userRouter.get(
   "/count/availableCount",
   authMiddleware.verifyOrThrow,
@@ -36,7 +36,7 @@ userRouter.get(
   userController.getAvailableForProjectCount
 )
 
-// Fetch active students filtered by status
+// Fetch users by activity status
 userRouter.get(
   "/admin/:studentActivityStatus",
   authMiddleware.verifyOrThrow,
@@ -52,21 +52,21 @@ userRouter.post(
   userController.createAccount
 )
 
-// Send password reset request
+// Send password reset request email
 userRouter.post(
   "/request-password-reset",
   validator(userValidator.requestPasswordResetValidator),
   userController.requestPasswordReset
 )
 
-// Reset password using a token
+// Reset password
 userRouter.post(
   "/reset-password",
   validator(userValidator.resetPasswordValidator),
   userController.resetPassword
 )
 
-// Update a user's profile by ID
+// Update a user by ID
 userRouter.put(
   "/:userId",
   authMiddleware.verifyOrThrow,

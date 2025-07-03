@@ -46,7 +46,7 @@ interface Application {
 - project: [ProjectOnApplication](subtypes.md#ProjectOnApplication)
 - role: [RoleOnApplication](subtypes.md#RoleOnApplication)
 
-## Fetch open applications
+## Fetch all open applications
 
 ### Endpoint
 
@@ -87,6 +87,31 @@ interface Application {
 - applicant: [ApplicantOnApplication](subtypes.md#ApplicantOnApplication)
 - project: [ProjectOnApplication](subtypes.md#ProjectOnApplication)
 - role: [RoleOnApplication](subtypes.md#RoleOnApplication)
+
+## Fetch count of open applications
+
+### Endpoint
+
+`GET` `/open/count`
+
+### Permissions
+
+- Admin and up
+
+### Response
+
+#### Possible Status Codes:
+
+- 200 **OK**
+- 500 **Internal Server Error**
+
+#### Response Body:
+
+```ts
+{
+  count: number
+}
+```
 
 ## Fetch all applications by user ID
 
@@ -206,7 +231,7 @@ interface Application {
 - project: [ProjectOnApplication](subtypes.md#ProjectOnApplication)
 - role: [RoleOnApplication](subtypes.md#RoleOnApplication)
 
-## Fetch applications for a project
+## Fetch applications by project ID
 
 ### Endpoint
 
@@ -260,7 +285,7 @@ interface Application {
 - project: [ProjectOnApplication](subtypes.md#ProjectOnApplication)
 - role: [RoleOnApplication](subtypes.md#RoleOnApplication)
 
-FIXME: this is broken at the time of writing this, and needs to be refactored once the branch that fixes this has been merged.
+FIXME: the below is broken at the time of writing this, and needs to be refactored once the branch that fixes this has been merged.
 
 ## Fetch open positions by ID
 
@@ -314,7 +339,7 @@ interface Application {
 
 FIXME: this is broken at the time of writing this, and needs to be refactored once the branch that fixes this has been merged.
 
-## Count open positions for a project
+## Fetch open position count of a project
 
 ### Endpoint
 
@@ -342,7 +367,7 @@ FIXME: this is broken at the time of writing this, and needs to be refactored on
   - No such record
 - 500 **Internal Server Error**
 
-## Create a new application for a project
+## Create a new application
 
 ### Endpoint
 
@@ -372,7 +397,7 @@ FIXME: this is broken at the time of writing this, and needs to be refactored on
   - No open positions found
 - 500 **Internal Server Error**
 
-## Update an application
+## Update an application by ID
 
 ### Endpoint
 
@@ -400,7 +425,7 @@ FIXME: this is broken at the time of writing this, and needs to be refactored on
   - Application not found
 - 500 **Internal Server Error**
 
-## Delete an application
+## Delete an application by ID
 
 ### Endpoint
 
