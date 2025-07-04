@@ -66,7 +66,7 @@ userRouter.post(
   "/super-admin/teacher",
   authMiddleware.verifyOrThrow,
   permissionMiddleware.isSuperAdmin,
-  validator(userValidator.createUserValidator),
+  validator(userValidator.superAdminCreateUserValidator),
   userController.createAccount
 )
 

@@ -86,6 +86,19 @@ const adminCreateUserValidator = z.object({
   }),
 })
 
+const superAdminCreateUserValidator = z.object({
+  body: z.object({
+    firstName,
+    lastName,
+    email: z.string().email().endsWith("@turkuamk.fi"),
+    password,
+    enrollmentYear: enrollmentYearValidator,
+    studyTrackId: z.string(),
+    competenceTrackId: z.string(),
+    studentId: z.string(),
+  }),
+})
+
 const updateUserValidator = z.object({
   params: z.object({
     userId: z.string(),
@@ -137,6 +150,7 @@ export const userValidator = {
   enrollmentYearValidator,
   createUserValidator,
   adminCreateUserValidator,
+  superAdminCreateUserValidator,
   updateUserValidator,
   updateManyUserAvailabilityValidator,
   confirmUserEmailValidator,
