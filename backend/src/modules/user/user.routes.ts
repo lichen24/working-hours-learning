@@ -52,6 +52,15 @@ userRouter.post(
   userController.createAccount
 )
 
+// Create a new user as admin
+userRouter.post(
+  "/admin/",
+  authMiddleware.verifyOrThrow,
+  permissionMiddleware.isAdmin,
+  validator(userValidator.adminCreateUserValidator),
+  userController.createAccount
+)
+
 // Create a new teacher
 userRouter.post(
   "/super-admin/teacher",
