@@ -1,3 +1,4 @@
+import { userAPI } from "@/services/API/user"
 import {
   Button,
   Flex,
@@ -26,6 +27,19 @@ interface Props {
 
 export const ProfileMenu = ({ available, setAvailable }: Props) => {
   const { user, signOut } = useAuth()
+
+  // Handle user availability toggle
+  const handleAvailabilityChange = async () => {
+    const updateAvailable = !available
+    setAvailable(updateAvailable)
+    if (user?.id) {
+      try {
+        await userAPI.updateProfile(user.id, { isAvailable: updateAvailable })
+      } catch (err) {
+        console.error("Failed to update availability:", err)
+      }
+    }
+  }
 
   return (
     <Menu>
@@ -67,10 +81,7 @@ export const ProfileMenu = ({ available, setAvailable }: Props) => {
       <MenuList>
         <Flex align={"center"} mx={"12px"} pb={"16px"}>
           <Text mr={"10px"}>Available for a new project:</Text>
-          <Switch
-            defaultChecked={available}
-            onChange={() => setAvailable(!available)}
-          />
+          <Switch isChecked={available} onChange={handleAvailabilityChange} />
         </Flex>
 
         {user?.id && (
