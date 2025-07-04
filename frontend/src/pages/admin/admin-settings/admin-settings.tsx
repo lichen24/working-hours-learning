@@ -1,7 +1,7 @@
 import { AdminLayout } from "@/layouts/admin"
-import { Button, Flex, Heading } from "@chakra-ui/react"
+import { AdminHeader } from "@/pages/admin/components/admin-header"
+import { Button, Flex } from "@chakra-ui/react"
 import { useState } from "react"
-
 import { AdminSettingsTable, Tabs } from "./components/admin-settings-table"
 import { CreateRoleModal } from "./components/create-role-modal"
 import { CreateSkillModal } from "./components/create-skill-modal"
@@ -14,7 +14,7 @@ export const AdminSettings = () => {
     <AdminLayout>
       <Flex direction="column" maxW="1540px">
         <Flex justifyContent="space-between">
-          <Heading p="7"> Admin Settings </Heading>
+          <AdminHeader title="Admin Settings" />
           <Button
             w="200px"
             h="50px"

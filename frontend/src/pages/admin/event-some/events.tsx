@@ -1,5 +1,6 @@
 import { AdminLayout } from "@/layouts/admin"
-import { Button, Flex, Heading } from "@chakra-ui/react"
+import { AdminHeader } from "@/pages/admin/components/admin-header"
+import { Flex } from "@chakra-ui/react"
 import { useState } from "react"
 import { CreateEventModal } from "./components/create-event-modal"
 import { EventTable } from "./components/event-table"
@@ -14,21 +15,20 @@ export const Events = () => {
   return (
     <AdminLayout>
       <Flex direction="column" maxW="1540px">
-        <Flex justifyContent="space-between">
-          <Heading p="7"> Events </Heading>
-          <Button w="200px" h="50px" my="5" onClick={() => setOpenModal(true)}>
-            Create Event
-          </Button>
-          {openModal && (
-            <CreateEventModal
-              closeModal={setOpenModal}
-              reloadEvents={reloadEvents}
-            />
-          )}
-        </Flex>
-        <Flex>
-          <EventTable key={eventTableKey} />
-        </Flex>
+        <AdminHeader
+          title="Events"
+          onButtonClick={() => setOpenModal(true)}
+          buttonText="Create Event"
+        />
+        {openModal && (
+          <CreateEventModal
+            closeModal={setOpenModal}
+            reloadEvents={reloadEvents}
+          />
+        )}
+      </Flex>
+      <Flex>
+        <EventTable key={eventTableKey} />
       </Flex>
     </AdminLayout>
   )
