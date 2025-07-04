@@ -115,9 +115,13 @@ const getUserProfileImageById = async (req: Request, res: Response) => {
 }
 
 const createAccount = async (req: Request, res: Response) => {
-  const body = req.body as z.infer<
-    typeof userValidator.createUserValidator
-  >["body"]
+  // Superadmin creates teachers => assert staff email and set teacher privileges
+  const body =
+    req.user?.privilege === Privilege.SUPERADMIN
+      ? (req.body as z.infer<
+          typeof userValidator.superAdminCreateUserValidator
+        >["body"])
+      : (req.body as z.infer<typeof userValidator.createUserValidator>["body"])
 
   const accountData =
     req.user?.privilege === Privilege.SUPERADMIN
