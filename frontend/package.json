@@ -19,6 +19,7 @@
     "@fontsource/poppins": "^5.1.0",
     "@fortawesome/free-solid-svg-icons": "^6.5.2",
     "@fortawesome/react-fontawesome": "^0.2.0",
+    "@tanstack/react-query": "^5.81.5",
     "@tanstack/router-cli": "^1.32.10",
     "axios": "^1.7.7",
     "dayjs": "^1.11.13",
