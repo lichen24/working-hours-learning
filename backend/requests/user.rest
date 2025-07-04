@@ -42,7 +42,7 @@ Content-Type: application/json
 }
 
 ### Create user as admin
-POST http://localhost:3001/api/v1/user/admin/create
+POST http://localhost:3001/api/v1/user/admin/
 Content-Type: application/json
 
 {
