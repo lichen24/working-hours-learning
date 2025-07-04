@@ -1,7 +1,7 @@
 import { AdminLayout } from "@/layouts/admin"
-import { Button, Flex, Heading } from "@chakra-ui/react"
+import { Flex } from "@chakra-ui/react"
 import { useState } from "react"
-
+import { AdminHeader } from "../components/admin-header"
 import { CreateStudentModal } from "./components/create-student-modal"
 import { StudentTable } from "./components/student-table"
 
@@ -11,13 +11,12 @@ export const Students = () => {
   return (
     <AdminLayout>
       <Flex direction="column" maxW="1540px" w="100%">
-        <Flex justifyContent="space-between">
-          <Heading p="7"> Students </Heading>
-          <Button w="200px" h="50px" my="5" onClick={() => setOpenModal(true)}>
-            Create Student
-          </Button>
-          {openModal && <CreateStudentModal closeModal={setOpenModal} />}
-        </Flex>
+        <AdminHeader
+          title="Students"
+          buttonText="Create Student"
+          onButtonClick={() => setOpenModal(true)}
+        />
+        {openModal && <CreateStudentModal closeModal={setOpenModal} />}
         <Flex>
           <StudentTable />
         </Flex>

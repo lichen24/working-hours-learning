@@ -1,9 +1,9 @@
 import { AdminLayout } from "@/layouts/admin"
+import { AdminHeader } from "@/pages/admin/components/admin-header"
 import { Route } from "@/routes/admin/courses"
-import { Box, Button, Flex, Heading } from "@chakra-ui/react"
+import { Box, Button, Flex } from "@chakra-ui/react"
 import { TableControls } from "./components/course-table-controls"
 import { CourseTable } from "./components/courses-table"
-
 export const Courses = () => {
   const { courses, participants } = Route.useLoaderData()
 
@@ -11,9 +11,10 @@ export const Courses = () => {
     <AdminLayout>
       <Flex direction="column" maxW="1540px" w="100%">
         <Flex justifyContent="space-between">
-          <Heading p="7" fontWeight={600}>
-            Courses
-          </Heading>
+          <AdminHeader
+            title="Courses"
+            onButtonClick={() => console.log("TODO: the implementation")}
+          />
           <Button
             w="200px"
             h="50px"
