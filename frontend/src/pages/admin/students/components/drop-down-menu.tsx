@@ -1,3 +1,4 @@
+import { StudentStatus } from "@/types/user/enums"
 import {
   Box,
   Button,
@@ -15,7 +16,7 @@ import { BsChevronDown } from "react-icons/bs"
 interface Props {
   title: string
   items: string[]
-  studentStatus: string
+  studentStatus: StudentStatus
   selected: string | null
   setSelected: (status: string | null) => void
 }
@@ -32,9 +33,9 @@ export const DropdownMenu = ({
   }
   // Remove mark as active if active students are selected
   const filteredStatus =
-    studentStatus === "Active Students"
+    studentStatus === StudentStatus.ACTIVE
       ? items.filter((item) => item !== "Active")
-      : studentStatus === "Inactive Students"
+      : studentStatus === StudentStatus.INACTIVE
         ? items.filter((item) => item !== "Inactive")
         : items
 
