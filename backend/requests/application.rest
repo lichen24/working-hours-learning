@@ -10,6 +10,9 @@ GET http://localhost:3001/api/v1/application/application_2
 ### Get applications for a project
 GET http://localhost:3001/api/v1/application/project/project_one
 
+### Reject all open applications
+PUT http://localhost:3001/api/v1/application/open/reject
+
 ### Get count of an open position
 GET http://localhost:3001/api/v1/application/open-positions/count/project_one_open_back
 

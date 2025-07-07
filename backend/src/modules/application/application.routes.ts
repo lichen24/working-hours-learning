@@ -39,6 +39,14 @@ applicationRouter.get(
   applicationController.getCountOfOpenApplications
 )
 
+// Reject all open applications
+applicationRouter.put(
+    "/open/reject",
+  authMiddleware.verifyOrThrow,
+  permissionMiddleware.isTeacher,
+  applicationController.rejectAllOpenApplications
+)
+
 // Fetch all applications by user ID
 applicationRouter.get(
   "/user/:userId",

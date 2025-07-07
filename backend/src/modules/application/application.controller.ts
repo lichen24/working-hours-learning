@@ -23,6 +23,12 @@ const getCountOfOpenApplications = async (_req: Request, res: Response) => {
   res.status(StatusCodes.OK).json({ count: getCountOfOpenApplications })
 }
 
+const rejectAllOpenApplications = async (_req: Request, res: Response) => {
+  await applicationService.rejectOpenApplications()
+  res.sendStatus(StatusCodes.NO_CONTENT)
+}
+
+// Function to get all applications by user's ID
 const getApplicationsByUserId = async (req: Request, res: Response) => {
   const { userId } = req.params as z.infer<
     typeof applicationValidator.getApplicationsByUserIdValidator
@@ -182,6 +188,7 @@ export const applicationController = {
   getAllApplications,
   getAllOpenApplications,
   getCountOfOpenApplications,
+  rejectAllOpenApplications,
   getApplicationsByUserId,
   getApplicationById,
   getApplicationsByProjectId,
