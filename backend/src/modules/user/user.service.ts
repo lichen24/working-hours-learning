@@ -273,7 +273,7 @@ const requestPasswordReset = async (input: { email: string }) => {
       })
 
       // TODO: .env needs email configs done
-      const resetLink = `${process.env.BACKEND_HOST}/api/v1/user/reset-password?token=${token}`
+      const resetLink = `${process.env.FRONTEND_HOST}/api/v1/user/reset-password?token=${token}`
 
       // TODO: Needs refactoring
       await emailUtils.sendMail({
