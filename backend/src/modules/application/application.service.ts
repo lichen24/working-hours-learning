@@ -27,6 +27,13 @@ const getCountOfOpenApplications = async () => {
   return count
 }
 
+const rejectOpenApplications = async () => {
+  const result = await client.applicationsOnProject.updateMany({
+    where: { status: "OPEN" },
+    data: { status: "REJECTED" },
+  })
+}
+
 const getApplicationsByUserId = async (
   input: Prisma.ApplicationsOnProjectWhereInput
 ) => {
@@ -239,6 +246,7 @@ export const applicationService = {
   getAllApplications,
   getOpenApplications,
   getCountOfOpenApplications,
+  rejectOpenApplications,
   getApplicationsByUserId,
   getApplicationById,
   getUserManagerPositionInProject,
