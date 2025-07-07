@@ -71,7 +71,7 @@ export const Login = () => {
           <Image
             src={loginscreen}
             alt="A person with their face obscured is sitting in front of a laptop with lines of code on the screen,
-            indicating they are programming. The environment suggests a modern 
+            indicating they are programming. The environment suggests a modern
             office setting with reflections of code on the glass surface behind them. There is also a disposable coffee cup on the table,
             adding to the work environment ambiance."
             w="960px"
@@ -237,7 +237,7 @@ export const Login = () => {
                     <Button
                       type="button"
                       onClick={async () => {
-                        await signIn("superadmin@turkuamk.fi", "password", true)
+                        await signIn("admin@turkuamk.fi", "password", true)
                       }}
                     >
                       ADMIN - DEBUG BTN
