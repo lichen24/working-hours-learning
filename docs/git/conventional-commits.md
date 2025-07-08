@@ -2,15 +2,13 @@
 
 You are **required** to follow this concept of `conventional commits`. Following this guide will ensure your commits are concise and readable. Which in turn makes sure that the commit history for the whole project is clear, manageable and easy to understand.
 
-A single commit should contain a specific, well-defined change. The types of changes should **NOT** be mixed. _More about types of changes below_. A commit message has to be short and to the point. `Gitmojis` should **NEVER** be used.
+A single commit should contain a specific, well-defined change.
 
-You are **required** to `pull` changes from and `merge` your working changes into `dev` branch at the start of the day or at the end of the day.
+In case this document is confusing, or you would like more information about `conventional commits` there are some [references](#references) below.
 
-In case this document is confusing or you would like more information about `conventional commits` there are some [references](#references) below.
+`VSCode` has an extension named `Conventional Commits` which can make this whole process more streamlined. If you are interested in taking this extension into use, you can find our guide [here](../extensions/conventional-commits.md)
 
-`VSCode` has an extension named `Conventional Commits` which can make this whole process more streamlined. If you are interested in taking this extension into use, you can find our guide [here](../../../frontend/docs/git-commits/conventional-commits-extension.md).
-
-## Default commit message
+## Default
 
 This depicts how the commit message should look when typing in the commit message manually. By clicking on the links you will be taken to a section that will tell you more about that specific part of the message.
 
@@ -34,7 +32,7 @@ Commit message examples can be found at the bottom of this document or by follow
     - `perf`: This is a special `refactor` commit which improves performance
   - `style`: You have changed the code functions. (White-space changes, formatting, missing semi-colons, etc)
 - Other types of commits
-  - `docs`: You have added new documentation, changed old or added comments
+  - `docs`: You have added new documentation or changed old
   - `test`: You have added missing tests or corrected existing ones
   - `build`: You commit affects build components, like build tool, dependencies, project version, etc
   - `ops`: Your commit affects operational components, like infrastructure, backup, recovery, etc
@@ -58,10 +56,10 @@ Breaking changes should be indicated by an `!` before the `:` in the subject lin
 `description` contains a concise description of the change.
 
 - This is **MANDATORY**
-- Use "change", not "changed" or "changes"
+- Use "change", not "changed" or changes"
   - Think `This commit will...` or `This commit should`
   - Do **not** write this part in the commit though
-- **Don't** capitalize the first letter
+- Don't capitalize the first letter
 - There should be no (`.`) at the end
 
 ## Body
@@ -73,10 +71,10 @@ Breaking changes should be indicated by an `!` before the `:` in the subject lin
 
 ## Footer
 
-`footer` should contain information about **creaking changes**
+`footer` should contain information about **Breaking Changes**
 
 - This is **optional**
-- **breaking changes** should start with the word `BREAKING CHANGES:` followed by space or two newlines. The rest of the message is then used for explaining the changes
+- **Breaking Changes** should start with the word `BREAKING CHANGES:` followed by space or two newlines. The rest of the message is then used for explaining the changes
 
 ## References
 
@@ -88,7 +86,8 @@ This site contains more information about conventional commits:
 
 ## Examples
 
-**Bad examples:**  
+**Bad examples:**
+
 ![Bad example 1](./img/bad-1.png)  
 ![Bad example 2](./img/bad-2.png)
 ![Bad example 3](./img/bad-3.png)
@@ -111,7 +110,9 @@ This site contains more information about conventional commits:
 
     feat!: remove ticket list endpoint
 
-    BREAKING CHANGES: ticket endpoints no longer supports list all entities
+---
+
+    BREAKING CHANGES: ticket endpoints no longer supports list all entities.
 
 ---
 
