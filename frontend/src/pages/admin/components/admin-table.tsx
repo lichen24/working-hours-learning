@@ -42,7 +42,6 @@ export const AdminTable = ({
             fontSize="14px"
             color="#2B2E48"
             __css={{
-              tableLayout: "fixed",
               w: "100%",
             }}
           >

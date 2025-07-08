@@ -1,10 +1,13 @@
 import { useToast } from "@chakra-ui/react"
+import { QueryClient, QueryClientProvider } from "@tanstack/react-query"
 import { RouterProvider, createRouter } from "@tanstack/react-router"
 import { useEffect } from "react"
+import { registerGlobalSignOut } from "./contexts/auth"
 import { useAuth } from "./hooks/use-auth"
 import { routeTree } from "./routeTree.gen"
 import { registerGlobalToast } from "./utils/toast-manager"
-import { registerGlobalSignOut } from "./contexts/auth"
+
+const queryClient = new QueryClient()
 
 const router = createRouter({
   routeTree,
@@ -33,6 +36,9 @@ export const App = () => {
   useEffect(() => {
     registerGlobalSignOut(auth.signOut)
   }, [auth.signOut])
-
-  return <RouterProvider router={router} context={{ auth }} />
+  return (
+    <QueryClientProvider client={queryClient}>
+      <RouterProvider router={router} context={{ auth }} />
+    </QueryClientProvider>
+  )
 }
