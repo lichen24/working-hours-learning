@@ -1,3 +1,4 @@
+import { IconInput } from "@/components/icon-input"
 import { CompetenceTrack } from "@/types/competence-track/response"
 import { StudyTrack } from "@/types/study-track/response"
 import { Flex } from "@chakra-ui/react"
@@ -9,7 +10,6 @@ import NameIcon from "../../../assets/register-icon.png"
 import UserTagIcon from "../../../assets/register-user-tag.png"
 import EmailIcon from "../../../assets/sms.png"
 import { DropdownList } from "./drop-down-list"
-import { InputField } from "./input-field"
 
 interface Props {
   studentPage?: boolean
@@ -56,7 +56,7 @@ export const FormContent = ({
   return (
     <Flex justifyContent="space-between" width="100%" gap="1" flexDir="column">
       <Flex justifyContent="space-between" width="100%" gap="1">
-        <InputField
+        <IconInput
           label="First Name"
           placeholder="First Name"
           type="text"
@@ -66,7 +66,7 @@ export const FormContent = ({
           isRequired
         />
 
-        <InputField
+        <IconInput
           label="Last Name"
           placeholder="Last Name"
           type="text"
@@ -76,7 +76,7 @@ export const FormContent = ({
           isRequired
         />
       </Flex>
-      <InputField
+      <IconInput
         label="E-mail"
         placeholder="Enter your school e-mail"
         type="email"
@@ -85,7 +85,7 @@ export const FormContent = ({
         onChange={(e) => setEmail(e.target.value)}
         isRequired
       />
-      <InputField
+      <IconInput
         label="Password"
         placeholder="Enter your password"
         type="password"
@@ -94,7 +94,7 @@ export const FormContent = ({
         onChange={(e) => setPassword(e.target.value)}
         isRequired
       />
-      <InputField
+      <IconInput
         label="Re-Password"
         placeholder="Enter your password again"
         type="password"
@@ -103,7 +103,7 @@ export const FormContent = ({
         onChange={(e) => setConfirmPassword(e.target.value)}
         isRequired
       />
-      <InputField
+      <IconInput
         label="Student ID number"
         placeholder={studentPage ? "-" : "Enter student ID number"}
         type="text"

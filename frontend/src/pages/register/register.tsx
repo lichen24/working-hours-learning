@@ -22,7 +22,7 @@ import { HttpStatusCode, isAxiosError } from "axios"
 import { useState } from "react"
 import { ZodIssue } from "zod"
 import PGlogo from "../../assets/project-gate-full-logo.svg"
-import { ForgotPassImg } from "../login/components/forgot-pass-img"
+import { LoginImg } from "../login/components/loginImg"
 import { FormContent } from "./components/form-content"
 
 export const Register = () => {
@@ -132,7 +132,7 @@ export const Register = () => {
         h={isBigScreen ? "940px" : "auto"}
         minH={isBigScreen ? "auto" : "100vh"}
       >
-        {isBigScreen && <ForgotPassImg />}
+        {isBigScreen && <LoginImg />}
         <Center
           w={isBigScreen ? "calc(100% - 960px)" : "100%"}
           minH={isBigScreen ? "940px" : "100vh"}
@@ -143,7 +143,6 @@ export const Register = () => {
           <Flex
             border="#E9ECEF solid 1px"
             p="8"
-            color="firma.shade"
             textAlign="center"
             flexDir="column"
             m="auto"
@@ -157,7 +156,7 @@ export const Register = () => {
             <Heading color="black" fontSize="3xl">
               Welcome to Project Gate!
             </Heading>
-            <Text mt="-2" mb="1">
+            <Text mt="-2" mb="1" color="firma.shade">
               Enter your details to register and continue with us.
             </Text>
 
@@ -221,7 +220,7 @@ export const Register = () => {
               Register
             </Button>
 
-            <Text mt="0">
+            <Text mt="0" color="firma.shade">
               Already have an account?{" "}
               <Link href="/login" color="firma.main" textDecor="underline">
                 Login
