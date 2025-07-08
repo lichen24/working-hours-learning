@@ -257,7 +257,7 @@ const getAllProjectsValidator = z.object({
 
 - Follow our `conventional commits` guide for proper commit styling.
 
-  - A detailed guide for expected [commits](../git/conventional-git-commits.md)
+  - A detailed guide for expected [commits](../../../docs/git/conventional-commits.md)
 
     ```text
     feat: add user authentication

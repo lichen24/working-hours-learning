@@ -2,98 +2,129 @@
 
 This is the root repository where you can find the folders for the backend and the frontend as well as the setup script. Links to the right guides can also be found in this README.
 
-## About Project Gate 2.0
+## Introduction
 
 Project Gate 2.0 is our next generation project management environment for TheFIRMA. The goal of the project is to develop a modern software to replace our old environment that is less than ideal. The new version will include greater visuals, more features, better usability and higher security.
 
+## Getting Started
+
+Clone the repository and install dependencies:
+
+Recommended for beginners:
+
+```bash
+git clone https://git.dc.turkuamk.fi/thefirma/internal/project-gate-2.0.git
+```
+
+Alternatively, using SSH:
+
+```bash
+git clone git@git.dc.turkuamk.fi:thefirma/internal/project-gate-2.0.git
+```
+
+Enter the project directory
+
+```bash
+cd project-gate-2.0
+```
+
+Open VS Code inside the project folder
+
+```bash
+code .
+```
+
+### Install VS Code Extensions
+
+To ensure a consistent and efficient development environment, install the following extensions:
+
+- **[Prettier – Code Formatter](./docs/extensions/prettier.md)**
+  Automatically formats your code according to defined style rules.
+
+- **[ESLint](./docs/extensions/eslint.md)**
+  Highlights and automatically fixes linting issues.
+
+Optionally you can also install Conventional Commits extension to help with git commit messages:
+
+- **[Conventional Commits](./docs/extensions/conventional-commits.md)**
+  Helps you write commit messages that follow the Conventional Commits specification.
+
+## Setup
+
+First you need to install either [Docker](https://www.docker.com/get-started/) or [PostgreSQL](https://www.postgresql.org/download/).
+
+QA team should use staging branch and developers should use dev branch in the setup.
+
+After installing `Docker` or `PostgreSQL`. You need to run the setup script.
+
+`NOTE! If you use Docker you need to start the container.`
+
+```bash
+cd backend
+docker compose up -d
+```
+
+You can find more documentation on Docker setup from [Docker setup documentation](./backend/docs/getting-started/docker-setup.md)
+
+After having either `Docker container` running or `PostgreSQL` installed.
+
+You need to run the `setup.sh` script in the `root folder`.
+```bash
+./setup.sh postgresql postgres:password@localhost:5432/projectgate
+```
+
+The setup script will install dependencies for backend and frontend, seed the database with dummy data, create .env files for both and generate JWT keys.
+
 ## Backend
 
-Documentation folder which contains all of the files below can be found [here](./backend/docs/)
+Here is listed the backend documentation that is `Mandatory` to read as a backend / fullstack developer. As a frontend developer this is also good to know.
 
-1. [**Getting started**](./backend/docs/getting-started/getting-started.md#getting-started)
+All backend documentation can be found in [backend documentation](./backend/docs/).
 
-   - [Technologies](./backend/docs/getting-started/getting-started.md#technologies-used-external-links)
-   - [Technical details](./backend/docs/getting-started/getting-started.md#technical-details)
-   - [Setting up](./backend/docs/getting-started/getting-started.md#setting-up-the-backend)
-   - [Npm commands](./backend/docs/getting-started/getting-started.md#npm-commands)
-   - [Database commands](./backend/docs/getting-started/getting-started.md#database-commands)
-   - [Seeding](./backend/docs/getting-started/getting-started.md#seeding)
-     - [General](./backend/docs/getting-started/seeding.md#general)
-     - [Data file](./backend/docs/getting-started/seeding.md#data-file)
-     - [Seed file](./backend/docs/getting-started/seeding.md#seed-file)
-     - [Loop examples](./backend/docs/getting-started/seeding.md#for-const-example)
+- [Technologies](./backend/docs/getting-started/getting-started.md#technologies-used-external-links)
+- [Technical details](./backend/docs/getting-started/getting-started.md#technical-details)
+- [NPM commands](./backend/docs/getting-started/getting-started.md#npm-commands)
+- [Database commands](./backend/docs/getting-started/getting-started.md#database-commands)
+- [Style guide](./backend/docs/getting-started/style-guide.md)
+- [Seeding](./backend/docs/getting-started/seeding.md)
+  - [General](./backend/docs/getting-started/seeding.md#general)
+  - [Data file](./backend/docs/getting-started/seeding.md#data-file)
+  - [Seed file](./backend/docs/getting-started/seeding.md#seed-file)
+  - [Loop examples](./backend/docs/getting-started/seeding.md#for-const-example)
 
 ## Frontend
 
-### Getting Started
+All frontend documentation can be found in [frontend documentation](./frontend/docs/).
 
-First off be sure to read the style guide and git commits documentation:
+Here is listed the backend documentation that is `Mandatory` to read as a frontend / fullstack developer. As a backend developer this is also good to know.
 
 - [Style guide](./frontend/docs/style-guide/style-guide.md)
-- [Git commit documentation](./frontend/docs/git-commits/conventional-git-commits.md)
+- [Architecture](./frontend/docs/architecture.md)
+- [Components](./frontend/docs/components.md)
+- [Structure](./frontend/docs/structure.md)
+- [Theme](./frontend//docs/theme.md)
 
-To get started with the project, follow these steps:
+## Git Workflow
 
-1. Familiarize yourself with the technologies used.
-2. Read this README file thoroughly.
-3. Set up your coding environment by cloning the repository and installing the dependencies:
+This is mandatory for all developers
 
-```bash
-# If you want to use SSH
-git clone git@git.dc.turkuamk.fi:thefirma/internal/project-gate-2.0.git
+- Avoid committing directly to the `main` or `dev` branches.
+- All development work should happen on [feature branches](./docs/git/feature-branches.md).
 
-# If you want to use HTTPS (easiest if you're new)
-git clone https://git.dc.turkuamk.fi/thefirma/internal/project-gate-2.0.git
+Branch policies:
 
-cd project-gate-2.0
-
-npm install
-
-Run the React app on your machine:
-
-npm run dev
-```
-
-### Running ESLint
-
-To run ESLint, you have two options:
-
-1. **Recommended** - Install the ESLint extension on VSCode and follow the recommended settings.
-2. Run the following command:
-
-```bash
-npm run lint
-```
-
-### Running Prettier
-
-To run Prettier, you have two options:
-
-1. **Recommended** - Install the Prettier extension on VS Code and configure it to format the code on save. Here is a guide on how to do it: [How to Use Prettier in Visual Studio Code](https://www.freecodecamp.org/news/how-to-use-prettier-in-visual-studio-code/)
-2. Run the following command:
-
-```bash
-npm run prettier
-```
-
-## Git
-
-- Do not code in the `main` or `dev` branch!
-- All coding should be done within `feature branches`.
-
-Branches:
-
-- `main` is protected. Only the Git owner(s) can merge there. The code in `main` should always be error-free.
-- Everyone should send merge requests to `dev`.
+- `main` is protected; only repository owners can merge to it. It should always contain stable, error-free code.
+- `dev` and `staging` are also protected; only repository maintainers and owners can merge to them.
+- All merge requests should target the `dev` branch.
 
 ## Troubleshooting
 
-If you encounter any issues, try the following steps:
+If you encounter issues:
 
-1. Ensure all dependencies are installed by running `npm install`.
-2. Check for any linting errors with `npm run lint`.
-3. Review the console for any error messages and search for solutions online.
-4. If issues persist, consult the project maintainers.
+1. Confirm all dependencies are installed (`npm install`).
+2. Run linting checks (`npm run lint`).
+3. Check the console for errors and search for solutions online.
+4. If problems persist, reach out to the project maintainers.
 
 ## Final words
 

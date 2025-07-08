@@ -128,7 +128,7 @@ The project will contain the following folder structure
 
 - Follow our `conventional commits` guide for proper commit styling.
 
-  - A detailed guide for expected [commits](../git-commits/conventional-git-commits.md)
+  - A detailed guide for expected [commits](../../../docs/git/conventional-commits.md)
 
     ```text
     feat: add user authentication

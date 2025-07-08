@@ -1,11 +1,10 @@
 #!/bin/bash
 
 set -e
-
+cd backend
 if [ -d certs ]; then
     rm -r certs
 fi
-cd backend
 mkdir certs
 
 echo "ACCESS TOKEN KEY"
