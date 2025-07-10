@@ -18,6 +18,13 @@ const applicationSelectInput =
         lastName: true,
         account: { select: { username: true } },
         bio: true,
+        skills: { select: { skill: true } },
+        studentProfile: {
+          select: {
+            enrollmentYear: true,
+            studyTrack: { select: { fullName: true } },
+          },
+        },
       },
     },
     project: {
