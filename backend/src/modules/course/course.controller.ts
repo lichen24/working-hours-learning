@@ -4,6 +4,7 @@ import { z } from "zod"
 import { courseService } from "./course.service"
 import { courseUtils } from "./course.utils"
 import { courseValidator } from "./course.validator"
+import { RequestError } from "@/utils/errors"
 
 const getAllCourses = async (_: Request, res: Response) => {
   const courses = await courseService.getAll()
@@ -39,9 +40,8 @@ const getPercentageOfUsersOnCourse = async (_: Request, res: Response) => {
   const percentages = await courseUtils.calculatePercentages()
   res.status(StatusCodes.OK).json(percentages)
 }
-
 const addStudentToCourseById = async (req: Request, res: Response) => {
-  const { userId } = req.body as z.infer<
+  const body = req.body as z.infer<
     typeof courseValidator.addStudentToCourseValidator
   >["body"]
 
@@ -49,9 +49,23 @@ const addStudentToCourseById = async (req: Request, res: Response) => {
     typeof courseValidator.addStudentToCourseValidator
   >["params"]
 
+  let userId = ""
+  if (req.user!.privilege === "TEACHER" && body.userId != undefined) {
+    userId = body.userId
+  } else {
+    if (body.userId == undefined) {
+      userId = req.user!.userId
+    } else {
+      throw new RequestError(
+        StatusCodes.FORBIDDEN,
+        "not sufficient permissions"
+      )
+    }
+  }
+
   await courseService.addUserToCourse({ id: params.courseId }, userId)
 
-  res.status(StatusCodes.CREATED)
+  res.sendStatus(StatusCodes.CREATED)
 }
 
 const createCourse = async (req: Request, res: Response) => {

@@ -17,7 +17,7 @@ const addStudentToCourseValidator = z.object({
     courseId: z.string(),
   }),
   body: z.object({
-    userId: z.string(),
+    userId: z.string().optional(),
   }),
 })
 
