@@ -102,19 +102,20 @@ const SkillBox = ({
       justifyContent="center"
       position="relative"
       left="40px"
+      onClick={() => onSkillChange(value)}
     >
       <Radio
         value={value}
         colorScheme="blue"
         position="absolute"
         left="-25px"
-        onChange={() => onSkillChange(value)}
       />
       <Text
         fontSize="16px"
         fontFamily="Poppins"
         fontWeight="500"
         lineHeight="15px"
+        pointerEvents="none"
       >
         {label}
       </Text>

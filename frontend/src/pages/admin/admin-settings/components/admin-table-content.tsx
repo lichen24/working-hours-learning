@@ -1,11 +1,11 @@
+import DeleteIcon from "@/assets/admin-delete-icon.png"
+import EditIcon from "@/assets/admin-edit-icon.png"
 import { Route } from "@/routes/admin/settings"
 import { Role } from "@/types/role/response"
 import { Skill } from "@/types/skill/response"
 import { Student } from "@/types/user/response"
-import { Flex, Img, Td, Tr } from "@chakra-ui/react"
+import { Divider, Flex, Img, Td, Tr } from "@chakra-ui/react"
 import { useEffect, useState } from "react"
-import DeleteIcon from "../../../../assets/admin-delete-icon.png"
-import EditIcon from "../../../../assets/admin-edit-icon.png"
 import { Tabs } from "./admin-settings-table"
 import { DeleteSkillModal } from "./delete-skill-modal"
 import { EditSkillModal } from "./edit-skill-modal"
@@ -13,8 +13,8 @@ import { EditSkillModal } from "./edit-skill-modal"
 export const AdminTableContent = ({ activeTab }: { activeTab: Tabs }) => {
   const { students, roles, skills } = Route.useLoaderData()
   const [data, setData] = useState<(Student | Role | Skill)[]>([])
-  const [isEditModalOpen, setIsEditModalOpen] = useState(false)
-  const [isDeleteModalOpen, setIsDeleteModalOpen] = useState(false)
+  const [isEditSkillModalOpen, setIsEditSkillModalOpen] = useState(false)
+  const [isDeleteSkillModalOpen, setIsDeleteSkillModalOpen] = useState(false)
   const [selectedSkill, setSelectedSkill] = useState<Skill | null>(null)
 
   useEffect(() => {
@@ -50,17 +50,20 @@ export const AdminTableContent = ({ activeTab }: { activeTab: Tabs }) => {
           {activeTab === Tabs.SKILLS && <Td>{(item as Skill).type}</Td>}
 
           <Td>
-            <Flex gap="10px">
+            <Flex gap="5%" h="1rem">
               <Img
                 src={EditIcon}
                 alt="Edit icon"
                 h="20px"
                 cursor="pointer"
                 onClick={() => {
-                  if (activeTab === Tabs.SKILLS) setIsEditModalOpen(true)
+                  if (activeTab === Tabs.SKILLS) {
+                    setSelectedSkill(item as Skill)
+                    setIsEditSkillModalOpen(true)
+                  }
                 }}
               />
-
+              <Divider orientation="vertical" colorScheme="gray" />
               <Img
                 src={DeleteIcon}
                 alt="Delete icon"
@@ -69,7 +72,7 @@ export const AdminTableContent = ({ activeTab }: { activeTab: Tabs }) => {
                 onClick={() => {
                   if (activeTab === Tabs.SKILLS) {
                     setSelectedSkill(item as Skill)
-                    setIsDeleteModalOpen(true)
+                    setIsDeleteSkillModalOpen(true)
                   }
                 }}
               />
@@ -78,15 +81,30 @@ export const AdminTableContent = ({ activeTab }: { activeTab: Tabs }) => {
         </Tr>
       ))}
 
-      {activeTab === Tabs.SKILLS && isEditModalOpen && (
-        <EditSkillModal closeModal={setIsEditModalOpen} />
+      {isEditSkillModalOpen && selectedSkill && (
+        <EditSkillModal
+          setEditSkillModalOpen={setIsEditSkillModalOpen}
+          selectedSkill={selectedSkill}
+          onDeleteSuccess={(deletedId) => {
+            setData((prevData) =>
+              prevData.filter((skill) => (skill as Skill).id !== deletedId)
+            )
+          }}
+          onUpdateSuccess={(updatedSkill) => {
+            setData((prev) =>
+              prev.map((skill) => {
+                if (skill.id === updatedSkill.id) return updatedSkill
+                return skill
+              })
+            )
+          }}
+        />
       )}
 
-      {activeTab === Tabs.SKILLS && isDeleteModalOpen && selectedSkill && (
+      {activeTab === Tabs.SKILLS && isDeleteSkillModalOpen && selectedSkill && (
         <DeleteSkillModal
-          isOpen={isDeleteModalOpen}
           onClose={() => {
-            setIsDeleteModalOpen(false)
+            setIsDeleteSkillModalOpen(false)
             setSelectedSkill(null)
           }}
           skillId={selectedSkill.id}

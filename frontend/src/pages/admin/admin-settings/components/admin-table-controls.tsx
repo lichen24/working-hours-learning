@@ -1,6 +1,6 @@
-import { Flex, Button } from "@chakra-ui/react"
-import { SearchBar } from "../../components/searchbar"
+import { Button, Flex } from "@chakra-ui/react"
 import { EntriesDropDown } from "../../components/entries-drop-down"
+import { SearchBar } from "../../components/searchbar"
 import { Tabs } from "./admin-settings-table"
 
 interface Props {
@@ -12,7 +12,7 @@ export const AdminTableControls = ({ dataType, setDataType }: Props) => {
   const options = Object.values(Tabs)
 
   return (
-    <Flex gap="8">
+    <Flex gap="4%" flexWrap="wrap">
       <EntriesDropDown />
       {options.map((option) => (
         <Button
