@@ -3,7 +3,6 @@ model Course {
     name String @unique
 
     isActive      Boolean
-    isInternship  Boolean
     priorityIndex Int     @unique @default(autoincrement())
     requiredHours Int
 
@@ -12,6 +11,7 @@ model Course {
     selfAssessments  SelfAssessment[]
     projectWeeks     ProjectWeek[]
     playBookEntrys   PlayBookEntry[]
+    projectApplications ApplicationsOnProject[]
 
     @@map("courses")
 }

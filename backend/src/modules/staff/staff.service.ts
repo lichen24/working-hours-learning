@@ -57,34 +57,32 @@ const getStaff = async () => {
     },
   })
 
-  // Fetching currently working project members (project managers, mentors, developers, designers)
+  // Fetching currently working project members (project managers, mentors, developers, designers).
   const currentlyWorkingProjectMembers =
-    await client.rolesOnProjectMembers.findMany({
-      where: {
-        projectMember: {
-          leftAt: null,
-        },
+    await client.projectMemberPosition.findMany({
+      where: { leftAt: null },
+      select: {
+        userId: true,
+        role: { select: {type: true}},
       },
-      select: staffUtils.rolesOnProjectMembersSelectInput,
     })
 
   const getUsersFromRoles = (roleType: RoleType) => {
-    const uniqueProjectMemberIds = new Set()
+    const uniqueProjectMemberIds = new Set<string>()
 
     const projectMembers = currentlyWorkingProjectMembers
-      .filter((projectMember) => projectMember.role.type === roleType)
-      .map((projectMember) => projectMember.projectMember)
+    .filter((p)=> p.role.type === roleType)
 
-    const uniqueProjectMembers = projectMembers.filter((pm) => {
-      const duplicate = uniqueProjectMemberIds.has(pm.user.id)
-      uniqueProjectMemberIds.add(pm.user.id)
+    const mapped = projectMembers.map((p)=> ({id: p.userId}))
 
-      return !duplicate
-    })
-
+    const uniqueProjectMembers = mapped.filter((u)=> {
+      if (uniqueProjectMemberIds.has(u.id)) return false
+      uniqueProjectMemberIds.add(u.id) 
+      return true
+    }) 
     return uniqueProjectMembers
   }
-
+  
   const response = {
     [StaffRole.TEACHER]: teachers,
     [StaffRole.ADMIN]: admins.map((admin) => ({

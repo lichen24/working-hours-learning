@@ -9,6 +9,7 @@
     "test": "jest jest --verbose ./tests",
     "prettier": "npx prettier ./src ./scripts/seeding --write",
     "seed": "prisma migrate reset -f && tsx ./scripts/seeding/seed.ts",
+    "productionSeed": "prisma migrate reset -f && tsx ./scripts/seeding/production/seed.ts",
     "seed:up": "tsx ./scripts/seeding/seed.ts",
     "seed:down": "prisma migrate reset"
   },

@@ -67,31 +67,26 @@ model Account {
     // Email confirmation
     isEmailConfirmed Boolean   @default(false)
     privilege        Privilege @default(STUDENT)
-    lastLogin        DateTime  @default(now())
+    lastLogin        DateTime? 
 
     updatedAt DateTime @updatedAt
     createdAt DateTime @default(now())
 
     // Relations
     AccountConfirmationToken AccountConfirmationToken[]
-    accountId                Sudo[]                     @relation("accountId")
-    accountUsername          Sudo[]                     @relation("accountUsername")
+    sudo                     Sudo?                      @relation()
+    user                     User?                      @relation()
     targetUsername           Note[]                     @relation("targetUsername")
     writerUsername           Note[]                     @relation("writerUsername")
-    user                     User?                      @relation()
     Note                     Note[]
 }
 
 model Sudo {
-    id        Account @relation(name: "accountId", fields: [accountId], references: [id])
-    account   Account @relation(name: "accountUsername", fields: [username], references: [username])
-    accountId String
-    username  String
+    id        String
+   
+    account Account @relation(fields: [id], references: [id])
 
-    createdAt DateTime @default(now())
-    updateAt  DateTime @updatedAt
-
-    @@unique([accountId])
+    @@unique([id])
 }
 
 model Note {

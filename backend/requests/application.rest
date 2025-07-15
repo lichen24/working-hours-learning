@@ -27,8 +27,8 @@ POST http://localhost:3001/api/v1/application/
 Content-Type: application/json
 
 {
-    "openPositionId": "project_one_open_back",
-    "priority": 2,
+    "openPositionId": "project_one_open_front",
+    "priority": 1,
     "body": "test"
 }
 

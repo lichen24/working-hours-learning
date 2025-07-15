@@ -5,11 +5,13 @@ model Project {
     type        ProjectType   @default(INTERNAL)
     status      ProjectStatus
     isUnderNDA  Boolean
+    projectOwner String
 
     // Dates and phases
-    startDate     DateTime       @db.Date
-    endDate       DateTime?      @db.Date
-    deadLine      DateTime       @db.Date
+    applicationDeadline DateTime?
+    startDate           DateTime       @db.Date
+    endDate             DateTime?      @db.Date
+    deadLine            DateTime       @db.Date
     projectPhases ProjectPhase[]
 
     skillsInProject SkillOnProject[]
@@ -54,34 +56,23 @@ enum ProjectStatus {
 }
 
 model ProjectMemberPosition {
-    id String @id @default(uuid())
-
+    
     user   User   @relation(fields: [userId], references: [id])
     userId String
 
     projectPhase   ProjectPhase @relation(fields: [projectPhaseId], references: [id])
     projectPhaseId String
 
-    roles RolesOnProjectMembers[]
+    role   Role   @relation(fields: [roleId], references: [id])
+    roleId String
 
     joinedAt DateTime  @default(now())
     leftAt   DateTime?
 
-
+    @@unique([userId, projectPhaseId, roleId])
     @@map("users_positions")
 }
 
-model RolesOnProjectMembers {
-    projectMember   ProjectMemberPosition @relation(fields: [projectMemberId ], references: [id])
-    projectMemberId String
-    projectPhaseId  String
-
-    role   Role   @relation(fields: [roleId], references: [id])
-    roleId String
-
-    @@id([projectMemberId, roleId])
-    @@map("projectMember_roles")
-}
 
 model UsersOnNDAProject {
     userId String

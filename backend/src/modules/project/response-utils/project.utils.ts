@@ -36,7 +36,7 @@ const projectSelectInput = Prisma.validator<Prisma.ProjectSelect>()({
               account: { select: { username: true } },
             },
           },
-          roles: { select: { role: { select: { name: true } } } },
+          roleId: true,
         },
       },
     },
@@ -63,7 +63,34 @@ const projectResponseMap = (project: PrismaProjectPayload) => {
   const latestProjectPhase = project.projectPhases.reduce((max, obj) =>
     obj.phase > max.phase ? obj : max
   )
+  const membersOnProjects = latestProjectPhase.projectMembers.map((member) => ({
+    userId: member.user.id,
+    firstName: member.user.firstName,
+    lastName: member.user.lastName,
+    email: member.user.account.username,
+    roles: latestProjectPhase.projectMembers.reduce((acc: string[], mem) => {
+      if (mem.user.id == member.user.id) {
+        acc.push(mem.roleId)
+      }
+      return acc
+    }, []),
 
+    status: member.leftAt
+      ? ProjectMemberStatus.INACTIVE
+      : ProjectMemberStatus.ACTIVE,
+    joinedAt: member.joinedAt,
+    leftAt: member.leftAt,
+  }))
+  const membersOnProjectsFiltered = membersOnProjects.reduce(
+    (acc: typeof membersOnProjects, mem) => {
+      const isDuplicate = acc.some((obj) => obj.userId === mem.userId)
+      if (!isDuplicate) {
+        acc.push(mem)
+      }
+      return acc
+    },
+    []
+  )
   return {
     // Basic information
     id: project.id,
@@ -75,19 +102,7 @@ const projectResponseMap = (project: PrismaProjectPayload) => {
     languages: project.languages.map((language) => language.language),
 
     // Members
-    projectMembers: latestProjectPhase.projectMembers.map((member) => ({
-      userId: member.user.id,
-      firstName: member.user.firstName,
-      lastName: member.user.lastName,
-      email: member.user.account.username,
-      roles: member.roles.map(({ role }) => role.name),
-
-      status: member.leftAt
-        ? ProjectMemberStatus.INACTIVE
-        : ProjectMemberStatus.ACTIVE,
-      joinedAt: member.joinedAt,
-      leftAt: member.leftAt,
-    })),
+    projectMembers: membersOnProjectsFiltered,
 
     isUnderNDA: project.isUnderNDA,
 

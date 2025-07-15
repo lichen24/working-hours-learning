@@ -43,40 +43,42 @@ const getProjectNotesByProjectId = async (
   return projectNotes
 }
 
-// TODO: Add check for user existing
 const getProjectByUserId = async (
-  input: Prisma.ProjectMemberPositionWhereInput
+  input: Prisma.ProjectMemberPositionWhereInput,
+  currentOrHistory?: "current" | "history"
 ) => {
+  const filter =
+    currentOrHistory == "current"
+      ? null
+      : currentOrHistory == "history"
+        ? { not: null }
+        : undefined
+
   const projects = await client.project.findMany({
     where: {
       projectPhases: {
         some: {
           projectMembers: {
-            some: input,
+            some: {
+              userId: input.userId,
+              leftAt: filter,
+            },
           },
         },
       },
     },
-    select: userProjectsUtils.userProjectSelectInput,
-  })
-
-  return projects
-}
-
-const getProjectHistoryByUserId = async (
-  input: Prisma.ProjectMemberPositionWhereInput
-) => {
-  const projects = await client.project.findMany({
-    where: {
+    select: {
+      ...userProjectsUtils.userProjectSelectInput,
       projectPhases: {
-        some: {
+        include: {
           projectMembers: {
-            some: { userId: input.userId, leftAt: { not: null } },
+            where: { userId: input.userId },
+            select: { roleId: true, joinedAt: true, leftAt: true },
           },
         },
       },
     },
-    select: userProjectsUtils.userProjectSelectInput,
+    distinct: ["id"],
   })
 
   return projects
@@ -126,13 +128,14 @@ const createProjectNotes = async (
   })
 }
 
-const addStudentOnProject = async (
+const addStudentToProject = async (
   input: Prisma.ProjectMemberPositionUncheckedCreateInput
 ) => {
   const existingMember = await client.projectMemberPosition.findFirst({
     where: {
       userId: input.userId,
       projectPhaseId: input.projectPhaseId,
+      roleId: input.roleId,
     },
   })
 
@@ -147,9 +150,14 @@ const addStudentOnProject = async (
       "User is already in this project"
     )
   }
-
   await client.projectMemberPosition.update({
-    where: { id: existingMember.id },
+    where: {
+      userId_projectPhaseId_roleId: {
+        userId: existingMember.userId,
+        projectPhaseId: existingMember.projectPhaseId,
+        roleId: existingMember.roleId,
+      },
+    },
     data: { leftAt: null },
   })
 }
@@ -255,7 +263,11 @@ const removeStudentFromProject = async (
 
   await client.projectMemberPosition.update({
     where: {
-      id: existingMember.id,
+      userId_projectPhaseId_roleId: {
+        userId: existingMember.userId,
+        projectPhaseId: existingMember.projectPhaseId,
+        roleId: existingMember.roleId,
+      },
     },
     data: {
       leftAt: new Date(),
@@ -291,12 +303,11 @@ export const projectService = {
   getProjectById,
   getProjectNotesByProjectId,
   getProjectByUserId,
-  getProjectHistoryByUserId,
   getProjectNotesCurrentWeek,
   createProjectNotes,
   createProject,
   updateProjectNotes,
-  addStudentOnProject,
+  addStudentToProject,
   startNewPhase,
   endProject,
   updateProject,

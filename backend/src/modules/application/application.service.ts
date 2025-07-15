@@ -28,7 +28,7 @@ const getCountOfOpenApplications = async () => {
 }
 
 const rejectOpenApplications = async () => {
-  const result = await client.applicationsOnProject.updateMany({
+  await client.applicationsOnProject.updateMany({
     where: { status: "OPEN" },
     data: { status: "REJECTED" },
   })
@@ -63,7 +63,7 @@ const getUserManagerPositionInProject = async (
   return await client.projectMemberPosition.findFirst({
     where: {
       userId: manager.userId,
-      roles: { some: { roleId: "manager" } },
+      roleId: "manager",
       leftAt: null,
       projectPhase: {
         projectId: projectUniqueInput.id,
@@ -113,16 +113,12 @@ const getOpenPositionsOnProjectCount = async (
       projectPhase: { projectId: input.id },
       leftAt: null,
     },
-    include: {
-      roles: true,
-    },
   })
 
   const filledPositionsMap = filledPositions.reduce(
     (acc, pos) => {
-      pos.roles.forEach((role) => {
-        acc[role.roleId] = (acc[role.roleId] || 0) + 1
-      })
+      acc[pos.roleId] = (acc[pos.roleId] || 0) + 1
+
       return acc
     },
     {} as Record<string, number>
@@ -141,7 +137,7 @@ const getOpenPositionsOnProjectCount = async (
 }
 
 const createApplication = async (
-  input: Prisma.ApplicationsOnProjectUncheckedCreateInput
+  input: Omit<Prisma.ApplicationsOnProjectUncheckedCreateInput, "courseId">
 ) => {
   const checkExistingApplicationPriority =
     await client.applicationsOnProject.findMany({
@@ -174,9 +170,15 @@ const createApplication = async (
       "You have already applied for that position"
     )
   }
-
+  const usersCourse = await client.coursesOnStudent.findFirst({
+    where: { studentId: input.applicantId },
+    select: { courseId: true },
+  })
+  if (usersCourse == null) {
+    throw new RequestError(StatusCodes.BAD_REQUEST, "user is not on a course")
+  }
   await client.applicationsOnProject.create({
-    data: input,
+    data: { ...input, courseId: usersCourse?.courseId },
   })
 }
 

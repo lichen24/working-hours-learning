@@ -23,6 +23,9 @@ const getProjectByUserIdValidator = z.object({
   params: z.object({
     userId: z.string(),
   }),
+  query: z.object({
+    status: z.enum(["current", "history"]).optional(),
+  }),
 })
 
 const createProjectValidator = z.object({
@@ -30,6 +33,7 @@ const createProjectValidator = z.object({
     name: z.string().min(2).max(40),
     description: z.string().min(0).max(150),
     isUnderNDA: z.boolean(),
+    projectOwner: z.string().min(1).max(40),
     type: z.enum([ProjectType.INTERNAL, ProjectType.EXTERNAL]),
     status: z.enum([
       ProjectStatus.UPCOMING,
@@ -51,12 +55,13 @@ const addNoteOnProjectValidator = z.object({
   }),
 })
 
-const addStudentOnProjectValidator = z.object({
+const addStudentToProjectValidator = z.object({
   params: z.object({
     projectPhaseId: z.string(),
   }),
   body: z.object({
     userId: z.string(),
+    roleId: z.string(),
   }),
 })
 
@@ -107,7 +112,7 @@ export const projectValidator = {
   getProjectByIdValidator,
   getProjectByUserIdValidator,
   addNoteOnProjectValidator,
-  addStudentOnProjectValidator,
+  addStudentToProjectValidator,
   createProjectValidator,
   projectIdValidator,
   updateProjectValidator,

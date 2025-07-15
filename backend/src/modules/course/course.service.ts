@@ -24,14 +24,6 @@ const getCoursesByUserId = async (input: Prisma.CoursesOnStudentWhereInput) => {
   return courses
 }
 
-const getIsInternCount = async () => {
-  const isInternCount = await client.coursesOnStudent.count({
-    where: { course: { isInternship: true } },
-  })
-
-  return isInternCount
-}
-
 const getCountOfUsersOnCourse = async () => {
   const coursesWithStudentCount = await client.course.findMany({
     include: {
@@ -137,7 +129,6 @@ export const courseService = {
   getAll,
   getById,
   getCoursesByUserId,
-  getIsInternCount,
   getCountOfUsersOnCourse,
   addUserToCourse,
 }
