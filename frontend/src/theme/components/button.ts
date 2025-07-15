@@ -26,6 +26,11 @@ export const Button = defineStyleConfig({
         border: "1px solid #DE9E21",
       },
     },
+    red: {
+      bg: "firma.red",
+      color: "white",
+      border: "1px solid #EA3C3C",
+    },
     green: {
       bg: "firma.green",
       color: "white",
