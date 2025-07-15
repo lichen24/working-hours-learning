@@ -1,8 +1,9 @@
+import PGlogo from "@/assets/project-gate-full-logo.svg"
+import { ErrorMessage } from "@/components/error-message"
 import { toastBaseConfig } from "@/config/toast"
 import { Route } from "@/routes/register"
-import { userAPI } from "@/services/API/user.ts"
+import { userAPI } from "@/services/API/user"
 import { UserCreatePayload } from "@/types/user/request"
-import { displayErrorToast } from "@/utils/toast-manager"
 import {
   Box,
   Button,
@@ -11,8 +12,6 @@ import {
   Heading,
   Image,
   Link,
-  List,
-  ListItem,
   Text,
   useMediaQuery,
   useToast,
@@ -21,7 +20,6 @@ import { useRouter } from "@tanstack/react-router"
 import { HttpStatusCode, isAxiosError } from "axios"
 import { useState } from "react"
 import { ZodIssue } from "zod"
-import PGlogo from "../../assets/project-gate-full-logo.svg"
 import { LoginImg } from "../login/components/loginImg"
 import { FormContent } from "./components/form-content"
 
@@ -38,7 +36,9 @@ export const Register = () => {
   const [competenceTrackId, setCompetenceTrackId] = useState("")
   const [studyTrackId, setStudyTrackId] = useState("")
   const [enrollmentYear, setEnrollmentYear] = useState(0)
-  const [errorMessages, setErrorMessages] = useState<string[]>([])
+  const [errorMessage, setErrorMessage] = useState("")
+  const [errorTitle, setErrorTitle] = useState("")
+  const [openErrorModal, setOpenErrorModal] = useState(false)
   const [isBigScreen] = useMediaQuery("(min-width: 1920px)")
 
   const isFormFilled =
@@ -53,11 +53,9 @@ export const Register = () => {
 
   const handleRegister = async () => {
     if (password !== confirmPassword) {
-      toast({
-        ...toastBaseConfig.error,
-        title: "Password mismatch",
-        description: "Passwords don't match, please try again",
-      })
+      setErrorTitle("Password Error")
+      setErrorMessage("Passwords do not match.")
+      setOpenErrorModal(true)
       return
     }
 
@@ -74,8 +72,6 @@ export const Register = () => {
 
     try {
       await userAPI.create(userData)
-      setErrorMessages([])
-
       toast({
         ...toastBaseConfig.success,
         title: "Account created",
@@ -93,27 +89,39 @@ export const Register = () => {
             data: { error },
           } = response
 
-          if (error.name === "ZodError") {
+          if (error?.name === "ZodError") {
             const { issues }: { issues: ZodIssue[] } = error
+            // Map issue path to get error types (email, password)
+            const errorTypes = issues.map((issue) => issue.path[1])
+            const isEmailError = errorTypes.includes("email")
+            const isPasswordError = errorTypes.includes("password")
 
-            // Map the issues to display more user friendly error messages
-            const errorMessages = issues.map((issue) => issue.message)
-            setErrorMessages(errorMessages)
-            window.scrollTo({ top: 0 })
+            // TODO: Update error messages when Figma design is made
+            if (isEmailError && isPasswordError) {
+              setErrorTitle("E-mail and Password Error")
+              setErrorMessage(
+                "Please use your university e-mail address. Please ensure the password is at least 8 characters long and includes a mix of letters, numbers, and special characters."
+              )
+            } else if (isEmailError) {
+              setErrorTitle("E-mail Error")
+              setErrorMessage("Please use your university e-mail address.")
+            } else if (isPasswordError) {
+              setErrorTitle("Password Error")
+              setErrorMessage(
+                "The password does not meet security requirements. Please ensure it is at least 8 characters long and includes a mix of letters, numbers, and special characters."
+              )
+            }
+
+            setOpenErrorModal(true)
           }
         }
-      }
 
-      displayErrorToast(error, {
-        [HttpStatusCode.BadRequest]: {
-          title: "Registration failed",
-          description: "Please correct the invalid information and try again",
-        },
-        [HttpStatusCode.Conflict]: {
-          title: "Username unavailable",
-          description: "Please choose a different username",
-        },
-      })
+        if (error.status === HttpStatusCode.Conflict) {
+          setErrorTitle("E-mail Error")
+          setErrorMessage("This e-mail is already in use")
+          setOpenErrorModal(true)
+        }
+      }
     }
   }
 
@@ -160,20 +168,6 @@ export const Register = () => {
               Enter your details to register and continue with us.
             </Text>
 
-            {/* List error messages if there are any */}
-            {errorMessages.length > 0 && (
-              <Box bg="red.100" p="4" mb="4" color="red.500" textAlign="left">
-                <Text fontWeight="bold">Error</Text>
-                <List
-                  style={{ listStylePosition: "inside", listStyleType: "disc" }}
-                >
-                  {errorMessages.map((message, index) => (
-                    <ListItem key={index}>{message}</ListItem>
-                  ))}
-                </List>
-              </Box>
-            )}
-
             <FormContent
               firstName={firstName}
               lastName={lastName}
@@ -201,20 +195,7 @@ export const Register = () => {
               p="6"
               h="56px"
               fontWeight="600"
-              // If form is not fully filled, show an error message and disable the button
-              onClick={
-                isFormFilled
-                  ? handleRegister
-                  : () => {
-                      setErrorMessages([])
-                      toast({
-                        ...toastBaseConfig.error,
-                        title: "Incomplete form",
-                        description:
-                          "Please fill out all fields before submitting",
-                      })
-                    }
-              }
+              onClick={handleRegister}
               disabled={!isFormFilled}
             >
               Register
@@ -228,6 +209,15 @@ export const Register = () => {
             </Text>
           </Flex>
         </Center>
+        {openErrorModal && (
+          <ErrorMessage
+            title={errorTitle}
+            description={errorMessage}
+            closeModal={() => {
+              setOpenErrorModal(false)
+            }}
+          />
+        )}
       </Flex>
     </Box>
   )

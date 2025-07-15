@@ -20,6 +20,8 @@ interface Props {
   isRequired?: boolean
   dropDownOptions: CompetenceTrack[] | string[]
   onChange: (value: string) => void
+  width: string
+  studentTrackValue?: string
 }
 
 export const DropdownList = ({
@@ -28,8 +30,12 @@ export const DropdownList = ({
   dropDownOptions,
   isRequired,
   onChange,
+  width,
+  studentTrackValue,
 }: Props) => {
-  const [value, setValue] = useState("Select...")
+  const [value, setValue] = useState(
+    studentTrackValue ? studentTrackValue : "Select..."
+  )
 
   const currentYear = new Date().getFullYear()
   const pastYears = 8
@@ -53,7 +59,7 @@ export const DropdownList = ({
               mr="2"
               minHeight="62px"
               minWidth="62px"
-              bg="#F8F9FA"
+              bg="gray.50"
               border="1px solid #E9ECEF"
               borderRadius="full"
               display="flex"
@@ -66,8 +72,8 @@ export const DropdownList = ({
               variant="white"
               border="none"
               color="firma.text"
-              h="50px"
-              w="256px"
+              h="56px"
+              w={width}
               textAlign="left"
               _hover={{ boxShadow: "none" }}
             >
@@ -86,15 +92,15 @@ export const DropdownList = ({
                 overflow="hidden"
               >
                 <Box overflow="hidden" whiteSpace="nowrap">
-                  <Text fontSize="20px" maxWidth="175px" isTruncated>
-                    {value}
+                  <Text fontSize="20px" maxW={width} isTruncated>
+                    {studentTrackValue ? studentTrackValue : value}
                   </Text>
                 </Box>
                 <BsChevronDown />
               </Flex>
             </MenuButton>
 
-            <MenuList>
+            <MenuList w={width}>
               {heading === "Year of Starting Studies"
                 ? yearsArray.map((year) => (
                     <MenuItem
