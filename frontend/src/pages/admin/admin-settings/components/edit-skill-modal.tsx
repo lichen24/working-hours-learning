@@ -1,13 +1,12 @@
 import { toastBaseConfig } from "@/config/toast"
 import { AdminModal } from "@/pages/admin/components/admin-modal"
 import { ConfirmationModal } from "@/pages/admin/components/confirmation-modal"
-import { InputField } from "@/pages/admin/components/text-input"
 import { skillAPI } from "@/services/API/skill"
 import { Skill } from "@/types/skill/response"
 import { Box, useToast } from "@chakra-ui/react"
 import { useState } from "react"
 import { SkillInputField, TextFieldLabel } from "./input-field"
-
+import { InputField } from "./input-field"
 interface Props {
   setEditSkillModalOpen: (value: boolean) => void
   selectedSkill: Skill

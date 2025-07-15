@@ -1,6 +1,5 @@
 import { toastBaseConfig } from "@/config/toast"
 import { AdminModal } from "@/pages/admin/components/admin-modal"
-import { InputField } from "@/pages/admin/components/text-input"
 import { skillAPI } from "@/services/API/skill"
 import { SkillType } from "@/types/skill/enums"
 import { displayErrorToast } from "@/utils/toast-manager"
@@ -8,7 +7,7 @@ import { Box, useToast } from "@chakra-ui/react"
 import { HttpStatusCode } from "axios"
 import { useState } from "react"
 import { SkillInputField, TextFieldLabel } from "./input-field"
-
+import { TextInput } from "../../components/text-input"
 interface Props {
   closeModal: (value: boolean) => void
 }
@@ -48,7 +47,7 @@ export const CreateSkillModal = ({ closeModal }: Props) => {
         mb="0"
         modalContent={
           <>
-            <InputField
+            <TextInput
               placeholder="Enter Skill Name"
               type="text"
               label="Skill Name"
