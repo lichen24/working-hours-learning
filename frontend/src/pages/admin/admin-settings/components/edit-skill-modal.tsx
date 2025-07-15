@@ -1,79 +1,128 @@
-import React, { useState } from "react"
-import {
-  Heading,
-  Modal,
-  ModalOverlay,
-  ModalContent,
-  ModalHeader,
-  ModalBody,
-  ModalCloseButton,
-  ModalFooter,
-  Button,
-  Divider,
-  Box,
-} from "@chakra-ui/react"
-import { InputField, SkillInputField, TextFieldLabel } from "./input-field"
-import { SkillType } from "@/types/skill/enums"
+import { toastBaseConfig } from "@/config/toast"
+import { AdminModal } from "@/pages/admin/components/admin-modal"
+import { ConfirmationModal } from "@/pages/admin/components/confirmation-modal"
+import { InputField } from "@/pages/admin/components/text-input"
+import { skillAPI } from "@/services/API/skill"
+import { Skill } from "@/types/skill/response"
+import { Box, useToast } from "@chakra-ui/react"
+import { useState } from "react"
+import { SkillInputField, TextFieldLabel } from "./input-field"
 
 interface Props {
-  closeModal: (value: boolean) => void
+  setEditSkillModalOpen: (value: boolean) => void
+  selectedSkill: Skill
+  onDeleteSuccess: (deletedId: string) => void
+  onUpdateSuccess: (updatedSkill: Skill) => void
 }
 
-export const EditSkillModal = ({ closeModal }: Props) => {
-  const [skillType, setSkillType] = useState(SkillType.SOFTSKILL)
+export const EditSkillModal = ({
+  setEditSkillModalOpen,
+  selectedSkill,
+  onDeleteSuccess,
+  onUpdateSuccess,
+}: Props) => {
+  const toast = useToast()
+  const [skill, setSkill] = useState(selectedSkill.name)
+  const [skillType, setSkillType] = useState(selectedSkill.type)
+  const [openConfirmModal, setOpenConfirmModal] = useState(false)
+  const [openDeleteModal, setOpenDeleteModal] = useState(false)
+
+  const editSkill = async () => {
+    const updatedSkill = { ...selectedSkill, name: skill, type: skillType }
+
+    try {
+      await skillAPI.updateById(selectedSkill.id, updatedSkill)
+      setEditSkillModalOpen(false)
+      onUpdateSuccess(updatedSkill)
+
+      toast({
+        ...toastBaseConfig.success,
+        title: "Skill updated",
+        description: "The skill was updated successfully",
+      })
+    } catch (error) {
+      console.error("Error updating skill:", error)
+    }
+  }
+
+  const deleteSkill = async () => {
+    try {
+      await skillAPI.deleteById(selectedSkill.id)
+      setEditSkillModalOpen(false)
+      onDeleteSuccess(selectedSkill.id)
+
+      toast({
+        ...toastBaseConfig.success,
+        title: "Skill deleted",
+        description: "The skill was deleted successfully",
+      })
+    } catch (error) {
+      console.error("Error deleting skill:", error)
+    }
+  }
+
+  if (openConfirmModal) {
+    return (
+      <ConfirmationModal
+        closeModal={setOpenConfirmModal}
+        onSave={editSkill}
+        title="Edit Skill"
+        action="Edit"
+        subject="this skill"
+      />
+    )
+  }
+
+  if (openDeleteModal) {
+    return (
+      <ConfirmationModal
+        closeModal={setOpenDeleteModal}
+        onSave={deleteSkill}
+        title="Delete Skill"
+        action="Delete"
+        subject="this skill"
+        color="firma.red"
+      />
+    )
+  }
 
   return (
-    <Modal isOpen={true} onClose={() => closeModal(false)} size="xl">
-      <ModalOverlay bg="blackAlpha.600" />
-      <ModalContent borderRadius="none" maxW="700px" h="540px" p="20px">
-        <ModalHeader mt="30px">
-          <ModalCloseButton
-            m="30px 20px 0 0"
-            bg="#EA3C3C"
-            border="0"
-            color="white"
-            _hover={{ boxShadow: "0 1px 5px #EA3C3C" }}
-            _focus={{ bg: "#EA3C3C" }}
-          />
-          <Heading fontSize="30px" lineHeight="40px">
-            Edit Skill
-          </Heading>
-          <Divider my="15px" />
-        </ModalHeader>
-
-        <ModalBody>
-          <InputField
-            placeholder="Enter Skill Name"
-            type="text"
-            label="Skill Name"
-            width="100%"
-          />
-          <Box mt="20px">
-            <TextFieldLabel label="Select Skill Type" />
-            <SkillInputField
-              skillType={skillType}
-              onSkillChange={(value) => setSkillType(value)}
+    <Box>
+      <AdminModal
+        closeModal={() => setEditSkillModalOpen(false)}
+        heading="Edit Skill"
+        deleteButton
+        contentGap="3rem"
+        mb="0"
+        modalContent={
+          <>
+            <InputField
+              placeholder="Enter Skill Name"
+              type="text"
+              label="Skill Name"
+              value={skill}
+              onChange={(e) => {
+                setSkill(e.target.value)
+              }}
+              w="50%"
             />
-          </Box>
-        </ModalBody>
 
-        <ModalFooter justifyContent="center" flexDirection="column">
-          <Divider />
-          <Box mt="10px">
-            <Button w="120px" h="48px">
-              Save
-            </Button>
-            <Button
-              w="120px"
-              h="48px"
-              variant="white"
-              onClick={() => closeModal(false)}
-            >
-              Cancel
-            </Button>
-          </Box>
-        </ModalFooter>
-      </ModalContent>
-    </Modal>
+            <Box>
+              <TextFieldLabel label="Select Skill Type" />
+              <SkillInputField
+                skillType={skillType}
+                onSkillChange={(value) => setSkillType(value)}
+              />
+            </Box>
+          </>
+        }
+        onSave={() => {
+          setOpenConfirmModal(true)
+        }}
+        onDelete={() => {
+          setOpenDeleteModal(true)
+        }}
+      />
+    </Box>
   )
 }
