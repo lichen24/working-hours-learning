@@ -52,6 +52,7 @@ CREATE TABLE "projects_applications" (
     "applicantId" TEXT NOT NULL,
     "projectId" TEXT NOT NULL,
     "roleId" TEXT NOT NULL,
+    "courseId" TEXT NOT NULL,
 
     CONSTRAINT "projects_applications_pkey" PRIMARY KEY ("id")
 );
@@ -94,7 +95,6 @@ CREATE TABLE "courses" (
     "id" TEXT NOT NULL,
     "name" TEXT NOT NULL,
     "isActive" BOOLEAN NOT NULL,
-    "isInternship" BOOLEAN NOT NULL,
     "priorityIndex" SERIAL NOT NULL,
     "requiredHours" INTEGER NOT NULL,
 
@@ -180,6 +180,8 @@ CREATE TABLE "projects" (
     "type" "ProjectType" NOT NULL DEFAULT 'INTERNAL',
     "status" "ProjectStatus" NOT NULL,
     "isUnderNDA" BOOLEAN NOT NULL,
+    "projectOwner" TEXT NOT NULL,
+    "applicationDeadline" TIMESTAMP(3),
     "startDate" DATE NOT NULL,
     "endDate" DATE,
     "deadLine" DATE NOT NULL,
@@ -200,22 +202,11 @@ CREATE TABLE "project_phases" (
 
 -- CreateTable
 CREATE TABLE "users_positions" (
-    "id" TEXT NOT NULL,
     "userId" TEXT NOT NULL,
     "projectPhaseId" TEXT NOT NULL,
-    "joinedAt" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP,
-    "leftAt" TIMESTAMP(3),
-
-    CONSTRAINT "users_positions_pkey" PRIMARY KEY ("id")
-);
-
--- CreateTable
-CREATE TABLE "projectMember_roles" (
-    "projectMemberId" TEXT NOT NULL,
-    "projectPhaseId" TEXT NOT NULL,
     "roleId" TEXT NOT NULL,
-
-    CONSTRAINT "projectMember_roles_pkey" PRIMARY KEY ("projectMemberId","roleId")
+    "joinedAt" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    "leftAt" TIMESTAMP(3)
 );
 
 -- CreateTable
@@ -281,9 +272,7 @@ CREATE TABLE "SkillsOnOpenPositions" (
 -- CreateTable
 CREATE TABLE "project_skills" (
     "skillId" TEXT NOT NULL,
-    "projectId" TEXT NOT NULL,
-
-    CONSTRAINT "project_skills_pkey" PRIMARY KEY ("skillId","projectId")
+    "projectId" TEXT NOT NULL
 );
 
 -- CreateTable
@@ -362,7 +351,7 @@ CREATE TABLE "Account" (
     "password" TEXT NOT NULL,
     "isEmailConfirmed" BOOLEAN NOT NULL DEFAULT false,
     "privilege" "Privilege" NOT NULL DEFAULT 'STUDENT',
-    "lastLogin" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    "lastLogin" TIMESTAMP(3),
     "updatedAt" TIMESTAMP(3) NOT NULL,
     "createdAt" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP,
 
@@ -371,10 +360,7 @@ CREATE TABLE "Account" (
 
 -- CreateTable
 CREATE TABLE "Sudo" (
-    "accountId" TEXT NOT NULL,
-    "username" TEXT NOT NULL,
-    "createdAt" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP,
-    "updateAt" TIMESTAMP(3) NOT NULL
+    "id" TEXT NOT NULL
 );
 
 -- CreateTable
@@ -498,13 +484,10 @@ CREATE TABLE "playbook_entries" (
 );
 
 -- CreateIndex
-CREATE UNIQUE INDEX "project_open_positions_projectId_roleId_skillId_key" ON "project_open_positions"("projectId", "roleId", "skillId");
+CREATE UNIQUE INDEX "project_open_positions_projectId_roleId_key" ON "project_open_positions"("projectId", "roleId");
 
 -- CreateIndex
-CREATE UNIQUE INDEX "projects_applications_priority_applicantId_key" ON "projects_applications"("priority", "applicantId");
-
--- CreateIndex
-CREATE UNIQUE INDEX "projects_applications_applicantId_roleId_projectId_key" ON "projects_applications"("applicantId", "roleId", "projectId");
+CREATE UNIQUE INDEX "projects_applications_priority_applicantId_courseId_key" ON "projects_applications"("priority", "applicantId", "courseId");
 
 -- CreateIndex
 CREATE UNIQUE INDEX "courses_name_key" ON "courses"("name");
@@ -522,7 +505,13 @@ CREATE UNIQUE INDEX "management_on_user_userId_key" ON "management_on_user"("use
 CREATE UNIQUE INDEX "projects_name_key" ON "projects"("name");
 
 -- CreateIndex
+CREATE UNIQUE INDEX "users_positions_userId_projectPhaseId_roleId_key" ON "users_positions"("userId", "projectPhaseId", "roleId");
+
+-- CreateIndex
 CREATE UNIQUE INDEX "project_notes_noteId_key" ON "project_notes"("noteId");
+
+-- CreateIndex
+CREATE UNIQUE INDEX "project_skills_skillId_projectId_key" ON "project_skills"("skillId", "projectId");
 
 -- CreateIndex
 CREATE UNIQUE INDEX "user_settings_userId_key" ON "user_settings"("userId");
@@ -543,7 +532,7 @@ CREATE UNIQUE INDEX "users_id_key" ON "users"("id");
 CREATE UNIQUE INDEX "Account_username_key" ON "Account"("username");
 
 -- CreateIndex
-CREATE UNIQUE INDEX "Sudo_accountId_key" ON "Sudo"("accountId");
+CREATE UNIQUE INDEX "Sudo_id_key" ON "Sudo"("id");
 
 -- CreateIndex
 CREATE UNIQUE INDEX "study_tracks_shortName_key" ON "study_tracks"("shortName");
@@ -574,6 +563,9 @@ ALTER TABLE "projects_applications" ADD CONSTRAINT "projects_applications_projec
 
 -- AddForeignKey
 ALTER TABLE "projects_applications" ADD CONSTRAINT "projects_applications_roleId_fkey" FOREIGN KEY ("roleId") REFERENCES "roles"("id") ON DELETE RESTRICT ON UPDATE CASCADE;
+
+-- AddForeignKey
+ALTER TABLE "projects_applications" ADD CONSTRAINT "projects_applications_courseId_fkey" FOREIGN KEY ("courseId") REFERENCES "courses"("id") ON DELETE RESTRICT ON UPDATE CASCADE;
 
 -- AddForeignKey
 ALTER TABLE "peer_assessments" ADD CONSTRAINT "peer_assessments_assessorId_fkey" FOREIGN KEY ("assessorId") REFERENCES "users"("id") ON DELETE RESTRICT ON UPDATE CASCADE;
@@ -630,10 +622,7 @@ ALTER TABLE "users_positions" ADD CONSTRAINT "users_positions_userId_fkey" FOREI
 ALTER TABLE "users_positions" ADD CONSTRAINT "users_positions_projectPhaseId_fkey" FOREIGN KEY ("projectPhaseId") REFERENCES "project_phases"("id") ON DELETE RESTRICT ON UPDATE CASCADE;
 
 -- AddForeignKey
-ALTER TABLE "projectMember_roles" ADD CONSTRAINT "projectMember_roles_projectMemberId_fkey" FOREIGN KEY ("projectMemberId") REFERENCES "users_positions"("id") ON DELETE RESTRICT ON UPDATE CASCADE;
-
--- AddForeignKey
-ALTER TABLE "projectMember_roles" ADD CONSTRAINT "projectMember_roles_roleId_fkey" FOREIGN KEY ("roleId") REFERENCES "roles"("id") ON DELETE RESTRICT ON UPDATE CASCADE;
+ALTER TABLE "users_positions" ADD CONSTRAINT "users_positions_roleId_fkey" FOREIGN KEY ("roleId") REFERENCES "roles"("id") ON DELETE RESTRICT ON UPDATE CASCADE;
 
 -- AddForeignKey
 ALTER TABLE "users_on_nda_projects" ADD CONSTRAINT "users_on_nda_projects_userId_fkey" FOREIGN KEY ("userId") REFERENCES "users"("id") ON DELETE RESTRICT ON UPDATE CASCADE;
@@ -693,10 +682,7 @@ ALTER TABLE "users" ADD CONSTRAINT "users_id_fkey" FOREIGN KEY ("id") REFERENCES
 ALTER TABLE "user_confirmation_tokens" ADD CONSTRAINT "user_confirmation_tokens_accountId_fkey" FOREIGN KEY ("accountId") REFERENCES "Account"("id") ON DELETE RESTRICT ON UPDATE CASCADE;
 
 -- AddForeignKey
-ALTER TABLE "Sudo" ADD CONSTRAINT "Sudo_accountId_fkey" FOREIGN KEY ("accountId") REFERENCES "Account"("id") ON DELETE RESTRICT ON UPDATE CASCADE;
-
--- AddForeignKey
-ALTER TABLE "Sudo" ADD CONSTRAINT "Sudo_username_fkey" FOREIGN KEY ("username") REFERENCES "Account"("username") ON DELETE RESTRICT ON UPDATE CASCADE;
+ALTER TABLE "Sudo" ADD CONSTRAINT "Sudo_id_fkey" FOREIGN KEY ("id") REFERENCES "Account"("id") ON DELETE RESTRICT ON UPDATE CASCADE;
 
 -- AddForeignKey
 ALTER TABLE "Note" ADD CONSTRAINT "Note_userTarget_fkey" FOREIGN KEY ("userTarget") REFERENCES "Account"("id") ON DELETE RESTRICT ON UPDATE CASCADE;

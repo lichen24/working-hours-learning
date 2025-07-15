@@ -10,8 +10,8 @@ GET http://localhost:3001/api/v1/project/project_one
 ### Get project notes by project ID
 GET http://localhost:3001/api/v1/project/project-notes/project_four
 
-### Get a projects by user's ID
-GET http://localhost:3001/api/v1/project/user/student
+### Get a projects by user's ID 
+GET http://localhost:3001/api/v1/project/user/student?status=current
 
 ### Get a projects history by user ID
 GET http://localhost:3001/api/v1/project/user/student/history
@@ -84,7 +84,8 @@ DELETE http://localhost:3001/api/v1/project/project_one_phase_one/remove
 Content-Type: application/json
 
 {
-    "userId": "qa"
+    "userId": "student",
+    "roleId": "designer"
 }
 
 ### Delete an existing project by it's ID

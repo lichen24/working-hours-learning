@@ -33,8 +33,7 @@ const heartbeat = async (req: Request, res: Response) => {
   })
 
   const course = coursesOnStudent.find(
-    (courseOnStudent) =>
-      courseOnStudent.course.isActive && courseOnStudent.course.isInternship
+    (courseOnStudent) => courseOnStudent.course.isActive
   )
 
   res

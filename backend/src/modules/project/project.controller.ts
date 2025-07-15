@@ -48,22 +48,11 @@ const getProjectsByUserId = async (req: Request, res: Response) => {
   const { userId } = req.params as z.infer<
     typeof projectValidator.getProjectByUserIdValidator
   >["params"]
-
-  const projects = await projectService.getProjectByUserId({ userId })
-  const mappedProjects = projects.map(userProjectsUtils.userProjectResponseMap)
-
-  res.status(StatusCodes.OK).json(mappedProjects)
-}
-
-const getProjectHistoryByUserId = async (req: Request, res: Response) => {
-  const { userId } = req.params as z.infer<
+  const { status } = req.query as z.infer<
     typeof projectValidator.getProjectByUserIdValidator
-  >["params"]
-
-  const projects = await projectService.getProjectHistoryByUserId({ userId })
-  const mappedProjects = projects.map(
-    userProjectsUtils.userProjectHistoryResponseMap
-  )
+  >["query"]
+  const projects = await projectService.getProjectByUserId({ userId }, status)
+  const mappedProjects = projects.map(userProjectsUtils.userProjectResponseMap)
 
   res.status(StatusCodes.OK).json(mappedProjects)
 }
@@ -141,16 +130,16 @@ const updateProjectNotesByNoteId = async (req: Request, res: Response) => {
   res.sendStatus(StatusCodes.NO_CONTENT)
 }
 
-const addStudentOnProjectByPhaseId = async (req: Request, res: Response) => {
+const addStudentToProjectByPhaseId = async (req: Request, res: Response) => {
   const { projectPhaseId } = req.params as z.infer<
-    typeof projectValidator.addStudentOnProjectValidator
+    typeof projectValidator.addStudentToProjectValidator
   >["params"]
 
-  const { userId } = req.body as z.infer<
-    typeof projectValidator.addStudentOnProjectValidator
+  const { userId, roleId } = req.body as z.infer<
+    typeof projectValidator.addStudentToProjectValidator
   >["body"]
 
-  await projectService.addStudentOnProject({ projectPhaseId, userId })
+  await projectService.addStudentToProject({ projectPhaseId, userId, roleId })
 
   res.sendStatus(StatusCodes.CREATED)
 }
@@ -193,11 +182,11 @@ const removeStudentFromProjectByPhaseId = async (
   res: Response
 ) => {
   const { projectPhaseId } = req.params as z.infer<
-    typeof projectValidator.addStudentOnProjectValidator
+    typeof projectValidator.addStudentToProjectValidator
   >["params"]
 
   const { userId } = req.body as z.infer<
-    typeof projectValidator.addStudentOnProjectValidator
+    typeof projectValidator.addStudentToProjectValidator
   >["body"]
 
   await projectService.removeStudentFromProject({ projectPhaseId, userId })
@@ -231,12 +220,11 @@ export const projectController = {
   getProjectById,
   getProjectNotesById,
   getProjectsByUserId,
-  getProjectHistoryByUserId,
   getProjectNotesCurrentWeek,
   createProject,
   createProjectNoteById,
   updateProjectNotesByNoteId,
-  addStudentOnProjectByPhaseId,
+  addStudentToProjectByPhaseId,
   startNewPhaseById,
   endProjectById,
   updateProjectById,

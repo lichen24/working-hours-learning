@@ -28,7 +28,7 @@ model Role {
     openPositionsOnProject OpenPositionsOnProject[]
     projectWork            ProjectWork[]
     rolesOnSkills          RolesOnSkills[]
-    projectMemberRoles     RolesOnProjectMembers[]
+    projectMemberPosition  ProjectMemberPosition[]
 
     @@map("roles")
 }
@@ -83,7 +83,7 @@ model SkillOnProject {
     project   Project @relation(fields: [projectId], references: [id])
     projectId String
 
-    @@id([skillId, projectId])
+    @@unique([skillId, projectId])
     @@map("project_skills")
 }
 

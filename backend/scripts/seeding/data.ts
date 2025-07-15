@@ -18,7 +18,6 @@ import {
   ProjectWeek,
   ProjectWork,
   RoleType,
-  RolesOnProjectMembers,
   SelfAssessment,
   Semester,
   WorkType,
@@ -32,10 +31,8 @@ const PASSWORD = bcrypt.hashSync("password", 10)
 export type CreateUserSeed = Prisma.UserCreateInput & { account: Account }
 export type CreateManagementOnUserSeed = ManagementOnUser
 export type CreateOpenPositionSeed = OpenPositionsOnProject
-export type CreateMemberPositionSeed = ProjectMemberPosition & {
-  roles: string[]
-}
-export type CreateProjectRolesSeed = RolesOnProjectMembers
+export type CreateMemberPositionSeed = ProjectMemberPosition
+export type CreateProjectRolesSeed = ProjectMemberPosition
 export type CreateProjectApplicationSeed = ApplicationsOnProject
 export type CreatePeerAssessmentSeed = PeerAssessment
 export type CreateSelfAssessmentSeed = SelfAssessment
@@ -242,11 +239,13 @@ export const hardcodedManagementTeam: CreateManagementOnUserSeed[] = [
 export const hardcodedProjects: CreateProjectSeed[] = [
   {
     id: "project_one",
+    projectOwner: faker.person.fullName(),
     name: faker.science.chemicalElement().name,
     description: faker.lorem.paragraph(),
     type: ProjectType.INTERNAL,
     status: ProjectStatus.UPCOMING,
     startDate: new Date("2023-11-21"),
+    applicationDeadline: new Date("2023-12-21"),
     endDate: new Date("2024-11-21"),
     deadLine: new Date(),
     projectPhases: [
@@ -261,11 +260,13 @@ export const hardcodedProjects: CreateProjectSeed[] = [
   },
   {
     id: "project_two",
+    projectOwner: faker.person.fullName(),
     name: faker.science.chemicalElement().name,
     description: faker.lorem.paragraph(),
     type: ProjectType.EXTERNAL,
     status: ProjectStatus.COMPLETED,
     startDate: new Date("2023-01-21"),
+    applicationDeadline: new Date("2023-2-21"),
     endDate: new Date("2024-11-21"),
     deadLine: new Date(),
     projectPhases: [
@@ -280,11 +281,13 @@ export const hardcodedProjects: CreateProjectSeed[] = [
   },
   {
     id: "project_three",
+    projectOwner: faker.person.fullName(),
     name: faker.science.chemicalElement().name,
     description: faker.lorem.paragraph(),
     type: ProjectType.EXTERNAL,
     status: ProjectStatus.UPCOMING,
     startDate: new Date("2023-11-21"),
+    applicationDeadline: new Date("2023-12-21"),
     endDate: null,
     deadLine: new Date(),
     projectPhases: [
@@ -299,12 +302,14 @@ export const hardcodedProjects: CreateProjectSeed[] = [
   },
   {
     id: "project_four",
+    projectOwner: faker.person.fullName(),
     name: faker.science.chemicalElement().name,
     description: faker.lorem.paragraph(),
     type: ProjectType.INTERNAL,
     status: ProjectStatus.ONGOING,
     startDate: new Date("2023-11-21"),
     endDate: new Date("2024-11-21"),
+    applicationDeadline: new Date("2023-12-21"),
     deadLine: new Date(),
     projectPhases: [
       {
@@ -344,6 +349,11 @@ export const hardcodedCompetenceTracks = [
   { id: "embo", fullName: "Embedded systems", shortName: "S" },
   { id: "ehea", fullName: "Health technology", shortName: "H" },
   { id: "dncs", fullName: "Cyber security", shortName: "T" },
+  {
+    id: "swis",
+    fullName: "Software development and information systems",
+    shortName: "swis",
+  },
 ]
 
 export const hardcodedRoles = [
@@ -462,7 +472,6 @@ export const hardcodedCourse: CreateCourseSeed[] = [
     id: "intern",
     name: "Internship",
     isActive: true,
-    isInternship: true,
     priorityIndex: 1,
     requiredHours: 270,
   },
@@ -470,7 +479,6 @@ export const hardcodedCourse: CreateCourseSeed[] = [
     id: "advanced",
     name: "Advanced ICT Projects",
     isActive: true,
-    isInternship: false,
     priorityIndex: 2,
     requiredHours: 130,
   },
@@ -478,7 +486,6 @@ export const hardcodedCourse: CreateCourseSeed[] = [
     id: "ICT",
     name: "ICT Projects",
     isActive: true,
-    isInternship: false,
     priorityIndex: 3,
     requiredHours: 110,
   },
@@ -486,7 +493,6 @@ export const hardcodedCourse: CreateCourseSeed[] = [
     id: "intro",
     name: "Introduction to ICT Projects",
     isActive: false,
-    isInternship: false,
     priorityIndex: 4,
     requiredHours: 83,
   },
@@ -494,7 +500,6 @@ export const hardcodedCourse: CreateCourseSeed[] = [
     id: "thesis",
     name: "Thesis",
     isActive: true,
-    isInternship: false,
     priorityIndex: 5,
     requiredHours: 400,
   },
@@ -502,7 +507,6 @@ export const hardcodedCourse: CreateCourseSeed[] = [
     id: "free_hours",
     name: "Free Hours",
     isActive: false,
-    isInternship: false,
     priorityIndex: 9,
     requiredHours: 0,
   },
@@ -510,7 +514,6 @@ export const hardcodedCourse: CreateCourseSeed[] = [
     id: "no_course",
     name: "Not on a course",
     isActive: false,
-    isInternship: false,
     priorityIndex: 99,
     requiredHours: 0,
   },
@@ -518,19 +521,18 @@ export const hardcodedCourse: CreateCourseSeed[] = [
 
 const getRandomRoles = () => {
   const roles = ["frontend", "backend", "designer"]
-  const shuffledRoles = roles.sort(() => 0.5 - Math.random())
-  return shuffledRoles.slice(0, 2)
+  const i = Math.floor(Math.random() * 3)
+  return roles[i]
 }
 
 export const hardcodedProjectPositions: CreateMemberPositionSeed[] = []
 for (const project of hardcodedProjects) {
   hardcodedProjectPositions.push({
-    id: uuid(),
     userId: "project_manager",
     projectPhaseId: project.projectPhases[0].id!,
     joinedAt: new Date("2023-11-30"),
     leftAt: null,
-    roles: ["manager"],
+    roleId: "manager",
   })
 
   hardcodedProjectPositions.push({
@@ -538,8 +540,7 @@ for (const project of hardcodedProjects) {
     projectPhaseId: project.projectPhases[0].id!,
     joinedAt: new Date("2023-11-30"),
     leftAt: null,
-    roles: getRandomRoles(),
-    id: uuid(),
+    roleId: getRandomRoles(),
   })
 
   for (let i = 0; i < 4; i++) {
@@ -550,15 +551,14 @@ for (const project of hardcodedProjects) {
       projectPhaseId: project.projectPhases[0].id!,
       joinedAt: new Date("2023-11-30"),
       leftAt: null,
-      roles: getRandomRoles(),
-      id: uuid(),
+      roleId: getRandomRoles(),
     })
   }
 }
 
 export const hardcodedProjectApplications: CreateProjectApplicationSeed[] = [
   {
-    id: "",
+    id: "1",
     priority: 1,
     status: ApplicationStatus.OPEN,
     body: faker.lorem.sentences(2),
@@ -566,9 +566,10 @@ export const hardcodedProjectApplications: CreateProjectApplicationSeed[] = [
     applicantId: uuid(),
     projectId: "",
     roleId: "",
+    courseId: "advanced",
   },
   {
-    id: "",
+    id: "2",
     priority: 2,
     body: faker.lorem.sentences(2),
     status: ApplicationStatus.ACCEPTED,
@@ -576,9 +577,10 @@ export const hardcodedProjectApplications: CreateProjectApplicationSeed[] = [
     applicantId: uuid(),
     projectId: "",
     roleId: "",
+    courseId: "intern",
   },
   {
-    id: "",
+    id: "3",
     priority: 3,
     body: faker.lorem.sentences(2),
     status: ApplicationStatus.REJECTED,
@@ -586,6 +588,7 @@ export const hardcodedProjectApplications: CreateProjectApplicationSeed[] = [
     applicantId: uuid(),
     projectId: "",
     roleId: "",
+    courseId: "ITC",
   },
 ]
 

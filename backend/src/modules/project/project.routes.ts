@@ -63,14 +63,6 @@ projectRouter.get(
   projectController.getProjectsByUserId
 )
 
-// Fetch project history by user ID
-projectRouter.get(
-  "/user/:userId/history",
-  authMiddleware.verifyOrThrow,
-  validator(projectValidator.getProjectByUserIdValidator),
-  projectController.getProjectHistoryByUserId
-)
-
 // Create a new project
 projectRouter.post(
   "/",
@@ -85,8 +77,8 @@ projectRouter.post(
   "/:projectPhaseId/add",
   authMiddleware.verifyOrThrow,
   permissionMiddleware.isAdmin,
-  validator(projectValidator.addStudentOnProjectValidator),
-  projectController.addStudentOnProjectByPhaseId
+  validator(projectValidator.addStudentToProjectValidator),
+  projectController.addStudentToProjectByPhaseId
 )
 
 // Start a new phase for a project
@@ -140,7 +132,7 @@ projectRouter.delete(
   "/:projectPhaseId/remove",
   authMiddleware.verifyOrThrow,
   permissionMiddleware.isAdmin,
-  validator(projectValidator.addStudentOnProjectValidator),
+  validator(projectValidator.addStudentToProjectValidator),
   projectController.removeStudentFromProjectByPhaseId
 )
 

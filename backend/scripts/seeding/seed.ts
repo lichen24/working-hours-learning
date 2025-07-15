@@ -229,14 +229,7 @@ async function main() {
       await client.projectMemberPosition.create({
         data: {
           ...memberPosition,
-          roles: {
-            createMany: {
-              data: memberPosition.roles.map((roleId) => ({
-                roleId,
-                projectPhaseId: memberPosition.projectPhaseId,
-              })),
-            },
-          },
+          roleId: memberPosition.roleId,
         },
       })
       console.log(
@@ -261,6 +254,10 @@ async function main() {
     const role = hardcodedRoles[i % 4]
     const application = hardcodedProjectApplications[i % 3]
     const applicationId = "application_" + i
+    const courseIds = await client.course.findMany({
+      select: { id: true },
+    })
+    const randomInt = Math.floor(Math.random() * courseIds.length)
     const status = randomItem(statusTypes)
 
     try {
@@ -272,6 +269,7 @@ async function main() {
           applicantId: randomUser.account.id,
           projectId: project.id,
           roleId: role.id,
+          courseId: courseIds[randomInt].id,
         },
       })
       console.log(`Created application on "${project.id}"`)

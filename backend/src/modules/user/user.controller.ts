@@ -33,7 +33,7 @@ const getUserById = async (req: Request, res: Response) => {
 
     const course = coursesOnStudent.find(
       (courseOnStudent) =>
-        courseOnStudent.course.isActive && courseOnStudent.course.isInternship
+        courseOnStudent.course.isActive
     )
 
     res
@@ -52,7 +52,7 @@ const getUserById = async (req: Request, res: Response) => {
 
   const course = coursesOnStudent.find(
     (courseOnStudent) =>
-      courseOnStudent.course.isActive && courseOnStudent.course.isInternship
+      courseOnStudent.course.isActive 
   )
 
   res.status(StatusCodes.OK).json(userUtils.accountResponseMap(user, !!course))
@@ -64,12 +64,7 @@ const getAvailableForProjectCount = async (req: Request, res: Response) => {
   if (query.countOf == "AVAILABLE") {
     const isAvailableCount = await userService.getIsAvailableCount()
     res.status(StatusCodes.OK).json(isAvailableCount)
-  }
-
-  if (query.countOf == "INTERN") {
-    const isInternCount = await courseService.getIsInternCount()
-    res.status(StatusCodes.OK).json(isInternCount)
-  }
+  } 
 }
 
 const getUsersAdminByActivityStatus = async (req: Request, res: Response) => {

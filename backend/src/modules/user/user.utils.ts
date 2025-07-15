@@ -222,6 +222,5 @@ export const userUtils = {
 
   accountResponseMap,
   accountSimpleResponseMap,
-
   isCommonPassword,
 }
