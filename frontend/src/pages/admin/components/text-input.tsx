@@ -1,0 +1,61 @@
+import { Flex, FormControl, Input, Text } from "@chakra-ui/react"
+
+interface Props {
+  placeholder: string
+  type: string
+  label: string
+  w?: string
+  value?: string
+  isRequired?: boolean
+  bg?: string
+  borderColor?: string
+  borderRadius?: string
+  onChange: (e: React.ChangeEvent<HTMLInputElement>) => void
+}
+
+export const TextInput = ({
+  placeholder,
+  type,
+  label,
+  value,
+  isRequired,
+  onChange,
+  bg = "gray.50",
+  borderColor = "gray.200",
+  borderRadius = "full",
+  w = "full",
+}: Props) => {
+  return (
+    <FormControl mt="2%" isRequired={isRequired} h="3.2rem" w={w}>
+      <Flex>
+        <Text
+          textAlign="left"
+          color="firma.text"
+          mb="2%"
+          fontSize="sm"
+          fontWeight="medium"
+        >
+          {label}
+        </Text>
+        {isRequired && (
+          <Text color="firma.red" fontWeight="medium">
+            *
+          </Text>
+        )}
+      </Flex>
+
+      <Input
+        placeholder={placeholder}
+        type={type}
+        value={value}
+        onChange={onChange}
+        h="full"
+        w="full"
+        pl="1.5rem"
+        borderRadius={borderRadius}
+        bg={bg}
+        borderColor={borderColor}
+      />
+    </FormControl>
+  )
+}
