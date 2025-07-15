@@ -78,7 +78,17 @@ const getActiveStudents = async (status: StudentStatus) => {
 // Create a new user
 const create = async (userData: UserCreatePayload) => {
   try {
-    const response = await API.post<void>("/api/v1/user", userData)
+    const response = await API.post<void>("/api/v1/user/", userData)
+    return response.data
+  } catch (error) {
+    throw error
+  }
+}
+
+// Create a new user as an admin
+const createAsAdmin = async (userData: UserCreatePayload) => {
+  try {
+    const response = await API.post<void>("/api/v1/user/admin/", userData)
     return response.data
   } catch (error) {
     throw error
@@ -170,6 +180,7 @@ const deleteById = async (userId: string) => {
 
 export const userAPI = {
   create,
+  createAsAdmin,
   getById,
   updateProfile,
   deleteById,
