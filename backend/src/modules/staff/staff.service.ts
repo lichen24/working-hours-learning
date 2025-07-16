@@ -62,27 +62,26 @@ const getStaff = async () => {
     await client.projectMemberPosition.findMany({
       where: { leftAt: null },
       select: {
-        userId: true,
-        role: { select: {type: true}},
+        user: { select: staffUtils.userStaffSelect },
+        role: { select: { type: true } },
       },
     })
 
   const getUsersFromRoles = (roleType: RoleType) => {
     const uniqueProjectMemberIds = new Set<string>()
 
-    const projectMembers = currentlyWorkingProjectMembers
-    .filter((p)=> p.role.type === roleType)
+    const projectMembers = currentlyWorkingProjectMembers.filter(
+      (p) => p.role.type === roleType
+    )
 
-    const mapped = projectMembers.map((p)=> ({id: p.userId}))
-
-    const uniqueProjectMembers = mapped.filter((u)=> {
-      if (uniqueProjectMemberIds.has(u.id)) return false
-      uniqueProjectMemberIds.add(u.id) 
+    const uniqueProjectMembers = projectMembers.filter((u) => {
+      if (uniqueProjectMemberIds.has(u.user.id)) return false
+      uniqueProjectMemberIds.add(u.user.id)
       return true
-    }) 
+    })
     return uniqueProjectMembers
   }
-  
+
   const response = {
     [StaffRole.TEACHER]: teachers,
     [StaffRole.ADMIN]: admins.map((admin) => ({

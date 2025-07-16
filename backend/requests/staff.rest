@@ -1,0 +1,3 @@
+### Fetch all current staff
+
+GET http://localhost:3001/api/v1/staff
