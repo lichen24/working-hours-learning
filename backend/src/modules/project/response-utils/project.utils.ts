@@ -123,6 +123,14 @@ const projectResponseMap = (project: PrismaProjectPayload) => {
     },
     []
   )
+  const now: Date = new Date(Date.now())
+  const overdue =
+    project.endDate == null
+      ? false
+      : now > project.endDate && project.status == "ONGOING"
+        ? true
+        : false
+
   return {
     // Basic information
     id: project.id,
@@ -154,6 +162,7 @@ const projectResponseMap = (project: PrismaProjectPayload) => {
     startDate: project.startDate,
     endDate: project.endDate,
     projectPhases: project.projectPhases,
+    overdue: overdue,
   }
 }
 
