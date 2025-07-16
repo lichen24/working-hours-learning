@@ -180,14 +180,18 @@ const createPositionOnProject = async (req: Request, res: Response) => {
   res.sendStatus(StatusCodes.CREATED)
 }
 
-const addStudentToProjectByPhaseId = async (req: Request, res: Response) => {
-  const { projectPhaseId } = req.params as z.infer<
+const addStudentToProject = async (req: Request, res: Response) => {
+  const { projectId } = req.params as z.infer<
     typeof projectValidator.addStudentToProjectValidator
   >["params"]
 
   const { userId, roleId } = req.body as z.infer<
     typeof projectValidator.addStudentToProjectValidator
   >["body"]
+
+  const projectPhaseId = await projectService.getLatestProjectPhase({
+    id: projectId,
+  })
 
   await projectService.addStudentToProject({ projectPhaseId, userId, roleId })
 
@@ -246,13 +250,17 @@ const removeStudentFromProjectByPhaseId = async (
   req: Request,
   res: Response
 ) => {
-  const { projectPhaseId } = req.params as z.infer<
+  const { projectId } = req.params as z.infer<
     typeof projectValidator.addStudentToProjectValidator
   >["params"]
 
   const { userId } = req.body as z.infer<
     typeof projectValidator.addStudentToProjectValidator
   >["body"]
+
+  const projectPhaseId = await projectService.getLatestProjectPhase({
+    id: projectId,
+  })
 
   await projectService.removeStudentFromProject({ projectPhaseId, userId })
 
@@ -303,7 +311,7 @@ export const projectController = {
   createProjectNoteById,
   createPositionOnProject,
   updateProjectNotesByNoteId,
-  addStudentToProjectByPhaseId,
+  addStudentToProject,
   startNewPhaseById,
   endProjectById,
   updateProjectById,

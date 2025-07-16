@@ -74,7 +74,7 @@ const addNoteOnProjectValidator = z.object({
 
 const addStudentToProjectValidator = z.object({
   params: z.object({
-    projectPhaseId: z.string(),
+    projectId: z.string(),
   }),
   body: z.object({
     userId: z.string(),

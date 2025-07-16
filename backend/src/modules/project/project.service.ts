@@ -99,6 +99,20 @@ const getProjectByUserId = async (
   return projects
 }
 
+const getLatestProjectPhase = async (
+  unique: Prisma.ProjectWhereUniqueInput
+) => {
+  const phase = await client.projectPhase.findFirstOrThrow({
+    where: {
+      project: unique,
+      endDate: null,
+    },
+    orderBy: { phase: "desc" },
+    select: { id: true },
+  })
+  return phase.id
+}
+
 const getProjectNotesCurrentWeek = async () => {
   const { currentDateISO, startOfWeekISO } = projectUtils.getCurrentWeekDates()
 
@@ -396,6 +410,7 @@ export const projectService = {
   getProjectNotesByProjectId,
   getProjectByUserId,
   getProjectNotesCurrentWeek,
+  getLatestProjectPhase,
   getAllOpenPositionsOnProject,
   getCountOfFilledPositions,
   getCountOffOpenPositions,
