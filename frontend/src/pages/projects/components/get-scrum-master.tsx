@@ -7,10 +7,10 @@ interface Props {
   memberName?: string // Search by member name
 }
 
-export const GetProjectManager = ({ project, memberName }: Props) => {
+export const GetScrumMaster = ({ project, memberName }: Props) => {
   /*
     This will check if there are any projectMembers in the project
-    If there is a project manager => pm will be shown
+    If there is a scrum master => sm will be shown
     Otherwise => first participant will be shown
 
     In case search by memberName and match is found => show that user
@@ -57,13 +57,13 @@ export const GetProjectManager = ({ project, memberName }: Props) => {
     }
   }
 
-  // If projectManager exists -> show projectManager
-  const projectManager = project.projectMembers.find((member) =>
-    member.roles.includes("Project Manager")
+  // If scrumMaster exists -> show scrumMaster
+  const scrumMaster = project.projectMembers.find((member) =>
+    member.roles.includes("scrum master")
   )
 
-  if (projectManager) {
-    const { firstName, lastName } = projectManager
+  if (scrumMaster) {
+    const { firstName, lastName } = scrumMaster
 
     return (
       <Flex align={"baseline"} wrap={"wrap"}>
@@ -71,7 +71,7 @@ export const GetProjectManager = ({ project, memberName }: Props) => {
           {firstName} {lastName}
         </Text>
 
-        <Tag key={"Project Manager"} text={"Project Manager"} />
+        <Tag key={"scrum master"} text={"scrum master"} />
 
         {numberOfParticipants > 1 && (
           <Tag

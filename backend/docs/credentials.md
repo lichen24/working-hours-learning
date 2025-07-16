@@ -5,8 +5,8 @@ These are the credentials created by the seed script. For every user the passwor
 **Student:**  
 `student@edu.turkuamk.fi`
 
-**PM:**  
-`pm@edu.turkuamk.fi`
+**SM:**  
+`sm@edu.turkuamk.fi`
 
 **QA:**  
 `qa@edu.turkuamk.fi`

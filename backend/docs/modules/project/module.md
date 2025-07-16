@@ -73,7 +73,7 @@ interface Project {
 
 ### Permissions
 
-- PM and up
+- SM and up
 
 ### Response
 
@@ -170,7 +170,7 @@ interface Project {
 
 ### Permissions
 
-- PM and up
+- SM and up
 
 ### Response
 
@@ -240,7 +240,7 @@ interface ProjectNote {
 
 ### Permissions
 
-- PM and up
+- SM and up
 
 ### Validator
 

@@ -38,7 +38,7 @@ export const AuthProvider = ({ children }: React.PropsWithChildren) => {
   const [isLoading, setLoading] = useState<boolean>(true)
   const [adminLogin, setAdminLogin] = useState<boolean>(false)
 
-  const normalUsers = [Privilege.STUDENT, Privilege.QA, Privilege.PM]
+  const normalUsers = [Privilege.STUDENT, Privilege.QA, Privilege.SM]
 
   const refreshToken = async () => {
     try {

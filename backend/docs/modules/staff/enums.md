@@ -8,7 +8,7 @@ All the enums of the [Staff module](module.md).
 enum StaffRole {
   TEACHER = "TEACHER",
   ADMIN = "ADMIN",
-  PM = "PM",
+  SM = "SM",
   MENTOR = "MENTOR",
   DEVELOPER = "DEVELOPER",
   DESIGNER = "DESIGNER",

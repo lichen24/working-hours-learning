@@ -10,7 +10,7 @@ Content-Type: application/json
 
 {
     "name": "asds",
-    "type": "PM"
+    "type": "SM"
 }
 
 ### Update a role

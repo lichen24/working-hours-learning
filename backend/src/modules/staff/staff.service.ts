@@ -57,7 +57,7 @@ const getStaff = async () => {
     },
   })
 
-  // Fetching currently working project members (project managers, mentors, developers, designers).
+  // Fetching currently working project members (scrum masters, mentors, developers, designers)
   const currentlyWorkingProjectMembers =
     await client.projectMemberPosition.findMany({
       where: { leftAt: null },
@@ -92,7 +92,7 @@ const getStaff = async () => {
     [StaffRole.SOME]: some,
 
     // This data is fetched from projects, not users
-    [StaffRole.PM]: getUsersFromRoles(RoleType.PM),
+    [StaffRole.SM]: getUsersFromRoles(RoleType.SM),
     [StaffRole.DEVELOPER]: getUsersFromRoles(RoleType.DEVELOPER),
     [StaffRole.DESIGNER]: getUsersFromRoles(RoleType.DESIGNER),
     [StaffRole.MENTOR]: getUsersFromRoles(RoleType.MENTOR),

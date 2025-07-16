@@ -18,7 +18,7 @@ export const Route = createFileRoute("/_auth")({
         SUPERADMIN: "/admin/teachers",
         ADMIN: "/admin/dashboard",
         TEACHER: "/admin/dashboard",
-        PM: "/",
+        SM: "/",
         SOME: "/admin/eventsNsome",
         STUDENT: "/",
         QA: "/",

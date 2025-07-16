@@ -44,7 +44,7 @@ export const firmaPractices = {
     {
       number: "1.8",
       description:
-        "I know my own tasks/project in the FIRMA and who is my project manager (for each project)",
+        "I know my own tasks/project in the FIRMA and who is my scrum master (for each project)",
       agree: false,
     },
   ],
@@ -110,7 +110,7 @@ export const learningGoals = {
     {
       number: "3.3",
       description:
-        "I know that I need to communicate my status to my project manager regularly",
+        "I know that I need to communicate my status to my scrum master regularly",
       agree: false,
     },
     {
@@ -134,7 +134,7 @@ export const learningGoals = {
     {
       number: "3.7",
       description:
-        "I know that if I am running out of tasks, I need to contact my project manager and/or student CEO/VCEO and/or course teachers immediately and ask for more tasks/projects",
+        "I know that if I am running out of tasks, I need to contact my scrum master and/or student CEO/VCEO and/or course teachers immediately and ask for more tasks/projects",
       agree: false,
     },
     {
@@ -146,7 +146,7 @@ export const learningGoals = {
     {
       number: "3.9",
       description:
-        "I know that if I am leaving a project, I need to:<br />- inform my project manager and/or team in advance<br />- provide my project manager and/or team with all the materials and/or information related to the project",
+        "I know that if I am leaving a project, I need to:<br />- inform my scrum master and/or team in advance<br />- provide my scrum master and/or team with all the materials and/or information related to the project",
       agree: false,
     },
   ],
@@ -170,13 +170,13 @@ export const workPlacement = {
     {
       number: "4.3",
       description:
-        "I know that I need to inform my project manager and student CEO about all absences in advance (e.g. travelling, holidays)",
+        "I know that I need to inform my scrum master and student CEO about all absences in advance (e.g. travelling, holidays)",
       agree: false,
     },
     {
       number: "4.4",
       description:
-        "I know that if I get sick and cannot work in projects temporarily, I need to inform my project manager and Student CEO immediately",
+        "I know that if I get sick and cannot work in projects temporarily, I need to inform my scrum master and Student CEO immediately",
       agree: false,
     },
     {

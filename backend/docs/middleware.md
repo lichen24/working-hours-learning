@@ -112,6 +112,6 @@ export const permissionMiddleware = {
   isQA,
   isAdmin,
   isSuperAdmin,
-  isPM,
+  isSM,
 }
 ```

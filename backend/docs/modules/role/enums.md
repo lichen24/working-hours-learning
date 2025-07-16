@@ -6,7 +6,7 @@ All the enums of the [Role module](module.md).
 
 ```ts
 enum RoleType {
-  PM = "PM",
+  SM = "SM",
   DEVELOPER = "DEVELOPER",
   DESIGNER = "DESIGNER",
   MENTOR = "MENTOR",

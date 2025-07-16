@@ -26,7 +26,7 @@ export interface Staff {
   [StaffRole.MENTOR]: {
     user: StaffProfile
   }[]
-  [StaffRole.PM]: {
+  [StaffRole.SM]: {
     user: StaffProfile
   }[]
   [StaffRole.TEACHER]: {
