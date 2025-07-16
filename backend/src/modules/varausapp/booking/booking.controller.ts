@@ -12,6 +12,20 @@ const getAll = async (_: Request, res: Response) => {
   res.status(StatusCodes.OK).json(bookings)
 }
 
+const getAllToday = async (_: Request, res: Response) => {
+  const bookings = await bookingService.getAllToday()
+
+  res.status(StatusCodes.OK).json(
+    bookings.map((t) => ({
+      id: t.reservable.id,
+      name: t.reservable.name,
+      isEnabled: t.reservable.isEnabled,
+      startTime: t.startTime,
+      endTime: t.endTime,
+    }))
+  )
+}
+
 const getById = async (req: Request, res: Response) => {
   const { bookingId } = req.params as z.infer<
     typeof bookingValidator.getBookingByIdValidator
@@ -84,6 +98,7 @@ export const bookingController = {
   createByReservableId,
   deleteById,
   getAll,
+  getAllToday,
   getByReservableId,
   getById,
   getByUserId,

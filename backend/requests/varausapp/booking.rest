@@ -3,6 +3,9 @@
 ### Get all bookings on Varausapp
 GET http://localhost:3001/api/v1/varausapp/booking/all
 
+### Get today's bookings
+GET http://localhost:3001/api/v1/varausapp/booking/today
+
 ### Get a booking by booking ID
 GET http://localhost:3001/api/v1/varausapp/booking/by-booking/062e4dd1-3a63-40bd-b4e8-b05af5338f02
 

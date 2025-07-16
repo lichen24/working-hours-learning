@@ -13,6 +13,9 @@ bookingRouter.get(
   bookingController.getAll
 )
 
+// Fetch all today's bookings, no auth
+bookingRouter.get("/today", bookingController.getAllToday)
+
 // Fetch a booking by ID
 bookingRouter.get(
   "/by-booking/:bookingId",

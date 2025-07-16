@@ -19,6 +19,25 @@ const getAll = async () => {
   })
 }
 
+const getAllToday = async () => {
+  const yesterday = new Date(new Date().setDate(new Date().getDate() - 1))
+  const tomorrow = new Date(new Date().setDate(new Date().getDate() + 1))
+
+  return await client.booking.findMany({
+    where: {
+      date: {
+        gt: yesterday,
+        lt: tomorrow,
+      },
+    },
+    select: {
+      reservable: { select: { id: true, name: true, isEnabled: true } },
+      startTime: true,
+      endTime: true,
+    },
+  })
+}
+
 const getById = async (unique: Prisma.BookingWhereUniqueInput) => {
   const booking = await client.booking.findUniqueOrThrow({
     where: unique,
@@ -151,6 +170,7 @@ export const bookingService = {
   create,
   remove,
   getAll,
+  getAllToday,
   getAllByReservableId,
   getById,
   getByUserId,
