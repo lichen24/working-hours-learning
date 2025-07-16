@@ -91,11 +91,11 @@ projectRouter.post(
 
 // Add a student to a project phase
 projectRouter.post(
-  "/:projectPhaseId/add",
+  "/:projectId/add",
   authMiddleware.verifyOrThrow,
   permissionMiddleware.isAdmin,
   validator(projectValidator.addStudentToProjectValidator),
-  projectController.addStudentToProjectByPhaseId
+  projectController.addStudentToProject
 )
 
 // Create a new position on a project

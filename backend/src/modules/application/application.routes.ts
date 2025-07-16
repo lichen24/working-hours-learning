@@ -39,14 +39,6 @@ applicationRouter.get(
   applicationController.getCountOfOpenApplications
 )
 
-// Reject all open applications
-applicationRouter.put(
-    "/open/reject",
-  authMiddleware.verifyOrThrow,
-  permissionMiddleware.isTeacher,
-  applicationController.rejectAllOpenApplications
-)
-
 // Fetch all applications by user ID
 applicationRouter.get(
   "/user/:userId",
@@ -96,6 +88,23 @@ applicationRouter.put(
   authMiddleware.verifyOrThrow,
   validator(applicationValidator.updateApplicationValidator),
   applicationController.updateApplicationById
+)
+
+// Accept an application for a project by ID
+applicationRouter.put(
+  "/:applicationId/accept",
+  authMiddleware.verifyOrThrow,
+  permissionMiddleware.isAdmin,
+  validator(applicationValidator.acceptApplicationValidator),
+  applicationController.acceptApplication
+)
+
+// Reject all open applications
+applicationRouter.put(
+  "/open/reject",
+  authMiddleware.verifyOrThrow,
+  permissionMiddleware.isTeacher,
+  applicationController.rejectAllOpenApplications
 )
 
 // Delete an application by ID

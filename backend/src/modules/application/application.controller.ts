@@ -4,6 +4,7 @@ import { Request, Response } from "express"
 import { StatusCodes } from "http-status-codes"
 import { z } from "zod"
 import { RequestError } from "../../utils/errors"
+import { projectService } from "../project/project.service"
 import { applicationService } from "./application.service"
 import { applicationValidator } from "./application.validator"
 
@@ -166,6 +167,32 @@ const updateApplicationById = async (req: Request, res: Response) => {
   res.sendStatus(StatusCodes.NO_CONTENT)
 }
 
+const acceptApplication = async (req: Request, res: Response) => {
+  const { applicationId } = req.params as z.infer<
+    typeof applicationValidator.acceptApplicationValidator
+  >["params"]
+
+  const application = await applicationService.updateApplicationStatus({
+    id: applicationId,
+  })
+
+  const phaseId = await projectService.getLatestProjectPhase({
+    id: application.projectId,
+  })
+
+  const { applicant } = await applicationService.getApplicationById({
+    id: applicationId,
+  })
+
+  await projectService.addStudentToProject({
+    userId: applicant.id,
+    projectPhaseId: phaseId,
+    roleId: application.roleId,
+  })
+
+  res.sendStatus(StatusCodes.NO_CONTENT)
+}
+
 const deleteApplicationById = async (req: Request, res: Response) => {
   const { applicationId } = req.params as z.infer<
     typeof applicationValidator.getApplicationValidator
@@ -195,6 +222,7 @@ export const applicationController = {
   getOpenPosition,
   getCountOfOpenPositionsOnProject,
   createApplication,
+  acceptApplication,
   updateApplicationById,
   deleteApplicationById,
 }

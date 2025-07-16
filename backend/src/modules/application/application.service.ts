@@ -232,6 +232,17 @@ const updateApplicationById = async (
   }
 }
 
+const updateApplicationStatus = async (
+  unique: Prisma.ApplicationsOnProjectWhereUniqueInput
+) => {
+  const application = await client.applicationsOnProject.update({
+    where: unique,
+    data: { status: "ACCEPTED" },
+  })
+
+  return application
+}
+
 const deleteApplicationById = async (
   unique: Prisma.ApplicationsOnProjectWhereUniqueInput
 ) => {
@@ -257,5 +268,6 @@ export const applicationService = {
   getOpenPositionsOnProjectCount,
   createApplication,
   updateApplicationById,
+  updateApplicationStatus,
   deleteApplicationById,
 }

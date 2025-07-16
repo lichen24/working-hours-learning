@@ -68,6 +68,12 @@ const updateApplicationValidator = z.object({
   }),
 })
 
+const acceptApplicationValidator = z.object({
+  params: z.object({
+    applicationId: z.string().min(1),
+  }),
+})
+
 const deleteApplicationValidator = z.object({
   params: z.object({
     applicationId: z.string(),
@@ -82,5 +88,6 @@ export const applicationValidator = {
   getCountOfOpenPositionsOnProjectValidator,
   createApplicationValidator,
   updateApplicationValidator,
+  acceptApplicationValidator,
   deleteApplicationValidator,
 }
