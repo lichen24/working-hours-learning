@@ -50,12 +50,10 @@ courseRouter.post(
   validator(courseValidator.createCourseValidator),
   courseController.createCourse
 )
-
 // Add a student to a course
 courseRouter.post(
   "/add-student/:courseId",
   authMiddleware.verifyOrThrow,
-  permissionMiddleware.isTeacher,
   validator(courseValidator.addStudentToCourseValidator),
   courseController.addStudentToCourseById
 )

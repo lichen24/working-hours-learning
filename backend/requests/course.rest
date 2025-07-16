@@ -14,11 +14,11 @@ GET http://localhost:3001/api/v1/course/count/UsersOnCourse
 GET http://localhost:3001/api/v1/course/percentages/users-on-course
 
 ### Add student on a course
-POST http://localhost:3001/api/v1/course/add-student/free_hours
+POST http://localhost:3001/api/v1/course/add-student/ICT
 Content-Type: application/json
 
 {
-    "userId": "01db735a-b3a6-4cb8-9cf8-7c3c5d108270" 
+    "userId": "student" 
 }
 
 ### Create a new course
