@@ -1,7 +1,7 @@
 import { Project } from "@/types/project/response"
 import { Box, Center, Divider, Flex, Spacer, Text } from "@chakra-ui/react"
 import { Tag } from "../../../components/tag"
-import { GetProjectManager } from "./get-project-manager"
+import { GetScrumMaster } from "./get-scrum-master"
 
 interface Props {
   project: Project
@@ -79,7 +79,7 @@ export const ProjectContainer = ({ project, memberName }: Props) => {
               Participants
             </Text>
 
-            <GetProjectManager project={project} memberName={memberName} />
+            <GetScrumMaster project={project} memberName={memberName} />
           </Flex>
         </Flex>
 

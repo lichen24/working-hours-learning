@@ -14,13 +14,13 @@ CREATE TYPE "ProjectStatus" AS ENUM ('UPCOMING', 'ONGOING', 'COMPLETED');
 CREATE TYPE "SkillType" AS ENUM ('TECHNOLOGY', 'SOFTSKILL');
 
 -- CreateEnum
-CREATE TYPE "RoleType" AS ENUM ('PM', 'DEVELOPER', 'DESIGNER', 'MENTOR', 'SOME', 'MARKETING', 'QA');
+CREATE TYPE "RoleType" AS ENUM ('SM', 'DEVELOPER', 'DESIGNER', 'MENTOR', 'SOME', 'MARKETING', 'QA');
 
 -- CreateEnum
 CREATE TYPE "AccountConfirmationTokenType" AS ENUM ('FORGOT_PASSWORD', 'EMAIL_CONFIRMATION');
 
 -- CreateEnum
-CREATE TYPE "Privilege" AS ENUM ('ADMIN', 'STUDENT', 'SOME', 'QA', 'PM', 'TEACHER', 'SUPERADMIN');
+CREATE TYPE "Privilege" AS ENUM ('ADMIN', 'STUDENT', 'SOME', 'QA', 'SM', 'TEACHER', 'SUPERADMIN');
 
 -- CreateEnum
 CREATE TYPE "ReservableType" AS ENUM ('Computer', 'Item', 'MeetingSpace');

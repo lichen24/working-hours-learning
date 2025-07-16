@@ -5,7 +5,7 @@ export enum ApplicationStatus {
 }
 
 export enum RoleType {
-  PM = "PM",
+  SM = "SM",
   DEVELOPER = "DEVELOPER",
   DESIGNER = "DESIGNER",
   MENTOR = "MENTOR",

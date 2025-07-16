@@ -118,19 +118,19 @@ export const hardcodedSampleUsers: CreateUserSeed[] = [
   {
     bio: faker.lorem.paragraph(),
     firstName: "Smith",
-    lastName: "PM",
+    lastName: "SM",
     account: {
-      id: "project_manager",
+      id: "scrum_master",
       isEmailConfirmed: true,
-      username: "pm@edu.turkuamk.fi",
+      username: "sm@edu.turkuamk.fi",
       password: PASSWORD,
-      privilege: Privilege.PM,
+      privilege: Privilege.SM,
       lastLogin: new Date(),
       updatedAt: new Date(),
       createdAt: new Date(),
     },
     isAvailable: true,
-    discordUsername: "pm#1234",
+    discordUsername: "sm#1234",
     linkedInLink: "https://www.linkedin.com/",
   },
   {
@@ -357,7 +357,7 @@ export const hardcodedCompetenceTracks = [
 ]
 
 export const hardcodedRoles = [
-  { id: "manager", name: "Project Manager", type: RoleType.PM },
+  { id: "manager", name: "Scrum Master", type: RoleType.SM },
   { id: "frontend", name: "Frontend Developer", type: RoleType.DEVELOPER },
   { id: "backend", name: "Backend Developer", type: RoleType.DEVELOPER },
   { id: "designer", name: "UI/UX Designer", type: RoleType.DESIGNER },
@@ -520,7 +520,7 @@ export const hardcodedCourse: CreateCourseSeed[] = [
 ]
 
 const getRandomRoles = () => {
-  const roles = ["frontend", "backend", "designer"]
+  const roles = ["frontend", "backend", "designer", "manager"]
   const i = Math.floor(Math.random() * 3)
   return roles[i]
 }
@@ -528,7 +528,7 @@ const getRandomRoles = () => {
 export const hardcodedProjectPositions: CreateMemberPositionSeed[] = []
 for (const project of hardcodedProjects) {
   hardcodedProjectPositions.push({
-    userId: "project_manager",
+    userId: "scrum_master",
     projectPhaseId: project.projectPhases[0].id!,
     joinedAt: new Date("2023-11-30"),
     leftAt: null,

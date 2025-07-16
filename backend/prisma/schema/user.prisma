@@ -144,7 +144,7 @@ enum Privilege {
     STUDENT
     SOME
     QA
-    PM
+    SM
     TEACHER
     SUPERADMIN
 }

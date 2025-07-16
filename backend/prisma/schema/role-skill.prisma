@@ -34,7 +34,7 @@ model Role {
 }
 
 enum RoleType {
-    PM
+    SM
     DEVELOPER
     DESIGNER
     MENTOR

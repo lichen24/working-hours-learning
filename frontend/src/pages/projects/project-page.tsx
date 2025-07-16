@@ -119,7 +119,7 @@ export const ProjectPage = () => {
           </Flex>
         </Flex>
 
-        {/* product owner, project manager, dates */}
+        {/* product owner, scrum master, dates */}
         <Flex align={"center"} w={"100%"} wrap={"wrap"} p={"20px"} pt={0}>
           <Flex shrink={0}>
             <Text color={"firma.shade"} pr={2}>
@@ -130,14 +130,14 @@ export const ProjectPage = () => {
 
           <Flex shrink={0}>
             <Text color={"firma.shade"} pr={2}>
-              Project manager:
+              Scrum master:
             </Text>
             {project.projectMembers.length ? (
               project.projectMembers.map(
                 ({ userId, roles, status, firstName, lastName }) => {
                   if (
                     roles.some(
-                      (role) => role.toLowerCase() === "project manager"
+                      (role) => role.toLowerCase() === "scrum master"
                     ) &&
                     status.toLowerCase() === "active"
                   ) {

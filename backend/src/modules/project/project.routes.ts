@@ -27,7 +27,7 @@ projectRouter.get(
 projectRouter.get(
   "/project-notes",
   authMiddleware.verifyOrThrow,
-  permissionMiddleware.isPM,
+  permissionMiddleware.isSM,
   projectController.getAllProjectNotes
 )
 
@@ -43,7 +43,7 @@ projectRouter.get(
 projectRouter.get(
   "/project-notes/current-week",
   authMiddleware.verifyOrThrow,
-  permissionMiddleware.isPM,
+  permissionMiddleware.isSM,
   projectController.getProjectNotesCurrentWeek
 )
 // Get count of all open position
@@ -58,7 +58,7 @@ projectRouter.get(
 projectRouter.get(
   "/project-notes/:projectId",
   authMiddleware.verifyOrThrow,
-  permissionMiddleware.isPM,
+  permissionMiddleware.isSM,
   validator(projectValidator.getProjectByIdValidator),
   projectController.getProjectNotesById
 )

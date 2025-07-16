@@ -59,7 +59,7 @@ applicationRouter.get(
 applicationRouter.get(
   "/project/:projectId",
   authMiddleware.verifyOrThrow,
-  permissionMiddleware.isPM,
+  permissionMiddleware.isSM,
   validator(applicationValidator.getApplicationsByProjectIdValidator),
   applicationController.getApplicationsByProjectId
 )
@@ -68,7 +68,7 @@ applicationRouter.get(
 applicationRouter.get(
   "/open-positions/:openPositionId",
   authMiddleware.verifyOrThrow,
-  permissionMiddleware.isPM,
+  permissionMiddleware.isSM,
   validator(applicationValidator.getOpenPositionValidator),
   applicationController.getOpenPosition
 )

@@ -3,7 +3,7 @@ import { Prisma } from "@prisma/client"
 export enum StaffRole {
   TEACHER = "TEACHER",
   ADMIN = "ADMIN",
-  PM = "PM",
+  SM = "SM",
   MENTOR = "MENTOR",
   DEVELOPER = "DEVELOPER",
   DESIGNER = "DESIGNER",

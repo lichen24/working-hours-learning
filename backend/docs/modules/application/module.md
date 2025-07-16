@@ -131,7 +131,7 @@ interface Application {
 
 ### Permissions
 
-- PM and up
+- SM and up
 
 ### Validator
 
@@ -187,7 +187,7 @@ interface Application {
 
 ### Permissions
 
-- PM and up
+- SM and up
 
 ### Validator
 
@@ -243,7 +243,7 @@ interface Application {
 
 ### Permissions
 
-- PM and up
+- SM and up
 
 ### Validator
 
@@ -299,7 +299,7 @@ FIXME: the below is broken at the time of writing this, and needs to be refactor
 
 ### Permissions
 
-- PM and up
+- SM and up
 
 ### Response
 

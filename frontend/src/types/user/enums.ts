@@ -8,7 +8,7 @@ export enum Privilege {
   STUDENT = "STUDENT",
   SOME = "SOME",
   QA = "QA",
-  PM = "PM",
+  SM = "SM",
   TEACHER = "TEACHER",
   SUPERADMIN = "SUPERADMIN",
 }

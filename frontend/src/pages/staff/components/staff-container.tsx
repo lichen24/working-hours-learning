@@ -74,9 +74,7 @@ export const StaffContainer = ({ staff, nameSearchValue }: Props) => {
             The FIRMA Teachers{" "}
             {renderCountBadge(0, filterByName(staff.TEACHER))}
           </Tab>
-          <Tab>
-            Project Managers {renderCountBadge(1, filterByName(staff.PM))}
-          </Tab>
+          <Tab>Scrum Masters {renderCountBadge(1, filterByName(staff.SM))}</Tab>
           <Tab>
             Developers {renderCountBadge(2, filterByName(staff.DEVELOPER))}
           </Tab>
@@ -103,11 +101,11 @@ export const StaffContainer = ({ staff, nameSearchValue }: Props) => {
           </TabPanel>
 
           <TabPanel>
-            {filterByName(staff.PM).length === 0 ? (
-              <Text>No project managers found</Text>
+            {filterByName(staff.SM).length === 0 ? (
+              <Text>No scrum masters found</Text>
             ) : (
-              filterByName(staff.PM).map((profile, index) => (
-                <StaffCard key={profile.id + "pm" + index} profile={profile} />
+              filterByName(staff.SM).map((profile, index) => (
+                <StaffCard key={profile.id + "sm" + index} profile={profile} />
               ))
             )}
           </TabPanel>

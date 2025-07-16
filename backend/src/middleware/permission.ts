@@ -40,10 +40,10 @@ const isQA = (req: Request, _: Response, next: NextFunction) => {
   next()
 }
 
-const isPM = (req: Request, _: Response, next: NextFunction) => {
+const isSM = (req: Request, _: Response, next: NextFunction) => {
   const user = req.user
 
-  if (!permissionMap[Privilege.PM].includes(user!.privilege)) {
+  if (!permissionMap[Privilege.SM].includes(user!.privilege)) {
     throw new RequestError(StatusCodes.FORBIDDEN, "Insufficient permissions")
   }
 
@@ -85,7 +85,7 @@ export const permissionMiddleware = {
   isQA,
   isAdmin,
   isTeacher,
-  isPM,
+  isSM,
   isSuperAdmin,
   hasPrivilege,
 }

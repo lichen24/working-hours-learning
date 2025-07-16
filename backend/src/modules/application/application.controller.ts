@@ -38,9 +38,9 @@ const getApplicationsByUserId = async (req: Request, res: Response) => {
     typeof applicationValidator.getApplicationsByUserIdValidator
   >["query"]
 
-  // Only PM's and above are permitted to get other user's applications
+  // Only SM's and above are permitted to get other user's applications
   if (
-    !permissionMap[Privilege.PM].includes(req.user!.privilege) &&
+    !permissionMap[Privilege.SM].includes(req.user!.privilege) &&
     userId !== req.user?.userId
   ) {
     throw new RequestError(StatusCodes.FORBIDDEN, "Insufficient permissions")
@@ -63,9 +63,9 @@ const getApplicationById = async (req: Request, res: Response) => {
     id: applicationId,
   })
 
-  // Only PM's and above are permitted to get other user's applications
+  // Only SM's and above are permitted to get other user's applications
   if (
-    !permissionMap[Privilege.PM].includes(req.user!.privilege) &&
+    !permissionMap[Privilege.SM].includes(req.user!.privilege) &&
     application.applicant.id !== req.user?.userId
   ) {
     throw new RequestError(StatusCodes.FORBIDDEN, "Insufficient permissions")
@@ -79,8 +79,8 @@ const getApplicationsByProjectId = async (req: Request, res: Response) => {
     typeof applicationValidator.getApplicationsByProjectIdValidator
   >["params"]
 
-  // If permission is PM, check that he is active in current project.
-  if (req.user?.privilege === Privilege.PM) {
+  // If permission is SM, check that he is active in current project.
+  if (req.user?.privilege === Privilege.SM) {
     const managerPosition =
       await applicationService.getUserManagerPositionInProject(
         { id: projectId },
