@@ -113,6 +113,35 @@ const getProjectNotesCurrentWeek = async () => {
 
   return projectNotes
 }
+
+// Function to get all open positions on a project
+const getAllOpenPositionsOnProject = async (
+  input: Prisma.ProjectWhereUniqueInput
+) => {
+  const openPositions = await client.openPositionsOnProject.findMany({
+    where: { project: input },
+  })
+  return openPositions
+}
+
+// Function to get the amount of working positions on a project
+const getCountOfFilledPositions = async (
+  input: Prisma.ProjectPhaseWhereInput,
+  role: Prisma.ProjectMemberPositionWhereInput
+) => {
+  const count = await client.projectMemberPosition.count({
+    where: {
+      projectPhase: {
+        projectId: input.projectId,
+        endDate: null,
+        projectMembers: { some: { roleId: role.roleId } },
+      },
+      leftAt: null,
+    },
+  })
+  return count
+}
+
 // Get count of all open position
 const getCountOffOpenPositions = async () => {
   //gets the number positions in projects. in the database position numbers are
@@ -141,6 +170,30 @@ const createProjectNotes = async (
   await client.projectNotes.create({
     data: input,
   })
+}
+
+// Function to create a position for a project
+const createPositionOnProject = async (
+  input: Prisma.OpenPositionsOnProjectUncheckedCreateInput
+) => {
+  await client.project.findUniqueOrThrow({
+    where: { id: input.projectId },
+  })
+
+  const existing = await client.openPositionsOnProject.findFirst({
+    where: {
+      projectId: input.projectId,
+      roleId: input.roleId,
+      skillId: input.skillId,
+    },
+  })
+  if (existing) {
+    throw new RequestError(
+      StatusCodes.CONFLICT,
+      "Position already exists for this project"
+    )
+  }
+  return client.openPositionsOnProject.create({ data: input })
 }
 
 const addStudentToProject = async (
@@ -186,6 +239,20 @@ const updateProjectNotes = async (
   })
 
   await client.projectNotes.update({
+    where: unique,
+    data: input,
+  })
+}
+
+// Update an existing position on a project
+const updatePositionOnProject = async (
+  unique: Prisma.OpenPositionsOnProjectWhereUniqueInput,
+  input: Prisma.OpenPositionsOnProjectUpdateInput
+) => {
+  await client.openPositionsOnProject.findUniqueOrThrow({
+    where: unique,
+  })
+  return client.openPositionsOnProject.update({
     where: unique,
     data: input,
   })
@@ -312,6 +379,14 @@ const deleteProjectNote = async (
   await client.projectNotes.delete({ where: unique })
 }
 
+// Delete an existing position on a project
+const deletePositionOnProject = async (
+  unique: Prisma.OpenPositionsOnProjectWhereUniqueInput
+) => {
+  await client.openPositionsOnProject.findUniqueOrThrow({ where: unique })
+  return client.openPositionsOnProject.delete({ where: unique })
+}
+
 export const projectService = {
   getAllProjects,
   getAllProjectsAdminProjectPart,
@@ -321,9 +396,14 @@ export const projectService = {
   getProjectNotesByProjectId,
   getProjectByUserId,
   getProjectNotesCurrentWeek,
+  getAllOpenPositionsOnProject,
+  getCountOfFilledPositions,
+  getCountOffOpenPositions,
   createProjectNotes,
+  createPositionOnProject,
   createProject,
   updateProjectNotes,
+  updatePositionOnProject,
   addStudentToProject,
   startNewPhase,
   endProject,
@@ -331,5 +411,5 @@ export const projectService = {
   removeStudentFromProject,
   deleteProject,
   deleteProjectNote,
-  getCountOffOpenPositions,
+  deletePositionOnProject,
 }

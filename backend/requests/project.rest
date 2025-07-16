@@ -4,6 +4,9 @@ GET http://localhost:3001/api/v1/project
 ### Get all projects as admin
 GET http://localhost:3001/api/v1/project/admin/all
 
+### Get all positions on "project_one"
+GET http://localhost:3001/api/v1/project/project_one/open-positions
+
 ### Get all project notes
 GET http://localhost:3001/api/v1/project/project-notes
 
@@ -48,6 +51,17 @@ Content-Type: application/json
     "userId": "qa"
 }
 
+### Create a new position for "project_one"
+POST http://localhost:3001/api/v1/project/project_one/open-positions
+Content-Type: application/json
+
+{
+  "roleId": "designer",
+  "skillId": "typescript",
+  "count": 2
+}
+
+
 ### Create a new phase for a project
 POST http://localhost:3001/api/v1/project/project_four/start-new-phase
 
@@ -74,6 +88,15 @@ Content-Type: application/json
     "isUnderNDA": true
 }
 
+### Update position on "project_one"
+PUT http://localhost:3001/api/v1/project/project_one/open-positions/project_one_open_back
+Content-Type: application/json
+
+{
+  "count": 5
+}
+
+
 ### Update existing project notes by noteId
 PUT http://localhost:3001/api/v1/project/project-notes/d5d0325f-18d0-411b-bf64-6b3975def4b7
 Content-Type: application/json
@@ -98,3 +121,8 @@ DELETE http://localhost:3001/api/v1/project/project_four
 
 ### Delete a project note by noteId
 DELETE http://localhost:3001/api/v1/project/project-notes/ef9e9c5f-31f0-48d0-927c-5fa9a24f2e57
+
+### Delete the position on "project_one"
+DELETE http://localhost:3001/api/v1/project/project_one/open-positions/DELETE_ID_HERE
+
+### DELETE_ID_HERE is the ID of the position you want to delete. You can find it in the response of the GET request for open positions.
