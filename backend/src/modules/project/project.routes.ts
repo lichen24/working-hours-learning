@@ -46,6 +46,15 @@ projectRouter.get(
   permissionMiddleware.isSM,
   projectController.getProjectNotesCurrentWeek
 )
+
+// Get all open positions on a project
+projectRouter.get(
+  "/:id/open-positions",
+  authMiddleware.verifyOrThrow,
+  validator(projectValidator.getAllOpenPositionsOnProjectValidator),
+  projectController.getAllOpenPositionsOnProject
+)
+
 // Get count of all open position
 projectRouter.get(
   "/open/position-count",
@@ -89,6 +98,15 @@ projectRouter.post(
   projectController.addStudentToProjectByPhaseId
 )
 
+// Create a new position on a project
+projectRouter.post(
+  "/:projectId/open-positions",
+  authMiddleware.verifyOrThrow,
+  permissionMiddleware.isAdmin,
+  validator(projectValidator.createPositionOnProjectValidator),
+  projectController.createPositionOnProject
+)
+
 // Start a new phase for a project
 projectRouter.post(
   "/:projectId/start-new-phase",
@@ -126,6 +144,15 @@ projectRouter.put(
   projectController.updateProjectById
 )
 
+// Update an existing position on a project
+projectRouter.put(
+  "/:projectId/open-positions/:positionId",
+  authMiddleware.verifyOrThrow,
+  permissionMiddleware.isAdmin,
+  validator(projectValidator.updatePositionOnProjectValidator),
+  projectController.updatePositionOnProject
+)
+
 // Update a project note
 projectRouter.put(
   "/project-notes/:noteId",
@@ -142,6 +169,15 @@ projectRouter.delete(
   permissionMiddleware.isAdmin,
   validator(projectValidator.addStudentToProjectValidator),
   projectController.removeStudentFromProjectByPhaseId
+)
+
+// Delete a position on a project
+projectRouter.delete(
+  "/:projectId/open-positions/:positionId",
+  authMiddleware.verifyOrThrow,
+  permissionMiddleware.isAdmin,
+  validator(projectValidator.deletePositionOnProjectValidator),
+  projectController.deletePositionOnProject
 )
 
 // Delete a project by ID

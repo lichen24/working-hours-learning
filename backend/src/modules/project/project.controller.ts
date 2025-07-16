@@ -70,6 +70,29 @@ const getProjectNotesCurrentWeek = async (_: Request, res: Response) => {
   const projectNotes = await projectService.getProjectNotesCurrentWeek()
   res.status(StatusCodes.OK).json(projectNotes)
 }
+
+// Function to get all positions on a project
+const getAllOpenPositionsOnProject = async (req: Request, res: Response) => {
+  const { id } = req.params as z.infer<
+    typeof projectValidator.getAllOpenPositionsOnProjectValidator
+  >["params"]
+
+  const positions = await projectService.getAllOpenPositionsOnProject({ id })
+
+  const mappedPositions = await Promise.all(
+    positions.map(async (position) => ({
+      role: position.roleId,
+      count:
+        position.count -
+        (await projectService.getCountOfFilledPositions(
+          { projectId: id },
+          { roleId: position.roleId }
+        )),
+    }))
+  )
+  res.status(StatusCodes.OK).json(mappedPositions)
+}
+
 //get open position count
 const getCountOfOpenPositions = async (_req: Request, res: Response) => {
   const positions = await projectService.getCountOffOpenPositions()
@@ -139,6 +162,24 @@ const updateProjectNotesByNoteId = async (req: Request, res: Response) => {
   res.sendStatus(StatusCodes.NO_CONTENT)
 }
 
+// Function to create a new position on a project
+const createPositionOnProject = async (req: Request, res: Response) => {
+  const { projectId } = req.params as z.infer<
+    typeof projectValidator.createPositionOnProjectValidator
+  >["params"]
+  const { roleId, skillId, count } = req.body as z.infer<
+    typeof projectValidator.createPositionOnProjectValidator
+  >["body"]
+
+  await projectService.createPositionOnProject({
+    projectId,
+    roleId,
+    skillId,
+    count,
+  })
+  res.sendStatus(StatusCodes.CREATED)
+}
+
 const addStudentToProjectByPhaseId = async (req: Request, res: Response) => {
   const { projectPhaseId } = req.params as z.infer<
     typeof projectValidator.addStudentToProjectValidator
@@ -186,6 +227,21 @@ const updateProjectById = async (req: Request, res: Response) => {
   res.sendStatus(StatusCodes.NO_CONTENT)
 }
 
+// Function to update a position on a project
+const updatePositionOnProject = async (req: Request, res: Response) => {
+  const { positionId } = req.params as z.infer<
+    typeof projectValidator.updatePositionOnProjectValidator
+  >["params"]
+
+  const { count } = req.body as z.infer<
+    typeof projectValidator.updatePositionOnProjectValidator
+  >["body"]
+
+  await projectService.updatePositionOnProject({ id: positionId }, { count })
+
+  res.sendStatus(StatusCodes.OK)
+}
+
 const removeStudentFromProjectByPhaseId = async (
   req: Request,
   res: Response
@@ -213,6 +269,16 @@ const deleteProjectById = async (req: Request, res: Response) => {
   res.sendStatus(StatusCodes.NO_CONTENT)
 }
 
+// Function to delete a position on a project
+const deletePositionOnProject = async (req: Request, res: Response) => {
+  const { positionId } = req.params as z.infer<
+    typeof projectValidator.deletePositionOnProjectValidator
+  >["params"]
+
+  await projectService.deletePositionOnProject({ id: positionId })
+  res.sendStatus(StatusCodes.NO_CONTENT)
+}
+
 const deleteProjectNoteByNoteId = async (req: Request, res: Response) => {
   const { noteId } = req.params as z.infer<
     typeof projectValidator.deleteProjectNotesValidator
@@ -231,15 +297,19 @@ export const projectController = {
   getProjectNotesById,
   getProjectsByUserId,
   getProjectNotesCurrentWeek,
+  getAllOpenPositionsOnProject,
+  getCountOfOpenPositions,
   createProject,
   createProjectNoteById,
+  createPositionOnProject,
   updateProjectNotesByNoteId,
   addStudentToProjectByPhaseId,
   startNewPhaseById,
   endProjectById,
   updateProjectById,
+  updatePositionOnProject,
   removeStudentFromProjectByPhaseId,
   deleteProjectById,
+  deletePositionOnProject,
   deleteProjectNoteByNoteId,
-  getCountOfOpenPositions,
 }

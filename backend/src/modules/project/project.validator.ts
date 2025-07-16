@@ -28,6 +28,12 @@ const getProjectByUserIdValidator = z.object({
   }),
 })
 
+const getAllOpenPositionsOnProjectValidator = z.object({
+  params: z.object({
+    id: z.string(),
+  }),
+})
+
 const createProjectValidator = z.object({
   body: z.object({
     name: z.string().min(2).max(40),
@@ -43,6 +49,17 @@ const createProjectValidator = z.object({
     startDate: z.string().datetime(),
     deadLine: z.string().datetime(),
     languages: z.string().min(3).max(3).array(),
+  }),
+})
+
+const createPositionOnProjectValidator = z.object({
+  params: z.object({
+    projectId: z.string(),
+  }),
+  body: z.object({
+    roleId: z.string(),
+    skillId: z.string(),
+    count: z.number(),
   }),
 })
 
@@ -92,12 +109,28 @@ const updateProjectValidator = z.object({
   }),
 })
 
+const updatePositionOnProjectValidator = z.object({
+  params: z.object({
+    positionId: z.string(),
+  }),
+  body: z.object({
+    count: z.number(),
+  }),
+})
+
 const updateProjectNotesValidator = z.object({
   params: z.object({
     noteId: z.string(),
   }),
   body: z.object({
     note: z.string(),
+  }),
+})
+
+const deletePositionOnProjectValidator = z.object({
+  params: z.object({
+    projectId: z.string(),
+    positionId: z.string(),
   }),
 })
 
@@ -109,13 +142,17 @@ const deleteProjectNotesValidator = z.object({
 
 export const projectValidator = {
   getAllProjectsValidator,
+  getAllOpenPositionsOnProjectValidator,
   getProjectByIdValidator,
   getProjectByUserIdValidator,
   addNoteOnProjectValidator,
   addStudentToProjectValidator,
   createProjectValidator,
+  createPositionOnProjectValidator,
   projectIdValidator,
   updateProjectValidator,
+  updatePositionOnProjectValidator,
   updateProjectNotesValidator,
+  deletePositionOnProjectValidator,
   deleteProjectNotesValidator,
 }
