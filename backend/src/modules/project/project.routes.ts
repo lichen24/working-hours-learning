@@ -15,6 +15,14 @@ projectRouter.get(
   projectController.getAllProjects
 )
 
+// Fetch all projects as admin
+projectRouter.get(
+  "/admin/all",
+  authMiddleware.verifyOrThrow,
+  permissionMiddleware.isAdmin,
+  projectController.getAllProjectsAdmin
+)
+
 // Fetch all project notes
 projectRouter.get(
   "/project-notes",
