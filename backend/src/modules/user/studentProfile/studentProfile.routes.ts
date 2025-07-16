@@ -23,3 +23,12 @@ studentProfileRouter.put(
   validator(studentProfileValidator.updateStudentProfileValidator),
   studentProfileController.updateStudentProfileByUserId
 )
+
+// Update a list of student's graduation dates
+studentProfileRouter.put(
+  "/many/graduations",
+  authMiddleware.verifyOrThrow,
+  permissionMiddleware.isTeacher,
+  validator(studentProfileValidator.updateStudentProfileGraduationsValidator),
+  studentProfileController.updateStudentProfileGraduations
+)
