@@ -36,12 +36,34 @@ const updateStudentProfileByUserId = async (req: Request, res: Response) => {
     throw new RequestError(StatusCodes.FORBIDDEN, "Insufficient permissions")
   }
 
+  // If changing graduation date, require teacher privileges.
+  if (
+    body.graduationDate &&
+    !permissionMap[Privilege.TEACHER].includes(req.user!.privilege)
+  ) {
+    throw new RequestError(StatusCodes.FORBIDDEN, "Insufficient permissions")
+  }
+
   await studentProfileService.updateStudentProfile({ id: userId }, body)
 
   res.sendStatus(StatusCodes.NO_CONTENT)
 }
 
+const updateStudentProfileGraduations = async (req: Request, res: Response) => {
+  const body = req.body as z.infer<
+    typeof studentProfileValidator.updateStudentProfileGraduationsValidator
+  >["body"]
+
+  await studentProfileService.updateStudentProfileGraduations(
+    { id: { in: body.users } },
+    { graduationDate: body.graduationDate }
+  )
+
+  res.sendStatus(StatusCodes.OK)
+}
+
 export const studentProfileController = {
   getStudentProfileByUserId,
   updateStudentProfileByUserId,
+  updateStudentProfileGraduations,
 }

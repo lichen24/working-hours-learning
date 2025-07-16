@@ -30,11 +30,20 @@ const updateStudentProfile = async (
       studyTrackId: input.studyTrackId,
       competenceTrackId: input.competenceTrackId,
       enrollmentYear: input.enrollmentYear,
+      graduationDate: input.graduationDate,
     },
   })
+}
+
+const updateStudentProfileGraduations = async (
+  where: Prisma.StudentProfileWhereInput,
+  data: Prisma.StudentProfileUpdateInput
+) => {
+  await client.studentProfile.updateMany({ where, data })
 }
 
 export const studentProfileService = {
   getStudentProfileByUserId,
   updateStudentProfile,
+  updateStudentProfileGraduations,
 }

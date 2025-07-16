@@ -96,6 +96,30 @@ Content-Type: application/json
     "newPassword": "Password1!"
 }
 
+### Update single student profile
+PUT http://localhost:3001/api/v1/user/student-profile/student
+Content-Type: application/json
+
+{
+    "studyTrackId": "ptiets",
+    "competenceTrackId": "ehea",
+    "enrollmentYear": 2023,
+    "graduationDate": "1111-04-23T18:25:43.511Z"
+}
+
+
+### Update many graduation dates
+PUT http://localhost:3001/api/v1/user/student-profile/many/graduations
+Content-Type: application/json
+
+{
+    "graduationDate": "1111-04-23T18:25:43.511Z",
+    "users": [
+        "fc924c3c-e83c-4af5-b365-b828ace5dc0c",
+        "f70ecda8-ca18-4eeb-9270-6ff662517613"
+    ]
+}
+    
 ### Set many users available/not available
 PUT http://localhost:3001/api/v1/user/many/availability
 Content-Type: application/json
