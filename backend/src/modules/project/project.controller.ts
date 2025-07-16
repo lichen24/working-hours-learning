@@ -17,6 +17,15 @@ const getAllProjects = async (req: Request, res: Response) => {
   res.status(StatusCodes.OK).json(mappedProjects)
 }
 
+const getAllProjectsAdmin = async (_: Request, res: Response) => {
+  const projects = await projectService.getAllProjectsAdminProjectPart()
+  const openPositionsCount = await projectService.getAllProjectsAdminCountPart()
+
+  const result = projectUtils.projectAdminCombine(projects, openPositionsCount)
+
+  res.status(StatusCodes.OK).json(result)
+}
+
 const getAllProjectNotes = async (_: Request, res: Response) => {
   const projectNotes = await projectService.getAllProjectNotes()
   res.status(StatusCodes.OK).json(projectNotes)
@@ -216,6 +225,7 @@ const deleteProjectNoteByNoteId = async (req: Request, res: Response) => {
 
 export const projectController = {
   getAllProjects,
+  getAllProjectsAdmin,
   getAllProjectNotes,
   getProjectById,
   getProjectNotesById,

@@ -17,6 +17,21 @@ const getAllProjects = async (query?: Prisma.ProjectWhereInput) => {
   return projects
 }
 
+const getAllProjectsAdminProjectPart = async () => {
+  return await client.project.findMany({
+    select: projectUtils.adminProjectSelectInput,
+  })
+}
+
+const getAllProjectsAdminCountPart = async () => {
+  return await client.openPositionsOnProject.groupBy({
+    by: ["projectId"],
+    _sum: {
+      count: true,
+    },
+  })
+}
+
 const getAllProjectNotes = async () => {
   const projectNotes = await client.projectNotes.findMany()
 
@@ -299,6 +314,8 @@ const deleteProjectNote = async (
 
 export const projectService = {
   getAllProjects,
+  getAllProjectsAdminProjectPart,
+  getAllProjectsAdminCountPart,
   getAllProjectNotes,
   getProjectById,
   getProjectNotesByProjectId,

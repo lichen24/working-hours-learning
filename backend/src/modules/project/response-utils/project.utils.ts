@@ -1,8 +1,12 @@
 import { Prisma } from "@prisma/client"
-import { startOfISOWeek, getISOWeek, formatISO } from "date-fns"
+import { formatISO, getISOWeek, startOfISOWeek } from "date-fns"
 
 type PrismaProjectPayload = Prisma.ProjectGetPayload<{
   select: typeof projectSelectInput
+}>
+
+type PrismaAdminProjectPayload = Prisma.ProjectGetPayload<{
+  select: typeof adminProjectSelectInput
 }>
 
 const projectSelectInput = Prisma.validator<Prisma.ProjectSelect>()({
@@ -52,6 +56,34 @@ const projectSelectInput = Prisma.validator<Prisma.ProjectSelect>()({
         },
       },
     },
+  },
+})
+
+const adminProjectSelectInput = Prisma.validator<Prisma.ProjectSelect>()({
+  id: true,
+  name: true,
+  type: true,
+  status: true,
+  _count: {
+    select: {
+      openPositionsOnProject: true,
+      applications: { where: { status: "OPEN" } },
+    },
+  },
+  projectPhases: {
+    where: { endDate: null }, // Assumes only one phase with endDate null
+    select: {
+      _count: { select: { projectMembers: true } },
+      projectMembers: {
+        where: { roleId: "manager" },
+        select: { user: { select: { firstName: true, lastName: true } } },
+      },
+    },
+  },
+  languages: { select: { lang: true } },
+  skillsInProject: {
+    where: { skill: { type: "TECHNOLOGY" } },
+    select: { skill: { select: { name: true } } },
   },
 })
 
@@ -125,6 +157,48 @@ const projectResponseMap = (project: PrismaProjectPayload) => {
   }
 }
 
+/**
+ * Combine projectAdmin query and openPositionCount to single simple object.
+ */
+const projectAdminCombine = (
+  projects: PrismaAdminProjectPayload[],
+  openPositionCounts: (Prisma.PickEnumerable<
+    Prisma.OpenPositionsOnProjectGroupByOutputType,
+    "projectId"[]
+  > & {
+    _sum: {
+      count: number | null
+    }
+  })[]
+) => {
+  return projects.map((project) => ({
+    id: project.id,
+    name: project.name,
+    status: project.status,
+    language: project.languages.map((l) => l.lang),
+    projectManagers: project.projectPhases.map((phase) =>
+      phase.projectMembers.map(
+        (member) => member.user.firstName + " " + member.user.lastName
+      )
+    ),
+    technologies: project.skillsInProject.map((s) => s.skill.name),
+    openApplications: project._count.applications,
+    memberCount: project.projectPhases
+      .map((p) => p._count.projectMembers)
+      .reduce((s, v) => s + v),
+    openPositions:
+      Math.max(
+        Number(
+          openPositionCounts.find((p) => p.projectId.includes(project.id))?._sum
+            .count
+        ) -
+          project.projectPhases
+            .map((p) => p._count.projectMembers)
+            .reduce((s, v) => s + v)
+      ) || 0,
+  }))
+}
+
 const getCurrentWeekDates = () => {
   const now = new Date()
   const startOfWeek = startOfISOWeek(now)
@@ -143,7 +217,9 @@ console.log(`Current Week: ${getISOWeekNumber()}`)
 
 export const projectUtils = {
   projectSelectInput,
+  adminProjectSelectInput,
   projectResponseMap,
+  projectAdminCombine,
   getCurrentWeekDates,
   getISOWeekNumber,
 }

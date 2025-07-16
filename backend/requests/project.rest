@@ -1,6 +1,9 @@
 ### Get all projects
 GET http://localhost:3001/api/v1/project
 
+### Get all projects as admin
+GET http://localhost:3001/api/v1/project/admin/all
+
 ### Get all project notes
 GET http://localhost:3001/api/v1/project/project-notes
 
