@@ -53,6 +53,8 @@ Optionally you can also install Conventional Commits extension to help with git 
 
 First you need to install either [Docker](https://www.docker.com/get-started/) or [PostgreSQL](https://www.postgresql.org/download/).
 
+For Macbook users who don't want to download docker and somehow want to use postgresql, follow this guide for the postgres setup: [Postgres Setup with Macbook](./docs/mac-guide.md)
+
 QA team should use staging branch and developers should use dev branch in the setup.
 
 After installing `Docker` or `PostgreSQL`. You need to run the setup script.
