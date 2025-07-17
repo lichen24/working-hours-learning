@@ -1,5 +1,18 @@
 import { ProjectMemberStatus, ProjectStatus, ProjectType } from "./enums"
 
+export interface AdminProjects {
+  id: string
+  name: string
+  status: ProjectStatus
+  type: ProjectType
+  language: string[]
+  projectManagers: string[]
+  technologies: string[]
+  openApplications: number
+  memberCount: number
+  openPositions: number
+}
+
 export interface LanguageOnProject {
   name: string
   lang: string

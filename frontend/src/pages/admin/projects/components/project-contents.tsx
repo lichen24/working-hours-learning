@@ -1,5 +1,5 @@
 import { projectAPI } from "@/services/API/project"
-import { Project } from "@/types/project/response"
+import { AdminProjects } from "@/types/project/response"
 import { Flex, Img, Td, Tr } from "@chakra-ui/react"
 import { useQuery } from "@tanstack/react-query"
 import InspectIcon from "../../../../assets/admin-inspect-icon.png"
@@ -9,38 +9,23 @@ import { projectTypeTag } from "./project-type-tag"
 
 const projectQuery = {
   queryKey: ["projects"],
-  queryFn: () => projectAPI.getAll(),
+  queryFn: () => projectAPI.getAllAdmin(),
 }
-// TODO: Overdue logic
 export const ProjectContents = () => {
-  const { data: projects = [] } = useQuery<Project[]>(projectQuery)
-
-  return projects.map((project, index) => {
-    // TODO: Change; For future its going to be scrum master
-    const projectManager = project.projectMembers.find((m) =>
-      m.roles.includes("Project Manager")
-    )
-    const projectManagerName = projectManager
-      ? `${projectManager.firstName} ${projectManager.lastName}`
-      : "No Project Manager Assigned"
-    // TODO: refactor this to NOT USE length if backend is fine with that
-    const projectMemberCount = project.projectMembers.length
-
-    const languages = project.languages.map((l) => l.name).join(", ")
-    // This aint the thing, backend is working on this
-    const openPositions = project.openPositionsOnProject.reduce(
-      (acc, pos) => acc + pos.count,
-      0
-    )
-
+  const { data: adminProjects = [] } = useQuery<AdminProjects[]>(projectQuery)
+  return adminProjects.map((project, index) => {
+    const languages = project.language
+      .map((l) => l)
+      .join(", ")
+      .toUpperCase()
     return (
       <Tr key={project.id}>
         <Td>{index + 1}</Td>
         <Td>{project.name}</Td>
-        <Td>{projectManagerName}</Td>
-        <Td>{projectMemberCount}</Td>
+        <Td>{project.projectManagers}</Td>
+        <Td>{project.memberCount}</Td>
         <Td>{languages}</Td>
-        <Td>Open Position ({openPositions})</Td>
+        <Td>{project.openPositions}</Td>
         <Td>{projectTypeTag({ type: project.type })}</Td>
         <Td>{projectStatusTag({ status: project.status })}</Td>
         <Td>
