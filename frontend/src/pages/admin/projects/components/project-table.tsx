@@ -6,7 +6,7 @@ export const ProjectTable = () => {
   const headers = [
     { title: "No" },
     { title: "Name" },
-    { title: "Project Manager" },
+    { title: "Scrum Master" },
     { title: "Members" },
     { title: "Language" },
     { title: "Position" },

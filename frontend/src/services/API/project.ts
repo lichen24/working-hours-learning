@@ -4,7 +4,12 @@ import {
   ProjectCreatePayload,
   ProjectUpdatePayload,
 } from "@/types/project/request"
-import { Project, ProjectHistory, ProjectNote } from "@/types/project/response"
+import {
+  AdminProjects,
+  Project,
+  ProjectHistory,
+  ProjectNote,
+} from "@/types/project/response"
 import { safePathParam } from "@/utils/safe-path-param"
 import { API } from "../config"
 
@@ -13,8 +18,18 @@ const getAll = async () => {
   try {
     const response = await API.get<Project[]>("/api/v1/project")
     return response.data
-  } catch(error) {
+  } catch (error) {
     console.error("Failed to fetch all projects:", error)
+    throw error
+  }
+}
+
+const getAllAdmin = async () => {
+  try {
+    const response = await API.get<AdminProjects[]>("/api/v1/project/admin/all")
+    return response.data
+  } catch (error) {
+    console.error("failed to fetch adminprojects", error)
     throw error
   }
 }
@@ -22,9 +37,11 @@ const getAll = async () => {
 // Get count of all open positions in all projects
 const getOpenPositionsCount = async () => {
   try {
-    const response = await API.get<{ count: number }>("/api/v1/project/open/position-count")
+    const response = await API.get<{ count: number }>(
+      "/api/v1/project/open/position-count"
+    )
     return response.data.count
-  } catch(error) {
+  } catch (error) {
     console.error("Failed to fetch open applications count:", error)
     throw error
   }
@@ -33,9 +50,11 @@ const getOpenPositionsCount = async () => {
 // Fetch all project notes
 const getNotes = async () => {
   try {
-    const response = await API.get<ProjectNote[]>("/api/v1/project/project-notes")
+    const response = await API.get<ProjectNote[]>(
+      "/api/v1/project/project-notes"
+    )
     return response.data
-  } catch(error) {
+  } catch (error) {
     console.error("Failed to fetch all project notes:", error)
     throw error
   }
@@ -44,9 +63,11 @@ const getNotes = async () => {
 // Fetch a project by ID
 const getById = async (projectId: string) => {
   try {
-    const response = await API.get<Project>(`/api/v1/project/${safePathParam(projectId)}`)
+    const response = await API.get<Project>(
+      `/api/v1/project/${safePathParam(projectId)}`
+    )
     return response.data
-  } catch(error) {
+  } catch (error) {
     console.error("Failed to fetch project by ID:", error)
     throw error
   }
@@ -55,9 +76,11 @@ const getById = async (projectId: string) => {
 // Fetch current week's project notes
 const getCurrentWeekNotes = async () => {
   try {
-    const response = await API.get<ProjectNote[]>("/api/v1/project/project-notes/current-week")
+    const response = await API.get<ProjectNote[]>(
+      "/api/v1/project/project-notes/current-week"
+    )
     return response.data
-  } catch(error) {
+  } catch (error) {
     console.error("Failed to fetch current week's notes:", error)
     throw error
   }
@@ -66,11 +89,11 @@ const getCurrentWeekNotes = async () => {
 // Fetch project notes by project ID
 const getNotesByProject = async (projectId: string) => {
   try {
-    const response =  await API.get<ProjectNote[]>(
+    const response = await API.get<ProjectNote[]>(
       `/api/v1/project/project-notes/${safePathParam(projectId)}`
     )
     return response.data
-  } catch(error) {
+  } catch (error) {
     console.error("Failed to fetch notes for project:", error)
     throw error
   }
@@ -79,9 +102,11 @@ const getNotesByProject = async (projectId: string) => {
 // Fetch projects by user ID
 const getByUserId = async (userId: string) => {
   try {
-    const response = await API.get<Project[]>(`/api/v1/project/user/${safePathParam(userId)}`)
+    const response = await API.get<Project[]>(
+      `/api/v1/project/user/${safePathParam(userId)}`
+    )
     return response.data
-  } catch(error) {
+  } catch (error) {
     console.error("Failed to fetch projects by user:", error)
     throw error
   }
@@ -94,7 +119,7 @@ const getHistory = async (userId: string) => {
       `/api/v1/project/user/${safePathParam(userId)}/history`
     )
     return response.data
-  } catch(error) {
+  } catch (error) {
     console.error("Failed to fetch user project history:", error)
     throw error
   }
@@ -105,7 +130,7 @@ const create = async (projectData: ProjectCreatePayload) => {
   try {
     const response = await API.post<void>("/api/v1/project", projectData)
     return response.data
-  } catch(error) {
+  } catch (error) {
     console.error("Failed to create project:", error)
     throw error
   }
@@ -118,7 +143,7 @@ const addStudentToPhase = async (projectPhaseId: string) => {
       `/api/v1/project/${safePathParam(projectPhaseId)}/add`
     )
     return response.data
-  } catch(error) {
+  } catch (error) {
     console.error("Failed to add student to phase:", error)
     throw error
   }
@@ -131,7 +156,7 @@ const startNewPhase = async (projectId: string) => {
       `/api/v1/project/${safePathParam(projectId)}/start-new-phase`
     )
     return response.data
-  } catch(error) {
+  } catch (error) {
     console.error("Failed to start new phase:", error)
     throw error
   }
@@ -140,9 +165,12 @@ const startNewPhase = async (projectId: string) => {
 // Add notes to a project
 const addNotes = async (projectId: string, noteData: NoteCreatePayload) => {
   try {
-    const response = await API.post<void>(`/api/v1/project/${safePathParam(projectId)}`, noteData)
+    const response = await API.post<void>(
+      `/api/v1/project/${safePathParam(projectId)}`,
+      noteData
+    )
     return response.data
-  } catch(error) {
+  } catch (error) {
     console.error("Failed to add notes to project:", error)
     throw error
   }
@@ -159,7 +187,7 @@ const updateById = async (
       projectData
     )
     return response.data
-  } catch(error) {
+  } catch (error) {
     console.error("Failed to update project:", error)
     throw error
   }
@@ -173,7 +201,7 @@ const updateNoteById = async (noteId: string, noteData: NoteUpdatePayload) => {
       noteData
     )
     return response.data
-  } catch(error) {
+  } catch (error) {
     console.error("Failed to update project note:", error)
     throw error
   }
@@ -186,7 +214,7 @@ const removeStudentFromPhase = async (projectPhaseId: string) => {
       `/api/v1/project/${safePathParam(projectPhaseId)}/remove`
     )
     return response.data
-  } catch(error) {
+  } catch (error) {
     console.error("Failed to remove student from phase:", error)
     throw error
   }
@@ -195,9 +223,11 @@ const removeStudentFromPhase = async (projectPhaseId: string) => {
 // Delete a project
 const deleteById = async (projectId: string) => {
   try {
-    const response = await API.delete<void>(`/api/v1/project/${safePathParam(projectId)}`)
+    const response = await API.delete<void>(
+      `/api/v1/project/${safePathParam(projectId)}`
+    )
     return response.data
-  } catch(error) {
+  } catch (error) {
     console.error("Failed to delete project:", error)
     throw error
   }
@@ -206,9 +236,11 @@ const deleteById = async (projectId: string) => {
 // Delete a project note
 const deleteNoteById = async (noteId: string) => {
   try {
-    const response = await API.delete<void>(`/api/v1/project/project-notes/${safePathParam(noteId)}`)
+    const response = await API.delete<void>(
+      `/api/v1/project/project-notes/${safePathParam(noteId)}`
+    )
     return response.data
-  } catch(error) {
+  } catch (error) {
     console.error("Failed to delete project note:", error)
     throw error
   }
@@ -220,6 +252,7 @@ export const projectAPI = {
   startNewPhase,
   addNotes,
   getAll,
+  getAllAdmin,
   getOpenPositionsCount,
   getNotes,
   getById,

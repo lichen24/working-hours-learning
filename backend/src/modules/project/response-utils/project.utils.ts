@@ -185,6 +185,7 @@ const projectAdminCombine = (
   return projects.map((project) => ({
     id: project.id,
     name: project.name,
+    type: project.type,
     status: project.status,
     language: project.languages.map((l) => l.lang),
     projectManagers: project.projectPhases.map((phase) =>
