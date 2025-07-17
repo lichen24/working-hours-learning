@@ -113,7 +113,7 @@ const createProject = async (req: Request, res: Response) => {
     typeof projectValidator.createProjectValidator
   >["body"]
 
-  const { languages, ...projectCreateData } = body
+  const { skills, languages, ...projectCreateData } = body
 
   await projectService.createProject({
     ...projectCreateData,
@@ -126,6 +126,13 @@ const createProject = async (req: Request, res: Response) => {
       createMany: {
         data: languages.map((langCode) => ({
           lang: langCode,
+        })),
+      },
+    },
+    skillsInProject: {
+      createMany: {
+        data: skills.map((skillId) => ({
+          skillId,
         })),
       },
     },
