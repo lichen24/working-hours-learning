@@ -2,44 +2,33 @@ import { faker } from "@faker-js/faker"
 import {
   $Enums,
   Account,
-  ApplicationStatus,
   ApplicationsOnProject,
   Course,
-  EventType,
   ManagementOnUser,
-  OpenPositionsOnProject,
-  PeerAssessment,
   Prisma,
   Privilege,
   Project,
   ProjectMemberPosition,
   ProjectStatus,
   ProjectType,
-  ProjectWeek,
-  ProjectWork,
   RoleType,
-  SelfAssessment,
-  Semester,
-  WorkType,
 } from "@prisma/client"
 import bcrypt from "bcrypt"
 import { v4 as uuid } from "uuid"
-import { randomItem } from "./utils"
 
 const PASSWORD = bcrypt.hashSync("password", 10)
 
 export type CreateUserSeed = Prisma.UserCreateInput & { account: Account }
 export type CreateManagementOnUserSeed = ManagementOnUser
-export type CreateOpenPositionSeed = OpenPositionsOnProject
+
+export type CreateOpenPositionSeed =
+  Prisma.OpenPositionsOnProjectUncheckedCreateInput
 export type CreateMemberPositionSeed = ProjectMemberPosition
 export type CreateProjectRolesSeed = ProjectMemberPosition
 export type CreateProjectApplicationSeed = ApplicationsOnProject
-export type CreatePeerAssessmentSeed = PeerAssessment
-export type CreateSelfAssessmentSeed = SelfAssessment
-export type CreateProjectWorkSeed = ProjectWork
-export type CreateProjectWeekSeed = ProjectWeek
+
 export type CreateProjectSeed = Project & {
-  languages: string[]
+  languages: Prisma.LanguagesOnProjectCreateManyProjectInput[]
   projectPhases: Prisma.ProjectPhaseCreateWithoutProjectInput[]
 }
 export type CreateCourseSeed = Course
@@ -48,15 +37,7 @@ export type CreateEventTypeSeed = {
   name: string
   image: null
 }
-export type CreateEventSeed = {
-  id: string
-  title: string
-  description: string
-  eventType: EventType
-  location: string
-  startDate: Date
-  endDate: Date | null
-}
+export type CreateEventSeed = Prisma.EventUncheckedCreateInput
 export type CreateNotificationSeed = {
   id: string
   title: string
@@ -67,7 +48,9 @@ export type CreateNotificationSeed = {
   updatedAt: Date
 }
 
-function generateFakeStudents(amount: number): CreateUserSeed[] {
+function generateFakeStudents(
+  amount: number
+): Omit<CreateUserSeed, "isAvailable">[] {
   return Array.from({ length: amount }).map(() => {
     const randomFirstName = faker.person.firstName()
     const randomLastName = faker.person.lastName()
@@ -87,7 +70,6 @@ function generateFakeStudents(amount: number): CreateUserSeed[] {
         updatedAt: new Date(),
         createdAt: new Date(),
       },
-      isAvailable: true,
       discordUsername: "discord",
       linkedInLink: "https://www.linkedin.com/",
     }
@@ -96,7 +78,7 @@ function generateFakeStudents(amount: number): CreateUserSeed[] {
 
 export const hardcodedFakeUsers = generateFakeStudents(40)
 
-export const hardcodedSampleUsers: CreateUserSeed[] = [
+export const hardcodedSampleUsers: Omit<CreateUserSeed, "isAvailable">[] = [
   {
     firstName: "Joe",
     lastName: "STUDENT",
@@ -111,7 +93,7 @@ export const hardcodedSampleUsers: CreateUserSeed[] = [
       updatedAt: new Date(),
       createdAt: new Date(),
     },
-    isAvailable: true,
+
     discordUsername: "student#1234",
     linkedInLink: "https://www.linkedin.com/",
   },
@@ -129,7 +111,7 @@ export const hardcodedSampleUsers: CreateUserSeed[] = [
       updatedAt: new Date(),
       createdAt: new Date(),
     },
-    isAvailable: true,
+
     discordUsername: "sm#1234",
     linkedInLink: "https://www.linkedin.com/",
   },
@@ -147,7 +129,7 @@ export const hardcodedSampleUsers: CreateUserSeed[] = [
       updatedAt: new Date(),
       createdAt: new Date(),
     },
-    isAvailable: true,
+
     discordUsername: "qa#1234",
     linkedInLink: "https://www.linkedin.com/",
   },
@@ -165,7 +147,7 @@ export const hardcodedSampleUsers: CreateUserSeed[] = [
       updatedAt: new Date(),
       createdAt: new Date(),
     },
-    isAvailable: true,
+
     discordUsername: "some#1234",
     linkedInLink: "https://www.linkedin.com/",
   },
@@ -183,7 +165,7 @@ export const hardcodedSampleUsers: CreateUserSeed[] = [
       updatedAt: new Date(),
       createdAt: new Date(),
     },
-    isAvailable: true,
+
     discordUsername: "admin#1234",
     linkedInLink: "https://www.linkedin.com/",
   },
@@ -201,7 +183,7 @@ export const hardcodedSampleUsers: CreateUserSeed[] = [
       updatedAt: new Date(),
       createdAt: new Date(),
     },
-    isAvailable: true,
+
     discordUsername: "teacher#1234",
     linkedInLink: "https://www.linkedin.com/",
   },
@@ -219,7 +201,6 @@ export const hardcodedSampleUsers: CreateUserSeed[] = [
       updatedAt: new Date(),
       createdAt: new Date(),
     },
-    isAvailable: true,
     discordUsername: "superadmin#1234",
     linkedInLink: "https://www.linkedin.com/",
   },
@@ -236,7 +217,7 @@ export const hardcodedManagementTeam: CreateManagementOnUserSeed[] = [
   },
 ]
 
-export const hardcodedProjects: CreateProjectSeed[] = [
+export const hardcodedProjects = [
   {
     id: "project_one",
     projectOwner: faker.person.fullName(),
@@ -244,18 +225,15 @@ export const hardcodedProjects: CreateProjectSeed[] = [
     description: faker.lorem.paragraph(),
     type: ProjectType.INTERNAL,
     status: ProjectStatus.UPCOMING,
-    startDate: new Date("2023-11-21"),
+    startDate: faker.date.between({ from: "2025-1-1", to: Date.now() }),
     applicationDeadline: new Date("2023-12-21"),
-    endDate: new Date("2024-11-21"),
+    endDate: null,
     deadLine: new Date(),
-    projectPhases: [
-      {
-        id: "project_one_phase_one",
-        phase: 1,
-        startDate: new Date("2023-11-21"),
-      },
+    languages: [
+      { lang: "fin", name: "finnish" },
+      { lang: "eng", name: "english" },
     ],
-    languages: ["fin", "eng"],
+
     isUnderNDA: false,
   },
   {
@@ -265,18 +243,15 @@ export const hardcodedProjects: CreateProjectSeed[] = [
     description: faker.lorem.paragraph(),
     type: ProjectType.EXTERNAL,
     status: ProjectStatus.COMPLETED,
-    startDate: new Date("2023-01-21"),
+    startDate: faker.date.between({ from: "2025-1-1", to: Date.now() }),
     applicationDeadline: new Date("2023-2-21"),
-    endDate: new Date("2024-11-21"),
+    endDate: new Date(Date.now() - 7),
     deadLine: new Date(),
-    projectPhases: [
-      {
-        id: "project_two_phase_one",
-        phase: 1,
-        startDate: new Date("2024-01-21"),
-      },
+    languages: [
+      { lang: "fin", name: "finnish" },
+      { lang: "eng", name: "english" },
     ],
-    languages: ["fin", "eng"],
+
     isUnderNDA: true,
   },
   {
@@ -286,18 +261,12 @@ export const hardcodedProjects: CreateProjectSeed[] = [
     description: faker.lorem.paragraph(),
     type: ProjectType.EXTERNAL,
     status: ProjectStatus.UPCOMING,
-    startDate: new Date("2023-11-21"),
+    startDate: faker.date.between({ from: "2025-1-1", to: Date.now() }),
     applicationDeadline: new Date("2023-12-21"),
     endDate: null,
     deadLine: new Date(),
-    projectPhases: [
-      {
-        id: "project_three_phase_one",
-        phase: 1,
-        startDate: new Date("2023-12-30"),
-      },
-    ],
-    languages: ["eng"],
+    languages: [{ lang: "fin", name: "finnish" }],
+
     isUnderNDA: false,
   },
   {
@@ -307,18 +276,12 @@ export const hardcodedProjects: CreateProjectSeed[] = [
     description: faker.lorem.paragraph(),
     type: ProjectType.INTERNAL,
     status: ProjectStatus.ONGOING,
-    startDate: new Date("2023-11-21"),
-    endDate: new Date("2024-11-21"),
+    startDate: faker.date.between({ from: "2025-1-1", to: Date.now() }),
+    endDate: null,
     applicationDeadline: new Date("2023-12-21"),
     deadLine: new Date(),
-    projectPhases: [
-      {
-        id: "project_four_phase_one",
-        phase: 1,
-        startDate: new Date("2023-12-30"),
-      },
-    ],
-    languages: ["fin"],
+    languages: [{ lang: "eng", name: "english" }],
+
     isUnderNDA: false,
   },
 ]
@@ -368,43 +331,36 @@ export const hardcodedSkills = [
     id: "leadership",
     name: "Leadership",
     type: $Enums.SkillType["SOFTSKILL"],
-    roles: [hardcodedRoles[0].id],
   },
   {
     id: "react",
     name: "React.js",
     type: $Enums.SkillType["TECHNOLOGY"],
-    roles: [hardcodedRoles[1].id],
   },
   {
     id: "node",
     name: "Node.js",
     type: $Enums.SkillType["TECHNOLOGY"],
-    roles: [hardcodedRoles[2].id],
   },
   {
     id: "java",
     name: "Java",
     type: $Enums.SkillType["TECHNOLOGY"],
-    roles: [hardcodedRoles[2].id],
   },
   {
     id: "javascript",
     name: "JavaScript",
     type: $Enums.SkillType["TECHNOLOGY"],
-    roles: [hardcodedRoles[1].id, hardcodedRoles[2].id],
   },
   {
     id: "typescript",
     name: "Typescript",
     type: $Enums.SkillType["TECHNOLOGY"],
-    roles: [hardcodedRoles[1].id, hardcodedRoles[2].id],
   },
   {
     id: "figma",
     name: "Figma",
     type: $Enums.SkillType["TECHNOLOGY"],
-    roles: [hardcodedRoles[3].id],
   },
 ]
 
@@ -418,21 +374,21 @@ export const hardcodedOpenPositions: CreateOpenPositionSeed[] = [
   },
   {
     id: "project_one_open_front",
-    count: 4,
+    count: 10,
     projectId: hardcodedProjects[0].id,
     roleId: hardcodedRoles[1].id,
     skillId: hardcodedSkills[1].id,
   },
   {
     id: "project_one_open_back",
-    count: 3,
+    count: 10,
     projectId: hardcodedProjects[0].id,
     roleId: hardcodedRoles[2].id,
     skillId: hardcodedSkills[2].id,
   },
   {
     id: "project_one_open_design",
-    count: 1,
+    count: 4,
     projectId: hardcodedProjects[0].id,
     roleId: hardcodedRoles[3].id,
     skillId: hardcodedSkills[6].id,
@@ -446,21 +402,21 @@ export const hardcodedOpenPositions: CreateOpenPositionSeed[] = [
   },
   {
     id: "project_two_open_front",
-    count: 4,
+    count: 8,
     projectId: hardcodedProjects[1].id,
     roleId: hardcodedRoles[1].id,
     skillId: hardcodedSkills[1].id,
   },
   {
     id: "project_three_open_back",
-    count: 3,
+    count: 9,
     projectId: hardcodedProjects[2].id,
     roleId: hardcodedRoles[2].id,
     skillId: hardcodedSkills[2].id,
   },
   {
     id: "project_three_open_design",
-    count: 1,
+    count: 7,
     projectId: hardcodedProjects[2].id,
     roleId: hardcodedRoles[3].id,
     skillId: hardcodedSkills[6].id,
@@ -519,270 +475,22 @@ export const hardcodedCourse: CreateCourseSeed[] = [
   },
 ]
 
-const getRandomRoles = () => {
-  const roles = ["frontend", "backend", "designer", "manager"]
-  const i = Math.floor(Math.random() * 3)
-  return roles[i]
-}
-
-export const hardcodedProjectPositions: CreateMemberPositionSeed[] = []
-for (const project of hardcodedProjects) {
-  hardcodedProjectPositions.push({
+export const hardcodedProjectMembers: Omit<
+  CreateMemberPositionSeed,
+  "projectPhaseId" | "roleId"
+>[] = [
+  {
     userId: "scrum_master",
-    projectPhaseId: project.projectPhases[0].id!,
     joinedAt: new Date("2023-11-30"),
     leftAt: null,
-    roleId: "manager",
-  })
-
-  hardcodedProjectPositions.push({
+  },
+  {
     userId: "student",
-    projectPhaseId: project.projectPhases[0].id!,
     joinedAt: new Date("2023-11-30"),
     leftAt: null,
-    roleId: getRandomRoles(),
-  })
-
-  for (let i = 0; i < 4; i++) {
-    const randomUser = randomItem(hardcodedFakeUsers)
-
-    hardcodedProjectPositions.push({
-      userId: randomUser.account.id,
-      projectPhaseId: project.projectPhases[0].id!,
-      joinedAt: new Date("2023-11-30"),
-      leftAt: null,
-      roleId: getRandomRoles(),
-    })
-  }
-}
-
-export const hardcodedProjectApplications: CreateProjectApplicationSeed[] = [
-  {
-    id: "1",
-    priority: 1,
-    status: ApplicationStatus.OPEN,
-    body: faker.lorem.sentences(2),
-    appliedAt: new Date("2023-11-20"),
-    applicantId: uuid(),
-    projectId: "",
-    roleId: "",
-    courseId: "advanced",
-  },
-  {
-    id: "2",
-    priority: 2,
-    body: faker.lorem.sentences(2),
-    status: ApplicationStatus.ACCEPTED,
-    appliedAt: new Date("2023-10-29"),
-    applicantId: uuid(),
-    projectId: "",
-    roleId: "",
-    courseId: "intern",
-  },
-  {
-    id: "3",
-    priority: 3,
-    body: faker.lorem.sentences(2),
-    status: ApplicationStatus.REJECTED,
-    appliedAt: new Date("2023-12-01"),
-    applicantId: uuid(),
-    projectId: "",
-    roleId: "",
-    courseId: "ITC",
   },
 ]
 
-export const hardcodedPlayBookEntries = [
-  {
-    id: "intern_autumn",
-    semester: Semester.AUTUMN,
-    isIntern: true,
-    accepted: false,
-    internshipLength: 7,
-    courseId: hardcodedCourse[0].id,
-    studentId: uuid(),
-    createdAt: new Date("2023-09-20"),
-  },
-  {
-    id: "intern_spring",
-    semester: Semester.SPRING,
-    isIntern: true,
-    accepted: true,
-    internshipLength: 7,
-    courseId: hardcodedCourse[0].id,
-    studentId: uuid(),
-    createdAt: new Date("2024-01-20"),
-  },
-  {
-    id: "intern_summer",
-    semester: Semester.SUMMER,
-    isIntern: true,
-    accepted: false,
-    internshipLength: 14,
-    courseId: hardcodedCourse[0].id,
-    studentId: uuid(),
-    createdAt: new Date("2024-05-10"),
-  },
-  {
-    id: "student_spring",
-    semester: Semester.SPRING,
-    isIntern: false,
-    accepted: false,
-    internshipLength: 0,
-    courseId: hardcodedCourse[1].id,
-    studentId: uuid(),
-    createdAt: new Date("2024-02-20"),
-  },
-  {
-    id: "student_autumn",
-    semester: Semester.AUTUMN,
-    isIntern: false,
-    accepted: true,
-    internshipLength: 0,
-    courseId: hardcodedCourse[3].id,
-    studentId: uuid(),
-    createdAt: new Date("2023-10-01"),
-  },
-  {
-    id: "student_summer",
-    semester: Semester.SUMMER,
-    isIntern: false,
-    accepted: true,
-    internshipLength: 0,
-    courseId: hardcodedCourse[2].id,
-    studentId: uuid(),
-    createdAt: new Date("2024-06-10"),
-  },
-  {
-    id: "student_free_hours",
-    semester: Semester.SUMMER,
-    isIntern: false,
-    accepted: true,
-    internshipLength: 0,
-    courseId: hardcodedCourse[4].id,
-    studentId: uuid(),
-    createdAt: new Date("2024-06-01"),
-  },
-]
-
-export const hardcodedProjectSkills = [
-  {
-    projectId: hardcodedProjects[0].id,
-    skillId: hardcodedSkills[0].id,
-  },
-  {
-    projectId: hardcodedProjects[0].id,
-    skillId: hardcodedSkills[1].id,
-  },
-  {
-    projectId: hardcodedProjects[1].id,
-    skillId: hardcodedSkills[3].id,
-  },
-  {
-    projectId: hardcodedProjects[1].id,
-    skillId: hardcodedSkills[4].id,
-  },
-  {
-    projectId: hardcodedProjects[2].id,
-    skillId: hardcodedSkills[2].id,
-  },
-  {
-    projectId: hardcodedProjects[2].id,
-    skillId: hardcodedSkills[5].id,
-  },
-  {
-    projectId: hardcodedProjects[3].id,
-    skillId: hardcodedSkills[4].id,
-  },
-  {
-    projectId: hardcodedProjects[3].id,
-    skillId: hardcodedSkills[6].id,
-  },
-]
-
-export const hardcodedProjectWeeks: CreateProjectWeekSeed[] = [
-  {
-    weekId: uuid(),
-    userId: uuid(),
-    projectId: hardcodedProjects[0].id,
-    courseId: hardcodedCourse[0].id,
-    week: 50,
-    createdAt: new Date("2024-01-20"),
-    updatedAt: new Date("2024-01-21"),
-    adminsComment: "",
-    accepted: false,
-    sent: false,
-  },
-]
-
-export const hardcodedProjectWorks: CreateProjectWorkSeed[] = [
-  {
-    id: uuid(),
-    projectId: hardcodedProjects[0].id,
-    weekId: "",
-    courseId: hardcodedCourse[0].id,
-    userId: uuid(),
-    workType: WorkType.ONSITE,
-    roleId: hardcodedRoles[0].id,
-    workDescription: "I have worked",
-    startTime: new Date("2024-01-20 08:00:00"),
-    endTime: new Date("2024-01-20 16:00:00"),
-    workDuration: 480,
-    accepted: false,
-    sent: false,
-    adminsComment: "",
-  },
-]
-
-export const hardcodedUserRoles = [
-  { userId: uuid(), roleId: hardcodedRoles[0].id, isInterested: true },
-  { userId: uuid(), roleId: hardcodedRoles[1].id, isInterested: false },
-  { userId: uuid(), roleId: hardcodedRoles[2].id, isInterested: true },
-  { userId: uuid(), roleId: hardcodedRoles[3].id, isInterested: false },
-]
-
-export const hardcodedUserSkills = [
-  { userId: uuid(), skillId: hardcodedSkills[0].id, wantToLearn: true },
-  { userId: uuid(), skillId: hardcodedSkills[1].id, wantToLearn: false },
-  { userId: uuid(), skillId: hardcodedSkills[2].id, wantToLearn: true },
-  { userId: uuid(), skillId: hardcodedSkills[3].id, wantToLearn: false },
-]
-
-export const hardcodedSelfAssessments: CreateSelfAssessmentSeed[] = [
-  {
-    id: "self_assessment ",
-    userId: uuid(),
-    courseId: hardcodedCourse[0].id,
-    projectId: hardcodedProjects[0].id,
-    assesmentData: [],
-  },
-  {
-    id: "self_assessment ",
-    userId: uuid(),
-    courseId: hardcodedCourse[1].id,
-    projectId: hardcodedProjects[1].id,
-    assesmentData: [],
-  },
-]
-
-export const hardcodedPeerAssessments: CreatePeerAssessmentSeed[] = [
-  {
-    id: "peer_assessment",
-    assessorId: uuid(),
-    assessedId: uuid(),
-    courseId: hardcodedCourse[3].id,
-    projectId: hardcodedProjects[0].id,
-    assesmentData: [],
-  },
-  {
-    id: "peer_assessment",
-    assessorId: uuid(),
-    assessedId: uuid(),
-    courseId: hardcodedCourse[1].id,
-    projectId: hardcodedProjects[1].id,
-    assesmentData: [],
-  },
-]
 export const hardCodedEventType: CreateEventTypeSeed[] = [
   { id: "BREAD-AND-GAMES", name: "BREAD-AND-GAMES", image: null },
   { id: "TECH-CLUB", name: "TECH-CLUB", image: null },
@@ -790,49 +498,43 @@ export const hardCodedEventType: CreateEventTypeSeed[] = [
   { id: "WORKSHOP", name: "WORKSHOP", image: null },
 ]
 
-export const hardcodedEvents: CreateEventSeed[] = [
-  {
-    id: "bread_games",
-    title: "Annual Bread and Games Event",
-    description: "Join us for a day of fun and games!",
-    eventType: hardCodedEventType[0],
-    location: "City Park",
-    startDate: new Date("2024-07-01"),
-    endDate: new Date("2024-07-01"),
-  },
-  {
-    id: "tech_club",
-    title: "Tech Club Hackathon",
-    description: "A weekend of coding and innovation.",
-    eventType: hardCodedEventType[1],
-    location: "Tech Hub",
-    startDate: new Date("2024-08-15"),
-    endDate: new Date("2024-08-17"),
-  },
-  {
-    id: "guest_lecture",
-    title: "Guest Lecture: Modern Technologies",
-    description: "Learn about the latest advancements in technology.",
-    eventType: hardCodedEventType[2],
-    location: "University Auditorium",
-    startDate: new Date("2024-09-10"),
-    endDate: new Date("2024-09-10"),
-  },
-  {
-    id: "workshop",
-    title: "Workshop: Introduction to Web Development",
-    description: "Hands-on learning experience on building websites.",
-    eventType: hardCodedEventType[3],
-    location: "Co-working Space",
-    startDate: new Date("2024-10-05"),
-    endDate: new Date("2024-10-06"),
-  },
-]
+export const hardcodedEvents: Omit<CreateEventSeed, "startDate" | "endDate">[] =
+  [
+    {
+      id: "bread_games",
+      title: "Annual Bread and Games Event",
+      description: "Join us for a day of fun and games!",
+      location: "City Park",
+      eventTypeId: hardCodedEventType[0].id,
+    },
+    {
+      id: "tech_club",
+      title: "Tech Club Hackathon",
+      description: "A weekend of coding and innovation.",
+      eventTypeId: hardCodedEventType[1].id,
+      location: "Tech Hub",
+    },
+    {
+      id: "guest_lecture",
+      title: "Guest Lecture: Modern Technologies",
+      description: "Learn about the latest advancements in technology.",
+      eventTypeId: hardCodedEventType[2].id,
+      location: "University Auditorium",
+    },
+    {
+      id: "workshop",
+      title: "Workshop: Introduction to Web Development",
+      description: "Hands-on learning experience on building websites.",
+      eventTypeId: hardCodedEventType[3].id,
+      location: "Co-working Space",
+    },
+  ]
 
-export const hardcodedNotifications: CreateNotificationSeed[] = [
+export const hardcodedNotifications: Omit<
+  CreateNotificationSeed,
+  "userId" | "id"
+>[] = [
   {
-    id: uuid(),
-    userId: uuid(),
     title: "Notification false",
     content: "This is the content.",
     isRead: false,
@@ -840,10 +542,8 @@ export const hardcodedNotifications: CreateNotificationSeed[] = [
     updatedAt: new Date(),
   },
   {
-    id: uuid(),
     title: "Notification true",
     content: "This is the content.",
-    userId: uuid(),
     isRead: true,
     createdAt: new Date(),
     updatedAt: new Date(),
