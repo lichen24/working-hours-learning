@@ -1,539 +1,755 @@
-import { ApplicationStatus, WorkType } from "@prisma/client"
-import { languageMap } from "../../src/db/languages"
+import { faker } from "@faker-js/faker"
+import { $Enums } from "@prisma/client"
+import bcrypt from "bcrypt"
 import { client } from "../../src/db/prisma"
 import {
-  hardCodedEventType,
   hardcodedCompetenceTracks,
   hardcodedCourse,
   hardcodedEvents,
+  hardCodedEventType,
   hardcodedFakeUsers,
-  hardcodedManagementTeam,
   hardcodedNotifications,
   hardcodedOpenPositions,
-  hardcodedPeerAssessments,
-  hardcodedPlayBookEntries,
-  hardcodedProjectApplications,
-  hardcodedProjectPositions,
-  hardcodedProjectSkills,
-  hardcodedProjectWeeks,
-  hardcodedProjectWorks,
+  hardcodedProjectMembers,
   hardcodedProjects,
   hardcodedRoles,
   hardcodedSampleUsers,
-  hardcodedSelfAssessments,
   hardcodedSkills,
   hardcodedStudyTracks,
-  hardcodedUserRoles,
-  hardcodedUserSkills,
 } from "./data"
-import { randomItem } from "./utils"
+import { hardCodedSuperAdmin } from "./production/data"
 import { generateReservables } from "./varausapp-data"
 
-async function main() {
-  //  Varausapp seed data   //
+const main = async () => {
+  // Create languages
+  await createLanguages()
 
-  try {
-    await client.reservable.createMany({
-      data: generateReservables(),
+  // Create default study tracks
+  await createStudyTracks()
+
+  // Create competence tracks
+  await createCompetenceTracks()
+
+  // Create event types
+  await createEventTypes()
+
+  //Create events
+  await createEvents()
+
+  // Create accounts
+  await createAccounts()
+
+  // Assign student profiles for users
+  await assignStudentProfilesForUsers()
+
+  // Graduate some students that started 3.5 or 4 years ago
+  await graduateStudents()
+
+  // Create notifications
+  await createNotifications()
+
+  // Create super admin account
+  await createSuperAdmin()
+
+  // Create courses
+  await createCourses()
+
+  // Assign users to courses
+  await assignUsersToCourses()
+
+  // Create notes for users
+  await createNotesForUsers()
+
+  // Create skills
+  await createSkills()
+
+  // Create roles
+  await createRoles()
+
+  // Add skills and roles for users
+  await addSkillsAndRolesForUsers()
+
+  // Create Project
+  await createProject()
+
+  // Create open positions
+  await createOpenPositions()
+
+  // Assign users for projects
+  await assignUsersToProjects()
+
+  // Create applications
+  await createApplicationsForProjects()
+
+  // Create project notes
+  await createProjectNotes()
+
+  // Create varausApp data
+  await createVarausappData()
+}
+// Create languages
+const createLanguages = async () => {
+  await client.language.createMany({
+    data: [
+      { lang: "fin", name: "finnish" },
+      { lang: "eng", name: "english" },
+    ],
+  })
+}
+
+// Create default study tracks
+const createStudyTracks = async () => {
+  // Map the hardcoded data to not include hardcoded ID
+  const studyTracks = hardcodedStudyTracks.map((t) => ({
+    fullName: t.fullName,
+    shortName: t.shortName,
+  }))
+
+  await client.studyTrack.createMany({
+    data: studyTracks,
+  })
+
+  console.log("Created Study Tracks")
+}
+
+// Create competence tracks
+const createCompetenceTracks = async () => {
+  // Map the hardcoded data to not include hardcoded ID
+  const competenceTracks = hardcodedCompetenceTracks.map((t) => ({
+    fullName: t.fullName,
+    shortName: t.shortName,
+  }))
+
+  await client.competenceTrack.createMany({
+    data: competenceTracks,
+  })
+
+  console.log("Created Competence Tracks")
+}
+
+// Create event types
+const createEventTypes = async () => {
+  await client.eventType.createMany({
+    data: hardCodedEventType,
+  })
+  console.log("Created event Types")
+}
+
+// Create events
+const createEvents = async () => {
+  await Promise.all(
+    hardcodedEvents.map(async (t) => {
+      // Create a randomizer for events.
+      const randomizer = Math.floor(Math.random() * 100)
+      let randomStartTime = Math.floor(Math.random() * 24)
+      let startDate = new Date()
+      let endDate = new Date()
+      // if randomizer is less or equal to 50, the event is past event
+      if (randomizer <= 50) {
+        startDate = faker.date.recent({ days: 10 })
+        if (randomStartTime < 17) {
+          randomStartTime = 17
+        }
+        startDate.setHours(randomStartTime)
+        endDate = new Date(startDate)
+        endDate.setHours(randomStartTime + 4)
+      }
+      // Otherwise it is an upcoming event
+      else {
+        startDate = faker.date.soon({ days: 20 })
+        endDate = new Date(startDate)
+        endDate.setHours(randomStartTime + 4)
+      }
+      await client.event.create({
+        data: {
+          ...t,
+          startDate: startDate,
+          endDate: endDate,
+        },
+      })
     })
-    console.log(`Created reservables`)
-  } catch (err) {
-    console.log(err)
-    console.error(`Failed to create reservables`)
-  }
+  )
+  console.log("Created events")
+}
 
-  //-----------------------//
-  for (const key in languageMap) {
-    try {
-      await client.language.create({
-        data: {
-          lang: key,
-          name: languageMap[key],
-        },
-      })
-      console.log(`Created language with name "${languageMap[key]}"`)
-    } catch (err) {
-      console.error(`Failed to create language with name "${languageMap[key]}"`)
-    }
-  }
-
-  for (const studyTrack of hardcodedStudyTracks) {
-    try {
-      await client.studyTrack.create({
-        data: studyTrack,
-      })
-      console.log(`Created study track with name "${studyTrack.fullName}"`)
-    } catch (err) {
-      console.error(
-        `Failed to create study track with name "${studyTrack.fullName}"`
-      )
-    }
-  }
-
-  for (const competenceTrack of hardcodedCompetenceTracks) {
-    try {
-      await client.competenceTrack.create({
-        data: competenceTrack,
-      })
-      console.log(
-        `Created competence track with name "${competenceTrack.fullName}"`
-      )
-    } catch (err) {
-      console.error(
-        `Failed to create competence track with name "${competenceTrack.fullName}"`
-      )
-    }
-  }
-
-  for (const role of hardcodedRoles) {
-    try {
-      await client.role.create({
-        data: role,
-      })
-      console.log(`Created role with name "${role.name}"`)
-    } catch (err) {
-      console.error(`Failed to create role with name "${role.name}"`)
-    }
-  }
-
-  for (const skill of hardcodedSkills) {
-    try {
-      await client.skill.create({
-        data: {
-          id: skill.id,
-          name: skill.name,
-          type: skill.type,
-          rolesOnSkills: {
-            createMany: { data: skill.roles.map((roleId) => ({ roleId })) },
-          },
-        },
-      })
-      console.log(`Created skill with name "${skill.name}"`)
-    } catch (err) {
-      console.error(`Failed to create skill with name "${skill.name}"`)
-    }
-  }
-
-  for (const user of [...hardcodedSampleUsers, ...hardcodedFakeUsers]) {
-    const randomStudyTrack = randomItem(hardcodedStudyTracks)
-    const randomCompetenceTrack = randomItem(hardcodedCompetenceTracks)
-
-    try {
+//Create Production Accounts
+const createAccounts = async () => {
+  // Create all the accounts from the hardCodedAccounts list
+  hardcodedSampleUsers.push(...hardcodedFakeUsers)
+  await Promise.all(
+    hardcodedSampleUsers.map(async (t) => {
+      let isAvailable = true
+      const randomizer = Math.floor(Math.random() * 100)
+      if (randomizer >= 50) {
+        isAvailable = false
+      }
+      t.account.password = bcrypt.hashSync("password", 10)
+      // Exclude accounts data from the rest of the user data
+      const { account, ...data } = t
       await client.user.create({
         data: {
-          ...user,
+          ...data,
+          isAvailable,
           account: {
-            create: user.account,
-          },
-          studentProfile: {
             create: {
-              competenceTrackId: randomCompetenceTrack.id,
-              studyTrackId: randomStudyTrack.id,
-              enrollmentYear: 2023,
-              studentId: user.account.id,
+              ...account,
+            },
+          },
+        },
+        select: {
+          account: {
+            select: {
+              username: true,
             },
           },
         },
       })
-      console.log(`Created user with email "${user.account.username}"`)
-    } catch (err) {
-      console.error(
-        `Failed to create user with email "${user.account.username}"`
-      )
-    }
-  }
+    })
+  )
+  console.log("Created Accounts")
+}
 
-  for (const management of hardcodedManagementTeam) {
-    try {
-      await client.managementOnUser.create({
-        data: management,
+// Assign student profiles for users
+const assignStudentProfilesForUsers = async () => {
+  // Get all users, excluding teachers and super admin
+  const users = await client.user.findMany({
+    where: {
+      account: {
+        AND: [
+          { privilege: { not: "TEACHER" } },
+          { privilege: { not: "SUPERADMIN" } },
+        ],
+      },
+    },
+  })
+
+  const studyTracks = await client.studyTrack.findMany({ select: { id: true } })
+  const competenceTracks = await client.competenceTrack.findMany({
+    select: { id: true },
+  })
+  // Assign all students with student profile
+  for (const user of users) {
+    // Create a randomizer for study track
+    const randomizerForStudyTrack = Math.floor(
+      Math.random() * studyTracks.length
+    )
+    // Create a randomizer for competence track
+    const randomizerForCompetenceTrack = Math.floor(
+      Math.random() * competenceTracks.length
+    )
+
+    // Create random enrollment year. Minimum year is 2020
+    const enrollmentYear = Number(faker.number.bigInt({ min: 2020, max: 2025 }))
+    const studentId = String(faker.number.bigInt({ min: 20000, max: 30000 }))
+    await client.studentProfile.create({
+      data: {
+        id: user.id,
+        enrollmentYear,
+        studentId,
+        studyTrackId: studyTracks[randomizerForStudyTrack].id,
+        competenceTrackId: competenceTracks[randomizerForCompetenceTrack].id,
+      },
+    })
+  }
+  console.log("Created student profiles")
+}
+
+// Create notes for students
+const createNotesForUsers = async () => {
+  const teacher = await client.user.findFirstOrThrow({
+    where: {
+      account: {
+        privilege: "TEACHER",
+      },
+    },
+  })
+  const students = await client.user.findMany({
+    where: { account: { privilege: "STUDENT" } },
+  })
+
+  for (const student of students) {
+    // This randomizer is used to get the amount of notes per user
+    const randomizer = Math.floor(Math.random() * 4)
+    for (let i = 0; i <= randomizer; i++) {
+      await client.note.create({
+        data: {
+          userTarget: student.id,
+          userWriter: teacher.id,
+          note: faker.lorem.sentence(2),
+        },
       })
-      console.log(
-        `Added user with email "${management.userId}" to management team (${management.title})`
-      )
-    } catch (err) {
-      console.error(
-        `Failed to add ${management.userId} to the management team (${management.title})`
-      )
     }
   }
+  console.log("Created notes for students")
+}
 
-  const usersList = [...hardcodedSampleUsers, ...hardcodedFakeUsers]
-  for (const project of [...hardcodedProjects]) {
-    const { languages, projectPhases, ...data } = project
-    try {
+// Add skills and roles for users
+const addSkillsAndRolesForUsers = async () => {
+  const users = await client.user.findMany({
+    where: {
+      AND: [
+        {
+          account: {
+            privilege: { not: "TEACHER" },
+          },
+        },
+        {
+          account: {
+            privilege: { not: "SUPERADMIN" },
+          },
+        },
+      ],
+    },
+    select: { id: true },
+  })
+  // Get all IDs for skills and roles
+  const roles = await client.role.findMany({ select: { id: true } })
+  const skills = await client.skill.findMany({ select: { id: true } })
+
+  for (const user of users) {
+    // Get a random amount of roles and to be assigned role the user
+    const amountOfRoles = Math.floor(Math.random() * roles.length)
+    const amountOfSkills = Math.floor(Math.random() * skills.length)
+
+    for (let i = 0; i < amountOfRoles; i++) {
+      // Get a random role id for user
+      const randomizerRoles = Math.floor(Math.random() * roles.length)
+      let isInterestedValue
+      // Check if user is already assigned the role
+      const alreadyAssignedRole = await client.rolesOnUser.findFirst({
+        where: { userId: user.id, roleId: roles[randomizerRoles].id },
+      })
+      if (!alreadyAssignedRole) {
+        // Get an randomizer for isInterested value
+        const randomizer = Math.floor(Math.random() * 100)
+        // If randomizer is less or equal 50, assign isInterested as true
+        if (randomizer <= 50) {
+          isInterestedValue = true
+        } else {
+          isInterestedValue = false
+        }
+        await client.rolesOnUser.create({
+          data: {
+            userId: user.id,
+            roleId: roles[randomizerRoles].id,
+            isInterested: isInterestedValue,
+          },
+        })
+      }
+    }
+
+    for (let i = 0; i < amountOfSkills; i++) {
+      // Get random skill index
+      const randomizerSkills = Math.floor(Math.random() * skills.length)
+      let isInterestedValue
+      // Check if the skill is already assigned for the student
+      const alreadyAssignedSkill = await client.skillsOnUser.findFirst({
+        where: { userId: user.id, skillId: skills[randomizerSkills].id },
+      })
+      if (!alreadyAssignedSkill) {
+        // Get an randomizer for wantToLearn Value
+        const randomizer = Math.floor(Math.random() * 100)
+        // If randomizer is less or equal 50, assign the wantToLearn true
+        if (randomizer <= 50) {
+          isInterestedValue = true
+        } else {
+          isInterestedValue = false
+        }
+        await client.skillsOnUser.create({
+          data: {
+            userId: user.id,
+            skillId: skills[randomizerSkills].id,
+            wantToLearn: isInterestedValue,
+          },
+        })
+      }
+    }
+  }
+  console.log("assigned roles and skills for users")
+}
+
+// Graduate some students that started 3.5 or 4 years ago
+const graduateStudents = async () => {
+  const studentProfiles = await client.studentProfile.findMany({})
+  const currentYear = Number(new Date().getFullYear())
+
+  for (const student of studentProfiles) {
+    // Check if the student has been in school for the duration of their studies
+    if (student.enrollmentYear + 3 <= currentYear) {
+      // get Random graduation date between enrollment year +3 and this current date
+      const graduationDate = faker.date.between({
+        from: student.enrollmentYear + 3,
+        to: new Date(),
+      })
+      const randomizer = Math.floor(Math.random() * 100)
+      // If randomizer is less or equal 55, mark them as graduated
+      if (randomizer <= 55) {
+        await client.studentProfile.update({
+          where: student,
+          data: {
+            graduationDate,
+            user: {
+              update: {
+                isAvailable: false,
+              },
+            },
+          },
+        })
+      }
+    }
+  }
+  console.log("Graduated some students")
+}
+
+// Create super admin
+const createSuperAdmin = async () => {
+  const { account } = hardCodedSuperAdmin
+  account.password = bcrypt.hashSync("password", 10)
+  await client.sudo.create({
+    data: {
+      account: {
+        create: {
+          ...account,
+        },
+      },
+    },
+  })
+
+  console.log("Created super admin account")
+}
+
+// Assign users to courses
+const assignUsersToCourses = async () => {
+  const users = await client.user.findMany({
+    where: {
+      OR: [
+        {
+          account: {
+            privilege: { not: "SUPERADMIN" },
+          },
+        },
+        {
+          account: {
+            privilege: { not: "TEACHER" },
+          },
+        },
+      ],
+    },
+  })
+
+  for (let i = 0; i < 3; i++) {
+    // Go through all student 3 times and assign them to random courses
+    await Promise.all(
+      users.map(async (t) => {
+        // Get randomizer for course index. The index assigns on what course will be set for students
+        const randomizer = Math.floor(Math.random() * hardcodedCourse.length)
+
+        // Check if the student is already on the randomized course
+        const alreadyOnCourse = await client.coursesOnStudent.findFirst({
+          where: {
+            courseId: hardcodedCourse[randomizer].id,
+            studentId: t.id,
+          },
+        })
+        // If not, assign them on the course
+        if (!alreadyOnCourse) {
+          await client.coursesOnStudent.create({
+            data: {
+              courseId: hardcodedCourse[randomizer].id,
+              studentId: t.id,
+            },
+          })
+        }
+      })
+    )
+  }
+}
+
+// Create notifications
+const createNotifications = async () => {
+  const users = await client.user.findMany({})
+
+  for (const user of users) {
+    const randomizer = Math.floor(Math.random() * 100)
+    if (randomizer <= 50) {
+      await client.notification.create({
+        data: { ...hardcodedNotifications[0], userId: user.id },
+      })
+    } else {
+      await client.notification.create({
+        data: { ...hardcodedNotifications[1], userId: user.id },
+      })
+    }
+  }
+  console.log("Created notifications")
+}
+
+// Create courses
+const createCourses = async () => {
+  await client.course.createMany({ data: hardcodedCourse })
+  console.log("Created courses")
+}
+
+// Create roles
+const createRoles = async () => {
+  await client.role.createMany({
+    data: hardcodedRoles,
+  })
+
+  console.log("Created Roles")
+}
+
+// Create skills
+const createSkills = async () => {
+  await client.skill.createMany({ data: hardcodedSkills })
+
+  console.log("Created skills")
+}
+
+// Create Project
+const createProject = async () => {
+  await Promise.all(
+    hardcodedProjects.map(async (t) => {
+      // Separate languages from the project data.
+      const { languages, ...data } = t
       await client.project.create({
         data: {
           ...data,
           projectPhases: {
-            createMany: {
-              data: projectPhases,
+            create: {
+              phase: 1,
+              startDate: new Date(),
             },
           },
           languages: {
-            create: languages.map((language) => ({ lang: language })),
+            // Create new languages_on_project values for each assigned language
+            create: languages.map((language) => ({ lang: language.lang })),
           },
         },
       })
-      console.log(`Created project with name "${project.name}"`)
-    } catch (err) {
-      console.log(err)
-      console.error(`Failed to create project with name "${project.name}"`)
-    }
-  }
+    })
+  )
 
-  for (const course of hardcodedCourse) {
-    try {
-      await client.course.create({
-        data: course,
-      })
-      console.log(`Created course with name "${course.name}"`)
-    } catch (err) {
-      console.error(`Failed to create course with name "${course.name}"`)
-    }
+  console.log("Created project")
+}
+
+// Create open Positions
+const createOpenPositions = async () => {
+  for (const openPosition of hardcodedOpenPositions) {
+    await client.openPositionsOnProject.create({
+      data: { ...openPosition },
+    })
+
+    await client.skillOnProject.create({
+      data: {
+        projectId: openPosition.projectId,
+        skillId: openPosition.skillId,
+      },
+    })
   }
-  for (let i = 0; i < usersList.length; i++) {
-    const course = hardcodedCourse[i % 7]
-    try {
-      await client.coursesOnStudent.create({
-        data: {
-          courseId: course.id,
-          studentId: usersList[i].account.id,
+  console.log("Created open positions")
+}
+
+// Assign users to projects
+const assignUsersToProjects = async () => {
+  const mandatoryProjectMembers = hardcodedProjectMembers
+  const openPositions = await client.openPositionsOnProject.findMany({
+    include: {
+      project: {
+        select: {
+          startDate: true,
         },
-      })
-      console.log(
-        `Created "${usersList[i].account.username}" on "${course.id}"`
-      )
-    } catch (err) {
-      console.log(err)
-      console.log(`Failed to create student on "${course.id}"`)
-    }
-  }
+      },
+    },
+  })
 
-  for (const openPosition of [...hardcodedOpenPositions]) {
-    try {
-      await client.openPositionsOnProject.create({
-        data: openPosition,
-      })
-      console.log(`Created open positions on "${openPosition.projectId}"`)
-    } catch (err) {
-      console.log(err)
-      console.error(
-        `Failed to create open positions on "${openPosition.projectId}"`
-      )
-    }
-  }
-
-  for (const memberPosition of hardcodedProjectPositions) {
-    try {
-      await client.projectMemberPosition.create({
-        data: {
-          ...memberPosition,
-          roleId: memberPosition.roleId,
-        },
-      })
-      console.log(
-        `Created member position "${memberPosition.userId}" on project for user "${memberPosition.userId}"`
-      )
-    } catch (err) {
-      console.log(err)
-      console.error(
-        `Failed to create member position "${memberPosition.userId}" on project for user "${memberPosition.userId}"`
-      )
-    }
-  }
-
-  const statusTypes = [
-    ApplicationStatus.OPEN,
-    ApplicationStatus.ACCEPTED,
-    ApplicationStatus.REJECTED,
-  ]
-  for (let i = 0; i < 12; i++) {
-    const randomUser = usersList[i]
-    const project = hardcodedProjects[i % 4]
-    const role = hardcodedRoles[i % 4]
-    const application = hardcodedProjectApplications[i % 3]
-    const applicationId = "application_" + i
-    const courseIds = await client.course.findMany({
+  // Go through all the open positions on projects
+  for (const position of openPositions) {
+    let usedRole = 0
+    let availableUsers = hardcodedFakeUsers
+    const projectPhase = await client.projectPhase.findFirstOrThrow({
+      where: {
+        projectId: position.projectId,
+        endDate: null,
+      },
       select: { id: true },
     })
-    const randomInt = Math.floor(Math.random() * courseIds.length)
-    const status = randomItem(statusTypes)
+    // Go through each position for the amount of times as there is open positions
+    for (let i = 0; i <= position.count; i++) {
+      // If the role is manager, assign scrum master user as the manager and break the loop
+      if (position.roleId === "manager") {
+        await client.projectMemberPosition.create({
+          data: {
+            roleId: position.roleId,
+            userId: mandatoryProjectMembers[0].userId,
+            projectPhaseId: projectPhase.id,
+            joinedAt: faker.date.between({
+              from: position.project.startDate,
+              to: Date.now(),
+            }),
+          },
+        })
+        break
+      } else {
+        // Get randomizer for what user will be assigned to the project.
+        const memberRandomizer = Math.floor(Math.random() * 100 + usedRole)
+        // If the randomizer is less than 50, assign the main student account for the position
+        if (memberRandomizer <= 50) {
+          const countOftestStudentProjects =
+            await client.projectMemberPosition.count({
+              where: { userId: mandatoryProjectMembers[1].userId },
+            })
+          if (countOftestStudentProjects <= 4) {
+            const alreadyInProject =
+              await client.projectMemberPosition.findFirst({
+                where: {
+                  roleId: position.roleId,
+                  userId: mandatoryProjectMembers[1].userId,
+                  projectPhaseId: projectPhase.id,
+                },
+              })
+            if (!alreadyInProject) {
+              await client.projectMemberPosition.create({
+                data: {
+                  roleId: position.roleId,
+                  userId: mandatoryProjectMembers[1].userId,
+                  projectPhaseId: projectPhase.id,
+                  joinedAt: faker.date.between({
+                    from: position.project.startDate,
+                    to: Date.now(),
+                  }),
+                },
+              })
+            }
+            // Increase the minimum value in a way that it can never be less than 50 again
+            usedRole = 51
+          }
+        }
+        // If the randomizer is between 50 and 75, assign random user with the position
+        if (memberRandomizer > 50 && memberRandomizer <= 75) {
+          const randomUserIndex = Math.floor(
+            Math.random() * availableUsers.length
+          )
+          await client.projectMemberPosition.create({
+            data: {
+              roleId: position.roleId,
+              userId: availableUsers[randomUserIndex].account.id,
+              projectPhaseId: projectPhase.id,
+              joinedAt: faker.date.between({
+                from: position.project.startDate,
+                to: Date.now(),
+              }),
+            },
+          })
+          // Remove the assigned user from the total list of users to prevent duplicate values
+          availableUsers.splice(randomUserIndex, 1)
+        }
+      }
+    }
+  }
+  console.log("Assigned users for projects")
+}
+// Create applications for projects
+const createApplicationsForProjects = async () => {
+  // Get all users from courses and open positions on projects
+  const usersOnCourses = await client.coursesOnStudent.findMany({})
+  const openPositionsOnProject = await client.openPositionsOnProject.findMany(
+    {}
+  )
+  const applicationStatuses: $Enums.ApplicationStatus[] = ["REJECTED", "OPEN"]
 
-    try {
-      await client.applicationsOnProject.create({
+  await Promise.all(
+    // Go through all the user on a course 3 times
+    usersOnCourses.map(async (t) => {
+      for (let i = 1; i <= 3; i++) {
+        // Get randomizers for project, and application status
+        const randomizedProject = Math.floor(
+          Math.random() * openPositionsOnProject.length
+        )
+        const randomizedStatus = Math.floor(
+          Math.random() * applicationStatuses.length
+        )
+
+        let status = applicationStatuses[randomizedStatus]
+        // If user is already in the project, assign status ACCEPTED
+        const alreadyInProject = await client.projectMemberPosition.findFirst({
+          where: {
+            userId: t.studentId,
+            projectPhase: {
+              phase: 1,
+            },
+            roleId: openPositionsOnProject[randomizedProject].roleId,
+          },
+        })
+        if (alreadyInProject) {
+          status = "ACCEPTED"
+        }
+
+        // Check if the student has applied for the same project with that priority
+        const alreadyApplied = await client.applicationsOnProject.findFirst({
+          where: {
+            courseId: t.courseId,
+            applicantId: t.studentId,
+            priority: i,
+          },
+        })
+
+        // if not, create project application
+        if (!alreadyApplied) {
+          await client.applicationsOnProject.create({
+            data: {
+              courseId: t.courseId,
+              // Priority is the cycle index of the for loop
+              priority: i,
+              body: faker.lorem.sentence(2),
+              // Status is random status from them the default statuses
+              status,
+              applicantId: t.studentId,
+              // Project and role is from random openPositionsOnProjects value
+              projectId: openPositionsOnProject[randomizedProject].projectId,
+              roleId: openPositionsOnProject[randomizedProject].roleId,
+            },
+          })
+        }
+      }
+    })
+  )
+  console.log("Created open applications")
+}
+
+//Create project notes
+const createProjectNotes = async () => {
+  const projects = await client.project.findMany({
+    select: { id: true, startDate: true },
+  })
+
+  for (const project of projects) {
+    // Create a randomizer that decides on how many notes there will be for the project between 0 and 3
+    const randomizer = Math.floor(Math.random() * 4)
+    for (let i = 0; i <= randomizer; i++) {
+      await client.projectNotes.create({
         data: {
-          ...application,
-          id: applicationId,
-          status: status,
-          applicantId: randomUser.account.id,
+          note: faker.lorem.sentences(2),
           projectId: project.id,
-          roleId: role.id,
-          courseId: courseIds[randomInt].id,
+          // Created at value is randomized between the project startDate and current date
+          createdAt: faker.date.between({
+            from: project.startDate,
+            to: Date.now(),
+          }),
         },
       })
-      console.log(`Created application on "${project.id}"`)
-    } catch (err) {
-      console.log(err)
-      console.log(`Failed to create application on "${project.id}"`)
     }
   }
+  console.log("Created project notes")
+}
 
-  for (let i = 0; i < 30; i++) {
-    const userRole = hardcodedUserRoles[i % 4]
-    const randomUser = usersList[i % 26]
-    let randomInterest = randomItem([true, false])
-    try {
-      await client.rolesOnUser.create({
-        data: {
-          userId: randomUser.account.id,
-          roleId: userRole.roleId,
-          isInterested: randomInterest,
-        },
-      })
-      console.log(`Created user role with name "${userRole.userId}"`)
-    } catch (err) {
-      console.log(err)
-      console.error(`Failed to create user role with name "${userRole.userId}"`)
-    }
-  }
+const createVarausappData = async () => {
+  // Call a function that creates the required varausApp related information
+  await client.reservable.createMany({
+    data: generateReservables(),
+  })
 
-  for (let i = 0; i < 30; i++) {
-    const userSkill = hardcodedUserSkills[i % 4]
-    const randomUser = usersList[i % 26]
-    let randomInterest = randomItem([true, false])
-
-    try {
-      await client.skillsOnUser.create({
-        data: {
-          userId: randomUser.account.id,
-          skillId: userSkill.skillId,
-          wantToLearn: randomInterest,
-        },
-      })
-      console.log(
-        `Created user skill with skillId "${userSkill.skillId}" for user "${randomUser.account.id}"`
-      )
-    } catch (err) {
-      console.log(err)
-      console.error(
-        `Failed to create user skill with skillId "${userSkill.skillId}" for user "${randomUser.account.id}"`
-      )
-    }
-  }
-
-  for (let i = 0; i < 16; i++) {
-    const playbookEntry = hardcodedPlayBookEntries[i % 7]
-    const randomUser = usersList[i % 13]
-    let length = 0
-    if (playbookEntry.internshipLength !== 0) {
-      length = randomItem([7, 14])
-    }
-    const playbookId = hardcodedPlayBookEntries[i % 7].id + `_${i}`
-
-    try {
-      await client.playBookEntry.create({
-        data: {
-          ...playbookEntry,
-          id: playbookId,
-          internshipLength: length,
-          studentId: randomUser.account.id,
-        },
-      })
-      console.log(`Created playbook entry on "${playbookEntry.courseId}"`)
-    } catch (err) {
-      console.log(err)
-      console.log(
-        `Failed to create playbook entry on "${playbookEntry.courseId}}"`
-      )
-    }
-  }
-
-  for (const projectSkills of [...hardcodedProjectSkills]) {
-    try {
-      await client.skillOnProject.create({
-        data: projectSkills,
-      })
-      console.log(
-        `Created "${projectSkills.skillId}" on ${projectSkills.projectId}`
-      )
-    } catch (err) {
-      console.log(err)
-      console.log(
-        `Failed to create "${projectSkills.skillId}" on "${projectSkills.projectId}"`
-      )
-    }
-  }
-  const workTypes = [WorkType.ONSITE, WorkType.REMOTE]
-  for (let i = 0; i < 15; i++) {
-    const randomUser = usersList[i % 12]
-    const project = hardcodedProjects[i % 4]
-    const course = hardcodedCourse[i % 5]
-    const entryNumberId = "entry_" + i
-    const projectWeek = hardcodedProjectWeeks[0]
-    let randomAcceptStatus = randomItem([true, false])
-    let randomStatus = randomItem([true, false])
-    const randomWeekNr = randomItem([40, 50, 51, 43, 35, 2])
-    const randomWorkType = randomItem(workTypes)
-
-    let comment = ""
-    if (!randomAcceptStatus) {
-      comment = "No you did not"
-    }
-
-    const projectWork = hardcodedProjectWorks[0]
-    const workId = "work_" + i
-    const randomRole = hardcodedRoles[i % 4]
-
-    try {
-      await client.projectWeek.create({
-        data: {
-          ...projectWeek,
-          weekId: entryNumberId,
-          userId: randomUser.account.id,
-          projectId: project.id,
-          courseId: course.id,
-          accepted: randomAcceptStatus,
-          adminsComment: comment,
-          sent: randomStatus,
-          week: randomWeekNr,
-        },
-      })
-      console.log(`Created project week "${entryNumberId}"`)
-    } catch (err) {
-      console.log(err)
-      console.log(`Failed to create project week "${entryNumberId}"`)
-    }
-    try {
-      await client.projectWork.create({
-        data: {
-          ...projectWork,
-          id: workId,
-          projectId: project.id,
-          userId: randomUser.account.id,
-          courseId: course.id,
-          weekId: entryNumberId,
-          workType: randomWorkType,
-          adminsComment: comment,
-          roleId: randomRole.id,
-        },
-      })
-      console.log(`Created project work on "${entryNumberId}`)
-    } catch (err) {
-      console.log(err)
-      console.log(`Failed to create project work on "${entryNumberId}"`)
-    }
-  }
-
-  for (let i = 0; i < 15; i++) {
-    const randomUser = usersList[i]
-    const course = hardcodedCourse[i % 5]
-    const project = hardcodedProjects[i % 4]
-    const selfAssessment = hardcodedSelfAssessments[i % 2]
-    const assessmentId = selfAssessment.id + i
-    try {
-      await client.selfAssessment.create({
-        data: {
-          ...selfAssessment,
-          id: assessmentId,
-          userId: randomUser.account.id,
-          courseId: course.id,
-          projectId: project.id,
-          assesmentData: [],
-        },
-      })
-
-      console.log(`Created self assessment with id "${selfAssessment.id}"`)
-    } catch (err) {
-      console.log(err)
-      console.log(
-        `Error seeding self assessments with id "${selfAssessment.id}"`
-      )
-    }
-  }
-
-  for (let i = 0; i < 15; i++) {
-    const peerAssessment = hardcodedPeerAssessments[i % 2]
-    const assessorId = usersList[i % 15]
-    const assessedId = usersList[(i + 1) % 7]
-    const assessmentId = `${peerAssessment.id}_` + i
-    const courseId = hardcodedCourse[(i + 1) % 4].id
-    const projectId = hardcodedProjects[i % 4].id
-    try {
-      await client.peerAssessment.create({
-        data: {
-          ...peerAssessment,
-          assessorId: assessorId.account.id,
-          assessedId: assessedId.account.id,
-          id: assessmentId,
-          courseId: courseId,
-          projectId: projectId,
-          assesmentData: [],
-        },
-      })
-
-      console.log(`Created peer assessment with id "${peerAssessment.id}"`)
-    } catch (error) {
-      console.error(
-        `Error seeding peer assessments with id "${peerAssessment.id}"`
-      )
-    }
-  }
-
-  for (let i = 0; i < 15; i++) {
-    const notification = hardcodedNotifications[i % 2]
-    const randomUser = usersList[i]
-    const noteId = "notification_" + i
-
-    try {
-      await client.notification.create({
-        data: {
-          ...notification,
-          title: noteId,
-          id: noteId,
-          userId: randomUser.account.id,
-        },
-      })
-      console.log(`Created notification with title "${notification.title}"`)
-    } catch (err) {
-      console.log(err)
-      console.error(
-        `Failed to create notification with title "${notification.title}"`
-      )
-    }
-  }
-
-  for (const eventType of hardCodedEventType) {
-    try {
-      await client.eventType.create({
-        data: eventType,
-      })
-    } catch (err) {
-      console.log(err)
-      console.error("Failed to create event type with title")
-    }
-  }
-
-  for (const event of hardcodedEvents) {
-    try {
-      await client.event.create({
-        data: {
-          id: event.id,
-          title: event.title,
-          description: event.description,
-          eventTypeId: event.eventType.id,
-          location: event.location,
-          startDate: event.startDate,
-          endDate: event.endDate,
-        },
-      })
-
-      console.log(`Created event with title "${event.title}"`)
-    } catch (err) {
-      console.log(err)
-      console.error(`Failed to create event with title "${event.title}"`)
-    }
-  }
+  console.log("Created VarausApp reservables")
 }
 
 main()
