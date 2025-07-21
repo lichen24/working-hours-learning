@@ -72,7 +72,11 @@ export const DropdownMenu = <T extends string>({
         </MenuButton>
 
         <MenuList maxH="200px" overflowY="auto">
-          {Object.entries(options).map(([key, { text, textColor }]) => {
+          {Object.entries(options).map(([key, option]) => {
+            const { text, textColor } = option as {
+              text: string
+              textColor: string
+            }
             const checked = key === selectedKey
             return (
               <MenuItem
