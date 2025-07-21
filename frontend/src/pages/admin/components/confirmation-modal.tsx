@@ -1,4 +1,4 @@
-import { Text } from "@chakra-ui/react"
+import { Box, Text } from "@chakra-ui/react"
 import { AdminModal } from "./admin-modal"
 
 interface Props {
@@ -26,7 +26,7 @@ export const ConfirmationModal = ({
       heading={title}
       headingColor={color}
       modalContent={
-        <>
+        <Box textAlign="center">
           <Text fontSize="2xl">
             Are you sure , you want to{" "}
             <Text as="span" color={color} fontWeight="bold">
@@ -34,7 +34,7 @@ export const ConfirmationModal = ({
             </Text>
             {subject} ?
           </Text>
-        </>
+        </Box>
       }
       onSave={onSave}
       centerContent

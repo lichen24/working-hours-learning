@@ -3,3 +3,8 @@ export interface UpdateStudentProfilePayload {
   competenceTrackId: string
   enrollmentYear: number
 }
+
+export interface UpdateStudentProfileGraduationsPayload {
+  graduationDate: Date
+  users: string[]
+}

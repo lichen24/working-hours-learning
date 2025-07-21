@@ -73,7 +73,7 @@ export const TableControls = ({
           />
           <DropdownMenu
             title="Mark as"
-            items={["Graduate", "Inactive", "Active"]}
+            items={["Graduate"]} // TODO: Add inactive and active when added to backend
             selected={markStudentAs}
             setSelected={setMarkStudentAs}
             studentStatus={studentStatus}

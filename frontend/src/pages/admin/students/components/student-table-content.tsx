@@ -110,7 +110,13 @@ export const GraduatedStudentTableContent = ({
         {student.user?.firstName} {student.user?.lastName}
       </Td>
       <Td>{student.username}</Td>
-      <Td>{student.user?.studentProfile?.graduationDate ? "Yes" : "No"}</Td>
+      <Td>{student.user?.studentProfile?.studyTrack?.fullName}</Td>
+      <Td>
+        Graduated on{" "}
+        {new Date(
+          student.user!.studentProfile!.graduationDate!
+        ).toLocaleDateString("fi-FI")}
+      </Td>
     </Tr>
   ))
 }
