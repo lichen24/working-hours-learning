@@ -31,6 +31,7 @@ const updateStudentProfile = async (
       competenceTrackId: input.competenceTrackId,
       enrollmentYear: input.enrollmentYear,
       graduationDate: input.graduationDate,
+      studentId: input.studentId,
     },
   })
 }
