@@ -17,6 +17,7 @@ export interface StudentProfileOnUser {
   enrollmentYear: number
   studyTrack: string
   competenceTrack: string
+  studentId: string
 }
 
 export interface User {
