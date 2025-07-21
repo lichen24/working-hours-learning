@@ -32,8 +32,7 @@ const getUserById = async (req: Request, res: Response) => {
     })
 
     const course = coursesOnStudent.find(
-      (courseOnStudent) =>
-        courseOnStudent.course.isActive
+      (courseOnStudent) => courseOnStudent.course.isActive
     )
 
     res
@@ -51,8 +50,7 @@ const getUserById = async (req: Request, res: Response) => {
   })
 
   const course = coursesOnStudent.find(
-    (courseOnStudent) =>
-      courseOnStudent.course.isActive 
+    (courseOnStudent) => courseOnStudent.course.isActive
   )
 
   res.status(StatusCodes.OK).json(userUtils.accountResponseMap(user, !!course))
@@ -64,7 +62,7 @@ const getAvailableForProjectCount = async (req: Request, res: Response) => {
   if (query.countOf == "AVAILABLE") {
     const isAvailableCount = await userService.getIsAvailableCount()
     res.status(StatusCodes.OK).json(isAvailableCount)
-  } 
+  }
 }
 
 const getUsersAdminByActivityStatus = async (req: Request, res: Response) => {
@@ -164,28 +162,7 @@ const updateUserById = async (req: Request, res: Response) => {
     throw new RequestError(StatusCodes.FORBIDDEN, "Insufficient permissions")
   }
 
-  const accountData = {
-    OldPassword: body.OldPassword,
-    NewPassword: body.NewPassword,
-  }
-  //check is password included
-  if (
-    (!accountData.OldPassword || !accountData.NewPassword) &&
-    (accountData.OldPassword || accountData.NewPassword)
-  ) {
-    throw new RequestError(
-      StatusCodes.BAD_REQUEST,
-      "missing current or new password"
-    )
-  }
-  const userData = {
-    firstName: body.firstName,
-    lastName: body.lastName,
-    bio: body.bio,
-    isAvailable: body.isAvailable,
-  }
-
-  await userService.update({ id: userId }, accountData, userData)
+  await userService.update({ id: userId }, body)
 
   res.sendStatus(StatusCodes.NO_CONTENT)
 }

@@ -7,7 +7,7 @@ import { client } from "../../db/prisma"
 import { emailUtils } from "../../utils/email"
 import env from "../../utils/env"
 import { RequestError } from "../../utils/errors"
-import { ChangePassword } from "./user.types"
+import { UpdateUserInput } from "./user.types"
 import { userUtils } from "./user.utils"
 
 export const USER_PROFILE_IMAGES = path.join(
@@ -179,53 +179,56 @@ const create = async (
 
 const update = async (
   unique: Prisma.AccountWhereUniqueInput,
-  input: ChangePassword,
-  userData: Prisma.UserUpdateInput
+  input: UpdateUserInput
 ) => {
-  const user = await client.account.findUniqueOrThrow({ where: unique })
+  const account = await client.account.findUniqueOrThrow({
+    where: unique,
+  })
 
-  // This is to update the user password correctly
+  const data: Prisma.AccountUpdateInput = {
+    user: {
+      update: {
+        firstName: input.firstName,
+        lastName: input.lastName,
+        bio: input.bio,
+        isAvailable: input.isAvailable,
+      },
+    },
+  }
 
-  if (
-    typeof input.NewPassword === "string" &&
-    typeof input.OldPassword === "string"
-  ) {
-    const isOldPasswordCorrect = await bcrypt.compare(
-      input.OldPassword,
-      user.password
-    )
+  if (input.email && input.email !== account.username) {
+    const exists = await client.account.findUnique({
+      where: { username: input.email },
+    })
+    if (exists) {
+      throw new RequestError(StatusCodes.CONFLICT, "Email already in use")
+    }
+    data.username = input.email
+  }
 
-    if (!isOldPasswordCorrect) {
+  if (input.OldPassword && input.NewPassword) {
+    const correct = await bcrypt.compare(input.OldPassword, account.password)
+    if (!correct) {
       throw new RequestError(StatusCodes.BAD_REQUEST, "Incorrect password")
     }
-
     if (await userUtils.isCommonPassword(input.NewPassword)) {
-      throw new RequestError(StatusCodes.BAD_REQUEST, "Password is too common")
-    }
-
-    const isPasswordSameAsOld = await bcrypt.compare(
-      input.NewPassword,
-      user.password
-    )
-
-    if (isPasswordSameAsOld) {
       throw new RequestError(
         StatusCodes.BAD_REQUEST,
-        "Password same as the old one"
+        "New password is too common"
       )
     }
-
-    input.NewPassword = await bcrypt.hash(input.NewPassword, 10)
+    if (await bcrypt.compare(input.NewPassword, account.password)) {
+      throw new RequestError(
+        StatusCodes.BAD_REQUEST,
+        "New password cannot be the same as the old one"
+      )
+    }
+    data.password = await bcrypt.hash(input.NewPassword, 10)
   }
 
   await client.account.update({
     where: unique,
-    data: {
-      password: input.NewPassword,
-      user: {
-        update: userData,
-      },
-    },
+    data,
   })
 }
 
