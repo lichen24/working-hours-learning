@@ -123,7 +123,7 @@ export const DescriptionBox = () => {
               HOURS
             </Td>
             <Td border="1px" borderColor="#E9ECEF" fontWeight={500}>
-              {course.requiredHours}
+              {course.course.requiredHours}
             </Td>
           </Tr>
         </Tbody>
