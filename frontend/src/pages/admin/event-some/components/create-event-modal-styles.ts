@@ -54,11 +54,12 @@ export const useCreateEventModal = () => {
     setEventData((prev) => ({ ...prev, [name]: value }))
   }
 
-  const getISOStringWithTimezone = (date: string, time: string) => {
-    const local = new Date(`${date}T${time}`)
-    const tzOffset = local.getTimezoneOffset()
-    local.setMinutes(local.getMinutes() - tzOffset)
-    return local
+  const combineDateAndTime = (dateStr: string, timeStr: string) => {
+    const [year, month, day] = dateStr.split("-").map(Number)
+    const [hour, minute] = timeStr.split(":").map(Number)
+
+    // Construct a Date in *local time* (no UTC shifting)
+    return new Date(year, month - 1, day, hour, minute)
   }
 
   const handleSubmit = async (closeModal: (value: boolean) => void) => {
@@ -68,11 +69,8 @@ export const useCreateEventModal = () => {
         description: eventData.description,
         eventTypeId: eventData.eventTypeId as EventType,
         location: eventData.location,
-        startDate: getISOStringWithTimezone(
-          eventData.startDate,
-          eventData.startTime
-        ),
-        endDate: getISOStringWithTimezone(eventData.endDate, eventData.endTime),
+        startDate: combineDateAndTime(eventData.startDate, eventData.startTime),
+        endDate: combineDateAndTime(eventData.endDate, eventData.endTime),
         image: eventData.image,
       }
 

@@ -23,12 +23,14 @@ export const Card = ({ event }: { event: Event }) => {
       </Box>
       <Text mb={4}>{event.description}</Text>
       <Box>
-        <Text>Time: {
-          startDate.toLocaleTimeString("fi-FI", {
+        <Text>
+          Time:{" "}
+          {startDate.toLocaleTimeString("fi-FI", {
             hour: "2-digit",
             minute: "2-digit",
-            hour12: false
-          })}</Text>
+            hour12: false,
+          })}
+        </Text>
         <Text>Location: {event.location}</Text>
         <Text>Date: {startDate.toLocaleDateString()}</Text>
       </Box>

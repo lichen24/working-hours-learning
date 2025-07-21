@@ -22,8 +22,8 @@ interface Props {
 }
 
 const formatTimeWithCustomMidnight = (dateString: Date) => {
-  const hour = dayjs.utc(dateString).hour()
-  const formatted = dayjs.utc(dateString).format("HH:mm")
+  const hour = dayjs(dateString).hour()
+  const formatted = dayjs(dateString).format("HH:mm")
   return hour === 0 ? formatted.replace("12:", "00:") : formatted
 }
 
@@ -97,13 +97,13 @@ export const EventTableContent = ({ eventStatus }: Props) => {
             <Td>{event.eventTypeId}</Td>
             <Td>{event.description}</Td>
             <Td>
-              {dayjs.utc(event.startDate).format("DD-MM-YYYY |")}{" "}
+              {dayjs(event.startDate).format("DD-MM-YYYY |")}{" "}
               {formatTimeWithCustomMidnight(event.startDate)}
             </Td>
             <Td>
               {event.endDate ? (
                 <>
-                  {dayjs.utc(event.endDate).format("DD-MM-YYYY |")}{" "}
+                  {dayjs(event.endDate).format("DD-MM-YYYY |")}{" "}
                   {formatTimeWithCustomMidnight(event.endDate)}
                 </>
               ) : (
