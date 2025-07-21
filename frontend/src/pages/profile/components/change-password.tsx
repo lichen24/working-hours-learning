@@ -48,7 +48,10 @@ export const ChangePassword = () => {
     }
 
     try {
-      await userAPI.updateProfile(user!.id, { NewPassword: newPassword })
+      await userAPI.updateProfile(user!.id, {
+        NewPassword: newPassword,
+        OldPassword: currentPassword,
+      })
 
       toast({
         ...toastBaseConfig.success,
