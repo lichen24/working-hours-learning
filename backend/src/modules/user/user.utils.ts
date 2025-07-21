@@ -51,6 +51,7 @@ const accountSelectInput = Prisma.validator<Prisma.AccountSelect>()({
       studentProfile: {
         select: {
           graduationDate: true,
+          studentId: true,
           enrollmentYear: true,
           studyTrack: {
             select: {
@@ -82,6 +83,7 @@ const accountSimpleSelectInput = Prisma.validator<Prisma.AccountSelect>()({
         select: {
           graduationDate: true,
           enrollmentYear: true,
+          studentId: true,
           studyTrack: {
             select: {
               fullName: true,
@@ -176,6 +178,7 @@ const accountResponseMap = (
       enrollmentYear: account.user?.studentProfile.enrollmentYear,
       studyTrack: account.user?.studentProfile.studyTrack?.fullName,
       competenceTrack: account.user?.studentProfile.competenceTrack?.fullName,
+      studentId: account.user?.studentProfile.studentId,
     },
   }
 }
@@ -205,6 +208,7 @@ const accountSimpleResponseMap = (
       enrollmentYear: account.user?.studentProfile.enrollmentYear,
       studyTrack: account.user?.studentProfile.studyTrack?.fullName,
       competenceTrack: account.user?.studentProfile.competenceTrack?.fullName,
+      studentId: account.user?.studentProfile.studentId,
     },
   }
 }

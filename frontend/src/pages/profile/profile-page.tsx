@@ -1,3 +1,4 @@
+import { Route } from "@/routes/_auth/profile.$profileId"
 import {
   Flex,
   Heading,
@@ -27,7 +28,6 @@ import { Biography } from "./components/biography"
 import { CurrentProjects } from "./components/current-projects"
 import { OpenApplications } from "./components/open-applications"
 import { ProjectHistory } from "./components/project-history"
-import { Route } from "@/routes/_auth/profile.$profileId"
 
 interface IconTextProps {
   text: string
@@ -145,7 +145,7 @@ export const Profile = () => {
 
               {/* TODO: Replace hardcoded student ID with backend data once available */}
               <IconText
-                text={"12345678"}
+                text={user.studentProfile?.studentId ?? "-"}
                 icon={BsPerson}
                 label={"Student id"}
               />
