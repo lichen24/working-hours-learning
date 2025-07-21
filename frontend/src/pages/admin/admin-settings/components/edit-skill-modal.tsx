@@ -6,7 +6,7 @@ import { Skill } from "@/types/skill/response"
 import { Box, useToast } from "@chakra-ui/react"
 import { useState } from "react"
 import { SkillInputField, TextFieldLabel } from "./input-field"
-import { InputField } from "./input-field"
+import { TextInput } from "../../components/text-input"
 interface Props {
   setEditSkillModalOpen: (value: boolean) => void
   selectedSkill: Skill
@@ -95,17 +95,15 @@ export const EditSkillModal = ({
         mb="0"
         modalContent={
           <>
-            <InputField
+            <TextInput
               placeholder="Enter Skill Name"
               type="text"
               label="Skill Name"
               value={skill}
-              onChange={(e) => {
-                setSkill(e.target.value)
-              }}
+              onChange={(e) => setSkill(e.target.value)}
               w="50%"
+              isRequired
             />
-
             <Box>
               <TextFieldLabel label="Select Skill Type" />
               <SkillInputField
