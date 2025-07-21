@@ -252,13 +252,13 @@ export const ProjectPage = () => {
           {/* Tables */}
           {currentProjectMembers ? (
             <CreateTable
-              data={project.projectMembers}
+              data={project.projectMembers.filter((member) => !member.leftAt)}
               topicTitle={"PROJECT MEMBERS"}
               isMember={isMember}
             />
           ) : (
             <CreateTable
-              data={[]}
+              data={project.projectMembers.filter((member) => member.leftAt)}
               topicTitle={"PROJECT MEMBERS"}
               isMember={isMember}
             />
