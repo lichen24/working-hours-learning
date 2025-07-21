@@ -76,6 +76,129 @@ function generateFakeStudents(
   })
 }
 
+function generateFakeProjects(
+  amount: number
+): Omit<CreateProjectSeed, "projectPhases">[] {
+  const projectStatuses = [
+    ProjectStatus.COMPLETED,
+    ProjectStatus.ONGOING,
+    ProjectStatus.UPCOMING,
+  ]
+  const projectType = [ProjectType.EXTERNAL, ProjectType.INTERNAL]
+
+  const languages = [
+    { lang: "fin", name: "finnish" },
+    { lang: "eng", name: "english" },
+  ]
+
+  return Array.from({ length: amount }).map(() => {
+    const typeRandomizer = Math.floor(Math.random() * 2)
+    const statusRandomizer = Math.floor(Math.random() * 3)
+    const languageRandomizer = Math.floor(Math.random() * 3)
+    const ndaRandomizer = Math.floor(Math.random() * 100)
+
+    const startDate = new Date()
+    const deadLine = new Date()
+    let randomStartDate = new Date()
+    let randomEndDate: Date | null = new Date()
+    let randomDeadLine = new Date()
+    let applicationDeadLine = new Date()
+    let isUnderNDA = false
+    let projectLanguages: { lang: string }[] = []
+    if (languageRandomizer === 0) {
+      projectLanguages.push(languages[0])
+    } else if (languageRandomizer === 1) {
+      projectLanguages.push(languages[1])
+    } else {
+      projectLanguages.push(languages[0])
+      projectLanguages.push(languages[1])
+    }
+
+    if (ndaRandomizer <= 60) {
+      isUnderNDA = true
+    }
+
+    if (statusRandomizer === 0) {
+      randomStartDate = faker.date.between({
+        from: startDate.setFullYear(startDate.getFullYear() - 2),
+        to: new Date(),
+      })
+      applicationDeadLine.setMonth(randomStartDate.getMonth() + 2)
+      randomEndDate = faker.date.between({
+        from: randomStartDate,
+        to: new Date(),
+      })
+      randomDeadLine = faker.date.between({
+        from: startDate,
+        to: new Date(),
+      })
+    } else {
+      randomStartDate = faker.date.between({
+        from: startDate.setFullYear(startDate.getFullYear() - 2),
+        to: new Date(),
+      })
+      applicationDeadLine.setMonth(randomStartDate.getMonth() + 2)
+      randomEndDate = null
+      randomDeadLine = faker.date.between({
+        from: startDate.setMonth(startDate.getMonth() + 6),
+        to: deadLine.setMonth(startDate.getMonth() + 3),
+      })
+    }
+    return {
+      id: uuid(),
+      projectOwner: faker.person.fullName(),
+      name: faker.science.chemicalElement().name,
+      description: faker.lorem.paragraph(),
+      type: projectType[typeRandomizer],
+      status: projectStatuses[statusRandomizer],
+      startDate: randomStartDate,
+      applicationDeadline: applicationDeadLine,
+      endDate: randomEndDate,
+      deadLine: randomDeadLine,
+      languages: projectLanguages,
+      isUnderNDA,
+    }
+  })
+}
+
+export function generateFakeOpenPositions(projects, roles, skills) {
+  let openPositions: {
+    projectId: string
+    count: number
+    roleId: string
+    skillId: string
+  }[] = []
+  for (const project of projects) {
+    const skillRandomizer = Math.floor(Math.random() * skills.length)
+    for (const role of roles) {
+      if (role.id === "manager") {
+        const openPosition = {
+          projectId: project.id,
+          count: 1,
+          roleId: role.id,
+          skillId: "leadership",
+        }
+        openPositions.push(openPosition)
+      } else {
+        const randomizer = Math.floor(Math.random() * 100)
+        const amountRandomizer = Math.floor(Math.random() * 5 + 1)
+        if (randomizer <= 50) {
+          const openPosition = {
+            projectId: project.id,
+            count: amountRandomizer,
+            roleId: role.id,
+            skillId: skills[skillRandomizer].id,
+          }
+          openPositions.push(openPosition)
+        }
+      }
+    }
+  }
+  return openPositions
+}
+
+export const hardCodedRandomizedProjects = generateFakeProjects(20)
+
 export const hardcodedFakeUsers = generateFakeStudents(40)
 
 export const hardcodedSampleUsers: Omit<CreateUserSeed, "isAvailable">[] = [
@@ -217,7 +340,7 @@ export const hardcodedManagementTeam: CreateManagementOnUserSeed[] = [
   },
 ]
 
-export const hardcodedProjects = [
+export const hardcodedProjects: Omit<CreateProjectSeed, "projectPhases">[] = [
   {
     id: "project_one",
     projectOwner: faker.person.fullName(),
@@ -229,10 +352,7 @@ export const hardcodedProjects = [
     applicationDeadline: new Date("2023-12-21"),
     endDate: null,
     deadLine: new Date(),
-    languages: [
-      { lang: "fin", name: "finnish" },
-      { lang: "eng", name: "english" },
-    ],
+    languages: [{ lang: "fin" }, { lang: "eng" }],
 
     isUnderNDA: false,
   },
@@ -247,10 +367,7 @@ export const hardcodedProjects = [
     applicationDeadline: new Date("2023-2-21"),
     endDate: new Date(Date.now() - 7),
     deadLine: new Date(),
-    languages: [
-      { lang: "fin", name: "finnish" },
-      { lang: "eng", name: "english" },
-    ],
+    languages: [{ lang: "fin" }, { lang: "eng" }],
 
     isUnderNDA: true,
   },
@@ -265,7 +382,7 @@ export const hardcodedProjects = [
     applicationDeadline: new Date("2023-12-21"),
     endDate: null,
     deadLine: new Date(),
-    languages: [{ lang: "fin", name: "finnish" }],
+    languages: [{ lang: "fin" }],
 
     isUnderNDA: false,
   },
@@ -280,7 +397,7 @@ export const hardcodedProjects = [
     endDate: null,
     applicationDeadline: new Date("2023-12-21"),
     deadLine: new Date(),
-    languages: [{ lang: "eng", name: "english" }],
+    languages: [{ lang: "eng" }],
 
     isUnderNDA: false,
   },
@@ -364,65 +481,6 @@ export const hardcodedSkills = [
   },
 ]
 
-export const hardcodedOpenPositions: CreateOpenPositionSeed[] = [
-  {
-    id: "project_one_open_manager",
-    count: 2,
-    projectId: hardcodedProjects[0].id,
-    roleId: hardcodedRoles[0].id,
-    skillId: hardcodedSkills[0].id,
-  },
-  {
-    id: "project_one_open_front",
-    count: 10,
-    projectId: hardcodedProjects[0].id,
-    roleId: hardcodedRoles[1].id,
-    skillId: hardcodedSkills[1].id,
-  },
-  {
-    id: "project_one_open_back",
-    count: 10,
-    projectId: hardcodedProjects[0].id,
-    roleId: hardcodedRoles[2].id,
-    skillId: hardcodedSkills[2].id,
-  },
-  {
-    id: "project_one_open_design",
-    count: 4,
-    projectId: hardcodedProjects[0].id,
-    roleId: hardcodedRoles[3].id,
-    skillId: hardcodedSkills[6].id,
-  },
-  {
-    id: "project_two_open_manager",
-    count: 1,
-    projectId: hardcodedProjects[1].id,
-    roleId: hardcodedRoles[0].id,
-    skillId: hardcodedSkills[0].id,
-  },
-  {
-    id: "project_two_open_front",
-    count: 8,
-    projectId: hardcodedProjects[1].id,
-    roleId: hardcodedRoles[1].id,
-    skillId: hardcodedSkills[1].id,
-  },
-  {
-    id: "project_three_open_back",
-    count: 9,
-    projectId: hardcodedProjects[2].id,
-    roleId: hardcodedRoles[2].id,
-    skillId: hardcodedSkills[2].id,
-  },
-  {
-    id: "project_three_open_design",
-    count: 7,
-    projectId: hardcodedProjects[2].id,
-    roleId: hardcodedRoles[3].id,
-    skillId: hardcodedSkills[6].id,
-  },
-]
-
 export const hardcodedCourse: CreateCourseSeed[] = [
   {
     id: "intern",
@@ -464,13 +522,6 @@ export const hardcodedCourse: CreateCourseSeed[] = [
     name: "Free Hours",
     isActive: false,
     priorityIndex: 9,
-    requiredHours: 0,
-  },
-  {
-    id: "no_course",
-    name: "Not on a course",
-    isActive: false,
-    priorityIndex: 99,
     requiredHours: 0,
   },
 ]

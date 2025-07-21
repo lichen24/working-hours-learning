@@ -3,15 +3,17 @@ import { $Enums } from "@prisma/client"
 import bcrypt from "bcrypt"
 import { client } from "../../src/db/prisma"
 import {
+  CreateProjectSeed,
+  generateFakeOpenPositions,
   hardcodedCompetenceTracks,
   hardcodedCourse,
   hardcodedEvents,
   hardCodedEventType,
   hardcodedFakeUsers,
   hardcodedNotifications,
-  hardcodedOpenPositions,
   hardcodedProjectMembers,
   hardcodedProjects,
+  hardCodedRandomizedProjects,
   hardcodedRoles,
   hardcodedSampleUsers,
   hardcodedSkills,
@@ -78,6 +80,9 @@ const main = async () => {
   // Assign users for projects
   await assignUsersToProjects()
 
+  // Create skills for open positions
+  await createSkillsForOpenPositions()
+
   // Create applications
   await createApplicationsForProjects()
 
@@ -137,38 +142,42 @@ const createEventTypes = async () => {
 
 // Create events
 const createEvents = async () => {
-  await Promise.all(
-    hardcodedEvents.map(async (t) => {
-      // Create a randomizer for events.
-      const randomizer = Math.floor(Math.random() * 100)
-      let randomStartTime = Math.floor(Math.random() * 24)
-      let startDate = new Date()
-      let endDate = new Date()
-      // if randomizer is less or equal to 50, the event is past event
-      if (randomizer <= 50) {
-        startDate = faker.date.recent({ days: 10 })
-        if (randomStartTime < 17) {
-          randomStartTime = 17
-        }
-        startDate.setHours(randomStartTime)
-        endDate = new Date(startDate)
-        endDate.setHours(randomStartTime + 4)
+  for (const t of hardcodedEvents) {
+    // Create a randomizer for events.
+    const randomizer = Math.floor(Math.random() * 100)
+    let randomStartTime = Math.floor(Math.random() * 24)
+    let startDate = new Date()
+    let endDate = new Date()
+    // if randomizer is less or equal to 50, the event is past event
+    if (randomizer <= 50) {
+      startDate = faker.date.recent({ days: 10 })
+      if (randomStartTime < 17) {
+        randomStartTime = 17
       }
-      // Otherwise it is an upcoming event
-      else {
-        startDate = faker.date.soon({ days: 20 })
-        endDate = new Date(startDate)
-        endDate.setHours(randomStartTime + 4)
+      startDate.setHours(randomStartTime)
+      endDate = new Date(startDate)
+      endDate.setHours(randomStartTime + 4)
+    }
+    // Otherwise it is an upcoming event
+    else {
+      if (randomStartTime < 17) {
+        randomStartTime = 17
       }
-      await client.event.create({
-        data: {
-          ...t,
-          startDate: startDate,
-          endDate: endDate,
-        },
-      })
+      startDate = faker.date.soon({ days: 20 })
+      startDate.setHours(randomStartTime)
+      endDate = new Date(startDate)
+      endDate.setHours(randomStartTime + 4)
+    }
+
+    await client.event.create({
+      data: {
+        ...t,
+        startDate,
+        endDate,
+      },
     })
-  )
+  }
+
   console.log("Created events")
 }
 
@@ -178,32 +187,41 @@ const createAccounts = async () => {
   hardcodedSampleUsers.push(...hardcodedFakeUsers)
   await Promise.all(
     hardcodedSampleUsers.map(async (t) => {
-      let isAvailable = true
-      const randomizer = Math.floor(Math.random() * 100)
-      if (randomizer >= 50) {
-        isAvailable = false
-      }
-      t.account.password = bcrypt.hashSync("password", 10)
-      // Exclude accounts data from the rest of the user data
-      const { account, ...data } = t
-      await client.user.create({
-        data: {
-          ...data,
-          isAvailable,
+      const alreadyCreatedUser = await client.user.findFirst({
+        where: {
           account: {
-            create: {
-              ...account,
-            },
-          },
-        },
-        select: {
-          account: {
-            select: {
-              username: true,
-            },
+            username: t.account.username,
           },
         },
       })
+      if (!alreadyCreatedUser) {
+        let isAvailable = true
+        const randomizer = Math.floor(Math.random() * 100)
+        if (randomizer >= 50) {
+          isAvailable = false
+        }
+        t.account.password = bcrypt.hashSync("password", 10)
+        // Exclude accounts data from the rest of the user data
+        const { account, ...data } = t
+        await client.user.create({
+          data: {
+            ...data,
+            isAvailable,
+            account: {
+              create: {
+                ...account,
+              },
+            },
+          },
+          select: {
+            account: {
+              select: {
+                username: true,
+              },
+            },
+          },
+        })
+      }
     })
   )
   console.log("Created Accounts")
@@ -216,8 +234,16 @@ const assignStudentProfilesForUsers = async () => {
     where: {
       account: {
         AND: [
-          { privilege: { not: "TEACHER" } },
-          { privilege: { not: "SUPERADMIN" } },
+          {
+            privilege: {
+              not: "SUPERADMIN",
+            },
+          },
+          {
+            privilege: {
+              not: "TEACHER",
+            },
+          },
         ],
       },
     },
@@ -422,18 +448,20 @@ const createSuperAdmin = async () => {
 const assignUsersToCourses = async () => {
   const users = await client.user.findMany({
     where: {
-      OR: [
-        {
-          account: {
-            privilege: { not: "SUPERADMIN" },
+      account: {
+        AND: [
+          {
+            privilege: {
+              not: "SUPERADMIN",
+            },
           },
-        },
-        {
-          account: {
-            privilege: { not: "TEACHER" },
+          {
+            privilege: {
+              not: "TEACHER",
+            },
           },
-        },
-      ],
+        ],
+      },
     },
   })
 
@@ -508,17 +536,26 @@ const createSkills = async () => {
 
 // Create Project
 const createProject = async () => {
-  await Promise.all(
-    hardcodedProjects.map(async (t) => {
+  const projects: Omit<CreateProjectSeed, "projectPhases">[] = []
+  projects.push(...hardCodedRandomizedProjects, ...hardcodedProjects)
+
+  for (let project of projects) {
+    const previouslyCreatedProject = await client.project.findFirst({
+      where: {
+        name: project.name,
+      },
+    })
+    if (!previouslyCreatedProject) {
       // Separate languages from the project data.
-      const { languages, ...data } = t
+      const { languages, ...data } = project
       await client.project.create({
         data: {
           ...data,
           projectPhases: {
             create: {
               phase: 1,
-              startDate: new Date(),
+              startDate: data.startDate,
+              endDate: data.endDate,
             },
           },
           languages: {
@@ -527,27 +564,74 @@ const createProject = async () => {
           },
         },
       })
-    })
-  )
+    }
+  }
 
   console.log("Created project")
 }
 
 // Create open Positions
 const createOpenPositions = async () => {
-  for (const openPosition of hardcodedOpenPositions) {
+  const skills = await client.skill.findMany()
+  const roles = await client.role.findMany()
+
+  const projects = await client.project.findMany({
+    select: { id: true },
+  })
+
+  const openPositions = generateFakeOpenPositions(projects, roles, skills)
+
+  for (const openPosition of openPositions) {
     await client.openPositionsOnProject.create({
       data: { ...openPosition },
     })
 
-    await client.skillOnProject.create({
-      data: {
+    const alreadyExistingSkill = await client.skillOnProject.findFirst({
+      where: {
         projectId: openPosition.projectId,
         skillId: openPosition.skillId,
       },
     })
+    if (!alreadyExistingSkill) {
+      await client.skillOnProject.create({
+        data: {
+          projectId: openPosition.projectId,
+          skillId: openPosition.skillId,
+        },
+      })
+    }
   }
   console.log("Created open positions")
+}
+
+// Create roles for open positions
+const createSkillsForOpenPositions = async () => {
+  const openPositions = await client.openPositionsOnProject.findMany({})
+  const roles = await client.role.findMany()
+  const skills = await client.skill.findMany()
+  for (const openPosition of openPositions) {
+    const amountOfSkills = Math.floor(Math.random() * skills.length)
+    for (let i = 0; i <= amountOfSkills; i++) {
+      const randomSkill = Math.floor(Math.random() * skills.length)
+      const alreadyAssignedSkill = await client.skillsOnOpenPositions.findFirst(
+        {
+          where: {
+            openPositionsOnProjectId: openPosition.id,
+            skillId: skills[randomSkill].id,
+          },
+        }
+      )
+      if (!alreadyAssignedSkill) {
+        await client.skillsOnOpenPositions.create({
+          data: {
+            openPositionsOnProjectId: openPosition.id,
+            skillId: skills[randomSkill].id,
+          },
+        })
+      }
+    }
+  }
+  console.log("Created Skills on open positions")
 }
 
 // Assign users to projects
@@ -558,6 +642,8 @@ const assignUsersToProjects = async () => {
       project: {
         select: {
           startDate: true,
+          status: true,
+          endDate: true,
         },
       },
     },
@@ -565,15 +651,42 @@ const assignUsersToProjects = async () => {
 
   // Go through all the open positions on projects
   for (const position of openPositions) {
+    let leftAt: Date | null = new Date()
     let usedRole = 0
-    let availableUsers = hardcodedFakeUsers
+    let availableUsers = await client.user.findMany({
+      where: {
+        account: {
+          AND: [
+            {
+              privilege: {
+                not: "SUPERADMIN",
+              },
+            },
+            {
+              privilege: {
+                not: "TEACHER",
+              },
+            },
+            {
+              id: { not: "manager" },
+            },
+            { id: { not: "student" } },
+          ],
+        },
+      },
+    })
     const projectPhase = await client.projectPhase.findFirstOrThrow({
       where: {
         projectId: position.projectId,
-        endDate: null,
       },
       select: { id: true },
     })
+
+    if (position.project.status === "COMPLETED") {
+      leftAt = position.project.endDate
+    } else {
+      leftAt = null
+    }
     // Go through each position for the amount of times as there is open positions
     for (let i = 0; i <= position.count; i++) {
       // If the role is manager, assign scrum master user as the manager and break the loop
@@ -587,6 +700,7 @@ const assignUsersToProjects = async () => {
               from: position.project.startDate,
               to: Date.now(),
             }),
+            leftAt,
           },
         })
         break
@@ -618,6 +732,7 @@ const assignUsersToProjects = async () => {
                     from: position.project.startDate,
                     to: Date.now(),
                   }),
+                  leftAt,
                 },
               })
             }
@@ -633,12 +748,13 @@ const assignUsersToProjects = async () => {
           await client.projectMemberPosition.create({
             data: {
               roleId: position.roleId,
-              userId: availableUsers[randomUserIndex].account.id,
+              userId: availableUsers[randomUserIndex].id,
               projectPhaseId: projectPhase.id,
               joinedAt: faker.date.between({
                 from: position.project.startDate,
                 to: Date.now(),
               }),
+              leftAt,
             },
           })
           // Remove the assigned user from the total list of users to prevent duplicate values

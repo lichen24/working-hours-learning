@@ -73,7 +73,7 @@ model SkillsOnOpenPositions {
     skill                    Skill                  @relation(fields: [skillId], references: [id])
     skillId                  String
 
-    @@id([openPositionsOnProjectId, skillId])
+    @@unique([openPositionsOnProjectId, skillId])
 }
 
 model SkillOnProject {

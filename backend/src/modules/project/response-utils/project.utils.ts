@@ -72,9 +72,8 @@ const adminProjectSelectInput = Prisma.validator<Prisma.ProjectSelect>()({
     },
   },
   projectPhases: {
-    where: { endDate: null }, // Assumes only one phase with endDate null
     select: {
-      _count: { select: { projectMembers: true } },
+      _count: { select: { projectMembers: { where: { leftAt: null } } } },
       projectMembers: {
         where: { roleId: "manager" },
         select: { user: { select: { firstName: true, lastName: true } } },
@@ -195,9 +194,10 @@ const projectAdminCombine = (
     ),
     technologies: project.skillsInProject.map((s) => s.skill.name),
     openApplications: project._count.applications,
-    memberCount: project.projectPhases
-      .map((p) => p._count.projectMembers)
-      .reduce((s, v) => s + v),
+    memberCount:
+      project.projectPhases
+        .map((p) => p._count.projectMembers)
+        .reduce((s, v) => s + v) || 0,
     openPositions:
       Math.max(
         Number(
