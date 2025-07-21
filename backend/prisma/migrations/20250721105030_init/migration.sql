@@ -264,9 +264,7 @@ CREATE TABLE "users_skills" (
 -- CreateTable
 CREATE TABLE "SkillsOnOpenPositions" (
     "openPositionsOnProjectId" TEXT NOT NULL,
-    "skillId" TEXT NOT NULL,
-
-    CONSTRAINT "SkillsOnOpenPositions_pkey" PRIMARY KEY ("openPositionsOnProjectId","skillId")
+    "skillId" TEXT NOT NULL
 );
 
 -- CreateTable
@@ -509,6 +507,9 @@ CREATE UNIQUE INDEX "users_positions_userId_projectPhaseId_roleId_key" ON "users
 
 -- CreateIndex
 CREATE UNIQUE INDEX "project_notes_noteId_key" ON "project_notes"("noteId");
+
+-- CreateIndex
+CREATE UNIQUE INDEX "SkillsOnOpenPositions_openPositionsOnProjectId_skillId_key" ON "SkillsOnOpenPositions"("openPositionsOnProjectId", "skillId");
 
 -- CreateIndex
 CREATE UNIQUE INDEX "project_skills_skillId_projectId_key" ON "project_skills"("skillId", "projectId");

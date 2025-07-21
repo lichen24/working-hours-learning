@@ -29,6 +29,11 @@ const getAllProjectsAdminCountPart = async () => {
     _sum: {
       count: true,
     },
+    where: {
+      project: {
+        endDate: null,
+      },
+    },
   })
 }
 
