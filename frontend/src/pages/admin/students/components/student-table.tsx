@@ -1,12 +1,14 @@
+import { toastBaseConfig } from "@/config/toast"
 import { useAuth } from "@/hooks/use-auth"
+import { ConfirmationModal } from "@/pages/admin/components/confirmation-modal"
+import { studentProfileAPI } from "@/services/API/student-profile"
 import { userAPI } from "@/services/API/user"
 import { StudentStatus } from "@/types/user/enums"
 import { Student } from "@/types/user/response"
 import { displayErrorToast } from "@/utils/toast-manager"
-import { Box } from "@chakra-ui/react"
+import { Box, useToast } from "@chakra-ui/react"
 import { useEffect, useState } from "react"
 import { AdminTable } from "../../components/admin-table"
-import { ConfirmationModal } from "./confirmation-modal"
 import {
   GraduatedStudentTableContent,
   StudentTableContent,
@@ -14,6 +16,7 @@ import {
 import { TableControls } from "./student-table-controls"
 
 export const StudentTable = () => {
+  const toast = useToast()
   const { user } = useAuth()
   const [status, setStatus] = useState<StudentStatus>(StudentStatus.ACTIVE)
   const [students, setStudents] = useState<Student[]>([])
@@ -86,13 +89,26 @@ export const StudentTable = () => {
     }
   }, [selectedStudents, markStudentAs])
 
-  // TODO: Functionality when backend is ready
-  const handleMarkStudentAs = () => {
-    console.log("Students:", selectedStudents)
-    console.log("Marking students as:", markStudentAs)
-    setSelectedStudents([])
-    setMarkStudentAs(null)
-    setOpenModal(false)
+  // TODO: Add mark student/s as inactive/active when added to backend
+  const markStudentsAsGraduate = async () => {
+    try {
+      await studentProfileAPI.updateGraduations({
+        graduationDate: new Date(),
+        users: selectedStudents,
+      })
+
+      toast({
+        ...toastBaseConfig,
+        title: "Student/s marked as graduate",
+        description: "Selected student/s have been marked as graduate",
+        status: "success",
+      })
+      setSelectedStudents([])
+      setMarkStudentAs(null)
+      setOpenModal(false)
+    } catch (error) {
+      console.error("Failed to mark students as graduate:", error)
+    }
   }
 
   const handleCloseModal = () => {
@@ -152,10 +168,9 @@ export const StudentTable = () => {
       {openModal && (
         <ConfirmationModal
           closeModal={handleCloseModal}
-          onSave={handleMarkStudentAs}
+          onSave={markStudentsAsGraduate}
           title="Status Mark"
-          message={"mark selected student/s to " + markStudentAs}
-          w="80%"
+          action={"mark selected student/s to " + markStudentAs}
         />
       )}
     </Box>

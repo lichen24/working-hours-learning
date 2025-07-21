@@ -81,6 +81,7 @@ const create = async (userData: UserCreatePayload) => {
     const response = await API.post<void>("/api/v1/user/", userData)
     return response.data
   } catch (error) {
+    console.error(`Failed to create a new user ${error}`)
     throw error
   }
 }
@@ -91,6 +92,7 @@ const createAsAdmin = async (userData: UserCreatePayload) => {
     const response = await API.post<void>("/api/v1/user/admin/", userData)
     return response.data
   } catch (error) {
+    console.error(`Failed to create a new user ${error}`)
     throw error
   }
 }
