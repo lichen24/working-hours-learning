@@ -52,6 +52,7 @@ export const MenuWithIcon = ({
             studyTrack: prev.studentProfile?.studyTrack || "",
             competenceTrack: prev.studentProfile?.competenceTrack || "",
             shortTrackName: "",
+            studentId: prev.studentProfile?.studentId || "",
           },
         }))
       } else if (type === "CompetenceTrack") {
@@ -63,6 +64,7 @@ export const MenuWithIcon = ({
             studyTrack: prev.studentProfile?.studyTrack || "",
             competenceTrack: item.fullName,
             shortTrackName: "",
+            studentId: prev.studentProfile?.studentId || "",
           },
         }))
       } else {
@@ -74,6 +76,7 @@ export const MenuWithIcon = ({
             studyTrack: item.fullName,
             competenceTrack: prev.studentProfile?.competenceTrack || "",
             shortTrackName: "",
+            studentId: prev.studentProfile?.studentId || "",
           },
         }))
       }
