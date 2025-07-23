@@ -1,6 +1,7 @@
 import { AllPaginatedProjectsFilter } from "@/types/request-filter"
 import { Prisma, ProjectStatus, SkillType } from "@prisma/client"
 import { StatusCodes } from "http-status-codes"
+import cron from "node-cron"
 import { languageMap } from "../../db/languages"
 import { client } from "../../db/prisma"
 import { RequestError } from "../../utils/errors"
@@ -480,6 +481,20 @@ const updateProject = async (
   })
 }
 
+const updateProjectsAutomaticStatus = async () => {
+  await client.project.updateMany({
+    where: {
+      startDate: {
+        lt: new Date(Date.now()),
+      },
+      status: "UPCOMING",
+    },
+    data: {
+      status: "ONGOING",
+    },
+  })
+}
+
 const removeStudentFromProject = async (
   input: Prisma.ProjectMemberPositionWhereInput
 ) => {
@@ -534,6 +549,11 @@ const deletePositionOnProject = async (
   await client.openPositionsOnProject.findUniqueOrThrow({ where: unique })
   return client.openPositionsOnProject.delete({ where: unique })
 }
+
+// Updates UPCOMING projects to ONGOING automatically
+cron.schedule("0 3 * * 0", updateProjectsAutomaticStatus, {
+  timezone: "Europe/Helsinki",
+})
 
 export const projectService = {
   getAllProjects,
