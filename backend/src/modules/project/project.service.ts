@@ -1,4 +1,5 @@
-import { Prisma, ProjectStatus } from "@prisma/client"
+import { AllPaginatedProjectsFilter } from "@/types/request-filter"
+import { Prisma, ProjectStatus, SkillType } from "@prisma/client"
 import { StatusCodes } from "http-status-codes"
 import { languageMap } from "../../db/languages"
 import { client } from "../../db/prisma"
@@ -8,23 +9,151 @@ import { userProjectsUtils } from "./response-utils/userProjects.utils"
 
 export type LangCode = typeof languageMap
 
-const getAllProjects = async (query?: Prisma.ProjectWhereInput) => {
-  const projects = await client.project.findMany({
-    where: query,
-    select: projectUtils.projectSelectInput,
-  })
+const hasOpenPositions = async (roles?: string[]) => {
+  const listOfProjects: string[] = []
 
-  return projects
+  if (roles) {
+    // Fetch all the projects that have the requested role
+    const projectsWithCertainRole = await client.project.findMany({
+      where: {
+        openPositionsOnProject: {
+          some: {
+            roleId: { in: roles },
+          },
+        },
+      },
+      select: {
+        id: true,
+        openPositionsOnProject: {
+          where: { roleId: { in: roles } },
+        },
+      },
+      distinct: ["id"],
+    })
+    await Promise.all(
+      // Map the roles
+      projectsWithCertainRole.map(async (t) => {
+        // Get count of current project members with a certain role
+        const membersWithCertainRole = await client.projectMemberPosition.count(
+          {
+            where: {
+              projectPhase: {
+                projectId: t.id,
+              },
+              leftAt: null,
+              role: {
+                id: { in: roles },
+              },
+            },
+          }
+        )
+        t.openPositionsOnProject.map((role) => {
+          // Compare total value and the current project member values together
+          if (role.count > membersWithCertainRole) {
+            listOfProjects.push(t.id)
+          }
+        })
+      })
+    )
+  } else {
+    const totalPositionsOnProject = await client.openPositionsOnProject.groupBy(
+      {
+        by: ["projectId"],
+        _sum: { count: true },
+      }
+    )
+
+    await Promise.all(
+      totalPositionsOnProject.map(async (project) => {
+        const currentMembers = await client.projectMemberPosition.count({
+          where: {
+            projectPhase: {
+              projectId: project.projectId,
+            },
+            leftAt: null,
+          },
+        })
+
+        if ((project._sum.count ?? 0) > currentMembers) {
+          listOfProjects.push(project.projectId)
+        }
+      })
+    )
+  }
+
+  return listOfProjects
 }
 
-const getAllProjectsAdminProjectPart = async () => {
-  return await client.project.findMany({
-    select: projectUtils.adminProjectSelectInput,
-  })
+const getAllProjects = async <TSelect extends Prisma.ProjectSelect>(
+  filterOptions?: AllPaginatedProjectsFilter,
+  select?: TSelect
+): Promise<{
+  data: Prisma.ProjectGetPayload<{ select: TSelect }>[];
+  count: number,
+  offset: number,
+  take?: number,
+}> => {
+  const filters = {
+    offset: Number(filterOptions?.offset ?? 0),
+    take: Number(filterOptions?.take),
+    name: String(filterOptions?.name ?? ""),
+    status: filterOptions?.status ?? ["COMPLETED", "ONGOING", "UPCOMING"],
+    type: filterOptions?.type ?? ["INTERNAL", "EXTERNAL"],
+    language: filterOptions?.language ?? undefined,
+    technologies: filterOptions?.technologies ?? undefined,
+    role: filterOptions?.role ?? undefined,
+    openPositions: filterOptions?.openPositions ?? undefined
+  }
+
+  let listOfProjects = undefined
+  if (filters.openPositions) {
+    listOfProjects = await projectService.hasOpenPositions(filters.role)
+  }
+
+
+  const conditions: Prisma.ProjectWhereInput = {
+    id: { in: listOfProjects },
+    name: { contains: filters.name, mode: "insensitive" },
+    status: { in: filters.status },
+    type: { in: filters.type },
+    languages: {
+      some: { language: { name: { in: filters.language } } },
+    },
+    skillsInProject: {
+      some: {
+        skill: {
+          type: SkillType.TECHNOLOGY,
+          name: { in: filters.technologies, mode: "insensitive" },
+        },
+      },
+    },
+    openPositionsOnProject: {
+      some: {
+        role: { id: { in: filters.role } },
+        count: {},
+      },
+    },
+  }
+
+  const count = await client.project.count({ where: conditions })
+
+  const data = await client.project.findMany({
+      where: conditions,
+      select: select as TSelect,
+      skip: filters.offset,
+      ...(filters.take && {take: filters.take}),
+    })
+
+  return {
+    data,
+    count,
+    offset: filters.offset,
+    take: filters.take,
+  }
 }
 
 const getAllProjectsAdminCountPart = async () => {
-  return await client.openPositionsOnProject.groupBy({
+  return client.openPositionsOnProject.groupBy({
     by: ["projectId"],
     _sum: {
       count: true,
@@ -331,7 +460,7 @@ const endProject = async (unique: Prisma.ProjectWhereUniqueInput) => {
   })
 }
 
-// Update a project (without changing language)
+// Update an existing project without language
 // TODO: Add update language
 const updateProject = async (
   unique: Prisma.ProjectWhereUniqueInput,
@@ -408,7 +537,6 @@ const deletePositionOnProject = async (
 
 export const projectService = {
   getAllProjects,
-  getAllProjectsAdminProjectPart,
   getAllProjectsAdminCountPart,
   getAllProjectNotes,
   getProjectById,
@@ -419,6 +547,7 @@ export const projectService = {
   getAllOpenPositionsOnProject,
   getCountOfFilledPositions,
   getCountOffOpenPositions,
+  hasOpenPositions,
   createProjectNotes,
   createPositionOnProject,
   createProject,

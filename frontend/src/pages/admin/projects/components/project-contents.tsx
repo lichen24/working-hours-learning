@@ -1,23 +1,44 @@
 import { projectAPI } from "@/services/API/project"
-import { AdminProjects } from "@/types/project/response"
+import { AdminProjectsPaginated } from "@/types/project/response"
 import { Flex, Img, Td, Tr } from "@chakra-ui/react"
-import { useQuery } from "@tanstack/react-query"
+import { keepPreviousData, useQuery } from "@tanstack/react-query"
 import InspectIcon from "../../../../assets/admin-inspect-icon.png"
 import noteIcon from "../../../../assets/notes.png"
 import { projectStatusTag } from "./project-status-tag"
 import { projectTypeTag } from "./project-type-tag"
+import { PaginationFilter } from "@/types/pagination/response.ts"
 
-const projectQuery = {
-  queryKey: ["projects"],
-  queryFn: () => projectAPI.getAllAdmin(),
+
+const projectQuery = (
+  offset: number,
+  take: number,
+  filters: PaginationFilter
+)=> ({
+  queryKey: ["projects", offset, take, filters],
+  queryFn: () => projectAPI.getAdminPaginated(offset, take, filters),
+  placeholderData: keepPreviousData
+})
+
+interface Props {
+  offset: number
+  take: number
+  filter: PaginationFilter
+  setCount: (count: number) => void
 }
-export const ProjectContents = () => {
-  const { data: adminProjects = [] } = useQuery<AdminProjects[]>(projectQuery)
+
+export const ProjectContents = ({ offset, take, filter, setCount }: Props) => {
+  const { data: adminProjectResponse } = useQuery<AdminProjectsPaginated>(projectQuery(offset, take, filter))
+
+  const adminProjects = adminProjectResponse?.data ?? []
+
+  setCount(adminProjectResponse?.count ?? 0)
+
   return adminProjects.map((project, index) => {
     const languages = project.language
       .map((l) => l)
       .join(", ")
       .toUpperCase()
+
     return (
       <Tr key={project.id}>
         <Td>{index + 1}</Td>

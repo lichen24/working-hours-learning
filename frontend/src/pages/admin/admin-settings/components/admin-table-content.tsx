@@ -1,37 +1,26 @@
 import DeleteIcon from "@/assets/admin-delete-icon.png"
 import EditIcon from "@/assets/admin-edit-icon.png"
-import { Route } from "@/routes/admin/settings"
 import { Role } from "@/types/role/response"
 import { Skill } from "@/types/skill/response"
 import { Student } from "@/types/user/response"
 import { Divider, Flex, Img, Td, Tr } from "@chakra-ui/react"
-import { useEffect, useState } from "react"
+import { useState } from "react"
 import { Tabs } from "./admin-settings-table"
 import { DeleteSkillModal } from "./delete-skill-modal"
 import { EditSkillModal } from "./edit-skill-modal"
 
-export const AdminTableContent = ({ activeTab }: { activeTab: Tabs }) => {
-  const { students, roles, skills } = Route.useLoaderData()
-  const [data, setData] = useState<(Student | Role | Skill)[]>([])
+interface Props {
+  activeTab: Tabs
+  data: (Student | Role | Skill)[]
+  onDeleteSuccess: (deletedId: string) => void
+  onUpdateSuccess: (updatedSkill: Skill) => void
+}
+
+export const AdminTableContent = ({ activeTab, data, onDeleteSuccess, onUpdateSuccess }: Props) => {
   const [isEditSkillModalOpen, setIsEditSkillModalOpen] = useState(false)
   const [isDeleteSkillModalOpen, setIsDeleteSkillModalOpen] = useState(false)
   const [selectedSkill, setSelectedSkill] = useState<Skill | null>(null)
 
-  useEffect(() => {
-    switch (activeTab) {
-      case Tabs.USER_MANAGEMENT:
-        setData(students)
-        break
-
-      case Tabs.ROLES:
-        setData(roles)
-        break
-
-      case Tabs.SKILLS:
-        setData(skills)
-        break
-    }
-  }, [activeTab])
 
   return (
     <>
@@ -85,19 +74,8 @@ export const AdminTableContent = ({ activeTab }: { activeTab: Tabs }) => {
         <EditSkillModal
           setEditSkillModalOpen={setIsEditSkillModalOpen}
           selectedSkill={selectedSkill}
-          onDeleteSuccess={(deletedId) => {
-            setData((prevData) =>
-              prevData.filter((skill) => (skill as Skill).id !== deletedId)
-            )
-          }}
-          onUpdateSuccess={(updatedSkill) => {
-            setData((prev) =>
-              prev.map((skill) => {
-                if (skill.id === updatedSkill.id) return updatedSkill
-                return skill
-              })
-            )
-          }}
+          onDeleteSuccess={onDeleteSuccess}
+          onUpdateSuccess={onUpdateSuccess}
         />
       )}
 
@@ -108,11 +86,7 @@ export const AdminTableContent = ({ activeTab }: { activeTab: Tabs }) => {
             setSelectedSkill(null)
           }}
           skillId={selectedSkill.id}
-          onDeleteSuccess={(deletedId) => {
-            setData((prevData) =>
-              prevData.filter((skill) => (skill as Skill).id !== deletedId)
-            )
-          }}
+          onDeleteSuccess={onDeleteSuccess}
         />
       )}
     </>

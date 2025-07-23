@@ -82,7 +82,7 @@ export const Filter = ({
                 title={subtitle}
                 key={subtitle}
                 type="checkbox"
-                defaultValue={sortingValues}
+                value={sortingValues}
               >
                 {content[subtitle].map((item) => {
                   return (

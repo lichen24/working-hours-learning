@@ -6,10 +6,14 @@ import React from "react"
 import { ProjectStatus } from "@/types/project/enums"
 import { ProjectTypeDropdown } from "./project-type-dropdown"
 import { ProjectType } from "@/types/project/enums"
+import { PaginationFilter } from "@/types/pagination/response.ts"
 
-//TODO: Filtering
+interface Props {
+  setTake: (take: number) => void
+  setFilter: React.Dispatch<React.SetStateAction<PaginationFilter>>
+}
 
-export const ProjectControls = () => {
+export const ProjectControls = ({ setTake, setFilter }: Props) => {
   const [selectedStatus, setSelectedStatus] =
     React.useState<ProjectStatus | null>(null)
   const [selectedType, setSelectedType] = React.useState<ProjectType | null>(
@@ -17,10 +21,32 @@ export const ProjectControls = () => {
   )
 
   const handleStatusSelect = (item: ProjectStatus) => {
-    item === selectedStatus ? setSelectedStatus(null) : setSelectedStatus(item)
+    const newStatus = item === selectedStatus ? undefined : item
+    setSelectedStatus(newStatus ?? null)
+    setFilter(prev => ({
+      ...prev,
+      status: newStatus ? [newStatus] : undefined
+    }))
   }
   const handleTypeSelect = (item: ProjectType) => {
-    item === selectedType ? setSelectedType(null) : setSelectedType(item)
+    const newType = item === selectedType ? undefined : item
+    setSelectedType(newType ?? null)
+    setFilter(prev => ({
+      ...prev,
+      type: newType ? [newType] : undefined
+    }))
+  }
+
+  const handleSearch = (query: string) => {
+    setFilter((prev) => {
+      const updated = { ...prev }
+      if (query === "") {
+        delete updated.name
+      } else {
+        updated.name = query
+      }
+      return updated
+    })
   }
 
   return (
@@ -32,9 +58,9 @@ export const ProjectControls = () => {
       wrap="wrap"
       w="100%"
     >
-      <EntriesDropDown />
+      <EntriesDropDown setTake={setTake}/>
       <Flex gap={8} alignItems="center">
-        <SearchBar />
+        <SearchBar handleSearch={handleSearch} />
         <ProjectTypeDropdown
           selected={selectedType}
           onSelect={handleTypeSelect}

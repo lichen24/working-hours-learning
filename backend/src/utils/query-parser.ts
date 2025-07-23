@@ -26,6 +26,20 @@ const parse = (target: string | undefined) => {
         return target === "true"
       } else if (!isNaN(Number(target))) {
         return Number(target)
+      } else if (target.includes(",")) {
+        const targetArray = target.split(",").filter(Boolean)
+        return targetArray
+      } else if (target.includes("%2C")) {
+        const targetArray = target.split("%2C").filter(Boolean)
+        return targetArray
+      } else if (target.includes("+")) {
+        return target.replace("+", " ")
+      } else if (target.includes("%C3%A4")) {
+        return target.replace("%C3%A4", "ä")
+      } else if (target.includes("%C3%B6")) {
+        return target.replace("%C3%B6", "ö")
+      } else if (target.includes("%C3%A5")) {
+        return target.replace("%C3%A5", "å")
       } else {
         return target
       }

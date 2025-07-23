@@ -8,7 +8,12 @@ import { roleValidator } from "./role.validator"
 export const roleRouter = express.Router()
 
 // Fetch all roles
-roleRouter.get("/", authMiddleware.verifyOrThrow, roleController.getAllRoles)
+roleRouter.get(
+  "/",
+  authMiddleware.verifyOrThrow,
+  validator(roleValidator.getPaginatedRolesValidator),
+  roleController.getAllRoles
+)
 
 // Fetch a role by ID
 roleRouter.get(

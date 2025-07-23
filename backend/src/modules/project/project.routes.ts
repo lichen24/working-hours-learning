@@ -11,13 +11,14 @@ export const projectRouter = express.Router()
 projectRouter.get(
   "/",
   authMiddleware.verifyOrThrow,
-  validator(projectValidator.getAllProjectsValidator),
+  validator(projectValidator.getPaginatedProjectsValidator),
   projectController.getAllProjects
 )
 
 // Fetch all projects as admin
 projectRouter.get(
   "/admin/all",
+  validator(projectValidator.getPaginatedProjectsValidator),
   authMiddleware.verifyOrThrow,
   permissionMiddleware.isAdmin,
   projectController.getAllProjectsAdmin

@@ -5,8 +5,21 @@ import { RequestError } from "../../utils/errors"
 import { roleService } from "./role.service"
 import { roleValidator } from "./role.validator"
 
-const getAllRoles = async (_: Request, res: Response) => {
-  const roles = await roleService.getAllRoles()
+const getAllRoles = async (req: Request, res: Response) => {
+  const query = req.query as z.infer<
+    typeof roleValidator.getPaginatedRolesValidator
+  >["query"]
+  const result = await roleService.getAllRoles(query)
+  const roleData = result.data.map((role) => ({
+    id: role.id,
+    name: role.name,
+    type: role.type,
+    skills: role.rolesOnSkills?.map(({ skill }) => ({
+      id: skill.id,
+      name: skill.name,
+    })),
+  }))
+  const roles = { data: roleData, count: result.count }
   res.status(StatusCodes.OK).json(roles)
 }
 

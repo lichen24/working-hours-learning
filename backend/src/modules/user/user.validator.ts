@@ -1,4 +1,5 @@
 import { z } from "zod"
+import { filterUserSchema } from "@/types/request-filter"
 
 const firstName = z.string().min(1).max(50)
 const lastName = z.string().min(1).max(50)
@@ -43,9 +44,9 @@ const getUserValidator = z.object({
 })
 
 const getUsersAdminValidator = z.object({
-  params: z.object({
-    studentActivityStatus: z.enum(["ACTIVE", "INACTIVE", "GRADUATED"]),
-  }),
+  query: z.object({
+    ...filterUserSchema
+  })
 })
 
 const getCounts = z.object({

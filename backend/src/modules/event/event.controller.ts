@@ -4,8 +4,12 @@ import { z } from "zod"
 import { eventService } from "./event.service"
 import { eventValidator } from "./event.validator"
 
-const getEvents = async (_: Request, res: Response) => {
-  const events = await eventService.getAllEvents()
+const getEvents = async (req: Request, res: Response) => {
+  const query = req.query as z.infer<
+    typeof eventValidator.getPaginatedEventsValidator
+  >["query"]
+  const events = await eventService.getAllEventsPaginated(query)
+
   res.status(StatusCodes.OK).json(events)
 }
 

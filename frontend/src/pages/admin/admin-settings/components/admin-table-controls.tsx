@@ -1,19 +1,34 @@
-import { Button, Flex } from "@chakra-ui/react"
-import { EntriesDropDown } from "../../components/entries-drop-down"
+import React from "react"
+import { Flex, Button } from "@chakra-ui/react"
 import { SearchBar } from "../../components/searchbar"
+import { EntriesDropDown } from "../../components/entries-drop-down"
 import { Tabs } from "./admin-settings-table"
+import { PaginationFilter } from "@/types/pagination/response.ts"
 
 interface Props {
   dataType: string
   setDataType: (type: Tabs) => void
+  setTake: (take: number) => void,
+  setFilter: React.Dispatch<React.SetStateAction<PaginationFilter>>
 }
 
-export const AdminTableControls = ({ dataType, setDataType }: Props) => {
+export const AdminTableControls = ({ dataType, setDataType, setTake, setFilter }: Props) => {
   const options = Object.values(Tabs)
+  const handleSearch = (query: string) => {
+    setFilter((prev) => {
+      const updated = { ...prev }
+      if (query === "") {
+        delete updated.name
+      } else {
+        updated.name = query
+      }
+      return updated
+    })
+  }
 
   return (
     <Flex gap="4%" flexWrap="wrap">
-      <EntriesDropDown />
+      <EntriesDropDown setTake={setTake}/>
       {options.map((option) => (
         <Button
           key={option}
@@ -27,7 +42,7 @@ export const AdminTableControls = ({ dataType, setDataType }: Props) => {
           {option}
         </Button>
       ))}
-      <SearchBar />
+      <SearchBar handleSearch={handleSearch}/>
     </Flex>
   )
 }

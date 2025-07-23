@@ -2,17 +2,67 @@ import { Prisma } from "@prisma/client"
 import { StatusCodes } from "http-status-codes"
 import { client } from "../../db/prisma"
 import { RequestError } from "../../utils/errors"
-
-const getAllEvents = async () => {
-  const events = await client.event.findMany()
-
-  return events
-}
+import { AllPaginatedEventsFilter } from "@/types/request-filter"
 
 const getAllEventTypes = async () => {
   const eventTypes = await client.eventType.findMany()
 
   return eventTypes
+}
+
+const getAllEvents = async (filterOptions?: AllPaginatedEventsFilter) => {
+  const filter: AllPaginatedEventsFilter & {
+    startDate?: object
+  } = {
+    take: filterOptions?.take,
+    offset: filterOptions?.offset ?? 0,
+    name: String(filterOptions?.name ?? ""),
+    status: filterOptions?.status ?? undefined,
+    startDate: {},
+    sortBy: filterOptions?.sortBy ?? undefined,
+    orderBy: filterOptions?.orderBy ?? "asc"
+  }
+
+  const now = new Date()
+  if (filter?.status === "Past Events") {
+    filter.startDate = {lt: now}
+  } else if (filter?.status === "Upcoming Events") {
+    filter.startDate = {gt: now}
+  } else {
+    delete filter.startDate
+  }
+
+  let orderBy = {}
+  if (filter.sortBy === "name") {
+    orderBy = { title: filter.orderBy }
+  } else if (filter.sortBy === "type") {
+    orderBy = [
+      { eventType: { name: filter.orderBy }},
+      { title: filter.orderBy },
+    ]
+  }
+
+  const data = await client.event.findMany({
+    where: {
+      startDate: filter?.startDate,
+      title: { contains: filter.name, mode: Prisma.QueryMode.insensitive },
+    },
+    ...(filter?.take && { take: filter.take }),
+    skip: filter.offset,
+    orderBy,
+    include: {
+      eventType: true
+    }
+  })
+
+  const count = await client.event.count({
+    where: {
+      startDate: filter?.startDate,
+      title: { contains: filter.name, mode: Prisma.QueryMode.insensitive },
+    },
+  })
+
+  return { data, count }
 }
 
 const create = async (input: Prisma.EventUncheckedCreateInput) => {
@@ -73,6 +123,6 @@ export const eventService = {
   createEventType,
   update,
   deleteEvent,
-  getAllEvents,
   getAllEventTypes,
+  getAllEventsPaginated: getAllEvents,
 }

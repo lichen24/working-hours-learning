@@ -3,9 +3,36 @@ import { StatusCodes } from "http-status-codes"
 import { client } from "../../db/prisma"
 import { RequestError } from "../../utils/errors"
 import { updateSkillOnUser } from "./skill.types"
+import { AllPaginatedSkillsFilter } from "@/types/request-filter"
 
-const getAllSkills = async () => {
-  return await client.skill.findMany()
+const getAllSkills = async (filterOptions?: AllPaginatedSkillsFilter) => {
+  const filter = {
+    take: filterOptions?.take,
+    offset: filterOptions?.offset ?? 0,
+    sortBy: filterOptions?.sortBy ?? "name",
+    orderDir: filterOptions?.orderBy ?? "asc",
+    name: String(filterOptions?.name ?? ""),
+    types: filterOptions?.types as SkillType[] ?? undefined
+  }
+
+  const data = await client.skill.findMany({
+    where: {
+      type: { in: filter.types },
+      name: { contains: filter.name, mode: Prisma.QueryMode.insensitive },
+    },
+    ...(filter?.take && { take: filter.take }),
+    skip: filter.offset,
+    orderBy: { [filter.sortBy]: filter.orderDir }
+  })
+
+  const count = await client.skill.count({
+    where: {
+      type: { in: filter.types },
+      name: { contains: filter.name, mode: Prisma.QueryMode.insensitive },
+    },
+  })
+
+  return { data, count}
 }
 
 const create = async (input: Prisma.SkillUncheckedCreateInput) => {

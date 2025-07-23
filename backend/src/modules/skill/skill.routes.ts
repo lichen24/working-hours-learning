@@ -8,7 +8,12 @@ import { skillValidator } from "./skill.validator"
 export const skillRouter = express.Router()
 
 // Fetch all skills
-skillRouter.get("/", authMiddleware.verifyOrThrow, skillController.getAllSkills)
+skillRouter.get(
+  "/",
+  authMiddleware.verifyOrThrow,
+  validator(skillValidator.getPaginatedSkillsValidator),
+  skillController.getAllSkills
+)
 
 // Create a new skill
 skillRouter.post(

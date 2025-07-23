@@ -17,14 +17,6 @@ export const Route = createFileRoute("/admin/settings")({
       throw redirect({ to: "/login" })
     }
   },
-  loader: async () => {
-    const [students, roles, skills] = await Promise.all([
-      userAPI.getActiveStudents(StudentStatus.ACTIVE),
-      roleAPI.getAll(),
-      skillAPI.getAll(),
-    ])
-    return { students, roles, skills }
-  },
   errorComponent: Error,
   pendingComponent: Loading,
   component: AdminSettings,

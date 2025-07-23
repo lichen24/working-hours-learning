@@ -5,8 +5,11 @@ import { RequestError } from "../../utils/errors"
 import { skillService } from "./skill.service"
 import { skillValidator } from "./skill.validator"
 
-const getAllSkills = async (_: Request, res: Response) => {
-  const skills = await skillService.getAllSkills()
+const getAllSkills = async (req: Request, res: Response) => {
+  const query = req.query as z.infer<
+    typeof skillValidator.getPaginatedSkillsValidator
+  >["query"]
+  const skills = await skillService.getAllSkills(query)
   res.status(StatusCodes.OK).json(skills)
 }
 

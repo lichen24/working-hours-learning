@@ -1,3 +1,4 @@
+import { filterProjectSchema } from "@/types/request-filter"
 import { ProjectStatus, ProjectType } from "@prisma/client"
 import { z } from "zod"
 
@@ -10,6 +11,12 @@ const getAllProjectsValidator = z.object({
         ProjectStatus.COMPLETED,
       ])
       .optional(),
+  }),
+})
+
+const getPaginatedProjectsValidator = z.object({
+  query: z.object({
+    ...filterProjectSchema,
   }),
 })
 
@@ -143,6 +150,7 @@ const deleteProjectNotesValidator = z.object({
 
 export const projectValidator = {
   getAllProjectsValidator,
+  getPaginatedProjectsValidator,
   getAllOpenPositionsOnProjectValidator,
   getProjectByIdValidator,
   getProjectByUserIdValidator,

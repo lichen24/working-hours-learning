@@ -96,3 +96,8 @@ export interface ExtendedApplicant extends UserOnStudent {
   notes?: string
   appliedAt?: Date
 }
+
+export interface StudentAdminResponse {
+  data: Student[]
+  count: number
+}

@@ -21,6 +21,7 @@ import { studyTrackRouter } from "./modules/study-track/study-track.routes"
 import { userRouter } from "./modules/user/user.routes"
 import { varausAppRouter } from "./modules/varausapp/varausapp.routes"
 import { queryParser } from "./utils/query-parser"
+import { languageRouter } from "./modules/language/language.routes"
 
 dotenv.config()
 const app = express()
@@ -40,6 +41,7 @@ const apiRouter = express.Router()
 
 // Routes go here
 apiRouter.use("/course", courseRouter)
+apiRouter.use("/language", languageRouter)
 apiRouter.use("/auth", authRouter)
 apiRouter.use("/user", userRouter)
 apiRouter.use("/project", projectRouter)

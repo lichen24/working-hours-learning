@@ -38,7 +38,7 @@ userRouter.get(
 
 // Fetch users by activity status
 userRouter.get(
-  "/admin/:studentActivityStatus",
+  "/admin/students",
   authMiddleware.verifyOrThrow,
   permissionMiddleware.isAdmin,
   validator(userValidator.getUsersAdminValidator),

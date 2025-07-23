@@ -5,7 +5,7 @@ import { applicationAPI } from "@/services/API/application"
 import { noteAPI } from "@/services/API/note"
 import { projectAPI } from "@/services/API/project"
 import { userAPI } from "@/services/API/user"
-import { Privilege, StudentStatus } from "@/types/user/enums"
+import { Privilege } from "@/types/user/enums"
 import { createFileRoute, redirect } from "@tanstack/react-router"
 
 export const Route = createFileRoute("/admin/resources")({
@@ -19,15 +19,14 @@ export const Route = createFileRoute("/admin/resources")({
     }
   },
   loader: async () => {
-    const [activeStudents, inactiveStudents, applications, projects, notes] =
+    const [ studentsResponse, applications, projectResponse, notes] =
       await Promise.all([
-        userAPI.getActiveStudents(StudentStatus.ACTIVE),
-        userAPI.getActiveStudents(StudentStatus.INACTIVE),
+        userAPI.getStudentsPaginated(),
         applicationAPI.getAll(),
-        projectAPI.getAll(),
+        projectAPI.getPaginatedProjects(),
         noteAPI.getAll(),
       ])
-    return { activeStudents, inactiveStudents, applications, projects, notes }
+    return { studentsResponse, applications, projectResponse, notes }
   },
   errorComponent: Error,
   pendingComponent: Loading,

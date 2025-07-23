@@ -4,3 +4,8 @@ export enum EventType {
   TECH_CLUB = "TECH-CLUB",
   WORKSHOP = "WORKSHOP",
 }
+
+export enum EventStatus {
+  UPCOMING = "Upcoming Events",
+  PAST = "Past Events",
+}

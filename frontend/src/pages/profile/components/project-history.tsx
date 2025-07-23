@@ -30,7 +30,8 @@ interface ProjectHistory {
 }
 
 export const ProjectHistory = ({ profileId }: Props) => {
-  const { projects } = Route.useLoaderData()
+  const { projectResponse } = Route.useLoaderData()
+  const projects = projectResponse.data
   const [projectHistory, setProjectHistory] = useState<ProjectHistory[]>([])
 
   const border = "1px solid #E9ECEF"

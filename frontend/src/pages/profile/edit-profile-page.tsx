@@ -25,8 +25,10 @@ import { SelectRoles, SelectSkills } from "./components/roles-skills-section"
 import { StudentProfileSection } from "./components/student-profile-section"
 
 export const EditProfile = () => {
-  const { profile, skills, roles, studyTracks, competenceTracks } =
+  const { profile, skillResponse, roleResponse, studyTracks, competenceTracks } =
     Route.useLoaderData()
+  const roles = roleResponse.data
+  const skills = skillResponse.data
   const [profileData, setProfileData] = useState(profile)
   const toast = useToast()
 

@@ -12,24 +12,75 @@ import {
   SimpleGrid,
   Text,
 } from "@chakra-ui/react"
-import { useState } from "react"
 import { BsChevronDown } from "react-icons/bs"
+import { Course } from "@/types/course/response"
+import { PaginationFilter } from "@/types/pagination/response"
 
 interface Props {
   title: string
-  column1: string[]
+  column1: Course[]
   column2: string[]
+  filter: PaginationFilter
+  setFilter: (filter: object) => void
 }
 
-export const TwoColumnDropdownMenu = ({ title, column1, column2 }: Props) => {
-  const [selectedYear, setSelectedYear] = useState<string | null>()
-  const [selectedCourse, setSelectedCourse] = useState<string | null>()
+export const TwoColumnDropdownMenu = ({ title, column1, column2, filter, setFilter }: Props) => {
+  const selectedYears = filter.years ?? []
+  const selectedCourses = filter.courses ?? []
+  const selectedCourseNames = selectedCourses
+    .map(id => column1.find(c => c.id === id)?.name)
+    .filter(Boolean)
 
   const handleYearSelect = (item: string) => {
-    item === selectedYear ? setSelectedYear(null) : setSelectedYear(item)
+    const isSelected = selectedYears?.includes(item)
+
+    setFilter((prev: PaginationFilter) => {
+      const currentYears = prev.years ?? []
+
+      let updatedYears: string[] = isSelected
+        ? currentYears.filter((year: string) => year !== item)
+        : [...currentYears, item]
+
+      // Set null and delete property from filter in array is empty
+      if (updatedYears.length === 0) {
+        const newFilter: PaginationFilter = {...prev}
+        delete newFilter.years
+        return {
+          ...newFilter
+        }
+      }
+
+      return {
+        ...prev,
+        years: updatedYears
+      }
+    })
   }
-  const handleCourseSelect = (item: string) => {
-    item === selectedCourse ? setSelectedCourse(null) : setSelectedCourse(item)
+
+  const handleCourseSelect = (item: Course) => {
+    const isSelected = selectedCourses?.includes(item.id)
+
+    setFilter((prev: PaginationFilter) => {
+      const currentCourses = prev.courses ?? []
+
+      let updatedCourses: string[] = isSelected
+        ? currentCourses.filter((courseId) => courseId !== item.id)
+        : [...(currentCourses ?? []), item.id]
+
+      // Set null and delete property from filter in array is empty
+      if (updatedCourses.length === 0) {
+        const newFilter: PaginationFilter = {...prev}
+        delete newFilter.courses
+        return {
+          ...newFilter
+        }
+      }
+
+      return {
+        ...prev,
+        courses: updatedCourses
+      }
+    })
   }
 
   return (
@@ -55,9 +106,7 @@ export const TwoColumnDropdownMenu = ({ title, column1, column2 }: Props) => {
             <Flex gap="2" overflow="hidden">
               <Text color="firma.shade">{title} :</Text>
               <Text color="firma.text" isTruncated whiteSpace="nowrap">
-                {selectedCourse && selectedYear
-                  ? `${selectedCourse} ${selectedYear}`
-                  : (selectedCourse ?? selectedYear ?? "Select")}
+                {[...selectedCourseNames, ...selectedYears].join(", ") || "Select"}
               </Text>
             </Flex>
             <Box w="1/10">
@@ -77,7 +126,7 @@ export const TwoColumnDropdownMenu = ({ title, column1, column2 }: Props) => {
             <GridItem colSpan={2}>
               {column1.map((item) => (
                 <MenuItem
-                  key={item}
+                  key={item.name}
                   onClick={() => handleCourseSelect(item)}
                   borderBottom="1px solid #E9ECEF"
                   borderRight="1px solid #E9ECEF"
@@ -90,8 +139,8 @@ export const TwoColumnDropdownMenu = ({ title, column1, column2 }: Props) => {
                     variant="rounded"
                     size="lg"
                     icon={<CheckIcon boxSize="70%" />}
-                    iconColor={item === selectedCourse ? "white" : "shade.500"}
-                    isChecked={item === selectedCourse}
+                    iconColor={selectedCourses.includes(item.id) ? "white" : "shade.500"}
+                    isChecked={selectedCourses.includes(item.id)}
                     pointerEvents="none"
                   />
                   <Text
@@ -101,10 +150,10 @@ export const TwoColumnDropdownMenu = ({ title, column1, column2 }: Props) => {
                     whiteSpace="normal"
                     fontWeight="medium"
                     color={
-                      item == selectedCourse ? "firma.main" : "firma.shade"
+                      selectedCourses.includes(item.id) ? "firma.main" : "firma.shade"
                     }
                   >
-                    {item}
+                    {item.name}
                   </Text>
                 </MenuItem>
               ))}
@@ -126,14 +175,14 @@ export const TwoColumnDropdownMenu = ({ title, column1, column2 }: Props) => {
                     variant="rounded"
                     size="lg"
                     icon={<CheckIcon boxSize="70%" />}
-                    iconColor={item === selectedYear ? "white" : "shade.500"}
-                    isChecked={item === selectedYear}
+                    iconColor={selectedYears.includes(item) ? "white" : "shade.500"}
+                    isChecked={selectedYears.includes(item)}
                     pointerEvents="none"
                   />
                   <Text
                     fontSize="xs"
                     fontWeight="medium"
-                    color={item == selectedYear ? "firma.main" : "firma.shade"}
+                    color={selectedYears.includes(item) ? "firma.main" : "firma.shade"}
                   >
                     {item}
                   </Text>

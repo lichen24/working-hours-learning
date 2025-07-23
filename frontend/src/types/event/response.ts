@@ -1,8 +1,11 @@
+import { Pagination } from "@/types/pagination/response.ts"
+
 export interface Event {
   id: string
   title: string
   description: string
   eventTypeId: string
+  eventType: EventType
   location: string | null
   startDate: Date
   endDate: Date | null
@@ -15,3 +18,5 @@ export interface EventType {
   name: string
   image: string | null
 }
+
+export interface PaginatedEvents extends Pagination<Event>{}
