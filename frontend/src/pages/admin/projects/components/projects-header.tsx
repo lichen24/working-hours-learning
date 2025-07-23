@@ -1,16 +1,15 @@
 import { Button, Flex } from "@chakra-ui/react"
 import { AdminHeader } from "../../components/admin-header"
-// TODO: implement the actual functionality for these buttons
+import { CreateProjectModal } from "./create-project-modal"
+import { useState } from "react"
 export const ProjectsHeader = () => {
-  const handleCreateProject = () => {
-    console.log("Create Project")
-  }
   const handleApplicationDeadline = () => {
     console.log("ProjectDL")
   }
   const handleProjectApplications = () => {
     console.log("Project Applications")
   }
+  const [openModal, setOpenModal] = useState(false)
 
   return (
     <Flex alignItems="center" justifyContent="space-between" mb={4}>
@@ -22,7 +21,10 @@ export const ProjectsHeader = () => {
         <Button onClick={handleProjectApplications}>
           Project Applications
         </Button>
-        <Button onClick={handleCreateProject}>Create Project</Button>
+        <Button onClick={() => setOpenModal(true)}>
+          {openModal && <CreateProjectModal closeModal={setOpenModal} />}Create
+          Project
+        </Button>
       </Flex>
     </Flex>
   )
