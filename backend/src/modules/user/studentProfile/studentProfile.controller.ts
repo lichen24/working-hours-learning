@@ -4,6 +4,7 @@ import { Request, Response } from "express"
 import { StatusCodes } from "http-status-codes"
 import { z } from "zod"
 import { RequestError } from "../../../utils/errors"
+import { userService } from "../user.service"
 import { studentProfileService } from "./studentProfile.service"
 import { studentProfileValidator } from "./studentProfile.validator"
 
@@ -57,6 +58,11 @@ const updateStudentProfileGraduations = async (req: Request, res: Response) => {
   await studentProfileService.updateStudentProfileGraduations(
     { id: { in: body.users } },
     { graduationDate: body.graduationDate }
+  )
+
+  await userService.updateManyUserAvailability(
+    { id: { in: body.users } },
+    { isAvailable: false }
   )
 
   res.sendStatus(StatusCodes.OK)
