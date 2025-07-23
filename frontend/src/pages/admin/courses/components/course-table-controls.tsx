@@ -13,10 +13,14 @@ import { BsChevronDown } from "react-icons/bs"
 import { EntriesDropDown } from "../../components/entries-drop-down"
 import { SearchBar } from "../../components/searchbar"
 
-export const TableControls = () => {
+interface Props {
+  setTake: (take: number) => void
+}
+
+export const TableControls = ({ setTake }: Props) => {
   return (
     <Flex justifyContent="space-between" marginX={{ "2xl": "100px" }}>
-      <EntriesDropDown />
+      <EntriesDropDown setTake={setTake} />
       <SearchBar />
       <Menu>
         <MenuButton

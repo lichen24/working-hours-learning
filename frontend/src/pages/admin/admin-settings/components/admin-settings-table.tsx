@@ -1,5 +1,9 @@
 import { useEffect, useState } from "react"
-import { keepPreviousData, useQuery, useQueryClient } from "@tanstack/react-query"
+import {
+  keepPreviousData,
+  useQuery,
+  useQueryClient,
+} from "@tanstack/react-query"
 import { AdminTable } from "../../components/admin-table"
 import { AdminTableContent } from "./admin-table-content"
 import { AdminTableControls } from "./admin-table-controls"
@@ -25,11 +29,11 @@ const userQuery = (
   offset: number,
   take: number,
   filters: PaginationFilter
-)=> ({
+) => ({
   queryKey: ["users", offset, take, filters],
   queryFn: () => userAPI.getAllStudents(offset, take, filters),
   placeholderData: keepPreviousData,
-  enabled: activeTab === Tabs.USER_MANAGEMENT
+  enabled: activeTab === Tabs.USER_MANAGEMENT,
 })
 
 const roleQuery = (
@@ -37,11 +41,11 @@ const roleQuery = (
   offset: number,
   take: number,
   filters: PaginationFilter
-)=> ({
+) => ({
   queryKey: ["roles", offset, take, filters],
   queryFn: () => roleAPI.getAll(offset, take, filters),
   placeholderData: keepPreviousData,
-  enabled: activeTab === Tabs.ROLES
+  enabled: activeTab === Tabs.ROLES,
 })
 
 const skillQuery = (
@@ -49,11 +53,11 @@ const skillQuery = (
   offset: number,
   take: number,
   filters: PaginationFilter
-)=> ({
+) => ({
   queryKey: ["skills", offset, take, filters],
   queryFn: () => skillAPI.getAll(offset, take, filters),
   placeholderData: keepPreviousData,
-  enabled: activeTab === Tabs.SKILLS
+  enabled: activeTab === Tabs.SKILLS,
 })
 
 export const AdminSettingsTable = ({ setActiveTab, activeTab }: Props) => {
@@ -64,9 +68,15 @@ export const AdminSettingsTable = ({ setActiveTab, activeTab }: Props) => {
 
   const queryClient = useQueryClient()
 
-  const { data: userResponse } = useQuery(userQuery(activeTab, offset, take, filter))
-  const { data: roleResponse } = useQuery(roleQuery(activeTab, offset, take, filter))
-  const { data: skillResponse } = useQuery(skillQuery(activeTab, offset, take, filter))
+  const { data: userResponse } = useQuery(
+    userQuery(activeTab, offset, take, filter)
+  )
+  const { data: roleResponse } = useQuery(
+    roleQuery(activeTab, offset, take, filter)
+  )
+  const { data: skillResponse } = useQuery(
+    skillQuery(activeTab, offset, take, filter)
+  )
 
   const response =
     activeTab === Tabs.USER_MANAGEMENT
@@ -77,8 +87,6 @@ export const AdminSettingsTable = ({ setActiveTab, activeTab }: Props) => {
 
   const data = response?.data ?? []
   const count = response?.count ?? 0
-
-
 
   const handleSort = (header: string) => {
     let sortBy: string
@@ -129,7 +137,6 @@ export const AdminSettingsTable = ({ setActiveTab, activeTab }: Props) => {
         return {
           ...oldData,
           data: oldData.data.filter((skill: Skill) => skill.id !== deletedId),
-          count: oldData.count - 1,
         }
       }
     )
