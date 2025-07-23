@@ -16,6 +16,7 @@ import {
 } from "@chakra-ui/react"
 import { Link } from "@tanstack/react-router"
 import { useState } from "react"
+import declined from "../../../assets/iconizer-close-circle.svg"
 import correct from "../../../assets/iconizer-correct.svg"
 import { Route } from "../../../routes/_auth/profile.$profileId/index"
 import { DeleteConfirmationModal } from "./delete-confirmation-modal"
@@ -24,7 +25,7 @@ import { EditApplicationModal } from "./edit-application"
 export const OpenApplications = () => {
   const { applications } = Route.useLoaderData()
 
-  const [openApplications, setOpenApplications] =
+  const [allApplications, setAllApplications] =
     useState<Application[]>(applications)
   const [isDeleteModalOpen, setDeleteModalOpen] = useState(false)
   const [applicationDelete, setApplicationDelete] = useState<string | null>(
@@ -44,7 +45,7 @@ export const OpenApplications = () => {
     if (applicationDelete) {
       try {
         await applicationAPI.deleteById(applicationDelete)
-        setOpenApplications((prev) =>
+        setAllApplications((prev) =>
           prev.filter((app) => app.id !== applicationDelete)
         )
       } catch (error) {
@@ -61,8 +62,9 @@ export const OpenApplications = () => {
     setEditModalOpen(true)
   }
 
-  const saveEdit = (updatedApplication: Application) => {
-    setOpenApplications((prev) =>
+  const saveEdit = async (updatedApplication: Application) => {
+    await applicationAPI.updateById(updatedApplication.id, updatedApplication)
+    setAllApplications((prev) =>
       prev.map((app) =>
         app.id === updatedApplication.id ? updatedApplication : app
       )
@@ -70,10 +72,19 @@ export const OpenApplications = () => {
     setEditModalOpen(false)
   }
 
-  const usedPriorities = openApplications.map((app) => app.priority)
-  const rejectedApplications = openApplications.filter(
+  const usedPriorities = allApplications.map((app) => app.priority)
+  const rejectedApplications = allApplications.filter(
     (application) => application.status === "REJECTED"
   )
+
+  const openApplications = allApplications.filter(
+    (application) => application.status === "OPEN"
+  )
+
+  const acceptedApplications = allApplications.filter(
+    (application) => application.status === "ACCEPTED"
+  )
+
   const border = "1px solid #E9ECEF"
 
   return (
@@ -169,53 +180,32 @@ export const OpenApplications = () => {
                       {application.role.name}
                     </Td>
                     <Td border={border} py="2" pl="2">
-                      {application.status === "REJECTED" && (
-                        <Image
-                          src={correct}
-                          ml="17px"
-                          boxSize="27px"
-                          color="#EA3C3C"
-                        />
-                      )}
-
-                      {application.status === "OPEN" && (
-                        <>
-                          <IconButton
-                            aria-label={"Modify Application"}
-                            icon={<EditIcon />}
-                            bg={"transparent"}
-                            border={"none"}
-                            color={"firma.green"}
-                            onClick={() => handleEdit(application)}
-                            _hover={{
-                              bg: "firma.green",
-                              border: "none",
-                              color: "white",
-                            }}
-                          />
-                          <IconButton
-                            aria-label={"Delete Application"}
-                            icon={<DeleteIcon />}
-                            onClick={() => handleDelete(application.id)}
-                            bg={"transparent"}
-                            border={"none"}
-                            color={"firma.red"}
-                            _hover={{
-                              bg: "firma.red",
-                              border: "none",
-                              color: "white",
-                            }}
-                          />
-                        </>
-                      )}
-                      {application.status === "ACCEPTED" && (
-                        <Image
-                          src={correct}
-                          ml="19px"
-                          boxSize="22px"
-                          color="#EA3C3C"
-                        />
-                      )}
+                      <IconButton
+                        aria-label={"Modify Application"}
+                        icon={<EditIcon />}
+                        bg={"transparent"}
+                        border={"none"}
+                        color={"firma.green"}
+                        onClick={() => handleEdit(application)}
+                        _hover={{
+                          bg: "firma.green",
+                          border: "none",
+                          color: "white",
+                        }}
+                      />
+                      <IconButton
+                        aria-label={"Delete Application"}
+                        icon={<DeleteIcon />}
+                        onClick={() => handleDelete(application.id)}
+                        bg={"transparent"}
+                        border={"none"}
+                        color={"firma.red"}
+                        _hover={{
+                          bg: "firma.red",
+                          border: "none",
+                          color: "white",
+                        }}
+                      />
                     </Td>
                   </Tr>
                 ))}
@@ -245,10 +235,10 @@ export const OpenApplications = () => {
         />
       )}
       <Text color={"firma.shade"} mt="20px" fontSize="16px" fontWeight="500">
-        PREVIOUS OPEN APPLICATIONS
+        PREVIOUS APPLICATIONS
       </Text>
 
-      {rejectedApplications.length > 0 ? (
+      {rejectedApplications.length > 0 || acceptedApplications.length > 0 ? (
         <TableContainer mt={"15px"}>
           <Flex>
             <Table>
@@ -336,7 +326,46 @@ export const OpenApplications = () => {
                       {application.role.name}
                     </Td>
                     <Td border={border} py="2" pl="6">
-                      <Text color="#EA3C3C">Declined</Text>
+                      <Image src={declined} ml="16px" boxSize="27px" />
+                    </Td>
+                  </Tr>
+                ))}
+                {acceptedApplications.map((application) => (
+                  <Tr
+                    key={application.id}
+                    bg={"white"}
+                    border={border}
+                    height="70px"
+                  >
+                    <Td
+                      border={border}
+                      py="2"
+                      pl="2"
+                      fontSize="15px"
+                      minHeight="50px"
+                    >
+                      {new Date(application.appliedAt).toLocaleDateString(
+                        "en-CA",
+                        {
+                          year: "numeric",
+                          month: "2-digit",
+                          day: "2-digit",
+                        }
+                      )}
+                    </Td>
+                    <Td border={border} py="2" pl="2" fontSize="15px">
+                      <Link
+                        to={"/projects/$projectId"}
+                        params={{ projectId: application.project.id }}
+                      >
+                        {application.project.name}
+                      </Link>
+                    </Td>
+                    <Td py="2" pl="2" fontSize="15px">
+                      {application.role.name}
+                    </Td>
+                    <Td border={border} py="2" pl="6">
+                      <Image src={correct} ml="19px" boxSize="22px" />
                     </Td>
                   </Tr>
                 ))}

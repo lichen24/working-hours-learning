@@ -160,6 +160,7 @@ const createApplication = async (
       where: {
         applicantId: input.applicantId,
         roleId: input.roleId,
+        projectId: input.projectId,
         status: "OPEN",
       },
     })
