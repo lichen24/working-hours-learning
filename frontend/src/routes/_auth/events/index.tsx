@@ -6,7 +6,7 @@ import { eventAPI } from "@/services/API/event"
 
 export const Route = createFileRoute("/_auth/events/")({
   loader: async () => {
-    const eventResponse = await eventAPI.getPaginated()
+    const eventResponse = await eventAPI.getAll()
     return { eventResponse }
   },
   errorComponent: Error,

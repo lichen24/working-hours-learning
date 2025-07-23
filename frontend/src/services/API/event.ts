@@ -20,7 +20,7 @@ const getAllTypes = async () => {
 }
 
 // Fetch all events with pagination and filters
-const getPaginated = async (
+const getAll = async (
   offset?: number,
   take?: number,
   filters?: object
@@ -86,7 +86,7 @@ const deleteById = async (eventId: string) => {
 
 export const eventAPI = {
   getAllTypes,
-  getPaginated,
+  getAll,
   create,
   createType,
   updateById,

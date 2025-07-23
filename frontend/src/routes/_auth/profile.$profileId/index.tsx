@@ -12,7 +12,7 @@ export const Route = createFileRoute("/_auth/profile/$profileId/")({
     const [user, applications, projectResponse] = await Promise.all([
       userAPI.getById(params.profileId, FormatType.FULL),
       applicationAPI.getByUserId(params.profileId),
-      projectAPI.getPaginatedProjects(),
+      projectAPI.getAll(),
     ])
     return { user, applications, projectResponse }
   },

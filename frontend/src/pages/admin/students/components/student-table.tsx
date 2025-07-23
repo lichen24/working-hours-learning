@@ -22,7 +22,7 @@ const studentQuery = (
   filters: PaginationFilter
 ) => ({
   queryKey: ["users", offset, take, filters],
-  queryFn: () => userAPI.getStudentsPaginated(offset, take, filters),
+  queryFn: () => userAPI.getAllStudents(offset, take, filters),
   placeholderData: keepPreviousData,
 })
 

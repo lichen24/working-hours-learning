@@ -6,7 +6,7 @@ import { Projects } from "../../../pages/projects/projects"
 
 export const Route = createFileRoute("/_auth/projects/")({
   loader: async () => {
-    const projectResponse = await projectAPI.getPaginatedProjects()
+    const projectResponse = await projectAPI.getAll()
     return { projectResponse }
   },
   errorComponent: Error,

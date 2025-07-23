@@ -17,7 +17,7 @@ import { PaginationFilter } from "@/types/pagination/response.ts"
 import { buildPaginationParams } from "@/utils/build-pagination-params.ts"
 
 // Fetch all projects with pagination
-const getPaginatedProjects = async (
+const getAll = async (
   offset?: number,
   take?: number,
   filters?: PaginationFilter
@@ -34,7 +34,7 @@ const getPaginatedProjects = async (
   }
 }
 
-const getAdminPaginated = async (
+const getAllAdmin = async (
   offset: number,
   take: number,
   filters: PaginationFilter
@@ -268,8 +268,8 @@ export const projectAPI = {
   addStudentToPhase,
   startNewPhase,
   addNotes,
-  getPaginatedProjects,
-  getAdminPaginated,
+  getAll,
+  getAllAdmin,
   getOpenPositionsCount,
   getNotes,
   getById,

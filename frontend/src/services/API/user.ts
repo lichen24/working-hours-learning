@@ -62,7 +62,7 @@ const countAvailableForProject = async <T extends StudentType>(
 }
 
 // Fetch active students with pagination offset and take
-const getStudentsPaginated = async (
+const getAllStudents = async (
   offset?: number,
   take?: number,
   filters?: PaginationFilter,
@@ -196,7 +196,7 @@ export const userAPI = {
   deleteById,
   getProfileImageById,
   countAvailableForProject,
-  getStudentsPaginated,
+  getAllStudents,
   confirmEmail,
   sendPasswordResetRequest,
   resetPasswordWithToken,

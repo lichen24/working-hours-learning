@@ -14,8 +14,8 @@ export const Route = createFileRoute("/_auth/profile/$profileId/edit")({
     const [profile, skillResponse, roleResponse, competenceTracks, studyTracks] =
       await Promise.all([
         userAPI.getById(params.profileId, FormatType.FULL),
-        skillAPI.getPaginated(),
-        roleAPI.getPaginated(),
+        skillAPI.getAll(),
+        roleAPI.getAll(),
         competenceTrackAPI.getAll(),
         studyTrackAPI.getAll(),
       ])

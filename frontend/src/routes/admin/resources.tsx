@@ -21,9 +21,9 @@ export const Route = createFileRoute("/admin/resources")({
   loader: async () => {
     const [ studentsResponse, applications, projectResponse, notes] =
       await Promise.all([
-        userAPI.getStudentsPaginated(),
+        userAPI.getAllStudents(),
         applicationAPI.getAll(),
-        projectAPI.getPaginatedProjects(),
+        projectAPI.getAll(),
         noteAPI.getAll(),
       ])
     return { studentsResponse, applications, projectResponse, notes }
