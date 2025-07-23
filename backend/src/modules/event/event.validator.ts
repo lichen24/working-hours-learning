@@ -1,4 +1,11 @@
 import { z } from "zod"
+import { filterEventSchema } from "@/types/request-filter"
+
+const getPaginatedEventsValidator = z.object({
+  query: z.object({
+    ...filterEventSchema
+  })
+})
 
 const createEventValidator = z.object({
   body: z.object({
@@ -40,6 +47,7 @@ const deleteEventValidator = z.object({
 })
 
 export const eventValidator = {
+  getPaginatedEventsValidator,
   createEventValidator,
   createEventTypeValidator,
   updateEventValidator,

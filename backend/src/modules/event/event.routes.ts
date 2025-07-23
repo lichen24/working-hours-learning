@@ -8,7 +8,11 @@ import { eventValidator } from "./event.validator"
 export const eventRouter = Router()
 
 // Fetch all events
-eventRouter.get("/", eventController.getEvents)
+eventRouter.get(
+  "/",
+  validator(eventValidator.getPaginatedEventsValidator),
+  eventController.getEvents
+)
 
 // Fetch all event types
 eventRouter.get("/event-types", eventController.getEventTypes)

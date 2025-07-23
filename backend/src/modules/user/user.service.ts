@@ -9,6 +9,7 @@ import env from "../../utils/env"
 import { RequestError } from "../../utils/errors"
 import { UpdateUserInput } from "./user.types"
 import { userUtils } from "./user.utils"
+import { AllPaginatedUsersFilter } from "@/types/request-filter"
 
 export const USER_PROFILE_IMAGES = path.join(
   process.cwd(),
@@ -75,51 +76,101 @@ const getIsAvailableCount = async () => {
   return { available, unavailable }
 }
 
-const getActiveStudents = async () => {
-  return await client.account.findMany({
+const getAllStudents = async (filterOptions?: AllPaginatedUsersFilter) => {
+  const filter = {
+    take: filterOptions?.take,
+    offset: filterOptions?.offset ?? 0,
+    courses: filterOptions?.courses ?? undefined,
+    name: String(filterOptions?.name ?? ""),
+    years: filterOptions?.years ?? undefined,
+    activityStatus: filterOptions?.status ?? undefined,
+    sortBy: filterOptions?.sortBy ?? undefined,
+    orderBy: filterOptions?.orderBy ?? "asc",
+  }
+
+  let orderBy = {}
+  if (filter.sortBy === "name") {
+    orderBy = [
+      { user: { lastName: filter.orderBy } },
+      { user: { firstName: filter.orderBy } }
+    ]
+  }
+  if (filter.sortBy === "availability") {
+    orderBy = [
+      { user: { isAvailable: filter.orderBy } },
+      { user: { lastName: "asc" } },
+      { user: { firstName: "asc" } }
+    ]
+  }
+
+  let activityConditions = {};
+  let studentProfileConditions = {};
+
+  if (filter.activityStatus ==="ACTIVE") {
+    activityConditions = { positions: { some: { leftAt: null } } }
+  } else if (filter.activityStatus ==="INACTIVE") {
+    activityConditions = { positions: { every: { leftAt: { not: null } } } }
+  } else if (filter.activityStatus === "GRADUATED") {
+    studentProfileConditions = { graduationDate: { not: null } }
+  }
+
+  const splitNames = filter.name.trim().split(" ")
+
+  const paginationFilter = {
+    ...activityConditions,
+    OR: [
+      {
+        AND: [
+          { firstName: { contains: splitNames[0], mode: Prisma.QueryMode.insensitive }},
+          { lastName: { contains: splitNames?.[1] ?? "", mode: Prisma.QueryMode.insensitive }},
+        ],
+      },
+      {
+        AND: [
+          { firstName: { contains: splitNames?.[1] ?? "", mode: Prisma.QueryMode.insensitive }},
+          { lastName: { contains: splitNames[0], mode: Prisma.QueryMode.insensitive }},
+        ],
+      },
+      { studentProfile: {
+          studyTrack: {
+            fullName: { contains: filter.name, mode: Prisma.QueryMode.insensitive }
+          }
+        } }
+    ],
+    studentProfile: {
+      ...studentProfileConditions,
+      enrollmentYear: {
+        in: filter.years?.map(Number)
+      }
+    },
+    coursesOnStudent: {
+      some: {
+        courseId: { in: filter.courses }
+      }
+    },
+  }
+
+  const data = await client.account.findMany({
     distinct: ["id"],
     where: {
       user: {
-        positions: {
-          some: {
-            leftAt: null,
-          },
-        },
-      },
+        ...paginationFilter,
+      }
     },
     select: userUtils.accountAdminSelectInput,
+    ...(filter?.take && { take: filter.take }),
+    skip: filter.offset,
+    orderBy
   })
-}
-
-const getInactiveStudents = async () => {
-  return client.account.findMany({
-    distinct: ["id"],
+  const count = await client.account.count({
     where: {
       user: {
-        positions: {
-          every: {
-            leftAt: {
-              not: null,
-            },
-          },
-        },
-      },
-    },
-    select: userUtils.accountAdminSelectInput,
+        ...paginationFilter
+      }
+    }
   })
-}
 
-const getGraduatedStudents = async () => {
-  return await client.account.findMany({
-    where: {
-      user: {
-        studentProfile: {
-          graduationDate: { not: null },
-        },
-      },
-    },
-    select: userUtils.accountAdminSelectInput,
-  })
+  return { data, count }
 }
 
 const create = async (
@@ -367,9 +418,7 @@ export const userService = {
   getUserLogo,
   getPrivilege,
   getIsAvailableCount,
-  getActiveStudents,
-  getInactiveStudents,
-  getGraduatedStudents,
+  getAllStudents,
   create,
   update,
   updateManyUserAvailability,

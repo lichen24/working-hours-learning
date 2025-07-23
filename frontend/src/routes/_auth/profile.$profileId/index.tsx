@@ -9,12 +9,12 @@ import { projectAPI } from "@/services/API/project"
 
 export const Route = createFileRoute("/_auth/profile/$profileId/")({
   loader: async ({ params }) => {
-    const [user, applications, projects] = await Promise.all([
+    const [user, applications, projectResponse] = await Promise.all([
       userAPI.getById(params.profileId, FormatType.FULL),
       applicationAPI.getByUserId(params.profileId),
-      projectAPI.getAll(),
+      projectAPI.getPaginatedProjects(),
     ])
-    return { user, applications, projects }
+    return { user, applications, projectResponse }
   },
   errorComponent: Error,
   pendingComponent: Loading,

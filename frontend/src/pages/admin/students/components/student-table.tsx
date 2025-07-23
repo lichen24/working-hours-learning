@@ -1,12 +1,11 @@
+import { Box, useToast } from "@chakra-ui/react"
 import { toastBaseConfig } from "@/config/toast"
-import { useAuth } from "@/hooks/use-auth"
-import { ConfirmationModal } from "@/pages/admin/components/confirmation-modal"
-import { studentProfileAPI } from "@/services/API/student-profile"
 import { userAPI } from "@/services/API/user"
 import { StudentStatus } from "@/types/user/enums"
-import { Student } from "@/types/user/response"
+import { StudentAdminResponse } from "@/types/user/response"
+import { ConfirmationModal } from "@/pages/admin/components/confirmation-modal"
+import { studentProfileAPI } from "@/services/API/student-profile"
 import { displayErrorToast } from "@/utils/toast-manager"
-import { Box, useToast } from "@chakra-ui/react"
 import { useEffect, useState } from "react"
 import { AdminTable } from "../../components/admin-table"
 import {
@@ -14,61 +13,54 @@ import {
   StudentTableContent,
 } from "./student-table-content"
 import { TableControls } from "./student-table-controls"
+import { PaginationFilter } from "@/types/pagination/response"
+import { keepPreviousData, useQuery } from "@tanstack/react-query"
+
+const studentQuery = (
+  offset: number,
+  take: number,
+  filters: PaginationFilter
+) => ({
+  queryKey: ["users", offset, take, filters],
+  queryFn: () => userAPI.getStudentsPaginated(offset, take, filters),
+  placeholderData: keepPreviousData,
+})
 
 export const StudentTable = () => {
+  const [offset, setOffset] = useState(0)
+  const [take, setTake] = useState(10)
+  const [filter, setFilter] = useState<PaginationFilter>({
+    status: StudentStatus.ACTIVE,
+  })
   const toast = useToast()
-  const { user } = useAuth()
-  const [status, setStatus] = useState<StudentStatus>(StudentStatus.ACTIVE)
-  const [students, setStudents] = useState<Student[]>([])
-  const [sortByAvailability, setSortByAvailability] = useState<"asc" | "desc">(
-    "asc"
-  )
-  const [sortByName, setSortByName] = useState<"asc" | "desc">("asc")
 
-  useEffect(() => {
-    const loadData = async () => {
-      try {
-        const students = await userAPI.getActiveStudents(status)
-        setStudents(students)
-      } catch (error) {
-        displayErrorToast(error, null, {
-          title: "Something went wrong",
-          description:
-            "Failed to load student data, please refresh the page to try again",
-        })
-      }
-    }
-    if (user) loadData()
-  }, [status])
+  const { data: studentResponse } = useQuery<StudentAdminResponse>(
+    studentQuery(offset, take, filter)
+  )
+  const students = studentResponse?.data ?? []
+  const count = studentResponse?.count ?? 0
+  const [sortDir, setSortDir] = useState<"asc" | "desc">("asc")
 
   // Sorts student table contents by last name or availability when sort icon is clicked
   const handleSort = (header: string) => {
-    const sortedStudents = [...students]
+    let sortBy: string
+    if (header === "Name") sortBy = "name"
+    else if (header === "Available For Project") sortBy = "availability"
 
-    if (header === "Name") {
-      sortedStudents.sort((a, b) => {
-        const lastA = a.user?.lastName ?? ""
-        const lastB = b.user?.lastName ?? ""
-
-        return sortByName === "asc"
-          ? lastA.localeCompare(lastB)
-          : lastB.localeCompare(lastA)
-      })
-
-      setSortByName(sortByName === "asc" ? "desc" : "asc")
-    }
-
-    if (header === "Available For Project") {
-      sortedStudents.sort((a, b) => {
-        return sortByAvailability === "asc"
-          ? Number(a.user?.isAvailable) - Number(b.user?.isAvailable)
-          : Number(b.user?.isAvailable) - Number(a.user?.isAvailable)
-      })
-
-      setSortByAvailability(sortByAvailability === "asc" ? "desc" : "asc")
-    }
-    setStudents(sortedStudents)
+    const newSortDir = sortDir === "asc" ? "desc" : "asc"
+    setSortDir(newSortDir)
+    setFilter((prev) => ({
+      ...prev,
+      sortBy,
+      orderBy: newSortDir,
+    }))
+    setOffset(0)
   }
+
+  // Change offset to 0 on tab/filter/take change
+  useEffect(() => {
+    setOffset(0)
+  }, [filter, take])
 
   // Mark checked students as inactive or graduated
   const [selectedStudents, setSelectedStudents] = useState<string[]>([])
@@ -79,7 +71,7 @@ export const StudentTable = () => {
   useEffect(() => {
     setSelectedStudents([])
     setMarkStudentAs(null)
-  }, [status])
+  }, [filter.status])
 
   useEffect(() => {
     if (selectedStudents.length === 0 && markStudentAs) {
@@ -118,32 +110,32 @@ export const StudentTable = () => {
 
   // Table headers for graduated, active and inactive students
   const headers =
-    status === StudentStatus.GRADUATED
+    filter.status === StudentStatus.GRADUATED
       ? [
-          { title: "No" },
-          { title: "Name", icon: true },
-          { title: "Email address" },
-          { title: "Studied" },
-          { title: "Graduated" },
-        ]
+        { title: "No" },
+        { title: "Name", icon: true },
+        { title: "Email address" },
+        { title: "Studied" },
+        { title: "Graduated" },
+      ]
       : [
-          { title: "No" },
-          { title: "Name", icon: true },
-          { title: "Email address" },
-          { title: "Available For Project", icon: true },
-          { title: "Studying" },
-          { title: "Course" },
-          { title: "Graduated" },
-          { title: "Action" },
-        ]
+        { title: "No" },
+        { title: "Name", icon: true },
+        { title: "Email address" },
+        { title: "Available For Project", icon: true },
+        { title: "Studying" },
+        { title: "Course" },
+        { title: "Graduated" },
+        { title: "Action" },
+      ]
 
   return (
     <Box>
       <AdminTable
-        checkbox={status !== StudentStatus.GRADUATED}
+        checkbox={filter.status !== StudentStatus.GRADUATED}
         headers={headers}
         contents={
-          status === StudentStatus.GRADUATED ? (
+          filter.status === StudentStatus.GRADUATED ? (
             <GraduatedStudentTableContent students={students} />
           ) : (
             <StudentTableContent
@@ -155,13 +147,15 @@ export const StudentTable = () => {
         }
         controls={
           <TableControls
-            studentStatus={status}
-            setStudentStatus={setStatus}
             markStudentAs={markStudentAs}
             setMarkStudentAs={setMarkStudentAs}
+            setTake={setTake}
+            setFilter={setFilter}
+            filter={filter}
           />
         }
         onSort={handleSort}
+        pagination={{ offset, take, count, setOffset }}
       />
 
       {/* Confirmation modal for mark student/s as inactive or graduated */}

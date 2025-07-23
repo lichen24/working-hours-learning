@@ -1,3 +1,4 @@
+import React from "react"
 import { CheckIcon } from "@chakra-ui/icons"
 import {
   Box,
@@ -12,6 +13,14 @@ import {
   Tr,
 } from "@chakra-ui/react"
 import OrderIcon from "../../../assets/admin-order-icon.png"
+import { DynamicPaginator } from "@/components/dynamic-paginator"
+
+interface PaginatorProps {
+  offset: number
+  take: number
+  count: number
+  setOffset: (offset: number) => void
+}
 
 interface Props {
   checkbox?: boolean
@@ -19,6 +28,7 @@ interface Props {
   contents: React.ReactNode
   controls?: React.ReactNode
   onSort?: (title: string) => void
+  pagination: PaginatorProps
 }
 
 export const AdminTable = ({
@@ -27,6 +37,7 @@ export const AdminTable = ({
   contents,
   controls,
   onSort,
+  pagination
 }: Props) => {
   return (
     <Box border="1px solid #E4E7EB" w="100%">
@@ -92,24 +103,12 @@ export const AdminTable = ({
             <Tbody>{contents}</Tbody>
           </Table>
         </Box>
-
-        {/* TODO: Paginator */}
-        <Flex
-          w="95%"
-          h="70px"
-          alignItems="center"
-          justifyContent="space-between"
-          m="auto"
-          fontWeight="500"
-          color="#667085"
-        >
-          <Box>
-            <Text>Showing ... from ...</Text>
-          </Box>
-          <Box>
-            <Text>Paginator</Text>
-          </Box>
-        </Flex>
+        <DynamicPaginator
+          offset={pagination.offset}
+          take={pagination.take}
+          count={pagination.count}
+          setOffset={pagination.setOffset}
+        />
       </Flex>
     </Box>
   )

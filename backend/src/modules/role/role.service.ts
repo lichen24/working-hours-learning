@@ -1,11 +1,25 @@
-import { Prisma } from "@prisma/client"
+import { Prisma, RoleType } from "@prisma/client"
 import { StatusCodes } from "http-status-codes"
 import { client } from "../../db/prisma"
 import { RequestError } from "../../utils/errors"
 import { updateRoleOnUser } from "./role.types"
+import { AllPaginatedRolesFilter } from "@/types/request-filter"
 
-const getAllRoles = async () => {
-  const roles = await client.role.findMany({
+const getAllRoles = async (filterOptions?: AllPaginatedRolesFilter) => {
+  const filter = {
+    take: filterOptions?.take,
+    offset: filterOptions?.offset ?? 0,
+    sortBy: filterOptions?.sortBy ?? "name",
+    orderDir: filterOptions?.orderBy ?? "asc",
+    name: String(filterOptions?.name ?? ""),
+    types: filterOptions?.types as RoleType[] ?? undefined,
+  }
+
+  const data = await client.role.findMany({
+    where: {
+      type: { in: filter.types },
+      name: { contains: filter.name, mode: Prisma.QueryMode.insensitive },
+    },
     include: {
       rolesOnSkills: {
         include: {
@@ -13,17 +27,18 @@ const getAllRoles = async () => {
         },
       },
     },
+    ...(filter?.take && { take: filter.take }),
+    skip: filter.offset,
+    orderBy: { [filter.sortBy]: filter.orderDir }
   })
 
-  return roles.map((role) => ({
-    id: role.id,
-    name: role.name,
-    type: role.type,
-    skills: role.rolesOnSkills?.map(({ skill }) => ({
-      id: skill.id,
-      name: skill.name,
-    })),
-  }))
+  const count = await client.role.count({
+    where: {
+      type: { in: filter.types },
+      name: { contains: filter.name, mode: Prisma.QueryMode.insensitive },
+    }})
+
+  return { data, count }
 }
 
 const getRoleById = async (unique: Prisma.RoleWhereUniqueInput) => {

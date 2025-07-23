@@ -1,18 +1,20 @@
+import React, { useEffect, useState } from "react"
 import { courseAPI } from "@/services/API/course"
 import { Course } from "@/types/course/response"
 import { StudentStatus } from "@/types/user/enums"
 import { Button, Flex } from "@chakra-ui/react"
-import { useEffect, useState } from "react"
 import { EntriesDropDown } from "../../components/entries-drop-down"
 import { SearchBar } from "../../components/searchbar"
 import { DropdownMenu } from "./drop-down-menu.tsx"
 import { TwoColumnDropdownMenu } from "./two-column-drop-down-menu.tsx"
+import { PaginationFilter } from "@/types/pagination/response.ts"
 
 interface Props {
-  studentStatus: StudentStatus
-  setStudentStatus: (status: StudentStatus) => void
   markStudentAs: string | null
   setMarkStudentAs: (status: string | null) => void
+  setTake: (take: number) => void
+  setFilter: React.Dispatch<React.SetStateAction<PaginationFilter>>
+  filter: PaginationFilter
 }
 
 const studentStatusOptions = [
@@ -22,13 +24,14 @@ const studentStatusOptions = [
 ]
 
 export const TableControls = ({
-  studentStatus,
-  setStudentStatus,
   markStudentAs,
   setMarkStudentAs,
+  setTake,
+  setFilter,
+  filter
 }: Props) => {
   const [courses, setCourses] = useState<Course[]>([])
-  const years = []
+  const years: string[] = []
   const currentYear = new Date().getFullYear()
   const pastYears = 8
   for (let i = 0; i < pastYears; i++) {
@@ -47,14 +50,30 @@ export const TableControls = ({
     fetchCourses()
   }, [])
 
+  const handleSearch = (query: string) => {
+    if (query === "") {
+      // Remove the `name` key from the object
+      const newFilter = {...filter}
+      if ("name" in newFilter) {
+        delete newFilter.name
+      }
+      setFilter(newFilter)
+      return
+    }
+    setFilter({
+      ...filter,
+      name: query
+    })
+  }
+
   return (
     <Flex gap="8" alignItems="center" py="10px" wrap="wrap" w="100%">
-      <EntriesDropDown />
+      <EntriesDropDown setTake={setTake} />
       {studentStatusOptions.map(({ status, label }) => (
         <Button
           key={label}
-          onClick={() => setStudentStatus(status)}
-          variant={studentStatus === status ? "firma.main" : "white"}
+          onClick={() => setFilter(prev => ({...prev, status}))}
+          variant={filter.status === status ? "firma.main" : "white"}
           maxW="180px"
           h="50px"
           m="none"
@@ -62,21 +81,23 @@ export const TableControls = ({
           {label}
         </Button>
       ))}
-      <SearchBar />
+      <SearchBar handleSearch={handleSearch}/>
 
-      {studentStatus !== StudentStatus.GRADUATED && (
+      {filter.status !== StudentStatus.GRADUATED && (
         <Flex gap="8" wrap="wrap">
           <TwoColumnDropdownMenu
-            title="Course"
-            column1={courses.map((course) => course.name)}
+            title="Courses"
+            column1={courses}
             column2={years}
+            filter={filter}
+            setFilter={setFilter}
           />
           <DropdownMenu
             title="Mark as"
             items={["Graduate"]} // TODO: Add inactive and active when added to backend
             selected={markStudentAs}
             setSelected={setMarkStudentAs}
-            studentStatus={studentStatus}
+            filter={filter}
           />
         </Flex>
       )}

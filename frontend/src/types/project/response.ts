@@ -1,4 +1,5 @@
 import { ProjectMemberStatus, ProjectStatus, ProjectType } from "./enums"
+import { Pagination } from "@/types/pagination/response.ts"
 
 export interface AdminProjects {
   id: string
@@ -12,6 +13,8 @@ export interface AdminProjects {
   memberCount: number
   openPositions: number
 }
+
+export interface AdminProjectsPaginated extends Pagination<AdminProjects>{}
 
 export interface LanguageOnProject {
   name: string
@@ -117,3 +120,5 @@ export interface ProjectHistory {
   startDate: Date
   endDate: Date | null
 }
+
+export interface PaginatedProjects extends Pagination<Project>{}

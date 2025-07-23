@@ -11,15 +11,15 @@ import { EditProfile } from "../../../pages/profile/edit-profile-page"
 
 export const Route = createFileRoute("/_auth/profile/$profileId/edit")({
   loader: async ({ params }) => {
-    const [profile, skills, roles, competenceTracks, studyTracks] =
+    const [profile, skillResponse, roleResponse, competenceTracks, studyTracks] =
       await Promise.all([
         userAPI.getById(params.profileId, FormatType.FULL),
-        skillAPI.getAll(),
-        roleAPI.getAll(),
+        skillAPI.getPaginated(),
+        roleAPI.getPaginated(),
         competenceTrackAPI.getAll(),
         studyTrackAPI.getAll(),
       ])
-    return { profile, skills, roles, competenceTracks, studyTracks }
+    return { profile, skillResponse, roleResponse, competenceTracks, studyTracks }
   },
   errorComponent: Error,
   pendingComponent: Loading,

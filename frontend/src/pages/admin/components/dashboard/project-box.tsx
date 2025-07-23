@@ -6,7 +6,7 @@ import { Box, SimpleGrid, Text } from "@chakra-ui/react"
 import { useEffect, useState } from "react"
 
 interface ProjectStats {
-  total: number
+  count: number
   ongoing: number
   upcoming: number
   completed: number
@@ -15,7 +15,7 @@ interface ProjectStats {
 export const ProjectStatbox = () => {
   const { user } = useAuth()
   const [projectStats, setProjectStats] = useState<ProjectStats>({
-    total: 0,
+    count: 0,
     ongoing: 0,
     upcoming: 0,
     completed: 0,
@@ -24,10 +24,11 @@ export const ProjectStatbox = () => {
   useEffect(() => {
     const loadData = async () => {
       try {
-        const projects = await projectAPI.getAll()
+        const projectResponse = await projectAPI.getPaginatedProjects()
+        const projects = projectResponse.data
 
         setProjectStats({
-          total: projects.length,
+          count: projectResponse.count,
           ongoing: projects.filter(
             (project) => project.status === ProjectStatus.ONGOING
           ).length,
@@ -54,7 +55,7 @@ export const ProjectStatbox = () => {
     {
       color: "#CCEDFF",
       label: "Total Projects",
-      value: projectStats.total,
+      value: projectStats.count,
       colorTwo: "#34789E",
     },
     {

@@ -3,20 +3,10 @@ import {
   EventTypeCreatePayload,
   EventUpdatePayload,
 } from "@/types/event/request"
-import { Event, EventType } from "@/types/event/response"
+import { PaginatedEvents, EventType } from "@/types/event/response"
 import { safePathParam } from "@/utils/safe-path-param"
 import { API } from "../config"
-
-// Fetch all events
-const getAll = async () => {
-  try {
-    const response = await API.get<Event[]>("/api/v1/event")
-    return response.data
-  } catch(error) {
-    console.error("Failed to fetch all events:", error)
-    throw error
-  }
-}
+import { buildPaginationParams } from "@/utils/build-pagination-params.ts"
 
 // Fetch all event types
 const getAllTypes = async () => {
@@ -25,6 +15,24 @@ const getAllTypes = async () => {
     return response.data
   } catch(error) {
     console.error("Failed to fetch event types:", error)
+    throw error
+  }
+}
+
+// Fetch all events with pagination and filters
+const getPaginated = async (
+  offset?: number,
+  take?: number,
+  filters?: object
+) => {
+  try {
+    const params = buildPaginationParams(offset, take, filters)
+    const response = await API.get<PaginatedEvents>("/api/v1/event", {
+      params
+    })
+    return response.data
+  } catch(error) {
+    console.error("Failed to fetch paginated events:", error)
     throw error
   }
 }
@@ -77,8 +85,8 @@ const deleteById = async (eventId: string) => {
 }
 
 export const eventAPI = {
-  getAll,
   getAllTypes,
+  getPaginated,
   create,
   createType,
   updateById,

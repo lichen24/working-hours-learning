@@ -1,5 +1,5 @@
 ### Get all projects
-GET http://localhost:3001/api/v1/project
+GET http://localhost:3001/api/v1/project?openPositions=true
 
 ### Get all projects as admin
 GET http://localhost:3001/api/v1/project/admin/all
@@ -16,7 +16,7 @@ GET http://localhost:3001/api/v1/project/project_one
 ### Get project notes by project ID
 GET http://localhost:3001/api/v1/project/project-notes/project_four
 
-### Get a projects by user's ID 
+### Get a projects by user's ID
 GET http://localhost:3001/api/v1/project/user/student?status=current
 
 ### Get a projects history by user ID
@@ -27,6 +27,30 @@ GET http://localhost:3001/api/v1/project/project-notes/current-week
 
 ### Get count of all open positions(single number)
 GET http://localhost:3001/api/v1/project/open/position-count
+
+### Get paginated projects, filtering by technologies
+GET http://localhost:3001/api/v1/project?technologies=figma,
+
+### Get paginated projects, filtering by name
+GET http://localhost:3001/api/v1/project?name=cal
+
+### Get paginated projects, filtering by status
+GET http://localhost:3001/api/v1/project?status=ONGOING,
+
+### Get paginated projects, filtering by type
+GET http://localhost:3001/api/v1/project?type=INTERNAL,
+
+### Get paginated projects, filtering by language
+GET http://localhost:3001/api/v1/project?language=English,
+
+### Get paginated projects, filtering by role
+GET http://localhost:3001/api/v1/project?role=manager,
+
+### Get paginated projects, filtering by open positions
+GET http://localhost:3001/api/v1/project?openPositions=true
+
+### Get paginated projects, filtering by open role
+GET http://localhost:3001/api/v1/project?openPositions=true&role=manager,
 
 ### Create a new project
 POST http://localhost:3001/api/v1/project

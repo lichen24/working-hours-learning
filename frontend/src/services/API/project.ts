@@ -5,31 +5,48 @@ import {
   ProjectUpdatePayload,
 } from "@/types/project/request"
 import {
-  AdminProjects,
   Project,
   ProjectHistory,
   ProjectNote,
+  PaginatedProjects,
+  AdminProjectsPaginated,
 } from "@/types/project/response"
 import { safePathParam } from "@/utils/safe-path-param"
 import { API } from "../config"
+import { PaginationFilter } from "@/types/pagination/response.ts"
+import { buildPaginationParams } from "@/utils/build-pagination-params.ts"
 
-// Fetch all projects
-const getAll = async () => {
+// Fetch all projects with pagination
+const getPaginatedProjects = async (
+  offset?: number,
+  take?: number,
+  filters?: PaginationFilter
+) => {
   try {
-    const response = await API.get<Project[]>("/api/v1/project")
+    const params = buildPaginationParams(offset, take, filters)
+    const response = await API.get<PaginatedProjects>(
+      "/api/v1/project", { params }
+    )
     return response.data
-  } catch (error) {
+  } catch(error) {
     console.error("Failed to fetch all projects:", error)
     throw error
   }
 }
 
-const getAllAdmin = async () => {
+const getAdminPaginated = async (
+  offset: number,
+  take: number,
+  filters: PaginationFilter
+) => {
   try {
-    const response = await API.get<AdminProjects[]>("/api/v1/project/admin/all")
+    const params = buildPaginationParams(offset, take, filters)
+    const response = await API.get<AdminProjectsPaginated>(
+      "/api/v1/project/admin/all", { params }
+    )
     return response.data
-  } catch (error) {
-    console.error("failed to fetch adminprojects", error)
+  } catch(error) {
+    console.error("Failed to fetch all projects:", error)
     throw error
   }
 }
@@ -251,8 +268,8 @@ export const projectAPI = {
   addStudentToPhase,
   startNewPhase,
   addNotes,
-  getAll,
-  getAllAdmin,
+  getPaginatedProjects,
+  getAdminPaginated,
   getOpenPositionsCount,
   getNotes,
   getById,

@@ -79,9 +79,10 @@ const getStaff = async () => {
       uniqueProjectMemberIds.add(u.user.id)
       return true
     })
+
     return uniqueProjectMembers
   }
-
+  
   const response = {
     [StaffRole.TEACHER]: teachers,
     [StaffRole.ADMIN]: admins.map((admin) => ({

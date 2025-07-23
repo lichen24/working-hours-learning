@@ -26,7 +26,8 @@ interface CurrentProjects {
 }
 
 export const CurrentProjects = ({ profileId }: Props) => {
-  const { projects } = Route.useLoaderData()
+  const { projectResponse } = Route.useLoaderData()
+  const projects = projectResponse.data
   const [currentProjects, setCurrentProjects] = useState<CurrentProjects[]>([])
 
   useEffect(() => {

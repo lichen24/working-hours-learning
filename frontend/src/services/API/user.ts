@@ -1,8 +1,10 @@
-import { FormatType, StudentStatus, StudentType } from "@/types/user/enums"
+import { FormatType, StudentType } from "@/types/user/enums"
 import { UserCreatePayload, UserUpdatePayload } from "@/types/user/request"
-import { Student, User, UserSimple } from "@/types/user/response"
+import { StudentAdminResponse, User, UserSimple } from "@/types/user/response"
 import { safePathParam } from "@/utils/safe-path-param"
 import { API } from "../config"
+import { PaginationFilter } from "@/types/pagination/response"
+import { buildPaginationParams } from "@/utils/build-pagination-params.ts"
 
 // Fetch a user by ID
 const getById = async <T extends FormatType>(userId: string, format: T) => {
@@ -59,21 +61,27 @@ const countAvailableForProject = async <T extends StudentType>(
   }
 }
 
-// Fetch active students filtered by status
-const getActiveStudents = async (status: StudentStatus) => {
+// Fetch active students with pagination offset and take
+const getStudentsPaginated = async (
+  offset?: number,
+  take?: number,
+  filters?: PaginationFilter,
+) => {
   try {
-    const response = await API.get<Student[]>(
-      `/api/v1/user/admin/${safePathParam(status)}`
-    )
+    const params = buildPaginationParams(offset, take, filters)
+    const response = await API.get<StudentAdminResponse>("/api/v1/user/admin/students", {
+      params,
+    })
     return response.data
-  } catch (error) {
+  } catch(error) {
     console.error(
-      `Failed to fetch active students with status '${status}':`,
+      `Failed to fetch paginated active students with offset '${offset}' and take '${take}':`,
       error
     )
     throw error
   }
 }
+
 
 // Create a new user
 const create = async (userData: UserCreatePayload) => {
@@ -188,7 +196,7 @@ export const userAPI = {
   deleteById,
   getProfileImageById,
   countAvailableForProject,
-  getActiveStudents,
+  getStudentsPaginated,
   confirmEmail,
   sendPasswordResetRequest,
   resetPasswordWithToken,

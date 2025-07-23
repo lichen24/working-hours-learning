@@ -7,14 +7,14 @@ import { ResourcesControls } from "./resources-controls"
 import { ResourcesTable } from "./resources-table"
 
 export const ResourcesTableContent = () => {
-  const { activeStudents, applications, inactiveStudents, projects, notes } =
+  const { studentsResponse, applications, projectResponse, notes } =
     Route.useLoaderData()
+  const projects = projectResponse.data
+  const students = studentsResponse.data
   const [notesMap, setNotesMap] = useState<Record<string, string>>({})
   const [viewMode, setViewMode] = useState<"course" | "year">("course")
   const [searchTerm, setSearchTerm] = useState("")
   const [selectedFilters, setSelectedFilters] = useState<string[]>([])
-
-  const students = [...activeStudents, ...inactiveStudents]
 
   useEffect(() => {
     const map: Record<string, string> = {}

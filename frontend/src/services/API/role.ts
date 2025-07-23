@@ -5,16 +5,24 @@ import {
   RoleUpdatePayload,
   RoleUpdateUserPayload,
 } from "@/types/role/request"
-import { Role } from "@/types/role/response"
+import { Role, PaginatedRoles } from "@/types/role/response"
 import { safePathParam } from "@/utils/safe-path-param"
 import { API } from "../config"
+import { buildPaginationParams } from "@/utils/build-pagination-params.ts"
 
-// Fetch all roles
-const getAll = async () => {
+// Fetch all roles with pagination and filters
+const getPaginated = async (
+  offset?: number,
+  take?: number,
+  filters?: object
+) => {
   try {
-    const response = await API.get<Role[]>("/api/v1/role")
+    const params = buildPaginationParams(offset, take, filters)
+    const response = await API.get<PaginatedRoles>("/api/v1/role", {
+      params
+    })
     return response.data
-  } catch (error) {
+  } catch(error) {
     console.error("Failed to fetch all roles:", error)
     throw error
   }
@@ -108,8 +116,8 @@ const deleteById = async (roleId: string, roleData: RoleDeletePayload) => {
 }
 
 export const roleAPI = {
-  getAll,
   getById,
+  getPaginated,
   create,
   updateById,
   addToUser,

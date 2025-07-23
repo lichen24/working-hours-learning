@@ -7,23 +7,40 @@ import { projectUtils } from "./response-utils/project.utils"
 import { userProjectsUtils } from "./response-utils/userProjects.utils"
 
 const getAllProjects = async (req: Request, res: Response) => {
-  const { status } = req.query as z.infer<
-    typeof projectValidator.getAllProjectsValidator
+  const query = req.query as z.infer<
+    typeof projectValidator.getPaginatedProjectsValidator
   >["query"]
 
-  const projects = await projectService.getAllProjects({ status })
-  const mappedProjects = projects.map(projectUtils.projectResponseMap)
+  const response = await projectService.getAllProjects<typeof projectUtils.projectSelectInput>(
+    query,
+    projectUtils.projectSelectInput
+  )
+  const result = {
+    ...response,
+    data: response.data.map(projectUtils.projectResponseMap)
+  }
 
-  res.status(StatusCodes.OK).json(mappedProjects)
+  if (!query.offset && !query.take) {
+    return res.status(StatusCodes.OK).json(result)
+  }
+
+  return res.status(StatusCodes.OK).json(result)
 }
 
-const getAllProjectsAdmin = async (_: Request, res: Response) => {
-  const projects = await projectService.getAllProjectsAdminProjectPart()
+const getAllProjectsAdmin = async (req: Request, res: Response) => {
+  const query = req.query as z.infer<
+    typeof projectValidator.getPaginatedProjectsValidator
+  >["query"]
+
+  const projects = await projectService.getAllProjects<typeof projectUtils.adminProjectSelectInput>(
+    query,
+    projectUtils.adminProjectSelectInput
+  )
   const openPositionsCount = await projectService.getAllProjectsAdminCountPart()
 
-  const result = projectUtils.projectAdminCombine(projects, openPositionsCount)
+  const result = projectUtils.projectAdminCombine(projects.data, openPositionsCount)
 
-  res.status(StatusCodes.OK).json(result)
+  res.status(StatusCodes.OK).json({data: result, count: projects.count})
 }
 
 const getAllProjectNotes = async (_: Request, res: Response) => {

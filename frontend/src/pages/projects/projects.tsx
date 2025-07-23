@@ -1,12 +1,9 @@
 import {
-  languages,
-  positions,
-  projectStatuses,
-  projectTypes,
-  roles,
-  technologies,
-} from "@/config/constants.tsx"
-import { Project } from "@/types/project/response.ts"
+  ProjectType,
+  ProjectStatus,
+} from "@/types/project/enums"
+import { Role } from "@/types/role/response"
+import { Skill } from "@/types/skill/response"
 import { Flex, Heading, Icon, Switch, Text } from "@chakra-ui/react"
 import { Link } from "@tanstack/react-router"
 import { useEffect, useState } from "react"
@@ -18,17 +15,111 @@ import {
   FilterCategories,
   SearchAndFilterElement,
 } from "../../components/search-bar/search-and-filter-element.tsx"
-import { Route } from "../../routes/_auth/projects/index.tsx"
 import { ProjectContainer } from "./components/project-container.tsx"
-import { searchAlgorithm3000 } from "./components/search-algorithm-3000.tsx"
+import { PaginationFilter } from "@/types/pagination/response.ts"
+import { keepPreviousData, useQuery } from "@tanstack/react-query"
+import { roleAPI } from "@/services/API/role.ts"
+import { skillAPI } from "@/services/API/skill.ts"
+import { projectAPI } from "@/services/API/project.ts"
+import { languageAPI } from "@/services/API/language.ts"
+import { DynamicPaginator } from "@/components/dynamic-paginator.tsx"
+import { Language } from "@/types/language/response.ts"
+
+const projectQuery = (
+  offset: number,
+  filters: PaginationFilter
+)=> ({
+  queryKey: ["projects", offset, filters],
+  queryFn: () => projectAPI.getPaginatedProjects(offset, 10, filters),
+  placeholderData: keepPreviousData,
+})
+
+const roleQuery = ()=> ({
+  queryKey: ["roles"],
+  queryFn: () => roleAPI.getPaginated(),
+  placeholderData: keepPreviousData,
+})
+
+const skillQuery = ()=> ({
+  queryKey: ["skills"],
+  queryFn: () => skillAPI.getPaginated(),
+  placeholderData: keepPreviousData,
+})
+
+const languageQuery = () => ({
+  queryKey: ["languages"],
+  queryFn: () => languageAPI.getAll(),
+  placeholderData: keepPreviousData,
+})
 
 export const Projects = () => {
-  const { projects } = Route.useLoaderData()
+  const [offset, setOffset] = useState<number>(0)
   const [sortingValues, setSortingValues] = useState<string[]>([])
-  const [nameSearchValue, setNameSearchValue] = useState("")
-  const [memberName, setMemberName] = useState("")
+  const [nameSearchValue, setNameSearchValue] = useState<string>("")
   // Only these one are matching to the filtering values
-  const [projectsShown, setProjectShown] = useState<Project[]>([])
+  const [projectFilter, setProjectFilter] = useState<PaginationFilter>({})
+  const projectStatuses = Object.values(ProjectStatus)
+  const projectTypes = Object.values(ProjectType)
+  const openPositionsLabel = "Open Positions"
+
+  const { data: projectResponse } = useQuery(projectQuery(offset, projectFilter))
+  const { data: roleResponse } = useQuery(roleQuery())
+  const { data: skillResponse } = useQuery(skillQuery())
+  const { data: languages } = useQuery(languageQuery())
+
+  // Update data on search bar value change
+  useEffect(() => {
+    setProjectFilter((prev) => {
+      const updated = { ...prev }
+      if (nameSearchValue === "") {
+        delete updated.name
+      } else {
+        updated.name = nameSearchValue
+      }
+      return updated
+    })
+  }, [nameSearchValue])
+
+  // Update filter based on sortingValues
+  useEffect(() => {
+    if (sortingValues.length > 0) {
+      const normalizedSortingValues = new Set(sortingValues.map(v => v.toLowerCase()))
+
+      // Sorting values are not stored by type, so they have to be found
+      // Set.has is much faster than Array.includes, so it reduces computational time
+      const statuses = projectStatuses.filter(status =>
+        normalizedSortingValues.has(status.toLowerCase())
+      )
+
+      const openPositions = normalizedSortingValues.has(openPositionsLabel.toLowerCase())
+
+      const types = projectTypes.filter(type =>
+        normalizedSortingValues.has(type.toLowerCase())
+      )
+
+      const roles: Role[] = roleResponse?.data.filter(role =>
+        normalizedSortingValues.has(role.name.toLowerCase())
+      ) ?? []
+
+      const skills: Skill[] = skillResponse?.data.filter(skill =>
+        normalizedSortingValues.has(skill.name.toLowerCase())
+      ) ?? []
+
+      const language: Language[] = languages?.filter(language =>
+        normalizedSortingValues.has(language.name.toLowerCase())
+      ) ?? []
+
+      setProjectFilter(prev => ({
+        ...prev,
+        status: statuses.length > 0 ? statuses : undefined,
+        type: types.length > 0 ? types : undefined,
+        role: roles.length > 0 ? roles.map(role => role.id) : undefined,
+        technologies: skills.length > 0 ? skills.map(skill => skill.name) : undefined,
+        openPositions: openPositions ? true : undefined,
+        language: language.length > 0 ? language.map(lang => lang.name) : undefined
+      }))
+    } else setProjectFilter({})
+  }, [sortingValues])
 
   // Set required elements for the search bar
   const filter: FilterCategories[] = [
@@ -36,42 +127,35 @@ export const Projects = () => {
       icon: <BsGear />,
       label: "Project Status",
       content: {
-        "Project Status": projectStatuses,
-        positions: positions,
+        "Project Status": projectStatuses.map(
+          status => status[0].toUpperCase() + status.slice(1).toLowerCase()
+        ),
+        Positions: [openPositionsLabel],
       },
     },
     {
       icon: <BsPeople />,
       label: "Project Type",
       content: {
-        "Project Type": projectTypes,
-        Language: languages,
+        "Project Type": projectTypes.map(
+          status => status[0].toUpperCase() + status.slice(1).toLowerCase()
+        ),
+        Language: languages?.map(language => language.name) ?? [],
       },
     },
     {
       icon: <BsCode />,
       label: "Roles",
-      content: { "Roles in open positions": roles },
+      content: { "Roles in open positions": roleResponse?.data.map(role => role.name) ?? []},
     },
     {
       icon: <BsList />,
-      label: "Technologies",
+      label: "Skills",
       content: {
-        Technologies: technologies,
+        Skills: skillResponse?.data.map(skill => skill.name) ?? [],
       },
     },
   ]
-
-  // Filter the projects
-  useEffect(() => {
-    const projectsToShow = searchAlgorithm3000(
-      projects,
-      sortingValues,
-      nameSearchValue,
-      setMemberName
-    )
-    setProjectShown(projectsToShow)
-  }, [nameSearchValue, projects, sortingValues, setMemberName])
 
   return (
     <PageContainer>
@@ -102,7 +186,7 @@ export const Projects = () => {
                 Available for a new project:
               </Text>
 
-              <Switch size="md" variant="green"/>
+              <Switch size="md" variant="green" />
             </Flex>
           </Flex>
 
@@ -113,17 +197,6 @@ export const Projects = () => {
             pb={"10px"}
             gap={4}
           >
-            {/* projectsThoseAreShown / projects */}
-            {sortingValues.length || nameSearchValue ? (
-              <Text color={"firma.shade"}>
-                {projectsShown.length} of {projects.length} projects shown
-              </Text>
-            ) : (
-              <Text color="firma.shade">
-                You can find all of theFIRMA projects here.
-              </Text>
-            )}
-
             <Flex align="center">
               <Icon as={BsCalendar} color="firma.red" mr={"4px"} />
 
@@ -133,15 +206,21 @@ export const Projects = () => {
           </Flex>
         </Flex>
 
-        {projectsShown.map((project) => (
+        {projectResponse?.data?.map((project) => (
           <Link
             key={project.id}
             to={"/projects/$projectId"}
             params={{ projectId: project.id }}
           >
-            <ProjectContainer project={project} memberName={memberName} />
+            <ProjectContainer project={project} />
           </Link>
         ))}
+        <DynamicPaginator
+          offset={offset}
+          take={10}
+          count={projectResponse?.count ?? 0}
+          setOffset={setOffset}
+        />
       </Flex>
     </PageContainer>
   )

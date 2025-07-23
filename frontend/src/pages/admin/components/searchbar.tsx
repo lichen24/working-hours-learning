@@ -1,3 +1,4 @@
+import React, { useState } from "react"
 import { SearchIcon } from "@chakra-ui/icons"
 import {
   Flex,
@@ -8,7 +9,21 @@ import {
 } from "@chakra-ui/react"
 // TODO Needs refactoring / reDO
 
-export const SearchBar = () => {
+interface SearchBarProps {
+  handleSearch?: (query: string) => void
+}
+
+export const SearchBar = ({ handleSearch }: SearchBarProps) => {
+  const [searchValue, setSearchValue] = useState("")
+
+  const onChange = (event: React.ChangeEvent<HTMLInputElement>) => {
+    const value = event.target.value
+    setSearchValue(value)
+    if (handleSearch) {
+      handleSearch(value)
+    }
+  }
+
   return (
     <Flex h="50px" w="200px">
       <InputGroup>
@@ -19,6 +34,8 @@ export const SearchBar = () => {
         </InputLeftElement>
         <Input
           type="text"
+          value={searchValue}
+          onChange={onChange}
           bg="#FFFFFF"
           color="#747474"
           fontStyle="Poppins"

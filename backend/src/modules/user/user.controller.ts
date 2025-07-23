@@ -66,24 +66,12 @@ const getAvailableForProjectCount = async (req: Request, res: Response) => {
 }
 
 const getUsersAdminByActivityStatus = async (req: Request, res: Response) => {
-  const { studentActivityStatus } = req.params as z.infer<
+  const query = req.query as z.infer<
     typeof userValidator.getUsersAdminValidator
-  >["params"]
+  >["query"]
 
-  if (studentActivityStatus == "ACTIVE") {
-    const activeStudents = await userService.getActiveStudents()
-    res.status(StatusCodes.OK).json(activeStudents)
-  }
-
-  if (studentActivityStatus == "INACTIVE") {
-    const inactiveStudents = await userService.getInactiveStudents()
-    res.status(StatusCodes.OK).json(inactiveStudents)
-  }
-
-  if (studentActivityStatus == "GRADUATED") {
-    const graduatedStudents = await userService.getGraduatedStudents()
-    res.status(StatusCodes.OK).json(graduatedStudents)
-  }
+  const activeStudents = await userService.getAllStudents(query)
+  res.status(StatusCodes.OK).json(activeStudents)
 }
 
 const getUserProfileImageById = async (req: Request, res: Response) => {
