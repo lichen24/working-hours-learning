@@ -15,7 +15,6 @@ import {
   ModalHeader,
   ModalOverlay,
   Select,
-  Text,
   Textarea,
   VStack,
   useToast,
@@ -46,14 +45,13 @@ export const EditApplicationModal = ({
   const toast = useToast()
 
   const [localApplication, setLocalApplication] = useState({
-    // position: "",
+    position: application.role.name,
     body: "",
     priority: 0,
   })
   const [openPositions, setOpenPositions] = useState<OpenPositionOnProject[]>(
     []
   )
-  const [_, setIsLoading] = useState(true)
 
   useEffect(() => {
     const loadProject = async () => {
@@ -66,14 +64,12 @@ export const EditApplicationModal = ({
           description:
             "Failed to load project, please refresh the page to try again",
         })
-      } finally {
-        setIsLoading(false)
       }
     }
 
     if (isOpen) {
       setLocalApplication({
-        // position: application.position || "",
+        position: application.role.name || "",
         body: application.body || "",
         priority: application.priority || 0,
       })
@@ -81,7 +77,7 @@ export const EditApplicationModal = ({
     }
   }, [isOpen, application])
 
-  const handleChange = (field: string, value: any) => {
+  const handleChange = (field: string, value: unknown) => {
     setLocalApplication((prev) => ({
       ...prev,
       [field]: value,
@@ -89,9 +85,9 @@ export const EditApplicationModal = ({
   }
 
   const handleSave = () => {
-    const { /*position,*/ body, priority } = localApplication
+    const { position, body, priority } = localApplication
 
-    if (/*!position ||*/ !body || !priority) {
+    if (!position || !body || !priority) {
       toast({
         ...toastBaseConfig.error,
         title: "Incomplete form",
@@ -134,17 +130,13 @@ export const EditApplicationModal = ({
         <ModalHeader fontSize="40px" fontWeight="700">
           Apply for position
         </ModalHeader>
-        <Text>{application.priority}</Text>
-        {/* <Text>{application.position}</Text> */}
-        <Text>{application.body}</Text>
         <ModalCloseButton />
         <ModalBody>
           <VStack spacing={4} align="stretch">
             <FormControl isRequired>
               <FormLabel fontWeight="700">Select Position</FormLabel>
               <Select
-                placeholder="Select position"
-                // value={localApplication.position}
+                value={localApplication.position}
                 onChange={(e) => handleChange("position", e.target.value)}
                 borderRadius="40px"
               >
