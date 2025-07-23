@@ -1,7 +1,4 @@
-import {
-  ProjectType,
-  ProjectStatus,
-} from "@/types/project/enums"
+import { ProjectType, ProjectStatus } from "@/types/project/enums"
 import { Role } from "@/types/role/response"
 import { Skill } from "@/types/skill/response"
 import { Flex, Heading, Icon, Switch, Text } from "@chakra-ui/react"
@@ -25,24 +22,21 @@ import { languageAPI } from "@/services/API/language.ts"
 import { DynamicPaginator } from "@/components/dynamic-paginator.tsx"
 import { Language } from "@/types/language/response.ts"
 
-const projectQuery = (
-  offset: number,
-  filters: PaginationFilter
-)=> ({
+const projectQuery = (offset: number, filters: PaginationFilter) => ({
   queryKey: ["projects", offset, filters],
   queryFn: () => projectAPI.getPaginatedProjects(offset, 10, filters),
   placeholderData: keepPreviousData,
 })
 
-const roleQuery = ()=> ({
+const roleQuery = () => ({
   queryKey: ["roles"],
-  queryFn: () => roleAPI.getPaginated(),
+  queryFn: () => roleAPI.getAll(),
   placeholderData: keepPreviousData,
 })
 
-const skillQuery = ()=> ({
+const skillQuery = () => ({
   queryKey: ["skills"],
-  queryFn: () => skillAPI.getPaginated(),
+  queryFn: () => skillAPI.getAll(),
   placeholderData: keepPreviousData,
 })
 
@@ -62,7 +56,9 @@ export const Projects = () => {
   const projectTypes = Object.values(ProjectType)
   const openPositionsLabel = "Open Positions"
 
-  const { data: projectResponse } = useQuery(projectQuery(offset, projectFilter))
+  const { data: projectResponse } = useQuery(
+    projectQuery(offset, projectFilter)
+  )
   const { data: roleResponse } = useQuery(roleQuery())
   const { data: skillResponse } = useQuery(skillQuery())
   const { data: languages } = useQuery(languageQuery())
@@ -83,40 +79,49 @@ export const Projects = () => {
   // Update filter based on sortingValues
   useEffect(() => {
     if (sortingValues.length > 0) {
-      const normalizedSortingValues = new Set(sortingValues.map(v => v.toLowerCase()))
+      const normalizedSortingValues = new Set(
+        sortingValues.map((v) => v.toLowerCase())
+      )
 
       // Sorting values are not stored by type, so they have to be found
       // Set.has is much faster than Array.includes, so it reduces computational time
-      const statuses = projectStatuses.filter(status =>
+      const statuses = projectStatuses.filter((status) =>
         normalizedSortingValues.has(status.toLowerCase())
       )
 
-      const openPositions = normalizedSortingValues.has(openPositionsLabel.toLowerCase())
+      const openPositions = normalizedSortingValues.has(
+        openPositionsLabel.toLowerCase()
+      )
 
-      const types = projectTypes.filter(type =>
+      const types = projectTypes.filter((type) =>
         normalizedSortingValues.has(type.toLowerCase())
       )
 
-      const roles: Role[] = roleResponse?.data.filter(role =>
-        normalizedSortingValues.has(role.name.toLowerCase())
-      ) ?? []
+      const roles: Role[] =
+        roleResponse?.data.filter((role) =>
+          normalizedSortingValues.has(role.name.toLowerCase())
+        ) ?? []
 
-      const skills: Skill[] = skillResponse?.data.filter(skill =>
-        normalizedSortingValues.has(skill.name.toLowerCase())
-      ) ?? []
+      const skills: Skill[] =
+        skillResponse?.data.filter((skill) =>
+          normalizedSortingValues.has(skill.name.toLowerCase())
+        ) ?? []
 
-      const language: Language[] = languages?.filter(language =>
-        normalizedSortingValues.has(language.name.toLowerCase())
-      ) ?? []
+      const language: Language[] =
+        languages?.filter((language) =>
+          normalizedSortingValues.has(language.name.toLowerCase())
+        ) ?? []
 
-      setProjectFilter(prev => ({
+      setProjectFilter((prev) => ({
         ...prev,
         status: statuses.length > 0 ? statuses : undefined,
         type: types.length > 0 ? types : undefined,
-        role: roles.length > 0 ? roles.map(role => role.id) : undefined,
-        technologies: skills.length > 0 ? skills.map(skill => skill.name) : undefined,
+        role: roles.length > 0 ? roles.map((role) => role.id) : undefined,
+        technologies:
+          skills.length > 0 ? skills.map((skill) => skill.name) : undefined,
         openPositions: openPositions ? true : undefined,
-        language: language.length > 0 ? language.map(lang => lang.name) : undefined
+        language:
+          language.length > 0 ? language.map((lang) => lang.name) : undefined,
       }))
     } else setProjectFilter({})
   }, [sortingValues])
@@ -128,7 +133,7 @@ export const Projects = () => {
       label: "Project Status",
       content: {
         "Project Status": projectStatuses.map(
-          status => status[0].toUpperCase() + status.slice(1).toLowerCase()
+          (status) => status[0].toUpperCase() + status.slice(1).toLowerCase()
         ),
         Positions: [openPositionsLabel],
       },
@@ -138,21 +143,24 @@ export const Projects = () => {
       label: "Project Type",
       content: {
         "Project Type": projectTypes.map(
-          status => status[0].toUpperCase() + status.slice(1).toLowerCase()
+          (status) => status[0].toUpperCase() + status.slice(1).toLowerCase()
         ),
-        Language: languages?.map(language => language.name) ?? [],
+        Language: languages?.map((language) => language.name) ?? [],
       },
     },
     {
       icon: <BsCode />,
       label: "Roles",
-      content: { "Roles in open positions": roleResponse?.data.map(role => role.name) ?? []},
+      content: {
+        "Roles in open positions":
+          roleResponse?.data.map((role) => role.name) ?? [],
+      },
     },
     {
       icon: <BsList />,
       label: "Skills",
       content: {
-        Skills: skillResponse?.data.map(skill => skill.name) ?? [],
+        Skills: skillResponse?.data.map((skill) => skill.name) ?? [],
       },
     },
   ]

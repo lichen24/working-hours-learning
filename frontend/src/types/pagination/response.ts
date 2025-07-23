@@ -4,7 +4,7 @@ import { EventStatus } from "@/types/event/enums.ts"
 
 export interface Pagination<T> {
   data: T[]
-  count: number
+  count?: number
   offset?: number
   take?: number
 }
@@ -22,3 +22,4 @@ export interface PaginationFilter {
   orderBy?: string
   orderDir?: "asc" | "desc"
 }
+
