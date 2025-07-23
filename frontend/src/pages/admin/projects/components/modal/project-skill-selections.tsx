@@ -1,5 +1,7 @@
 import { skillAPI } from "@/services/API/skill"
+import { PaginationFilter } from "@/types/pagination/response"
 import { SkillType } from "@/types/skill/enums"
+import { PaginatedSkills } from "@/types/skill/response"
 import {
   Flex,
   FormControl,
@@ -10,20 +12,36 @@ import {
   TagLabel,
   Wrap,
 } from "@chakra-ui/react"
-import { useQuery } from "@tanstack/react-query"
+import { keepPreviousData, useQuery } from "@tanstack/react-query"
 import { useMemo, useEffect } from "react"
 import { Controller, useFormContext, useWatch } from "react-hook-form"
 
-export const ProjectSkillSelections = () => {
+const skillQuery = (
+  offset?: number,
+  take?: number,
+  filters?: PaginationFilter
+) => ({
+  queryKey: ["skills", take, offset, filters],
+  queryFn: () => skillAPI.getAll(offset, take, filters),
+  placeholderData: keepPreviousData,
+})
+
+interface Props {
+  offset: number
+  take: number
+  filters: PaginationFilter
+}
+
+export const ProjectSkillSelections = ({ take, offset, filters }: Props) => {
+  const { data: skillsResponse } = useQuery<PaginatedSkills>(
+    skillQuery(offset, take, filters)
+  )
+  const skills = skillsResponse?.data ?? []
+
   const { control, setValue } = useFormContext()
 
   const softSkills = useWatch({ control, name: "softSkills" })
   const technologySkills = useWatch({ control, name: "technologySkills" })
-
-  const { data: skills } = useQuery({
-    queryKey: ["skills"],
-    queryFn: skillAPI.getAll,
-  })
 
   const { softSkillsList, technologySkillsList } = useMemo(() => {
     if (!skills) return { softSkillsList: [], technologySkillsList: [] }

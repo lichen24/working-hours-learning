@@ -14,18 +14,14 @@ import { API } from "../config"
 import { buildPaginationParams } from "@/utils/build-pagination-params.ts"
 
 // Fetch all skills with pagination and filters
-const getPaginated = async (
-  offset?: number,
-  take?: number,
-  filters?: object
-) => {
+const getAll = async (offset?: number, take?: number, filters?: object) => {
   try {
     const params = buildPaginationParams(offset, take, filters)
     const response = await API.get<PaginatedSkills>("/api/v1/skill", {
-      params
+      params,
     })
     return response.data
-  } catch(error) {
+  } catch (error) {
     console.error("Failed to fetch all skills:", error)
     throw error
   }
@@ -183,7 +179,7 @@ const deleteById = async (skillId: string) => {
 }
 
 export const skillAPI = {
-  getPaginated,
+  getAll,
   create,
   updateById,
   addToRole,

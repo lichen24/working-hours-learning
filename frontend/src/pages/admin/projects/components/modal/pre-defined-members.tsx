@@ -1,7 +1,8 @@
 import TrashIcon from "@/assets/admin-delete-icon.png"
 import { TextInput } from "@/pages/admin/components/text-input"
 import { roleAPI } from "@/services/API/role"
-import { Role } from "@/types/role/response"
+import { PaginationFilter } from "@/types/pagination/response"
+import { PaginatedRoles } from "@/types/role/response"
 import {
   Button,
   Flex,
@@ -11,19 +12,34 @@ import {
   Stack,
   Img,
 } from "@chakra-ui/react"
-import { useQuery } from "@tanstack/react-query"
+import { keepPreviousData, useQuery } from "@tanstack/react-query"
 import { Controller, useFieldArray, useFormContext } from "react-hook-form"
 
-export const ProjectMemberSelection = () => {
+const roleQuery = (
+  offset: number,
+  take: number,
+  filters: PaginationFilter
+) => ({
+  queryKey: ["roles", offset, take, filters],
+  queryFn: () => roleAPI.getAll(offset, take, filters),
+  placeholderData: keepPreviousData,
+})
+interface Props {
+  offset: number
+  take: number
+  filters: PaginationFilter
+}
+
+export const ProjectMemberSelection = ({ offset, take, filters }: Props) => {
+  const { data: adminProjectRoleResponse } = useQuery<PaginatedRoles>(
+    roleQuery(offset, take, filters)
+  )
+  const roles = adminProjectRoleResponse?.data ?? []
+
   const { control } = useFormContext()
   const { fields, append, remove } = useFieldArray({
     control,
     name: "members",
-  })
-
-  const { data: roles = [] } = useQuery<Role[]>({
-    queryKey: ["roles"],
-    queryFn: roleAPI.getAll,
   })
 
   return (
