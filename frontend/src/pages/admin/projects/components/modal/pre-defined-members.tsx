@@ -1,7 +1,6 @@
 import TrashIcon from "@/assets/admin-delete-icon.png"
 import { TextInput } from "@/pages/admin/components/text-input"
 import { roleAPI } from "@/services/API/role"
-import { PaginationFilter } from "@/types/pagination/response"
 import { PaginatedRoles } from "@/types/role/response"
 import {
   Button,
@@ -15,25 +14,15 @@ import {
 import { keepPreviousData, useQuery } from "@tanstack/react-query"
 import { Controller, useFieldArray, useFormContext } from "react-hook-form"
 
-const roleQuery = (
-  offset: number,
-  take: number,
-  filters: PaginationFilter
-) => ({
-  queryKey: ["roles", offset, take, filters],
-  queryFn: () => roleAPI.getAll(offset, take, filters),
+const roleQuery = () => ({
+  queryKey: ["roles"],
+  queryFn: () => roleAPI.getAll(),
   placeholderData: keepPreviousData,
 })
-interface Props {
-  offset: number
-  take: number
-  filters: PaginationFilter
-}
 
-export const ProjectMemberSelection = ({ offset, take, filters }: Props) => {
-  const { data: adminProjectRoleResponse } = useQuery<PaginatedRoles>(
-    roleQuery(offset, take, filters)
-  )
+export const ProjectMemberSelection = () => {
+  const { data: adminProjectRoleResponse } =
+    useQuery<PaginatedRoles>(roleQuery())
   const roles = adminProjectRoleResponse?.data ?? []
 
   const { control } = useFormContext()

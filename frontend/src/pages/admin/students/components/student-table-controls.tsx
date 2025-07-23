@@ -28,7 +28,7 @@ export const TableControls = ({
   setMarkStudentAs,
   setTake,
   setFilter,
-  filter
+  filter,
 }: Props) => {
   const [courses, setCourses] = useState<Course[]>([])
   const years: string[] = []
@@ -53,7 +53,7 @@ export const TableControls = ({
   const handleSearch = (query: string) => {
     if (query === "") {
       // Remove the `name` key from the object
-      const newFilter = {...filter}
+      const newFilter = { ...filter }
       if ("name" in newFilter) {
         delete newFilter.name
       }
@@ -62,7 +62,7 @@ export const TableControls = ({
     }
     setFilter({
       ...filter,
-      name: query
+      name: query,
     })
   }
 
@@ -72,7 +72,7 @@ export const TableControls = ({
       {studentStatusOptions.map(({ status, label }) => (
         <Button
           key={label}
-          onClick={() => setFilter(prev => ({...prev, status}))}
+          onClick={() => setFilter((prev) => ({ ...prev, status }))}
           variant={filter.status === status ? "firma.main" : "white"}
           maxW="180px"
           h="50px"
@@ -81,7 +81,7 @@ export const TableControls = ({
           {label}
         </Button>
       ))}
-      <SearchBar handleSearch={handleSearch}/>
+      <SearchBar handleSearch={handleSearch} />
 
       {filter.status !== StudentStatus.GRADUATED && (
         <Flex gap="8" wrap="wrap">
