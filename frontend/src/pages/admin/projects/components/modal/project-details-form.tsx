@@ -1,0 +1,199 @@
+import { TextInput } from "@/pages/admin/components/text-input"
+import { ProjectLanguage, ProjectType } from "@/types/project/enums"
+import {
+  Button,
+  ButtonGroup,
+  Checkbox,
+  Flex,
+  FormControl,
+  FormLabel,
+  Select,
+  Stack,
+  Textarea,
+} from "@chakra-ui/react"
+import { Controller, useFormContext } from "react-hook-form"
+import { ProjectSkillSelections } from "./project-skill-selections"
+
+const projectTypeSetup = {
+  [ProjectType.EXTERNAL]: { text: "External" },
+  [ProjectType.INTERNAL]: { text: "Internal" },
+} as const
+const languageSetup = {
+  [ProjectLanguage.FINNISH]: { text: "FI" },
+  [ProjectLanguage.ENGLISH]: { text: "ENG" },
+  [ProjectLanguage.SWEDISH]: { text: "SE" },
+} as const
+
+export const ProjectDetailsForm = () => {
+  const { control } = useFormContext()
+
+  return (
+    <Stack spacing={8} w="2xl" maxW="600px">
+      <Controller
+        name="name"
+        control={control}
+        rules={{ required: "Project name is required" }}
+        render={({ field }) => (
+          <TextInput
+            label="Project Name"
+            placeholder="Enter project name"
+            type="text"
+            isRequired
+            value={field.value ?? ""}
+            onChange={field.onChange}
+            borderRadius="2xl"
+          />
+        )}
+      />
+
+      <Flex gap={6} maxW="md">
+        <Controller
+          name="startDate"
+          control={control}
+          rules={{ required: "Start date is required" }}
+          render={({ field }) => (
+            <TextInput
+              label="Start Date"
+              placeholder="YYYY-MM-DD"
+              type="date"
+              isRequired
+              value={field.value ?? ""}
+              onChange={field.onChange}
+              borderRadius="2xl"
+            />
+          )}
+        />
+        <Controller
+          name="deadLine"
+          control={control}
+          rules={{ required: "Deadline is required" }}
+          render={({ field }) => (
+            <TextInput
+              w="sm"
+              label="Deadline"
+              placeholder="YYYY-MM-DD"
+              type="date"
+              isRequired
+              value={field.value ?? ""}
+              onChange={field.onChange}
+              borderRadius="2xl"
+            />
+          )}
+        />
+        <Controller
+          name="isUnderNDA"
+          control={control}
+          render={({ field }) => (
+            <FormControl>
+              <FormLabel mt={4}>NDA?</FormLabel>
+              <Checkbox
+                ml={2}
+                isChecked={field.value}
+                onChange={(e) => field.onChange(e.target.checked)}
+                size="lg"
+                variant="rounded"
+              />
+            </FormControl>
+          )}
+        />
+      </Flex>
+
+      <Controller
+        name="description"
+        control={control}
+        rules={{ required: "Description is required" }}
+        render={({ field }) => (
+          <FormControl isRequired>
+            <FormLabel mt={5}>Description</FormLabel>
+            <Textarea
+              {...field}
+              placeholder="Write here.."
+              minH="120px"
+              fontSize="md"
+              borderColor="#EBEDF0"
+              _focus={{
+                borderColor: "blue.500",
+              }}
+              bg="gray.50"
+              borderRadius="xl"
+              size="lg"
+            />
+          </FormControl>
+        )}
+      />
+      <Flex gap={10}>
+        <Controller
+          name="type"
+          control={control}
+          rules={{ required: "Project type is required" }}
+          render={({ field }) => (
+            <FormControl isRequired>
+              <FormLabel>Project Type</FormLabel>
+              <Select
+                {...field}
+                placeholder="Select project type"
+                fontSize="md"
+                borderColor="#EBEDF0"
+                _focus={{
+                  borderColor: "blue.500",
+                }}
+                bg="gray.50"
+                borderRadius="xl"
+                size="lg"
+              >
+                {Object.entries(projectTypeSetup).map(([value, { text }]) => (
+                  <option key={value} value={value}>
+                    {text}
+                  </option>
+                ))}
+              </Select>
+            </FormControl>
+          )}
+        />
+        <Controller
+          name="languages"
+          control={control}
+          rules={{
+            required: "At least one language is required",
+          }}
+          render={({ field }) => (
+            <FormControl isRequired>
+              <FormLabel>Languages</FormLabel>
+              <ButtonGroup>
+                {Object.entries(languageSetup).map(([value, { text }]) => {
+                  const isSelected = field.value?.includes(value)
+                  return (
+                    <Button
+                      key={value}
+                      onClick={() => {
+                        if (isSelected) {
+                          field.onChange(
+                            field.value.filter((lang: string) => lang !== value)
+                          )
+                        } else {
+                          field.onChange([...field.value, value])
+                        }
+                      }}
+                      borderRadius="sm"
+                      fontSize="md"
+                      borderColor="#EBEDF0"
+                      _focus={{
+                        borderColor: "blue.500",
+                      }}
+                      bg={isSelected ? "firma.main" : "gray.50"}
+                      color={isSelected ? "white" : "#AEB4BD"}
+                    >
+                      {text}
+                    </Button>
+                  )
+                })}
+              </ButtonGroup>
+            </FormControl>
+          )}
+        />
+      </Flex>
+
+      <ProjectSkillSelections />
+    </Stack>
+  )
+}

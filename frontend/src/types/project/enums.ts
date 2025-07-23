@@ -13,3 +13,9 @@ export enum ProjectMemberStatus {
   ACTIVE = "ACTIVE",
   INACTIVE = "INACTIVE",
 }
+
+export enum ProjectLanguage {
+  FINNISH = "FIN",
+  ENGLISH = "ENG",
+  SWEDISH = "SWE",
+}
