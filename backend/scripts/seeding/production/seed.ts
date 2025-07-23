@@ -7,6 +7,7 @@ import {
   hardcodedSkills,
   hardcodedStudyTracks,
 } from "../data"
+import { generateReservables } from "../varausapp-data.ts"
 import {
   hardcodedAccounts,
   hardCodedCourses,
@@ -39,6 +40,9 @@ async function main() {
 
   // Create Project
   await createProject()
+
+  // Create varausApp
+  await createVarausappData()
 }
 
 // Create default study tracks
@@ -102,9 +106,9 @@ const createAccounts = async () => {
         email: account.username,
         subject: "Your newly created Project Gate 2.0 account",
         text:
-          "Welcome to Project Gate: Here is your created account credentials" +
-          `username: ${account.username} ` +
-          `password: ${password}` +
+          "Welcome to Project Gate: Here is your created account credentials\n " +
+          `username: ${account.username}\r\n ` +
+          `password: ${password}\r\n` +
           "Good Luck, Have Fun!",
       })
     })
@@ -182,6 +186,15 @@ const createProject = async () => {
   })
 
   console.log("Created project")
+}
+
+const createVarausappData = async () => {
+  // Call a function that creates the required varausApp related information
+  await client.reservable.createMany({
+    data: generateReservables(),
+  })
+
+  console.log("Created VarausApp reservables")
 }
 
 main()
