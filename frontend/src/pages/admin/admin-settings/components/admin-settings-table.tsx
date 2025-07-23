@@ -27,7 +27,7 @@ const userQuery = (
   filters: PaginationFilter
 )=> ({
   queryKey: ["users", offset, take, filters],
-  queryFn: () => userAPI.getStudentsPaginated(offset, take, filters),
+  queryFn: () => userAPI.getAllStudents(offset, take, filters),
   placeholderData: keepPreviousData,
   enabled: activeTab === Tabs.USER_MANAGEMENT
 })
@@ -39,7 +39,7 @@ const roleQuery = (
   filters: PaginationFilter
 )=> ({
   queryKey: ["roles", offset, take, filters],
-  queryFn: () => roleAPI.getPaginated(offset, take, filters),
+  queryFn: () => roleAPI.getAll(offset, take, filters),
   placeholderData: keepPreviousData,
   enabled: activeTab === Tabs.ROLES
 })
@@ -51,7 +51,7 @@ const skillQuery = (
   filters: PaginationFilter
 )=> ({
   queryKey: ["skills", offset, take, filters],
-  queryFn: () => skillAPI.getPaginated(offset, take, filters),
+  queryFn: () => skillAPI.getAll(offset, take, filters),
   placeholderData: keepPreviousData,
   enabled: activeTab === Tabs.SKILLS
 })

@@ -24,7 +24,7 @@ import { Language } from "@/types/language/response.ts"
 
 const projectQuery = (offset: number, filters: PaginationFilter) => ({
   queryKey: ["projects", offset, filters],
-  queryFn: () => projectAPI.getPaginatedProjects(offset, 10, filters),
+  queryFn: () => projectAPI.getAll(offset, 10, filters),
   placeholderData: keepPreviousData,
 })
 

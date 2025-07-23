@@ -15,7 +15,7 @@ const projectQuery = (
   filters: PaginationFilter
 )=> ({
   queryKey: ["projects", offset, take, filters],
-  queryFn: () => projectAPI.getAdminPaginated(offset, take, filters),
+  queryFn: () => projectAPI.getAllAdmin(offset, take, filters),
   placeholderData: keepPreviousData
 })
 

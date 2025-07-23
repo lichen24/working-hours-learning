@@ -19,7 +19,7 @@ import { EventStatus } from "@/types/event/enums.ts"
 
 const eventQuery = (offset: number, filter: PaginationFilter) => ({
   queryKey: ["events", offset, filter],
-  queryFn: () => eventAPI.getPaginated(offset, 6, filter),
+  queryFn: () => eventAPI.getAll(offset, 6, filter),
   placeholderData: keepPreviousData,
 })
 

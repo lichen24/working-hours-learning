@@ -13,7 +13,7 @@ const eventQuery = (
   filters: PaginationFilter
 ) => ({
   queryKey: ["events", offset, take, filters],
-  queryFn: () => eventAPI.getPaginated(offset, take, filters),
+  queryFn: () => eventAPI.getAll(offset, take, filters),
   placeholderData: keepPreviousData,
 })
 

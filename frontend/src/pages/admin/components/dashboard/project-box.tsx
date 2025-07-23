@@ -24,7 +24,7 @@ export const ProjectStatbox = () => {
   useEffect(() => {
     const loadData = async () => {
       try {
-        const projectResponse = await projectAPI.getPaginatedProjects()
+        const projectResponse = await projectAPI.getAll()
         const projects = projectResponse.data
 
         setProjectStats({

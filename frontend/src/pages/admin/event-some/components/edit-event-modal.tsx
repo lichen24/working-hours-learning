@@ -107,7 +107,7 @@ export const EditEventModal = ({ event, closeModal, reloadEvents }: Props) => {
   useEffect(() => {
     const loadData = async () => {
       try {
-        const eventResponse = await eventAPI.getPaginated()
+        const eventResponse = await eventAPI.getAll()
         const events = eventResponse.data
         const uniqueLocations = Array.from(
           new Set(
