@@ -1,6 +1,5 @@
 import { filterUserSchema } from "@/types/request-filter"
 import { z } from "zod"
-
 const firstName = z.string().min(1).max(50)
 const lastName = z.string().min(1).max(50)
 const email = z
@@ -140,6 +139,7 @@ const resetPasswordValidator = z.object({
     newPassword: password,
   }),
 })
+
 
 export const userValidator = {
   getUserValidator,

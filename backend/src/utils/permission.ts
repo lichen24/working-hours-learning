@@ -5,7 +5,7 @@ type PermissionMap = {
 }
 
 export const permissionMap: PermissionMap = {
-  STUDENT: [Privilege.STUDENT, Privilege.TEACHER],
+  STUDENT: [Privilege.STUDENT, Privilege.ADMIN, Privilege.TEACHER],
   SOME: [Privilege.SOME, Privilege.ADMIN, Privilege.TEACHER],
   QA: [Privilege.QA, Privilege.ADMIN, Privilege.TEACHER],
   SM: [Privilege.SM, Privilege.ADMIN, Privilege.TEACHER],

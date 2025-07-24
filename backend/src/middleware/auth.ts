@@ -3,6 +3,8 @@ import { StatusCodes } from "http-status-codes"
 import jwt from "jsonwebtoken"
 import { client } from "../db/prisma"
 import { RequestError } from "../utils/errors"
+import { permissionMap } from "@/utils/permission"
+import { Privilege } from "@prisma/client"
 import {
   JWT_ACCESS_TOKEN_COOKIE,
   JWT_ACCESS_TOKEN_PUBLIC_KEY,
@@ -83,7 +85,35 @@ const verifyOrThrow = (req: Request, res: Response, next: NextFunction) => {
   )
 }
 
+const permissionCheck = async (req: Request, _res: Response, next: NextFunction) => {
+  const authenticatedUser = req.user as { userId: string; privilege: Privilege }
+  const requestedUserId = req.params.userId
+
+  if 
+    (authenticatedUser.userId === requestedUserId) {
+      return next()
+    }
+
+    const requestedUser = await client.account.findUniqueOrThrow({
+      where: { id: requestedUserId },
+      select: { privilege: true },
+    })
+    const requestedUserPrivilege = requestedUser.privilege
+
+    const authenticatedViewers = permissionMap[requestedUserPrivilege]
+
+    if (!authenticatedViewers.includes(authenticatedUser.privilege)) {
+      throw new RequestError(
+        StatusCodes.FORBIDDEN,
+        "Cannot view other users' profiles."
+     )
+  }
+  next()
+}
+
+
 export const authMiddleware = {
   verifyAndContinue,
   verifyOrThrow,
+  permissionCheck,
 }

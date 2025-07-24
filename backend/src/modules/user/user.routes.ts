@@ -23,6 +23,7 @@ userRouter.get(
 userRouter.get(
   "/image/:userId",
   authMiddleware.verifyOrThrow,
+  authMiddleware.permissionCheck,
   validator(userValidator.getUserByIdValidator),
   userController.getUserProfileImageById
 )
