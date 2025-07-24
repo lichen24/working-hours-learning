@@ -72,7 +72,6 @@ export const OpenApplications = () => {
     setEditModalOpen(false)
   }
 
-  const usedPriorities = allApplications.map((app) => app.priority)
   const rejectedApplications = allApplications.filter(
     (application) => application.status === "REJECTED"
   )
@@ -84,6 +83,8 @@ export const OpenApplications = () => {
   const acceptedApplications = allApplications.filter(
     (application) => application.status === "ACCEPTED"
   )
+
+  const usedPriorities = openApplications.map((app) => app.priority)
 
   const border = "1px solid #E9ECEF"
 

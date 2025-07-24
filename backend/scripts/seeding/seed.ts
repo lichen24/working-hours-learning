@@ -777,7 +777,7 @@ const createApplicationsForProjects = async () => {
   await Promise.all(
     // Go through all the user on a course 3 times
     usersOnCourses.map(async (t) => {
-      for (let i = 1; i <= 3; i++) {
+      for (let i = 0; i <= 2; i++) {
         // Get randomizers for project, and application status
         const randomizedProject = Math.floor(
           Math.random() * openPositionsOnProject.length
