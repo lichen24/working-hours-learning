@@ -5,7 +5,6 @@ import { StudentStatus } from "@/types/user/enums"
 import { StudentAdminResponse } from "@/types/user/response"
 import { ConfirmationModal } from "@/pages/admin/components/confirmation-modal"
 import { studentProfileAPI } from "@/services/API/student-profile"
-import { displayErrorToast } from "@/utils/toast-manager"
 import { useEffect, useState } from "react"
 import { AdminTable } from "../../components/admin-table"
 import {

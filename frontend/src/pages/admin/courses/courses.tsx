@@ -2,14 +2,9 @@ import { AdminLayout } from "@/layouts/admin"
 import { AdminHeader } from "@/pages/admin/components/admin-header"
 import { Route } from "@/routes/admin/courses"
 import { Box, Button, Flex } from "@chakra-ui/react"
-import { TableControls } from "./components/course-table-controls"
 import { CourseTable } from "./components/courses-table"
 
-interface Props {
-  setTake: (take: number) => void
-}
-
-export const Courses = ({ setTake }: Props) => {
+export const Courses = () => {
   const { courses, participants } = Route.useLoaderData()
 
   return (
@@ -32,7 +27,6 @@ export const Courses = ({ setTake }: Props) => {
           </Button>
         </Flex>
 
-        <TableControls setTake={setTake} />
         <CourseTable courses={courses} participants={participants} />
         <Box h="1px" marginTop="50px" bgColor="#EBEDF0" />
       </Flex>
