@@ -1,3 +1,5 @@
+import { CourseStatus } from "./enums"
+
 export interface Course {
   id: string
   name: string
@@ -5,6 +7,7 @@ export interface Course {
   isInternship: boolean
   requiredHours: number
   priorityIndex: number
+  status: CourseStatus
 }
 
 export interface CourseUsersCount {
