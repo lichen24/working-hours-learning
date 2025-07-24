@@ -98,14 +98,14 @@ const createAccount = async (req: Request, res: Response) => {
   const accountData =
     req.user?.privilege === Privilege.SUPERADMIN
       ? {
-          username: body.email,
-          password: body.password,
-          privilege: Privilege.TEACHER,
-        }
+        username: body.email,
+        password: body.password,
+        privilege: Privilege.TEACHER,
+      }
       : {
-          username: body.email,
-          password: body.password,
-        }
+        username: body.email,
+        password: body.password,
+      }
 
   const userData = {
     firstName: body.firstName,

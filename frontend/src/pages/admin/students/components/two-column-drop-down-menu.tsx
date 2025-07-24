@@ -24,11 +24,17 @@ interface Props {
   setFilter: (filter: object) => void
 }
 
-export const TwoColumnDropdownMenu = ({ title, column1, column2, filter, setFilter }: Props) => {
+export const TwoColumnDropdownMenu = ({
+  title,
+  column1,
+  column2,
+  filter,
+  setFilter,
+}: Props) => {
   const selectedYears = filter.years ?? []
   const selectedCourses = filter.courses ?? []
   const selectedCourseNames = selectedCourses
-    .map(id => column1.find(c => c.id === id)?.name)
+    .map((id) => column1.find((c) => c.id === id)?.name)
     .filter(Boolean)
 
   const handleYearSelect = (item: string) => {
@@ -37,22 +43,22 @@ export const TwoColumnDropdownMenu = ({ title, column1, column2, filter, setFilt
     setFilter((prev: PaginationFilter) => {
       const currentYears = prev.years ?? []
 
-      let updatedYears: string[] = isSelected
+      const updatedYears: string[] = isSelected
         ? currentYears.filter((year: string) => year !== item)
         : [...currentYears, item]
 
       // Set null and delete property from filter in array is empty
       if (updatedYears.length === 0) {
-        const newFilter: PaginationFilter = {...prev}
+        const newFilter: PaginationFilter = { ...prev }
         delete newFilter.years
         return {
-          ...newFilter
+          ...newFilter,
         }
       }
 
       return {
         ...prev,
-        years: updatedYears
+        years: updatedYears,
       }
     })
   }
@@ -63,22 +69,22 @@ export const TwoColumnDropdownMenu = ({ title, column1, column2, filter, setFilt
     setFilter((prev: PaginationFilter) => {
       const currentCourses = prev.courses ?? []
 
-      let updatedCourses: string[] = isSelected
+      const updatedCourses: string[] = isSelected
         ? currentCourses.filter((courseId) => courseId !== item.id)
         : [...(currentCourses ?? []), item.id]
 
       // Set null and delete property from filter in array is empty
       if (updatedCourses.length === 0) {
-        const newFilter: PaginationFilter = {...prev}
+        const newFilter: PaginationFilter = { ...prev }
         delete newFilter.courses
         return {
-          ...newFilter
+          ...newFilter,
         }
       }
 
       return {
         ...prev,
-        courses: updatedCourses
+        courses: updatedCourses,
       }
     })
   }
@@ -106,7 +112,8 @@ export const TwoColumnDropdownMenu = ({ title, column1, column2, filter, setFilt
             <Flex gap="2" overflow="hidden">
               <Text color="firma.shade">{title} :</Text>
               <Text color="firma.text" isTruncated whiteSpace="nowrap">
-                {[...selectedCourseNames, ...selectedYears].join(", ") || "Select"}
+                {[...selectedCourseNames, ...selectedYears].join(", ") ||
+                  "Select"}
               </Text>
             </Flex>
             <Box w="1/10">
@@ -139,7 +146,9 @@ export const TwoColumnDropdownMenu = ({ title, column1, column2, filter, setFilt
                     variant="rounded"
                     size="lg"
                     icon={<CheckIcon boxSize="70%" />}
-                    iconColor={selectedCourses.includes(item.id) ? "white" : "shade.500"}
+                    iconColor={
+                      selectedCourses.includes(item.id) ? "white" : "shade.500"
+                    }
                     isChecked={selectedCourses.includes(item.id)}
                     pointerEvents="none"
                   />
@@ -150,7 +159,9 @@ export const TwoColumnDropdownMenu = ({ title, column1, column2, filter, setFilt
                     whiteSpace="normal"
                     fontWeight="medium"
                     color={
-                      selectedCourses.includes(item.id) ? "firma.main" : "firma.shade"
+                      selectedCourses.includes(item.id)
+                        ? "firma.main"
+                        : "firma.shade"
                     }
                   >
                     {item.name}
@@ -175,14 +186,20 @@ export const TwoColumnDropdownMenu = ({ title, column1, column2, filter, setFilt
                     variant="rounded"
                     size="lg"
                     icon={<CheckIcon boxSize="70%" />}
-                    iconColor={selectedYears.includes(item) ? "white" : "shade.500"}
+                    iconColor={
+                      selectedYears.includes(item) ? "white" : "shade.500"
+                    }
                     isChecked={selectedYears.includes(item)}
                     pointerEvents="none"
                   />
                   <Text
                     fontSize="xs"
                     fontWeight="medium"
-                    color={selectedYears.includes(item) ? "firma.main" : "firma.shade"}
+                    color={
+                      selectedYears.includes(item)
+                        ? "firma.main"
+                        : "firma.shade"
+                    }
                   >
                     {item}
                   </Text>

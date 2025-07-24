@@ -16,15 +16,26 @@ export default tseslint.config(
   },
   {
     languageOptions: {
+      ecmaVersion: "latest",
+      sourceType: "module",
       parserOptions: {
         project: "./tsconfig.json",
+      },
+      globals: {
+        console: "readonly",
+        process: "readonly",
+        Buffer: "readonly",
+        __dirname: "readonly",
+        __filename: "readonly",
       },
     },
   },
   {
     rules: {
+      indent: ["error", 2, { SwitchCase: 1 }],
       quotes: "off",
       semi: "off",
+      "@typescript-eslint/no-explicit-any": "error",
       "@typescript-eslint/no-misused-promises": [
         "error",
         {

@@ -27,28 +27,28 @@ export const ResourcesTable = ({
   const headers =
     viewMode === "year"
       ? [
-          "No",
-          "Name",
-          "Primary",
-          "Secondary",
-          "Tertiary",
-          "Course",
-          "Project 1",
-          "Project 2",
-          "Project 3",
-          "Notes",
-        ]
+        "No",
+        "Name",
+        "Primary",
+        "Secondary",
+        "Tertiary",
+        "Course",
+        "Project 1",
+        "Project 2",
+        "Project 3",
+        "Notes",
+      ]
       : [
-          "No",
-          "Name",
-          "Primary",
-          "Secondary",
-          "Tertiary",
-          "Project 1",
-          "Project 2",
-          "Project 3",
-          "Notes",
-        ]
+        "No",
+        "Name",
+        "Primary",
+        "Secondary",
+        "Tertiary",
+        "Project 1",
+        "Project 2",
+        "Project 3",
+        "Notes",
+      ]
 
   return (
     <>
