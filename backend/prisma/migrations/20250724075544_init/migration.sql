@@ -485,9 +485,6 @@ CREATE TABLE "playbook_entries" (
 CREATE UNIQUE INDEX "project_open_positions_projectId_roleId_key" ON "project_open_positions"("projectId", "roleId");
 
 -- CreateIndex
-CREATE UNIQUE INDEX "projects_applications_priority_applicantId_courseId_key" ON "projects_applications"("priority", "applicantId", "courseId");
-
--- CreateIndex
 CREATE UNIQUE INDEX "courses_name_key" ON "courses"("name");
 
 -- CreateIndex
