@@ -259,6 +259,7 @@ const create = async (
       text: `Click on the link to confirm your email: ${env.BACKEND_HOST}/api/v1/user/confirm-email?token=${emailConfirmationToken}?userId=${account.id}`,
     })
   }
+  return account.id
 }
 
 const update = async (

@@ -65,6 +65,7 @@ const createUserValidator = z.object({
     studyTrackId: z.string(),
     competenceTrackId: z.string(),
     studentId: z.string(),
+    courseId: z.string(),
   }),
 })
 
@@ -78,6 +79,7 @@ const adminCreateUserValidator = z.object({
     studyTrackId: z.string(),
     competenceTrackId: z.string(),
     studentId: z.string(),
+    courseId: z.string(),
   }),
 })
 
@@ -91,6 +93,7 @@ const superAdminCreateUserValidator = z.object({
     studyTrackId: z.string(),
     competenceTrackId: z.string(),
     studentId: z.string(),
+    courseId: z.string().optional(),
   }),
 })
 

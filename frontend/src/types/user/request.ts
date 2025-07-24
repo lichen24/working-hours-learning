@@ -7,6 +7,7 @@ export interface UserCreatePayload {
   studyTrackId: string
   competenceTrackId: string
   studentId: string
+  courseId: string
 }
 
 export interface UserUpdatePayload {
@@ -29,4 +30,5 @@ export interface UserAdminCreatePayload {
   studyTrackId: string
   competenceTrackId: string
   studentId: string
+  courseId: string
 }
