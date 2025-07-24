@@ -39,7 +39,8 @@ export type FilterWithQuery<T = object> = Filter<{ query?: string }> & T
 
 export type FilterAllProjects<T = object> = Filter<{
   status?: $Enums.ProjectStatus
-}> & T
+}> &
+  T
 
 export const filterUserSchema = {
   status: z.enum(["ACTIVE", "INACTIVE", "GRADUATED"]).optional(),
@@ -49,7 +50,7 @@ export const filterUserSchema = {
   offset: z.coerce.number().int().min(0).optional(),
   take: z.coerce.number().int().min(1).optional(),
   sortBy: z.enum(["name", "availability"]).optional(),
-  orderBy: z.enum(["desc", "asc"]).optional()
+  orderBy: z.enum(["desc", "asc"]).optional(),
 }
 
 export const filterEventSchema = {
@@ -58,7 +59,7 @@ export const filterEventSchema = {
   offset: z.coerce.number().int().min(0).optional(),
   take: z.coerce.number().int().min(1).optional(),
   sortBy: z.enum(["name", "type"]).optional(),
-  orderBy: z.enum(["desc", "asc"]).optional()
+  orderBy: z.enum(["desc", "asc"]).optional(),
 }
 
 export const filterProjectSchema = {
@@ -74,12 +75,11 @@ export const filterProjectSchema = {
   offset: z.number().int().min(0).optional(),
   take: z.number().int().min(1).optional(),
   name: z.coerce.string().optional(),
-  technologies: z.array(z.string()).optional(),
+  skills: z.array(z.string()).optional(),
   role: z.array(z.string()).optional(),
   language: z.array(z.string()).optional(),
   openPositions: z.boolean().optional(),
 }
-
 
 export const filterRoleSkillSchema = {
   types: z.array(z.string()).optional(),
@@ -87,7 +87,7 @@ export const filterRoleSkillSchema = {
   offset: z.coerce.number().int().min(0).optional(),
   take: z.coerce.number().int().min(1).optional(),
   sortBy: z.enum(["name"]).optional(),
-  orderBy: z.enum(["desc", "asc"]).optional()
+  orderBy: z.enum(["desc", "asc"]).optional(),
 }
 
 type ZodFilterUserSchema = z.infer<z.ZodObject<typeof filterUserSchema>>

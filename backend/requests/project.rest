@@ -32,7 +32,7 @@ GET http://localhost:3001/api/v1/project/open/position-count
 GET http://localhost:3001/api/v1/project?technologies=figma,
 
 ### Get paginated projects, filtering by name
-GET http://localhost:3001/api/v1/project?name=cal
+GET http://localhost:3001/api/v1/project?name=
 
 ### Get paginated projects, filtering by status
 GET http://localhost:3001/api/v1/project?status=ONGOING,

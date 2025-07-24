@@ -1,5 +1,5 @@
 import { AllPaginatedProjectsFilter } from "@/types/request-filter"
-import { Prisma, ProjectStatus, SkillType } from "@prisma/client"
+import { Prisma, ProjectStatus } from "@prisma/client"
 import { StatusCodes } from "http-status-codes"
 import cron from "node-cron"
 import { languageMap } from "../../db/languages"
@@ -101,7 +101,7 @@ const getAllProjects = async <TSelect extends Prisma.ProjectSelect>(
     status: filterOptions?.status ?? ["COMPLETED", "ONGOING", "UPCOMING"],
     type: filterOptions?.type ?? ["INTERNAL", "EXTERNAL"],
     language: filterOptions?.language ?? undefined,
-    technologies: filterOptions?.technologies ?? undefined,
+    skills: filterOptions?.skills ?? undefined,
     role: filterOptions?.role ?? undefined,
     openPositions: filterOptions?.openPositions ?? undefined,
   }
@@ -122,8 +122,7 @@ const getAllProjects = async <TSelect extends Prisma.ProjectSelect>(
     skillsInProject: {
       some: {
         skill: {
-          type: SkillType.TECHNOLOGY,
-          name: { in: filters.technologies, mode: "insensitive" },
+          name: { in: filters.skills, mode: "insensitive" },
         },
       },
     },
