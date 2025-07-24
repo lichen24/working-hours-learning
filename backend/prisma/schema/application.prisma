@@ -39,7 +39,5 @@ model ApplicationsOnProject {
     role      Role    @relation(fields: [roleId], references: [id])
     course    Course  @relation(fields: [courseId], references: [id])
 
-    @@unique([priority, applicantId, courseId])
-
     @@map("projects_applications")
 }
