@@ -1,3 +1,4 @@
+import CourseIcon from "@/assets/course-icon.svg"
 import LockIcon from "@/assets/lock.png"
 import BookIcon from "@/assets/register-book.png"
 import CalendarIcon from "@/assets/register-calendar.png"
@@ -6,6 +7,7 @@ import UserTagIcon from "@/assets/register-user-tag.png"
 import EmailIcon from "@/assets/sms.png"
 import { IconInput } from "@/components/icon-input"
 import { CompetenceTrack } from "@/types/competence-track/response"
+import { Course } from "@/types/course/response"
 import { StudyTrack } from "@/types/study-track/response"
 import { Flex } from "@chakra-ui/react"
 import { Dispatch, SetStateAction } from "react"
@@ -21,6 +23,7 @@ interface Props {
   studentId: string
   studyTracks: StudyTrack[]
   competenceTracks: CompetenceTrack[]
+  courses: Course[]
   enrollmentYear: number
   setFirstName: Dispatch<SetStateAction<string>>
   setLastName: Dispatch<SetStateAction<string>>
@@ -31,6 +34,7 @@ interface Props {
   setStudyTrackId: Dispatch<SetStateAction<string>>
   setCompetenceTrackId: Dispatch<SetStateAction<string>>
   setEnrollmentYear: Dispatch<SetStateAction<number>>
+  setCourseId: Dispatch<SetStateAction<string>>
 }
 
 export const FormContent = ({
@@ -41,6 +45,7 @@ export const FormContent = ({
   confirmPassword,
   studentId,
   studyTracks,
+  courses,
   competenceTracks,
   setFirstName,
   setLastName,
@@ -50,6 +55,7 @@ export const FormContent = ({
   setConfirmPassword,
   setCompetenceTrackId,
   setStudyTrackId,
+  setCourseId,
   setEnrollmentYear,
   studentPage,
 }: Props) => {
@@ -145,6 +151,14 @@ export const FormContent = ({
         dropDownOptions={[]}
         heading="Year of Starting Studies"
         onChange={(e) => setEnrollmentYear(parseInt(e))}
+        width={studentPage ? "536px" : "256px"}
+        isRequired
+      />
+      <DropdownList
+        icon={CourseIcon}
+        dropDownOptions={courses}
+        heading="Choose a course"
+        onChange={(e) => setCourseId(e)}
         width={studentPage ? "536px" : "256px"}
         isRequired
       />

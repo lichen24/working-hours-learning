@@ -1,4 +1,5 @@
 import { CompetenceTrack } from "@/types/competence-track/response"
+import { Course } from "@/types/course/response"
 import {
   Box,
   Button,
@@ -15,10 +16,10 @@ import { useState } from "react"
 import { BsChevronDown } from "react-icons/bs"
 
 interface Props {
-  icon: string
+  icon?: string
   heading: string
   isRequired?: boolean
-  dropDownOptions: CompetenceTrack[] | string[]
+  dropDownOptions: CompetenceTrack[] | string[] | Course[]
   onChange: (value: string) => void
   width: string
   studentTrackValue?: string
@@ -45,9 +46,15 @@ export const DropdownList = ({
   )
 
   const isCompetenceTrack = (
-    item: CompetenceTrack | string
+    item: CompetenceTrack | string | Course
   ): item is CompetenceTrack => {
     return (item as CompetenceTrack).fullName !== undefined
+  }
+
+  const isCourse = (
+    item: CompetenceTrack | string | Course
+  ): item is Course => {
+    return (item as Course).name !== undefined
   }
 
   return (
@@ -118,19 +125,29 @@ export const DropdownList = ({
                       <MenuItem
                         key={index}
                         onClick={() => {
-                          const selectedValue = isCompetenceTrack(item)
-                            ? item.id
-                            : item
-                          const displayValue = isCompetenceTrack(item)
-                            ? item.fullName
-                            : item
+                          let selectedValue: string
+                          let displayValue: string
+
+                          if (isCompetenceTrack(item)) {
+                            selectedValue = item.id
+                            displayValue = `${item.fullName} (${item.shortName})`
+                          } else if (isCourse(item)) {
+                            selectedValue = item.id
+                            displayValue = item.name
+                          } else {
+                            selectedValue = item
+                            displayValue = item
+                          }
+
                           setValue(displayValue)
                           onChange(selectedValue)
                         }}
                       >
                         {isCompetenceTrack(item)
                           ? `${item.fullName} (${item.shortName})`
-                          : item}
+                          : isCourse(item)
+                            ? item.name
+                            : item}
                       </MenuItem>
                     )
                   })}

@@ -24,7 +24,7 @@ import { LoginImg } from "../login/components/loginImg"
 import { FormContent } from "./components/form-content"
 
 export const Register = () => {
-  const { competenceTracks, studyTracks } = Route.useLoaderData()
+  const { competenceTracks, studyTracks, courses } = Route.useLoaderData()
   const toast = useToast()
   const router = useRouter()
   const [firstName, setFirstName] = useState("")
@@ -40,6 +40,7 @@ export const Register = () => {
   const [errorTitle, setErrorTitle] = useState("")
   const [openErrorModal, setOpenErrorModal] = useState(false)
   const [isBigScreen] = useMediaQuery("(min-width: 1920px)")
+  const [courseId, setCourseId] = useState("")
 
   const isFormFilled =
     firstName &&
@@ -68,6 +69,7 @@ export const Register = () => {
       studyTrackId,
       competenceTrackId,
       enrollmentYear,
+      courseId,
     }
 
     try {
@@ -187,6 +189,8 @@ export const Register = () => {
               setPassword={setPassword}
               setConfirmPassword={setConfirmPassword}
               setStudentId={setStudentId}
+              courses={courses}
+              setCourseId={setCourseId}
             />
 
             <Button

@@ -119,7 +119,15 @@ const createAccount = async (req: Request, res: Response) => {
     studentId: body.studentId,
   }
 
-  await userService.create(accountData, userData, studentProfileData)
+  const userId = await userService.create(
+    accountData,
+    userData,
+    studentProfileData
+  )
+
+  if (body.courseId) {
+    await courseService.addUserToCourse({ id: body.courseId }, userId)
+  }
 
   res.sendStatus(StatusCodes.CREATED)
 }

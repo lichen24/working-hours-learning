@@ -1,9 +1,11 @@
 import { ErrorMessage } from "@/components/error-message"
 import { toastBaseConfig } from "@/config/toast"
 import { competenceTrackAPI } from "@/services/API/competence-track"
+import { courseAPI } from "@/services/API/course"
 import { studyTrackAPI } from "@/services/API/study-track"
 import { userAPI } from "@/services/API/user"
 import { CompetenceTrack } from "@/types/competence-track/response"
+import { Course } from "@/types/course/response"
 import { StudyTrack } from "@/types/study-track/response"
 import { UserAdminCreatePayload } from "@/types/user/request"
 import {
@@ -43,6 +45,8 @@ export const CreateStudentModal = ({ closeModal }: Props) => {
   const [competenceTracks, setCompetenceTracks] = useState<CompetenceTrack[]>(
     []
   )
+  const [courseId, setCourseId] = useState("")
+  const [courses, setCourses] = useState<Course[]>([])
   const [errorMessage, setErrorMessage] = useState("")
   const [errorTitle, setErrorTitle] = useState("")
   const [openErrorModal, setOpenErrorModal] = useState(false)
@@ -60,6 +64,11 @@ export const CreateStudentModal = ({ closeModal }: Props) => {
         setStudyTracks(studyTracks)
       }
 
+      const fetchCoursesData = async () => {
+        const courses = await courseAPI.getAll()
+        setCourses(courses)
+      }
+      fetchCoursesData()
       fetchCompetenceTracksData()
       fetchStudyTracksData()
     } catch (error) {
@@ -95,6 +104,7 @@ export const CreateStudentModal = ({ closeModal }: Props) => {
       competenceTrackId,
       enrollmentYear,
       studentId,
+      courseId,
     }
 
     try {
@@ -189,6 +199,8 @@ export const CreateStudentModal = ({ closeModal }: Props) => {
             setEmail={setEmail}
             setPassword={setPassword}
             setConfirmPassword={setConfirmPassword}
+            courses={courses}
+            setCourseId={setCourseId}
           />
         </ModalBody>
 

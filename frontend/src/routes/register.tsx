@@ -1,6 +1,7 @@
 import { Error } from "@/components/error"
 import { Loading } from "@/components/loading"
 import { competenceTrackAPI } from "@/services/API/competence-track"
+import { courseAPI } from "@/services/API/course"
 import { studyTrackAPI } from "@/services/API/study-track"
 import { createFileRoute, redirect } from "@tanstack/react-router"
 import { Register } from "../pages/register/register"
@@ -12,11 +13,12 @@ export const Route = createFileRoute("/register")({
     if (user) throw redirect({ to: "/" })
   },
   loader: async () => {
-    const [competenceTracks, studyTracks] = await Promise.all([
+    const [competenceTracks, studyTracks, courses] = await Promise.all([
       competenceTrackAPI.getAll(),
       studyTrackAPI.getAll(),
+      courseAPI.getAll(),
     ])
-    return { competenceTracks, studyTracks }
+    return { competenceTracks, studyTracks, courses }
   },
   errorComponent: Error,
   pendingComponent: Loading,
