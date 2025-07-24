@@ -108,3 +108,12 @@ userRouter.delete(
   validator(userValidator.getUserByIdValidator),
   userController.deleteUserById
 )
+
+// Update user privilege by ID
+userRouter.put(
+  "/privilege-update/:userId",
+  authMiddleware.verifyOrThrow,
+  permissionMiddleware.isTeacher,
+  validator(userValidator.updateUserPrivilegeValidator),
+  userController.updateUserPrivilege
+)

@@ -1,5 +1,5 @@
 import { AllPaginatedUsersFilter } from "@/types/request-filter"
-import { Prisma } from "@prisma/client"
+import { Prisma, Privilege } from "@prisma/client"
 import bcrypt from "bcrypt"
 import crypto from "crypto"
 import { StatusCodes } from "http-status-codes"
@@ -444,6 +444,21 @@ const resetPassword = async (token: string, newPassword: string) => {
   })
 }
 
+interface UpdateUserPrivilege {
+  userId: string
+  newPrivilege: Privilege
+}
+
+const updateUserPrivilege = async ({
+  userId,
+  newPrivilege,
+}: UpdateUserPrivilege) => {
+  await client.account.update({
+    where: { id: userId },
+    data: { privilege: newPrivilege },
+  })
+}
+
 export const userService = {
   getUser,
   getUsers,
@@ -460,4 +475,5 @@ export const userService = {
   remove,
   requestPasswordReset,
   resetPassword,
+  updateUserPrivilege,
 }

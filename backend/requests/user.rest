@@ -110,6 +110,16 @@ Content-Type: application/json
     "newPassword": "Password1!"
 }
 
+
+### Update user privilege
+PUT http://localhost:3001/api/v1/user/privilege-update/student
+Content-Type: application/json
+
+{
+    "userId": "student",
+    "newPrivilege": "STUDENT"
+}
+
 ### Update single student profile
 PUT http://localhost:3001/api/v1/user/student-profile/student
 Content-Type: application/json
@@ -135,8 +145,8 @@ Content-Type: application/json
     ]
 }
     
-### Set many users available/not available
-PUT http://localhost:3001/api/v1/user/many/availability
+### Update user privilege
+PUT http://localhost:3001/api/v1/user/privilege-update/student
 Content-Type: application/json
 
 {
