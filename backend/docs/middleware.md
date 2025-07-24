@@ -2,10 +2,11 @@
 
 ## Authentication
 
-Currently there are only two authentication middlewares.
+Currently there are three authentication middlewares.
 
 - verifyAndContinue: Only tries to populate `req.user` and if the token verification fails the request handling continues.
 - verifyOrThrow: Tries to populate `req.user`, if token verification fails then throw an error at the user.
+- permissionCheck: Checks if a user is requesting their own information (userId) if it isnt, the middleware then checks if the requesting user has permissions to view that information.
 
 ### Notice!
 

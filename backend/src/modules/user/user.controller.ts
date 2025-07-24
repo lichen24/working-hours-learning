@@ -247,6 +247,9 @@ const resetPassword = async (req: Request, res: Response) => {
   res.sendStatus(StatusCodes.NO_CONTENT)
 }
 
+
+
+
 export const userController = {
   getUserById,
   getUserProfileImageById,
