@@ -33,7 +33,6 @@ interface EditApplication {
 TODO: this page needs to be refactored
 
 - there are styling issues
-- there's no request to the backend to save the edited application
 */
 export const EditApplicationModal = ({
   isOpen,
@@ -87,7 +86,7 @@ export const EditApplicationModal = ({
   const handleSave = () => {
     const { position, body, priority } = localApplication
 
-    if (!position || !body || !priority) {
+    if (!position || !body || priority > 2 || priority < 0) {
       toast({
         ...toastBaseConfig.error,
         title: "Incomplete form",
@@ -165,13 +164,13 @@ export const EditApplicationModal = ({
                 }
                 borderRadius="40px"
               >
-                <option value={1} disabled={application.priority === 1}>
+                <option value={2} disabled={application.priority === 2}>
                   High
                 </option>
-                <option value={2} disabled={application.priority === 2}>
+                <option value={1} disabled={application.priority === 1}>
                   Medium
                 </option>
-                <option value={3} disabled={application.priority === 3}>
+                <option value={0} disabled={application.priority === 0}>
                   Low
                 </option>
               </Select>
