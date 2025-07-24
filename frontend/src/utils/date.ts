@@ -21,7 +21,7 @@ const findDateFromDates = (date: Date, dates: Date[]) => {
 
 /** date should be a working day. */
 const getNextWorkingDay = (date: Date) => {
-  let nextWorkingDay = new Date(date.getTime())
+  const nextWorkingDay = new Date(date.getTime())
   nextWorkingDay.setHours(12, 0, 0, 0)
 
   // First day is sunday
@@ -36,7 +36,7 @@ const getNextWorkingDay = (date: Date) => {
 
 /** date should be a working day. */
 const getPrevioustWorkingDay = (date: Date) => {
-  let previousWorkingDay = new Date(date.getTime())
+  const previousWorkingDay = new Date(date.getTime())
   previousWorkingDay.setHours(12, 0, 0, 0)
 
   // First day is sunday
@@ -50,7 +50,7 @@ const getPrevioustWorkingDay = (date: Date) => {
 }
 
 const getCurrentOrNextWorkingDay = (date = new Date()) => {
-  let nextWorkingDay = new Date(date.getTime())
+  const nextWorkingDay = new Date(date.getTime())
   nextWorkingDay.setHours(12, 0, 0, 0)
 
   // First day is sunday

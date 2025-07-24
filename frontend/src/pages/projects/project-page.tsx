@@ -82,11 +82,11 @@ export const ProjectPage = () => {
             {project.status !== "COMPLETED" &&
               !isDeadlinePassed &&
               project.openPositionsOnProject.length > 0 && (
-                <Button ml={4} onClick={openModal}>
-                  {/*Opens the modal when "Apply Position" is clicked*/}
+              <Button ml={4} onClick={openModal}>
+                {/*Opens the modal when "Apply Position" is clicked*/}
                   Apply Position
-                </Button>
-              )}
+              </Button>
+            )}
 
             {/*Modal/popup window for applying to a position */}
             <Modal isOpen={isOpen} onClose={closeModal}>

@@ -1,7 +1,4 @@
-import { useAuth } from "@/hooks/use-auth"
 import { Route } from "@/routes/_auth/profile.$profileId"
-import { projectAPI } from "@/services/API/project"
-import { displayErrorToast } from "@/utils/toast-manager"
 import {
   Flex,
   Table,
@@ -50,7 +47,7 @@ export const ProjectHistory = ({ profileId }: Props) => {
         }))
     )
     setProjectHistory(history)
-  }, [])
+  }, [projects, profileId])
 
   if (!projectHistory.length) {
     return (
@@ -210,8 +207,8 @@ export const ProjectHistory = ({ profileId }: Props) => {
                         >
                           {endDate
                             ? new Date(endDate)
-                                .toLocaleDateString()
-                                .replace(/\//g, "-")
+                              .toLocaleDateString()
+                              .replace(/\//g, "-")
                             : "Ongoing"}
                         </Flex>
                       </Flex>

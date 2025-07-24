@@ -110,47 +110,47 @@ export const DropdownList = ({
             <MenuList w={width}>
               {heading === "Year of Starting Studies"
                 ? yearsArray.map((year) => (
+                  <MenuItem
+                    key={year}
+                    onClick={() => {
+                      setValue(String(year))
+                      onChange(String(year))
+                    }}
+                  >
+                    {year}
+                  </MenuItem>
+                ))
+                : dropDownOptions.map((item, index) => {
+                  return (
                     <MenuItem
-                      key={year}
+                      key={index}
                       onClick={() => {
-                        setValue(String(year))
-                        onChange(String(year))
+                        let selectedValue: string
+                        let displayValue: string
+
+                        if (isCompetenceTrack(item)) {
+                          selectedValue = item.id
+                          displayValue = `${item.fullName} (${item.shortName})`
+                        } else if (isCourse(item)) {
+                          selectedValue = item.id
+                          displayValue = item.name
+                        } else {
+                          selectedValue = item
+                          displayValue = item
+                        }
+
+                        setValue(displayValue)
+                        onChange(selectedValue)
                       }}
                     >
-                      {year}
+                      {isCompetenceTrack(item)
+                        ? `${item.fullName} (${item.shortName})`
+                        : isCourse(item)
+                          ? item.name
+                          : item}
                     </MenuItem>
-                  ))
-                : dropDownOptions.map((item, index) => {
-                    return (
-                      <MenuItem
-                        key={index}
-                        onClick={() => {
-                          let selectedValue: string
-                          let displayValue: string
-
-                          if (isCompetenceTrack(item)) {
-                            selectedValue = item.id
-                            displayValue = `${item.fullName} (${item.shortName})`
-                          } else if (isCourse(item)) {
-                            selectedValue = item.id
-                            displayValue = item.name
-                          } else {
-                            selectedValue = item
-                            displayValue = item
-                          }
-
-                          setValue(displayValue)
-                          onChange(selectedValue)
-                        }}
-                      >
-                        {isCompetenceTrack(item)
-                          ? `${item.fullName} (${item.shortName})`
-                          : isCourse(item)
-                            ? item.name
-                            : item}
-                      </MenuItem>
-                    )
-                  })}
+                  )
+                })}
             </MenuList>
           </Flex>
         </Menu>

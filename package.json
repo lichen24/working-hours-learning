@@ -1,0 +1,26 @@
+{
+  "name": "project-gate-2.0",
+  "version": "1.0.0",
+  "private": true,
+  "workspaces": [
+    "backend",
+    "frontend"
+  ],
+  "scripts": {
+    "prepare": "husky"
+  },
+  "lint-staged": {
+    "frontend/**/*.{js,ts,jsx,tsx}": [
+      "npm run lint:staged --workspace=frontend",
+      "npm run eslint:staged --workspace=frontend"
+    ],
+    "backend/**/*.{js,ts}": [
+      "npm run lint:staged --workspace=backend",
+      "npm run eslint:staged --workspace=backend"
+    ]
+  },
+  "devDependencies": {
+    "husky": "^9.1.7",
+    "lint-staged": "^16.1.2"
+  }
+}

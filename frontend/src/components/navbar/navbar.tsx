@@ -73,22 +73,22 @@ export const Navbar = () => {
           </Link>
         </Flex>
         <Spacer />
-        {/* Navigation links – on large screens */}
+        {/* Navigation links on large screens */}
         {isLargerThanMenuDrawerBreakpointWidth && <NavbarRoutes />}
         <Spacer />
         <NotificationMenu />
-        {/* Profile dropdown menu – on large screens */}
+        {/* Profile dropdown menu on large screens */}
         {userId &&
           available !== null &&
           isLargerThanMenuDrawerBreakpointWidth && (
-            <ProfileMenu available={available} setAvailable={setAvailable} />
-          )}
-        {/* Hamburger menu – on small screens */}
+          <ProfileMenu available={available} setAvailable={setAvailable} />
+        )}
+        {/* Hamburger menu on small screens */}
         {userId &&
           available !== null &&
           !isLargerThanMenuDrawerBreakpointWidth && (
-            <HamburgerMenu available={available} setAvailable={setAvailable} />
-          )}
+          <HamburgerMenu available={available} setAvailable={setAvailable} />
+        )}
       </Flex>
     </Flex>
   )

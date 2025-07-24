@@ -10,10 +10,10 @@ import { API } from "../config"
 
 const getAllBookings = async () => {
   try {
-    const response = await API.get<Booking[]>(`api/v1/varausapp/booking/all`)
+    const response = await API.get<Booking[]>("api/v1/varausapp/booking/all")
     return response.data
   } catch (error) {
-    console.error("Failed to get bookings")
+    console.error("Failed to get bookings", error)
   }
 }
 
@@ -24,7 +24,7 @@ const getAllBookingsByReservableId = async (reservableId: string) => {
     )
     return response.data
   } catch (error) {
-    console.error("Failed to get bookings for reservable")
+    console.error("Failed to get bookings for reservable", error)
   }
 }
 
@@ -35,7 +35,7 @@ const getAllReservable = async (type?: ReservableType) => {
     )
     return response.data
   } catch (error) {
-    console.error("Failed to fetch reservables")
+    console.error("Failed to fetch reservables", error)
   }
 }
 
@@ -47,16 +47,16 @@ const getBookingsByUserId = async (userId: string) => {
 
     return response.data
   } catch (error) {
-    console.error("Failed to get bookings for user")
+    console.error("Failed to get bookings for user", error)
   }
 }
 
 const createReservable = async (create: CreateReservable) => {
   try {
-    const response = await API.post(`api/v1/varausapp/reservable`, create)
+    const response = await API.post("api/v1/varausapp/reservable", create)
     return response.data
   } catch (error) {
-    console.error("Failed to create reservable")
+    console.error("Failed to create reservable", error)
   }
 }
 
@@ -68,7 +68,7 @@ const createReservation = async (reservableId: string, data: CreateBooking) => {
     )
     return response.data
   } catch (error) {
-    console.error("Failed to create reservation")
+    console.error("Failed to create reservation", error)
   }
 }
 
@@ -83,7 +83,7 @@ const updateReservable = async (
     )
     return response.data
   } catch (error) {
-    console.error("Failed to fetch reservables")
+    console.error("Failed to fetch reservables", error)
   }
 }
 
@@ -94,7 +94,7 @@ const removeReservable = async (reservableId: string) => {
     )
     return response.data
   } catch (error) {
-    console.error("Failed to remove reservable")
+    console.error("Failed to remove reservable", error)
   }
 }
 
@@ -103,7 +103,7 @@ const removeReservation = async (bookingId: string) => {
     const response = await API.delete(`api/v1/varausapp/booking/${bookingId}`)
     return response.data
   } catch (error) {
-    console.error("Failed to remove reservation")
+    console.error("Failed to remove reservation", error)
   }
 }
 

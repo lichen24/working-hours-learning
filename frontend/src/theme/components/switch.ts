@@ -27,7 +27,7 @@ const greenBaseStyle = definePartsStyle({
     _checked: {
       bg: "white",
       _after: {
-        content: '"✔"',
+        content: "\"✔\"",
         display: "flex",
         alignItems: "center",
         justifyContent: "center",
