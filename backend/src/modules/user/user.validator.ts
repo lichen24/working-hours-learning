@@ -1,5 +1,6 @@
 import { filterUserSchema } from "@/types/request-filter"
 import { z } from "zod"
+import { Privilege } from "@prisma/client"
 const firstName = z.string().min(1).max(50)
 const lastName = z.string().min(1).max(50)
 const email = z
@@ -140,6 +141,16 @@ const resetPasswordValidator = z.object({
   }),
 })
 
+const updateUserPrivilegeValidator = z.object({
+  params: z.object({
+    userId: z.string().min(1),
+  }),
+  body: z.object({
+    newPrivilege: z
+      .nativeEnum(Privilege)
+  })
+})
+
 export const userValidator = {
   getUserValidator,
   getUsersAdminValidator,
@@ -153,4 +164,5 @@ export const userValidator = {
   confirmUserEmailValidator,
   requestPasswordResetValidator,
   resetPasswordValidator,
+  updateUserPrivilegeValidator,
 }
