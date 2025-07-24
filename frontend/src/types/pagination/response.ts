@@ -15,11 +15,10 @@ export interface PaginationFilter {
   courses?: string[]
   years?: string[]
   type?: ProjectType[]
-  technologies?: string[]
+  skills?: string[]
   role?: string[]
   language?: string[]
   openPositions?: boolean
   orderBy?: string
   orderDir?: "asc" | "desc"
 }
-

@@ -117,7 +117,7 @@ export const Projects = () => {
         status: statuses.length > 0 ? statuses : undefined,
         type: types.length > 0 ? types : undefined,
         role: roles.length > 0 ? roles.map((role) => role.id) : undefined,
-        technologies:
+        skills:
           skills.length > 0 ? skills.map((skill) => skill.name) : undefined,
         openPositions: openPositions ? true : undefined,
         language:

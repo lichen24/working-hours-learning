@@ -1,5 +1,5 @@
 import { AllPaginatedProjectsFilter } from "@/types/request-filter"
-import { Prisma, ProjectStatus, SkillType } from "@prisma/client"
+import { Prisma, ProjectStatus } from "@prisma/client"
 import { StatusCodes } from "http-status-codes"
 import cron from "node-cron"
 import { languageMap } from "../../db/languages"
@@ -89,10 +89,10 @@ const getAllProjects = async <TSelect extends Prisma.ProjectSelect>(
   filterOptions?: AllPaginatedProjectsFilter,
   select?: TSelect
 ): Promise<{
-  data: Prisma.ProjectGetPayload<{ select: TSelect }>[];
-  count: number,
-  offset: number,
-  take?: number,
+  data: Prisma.ProjectGetPayload<{ select: TSelect }>[]
+  count: number
+  offset: number
+  take?: number
 }> => {
   const filters = {
     offset: Number(filterOptions?.offset ?? 0),
@@ -101,16 +101,15 @@ const getAllProjects = async <TSelect extends Prisma.ProjectSelect>(
     status: filterOptions?.status ?? ["COMPLETED", "ONGOING", "UPCOMING"],
     type: filterOptions?.type ?? ["INTERNAL", "EXTERNAL"],
     language: filterOptions?.language ?? undefined,
-    technologies: filterOptions?.technologies ?? undefined,
+    skills: filterOptions?.skills ?? undefined,
     role: filterOptions?.role ?? undefined,
-    openPositions: filterOptions?.openPositions ?? undefined
+    openPositions: filterOptions?.openPositions ?? undefined,
   }
 
   let listOfProjects = undefined
   if (filters.openPositions) {
     listOfProjects = await projectService.hasOpenPositions(filters.role)
   }
-
 
   const conditions: Prisma.ProjectWhereInput = {
     id: { in: listOfProjects },
@@ -123,8 +122,7 @@ const getAllProjects = async <TSelect extends Prisma.ProjectSelect>(
     skillsInProject: {
       some: {
         skill: {
-          type: SkillType.TECHNOLOGY,
-          name: { in: filters.technologies, mode: "insensitive" },
+          name: { in: filters.skills, mode: "insensitive" },
         },
       },
     },
@@ -139,11 +137,11 @@ const getAllProjects = async <TSelect extends Prisma.ProjectSelect>(
   const count = await client.project.count({ where: conditions })
 
   const data = await client.project.findMany({
-      where: conditions,
-      select: select as TSelect,
-      skip: filters.offset,
-      ...(filters.take && {take: filters.take}),
-    })
+    where: conditions,
+    select: select as TSelect,
+    skip: filters.offset,
+    ...(filters.take && { take: filters.take }),
+  })
 
   return {
     data,
