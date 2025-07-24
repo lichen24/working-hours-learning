@@ -1,7 +1,5 @@
 import TrashIcon from "@/assets/admin-delete-icon.png"
 import { TextInput } from "@/pages/admin/components/text-input"
-import { roleAPI } from "@/services/API/role"
-import { PaginatedRoles } from "@/types/role/response"
 import {
   Button,
   Flex,
@@ -11,20 +9,12 @@ import {
   Stack,
   Img,
 } from "@chakra-ui/react"
-import { keepPreviousData, useQuery } from "@tanstack/react-query"
 import { Controller, useFieldArray, useFormContext } from "react-hook-form"
-
-const roleQuery = () => ({
-  queryKey: ["roles"],
-  queryFn: () => roleAPI.getAll(),
-  placeholderData: keepPreviousData,
-})
-
-export const ProjectMemberSelection = () => {
-  const { data: adminProjectRoleResponse } =
-    useQuery<PaginatedRoles>(roleQuery())
-  const roles = adminProjectRoleResponse?.data ?? []
-
+import { Role } from "@/types/role/response"
+interface RoleProps {
+  roles: Role[]
+}
+export const ProjectMemberSelection = ({ roles }: RoleProps) => {
   const { control } = useFormContext()
   const { fields, append, remove } = useFieldArray({
     control,

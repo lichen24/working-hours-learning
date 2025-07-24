@@ -140,7 +140,6 @@ const resetPasswordValidator = z.object({
   }),
 })
 
-
 export const userValidator = {
   getUserValidator,
   getUsersAdminValidator,
