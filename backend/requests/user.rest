@@ -1,12 +1,11 @@
 ### Get user by user's ID
 GET http://localhost:3001/api/v1/user/admin
 
-
 ### Get user's profile image
 GET http://localhost:3001/api/v1/user/image/super_admin
 
-### Get counts for isIntern or isAvailable
-GET http://localhost:3001/api/v1/user/count/availableCount?countOf=AVAILABLE
+### Get counts for admin dashboard
+GET http://localhost:3001/api/v1/user/count/availableCount
 
 ### Get all active users for admin
 GET http://localhost:3001/api/v1/user/admin/GRADUATED

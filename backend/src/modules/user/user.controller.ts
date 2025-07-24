@@ -56,15 +56,6 @@ const getUserById = async (req: Request, res: Response) => {
   res.status(StatusCodes.OK).json(userUtils.accountResponseMap(user, !!course))
 }
 
-const getAvailableForProjectCount = async (req: Request, res: Response) => {
-  const query = req.query as z.infer<typeof userValidator.getCounts>["query"]
-
-  if (query.countOf == "AVAILABLE") {
-    const isAvailableCount = await userService.getIsAvailableCount()
-    res.status(StatusCodes.OK).json(isAvailableCount)
-  }
-}
-
 const getUsersAdminByActivityStatus = async (req: Request, res: Response) => {
   const query = req.query as z.infer<
     typeof userValidator.getUsersAdminValidator
@@ -215,7 +206,6 @@ const resetPassword = async (req: Request, res: Response) => {
 export const userController = {
   getUserById,
   getUserProfileImageById,
-  getAvailableForProjectCount,
   getUsersAdminByActivityStatus,
   createAccount,
   updateUserById,

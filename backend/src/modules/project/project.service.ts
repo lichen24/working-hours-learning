@@ -89,10 +89,10 @@ const getAllProjects = async <TSelect extends Prisma.ProjectSelect>(
   filterOptions?: AllPaginatedProjectsFilter,
   select?: TSelect
 ): Promise<{
-  data: Prisma.ProjectGetPayload<{ select: TSelect }>[];
-  count: number,
-  offset: number,
-  take?: number,
+  data: Prisma.ProjectGetPayload<{ select: TSelect }>[]
+  count: number
+  offset: number
+  take?: number
 }> => {
   const filters = {
     offset: Number(filterOptions?.offset ?? 0),
@@ -103,14 +103,13 @@ const getAllProjects = async <TSelect extends Prisma.ProjectSelect>(
     language: filterOptions?.language ?? undefined,
     technologies: filterOptions?.technologies ?? undefined,
     role: filterOptions?.role ?? undefined,
-    openPositions: filterOptions?.openPositions ?? undefined
+    openPositions: filterOptions?.openPositions ?? undefined,
   }
 
   let listOfProjects = undefined
   if (filters.openPositions) {
     listOfProjects = await projectService.hasOpenPositions(filters.role)
   }
-
 
   const conditions: Prisma.ProjectWhereInput = {
     id: { in: listOfProjects },
@@ -139,11 +138,11 @@ const getAllProjects = async <TSelect extends Prisma.ProjectSelect>(
   const count = await client.project.count({ where: conditions })
 
   const data = await client.project.findMany({
-      where: conditions,
-      select: select as TSelect,
-      skip: filters.offset,
-      ...(filters.take && {take: filters.take}),
-    })
+    where: conditions,
+    select: select as TSelect,
+    skip: filters.offset,
+    ...(filters.take && { take: filters.take }),
+  })
 
   return {
     data,
@@ -292,11 +291,17 @@ const getCountOfFilledPositions = async (
 }
 
 // Get count of all open position
-const getCountOffOpenPositions = async () => {
+const getCountOfOpenPositions = async () => {
   //gets the number positions in projects. in the database position numbers are
   //stored per position ie."project_X_open_backend 4".this function returns an
   //object containing all numbers
   const totalPositions = await client.openPositionsOnProject.findMany({
+    where: {
+      OR: [
+        { project: { status: "ONGOING" } },
+        { project: { status: "UPCOMING" } },
+      ],
+    },
     select: { count: true },
   })
 
@@ -305,6 +310,16 @@ const getCountOffOpenPositions = async () => {
   })
 
   return { totalPositions, countOfFilledPositions }
+}
+
+const getCountOfProjects = async () => {
+  const projectsByStatus = await client.project.groupBy({
+    by: ["status"],
+    _count: { id: true },
+  })
+  const countOfProjects = await client.project.count({})
+
+  return { projectsByStatus, countOfProjects }
 }
 
 const createProject = async (data: Prisma.ProjectCreateInput) => {
@@ -566,7 +581,8 @@ export const projectService = {
   getLatestProjectPhase,
   getAllOpenPositionsOnProject,
   getCountOfFilledPositions,
-  getCountOffOpenPositions,
+  getCountOfOpenPositions,
+  getCountOfProjects,
   hasOpenPositions,
   createProjectNotes,
   createPositionOnProject,

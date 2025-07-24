@@ -1,62 +1,30 @@
-import { useAuth } from "@/hooks/use-auth"
-import { applicationAPI } from "@/services/API/application"
-import { projectAPI } from "@/services/API/project"
-import { userAPI } from "@/services/API/user"
-import { StudentType } from "@/types/user/enums"
-import { displayErrorToast } from "@/utils/toast-manager"
+import { DashboardStaff } from "@/types/statistics/response"
 import { Box, Flex, Text } from "@chakra-ui/react"
-import { useEffect, useState } from "react"
 
-export const StaffStats = () => {
-  const { user } = useAuth()
-  const [internCount, setInternCount] = useState(0)
-  const [openApplicationsCount, setOpenApplicationsCount] = useState(0)
-  const [openPositionsCount, setOpenPositionsCount] = useState(0)
-
-  useEffect(() => {
-    const loadData = async () => {
-      try {
-        const [interns, openApplications, openPositions] = await Promise.all([
-          userAPI.countAvailableForProject(StudentType.INTERN),
-          applicationAPI.getCountOfOpenApplications(),
-          projectAPI.getOpenPositionsCount(),
-        ])
-
-        setInternCount(interns)
-        setOpenApplicationsCount(openApplications)
-        setOpenPositionsCount(openPositions)
-      } catch (error) {
-        displayErrorToast(error, null, {
-          title: "Something went wrong",
-          description:
-            "Failed to load staff statistics, please refresh the page to try again",
-        })
-      }
-    }
-
-    if (user) loadData()
-  }, [])
-
+interface Props {
+  staff: DashboardStaff
+}
+export const StaffStats = ({ staff }: Props) => {
   const statBoxes = [
     {
       label: "Total Interns",
       color: "#CCEDFF",
       colorTwo: "#34789E",
-      value: internCount || 0,
+      value: staff.intern || 0,
       w: "130px",
     },
     {
       label: "Open Applications",
       color: "#CCFFD4",
       colorTwo: "#2F953F",
-      value: openApplicationsCount || 0,
+      value: staff.openApplicationCount || 0,
       w: "179px",
     },
     {
       label: "Vacancies",
       color: "#FFEECC",
       colorTwo: "#DE9E21",
-      value: openPositionsCount || 0,
+      value: staff.vacancies || 0,
     },
     {
       label: "BLANK CARD",
