@@ -1,4 +1,6 @@
+import { roleAPI } from "@/services/API/role"
 import { projectAPI } from "@/services/API/project"
+import { skillAPI } from "@/services/API/skill"
 import { ProjectStatus } from "@/types/project/enums"
 import { ProjectCreatePayload } from "@/types/project/request"
 import {
@@ -18,7 +20,12 @@ import { FormProvider, useForm } from "react-hook-form"
 import { ProjectMemberSelection } from "./modal/pre-defined-members"
 import { ProjectDetailsForm } from "./modal/project-details-form"
 import { ProjectPositions } from "./modal/project-positions"
-import { useQueryClient, useMutation } from "@tanstack/react-query"
+import {
+  useQueryClient,
+  useMutation,
+  useQuery,
+  keepPreviousData,
+} from "@tanstack/react-query"
 
 interface Props {
   closeModal: (value: boolean) => void
@@ -29,6 +36,7 @@ interface CreateProjectForm extends ProjectCreatePayload {
   positions: { roleId: string; roleCount: number }[]
   skills: string[]
 }
+
 export const CreateProjectModal = ({ closeModal }: Props) => {
   const queryClient = useQueryClient()
   const toast = useToast()
@@ -46,6 +54,21 @@ export const CreateProjectModal = ({ closeModal }: Props) => {
       projectOwner: "",
     },
   })
+
+  const { data: rolesResponse } = useQuery({
+    queryKey: ["roles"],
+    queryFn: () => roleAPI.getAll(),
+    placeholderData: keepPreviousData,
+  })
+
+  const { data: skillsResponse } = useQuery({
+    queryKey: ["skills"],
+    queryFn: () => skillAPI.getAll(),
+    placeholderData: keepPreviousData,
+  })
+
+  const roles = rolesResponse?.data ?? []
+  const skills = skillsResponse?.data ?? []
 
   const createProject = useMutation({
     mutationFn: async (data: CreateProjectForm) => {
@@ -118,9 +141,9 @@ export const CreateProjectModal = ({ closeModal }: Props) => {
               flexDir="column"
             >
               <Flex gap={12} flex="1">
-                <ProjectDetailsForm />
-                <ProjectMemberSelection />
-                <ProjectPositions />
+                <ProjectDetailsForm skills={skills} />
+                <ProjectMemberSelection roles={roles} />
+                <ProjectPositions roles={roles} />
               </Flex>
               <ModalFooter
                 as={Flex}

@@ -13,6 +13,11 @@ import {
 } from "@chakra-ui/react"
 import { Controller, useFormContext } from "react-hook-form"
 import { ProjectSkillSelections } from "./project-skill-selections"
+import { Skill } from "@/types/skill/response"
+
+interface SkillProps {
+  skills: Skill[]
+}
 
 const projectTypeSetup = {
   [ProjectType.EXTERNAL]: { text: "External" },
@@ -24,7 +29,7 @@ const languageSetup = {
   [ProjectLanguage.SWEDISH]: { text: "SE" },
 } as const
 
-export const ProjectDetailsForm = () => {
+export const ProjectDetailsForm = ({ skills }: SkillProps) => {
   const { control } = useFormContext()
 
   return (
@@ -193,7 +198,7 @@ export const ProjectDetailsForm = () => {
         />
       </Flex>
 
-      <ProjectSkillSelections />
+      <ProjectSkillSelections skills={skills} />
     </Stack>
   )
 }

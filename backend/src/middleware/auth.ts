@@ -85,32 +85,34 @@ const verifyOrThrow = (req: Request, res: Response, next: NextFunction) => {
   )
 }
 
-const permissionCheck = async (req: Request, _res: Response, next: NextFunction) => {
+const permissionCheck = async (
+  req: Request,
+  _res: Response,
+  next: NextFunction
+) => {
   const authenticatedUser = req.user as { userId: string; privilege: Privilege }
   const requestedUserId = req.params.userId
 
-  if 
-    (authenticatedUser.userId === requestedUserId) {
-      return next()
-    }
+  if (authenticatedUser.userId === requestedUserId) {
+    return next()
+  }
 
-    const requestedUser = await client.account.findUniqueOrThrow({
-      where: { id: requestedUserId },
-      select: { privilege: true },
-    })
-    const requestedUserPrivilege = requestedUser.privilege
+  const requestedUser = await client.account.findUniqueOrThrow({
+    where: { id: requestedUserId },
+    select: { privilege: true },
+  })
+  const requestedUserPrivilege = requestedUser.privilege
 
-    const authenticatedViewers = permissionMap[requestedUserPrivilege]
+  const authenticatedViewers = permissionMap[requestedUserPrivilege]
 
-    if (!authenticatedViewers.includes(authenticatedUser.privilege)) {
-      throw new RequestError(
-        StatusCodes.FORBIDDEN,
-        "Cannot view other users' profiles."
-     )
+  if (!authenticatedViewers.includes(authenticatedUser.privilege)) {
+    throw new RequestError(
+      StatusCodes.FORBIDDEN,
+      "Cannot view other users' profiles."
+    )
   }
   next()
 }
-
 
 export const authMiddleware = {
   verifyAndContinue,
