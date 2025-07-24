@@ -1,79 +1,33 @@
-import { useAuth } from "@/hooks/use-auth"
-import { projectAPI } from "@/services/API/project"
-import { ProjectStatus } from "@/types/project/enums"
-import { displayErrorToast } from "@/utils/toast-manager"
+import { DashboardProjectCount } from "@/types/statistics/response"
 import { Box, SimpleGrid, Text } from "@chakra-ui/react"
-import { useEffect, useState } from "react"
 
-interface ProjectStats {
-  count: number
-  ongoing: number
-  upcoming: number
-  completed: number
+interface Props {
+  stats: DashboardProjectCount
 }
-
-export const ProjectStatbox = () => {
-  const { user } = useAuth()
-  const [projectStats, setProjectStats] = useState<ProjectStats>({
-    count: 0,
-    ongoing: 0,
-    upcoming: 0,
-    completed: 0,
-  })
-
-  useEffect(() => {
-    const loadData = async () => {
-      try {
-        const projectResponse = await projectAPI.getAll()
-        const projects = projectResponse.data
-
-        setProjectStats({
-          count: projectResponse.count,
-          ongoing: projects.filter(
-            (project) => project.status === ProjectStatus.ONGOING
-          ).length,
-          upcoming: projects.filter(
-            (project) => project.status === ProjectStatus.UPCOMING
-          ).length,
-          completed: projects.filter(
-            (project) => project.status === ProjectStatus.COMPLETED
-          ).length,
-        })
-      } catch (error) {
-        displayErrorToast(error, null, {
-          title: "Something went wrong",
-          description:
-            "Failed to load projects, please refresh the page to try again",
-        })
-      }
-    }
-
-    if (user) loadData()
-  }, [])
-
+export const ProjectStatbox = ({ stats }: Props) => {
   const boxOne = [
     {
       color: "#CCEDFF",
       label: "Total Projects",
-      value: projectStats.count,
+      value: stats.total,
       colorTwo: "#34789E",
     },
     {
       color: "#CCFFD4",
       label: "Ongoing",
-      value: projectStats.ongoing,
+      value: stats.ONGOING,
       colorTwo: "#2F953F",
     },
     {
       color: "#FFEECC",
       label: "Upcoming",
-      value: projectStats.upcoming,
+      value: stats.UPCOMING,
       colorTwo: "#DE9E21",
     },
     {
       color: "#6473FF",
       label: "Completed",
-      value: projectStats.completed,
+      value: stats.COMPLETED,
       colorTwo: "#FFFFFF",
     },
   ]

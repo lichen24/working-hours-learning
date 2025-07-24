@@ -1,3 +1,4 @@
+import { AllPaginatedUsersFilter } from "@/types/request-filter"
 import { Prisma } from "@prisma/client"
 import bcrypt from "bcrypt"
 import crypto from "crypto"
@@ -9,7 +10,6 @@ import env from "../../utils/env"
 import { RequestError } from "../../utils/errors"
 import { UpdateUserInput } from "./user.types"
 import { userUtils } from "./user.utils"
-import { AllPaginatedUsersFilter } from "@/types/request-filter"
 
 export const USER_PROFILE_IMAGES = path.join(
   process.cwd(),
@@ -64,16 +64,24 @@ const getPrivilege = async (unique: Prisma.AccountWhereUniqueInput) => {
   })
 }
 
-const getIsAvailableCount = async () => {
+const getAdminDashboardData = async () => {
   const available = await client.user.count({
     where: { isAvailable: true },
   })
-
   const unavailable = await client.user.count({
     where: { isAvailable: false },
   })
 
-  return { available, unavailable }
+  const intern = await client.coursesOnStudent.count({
+    where: {
+      course: {
+        name: { contains: "internship", mode: "insensitive" },
+        isActive: true,
+      },
+    },
+  })
+
+  return { available, unavailable, intern }
 }
 
 const getAllStudents = async (filterOptions?: AllPaginatedUsersFilter) => {
@@ -92,23 +100,23 @@ const getAllStudents = async (filterOptions?: AllPaginatedUsersFilter) => {
   if (filter.sortBy === "name") {
     orderBy = [
       { user: { lastName: filter.orderBy } },
-      { user: { firstName: filter.orderBy } }
+      { user: { firstName: filter.orderBy } },
     ]
   }
   if (filter.sortBy === "availability") {
     orderBy = [
       { user: { isAvailable: filter.orderBy } },
       { user: { lastName: "asc" } },
-      { user: { firstName: "asc" } }
+      { user: { firstName: "asc" } },
     ]
   }
 
-  let activityConditions = {};
-  let studentProfileConditions = {};
+  let activityConditions = {}
+  let studentProfileConditions = {}
 
-  if (filter.activityStatus ==="ACTIVE") {
+  if (filter.activityStatus === "ACTIVE") {
     activityConditions = { positions: { some: { leftAt: null } } }
-  } else if (filter.activityStatus ==="INACTIVE") {
+  } else if (filter.activityStatus === "INACTIVE") {
     activityConditions = { positions: { every: { leftAt: { not: null } } } }
   } else if (filter.activityStatus === "GRADUATED") {
     studentProfileConditions = { graduationDate: { not: null } }
@@ -121,32 +129,57 @@ const getAllStudents = async (filterOptions?: AllPaginatedUsersFilter) => {
     OR: [
       {
         AND: [
-          { firstName: { contains: splitNames[0], mode: Prisma.QueryMode.insensitive }},
-          { lastName: { contains: splitNames?.[1] ?? "", mode: Prisma.QueryMode.insensitive }},
+          {
+            firstName: {
+              contains: splitNames[0],
+              mode: Prisma.QueryMode.insensitive,
+            },
+          },
+          {
+            lastName: {
+              contains: splitNames?.[1] ?? "",
+              mode: Prisma.QueryMode.insensitive,
+            },
+          },
         ],
       },
       {
         AND: [
-          { firstName: { contains: splitNames?.[1] ?? "", mode: Prisma.QueryMode.insensitive }},
-          { lastName: { contains: splitNames[0], mode: Prisma.QueryMode.insensitive }},
+          {
+            firstName: {
+              contains: splitNames?.[1] ?? "",
+              mode: Prisma.QueryMode.insensitive,
+            },
+          },
+          {
+            lastName: {
+              contains: splitNames[0],
+              mode: Prisma.QueryMode.insensitive,
+            },
+          },
         ],
       },
-      { studentProfile: {
+      {
+        studentProfile: {
           studyTrack: {
-            fullName: { contains: filter.name, mode: Prisma.QueryMode.insensitive }
-          }
-        } }
+            fullName: {
+              contains: filter.name,
+              mode: Prisma.QueryMode.insensitive,
+            },
+          },
+        },
+      },
     ],
     studentProfile: {
       ...studentProfileConditions,
       enrollmentYear: {
-        in: filter.years?.map(Number)
-      }
+        in: filter.years?.map(Number),
+      },
     },
     coursesOnStudent: {
       some: {
-        courseId: { in: filter.courses }
-      }
+        courseId: { in: filter.courses },
+      },
     },
   }
 
@@ -155,19 +188,19 @@ const getAllStudents = async (filterOptions?: AllPaginatedUsersFilter) => {
     where: {
       user: {
         ...paginationFilter,
-      }
+      },
     },
     select: userUtils.accountAdminSelectInput,
     ...(filter?.take && { take: filter.take }),
     skip: filter.offset,
-    orderBy
+    orderBy,
   })
   const count = await client.account.count({
     where: {
       user: {
-        ...paginationFilter
-      }
-    }
+        ...paginationFilter,
+      },
+    },
   })
 
   return { data, count }
@@ -417,7 +450,7 @@ export const userService = {
   getUsersSimple,
   getUserLogo,
   getPrivilege,
-  getIsAvailableCount,
+  getAdminDashboardData,
   getAllStudents,
   create,
   update,

@@ -11,13 +11,12 @@ const getAllProjects = async (req: Request, res: Response) => {
     typeof projectValidator.getPaginatedProjectsValidator
   >["query"]
 
-  const response = await projectService.getAllProjects<typeof projectUtils.projectSelectInput>(
-    query,
-    projectUtils.projectSelectInput
-  )
+  const response = await projectService.getAllProjects<
+    typeof projectUtils.projectSelectInput
+  >(query, projectUtils.projectSelectInput)
   const result = {
     ...response,
-    data: response.data.map(projectUtils.projectResponseMap)
+    data: response.data.map(projectUtils.projectResponseMap),
   }
 
   if (!query.offset && !query.take) {
@@ -32,15 +31,17 @@ const getAllProjectsAdmin = async (req: Request, res: Response) => {
     typeof projectValidator.getPaginatedProjectsValidator
   >["query"]
 
-  const projects = await projectService.getAllProjects<typeof projectUtils.adminProjectSelectInput>(
-    query,
-    projectUtils.adminProjectSelectInput
-  )
+  const projects = await projectService.getAllProjects<
+    typeof projectUtils.adminProjectSelectInput
+  >(query, projectUtils.adminProjectSelectInput)
   const openPositionsCount = await projectService.getAllProjectsAdminCountPart()
 
-  const result = projectUtils.projectAdminCombine(projects.data, openPositionsCount)
+  const result = projectUtils.projectAdminCombine(
+    projects.data,
+    openPositionsCount
+  )
 
-  res.status(StatusCodes.OK).json({data: result, count: projects.count})
+  res.status(StatusCodes.OK).json({ data: result, count: projects.count })
 }
 
 const getAllProjectNotes = async (_: Request, res: Response) => {
@@ -112,7 +113,7 @@ const getAllOpenPositionsOnProject = async (req: Request, res: Response) => {
 
 //get open position count
 const getCountOfOpenPositions = async (_req: Request, res: Response) => {
-  const positions = await projectService.getCountOffOpenPositions()
+  const positions = await projectService.getCountOfOpenPositions()
   const totalPositionCount = positions.totalPositions
   //for loop turns the object containing the numbers into a single int
   let countOfTotalPositions = 0

@@ -27,15 +27,6 @@ userRouter.get(
   userController.getUserProfileImageById
 )
 
-// Fetch count of users available for a project
-userRouter.get(
-  "/count/availableCount",
-  authMiddleware.verifyOrThrow,
-  permissionMiddleware.isAdmin,
-  validator(userValidator.getCounts),
-  userController.getAvailableForProjectCount
-)
-
 // Fetch users by activity status
 userRouter.get(
   "/admin/students",

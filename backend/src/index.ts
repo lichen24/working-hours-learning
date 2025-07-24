@@ -11,17 +11,18 @@ import { authRouter } from "./modules/auth/auth.routes"
 import { competenceTrackRouter } from "./modules/competence-track/competence-track.routes"
 import { courseRouter } from "./modules/course/course.routes"
 import { eventRouter } from "./modules/event/event.routes"
+import { languageRouter } from "./modules/language/language.routes"
 import { notesRouter } from "./modules/note/note.routes"
 import { notificationRouter } from "./modules/notification/notification.routes"
 import { projectRouter } from "./modules/project/project.routes"
 import { roleRouter } from "./modules/role/role.routes"
 import { skillRouter } from "./modules/skill/skill.routes"
 import { staffRouter } from "./modules/staff/staff.routes"
+import { statisticsRouter } from "./modules/statistics/statistics.router"
 import { studyTrackRouter } from "./modules/study-track/study-track.routes"
 import { userRouter } from "./modules/user/user.routes"
 import { varausAppRouter } from "./modules/varausapp/varausapp.routes"
 import { queryParser } from "./utils/query-parser"
-import { languageRouter } from "./modules/language/language.routes"
 
 dotenv.config()
 const app = express()
@@ -47,6 +48,7 @@ apiRouter.use("/user", userRouter)
 apiRouter.use("/project", projectRouter)
 apiRouter.use("/application", applicationRouter)
 apiRouter.use("/skill", skillRouter)
+apiRouter.use("/statistics", statisticsRouter)
 apiRouter.use("/study-track", studyTrackRouter)
 apiRouter.use("/competence-track", competenceTrackRouter)
 apiRouter.use("/event", eventRouter)
