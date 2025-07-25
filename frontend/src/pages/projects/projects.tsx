@@ -1,7 +1,15 @@
-import { ProjectType, ProjectStatus } from "@/types/project/enums"
+import { DynamicPaginator } from "@/components/dynamic-paginator.tsx"
+import { languageAPI } from "@/services/API/language.ts"
+import { projectAPI } from "@/services/API/project.ts"
+import { roleAPI } from "@/services/API/role.ts"
+import { skillAPI } from "@/services/API/skill.ts"
+import { Language } from "@/types/language/response.ts"
+import { PaginationFilter } from "@/types/pagination/response.ts"
+import { ProjectStatus, ProjectType } from "@/types/project/enums"
 import { Role } from "@/types/role/response"
 import { Skill } from "@/types/skill/response"
 import { Flex, Heading, Icon, Switch, Text } from "@chakra-ui/react"
+import { keepPreviousData, useQuery } from "@tanstack/react-query"
 import { Link } from "@tanstack/react-router"
 import { useEffect, useState } from "react"
 import { BsCalendar, BsCode, BsGear, BsList, BsPeople } from "react-icons/bs"
@@ -13,14 +21,6 @@ import {
   SearchAndFilterElement,
 } from "../../components/search-bar/search-and-filter-element.tsx"
 import { ProjectContainer } from "./components/project-container.tsx"
-import { PaginationFilter } from "@/types/pagination/response.ts"
-import { keepPreviousData, useQuery } from "@tanstack/react-query"
-import { roleAPI } from "@/services/API/role.ts"
-import { skillAPI } from "@/services/API/skill.ts"
-import { projectAPI } from "@/services/API/project.ts"
-import { languageAPI } from "@/services/API/language.ts"
-import { DynamicPaginator } from "@/components/dynamic-paginator.tsx"
-import { Language } from "@/types/language/response.ts"
 
 const projectQuery = (offset: number, filters: PaginationFilter) => ({
   queryKey: ["projects", offset, filters],
@@ -124,7 +124,14 @@ export const Projects = () => {
           language.length > 0 ? language.map((lang) => lang.name) : undefined,
       }))
     } else setProjectFilter({})
-  }, [sortingValues])
+  }, [
+    languages,
+    projectStatuses,
+    projectTypes,
+    roleResponse?.data,
+    skillResponse?.data,
+    sortingValues,
+  ])
 
   // Set required elements for the search bar
   const filter: FilterCategories[] = [

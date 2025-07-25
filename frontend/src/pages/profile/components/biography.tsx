@@ -1,9 +1,9 @@
 import { useAuth } from "@/hooks/use-auth"
+import { RoleOnUser, SkillOnUser } from "@/types/user/response"
 import { EditIcon } from "@chakra-ui/icons"
 import { Button, Center, Divider, Flex, Text } from "@chakra-ui/react"
 import { Link } from "@tanstack/react-router"
 import { Tag } from "../../../components/tag"
-import { RoleOnUser, SkillOnUser } from "@/types/user/response"
 
 interface Props {
   profileId: string
@@ -116,16 +116,6 @@ export const Biography = ({ profileId, bio, roles, skills }: Props) => {
         )}
       </Flex>
       <Flex justifyContent="center" gap="20px" mt="40px">
-        <Link to={"/"} params={{ profileId }}>
-          <Button backgroundColor="firma.main" mt={"auto"}>
-            Self Assessment
-          </Button>
-        </Link>
-        <Link to={"/"} params={{ profileId }}>
-          <Button backgroundColor="firma.main" mt={"auto"}>
-            Peer Assessment
-          </Button>
-        </Link>
         <Link to={"/profile/$profileId/change-password"} params={{ profileId }}>
           <Button backgroundColor="firma.main" mt={"auto"}>
             Change Password
