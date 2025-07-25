@@ -18,7 +18,9 @@ import {
 } from "@fortawesome/free-solid-svg-icons"
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome"
 import { Link } from "@tanstack/react-router"
+import { useState } from "react"
 import { useAuth } from "../../hooks/use-auth"
+import { CourseModal } from "./components/courses-modal"
 
 interface Props {
   available: boolean
@@ -27,6 +29,7 @@ interface Props {
 
 export const ProfileMenu = ({ available, setAvailable }: Props) => {
   const { user, signOut } = useAuth()
+  const [openModal, setOpenModal] = useState(false)
 
   // Handle user availability toggle
   const handleAvailabilityChange = async () => {
@@ -94,6 +97,12 @@ export const ProfileMenu = ({ available, setAvailable }: Props) => {
             <MenuItem>My Profile</MenuItem>
           </Link>
         )}
+        <MenuItem onClick={() => setOpenModal(true)}>
+          {openModal && (
+            <CourseModal openModal={setOpenModal} title={"My Courses"} />
+          )}
+          My Courses
+        </MenuItem>
 
         <MenuItem
           onClick={async () => {

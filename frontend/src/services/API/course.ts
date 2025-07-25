@@ -6,6 +6,7 @@ import {
   Course,
   CourseEnrollmentPercentage,
   CourseUsersCount,
+  UsersCourses,
 } from "@/types/course/response"
 import { safePathParam } from "@/utils/safe-path-param"
 import { API } from "../config"
@@ -15,7 +16,7 @@ const getAll = async () => {
   try {
     const response = await API.get<Course[]>("/api/v1/course")
     return response.data
-  } catch(error) {
+  } catch (error) {
     console.error("Failed to fetch all courses:", error)
     throw error
   }
@@ -24,9 +25,11 @@ const getAll = async () => {
 // Fetch a course by ID
 const getById = async (courseId: string) => {
   try {
-    const response = await API.get<Course>(`/api/v1/course/${safePathParam(courseId)}`)
+    const response = await API.get<Course>(
+      `/api/v1/course/${safePathParam(courseId)}`
+    )
     return response.data
-  } catch(error) {
+  } catch (error) {
     console.error(`Failed to fetch course with ID '${courseId}':`, error)
     throw error
   }
@@ -35,9 +38,11 @@ const getById = async (courseId: string) => {
 // Fetch courses by user ID
 const getByUserId = async (userId: string) => {
   try {
-    const response = await API.get<Course[]>(`/api/v1/course/user/${safePathParam(userId)}`)
+    const response = await API.get<UsersCourses[]>(
+      `/api/v1/course/user/${safePathParam(userId)}`
+    )
     return response.data
-  } catch(error) {
+  } catch (error) {
     console.error(`Failed to fetch courses for user ID '${userId}':`, error)
     throw error
   }
@@ -46,9 +51,11 @@ const getByUserId = async (userId: string) => {
 // Fetch count of users enrolled on a course
 const getUsersCount = async () => {
   try {
-    const response = await API.get<CourseUsersCount[]>("/api/v1/course/count/users-on-course")
+    const response = await API.get<CourseUsersCount[]>(
+      "/api/v1/course/count/users-on-course"
+    )
     return response.data
-  } catch(error) {
+  } catch (error) {
     console.error("Failed to fetch user counts for courses:", error)
     throw error
   }
@@ -61,11 +68,8 @@ const getEnrollmentPercentages = async () => {
       "/api/v1/course/percentages/users-on-course"
     )
     return response.data
-  } catch(error) {
-    console.error(
-      "Failed to fetch enrollment percentages for courses:",
-      error
-    )
+  } catch (error) {
+    console.error("Failed to fetch enrollment percentages for courses:", error)
     throw error
   }
 }
@@ -75,7 +79,7 @@ const create = async (courseData: CourseCreatePayload) => {
   try {
     const response = await API.post<void>("/api/v1/course", courseData)
     return response.data
-  } catch(error) {
+  } catch (error) {
     console.error("Failed to create course:", error)
     throw error
   }
@@ -91,18 +95,24 @@ const addStudent = async (courseId: string, userId: string) => {
       }
     )
     return response.data
-  } catch(error) {
+  } catch (error) {
     console.error(`Failed to add student to course ID '${courseId}':`, error)
     throw error
   }
 }
 
 // Update a course by ID
-const updateById = async (courseId: string, courseData: CourseUpdatePayload) => {
+const updateById = async (
+  courseId: string,
+  courseData: CourseUpdatePayload
+) => {
   try {
-    const response = await API.put<void>(`/api/v1/course/${safePathParam(courseId)}`, courseData)
+    const response = await API.put<void>(
+      `/api/v1/course/${safePathParam(courseId)}`,
+      courseData
+    )
     return response.data
-  } catch(error) {
+  } catch (error) {
     console.error(`Failed to update course with ID '${courseId}':`, error)
     throw error
   }
@@ -111,9 +121,11 @@ const updateById = async (courseId: string, courseData: CourseUpdatePayload) => 
 // Delete a course by ID
 const deleteById = async (courseId: string) => {
   try {
-    const response = await API.delete<void>(`/api/v1/course/${safePathParam(courseId)}`)
+    const response = await API.delete<void>(
+      `/api/v1/course/${safePathParam(courseId)}`
+    )
     return response.data
-  } catch(error) {
+  } catch (error) {
     console.error(`Failed to delete course with ID '${courseId}':`, error)
     throw error
   }

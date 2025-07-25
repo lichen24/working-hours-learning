@@ -20,3 +20,13 @@ export interface CourseEnrollmentPercentage {
   courseName: string
   percentage: number
 }
+
+export interface UsersCourses {
+  course: {
+    id: string
+    name: string
+    isActive: boolean
+    requiredHours: number
+    priorityIndex: number
+  }
+}

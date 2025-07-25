@@ -32,9 +32,6 @@ export default tseslint.config(
   },
   {
     rules: {
-      indent: ["error", 2, { SwitchCase: 1 }],
-      quotes: "off",
-      semi: "off",
       "@typescript-eslint/no-explicit-any": "error",
       "@typescript-eslint/no-misused-promises": [
         "error",
