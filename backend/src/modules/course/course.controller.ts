@@ -1,10 +1,10 @@
+import { RequestError } from "@/utils/errors"
 import { Request, Response } from "express"
 import { StatusCodes } from "http-status-codes"
 import { z } from "zod"
 import { courseService } from "./course.service"
 import { courseUtils } from "./course.utils"
 import { courseValidator } from "./course.validator"
-import { RequestError } from "@/utils/errors"
 
 const getAllCourses = async (_: Request, res: Response) => {
   const courses = await courseService.getAll()
@@ -26,6 +26,7 @@ const getCourseByUserId = async (req: Request, res: Response) => {
     typeof courseValidator.getCourseByUserIdValidator
   >["params"]
 
+  // TODO: Check if user is getting own courses or is admin
   const course = await courseService.getCoursesByUserId({ studentId: userId })
 
   res.status(StatusCodes.OK).json(course)
@@ -49,21 +50,13 @@ const addStudentToCourseById = async (req: Request, res: Response) => {
     typeof courseValidator.addStudentToCourseValidator
   >["params"]
 
-  let userId = ""
-  if (req.user!.privilege === "TEACHER" && body.userId != undefined) {
-    userId = body.userId
-  } else {
-    if (body.userId == undefined) {
-      userId = req.user!.userId
-    } else {
-      throw new RequestError(
-        StatusCodes.FORBIDDEN,
-        "not sufficient permissions"
-      )
-    }
+  const loggedUserId = req.user?.userId
+
+  if (loggedUserId !== body.userId && req.user!.privilege !== "ADMIN") {
+    throw new RequestError(StatusCodes.FORBIDDEN, "Not sufficient permissions.")
   }
 
-  await courseService.addUserToCourse({ id: params.courseId }, userId)
+  await courseService.addUserToCourse({ id: params.courseId }, body.userId)
 
   res.sendStatus(StatusCodes.CREATED)
 }

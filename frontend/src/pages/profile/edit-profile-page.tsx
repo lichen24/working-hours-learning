@@ -14,7 +14,7 @@ import {
   Textarea,
   useToast,
 } from "@chakra-ui/react"
-import { Link } from "@tanstack/react-router"
+import { Link, useRouter } from "@tanstack/react-router"
 import { useState } from "react"
 import { BsPerson } from "react-icons/bs"
 import { PageContainer } from "../../components/page-container"
@@ -25,12 +25,18 @@ import { SelectRoles, SelectSkills } from "./components/roles-skills-section"
 import { StudentProfileSection } from "./components/student-profile-section"
 
 export const EditProfile = () => {
-  const { profile, skillResponse, roleResponse, studyTracks, competenceTracks } =
-    Route.useLoaderData()
+  const {
+    profile,
+    skillResponse,
+    roleResponse,
+    studyTracks,
+    competenceTracks,
+  } = Route.useLoaderData()
   const roles = roleResponse.data
   const skills = skillResponse.data
   const [profileData, setProfileData] = useState(profile)
   const toast = useToast()
+  const router = useRouter()
 
   const removeSkillsAndRoles = async () => {
     const roleRemovals = profile!.roles
@@ -94,6 +100,13 @@ export const EditProfile = () => {
         ...toastBaseConfig.success,
         title: "Profile saved",
         description: "Changes saved successfully",
+      })
+
+      await router.navigate({
+        to: "/profile/$profileId",
+        params: {
+          profileId: profile.id,
+        },
       })
     } catch (error) {
       displayErrorToast(error, null, {
@@ -227,6 +240,7 @@ export const EditProfile = () => {
             <Button type={"submit"} w={"200px"}>
               Save
             </Button>
+
             <Link to={"/profile/$profileId"} params={{ profileId: profile.id }}>
               <Button type={"reset"} variant={"white"} w={"200px"}>
                 Cancel

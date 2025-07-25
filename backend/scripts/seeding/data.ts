@@ -493,7 +493,7 @@ export const hardcodedCourse: CreateCourseSeed[] = [
     id: "advanced",
     name: "Advanced ICT Projects",
     isActive: true,
-    priorityIndex: 2,
+    priorityIndex: 4,
     requiredHours: 130,
   },
   {
@@ -507,7 +507,7 @@ export const hardcodedCourse: CreateCourseSeed[] = [
     id: "intro",
     name: "Introduction to ICT Projects",
     isActive: false,
-    priorityIndex: 4,
+    priorityIndex: 2,
     requiredHours: 83,
   },
   {

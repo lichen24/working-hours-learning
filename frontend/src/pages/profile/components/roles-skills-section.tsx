@@ -1,9 +1,9 @@
 import { Role } from "@/types/role/response"
+import { Skill } from "@/types/skill/response"
 import { RoleOnUser, SkillOnUser, User } from "@/types/user/response"
 import { Flex, FormControl, FormLabel } from "@chakra-ui/react"
 import { Dispatch, SetStateAction, useEffect, useState } from "react"
 import { MenuElement } from "./drop-down-menu-element"
-import { Skill } from "@/types/skill/response"
 
 interface RoleProps {
   profile: User
@@ -40,7 +40,7 @@ export const SelectRoles = ({ profile, setProfile, roles }: RoleProps) => {
       }),
     ]
     setProfile((prev) => ({ ...prev, roles: updatedRoles }))
-  }, [selectedNotInterestedRoles, selectedRoles])
+  }, [selectedNotInterestedRoles, selectedRoles, setProfile])
 
   return (
     <Flex direction={"row"}>
@@ -112,7 +112,7 @@ export const SelectSkills = ({ profile, setProfile, skills }: SkillProps) => {
       }),
     ]
     setProfile((prev) => ({ ...prev, skills: updatedSkills }))
-  }, [skillsToLearn, selectedSkills])
+  }, [skillsToLearn, selectedSkills, setProfile])
 
   return (
     <Flex direction={"row"}>

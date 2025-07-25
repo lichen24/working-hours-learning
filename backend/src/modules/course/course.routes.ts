@@ -21,7 +21,6 @@ courseRouter.get(
 courseRouter.get(
   "/user/:userId",
   authMiddleware.verifyOrThrow,
-  permissionMiddleware.isAdmin,
   validator(courseValidator.getCourseByUserIdValidator),
   courseController.getCourseByUserId
 )
