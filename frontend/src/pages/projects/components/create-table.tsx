@@ -1,5 +1,9 @@
 import {
-  Button,
+  OpenPositionOnProject,
+  ProjectMember,
+  ProjectMemberOnProject,
+} from "@/types/project/response"
+import {
   Flex,
   Table,
   TableContainer,
@@ -12,15 +16,14 @@ import {
 } from "@chakra-ui/react"
 import { Link } from "@tanstack/react-router"
 import { Tag } from "../../../components/tag"
-import { OpenPositionOnProject, ProjectMember } from "@/types/project/response"
 
 interface Props {
-  data: any
+  data: OpenPositionOnProject[] | ProjectMemberOnProject[]
   topicTitle: string
   isMember?: boolean
 }
 
-export const CreateTable = ({ data, topicTitle, isMember = false }: Props) => {
+export const CreateTable = ({ data, topicTitle }: Props) => {
   /*
     Project members table
 
@@ -48,12 +51,13 @@ export const CreateTable = ({ data, topicTitle, isMember = false }: Props) => {
               <Tr bg={"#F8F9FA"} color={"#8385A4"} border={border} h={"40px"}>
                 <Th w={"200px"}>Name</Th>
                 <Th border={border}>Role</Th>
-
+                {/* TODO: Return when Assessments are implemented
                 {isMember && (
                   <Th border={border} w={"152px"}>
                     Peer Assessment
                   </Th>
                 )}
+                  */}
               </Tr>
             </Thead>
 
@@ -78,12 +82,13 @@ export const CreateTable = ({ data, topicTitle, isMember = false }: Props) => {
                           })}
                         </Flex>
                       </Td>
-
+                      {/* TODO: Return when Assessments are implemented
                       {isMember && (
                         <Td>
                           <Button>Assess</Button>
                         </Td>
                       )}
+                        */}
                     </Tr>
                   )
                 }
