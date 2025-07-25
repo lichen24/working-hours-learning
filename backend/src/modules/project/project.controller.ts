@@ -30,7 +30,6 @@ const getAllProjectsAdmin = async (req: Request, res: Response) => {
   const query = req.query as z.infer<
     typeof projectValidator.getPaginatedProjectsValidator
   >["query"]
-  console.log(query)
 
   const projects = await projectService.getAllProjects<
     typeof projectUtils.adminProjectSelectInput
