@@ -111,25 +111,56 @@ const getAllProjects = async <TSelect extends Prisma.ProjectSelect>(
     listOfProjects = await projectService.hasOpenPositions(filters.role)
   }
 
+  if (filters.language || filters.openPositions || filters.role) {
+    const conditions: Prisma.ProjectWhereInput = {
+      id: { in: listOfProjects },
+      name: { contains: filters.name, mode: "insensitive" },
+      status: { in: filters.status },
+      type: { in: filters.type },
+      languages: {
+        some: { language: { name: { in: filters.language } } },
+      },
+      skillsInProject: {
+        some: {
+          skill: {
+            name: { in: filters.skills, mode: "insensitive" },
+          },
+        },
+      },
+      openPositionsOnProject: {
+        some: {
+          role: { id: { in: filters.role } },
+          count: {},
+        },
+      },
+    }
+
+    const count = await client.project.count({ where: conditions })
+
+    const data = await client.project.findMany({
+      where: conditions,
+      select: select as TSelect,
+      skip: filters.offset,
+      ...(filters.take && { take: filters.take }),
+    })
+
+    return {
+      data,
+      count,
+      offset: filters.offset,
+      take: filters.take,
+    }
+  }
   const conditions: Prisma.ProjectWhereInput = {
     id: { in: listOfProjects },
     name: { contains: filters.name, mode: "insensitive" },
     status: { in: filters.status },
     type: { in: filters.type },
-    languages: {
-      some: { language: { name: { in: filters.language } } },
-    },
     skillsInProject: {
       some: {
         skill: {
           name: { in: filters.skills, mode: "insensitive" },
         },
-      },
-    },
-    openPositionsOnProject: {
-      some: {
-        role: { id: { in: filters.role } },
-        count: {},
       },
     },
   }
