@@ -207,8 +207,8 @@ export const ProjectHistory = ({ profileId }: Props) => {
                         >
                           {endDate
                             ? new Date(endDate)
-                              .toLocaleDateString()
-                              .replace(/\//g, "-")
+                                .toLocaleDateString()
+                                .replace(/\//g, "-")
                             : "Ongoing"}
                         </Flex>
                       </Flex>

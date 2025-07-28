@@ -37,7 +37,7 @@ export const AdminTable = ({
   contents,
   controls,
   onSort,
-  pagination
+  pagination,
 }: Props) => {
   return (
     <Box border="1px solid #E4E7EB" w="100%">

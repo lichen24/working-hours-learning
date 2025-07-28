@@ -1,129 +1,78 @@
-import { Route } from "@/routes/admin/resources"
-import { ExtendedApplicant } from "@/types/user/response"
-import { filterApplicants } from "@/utils/applicants-utils"
+import { statisticsAPI } from "@/services/API/statistics"
+import { ResourcePageData } from "@/types/resource-page/response"
+import { displayErrorToast } from "@/utils/toast-manager"
 import { Box } from "@chakra-ui/react"
-import { useEffect, useMemo, useState } from "react"
+import { useEffect, useState } from "react"
 import { ResourcesControls } from "./resources-controls"
 import { ResourcesTable } from "./resources-table"
 
 export const ResourcesTableContent = () => {
-  const { studentsResponse, applications, projectResponse, notes } =
-    Route.useLoaderData()
-  const projects = projectResponse.data
-  const students = studentsResponse.data
-  const [notesMap, setNotesMap] = useState<Record<string, string>>({})
+  const [resourcePageData, setResourcePageData] = useState<ResourcePageData>({
+    courseWise: {
+      data: [],
+      courses: [],
+    },
+    yearWise: {
+      data: [],
+      enrollmentYears: [],
+    },
+  })
   const [viewMode, setViewMode] = useState<"course" | "year">("course")
-  const [searchTerm, setSearchTerm] = useState("")
   const [selectedFilters, setSelectedFilters] = useState<string[]>([])
+  const [categories, setCategories] = useState<string[]>([])
 
   useEffect(() => {
-    const map: Record<string, string> = {}
-    notes.forEach(({ userTarget, note }) => {
-      map[userTarget] = note
-    })
-
-    setNotesMap(map)
+    const loadData = async () => {
+      try {
+        const response = await statisticsAPI.getResourcePageData()
+        setResourcePageData(response)
+        setCategories(response.courseWise.courses)
+      } catch (error) {
+        displayErrorToast(error, null, {
+          title: "Something went wrong",
+          description:
+            "Failed to load resource page data, please refresh the page to try again",
+        })
+      }
+    }
+    loadData()
   }, [])
 
-  const mergedApplicants = useMemo<ExtendedApplicant[]>(() => {
-    return students.map((student) => {
-      const apps = applications
-        .filter((a) => a.applicant.id === student.id)
-        .sort((a, b) => a.priority - b.priority)
-
-      const courseNames =
-        student.user?.coursesOnStudent.map((cs) => cs.course.name).join(", ") ||
-        undefined
-
-      const currentProjects = projects.flatMap((project) =>
-        project.projectMembers
-          .filter(
-            (projectMembers) =>
-              projectMembers.userId === student.id &&
-              projectMembers.leftAt === null
-          )
-          .map(() => ({
-            name: project.name,
-          }))
-      )
-
-      return {
-        id: student.id,
-        firstName: student.user?.firstName,
-        lastName: student.user?.lastName,
-        course: courseNames,
-        appliedAt: apps[0] ? new Date(apps[0].appliedAt) : undefined,
-        primary: apps.find((a) => a.priority === 0)?.project?.name || "-",
-        secondary: apps.find((a) => a.priority === 1)?.project?.name || "-",
-        tertiary: apps.find((a) => a.priority === 2)?.project?.name || "-",
-        project1: currentProjects[0]?.name || "-",
-        project2: currentProjects[1]?.name || "-",
-        project3: currentProjects[2]?.name || "-",
-        notes: notesMap[student.id] || "",
-      } as ExtendedApplicant
-    })
-  }, [students, applications, notesMap])
-
-  const filterOptions = useMemo<string[]>(() => {
-    if (viewMode === "course") {
-      return Array.from(new Set(mergedApplicants.map((a) => a.course ?? "-")))
+  useEffect(() => {
+    const changeFilters = () => {
+      if (viewMode === "course") {
+        setCategories(resourcePageData.courseWise.courses)
+        setSelectedFilters([])
+      } else {
+        setCategories(resourcePageData.yearWise.enrollmentYears)
+        setSelectedFilters([])
+      }
     }
-    return Array.from(
-      new Set(
-        mergedApplicants.map((a) =>
-          a.appliedAt ? String(a.appliedAt.getFullYear()) : "-"
-        )
-      )
-    )
-  }, [mergedApplicants, viewMode])
-
-  const filteredApplicants = useMemo(
-    () =>
-      filterApplicants(mergedApplicants, searchTerm, selectedFilters, viewMode),
-    [mergedApplicants, searchTerm, selectedFilters, viewMode]
-  )
-
-  const groupedApplicants = useMemo(() => {
-    if (viewMode === "course") {
-      return filterOptions
-        .map((opt) => {
-          const items = filteredApplicants.filter(
-            (a) => (a.course ?? "-") === opt
-          )
-          return { title: `${opt} (Total ${items.length})`, items }
-        })
-        .filter((g) => g.items.length > 0)
-    } else {
-      return filterOptions
-        .map((opt) => {
-          const items = filteredApplicants.filter(
-            (a) =>
-              (a.appliedAt ? String(a.appliedAt.getFullYear()) : "-") === opt
-          )
-          return {
-            title: `Year ${opt} (Total ${items.length})`,
-            items,
-          }
-        })
-        .filter((g) => g.items.length > 0)
-    }
-  }, [filteredApplicants, filterOptions, viewMode])
+    changeFilters()
+  }, [viewMode])
 
   return (
-    <Box>
+    <Box border="1px" pt="2px" borderColor="#EBEDF0">
       <ResourcesControls
         viewMode={viewMode}
         setViewMode={setViewMode}
-        searchTerm={searchTerm}
-        setSearchTerm={setSearchTerm}
-        filterOptions={filterOptions}
         selectedFilters={selectedFilters}
         setSelectedFilters={setSelectedFilters}
+        categories={{ categories }}
       />
-      <ResourcesTable
-        groupedApplicants={groupedApplicants}
-        viewMode={viewMode}
-      />
+      {viewMode === "course" ? (
+        <ResourcesTable
+          data={resourcePageData.courseWise.data}
+          viewMode={viewMode}
+          selectedCategories={selectedFilters}
+        />
+      ) : (
+        <ResourcesTable
+          data={resourcePageData.yearWise.data}
+          viewMode={viewMode}
+          selectedCategories={selectedFilters}
+        />
+      )}
     </Box>
   )
 }

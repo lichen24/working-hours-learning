@@ -11,6 +11,22 @@ const getNotesByUser = async (unique: Prisma.NoteWhereUniqueInput) => {
   return notes
 }
 
+const getLatestNote = async (input: Prisma.NoteWhereInput) => {
+  let note = await client.note.findFirst({
+    where: { targetUsername: input.targetUsername },
+    select: {
+      id: true,
+      note: true,
+    },
+    orderBy: { createdAt: "desc" },
+  })
+
+  if (!note) {
+    note = { note: " - ", id: "" }
+  }
+  return note
+}
+
 const createNote = async (input: Prisma.NoteCreateInput) => {
   await client.note.create({ data: input })
 }
@@ -36,6 +52,7 @@ const deleteNote = async (unique: Prisma.NoteWhereUniqueInput) => {
 export const notesService = {
   getAllNotes,
   getNotesByUser,
+  getLatestNote,
   createNote,
   updateNote,
   deleteNote,

@@ -20,14 +20,14 @@ const getAllEvents = async (filterOptions?: AllPaginatedEventsFilter) => {
     status: filterOptions?.status ?? undefined,
     startDate: {},
     sortBy: filterOptions?.sortBy ?? undefined,
-    orderBy: filterOptions?.orderBy ?? "asc"
+    orderBy: filterOptions?.orderBy ?? "asc",
   }
 
   const now = new Date()
   if (filter?.status === "Past Events") {
-    filter.startDate = {lt: now}
+    filter.startDate = { lt: now }
   } else if (filter?.status === "Upcoming Events") {
-    filter.startDate = {gt: now}
+    filter.startDate = { gt: now }
   } else {
     delete filter.startDate
   }
@@ -37,7 +37,7 @@ const getAllEvents = async (filterOptions?: AllPaginatedEventsFilter) => {
     orderBy = { title: filter.orderBy }
   } else if (filter.sortBy === "type") {
     orderBy = [
-      { eventType: { name: filter.orderBy }},
+      { eventType: { name: filter.orderBy } },
       { title: filter.orderBy },
     ]
   }
@@ -51,8 +51,8 @@ const getAllEvents = async (filterOptions?: AllPaginatedEventsFilter) => {
     skip: filter.offset,
     orderBy,
     include: {
-      eventType: true
-    }
+      eventType: true,
+    },
   })
 
   const count = await client.event.count({

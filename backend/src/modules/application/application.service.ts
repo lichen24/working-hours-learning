@@ -45,6 +45,28 @@ const getApplicationsByUserId = async (
   return applications
 }
 
+const getApplicationsByUserIdSimplified = async (
+  input: Prisma.ApplicationsOnProjectWhereInput
+) => {
+  const applications = await client.applicationsOnProject.findMany({
+    where: { applicantId: input.applicantId, courseId: input.courseId },
+    select: {
+      id: true,
+      priority: true,
+      status: true,
+      project: {
+        select: {
+          id: true,
+          name: true,
+        },
+      },
+    },
+    orderBy: { priority: "asc" },
+  })
+
+  return applications
+}
+
 const getApplicationById = async (
   unique: Prisma.ApplicationsOnProjectWhereUniqueInput
 ) => {
@@ -262,6 +284,7 @@ export const applicationService = {
   getCountOfOpenApplications,
   rejectOpenApplications,
   getApplicationsByUserId,
+  getApplicationsByUserIdSimplified,
   getApplicationById,
   getUserManagerPositionInProject,
   getApplicationsByProjectId,

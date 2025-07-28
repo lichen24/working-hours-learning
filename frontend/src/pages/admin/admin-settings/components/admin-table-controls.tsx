@@ -8,11 +8,16 @@ import { PaginationFilter } from "@/types/pagination/response.ts"
 interface Props {
   dataType: string
   setDataType: (type: Tabs) => void
-  setTake: (take: number) => void,
+  setTake: (take: number) => void
   setFilter: React.Dispatch<React.SetStateAction<PaginationFilter>>
 }
 
-export const AdminTableControls = ({ dataType, setDataType, setTake, setFilter }: Props) => {
+export const AdminTableControls = ({
+  dataType,
+  setDataType,
+  setTake,
+  setFilter,
+}: Props) => {
   const options = Object.values(Tabs)
   const handleSearch = (query: string) => {
     setFilter((prev) => {
@@ -28,7 +33,7 @@ export const AdminTableControls = ({ dataType, setDataType, setTake, setFilter }
 
   return (
     <Flex gap="4%" flexWrap="wrap">
-      <EntriesDropDown setTake={setTake}/>
+      <EntriesDropDown setTake={setTake} />
       {options.map((option) => (
         <Button
           key={option}
@@ -42,7 +47,7 @@ export const AdminTableControls = ({ dataType, setDataType, setTake, setFilter }
           {option}
         </Button>
       ))}
-      <SearchBar handleSearch={handleSearch}/>
+      <SearchBar handleSearch={handleSearch} />
     </Flex>
   )
 }

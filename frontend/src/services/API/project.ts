@@ -24,11 +24,11 @@ const getAll = async (
 ) => {
   try {
     const params = buildPaginationParams(offset, take, filters)
-    const response = await API.get<PaginatedProjects>(
-      "/api/v1/project", { params }
-    )
+    const response = await API.get<PaginatedProjects>("/api/v1/project", {
+      params,
+    })
     return response.data
-  } catch(error) {
+  } catch (error) {
     console.error("Failed to fetch all projects:", error)
     throw error
   }
@@ -42,10 +42,11 @@ const getAllAdmin = async (
   try {
     const params = buildPaginationParams(offset, take, filters)
     const response = await API.get<AdminProjectsPaginated>(
-      "/api/v1/project/admin/all", { params }
+      "/api/v1/project/admin/all",
+      { params }
     )
     return response.data
-  } catch(error) {
+  } catch (error) {
     console.error("Failed to fetch all projects:", error)
     throw error
   }

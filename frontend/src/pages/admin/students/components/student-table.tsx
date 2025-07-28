@@ -111,22 +111,22 @@ export const StudentTable = () => {
   const headers =
     filter.status === StudentStatus.GRADUATED
       ? [
-        { title: "No" },
-        { title: "Name", icon: true },
-        { title: "Email address" },
-        { title: "Studied" },
-        { title: "Graduated" },
-      ]
+          { title: "No" },
+          { title: "Name", icon: true },
+          { title: "Email address" },
+          { title: "Studied" },
+          { title: "Graduated" },
+        ]
       : [
-        { title: "No" },
-        { title: "Name", icon: true },
-        { title: "Email address" },
-        { title: "Available For Project", icon: true },
-        { title: "Studying" },
-        { title: "Course" },
-        { title: "Graduated" },
-        { title: "Action" },
-      ]
+          { title: "No" },
+          { title: "Name", icon: true },
+          { title: "Email address" },
+          { title: "Available For Project", icon: true },
+          { title: "Studying" },
+          { title: "Course" },
+          { title: "Graduated" },
+          { title: "Action" },
+        ]
 
   return (
     <Box>

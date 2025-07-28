@@ -14,7 +14,7 @@ const getAll = async () => {
   try {
     const response = await API.get<Application[]>("/api/v1/application")
     return response.data
-  } catch(error) {
+  } catch (error) {
     console.error("Failed to fetch all applications:", error)
     throw error
   }
@@ -23,10 +23,11 @@ const getAll = async () => {
 // Fetch an application by ID
 const getById = async (applicationId: string) => {
   try {
-    const response =
-      await API.get<Application>(`/api/v1/application/${safePathParam(applicationId)}`)
+    const response = await API.get<Application>(
+      `/api/v1/application/${safePathParam(applicationId)}`
+    )
     return response.data
-  } catch(error)  {
+  } catch (error) {
     console.error(
       `Failed to fetch application with ID '${applicationId}':`,
       error
@@ -38,9 +39,11 @@ const getById = async (applicationId: string) => {
 // Fetch all open applications
 const getAllOpen = async () => {
   try {
-    const response = await API.get<ApplicationOpenPosition[]>("/api/v1/application/open")
+    const response = await API.get<ApplicationOpenPosition[]>(
+      "/api/v1/application/open"
+    )
     return response.data
-  } catch(error) {
+  } catch (error) {
     console.error("Failed to fetch open applications:", error)
     throw error
   }
@@ -50,9 +53,10 @@ const getAllOpen = async () => {
 const getCountOfOpenApplications = async () => {
   try {
     const response = await API.get<{ getCountOfOpenApplications: number }>(
-      "/api/v1/application/open/count")
+      "/api/v1/application/open/count"
+    )
     return response.data.getCountOfOpenApplications
-  } catch(error) {
+  } catch (error) {
     console.error("Failed to fetch open applications count:", error)
     throw error
   }
@@ -65,7 +69,7 @@ const getByUserId = async (userId: string) => {
       `/api/v1/application/user/${safePathParam(userId)}`
     )
     return response.data
-  } catch(error) {
+  } catch (error) {
     console.error(
       `Failed to fetch applications for user ID '${userId}':`,
       error
@@ -74,7 +78,6 @@ const getByUserId = async (userId: string) => {
   }
 }
 
-
 // Fetch all applications for a specific project
 const getByProjectId = async (projectId: string) => {
   try {
@@ -82,7 +85,7 @@ const getByProjectId = async (projectId: string) => {
       `/api/v1/application/project/${safePathParam(projectId)}`
     )
     return response.data
-  } catch(error) {
+  } catch (error) {
     console.error(
       `Failed to fetch applications for project ID '${projectId}':`,
       error
@@ -98,7 +101,7 @@ const getOpenPositionById = async (openPositionId: string) => {
       `/api/v1/application/open-positions/${safePathParam(openPositionId)}`
     )
     return response.data
-  } catch(error) {
+  } catch (error) {
     console.error(
       `Failed to fetch open position with ID '${openPositionId}':`,
       error
@@ -114,7 +117,7 @@ const getOpenPositionsCountByProjectId = async (projectId: string) => {
       `/api/v1/application/open-positions/count/${safePathParam(projectId)}`
     )
     return response.data
-  } catch(error) {
+  } catch (error) {
     console.error(
       `Failed to fetch open positions count for project ID '${projectId}':`,
       error
@@ -126,9 +129,12 @@ const getOpenPositionsCountByProjectId = async (projectId: string) => {
 // Create a new application
 const create = async (applicationData: ApplicationCreatePayload) => {
   try {
-    const response = await API.post<void>("/api/v1/application/", applicationData)
+    const response = await API.post<void>(
+      "/api/v1/application/",
+      applicationData
+    )
     return response.data
-  } catch(error) {
+  } catch (error) {
     console.error("Failed to create application:", error)
     throw error
   }
@@ -145,7 +151,7 @@ const updateById = async (
       applicationData
     )
     return response.data
-  } catch(error) {
+  } catch (error) {
     console.error(
       `Failed to update application with ID '${applicationId}':`,
       error
@@ -154,13 +160,14 @@ const updateById = async (
   }
 }
 
-
 // Delete an application by ID
 const deleteById = async (applicationId: string) => {
   try {
-    const response = await API.delete<void>(`/api/v1/application/${safePathParam(applicationId)}`)
+    const response = await API.delete<void>(
+      `/api/v1/application/${safePathParam(applicationId)}`
+    )
     return response.data
-  } catch(error) {
+  } catch (error) {
     console.error(
       `Failed to delete application with ID '${applicationId}':`,
       error

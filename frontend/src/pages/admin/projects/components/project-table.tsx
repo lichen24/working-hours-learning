@@ -25,21 +25,20 @@ export const ProjectTable = () => {
   return (
     <AdminTable
       headers={headers}
-      controls={<ProjectControls
-        setTake={setTake}
-        setFilter={setFilter}
-      />}
-      contents={<ProjectContents
-        offset={offset}
-        take={take}
-        filter={filter}
-        setCount={setCount}
-      />}
+      controls={<ProjectControls setTake={setTake} setFilter={setFilter} />}
+      contents={
+        <ProjectContents
+          offset={offset}
+          take={take}
+          filter={filter}
+          setCount={setCount}
+        />
+      }
       pagination={{
         offset,
         take,
         count,
-        setOffset
+        setOffset,
       }}
     />
   )

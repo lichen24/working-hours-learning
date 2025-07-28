@@ -12,3 +12,11 @@ statisticsRouter.get(
   permissionMiddleware.isAdmin,
   statisticsController.getDashboardStatistics
 )
+
+// Fetch Resource page data
+statisticsRouter.get(
+  "/resource-page",
+  authMiddleware.verifyOrThrow,
+  permissionMiddleware.isAdmin,
+  statisticsController.getResourcePageData
+)

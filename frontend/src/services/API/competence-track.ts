@@ -9,9 +9,11 @@ import { API } from "../config"
 // Fetch all competence tracks
 const getAll = async () => {
   try {
-    const response = await API.get<CompetenceTrack[]>("/api/v1/competence-track")
+    const response = await API.get<CompetenceTrack[]>(
+      "/api/v1/competence-track"
+    )
     return response.data
-  } catch(error) {
+  } catch (error) {
     console.error("Failed to fetch all competence tracks:", error)
     throw error
   }
@@ -24,7 +26,7 @@ const getById = async (competenceTrackId: string) => {
       `/api/v1/competence-track/${safePathParam(competenceTrackId)}`
     )
     return response.data
-  } catch(error) {
+  } catch (error) {
     console.error(
       `Failed to fetch competence track with ID '${competenceTrackId}':`,
       error
@@ -36,9 +38,12 @@ const getById = async (competenceTrackId: string) => {
 // Create a competence track
 const create = async (competenceTrackData: CompetenceTrackCreatePayload) => {
   try {
-    const response = await API.post<void>("/api/v1/competence-track", competenceTrackData)
+    const response = await API.post<void>(
+      "/api/v1/competence-track",
+      competenceTrackData
+    )
     return response.data
-  } catch(error) {
+  } catch (error) {
     console.error("Failed to create competence track:", error)
     throw error
   }
@@ -55,7 +60,7 @@ const updateById = async (
       trackData
     )
     return response.data
-  } catch(error) {
+  } catch (error) {
     console.error(
       `Failed to update competence track with ID '${competenceTrackId}':`,
       error
@@ -71,7 +76,7 @@ const deleteById = async (competenceTrackId: string) => {
       `/api/v1/competence-track/${safePathParam(competenceTrackId)}`
     )
     return response.data
-  } catch(error) {
+  } catch (error) {
     console.error(
       `Failed to delete competence track with ID '${competenceTrackId}':`,
       error

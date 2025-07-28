@@ -6,7 +6,7 @@ interface Props {
 }
 
 export const EntriesDropDown = ({ setTake }: Props) => {
-  const handleChange = (event: React.ChangeEvent<HTMLSelectElement>)=> {
+  const handleChange = (event: React.ChangeEvent<HTMLSelectElement>) => {
     const selected = parseInt(event.target.value)
     setTake(selected)
   }
@@ -17,7 +17,8 @@ export const EntriesDropDown = ({ setTake }: Props) => {
         Show entries
       </Text>
       <Select
-        w="76px" h="40px"
+        w="76px"
+        h="40px"
         icon={<BsChevronDown />}
         borderRadius={0}
         onChange={handleChange}

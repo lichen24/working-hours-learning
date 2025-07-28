@@ -262,6 +262,33 @@ const getProjectByUserId = async (
 
   return projects
 }
+// Fetch users projects with simplified return
+const getProjectByUserIdSimplified = async (
+  input: Prisma.ProjectMemberPositionWhereInput
+) => {
+  const projects = await client.project.findMany({
+    where: {
+      projectPhases: {
+        some: {
+          endDate: null,
+          projectMembers: {
+            some: {
+              userId: input.userId,
+              leftAt: null,
+            },
+          },
+        },
+      },
+    },
+    select: {
+      id: true,
+      name: true,
+    },
+    take: 3,
+  })
+
+  return projects
+}
 
 const getLatestProjectPhase = async (
   unique: Prisma.ProjectWhereUniqueInput
@@ -607,6 +634,7 @@ export const projectService = {
   getProjectById,
   getProjectNotesByProjectId,
   getProjectByUserId,
+  getProjectByUserIdSimplified,
   getProjectNotesCurrentWeek,
   getLatestProjectPhase,
   getAllOpenPositionsOnProject,

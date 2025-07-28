@@ -6,7 +6,7 @@ const getAll = async () => {
   try {
     const response = await API.get<Staff>("/api/v1/staff")
     return response.data
-  } catch(error) {
+  } catch (error) {
     console.error("Failed to fetch all current staff:", error)
     throw error
   }

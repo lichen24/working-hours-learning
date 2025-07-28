@@ -110,24 +110,24 @@ export const AdminSettingsTable = ({ setActiveTab, activeTab }: Props) => {
   const headers =
     activeTab === Tabs.USER_MANAGEMENT
       ? [
-        { title: "No" },
-        { title: "Name", icon: true },
-        { title: "User Group" },
-        { title: "Action" },
-      ]
+          { title: "No" },
+          { title: "Name", icon: true },
+          { title: "User Group" },
+          { title: "Action" },
+        ]
       : activeTab === Tabs.ROLES
         ? [
-          { title: "No" },
-          { title: "Name", icon: true },
-          { title: "Skills" },
-          { title: "Action" },
-        ]
+            { title: "No" },
+            { title: "Name", icon: true },
+            { title: "Skills" },
+            { title: "Action" },
+          ]
         : [
-          { title: "No" },
-          { title: "Name", icon: true },
-          { title: "Skill Type" },
-          { title: "Action" },
-        ]
+            { title: "No" },
+            { title: "Name", icon: true },
+            { title: "Skill Type" },
+            { title: "Action" },
+          ]
 
   const onSkillDeleteSuccess = (deletedId: string) => {
     queryClient.setQueryData(

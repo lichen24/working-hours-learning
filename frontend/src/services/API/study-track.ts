@@ -8,7 +8,7 @@ const getAll = async () => {
   try {
     const response = await API.get<StudyTrack[]>("/api/v1/study-track")
     return response.data
-  } catch(error) {
+  } catch (error) {
     console.error("Failed to fetch all study tracks:", error)
     throw error
   }
@@ -21,7 +21,7 @@ const getById = async (studyTrackId: string) => {
       `/api/v1/study-track/${safePathParam(studyTrackId)}`
     )
     return response.data
-  } catch(error) {
+  } catch (error) {
     console.error(
       `Failed to fetch study track with ID '${studyTrackId}':`,
       error
@@ -35,7 +35,7 @@ const create = async (studyTrackData: StudyTrackCreatePayload) => {
   try {
     const response = await API.post<void>("/api/v1/study-track", studyTrackData)
     return response.data
-  } catch(error) {
+  } catch (error) {
     console.error("Failed to create study track:", error)
     throw error
   }
@@ -44,9 +44,11 @@ const create = async (studyTrackData: StudyTrackCreatePayload) => {
 // Delete a study track by its ID
 const deleteById = async (studyTrackId: string) => {
   try {
-    const response = await API.delete<void>(`/api/v1/study-track/${safePathParam(studyTrackId)}`)
+    const response = await API.delete<void>(
+      `/api/v1/study-track/${safePathParam(studyTrackId)}`
+    )
     return response.data
-  } catch(error) {
+  } catch (error) {
     console.error(
       `Failed to delete study track with ID '${studyTrackId}':`,
       error

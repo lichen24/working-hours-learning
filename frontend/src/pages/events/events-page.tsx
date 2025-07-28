@@ -43,17 +43,19 @@ export const EventsPage = () => {
     setOffset(0)
   }
 
-  const makeEventCards = () => events.map((event, index) => {
-    if (index < 3 || isOpen) return (
-      <Card
-        key={event.id}
-        event={{
-          ...event,
-          endDate:
-            event.endDate != null ? new Date(event.endDate) : null,
-        }}
-      />
-    )})
+  const makeEventCards = () =>
+    events.map((event, index) => {
+      if (index < 3 || isOpen)
+        return (
+          <Card
+            key={event.id}
+            event={{
+              ...event,
+              endDate: event.endDate != null ? new Date(event.endDate) : null,
+            }}
+          />
+        )
+    })
 
   return (
     <Box p={5} width="100%" bgColor="gray.100">
@@ -91,22 +93,14 @@ export const EventsPage = () => {
           {/* Upcoming Events */}
           <TabPanel width="100%">
             <SimpleGrid columns={{ base: 1, sm: 2, md: 3 }} spacing={4}>
-              {count > 0
-                ? makeEventCards()
-                : (
-                  <Text>No upcoming events</Text>
-                )}
+              {count > 0 ? makeEventCards() : <Text>No upcoming events</Text>}
             </SimpleGrid>
           </TabPanel>
 
           {/* Past Events */}
           <TabPanel>
             <SimpleGrid columns={{ base: 1, sm: 2, md: 3 }} spacing={4}>
-              {count > 0
-                ? makeEventCards()
-                : (
-                  <Text>No past events</Text>
-                )}
+              {count > 0 ? makeEventCards() : <Text>No past events</Text>}
             </SimpleGrid>
           </TabPanel>
           <Flex justifyContent="flex-end" mt="15px" width="100%">

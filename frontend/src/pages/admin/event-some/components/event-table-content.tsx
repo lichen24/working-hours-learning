@@ -79,10 +79,10 @@ export const EventTableContent = ({ filter, events, fetchEvents }: Props) => {
             <Td>
               {event.endDate
                 ? `${Math.round(
-                  (new Date(event.endDate).getTime() -
+                    (new Date(event.endDate).getTime() -
                       new Date(event.startDate).getTime()) /
                       (1000 * 60 * 60)
-                )} hours`
+                  )} hours`
                 : "Ongoing"}
             </Td>
             <Td>

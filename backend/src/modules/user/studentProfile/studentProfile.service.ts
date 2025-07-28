@@ -11,6 +11,15 @@ const getStudentProfileByUserId = async (
   })
 }
 
+const getYearlyStatistics = async () => {
+  const enrollmentYears = await client.studentProfile.findMany({
+    select: { enrollmentYear: true },
+    distinct: ["enrollmentYear"],
+    orderBy: { enrollmentYear: "asc" },
+  })
+  return enrollmentYears
+}
+
 const updateStudentProfile = async (
   unique: Prisma.StudentProfileWhereUniqueInput,
   input: Prisma.StudentProfileUncheckedUpdateInput
@@ -45,6 +54,7 @@ const updateStudentProfileGraduations = async (
 
 export const studentProfileService = {
   getStudentProfileByUserId,
+  getYearlyStatistics,
   updateStudentProfile,
   updateStudentProfileGraduations,
 }

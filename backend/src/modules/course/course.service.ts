@@ -42,6 +42,31 @@ const getCountOfUsersOnCourse = async () => {
   return studentsOnCourse
 }
 
+const getStudentsApplicationForCourses = async () => {
+  const studentsOnCourses = await client.course.findMany({
+    include: {
+      coursesOnStudent: {
+        select: {
+          student: {
+            select: {
+              firstName: true,
+              lastName: true,
+              id: true,
+              studentProfile: {
+                select: {
+                  enrollmentYear: true,
+                },
+              },
+            },
+          },
+        },
+      },
+    },
+  })
+
+  return studentsOnCourses
+}
+
 const addUserToCourse = async (
   unique: Prisma.CourseWhereUniqueInput,
   studentId: Prisma.CoursesOnStudentUncheckedCreateInput["studentId"]
@@ -123,12 +148,13 @@ const deleteCourse = async (unique: Prisma.CourseWhereUniqueInput) => {
 }
 
 export const courseService = {
-  create,
-  update,
-  deleteCourse,
   getAll,
   getById,
   getCoursesByUserId,
   getCountOfUsersOnCourse,
+  getStudentsApplicationForCourses,
   addUserToCourse,
+  create,
+  update,
+  deleteCourse,
 }

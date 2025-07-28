@@ -1,2 +1,5 @@
 ### Get dashboard statistics
 GET http://localhost:3001/api/v1/statistics/dashboard/
+
+### Get resource-page statistics
+GET http://localhost:3001/api/v1/statistics/resource-page

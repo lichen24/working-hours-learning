@@ -15,9 +15,9 @@ export const TableControls = ({ setTake, filter, setFilter }: Props) => {
   const eventStatusOptions = Object.values(EventStatus)
 
   const setEventStatus = (status: EventStatus) => {
-    setFilter(prev => ({
+    setFilter((prev) => ({
       ...prev,
-      status
+      status,
     }))
   }
 
@@ -37,7 +37,7 @@ export const TableControls = ({ setTake, filter, setFilter }: Props) => {
     <Flex justifyContent="space-between" w="100%" alignItems="center">
       {/* Left: Show entries */}
       <Box>
-        <EntriesDropDown setTake={setTake}/>
+        <EntriesDropDown setTake={setTake} />
       </Box>
 
       {/* Right: Event status buttons & Search */}
@@ -56,7 +56,7 @@ export const TableControls = ({ setTake, filter, setFilter }: Props) => {
           </Button>
         ))}
         <Box>
-          <SearchBar handleSearch={handleSearch}/>
+          <SearchBar handleSearch={handleSearch} />
         </Box>
       </Flex>
     </Flex>

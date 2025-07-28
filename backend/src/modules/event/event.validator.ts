@@ -3,8 +3,8 @@ import { filterEventSchema } from "@/types/request-filter"
 
 const getPaginatedEventsValidator = z.object({
   query: z.object({
-    ...filterEventSchema
-  })
+    ...filterEventSchema,
+  }),
 })
 
 const createEventValidator = z.object({

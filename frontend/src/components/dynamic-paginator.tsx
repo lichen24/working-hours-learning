@@ -33,7 +33,8 @@ const PaginationButton = ({
       fontWeight="semibold"
       _hover={{ bg: "#5C59E8", color: "#FFFFFF" }}
       onClick={onClick}
-      disabled={disabled}>
+      disabled={disabled}
+    >
       {symbol}
     </Button>
   )
@@ -78,7 +79,6 @@ export const DynamicPaginator: React.FC<PaginatorProps> = ({
     // Remove buttons from the ends to make room for the "..." buttons if necessary
     if (startPage !== 1) startPage += 1
     if (endPage !== totalPages) endPage -= 1
-
 
     // Previous button
     buttons.push(
@@ -156,11 +156,15 @@ export const DynamicPaginator: React.FC<PaginatorProps> = ({
       color="#667085"
     >
       <Box>
-        {
-          count > 1
-            ? <Text>Showing {offset + 1}-{Math.min(offset + take, count)} from {count}</Text>
-            : <Text>Showing {count} from {count}</Text>
-        }
+        {count > 1 ? (
+          <Text>
+            Showing {offset + 1}-{Math.min(offset + take, count)} from {count}
+          </Text>
+        ) : (
+          <Text>
+            Showing {count} from {count}
+          </Text>
+        )}
       </Box>
       <Box>
         <Flex gap={1}>{buttons}</Flex>

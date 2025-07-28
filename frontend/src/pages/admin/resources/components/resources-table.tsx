@@ -1,5 +1,9 @@
 import InspectIcon from "@/assets/admin-inspect-icon.png"
-import { ExtendedApplicant } from "@/types/user/response"
+import {
+  CourseWiseData,
+  StudentProjectData,
+  YearWiseData,
+} from "@/types/resource-page/response"
 import {
   Box,
   Flex,
@@ -16,44 +20,77 @@ import {
 } from "@chakra-ui/react"
 
 interface ResourcesTableProps {
-  groupedApplicants: { title: string; items: ExtendedApplicant[] }[]
+  data: CourseWiseData[] | YearWiseData[]
   viewMode: "course" | "year"
+  selectedCategories: string[]
+}
+
+interface ProjectList {
+  projects: StudentProjectData[]
+}
+
+const ListProjects = ({ projects }: ProjectList) => {
+  for (
+    let amountOfProjects = projects.length;
+    amountOfProjects < 3;
+    amountOfProjects++
+  ) {
+    projects.push({
+      id: String(amountOfProjects),
+      name: " -",
+    })
+  }
+
+  return (
+    <>
+      {projects.map((project) => (
+        <Td key={project.id}>{project.name}</Td>
+      ))}
+    </>
+  )
 }
 
 export const ResourcesTable = ({
-  groupedApplicants,
+  data,
   viewMode,
+  selectedCategories,
 }: ResourcesTableProps) => {
   const headers =
     viewMode === "year"
       ? [
-        "No",
-        "Name",
-        "Primary",
-        "Secondary",
-        "Tertiary",
-        "Course",
-        "Project 1",
-        "Project 2",
-        "Project 3",
-        "Notes",
-      ]
+          "No",
+          "Name",
+          "Primary",
+          "Secondary",
+          "Tertiary",
+          "Course",
+          "Project 1",
+          "Project 2",
+          "Project 3",
+          "Notes",
+        ]
       : [
-        "No",
-        "Name",
-        "Primary",
-        "Secondary",
-        "Tertiary",
-        "Project 1",
-        "Project 2",
-        "Project 3",
-        "Notes",
-      ]
+          "No",
+          "Name",
+          "Primary",
+          "Secondary",
+          "Tertiary",
+          "Project 1",
+          "Project 2",
+          "Project 3",
+          "Notes",
+        ]
+  let filteredData = data
+  if (selectedCategories.length > 0) {
+    filteredData = data.filter((item) =>
+      selectedCategories.includes(String(item.name))
+    )
+  }
 
   return (
     <>
-      {groupedApplicants.map((group, groupIndex) => (
-        <Box key={groupIndex} mb="8" borderRadius="8px" p="4">
+      {filteredData.map((course, groupIndex) => (
+        <Box key={groupIndex} mb="8" border="1px" mt="4" borderColor=" #EBEDF0">
           <Box bg="#F8F9FA">
             <Heading
               as="h3"
@@ -66,7 +103,7 @@ export const ResourcesTable = ({
               ml="35px"
               paddingTop="16px"
             >
-              {group.title}
+              {course.name}
             </Heading>
           </Box>
 
@@ -104,8 +141,7 @@ export const ResourcesTable = ({
             width="100%"
             sx={{
               "th:not(:last-child), td:not(:last-child)": {
-                borderRight: "1px solid #EBEDF0",
-                borderTop: "1px solid #EBEDF0",
+                border: "1px solid #EBEDF0",
                 p: "8px",
                 fontSize: "14px",
               },
@@ -113,6 +149,18 @@ export const ResourcesTable = ({
                 p: "8px",
                 fontSize: "14px",
               },
+              ...(viewMode === "course" && {
+                "th:nth-child(2),td:nth-child(2),th:nth-child(5),td:nth-child(5),th:nth-child(9),td:nth-child(9)":
+                  {
+                    borderRight: "3px  solid #EBEDF0",
+                  },
+              }),
+              ...(viewMode === "year" && {
+                "th:nth-child(2),td:nth-child(2),th:nth-child(6),td:nth-child(6),th:nth-child(9),td:nth-child(9)":
+                  {
+                    borderRight: "3px  solid #EBEDF0",
+                  },
+              }),
             }}
           >
             <Thead bg="#F8F9FA">
@@ -133,20 +181,18 @@ export const ResourcesTable = ({
               </Tr>
             </Thead>
             <Tbody bg="#F8F9FA">
-              {group.items.map((applicant, index) => (
-                <Tr key={applicant.id}>
+              {course.students.map((student, index) => (
+                <Tr key={index}>
                   <Td>{index + 1}</Td>
-                  <Td>
-                    {applicant.firstName} {applicant.lastName}
-                  </Td>
-                  <Td>{applicant.primary}</Td>
-                  <Td>{applicant.secondary}</Td>
-                  <Td>{applicant.tertiary}</Td>
-                  {viewMode === "year" && <Td>{applicant.course || "-"}</Td>}
-                  <Td>{applicant.project1}</Td>
-                  <Td>{applicant.project2}</Td>
-                  <Td>{applicant.project3}</Td>
-                  <Td>{applicant.notes}</Td>
+                  <Td>{student.name}</Td>
+                  {student.applications.map((application) => (
+                    <Td key={application.id}>{application.project.name}</Td>
+                  ))}
+                  {viewMode === "year" && (
+                    <Td>{student.course?.name || "-"}</Td>
+                  )}
+                  <ListProjects projects={student.projects} />
+                  <Td>{student.note.note}</Td>
                   <Td w="40px">
                     <IconButton
                       aria-label="View Profile"
