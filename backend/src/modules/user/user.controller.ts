@@ -1,5 +1,6 @@
 import { permissionMap } from "@/utils/permission"
 import { Privilege } from "@prisma/client"
+import crypto from "crypto"
 import { Request, Response } from "express"
 import fs from "fs"
 import { StatusCodes } from "http-status-codes"
@@ -88,24 +89,14 @@ const getUserProfileImageById = async (req: Request, res: Response) => {
 
 const createAccount = async (req: Request, res: Response) => {
   // Superadmin creates teachers => assert staff email and set teacher privileges
-  const body =
-    req.user?.privilege === Privilege.SUPERADMIN
-      ? (req.body as z.infer<
-          typeof userValidator.superAdminCreateUserValidator
-        >["body"])
-      : (req.body as z.infer<typeof userValidator.createUserValidator>["body"])
+  const body = req.body as z.infer<
+    typeof userValidator.createUserValidator
+  >["body"]
 
-  const accountData =
-    req.user?.privilege === Privilege.SUPERADMIN
-      ? {
-        username: body.email,
-        password: body.password,
-        privilege: Privilege.TEACHER,
-      }
-      : {
-        username: body.email,
-        password: body.password,
-      }
+  const accountData = {
+    username: body.email,
+    password: body.password,
+  }
 
   const userData = {
     firstName: body.firstName,
@@ -120,6 +111,57 @@ const createAccount = async (req: Request, res: Response) => {
   }
 
   const userId = await userService.create(
+    accountData,
+    userData,
+    studentProfileData
+  )
+
+  if (body.courseId) {
+    await courseService.addUserToCourse({ id: body.courseId }, userId)
+  }
+
+  res.sendStatus(StatusCodes.CREATED)
+}
+
+const createAccountAdmin = async (req: Request, res: Response) => {
+  // Superadmin creates teachers => assert staff email and set teacher privileges
+  const body =
+    req.user?.privilege === Privilege.SUPERADMIN
+      ? (req.body as z.infer<
+          typeof userValidator.superAdminCreateUserValidator
+        >["body"])
+      : (req.body as z.infer<
+          typeof userValidator.adminCreateUserValidator
+        >["body"])
+
+  const accountData = {
+    username: body.email,
+    password: crypto.randomBytes(20).toString("hex"),
+    privilege:
+      req.user?.privilege === Privilege.SUPERADMIN
+        ? Privilege.TEACHER
+        : undefined,
+  }
+
+  const userData = {
+    firstName: body.firstName,
+    lastName: body.lastName,
+  }
+
+  const studentProfileData =
+    body.studentId == undefined ||
+    body.competenceTrackId == undefined ||
+    body.enrollmentYear == undefined ||
+    body.studyTrackId == undefined
+      ? undefined
+      : {
+          enrollmentYear: body.enrollmentYear,
+          studyTrackId: body.studyTrackId,
+          competenceTrackId: body.competenceTrackId,
+          studentId: body.studentId,
+        }
+
+  const userId = await userService.createAsAdmin(
     accountData,
     userData,
     studentProfileData
@@ -213,32 +255,31 @@ const resetPassword = async (req: Request, res: Response) => {
 
 const updateUserPrivilege = async (req: Request, res: Response) => {
   const { userId } = req.params as z.infer<
-  typeof userValidator.updateUserPrivilegeValidator
+    typeof userValidator.updateUserPrivilegeValidator
   >["params"]
   const { newPrivilege } = req.body as z.infer<
-  typeof userValidator.updateUserPrivilegeValidator
+    typeof userValidator.updateUserPrivilegeValidator
   >["body"]
-  if (
-    newPrivilege == "TEACHER"
-  ) {
+  if (newPrivilege == "TEACHER") {
     throw new RequestError(
       StatusCodes.BAD_REQUEST,
       "Privilege cannot be updated to TEACHER"
-    )}
+    )
+  }
 
   await userService.updateUserPrivilege({
-    userId, newPrivilege
+    userId,
+    newPrivilege,
   })
   res.sendStatus(StatusCodes.NO_CONTENT)
 }
-
-
 
 export const userController = {
   getUserById,
   getUserProfileImageById,
   getUsersAdminByActivityStatus,
   createAccount,
+  createAccountAdmin,
   updateUserById,
   updateManyUserAvailability,
   confirmUserEmail,

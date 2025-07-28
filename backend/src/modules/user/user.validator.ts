@@ -1,6 +1,6 @@
 import { filterUserSchema } from "@/types/request-filter"
-import { z } from "zod"
 import { Privilege } from "@prisma/client"
+import { z } from "zod"
 const firstName = z.string().min(1).max(50)
 const lastName = z.string().min(1).max(50)
 const email = z
@@ -74,12 +74,11 @@ const adminCreateUserValidator = z.object({
     firstName,
     lastName,
     email: z.string().email(),
-    password,
-    enrollmentYear: enrollmentYearValidator,
-    studyTrackId: z.string(),
-    competenceTrackId: z.string(),
-    studentId: z.string(),
-    courseId: z.string(),
+    enrollmentYear: enrollmentYearValidator.optional(),
+    studyTrackId: z.string().optional(),
+    competenceTrackId: z.string().optional(),
+    studentId: z.string().optional(),
+    courseId: z.string().optional(),
   }),
 })
 
@@ -88,11 +87,10 @@ const superAdminCreateUserValidator = z.object({
     firstName,
     lastName,
     email: z.string().email().endsWith("@turkuamk.fi"),
-    password,
-    enrollmentYear: enrollmentYearValidator,
-    studyTrackId: z.string(),
-    competenceTrackId: z.string(),
-    studentId: z.string(),
+    enrollmentYear: enrollmentYearValidator.optional(),
+    studyTrackId: z.string().optional(),
+    competenceTrackId: z.string().optional(),
+    studentId: z.string().optional(),
     courseId: z.string().optional(),
   }),
 })
@@ -146,9 +144,8 @@ const updateUserPrivilegeValidator = z.object({
     userId: z.string().min(1),
   }),
   body: z.object({
-    newPrivilege: z
-      .nativeEnum(Privilege)
-  })
+    newPrivilege: z.nativeEnum(Privilege),
+  }),
 })
 
 export const userValidator = {

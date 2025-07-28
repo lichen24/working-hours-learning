@@ -262,6 +262,80 @@ const create = async (
   return account.id
 }
 
+const createAsAdmin = async (
+  input: Prisma.AccountCreateInput,
+  userInput: Prisma.UserCreateWithoutAccountInput,
+  studentProfileData?: Prisma.StudentProfileCreateInput
+) => {
+  const existingUser = await client.account.findUnique({
+    where: { username: input.username },
+  })
+
+  if (existingUser) {
+    throw new RequestError(StatusCodes.CONFLICT, "Username already in use")
+  }
+
+  const hash = await bcrypt.hash(input.password, 10)
+
+  const account =
+    studentProfileData != undefined
+      ? await client.account.create({
+          data: {
+            ...input,
+            password: hash,
+            user: {
+              create: {
+                ...userInput,
+                studentProfile: {
+                  create: {
+                    ...studentProfileData,
+                  },
+                },
+              },
+            },
+          },
+        })
+      : await client.account.create({
+          data: {
+            ...input,
+            password: hash,
+            user: {
+              create: {
+                ...userInput,
+              },
+            },
+          },
+        })
+
+  const emailConfirmationToken = crypto.randomBytes(12).toString("hex")
+  await client.accountConfirmationToken.create({
+    data: {
+      token: emailConfirmationToken,
+      type: "EMAIL_CONFIRMATION",
+      accountId: account.id,
+    },
+  })
+
+  await emailUtils.sendMail({
+    email: input.username,
+    subject: "Your newly created Project Gate 2.0 account",
+    text:
+      "Welcome to Project Gate Here is your created account credentials \n" +
+      `username: ${input.username} \n` +
+      `password: ${input.password}\n` +
+      "Good Luck, Have Fun!",
+  })
+  if (env.REQUIRE_EMAIL_CONFIRMATION) {
+    await emailUtils.sendMail({
+      email: input.username,
+      subject: "Confirm your email",
+      text: `Click on the link to confirm your email: ${env.BACKEND_HOST}/api/v1/user/confirm-email?token=${emailConfirmationToken}?userId=${account.id}`,
+    })
+  }
+
+  return account.id
+}
+
 const update = async (
   unique: Prisma.AccountWhereUniqueInput,
   input: UpdateUserInput
@@ -469,6 +543,7 @@ export const userService = {
   getAdminDashboardData,
   getAllStudents,
   create,
+  createAsAdmin,
   update,
   updateManyUserAvailability,
   confirmUserEmail,
