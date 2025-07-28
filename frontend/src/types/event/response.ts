@@ -19,4 +19,4 @@ export interface EventType {
   image: string | null
 }
 
-export interface PaginatedEvents extends Pagination<Event>{}
+export interface PaginatedEvents extends Pagination<Event> {}

@@ -23,17 +23,17 @@ export const ProjectControls = ({ setTake, setFilter }: Props) => {
   const handleStatusSelect = (item: ProjectStatus) => {
     const newStatus = item === selectedStatus ? undefined : item
     setSelectedStatus(newStatus ?? null)
-    setFilter(prev => ({
+    setFilter((prev) => ({
       ...prev,
-      status: newStatus ? [newStatus] : undefined
+      status: newStatus ? [newStatus] : undefined,
     }))
   }
   const handleTypeSelect = (item: ProjectType) => {
     const newType = item === selectedType ? undefined : item
     setSelectedType(newType ?? null)
-    setFilter(prev => ({
+    setFilter((prev) => ({
       ...prev,
-      type: newType ? [newType] : undefined
+      type: newType ? [newType] : undefined,
     }))
   }
 
@@ -58,7 +58,7 @@ export const ProjectControls = ({ setTake, setFilter }: Props) => {
       wrap="wrap"
       w="100%"
     >
-      <EntriesDropDown setTake={setTake}/>
+      <EntriesDropDown setTake={setTake} />
       <Flex gap={8} alignItems="center">
         <SearchBar handleSearch={handleSearch} />
         <ProjectTypeDropdown

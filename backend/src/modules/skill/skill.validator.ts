@@ -10,8 +10,8 @@ const getSkillByIdValidator = z.object({
 
 const getPaginatedSkillsValidator = z.object({
   query: z.object({
-    ...filterRoleSkillSchema
-  })
+    ...filterRoleSkillSchema,
+  }),
 })
 
 const createSkillValidator = z.object({

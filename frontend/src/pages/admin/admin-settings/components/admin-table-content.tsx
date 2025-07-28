@@ -16,11 +16,15 @@ interface Props {
   onUpdateSuccess: (updatedSkill: Skill) => void
 }
 
-export const AdminTableContent = ({ activeTab, data, onDeleteSuccess, onUpdateSuccess }: Props) => {
+export const AdminTableContent = ({
+  activeTab,
+  data,
+  onDeleteSuccess,
+  onUpdateSuccess,
+}: Props) => {
   const [isEditSkillModalOpen, setIsEditSkillModalOpen] = useState(false)
   const [isDeleteSkillModalOpen, setIsDeleteSkillModalOpen] = useState(false)
   const [selectedSkill, setSelectedSkill] = useState<Skill | null>(null)
-
 
   return (
     <>

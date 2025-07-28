@@ -8,15 +8,14 @@ import { projectStatusTag } from "./project-status-tag"
 import { projectTypeTag } from "./project-type-tag"
 import { PaginationFilter } from "@/types/pagination/response.ts"
 
-
 const projectQuery = (
   offset: number,
   take: number,
   filters: PaginationFilter
-)=> ({
+) => ({
   queryKey: ["projects", offset, take, filters],
   queryFn: () => projectAPI.getAllAdmin(offset, take, filters),
-  placeholderData: keepPreviousData
+  placeholderData: keepPreviousData,
 })
 
 interface Props {
@@ -27,7 +26,9 @@ interface Props {
 }
 
 export const ProjectContents = ({ offset, take, filter, setCount }: Props) => {
-  const { data: adminProjectResponse } = useQuery<AdminProjectsPaginated>(projectQuery(offset, take, filter))
+  const { data: adminProjectResponse } = useQuery<AdminProjectsPaginated>(
+    projectQuery(offset, take, filter)
+  )
 
   const adminProjects = adminProjectResponse?.data ?? []
 

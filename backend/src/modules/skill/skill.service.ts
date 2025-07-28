@@ -12,7 +12,7 @@ const getAllSkills = async (filterOptions?: AllPaginatedSkillsFilter) => {
     sortBy: filterOptions?.sortBy ?? "name",
     orderDir: filterOptions?.orderBy ?? "asc",
     name: String(filterOptions?.name ?? ""),
-    types: filterOptions?.types as SkillType[] ?? undefined
+    types: (filterOptions?.types as SkillType[]) ?? undefined,
   }
 
   const data = await client.skill.findMany({
@@ -22,7 +22,7 @@ const getAllSkills = async (filterOptions?: AllPaginatedSkillsFilter) => {
     },
     ...(filter?.take && { take: filter.take }),
     skip: filter.offset,
-    orderBy: { [filter.sortBy]: filter.orderDir }
+    orderBy: { [filter.sortBy]: filter.orderDir },
   })
 
   const count = await client.skill.count({
@@ -32,7 +32,7 @@ const getAllSkills = async (filterOptions?: AllPaginatedSkillsFilter) => {
     },
   })
 
-  return { data, count}
+  return { data, count }
 }
 
 const create = async (input: Prisma.SkillUncheckedCreateInput) => {

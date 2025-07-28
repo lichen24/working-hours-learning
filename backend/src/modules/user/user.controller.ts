@@ -93,10 +93,17 @@ const createAccount = async (req: Request, res: Response) => {
     typeof userValidator.createUserValidator
   >["body"]
 
-  const accountData = {
-    username: body.email,
-    password: body.password,
-  }
+  const accountData =
+    req.user?.privilege === Privilege.SUPERADMIN
+      ? {
+          username: body.email,
+          password: body.password,
+          privilege: Privilege.TEACHER,
+        }
+      : {
+          username: body.email,
+          password: body.password,
+        }
 
   const userData = {
     firstName: body.firstName,

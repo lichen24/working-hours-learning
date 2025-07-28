@@ -81,14 +81,14 @@ export const Navbar = () => {
         {userId &&
           available !== null &&
           isLargerThanMenuDrawerBreakpointWidth && (
-          <ProfileMenu available={available} setAvailable={setAvailable} />
-        )}
+            <ProfileMenu available={available} setAvailable={setAvailable} />
+          )}
         {/* Hamburger menu on small screens */}
         {userId &&
           available !== null &&
           !isLargerThanMenuDrawerBreakpointWidth && (
-          <HamburgerMenu available={available} setAvailable={setAvailable} />
-        )}
+            <HamburgerMenu available={available} setAvailable={setAvailable} />
+          )}
       </Flex>
     </Flex>
   )

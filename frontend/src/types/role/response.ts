@@ -13,4 +13,4 @@ export interface Role {
   skills: SkillOnRole[]
 }
 
-export interface PaginatedRoles extends Pagination<Role>{}
+export interface PaginatedRoles extends Pagination<Role> {}

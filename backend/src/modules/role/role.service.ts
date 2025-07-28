@@ -12,7 +12,7 @@ const getAllRoles = async (filterOptions?: AllPaginatedRolesFilter) => {
     sortBy: filterOptions?.sortBy ?? "name",
     orderDir: filterOptions?.orderBy ?? "asc",
     name: String(filterOptions?.name ?? ""),
-    types: filterOptions?.types as RoleType[] ?? undefined,
+    types: (filterOptions?.types as RoleType[]) ?? undefined,
   }
 
   const data = await client.role.findMany({
@@ -29,14 +29,15 @@ const getAllRoles = async (filterOptions?: AllPaginatedRolesFilter) => {
     },
     ...(filter?.take && { take: filter.take }),
     skip: filter.offset,
-    orderBy: { [filter.sortBy]: filter.orderDir }
+    orderBy: { [filter.sortBy]: filter.orderDir },
   })
 
   const count = await client.role.count({
     where: {
       type: { in: filter.types },
       name: { contains: filter.name, mode: Prisma.QueryMode.insensitive },
-    }})
+    },
+  })
 
   return { data, count }
 }

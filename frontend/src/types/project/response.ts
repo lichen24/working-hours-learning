@@ -14,7 +14,7 @@ export interface AdminProjects {
   openPositions: number
 }
 
-export interface AdminProjectsPaginated extends Pagination<AdminProjects>{}
+export interface AdminProjectsPaginated extends Pagination<AdminProjects> {}
 
 export interface LanguageOnProject {
   name: string
@@ -121,4 +121,4 @@ export interface ProjectHistory {
   endDate: Date | null
 }
 
-export interface PaginatedProjects extends Pagination<Project>{}
+export interface PaginatedProjects extends Pagination<Project> {}

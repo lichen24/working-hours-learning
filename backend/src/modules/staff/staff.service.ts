@@ -82,7 +82,7 @@ const getStaff = async () => {
 
     return uniqueProjectMembers
   }
-  
+
   const response = {
     [StaffRole.TEACHER]: teachers,
     [StaffRole.ADMIN]: admins.map((admin) => ({

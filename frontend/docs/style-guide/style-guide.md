@@ -118,16 +118,13 @@ The project will contain the following folder structure
 ## Version control and collaboration
 
 - `GitLab` is used for version control.
-
   - Make sure you have created a branch for yourself when working on the code.
 
 - Code reviews will be conducted when enough new functions have been accomplished.
-
   - Ideally made every other week.
   - Code reviews are done by experienced team members decided inside the team or an external experienced person.
 
 - Follow our `conventional commits` guide for proper commit styling.
-
   - A detailed guide for expected [commits](../../../docs/git/conventional-commits.md)
 
     ```text
