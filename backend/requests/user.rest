@@ -15,29 +15,26 @@ POST http://localhost:3001/api/v1/user/
 Content-Type: application/json
 
 {
-    "firstName" : "my",
-    "lastName" : "admin",
-    "email" : "my.admin@turkuamk.fi",
+    "firstName" : "test",
+    "lastName" : "test",
+    "email" : "test.test@turkuamk.fi",
     "password" : "Password1!",
     "enrollmentYear" : 2023,
-    "studyTrackId": "ptiets",
-    "competenceTrackId": "sepm",
+    "studyTrackId": "7c90db1c-8220-4684-82b8-dcf445880491",
+    "competenceTrackId": "8833c8c6-b141-49fb-b0a5-57f48157a619",
+    "courseId": "ICT",
     "studentId":"1"
 }
 
 ### Create a new teacher
-POST http://localhost:3001/api/v1/user/super-admin/teacher
+POST http://localhost:3001/api/v1/user/super-admin/
 Content-Type: application/json
 
 {
-    "firstName" : "new",
+    "firstName" : "test",
     "lastName" : "teach",
-    "email" : "new.teach@turkuamk.fi",
-    "password" : "Password1!",
-    "enrollmentYear" : 2023,
-    "studyTrackId": "ptiets",
-    "competenceTrackId": "sepm",
-    "studentId":"1"
+    "email" : "generate_password@turkuamk.fi"
+
 }
 
 ### Create user as admin
@@ -45,14 +42,15 @@ POST http://localhost:3001/api/v1/user/admin/
 Content-Type: application/json
 
 {
-    "firstName" : "test",
+    "firstName" : "test11",
     "lastName" : "123",
-    "email" : "test@turkuamk.fi",
-    "password" : "Password!?2351",
+    "email" : "generate_pw_studentprofile@turkuamk.fi",
     "enrollmentYear" : 2023,
-    "studyTrackId": "ptiets",
-    "competenceTrackId": "sepm",
+    "studyTrackId": "7c90db1c-8220-4684-82b8-dcf445880491",
+    "competenceTrackId": "8833c8c6-b141-49fb-b0a5-57f48157a619",
+    "courseId": "ICT",
     "studentId":"1"
+
 }
 
 

@@ -49,16 +49,16 @@ userRouter.post(
   authMiddleware.verifyOrThrow,
   permissionMiddleware.isAdmin,
   validator(userValidator.adminCreateUserValidator),
-  userController.createAccount
+  userController.createAccountAdmin
 )
 
 // Create a new teacher
 userRouter.post(
-  "/super-admin/teacher",
+  "/super-admin/",
   authMiddleware.verifyOrThrow,
   permissionMiddleware.isSuperAdmin,
   validator(userValidator.superAdminCreateUserValidator),
-  userController.createAccount
+  userController.createAccountAdmin
 )
 
 // Send password reset request email
