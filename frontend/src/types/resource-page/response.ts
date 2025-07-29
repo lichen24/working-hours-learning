@@ -34,7 +34,7 @@ export interface StudentApplicationData {
   status: string
   project: {
     id: string
-    name: String
+    name: string
   }
 }
 

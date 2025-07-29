@@ -1,6 +1,7 @@
 import InspectIcon from "@/assets/admin-inspect-icon.png"
 import {
   CourseWiseData,
+  StudentApplicationData,
   StudentProjectData,
   YearWiseData,
 } from "@/types/resource-page/response"
@@ -29,6 +30,10 @@ interface ProjectList {
   projects: StudentProjectData[]
 }
 
+interface ApplicationsList {
+  applications: StudentApplicationData[]
+}
+
 const ListProjects = ({ projects }: ProjectList) => {
   for (
     let amountOfProjects = projects.length;
@@ -45,6 +50,28 @@ const ListProjects = ({ projects }: ProjectList) => {
     <>
       {projects.map((project) => (
         <Td key={project.id}>{project.name}</Td>
+      ))}
+    </>
+  )
+}
+
+const ListApplications = ({ applications }: ApplicationsList) => {
+  for (
+    let amountOfProjects = applications.length;
+    amountOfProjects < 3;
+    amountOfProjects++
+  ) {
+    applications.push({
+      id: String(amountOfProjects),
+      status: "",
+      project: { id: "-", name: " -" },
+    })
+  }
+
+  return (
+    <>
+      {applications.map((application) => (
+        <Td key={application.id}>{application.project.name}</Td>
       ))}
     </>
   )
@@ -185,9 +212,7 @@ export const ResourcesTable = ({
                 <Tr key={index}>
                   <Td>{index + 1}</Td>
                   <Td>{student.name}</Td>
-                  {student.applications.map((application) => (
-                    <Td key={application.id}>{application.project.name}</Td>
-                  ))}
+                  <ListApplications applications={student.applications} />
                   {viewMode === "year" && (
                     <Td>{student.course?.name || "-"}</Td>
                   )}
