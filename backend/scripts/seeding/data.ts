@@ -161,35 +161,31 @@ function generateFakeProjects(
   })
 }
 
-export function generateFakeOpenPositions(projects, roles, skills) {
+export function generateFakeOpenPositions(projects, roles) {
   let openPositions: {
+    id: string
     projectId: string
     count: number
     roleId: string
-    skillId: string
   }[] = []
+
   for (const project of projects) {
-    const skillRandomizer = Math.floor(Math.random() * skills.length)
     for (const role of roles) {
       if (role.id === "manager") {
-        const openPosition = {
+        openPositions.push({
+          id: faker.string.uuid(),
           projectId: project.id,
           count: 1,
           roleId: role.id,
-          skillId: "leadership",
-        }
-        openPositions.push(openPosition)
+        })
       } else {
-        const randomizer = Math.floor(Math.random() * 100)
-        const amountRandomizer = Math.floor(Math.random() * 5 + 1)
-        if (randomizer <= 50) {
-          const openPosition = {
+        if (Math.random() < 0.5) {
+          openPositions.push({
+            id: faker.string.uuid(),
             projectId: project.id,
-            count: amountRandomizer,
+            count: Math.floor(Math.random() * 5 + 1),
             roleId: role.id,
-            skillId: skills[skillRandomizer].id,
-          }
-          openPositions.push(openPosition)
+          })
         }
       }
     }

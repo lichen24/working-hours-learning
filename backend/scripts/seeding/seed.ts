@@ -572,36 +572,55 @@ const createProject = async () => {
 
 // Create open Positions
 const createOpenPositions = async () => {
-  const skills = await client.skill.findMany()
+  const projects = await client.project.findMany({ select: { id: true } })
   const roles = await client.role.findMany()
+  const skills = await client.skill.findMany()
 
-  const projects = await client.project.findMany({
-    select: { id: true },
+  const openPositions = generateFakeOpenPositions(projects, roles)
+
+  await client.openPositionsOnProject.createMany({
+    data: openPositions,
+    skipDuplicates: true,
   })
 
-  const openPositions = generateFakeOpenPositions(projects, roles, skills)
+  const skillsOnPositions: {
+    openPositionsOnProjectId: string
+    skillId: string
+  }[] = []
+  const skillsOnProjectsSet = new Set<string>()
 
-  for (const openPosition of openPositions) {
-    await client.openPositionsOnProject.create({
-      data: { ...openPosition },
-    })
+  for (const position of openPositions) {
+    const amountOfSkills = Math.floor(Math.random() * 3) + 1
+    const selectedSkills = faker.helpers
+      .shuffle(skills)
+      .slice(0, amountOfSkills)
 
-    const alreadyExistingSkill = await client.skillOnProject.findFirst({
-      where: {
-        projectId: openPosition.projectId,
-        skillId: openPosition.skillId,
-      },
-    })
-    if (!alreadyExistingSkill) {
-      await client.skillOnProject.create({
-        data: {
-          projectId: openPosition.projectId,
-          skillId: openPosition.skillId,
-        },
+    for (const skill of selectedSkills) {
+      skillsOnPositions.push({
+        openPositionsOnProjectId: position.id,
+        skillId: skill.id,
       })
+
+      skillsOnProjectsSet.add(`${position.projectId}::${skill.id}`)
     }
   }
-  console.log("Created open positions")
+
+  await client.skillsOnOpenPositions.createMany({
+    data: skillsOnPositions,
+    skipDuplicates: true,
+  })
+
+  const skillsOnProjects = Array.from(skillsOnProjectsSet).map((key) => {
+    const [projectId, skillId] = key.split("::")
+    return { projectId, skillId }
+  })
+
+  await client.skillOnProject.createMany({
+    data: skillsOnProjects,
+    skipDuplicates: true,
+  })
+
+  console.log("Created Skills on open positions")
 }
 
 // Create roles for open positions
@@ -622,7 +641,7 @@ const createSkillsForOpenPositions = async () => {
         }
       )
       if (!alreadyAssignedSkill) {
-        await client.skillsOnOpenPositions.create({
+        await client.skillsOnOpenPositions.createMany({
           data: {
             openPositionsOnProjectId: openPosition.id,
             skillId: skills[randomSkill].id,
