@@ -77,8 +77,7 @@ const getEnrollmentPercentages = async () => {
 // Create a new course
 const create = async (courseData: CourseCreatePayload) => {
   try {
-    const response = await API.post<void>("/api/v1/course", courseData)
-    return response.data
+    await API.post<void>("/api/v1/course", courseData)
   } catch (error) {
     console.error("Failed to create course:", error)
     throw error

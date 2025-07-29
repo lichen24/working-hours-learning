@@ -10,7 +10,21 @@ const getAll = async () => {
 }
 
 const getById = async (unique: Prisma.CourseWhereUniqueInput) => {
-  const course = await client.course.findUniqueOrThrow({ where: unique })
+  const course = await client.course.findUniqueOrThrow({
+    where: unique,
+    include: {
+      coursesOnStudent: {
+        select: {
+          student: {
+            select: {
+              firstName: true,
+              lastName: true,
+            },
+          },
+        },
+      },
+    },
+  })
 
   return course
 }

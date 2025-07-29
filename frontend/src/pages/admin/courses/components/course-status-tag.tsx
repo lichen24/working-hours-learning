@@ -1,5 +1,5 @@
-import { Tag } from "@chakra-ui/react"
 import { CourseStatus } from "@/types/course/enums"
+import { Tag } from "@chakra-ui/react"
 
 const courseStatusSetup = {
   [CourseStatus.ONGOING]: {
@@ -16,9 +16,10 @@ const courseStatusSetup = {
 
 interface CourseStatusTagProps {
   status: CourseStatus
+  mx?: string
 }
 
-export const CourseStatusTag = ({ status }: CourseStatusTagProps) => {
+export const CourseStatusTag = ({ status, mx }: CourseStatusTagProps) => {
   const config = courseStatusSetup[status] ?? {
     bgColor: "#FFFFFF",
     text: status,
@@ -34,6 +35,7 @@ export const CourseStatusTag = ({ status }: CourseStatusTagProps) => {
       justifyContent="center"
       w="115px"
       h="40px"
+      mx={mx}
     >
       {config.text}
     </Tag>

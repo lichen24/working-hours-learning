@@ -3,8 +3,10 @@ model Course {
     name String @unique
 
     isActive      Boolean
-    priorityIndex Int     @unique @default(autoincrement())
+    priorityIndex Int?    
     requiredHours Int
+    startDate DateTime?
+    endDate DateTime?
 
     coursesOnStudent CoursesOnStudent[]
     peerAssessments  PeerAssessment[]

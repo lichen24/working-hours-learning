@@ -1,9 +1,9 @@
-import type { Course, CourseUsersCount } from "@/types/course/response"
-import { Flex, Td, Tr, IconButton, Img } from "@chakra-ui/react"
-import { Link } from "@tanstack/react-router"
 import InspectIcon from "@/assets/admin-inspect-icon.png"
-import { CourseStatusTag } from "./course-status-tag"
 import { CourseStatus } from "@/types/course/enums"
+import type { Course, CourseUsersCount } from "@/types/course/response"
+import { Flex, IconButton, Img, Td, Tr } from "@chakra-ui/react"
+import { Link } from "@tanstack/react-router"
+import { CourseStatusTag } from "./course-status-tag"
 
 interface CourseProps {
   course: Course[]
@@ -23,8 +23,8 @@ export const CourseContents = ({ course, participants }: CourseProps) => {
           </Td>
           <Td>
             {/*Currently fallback implementation waiting for backend */}
-            {course.status ? (
-              <CourseStatusTag status={course.status} />
+            {course.endDate! < new Date().toISOString() ? (
+              <CourseStatusTag status={CourseStatus.COMPLETED} />
             ) : (
               <CourseStatusTag status={CourseStatus.ONGOING} />
             )}
