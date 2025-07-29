@@ -1,13 +1,20 @@
-import { StaffProfile } from "@/types/staff/response"
-import { Box, Button, Flex, Image, Text, useClipboard } from "@chakra-ui/react"
 import { useState } from "react"
+import { useQuery } from "@tanstack/react-query"
+import { Box, Button, Flex, Image, Text, useClipboard } from "@chakra-ui/react"
 import { BiMailSend } from "react-icons/bi"
 import { BsDiscord, BsLinkedin } from "react-icons/bs"
 import { GoMail } from "react-icons/go"
+import { StaffProfile } from "@/types/staff/response"
+import { userAPI } from "@/services/API/user.ts"
 
 interface Props {
   profile: StaffProfile
 }
+
+const profilePictureQuery = (profile: StaffProfile) => ({
+  queryKey: ["staff", profile],
+  queryFn: () => userAPI.getProfileImageById(profile.id),
+})
 
 export const StaffCard = ({ profile }: Props) => {
   const { onCopy: onCopyEmail } = useClipboard(profile.account.username)
@@ -15,6 +22,8 @@ export const StaffCard = ({ profile }: Props) => {
   const [isHoveringEmail, setIsHoveringEmail] = useState(false)
   const [isHoveringDiscord, setIsHoveringDiscord] = useState(false)
   const [isHoveringlinkedIn, setIsHoveringLinkedIn] = useState(false)
+  const { data: profilePicture } = useQuery(profilePictureQuery(profile))
+
   return (
     <Box
       w="180px"
@@ -26,7 +35,7 @@ export const StaffCard = ({ profile }: Props) => {
       justifyContent="center"
     >
       <Image
-        src={`http://localhost:3001/api/v1/user/image/${profile.id}`} // TODO - when backend is ready
+        src={`data:image/svg+xml;utf8,${encodeURIComponent(profilePicture || "")}`}
         h="140px"
         w="140px"
         bg={"white"}
