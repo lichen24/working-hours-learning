@@ -69,7 +69,7 @@ const getResourcePageData = async (_req: Request, res: Response) => {
           t.coursesOnStudent.map(async (student) => ({
             id: student.student.id,
             name: `${student.student.firstName} ${student.student.lastName}`,
-            enrollmentYear: student.student.studentProfile!.enrollmentYear,
+            enrollmentYear: student.student.studentProfile?.enrollmentYear,
             applications:
               await applicationService.getApplicationsByUserIdSimplified({
                 applicantId: student.student.id,
