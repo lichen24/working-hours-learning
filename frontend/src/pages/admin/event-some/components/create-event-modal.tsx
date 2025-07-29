@@ -1,30 +1,29 @@
+import LocationIcon from "@/assets/admin-location-icon.png"
 import {
-  Heading,
-  Modal,
-  ModalOverlay,
-  ModalContent,
-  ModalHeader,
-  ModalBody,
-  ModalCloseButton,
-  ModalFooter,
+  Box,
   Button,
   Divider,
-  Box,
   Flex,
-  Select,
+  Heading,
+  Img,
   Input,
+  Modal,
+  ModalBody,
+  ModalCloseButton,
+  ModalContent,
+  ModalFooter,
+  ModalHeader,
+  ModalOverlay,
+  Select,
   Text,
   Textarea,
-  Img,
 } from "@chakra-ui/react"
 import { CustomFileUpload } from "./custom-image-upload"
-import LocationIcon from "@/assets/admin-location-icon.png"
 
 import {
-  useCreateEventModal,
   modalStyles as styles,
+  useCreateEventModal,
 } from "./create-event-modal-styles"
-import { EventType } from "@/types/event/enums"
 
 interface Props {
   closeModal: (value: boolean) => void
@@ -32,8 +31,15 @@ interface Props {
 }
 
 export const CreateEventModal = ({ closeModal, reloadEvents }: Props) => {
-  const { eventData, setEventData, locations, handleChange, handleSubmit } =
-    useCreateEventModal()
+  const {
+    eventData,
+    setEventData,
+    locations,
+    events,
+    selectedEvent,
+    handleChange,
+    handleSubmit,
+  } = useCreateEventModal()
 
   const handleSubmitAndReload = async () => {
     await handleSubmit(closeModal)
@@ -99,15 +105,15 @@ export const CreateEventModal = ({ closeModal, reloadEvents }: Props) => {
               </Text>
               <Select
                 name="eventTypeId"
-                value={eventData.eventTypeId}
+                value={selectedEvent?.id}
                 onChange={handleChange}
                 {...styles.select}
                 color={eventData.eventTypeId ? "#000000" : "#AEB4BD"}
               >
                 <option value="">Select Event Type</option>
-                {Object.values(EventType).map((type) => (
-                  <option key={type} value={type}>
-                    {type}
+                {Object.values(events).map((type) => (
+                  <option key={type.id} value={type.id}>
+                    {type.name}
                   </option>
                 ))}
               </Select>

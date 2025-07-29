@@ -1,7 +1,7 @@
 import { toastBaseConfig } from "@/config/toast"
 import { useAuth } from "@/hooks/use-auth"
 import { eventAPI } from "@/services/API/event"
-import { EventType } from "@/types/event/enums"
+import { EventType } from "@/types/event/response"
 import { displayErrorToast } from "@/utils/toast-manager"
 import { useToast } from "@chakra-ui/react"
 import { useEffect, useState } from "react"
@@ -13,7 +13,7 @@ export const useCreateEventModal = () => {
   const [eventData, setEventData] = useState({
     title: "",
     description: "",
-    eventTypeId: "" as EventType | "",
+    eventTypeId: "",
     location: "",
     startDate: "",
     startTime: "",
@@ -22,11 +22,15 @@ export const useCreateEventModal = () => {
     image: null as File | null,
   })
   const [locations, setLocations] = useState<string[]>([])
+  const [events, setEvents] = useState<EventType[]>([])
+  const [selectedEvent, setSelectedEvent] = useState<EventType>()
 
   useEffect(() => {
     const loadData = async () => {
       try {
         const eventResponse = await eventAPI.getAll()
+        const eventTypes = await eventAPI.getAllTypes()
+        setEvents(eventTypes)
         const events = eventResponse.data
         const uniqueLocations = Array.from(
           new Set(
@@ -52,7 +56,11 @@ export const useCreateEventModal = () => {
     >
   ) => {
     const { name, value } = e.target
-    setEventData((prev) => ({ ...prev, [name]: value }))
+    if (name == "eventTypeId") {
+      setSelectedEvent(events.find((listed_event) => listed_event.id == value))
+    } else {
+      setEventData((prev) => ({ ...prev, [name]: value }))
+    }
   }
 
   const combineDateAndTime = (dateStr: string, timeStr: string) => {
@@ -68,7 +76,7 @@ export const useCreateEventModal = () => {
       const formattedData = {
         title: eventData.title,
         description: eventData.description,
-        eventTypeId: eventData.eventTypeId as EventType,
+        eventTypeId: selectedEvent?.id as string,
         location: eventData.location,
         startDate: combineDateAndTime(eventData.startDate, eventData.startTime),
         endDate: combineDateAndTime(eventData.endDate, eventData.endTime),
@@ -93,6 +101,8 @@ export const useCreateEventModal = () => {
     eventData,
     setEventData,
     locations,
+    events,
+    selectedEvent,
     handleChange,
     handleSubmit,
   }

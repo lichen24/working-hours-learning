@@ -2,8 +2,7 @@ import LocationIcon from "@/assets/admin-location-icon.png"
 import { toastBaseConfig } from "@/config/toast"
 import { useAuth } from "@/hooks/use-auth"
 import { eventAPI } from "@/services/API/event"
-import { EventType } from "@/types/event/enums"
-import { Event } from "@/types/event/response"
+import { Event, EventType } from "@/types/event/response"
 import { displayErrorToast } from "@/utils/toast-manager"
 import {
   Box,
@@ -50,6 +49,8 @@ export const EditEventModal = ({ event, closeModal, reloadEvents }: Props) => {
     image: null as File | null,
   })
   const [locations, setLocations] = useState<string[]>([])
+  const [events, setEvents] = useState<EventType[]>([])
+  const [selectedEvent, setSelectedEvent] = useState<EventType>()
   const [confirmOpen, setConfirmOpen] = useState(false)
 
   const handleChange = (
@@ -58,7 +59,11 @@ export const EditEventModal = ({ event, closeModal, reloadEvents }: Props) => {
     >
   ) => {
     const { name, value } = e.target
-    setEventData((prev) => ({ ...prev, [name]: value }))
+    if (name == "eventTypeId") {
+      setSelectedEvent(events.find((listed_event) => listed_event.id == value))
+    } else {
+      setEventData((prev) => ({ ...prev, [name]: value }))
+    }
   }
 
   const getISOStringWithTimezone = (date: string, time: string) => {
@@ -77,7 +82,7 @@ export const EditEventModal = ({ event, closeModal, reloadEvents }: Props) => {
       const formattedData = {
         title: eventData.title,
         description: eventData.description,
-        eventTypeId: eventData.eventTypeId,
+        eventTypeId: selectedEvent?.id,
         location: eventData.location ?? "",
         startDate: getISOStringWithTimezone(
           eventData.startDate,
@@ -108,6 +113,11 @@ export const EditEventModal = ({ event, closeModal, reloadEvents }: Props) => {
     const loadData = async () => {
       try {
         const eventResponse = await eventAPI.getAll()
+        const eventTypes = await eventAPI.getAllTypes()
+        setEvents(eventTypes)
+        setSelectedEvent(
+          eventTypes.find((ev) => ev.id == eventData.eventTypeId)
+        )
         const events = eventResponse.data
         const uniqueLocations = Array.from(
           new Set(
@@ -180,15 +190,15 @@ export const EditEventModal = ({ event, closeModal, reloadEvents }: Props) => {
                 </Text>
                 <Select
                   name="eventTypeId"
-                  value={eventData.eventTypeId}
+                  value={selectedEvent?.id}
                   onChange={handleChange}
                   {...styles.select}
                   color={eventData.eventTypeId ? "#000000" : "#AEB4BD"}
                 >
                   <option value="">Select Event Type</option>
-                  {Object.values(EventType).map((type) => (
-                    <option key={type} value={type}>
-                      {type}
+                  {Object.values(events).map((type) => (
+                    <option key={type.id} value={type.id}>
+                      {type.name}
                     </option>
                   ))}
                 </Select>
