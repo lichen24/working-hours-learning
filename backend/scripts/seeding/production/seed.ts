@@ -41,6 +41,9 @@ async function main() {
   // Create Project
   await createProject()
 
+  // Create languages
+  await createLanguages()
+
   // Create varausApp
   await createVarausappData()
 }
@@ -55,6 +58,7 @@ const createStudyTracks = async () => {
 
   await client.studyTrack.createMany({
     data: studyTracks,
+    skipDuplicates: true,
   })
 
   console.log("Created Study Tracks")
@@ -195,6 +199,17 @@ const createVarausappData = async () => {
   })
 
   console.log("Created VarausApp reservables")
+}
+
+// Create languages
+const createLanguages = async () => {
+  await client.language.createMany({
+    data: [
+      { lang: "FIN", name: "Finnish" },
+      { lang: "ENG", name: "English" },
+      { lang: "SWE", name: "Swedish" },
+    ],
+  })
 }
 
 main()
