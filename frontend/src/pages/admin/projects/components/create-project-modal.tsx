@@ -1,46 +1,40 @@
-import { roleAPI } from "@/services/API/role"
 import { projectAPI } from "@/services/API/project"
+import { roleAPI } from "@/services/API/role"
 import { skillAPI } from "@/services/API/skill"
 import { ProjectStatus } from "@/types/project/enums"
 import { ProjectCreatePayload } from "@/types/project/request"
 import {
-  useToast,
+  Box,
   Button,
   Divider,
   Flex,
-  Box,
   Modal,
   ModalBody,
   ModalCloseButton,
   ModalContent,
   ModalFooter,
   ModalHeader,
+  useToast,
 } from "@chakra-ui/react"
+import {
+  keepPreviousData,
+  useMutation,
+  useQuery,
+  useQueryClient,
+} from "@tanstack/react-query"
 import { FormProvider, useForm } from "react-hook-form"
 import { ProjectMemberSelection } from "./modal/pre-defined-members"
 import { ProjectDetailsForm } from "./modal/project-details-form"
 import { ProjectPositions } from "./modal/project-positions"
-import {
-  useQueryClient,
-  useMutation,
-  useQuery,
-  keepPreviousData,
-} from "@tanstack/react-query"
 
 interface Props {
   closeModal: (value: boolean) => void
-}
-interface CreateProjectForm extends ProjectCreatePayload {
-  projectOwner: string
-  members: { name: string; roleId: string }[]
-  positions: { roleId: string; roleCount: number }[]
-  skills: string[]
 }
 
 export const CreateProjectModal = ({ closeModal }: Props) => {
   const queryClient = useQueryClient()
   const toast = useToast()
-  const methods = useForm<CreateProjectForm>({
+  const methods = useForm<ProjectCreatePayload>({
     defaultValues: {
       name: "",
       description: "",
@@ -52,6 +46,8 @@ export const CreateProjectModal = ({ closeModal }: Props) => {
       isUnderNDA: false,
       status: ProjectStatus.UPCOMING,
       projectOwner: "",
+      projectMembers: [],
+      openPositionsOnProject: [],
     },
   })
 
@@ -71,19 +67,29 @@ export const CreateProjectModal = ({ closeModal }: Props) => {
   const skills = skillsResponse?.data ?? []
 
   const createProject = useMutation({
-    mutationFn: async (data: CreateProjectForm) => {
+    mutationFn: async (data: ProjectCreatePayload) => {
       const payload: ProjectCreatePayload = {
         name: data.name,
         description: data.description,
         startDate: new Date(data.startDate).toISOString(),
         deadLine: new Date(data.deadLine).toISOString(),
         type: data.type,
-        languages: [],
-        skills: data.skills,
         isUnderNDA: data.isUnderNDA,
         status: data.status,
         projectOwner: data.projectOwner,
+        languages: data.languages ?? [],
+        skills: data.skills ?? [],
+        projectMembers: (data.projectMembers ?? []).map((m) => ({
+          userId: m.userId,
+          roleId: m.roleId,
+        })),
+        openPositionsOnProject: data.openPositionsOnProject.map((pos) => ({
+          roleId: pos.roleId,
+          count: Number(pos.count),
+          skills: pos.skills,
+        })),
       }
+
       return await projectAPI.create(payload)
     },
     onSuccess: () => {
@@ -106,7 +112,6 @@ export const CreateProjectModal = ({ closeModal }: Props) => {
     },
   })
   const handleSubmit = methods.handleSubmit((data) => {
-    // TODO: HANDLE THE project members thingie
     createProject.mutate(data)
     closeModal(false)
   })
@@ -143,7 +148,7 @@ export const CreateProjectModal = ({ closeModal }: Props) => {
               <Flex gap={12} flex="1">
                 <ProjectDetailsForm skills={skills} />
                 <ProjectMemberSelection roles={roles} />
-                <ProjectPositions roles={roles} />
+                <ProjectPositions roles={roles} skills={skills} />
               </Flex>
               <ModalFooter
                 as={Flex}

@@ -1,5 +1,6 @@
 import { TextInput } from "@/pages/admin/components/text-input"
 import { ProjectLanguage, ProjectType } from "@/types/project/enums"
+import { Skill } from "@/types/skill/response"
 import {
   Button,
   ButtonGroup,
@@ -13,7 +14,6 @@ import {
 } from "@chakra-ui/react"
 import { Controller, useFormContext } from "react-hook-form"
 import { ProjectSkillSelections } from "./project-skill-selections"
-import { Skill } from "@/types/skill/response"
 
 interface SkillProps {
   skills: Skill[]

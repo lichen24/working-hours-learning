@@ -382,7 +382,6 @@ const createPositionOnProject = async (
     where: {
       projectId: input.projectId,
       roleId: input.roleId,
-      skillId: input.skillId,
     },
   })
   if (existing) {
@@ -391,7 +390,9 @@ const createPositionOnProject = async (
       "Position already exists for this project"
     )
   }
-  return client.openPositionsOnProject.create({ data: input })
+  return client.openPositionsOnProject.create({
+    data: input,
+  })
 }
 
 const addStudentToProject = async (
