@@ -10,6 +10,12 @@ export interface ProjectCreatePayload {
   deadLine: string
   languages: ProjectLanguage[]
   projectOwner: string
+  projectMembers: { userId: string; roleId: string }[]
+  openPositionsOnProject: {
+    roleId: string
+    count: number
+    skills: string[]
+  }[]
   skills: string[]
 }
 

@@ -57,14 +57,19 @@ POST http://localhost:3001/api/v1/project
 Content-Type: application/json
 
 {
-    "name": "Cataclysm",
+    "name": "Cataclysm327",
     "description": "Paulatim amissio vado decipio aro utique. Basium reiciendis vapulus tabgo. Theatrum cariosus defendo adflicto odio sunt caelum trucido solvo.",
     "isUnderNDA": true,
     "type": "INTERNAL",
     "status": "ONGOING",
     "startDate": "2023-11-21T00:00:00Z",
     "endDate": "2024-11-21T00:00:00Z",
-    "languages": ["fin"]
+    "languages": ["fin"],
+    "skills": ["react","node"],
+    "projectOwner": "student",
+    "deadLine": "2023-12-21T00:00:00.000Z",
+    "openPositionsOnProject":[{"roleId":"backend","count":2,"skillId": "node"}],
+    "projectMembers": [{"userId": "student","roleId": "backend","joinedAt":"2023-12-21T00:00:00.000Z"}]
 }
 
 ### Add student to project

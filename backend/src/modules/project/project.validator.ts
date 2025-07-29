@@ -56,7 +56,21 @@ const createProjectValidator = z.object({
     startDate: z.string().datetime(),
     deadLine: z.string().datetime(),
     languages: z.string().min(3).max(3).array(),
+    projectMembers: z
+      .object({
+        userId: z.string(),
+        roleId: z.string(),
+      })
+      .array()
+      .optional(),
     skills: z.string().array(),
+    openPositionsOnProject: z
+      .object({
+        roleId: z.string(),
+        count: z.number(),
+        skills: z.string().array(),
+      })
+      .array(),
   }),
 })
 
@@ -66,7 +80,7 @@ const createPositionOnProjectValidator = z.object({
   }),
   body: z.object({
     roleId: z.string(),
-    skillId: z.string(),
+    skills: z.string().array(),
     count: z.number(),
   }),
 })

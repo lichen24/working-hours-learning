@@ -131,13 +131,31 @@ const createProject = async (req: Request, res: Response) => {
     typeof projectValidator.createProjectValidator
   >["body"]
 
-  const { skills, languages, ...projectCreateData } = body
+  const {
+    skills,
+    languages,
+    openPositionsOnProject,
+    projectMembers,
+    ...projectCreateData
+  } = body
 
   await projectService.createProject({
     ...projectCreateData,
     projectPhases: {
       create: {
         startDate: new Date(),
+        ...(projectMembers && projectMembers.length
+          ? {
+              projectMembers: {
+                createMany: {
+                  data: projectMembers.map((member) => ({
+                    ...member,
+                    joinedAt: new Date(),
+                  })),
+                },
+              },
+            }
+          : {}),
       },
     },
     languages: {
@@ -147,12 +165,14 @@ const createProject = async (req: Request, res: Response) => {
         })),
       },
     },
-    skillsInProject: {
-      createMany: {
-        data: skills.map((skillId) => ({
-          skillId,
-        })),
-      },
+    openPositionsOnProject: {
+      create: openPositionsOnProject.map((pos) => ({
+        roleId: pos.roleId,
+        count: pos.count,
+        skillsOnOpenPositions: {
+          create: pos.skills.map((skillId) => ({ skillId })),
+        },
+      })),
     },
   })
 
@@ -192,15 +212,17 @@ const createPositionOnProject = async (req: Request, res: Response) => {
   const { projectId } = req.params as z.infer<
     typeof projectValidator.createPositionOnProjectValidator
   >["params"]
-  const { roleId, skillId, count } = req.body as z.infer<
+  const { roleId, skills, count } = req.body as z.infer<
     typeof projectValidator.createPositionOnProjectValidator
   >["body"]
+
+  const skillsOnOpenPositions = skills.map((skillId) => ({ skillId: skillId }))
 
   await projectService.createPositionOnProject({
     projectId,
     roleId,
-    skillId,
     count,
+    skillsOnOpenPositions: { createMany: { data: skillsOnOpenPositions } },
   })
   res.sendStatus(StatusCodes.CREATED)
 }

@@ -6,7 +6,6 @@ model Skill {
     rolesOnSkills          RolesOnSkills[]
     users                  SkillsOnUser[]
     projects               SkillOnProject[]
-    openPositionsOnProject OpenPositionsOnProject[]
     SkillsOnOpenPositions  SkillsOnOpenPositions[]
 
     @@map("skills")

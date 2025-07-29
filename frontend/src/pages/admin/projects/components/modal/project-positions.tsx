@@ -1,4 +1,6 @@
 import TrashIcon from "@/assets/admin-delete-icon.png"
+import { Role } from "@/types/role/response"
+import { Skill } from "@/types/skill/response"
 import {
   Button,
   Flex,
@@ -10,24 +12,30 @@ import {
   Stack,
 } from "@chakra-ui/react"
 import { Controller, useFieldArray, useFormContext } from "react-hook-form"
-import { Role } from "@/types/role/response"
-
+import ReactSelect, { MultiValue } from "react-select"
 interface RoleProps {
   roles: Role[]
+  skills: Skill[]
 }
-export const ProjectPositions = ({ roles }: RoleProps) => {
+
+type OptionType = {
+  value: string
+  label: string
+}
+
+export const ProjectPositions = ({ roles, skills }: RoleProps) => {
   const { control } = useFormContext()
   const { fields, append, remove } = useFieldArray({
     control,
-    name: "positions",
+    name: "openPositionsOnProject",
   })
 
   return (
-    <Stack spacing={8} w="2xl" maxW="482px">
+    <Stack spacing={8} w="2xl" maxW="600">
       {fields.map((field, index) => (
         <Flex key={field.id} gap={4}>
           <Controller
-            name={`positions.${index}.roleId`}
+            name={`openPositionsOnProject.${index}.roleId`}
             control={control}
             render={({ field }) => (
               <FormControl>
@@ -56,7 +64,7 @@ export const ProjectPositions = ({ roles }: RoleProps) => {
             )}
           />
           <Controller
-            name={`positions.${index}.roleCount`}
+            name={`openPositionsOnProject.${index}.count`}
             control={control}
             rules={{
               required: "Role count is required",
@@ -67,11 +75,11 @@ export const ProjectPositions = ({ roles }: RoleProps) => {
             }}
             render={({ field }) => (
               <FormControl>
-                <FormLabel>Required member?</FormLabel>
+                <FormLabel>Amount</FormLabel>
                 <Input
                   placeholder="Select number for this role"
                   type="number"
-                  fontSize="xs"
+                  fontSize="l"
                   value={field.value}
                   onChange={field.onChange}
                   borderColor="#EBEDF0"
@@ -82,6 +90,51 @@ export const ProjectPositions = ({ roles }: RoleProps) => {
                   borderRadius="xl"
                   size="lg"
                   color="firma.text"
+                />
+              </FormControl>
+            )}
+          />
+          <Controller
+            name={`openPositionsOnProject.${index}.skills`}
+            control={control}
+            render={({ field }) => (
+              <FormControl>
+                <FormLabel>Skills on role</FormLabel>
+                <ReactSelect
+                  isMulti
+                  options={skills.map((s) => ({ value: s.id, label: s.name }))}
+                  value={skills
+                    .filter((s) => field.value?.includes(s.id))
+                    .map((s) => ({ value: s.id, label: s.name }))}
+                  onChange={(selected: MultiValue<OptionType>) =>
+                    field.onChange(selected.map((s) => s.value))
+                  }
+                  placeholder="Select skills"
+                  styles={{
+                    control: (base, state) => ({
+                      ...base,
+                      backgroundColor: "var(--chakra-colors-gray-50)",
+                      borderColor: state.isFocused
+                        ? "var(--chakra-colors-blue-500)"
+                        : "#EBEDF0",
+                      borderRadius: "0.75rem",
+                      minHeight: "48px",
+                      fontSize: "1rem",
+                      color: "var(--chakra-colors-firma-text)",
+                      boxShadow: state.isFocused
+                        ? "0 0 0 1px var(--chakra-colors-blue-500)"
+                        : base.boxShadow,
+                      "&:hover": {
+                        borderColor: state.isFocused
+                          ? "var(--chakra-colors-blue-500)"
+                          : "#EBEDF0",
+                      },
+                    }),
+                    placeholder: (base) => ({
+                      ...base,
+                      color: "var(--chakra-colors-firma-text)",
+                    }),
+                  }}
                 />
               </FormControl>
             )}
@@ -99,7 +152,7 @@ export const ProjectPositions = ({ roles }: RoleProps) => {
         </Flex>
       ))}
       <Flex justify="flex-end">
-        <Button onClick={() => append({ roleId: "", roleCount: 0 })}>
+        <Button onClick={() => append({ roleId: "", count: 0 })}>
           Add Position
         </Button>
       </Flex>
