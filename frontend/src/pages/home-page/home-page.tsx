@@ -67,18 +67,15 @@ export const HomePage = () => {
                 left={11}
                 width="100%"
                 height="100%"
-                bg="gray.700"
                 opacity={0.5}
-                zIndex={1}
                 borderRadius="md"
               />
               <Links
                 id="varausapp"
                 src={people}
                 text="Varaus App"
-                href="#"
-                position="relative"
-                zIndex={2}
+                href={`/varaus-app`}
+                position="absolute"
               />
             </Box>
             <Box
