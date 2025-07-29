@@ -18,7 +18,14 @@ const getCourseById = async (req: Request, res: Response) => {
 
   const course = await courseService.getById({ id: courseId })
 
-  res.status(StatusCodes.OK).json(course)
+  const { coursesOnStudent, ...data } = course
+
+  const mappedStudents = coursesOnStudent.map((t) => ({
+    name: t.student.firstName + " " + t.student.lastName,
+  }))
+
+  const response = { ...data, studentsOnCourse: mappedStudents }
+  res.status(StatusCodes.OK).json(response)
 }
 
 const getCourseByUserId = async (req: Request, res: Response) => {

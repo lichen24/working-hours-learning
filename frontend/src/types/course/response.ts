@@ -7,7 +7,14 @@ export interface Course {
   isInternship: boolean
   requiredHours: number
   priorityIndex: number
+  startDate: string | null
+  endDate: string | null
   status: CourseStatus
+  studentsOnCourse: CourseStudent[]
+}
+
+export interface CourseStudent {
+  name: string
 }
 
 export interface CourseUsersCount {

@@ -477,7 +477,10 @@ export const hardcodedSkills = [
   },
 ]
 
-export const hardcodedCourse: CreateCourseSeed[] = [
+export const hardcodedCourse: Omit<
+  CreateCourseSeed,
+  "startDate" | "endDate"
+>[] = [
   {
     id: "intern",
     name: "Internship",

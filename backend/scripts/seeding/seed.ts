@@ -514,7 +514,24 @@ const createNotifications = async () => {
 
 // Create courses
 const createCourses = async () => {
-  await client.course.createMany({ data: hardcodedCourse })
+  const date = new Date()
+  date.setFullYear(date.getFullYear())
+  date.setMonth(date.getMonth() - 4)
+
+  const courseData = hardcodedCourse.map((t) => {
+    const startDate = faker.date.between({
+      from: date,
+      to: "30-12-2025",
+    })
+    const endDate = faker.date.soon({ refDate: startDate, days: 200 })
+    return {
+      ...t,
+      startDate,
+      endDate,
+    }
+  })
+
+  await client.course.createMany({ data: courseData })
   console.log("Created courses")
 }
 
