@@ -25,7 +25,7 @@ applicationRouter.get(
 
 // Fetch all open applications
 applicationRouter.get(
-  "/open",
+  "/open/all",
   authMiddleware.verifyOrThrow,
   permissionMiddleware.isAdmin,
   applicationController.getAllOpenApplications
