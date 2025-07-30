@@ -7,7 +7,6 @@ import { StatusCodes } from "http-status-codes"
 import { toSvg } from "jdenticon"
 import path from "path"
 import { z } from "zod"
-import env from "../../utils/env"
 import { RequestError } from "../../utils/errors"
 import { courseService } from "../course/course.service"
 import { USER_PROFILE_IMAGES, userService } from "./user.service"
@@ -217,15 +216,13 @@ const updateManyUserAvailability = async (req: Request, res: Response) => {
 }
 
 const confirmUserEmail = async (req: Request, res: Response) => {
-  const query = req.body as z.infer<
+  const query = req.query as z.infer<
     typeof userValidator.confirmUserEmailValidator
   >["query"]
 
-  await userService.confirmUserEmail(query.userId, query.token)
+  await userService.confirmUserEmail(query.token)
 
-  // When a user opens an email confirmation link,
-  // it redirects them to the front page
-  res.redirect(env.FRONTEND_HOST)
+  res.sendStatus(StatusCodes.OK)
 }
 
 const deleteUserById = async (req: Request, res: Response) => {

@@ -141,17 +141,14 @@ const updateProfile = async (
 }
 
 // Confirm a user's email
-const confirmEmail = async (userId: string, token: string) => {
+const confirmEmail = async (token: string) => {
   try {
     const response = await API.put<void>("/api/v1/user/confirm-email", null, {
-      params: { userId, token },
+      params: { token },
     })
-    return response.data
+    return response
   } catch (error) {
-    console.error(
-      `Failed to confirm email for user ID '${userId}' with token '${token}':`,
-      error
-    )
+    console.error(`Failed to confirm email with token '${token}':`, error)
     throw error
   }
 }
