@@ -1,10 +1,10 @@
 import { projectAPI } from "@/services/API/project"
+import { PaginationFilter } from "@/types/pagination/response.ts"
 import { AdminProjectsPaginated } from "@/types/project/response"
 import { Td, Tr } from "@chakra-ui/react"
 import { keepPreviousData, useQuery } from "@tanstack/react-query"
 import { projectStatusTag } from "../project-status-tag"
 import { projectTypeTag } from "../project-type-tag"
-import { PaginationFilter } from "@/types/pagination/response.ts"
 
 const projectQuery = (
   offset: number,
@@ -12,7 +12,7 @@ const projectQuery = (
   filters: PaginationFilter
 ) => ({
   queryKey: ["projects", offset, take, filters],
-  queryFn: () => projectAPI.getAdminPaginated(offset, take, filters),
+  queryFn: () => projectAPI.getAllAdmin(offset, take, filters),
   placeholderData: keepPreviousData,
 })
 
