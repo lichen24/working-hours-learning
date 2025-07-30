@@ -61,15 +61,6 @@ export const HomePage = () => {
               width={{ base: "100%", md: "30%" }}
               mb={{ base: 4, md: 0 }}
             >
-              <Box
-                position="absolute"
-                top={0}
-                left={11}
-                width="100%"
-                height="100%"
-                opacity={0.5}
-                borderRadius="md"
-              />
               <Links
                 id="varausapp"
                 src={people}
@@ -83,17 +74,6 @@ export const HomePage = () => {
               width={{ base: "100%", md: "30%" }}
               mb={{ base: 4, md: 0 }}
             >
-              <Box
-                position="absolute"
-                top={0}
-                left={11}
-                width="100%"
-                height="100%"
-                bg="gray.700"
-                opacity={0.5}
-                zIndex={1}
-                borderRadius="md"
-              />
               <Links
                 id="workinghourapp"
                 src={clock}
@@ -101,6 +81,7 @@ export const HomePage = () => {
                 href="#"
                 position="relative"
                 zIndex={2}
+                disabled={true}
               />
             </Box>
           </Box>
