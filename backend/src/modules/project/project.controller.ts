@@ -165,6 +165,9 @@ const createProject = async (req: Request, res: Response) => {
         })),
       },
     },
+    skillsInProject: {
+      create: skills.map((skillId) => ({ skillId })),
+    },
     openPositionsOnProject: {
       create: openPositionsOnProject.map((pos) => ({
         roleId: pos.roleId,
