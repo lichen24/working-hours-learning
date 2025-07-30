@@ -93,13 +93,14 @@ const main = async () => {
   await createVarausappData()
 }
 // Create languages
-const createLanguages = async () => {
+export const createLanguages = async () => {
   await client.language.createMany({
     data: [
-      { lang: "fin", name: "finnish" },
-      { lang: "eng", name: "english" },
+      { lang: "FIN", name: "Finnish" },
+      { lang: "ENG", name: "English" },
     ],
   })
+  console.log("Created languages")
 }
 
 // Create default study tracks
@@ -904,11 +905,13 @@ const createVarausappData = async () => {
   console.log("Created VarausApp reservables")
 }
 
-main()
-  .catch((e) => {
-    console.error(e)
-    process.exit(1)
-  })
-  .finally(async () => {
-    await client.$disconnect()
-  })
+if (require.main === module) {
+  main()
+    .catch((e) => {
+      console.error(e)
+      process.exit(1)
+    })
+    .finally(async () => {
+      await client.$disconnect()
+    })
+}

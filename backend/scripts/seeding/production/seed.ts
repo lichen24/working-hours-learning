@@ -7,6 +7,7 @@ import {
   hardcodedSkills,
   hardcodedStudyTracks,
 } from "../data"
+import { createLanguages } from "../seed.ts"
 import { generateReservables } from "../varausapp-data.ts"
 import {
   hardcodedAccounts,
@@ -199,17 +200,6 @@ const createVarausappData = async () => {
   })
 
   console.log("Created VarausApp reservables")
-}
-
-// Create languages
-const createLanguages = async () => {
-  await client.language.createMany({
-    data: [
-      { lang: "FIN", name: "Finnish" },
-      { lang: "ENG", name: "English" },
-      { lang: "SWE", name: "Swedish" },
-    ],
-  })
 }
 
 main()
