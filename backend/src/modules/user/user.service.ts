@@ -251,12 +251,11 @@ const create = async (
     },
   })
 
-  // TODO: Needs refactoring
-  if (env.REQUIRE_EMAIL_CONFIRMATION) {
+  if (env.REQUIRE_EMAIL_CONFIRMATION === true) {
     await emailUtils.sendMail({
       email: input.username,
       subject: "Confirm your email",
-      text: `Click on the link to confirm your email: ${env.BACKEND_HOST}/api/v1/user/confirm-email?token=${emailConfirmationToken}?userId=${account.id}`,
+      text: `Click on the link to confirm your email: ${env.FRONTEND_HOST}/verify-email?token=${emailConfirmationToken}`,
     })
   }
   return account.id
@@ -329,7 +328,7 @@ const createAsAdmin = async (
     await emailUtils.sendMail({
       email: input.username,
       subject: "Confirm your email",
-      text: `Click on the link to confirm your email: ${env.BACKEND_HOST}/api/v1/user/confirm-email?token=${emailConfirmationToken}?userId=${account.id}`,
+      text: `Click on the link to confirm your email: ${env.FRONTEND_HOST}/verify-email?token=${emailConfirmationToken}`,
     })
   }
 
@@ -398,13 +397,22 @@ const updateManyUserAvailability = async (
   await client.user.updateMany({ where, data })
 }
 
-const confirmUserEmail = async (userId: string, token: string) => {
-  await client.account.update({
-    where: { id: userId },
+const confirmUserEmail = async (token: string) => {
+  const confirmedToken = await client.accountConfirmationToken.findFirstOrThrow(
+    {
+      where: { token: token },
+    }
+  )
+  console.log("Confirmed token: ", confirmedToken)
+
+  const updatedAccount = await client.account.update({
+    where: { id: confirmedToken.accountId },
     data: {
       isEmailConfirmed: true,
     },
   })
+
+  console.log("Updated account: ", updatedAccount)
 
   await client.accountConfirmationToken.delete({ where: { token } })
 }
