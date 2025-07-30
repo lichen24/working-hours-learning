@@ -100,6 +100,7 @@ export const ProjectPage = () => {
                   <ApplyPositionForm
                     ref={formRef} // Reference to trigger form submission
                     openPositions={project.openPositionsOnProject} // Pass openPositions to the form
+                    closeModal={closeModal}
                   />
                 </ModalBody>
                 <ModalFooter justifyContent="center">
