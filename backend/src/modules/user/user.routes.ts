@@ -75,6 +75,13 @@ userRouter.post(
   userController.resetPassword
 )
 
+// Confirm a user's email
+userRouter.put(
+  "/confirm-email",
+  validator(userValidator.confirmUserEmailValidator),
+  userController.confirmUserEmail
+)
+
 // Update a user by ID
 userRouter.put(
   "/:userId",
@@ -90,13 +97,6 @@ userRouter.put(
   permissionMiddleware.isAdmin,
   validator(userValidator.updateManyUserAvailabilityValidator),
   userController.updateManyUserAvailability
-)
-
-// Confirm a user's email
-userRouter.put(
-  "/confirm-email",
-  validator(userValidator.confirmUserEmailValidator),
-  userController.confirmUserEmail
 )
 
 // Delete a user by ID

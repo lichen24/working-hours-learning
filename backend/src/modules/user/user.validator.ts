@@ -122,7 +122,6 @@ const updateManyUserAvailabilityValidator = z.object({
 const confirmUserEmailValidator = z.object({
   query: z.object({
     token: z.string(),
-    userId: z.string(),
   }),
 })
 

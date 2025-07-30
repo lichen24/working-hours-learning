@@ -66,14 +66,9 @@ Content-Type: application/json
 }
 
 
-### Email confirmation route // Currently not functional
-PUT http://localhost:3001/api/v1/user/confirm-email
-Content-Type: application/json
+### Email confirmation route
+PUT http://localhost:3001/api/v1/user/confirm-email?token=faketoken
 
-{
-    "token": "fakeToken",
-    "userId": "superAdmin"
-}
 
 ### Delete user
 DELETE http://localhost:3001/api/v1/user/delete/super_admin
