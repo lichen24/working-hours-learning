@@ -12,6 +12,7 @@ import {
 } from "@chakra-ui/react"
 import { Link } from "@tanstack/react-router"
 import { useEffect, useState } from "react"
+import { ProjectType } from "@/types/project/enums.ts"
 
 interface Props {
   profileId: string
@@ -20,8 +21,8 @@ interface Props {
 interface CurrentProjects {
   id: string
   projectName: string
-  type: string
-  role: string[]
+  type: ProjectType
+  role: [{ id: string; name: string }]
   startDate: Date
 }
 
@@ -129,14 +130,14 @@ export const CurrentProjects = ({ profileId }: Props) => {
 
                     <Td border={border} fontWeight={"medium"} fontSize={"14px"}>
                       {role.map((r, index) => (
-                        <span key={r}>
-                          {r}
+                        <span key={r.id}>
+                          {r.name}
                           {index < role.length - 1 && ", "}
                         </span>
                       ))}
                     </Td>
                     <Td border={border} fontWeight={"medium"} fontSize={"14px"}>
-                      {type === "Internal" ? (
+                      {type === ProjectType.INTERNAL ? (
                         <Flex
                           bg={"#FBECD1"}
                           borderRadius={"full"}
