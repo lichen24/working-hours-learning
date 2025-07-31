@@ -78,7 +78,7 @@ export const CreateTable = ({ data, topicTitle }: Props) => {
                       <Td border={border} left={"-10px"} position={"relative"}>
                         <Flex wrap={"wrap"}>
                           {roles.map((role) => {
-                            return <Tag key={role} text={role} />
+                            return <Tag key={role.id} text={role.name} />
                           })}
                         </Flex>
                       </Td>

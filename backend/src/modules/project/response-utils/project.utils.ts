@@ -13,6 +13,7 @@ const projectSelectInput = Prisma.validator<Prisma.ProjectSelect>()({
   id: true,
   name: true,
   description: true,
+  projectOwner: true,
   languages: {
     select: {
       language: true,
@@ -40,7 +41,12 @@ const projectSelectInput = Prisma.validator<Prisma.ProjectSelect>()({
               account: { select: { username: true } },
             },
           },
-          roleId: true,
+          role: {
+            select: {
+              id: true,
+              name: true,
+            },
+          },
         },
       },
     },
@@ -102,12 +108,18 @@ const projectResponseMap = (project: PrismaProjectPayload) => {
     firstName: member.user.firstName,
     lastName: member.user.lastName,
     email: member.user.account.username,
-    roles: latestProjectPhase.projectMembers.reduce((acc: string[], mem) => {
-      if (mem.user.id == member.user.id) {
-        acc.push(mem.roleId)
-      }
-      return acc
-    }, []),
+    roles: latestProjectPhase.projectMembers.reduce(
+      (acc: { id: string; name: string }[], mem) => {
+        if (mem.user.id === member.user.id) {
+          acc.push({
+            id: mem.role.id,
+            name: mem.role.name,
+          })
+        }
+        return acc
+      },
+      []
+    ),
 
     status: member.leftAt
       ? ProjectMemberStatus.INACTIVE
@@ -140,6 +152,7 @@ const projectResponseMap = (project: PrismaProjectPayload) => {
     description: project.description,
     type: project.type,
     status: project.status,
+    projectOwner: project.projectOwner,
 
     languages: project.languages.map((language) => language.language),
 
