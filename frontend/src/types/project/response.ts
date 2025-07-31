@@ -1,5 +1,5 @@
-import { ProjectMemberStatus, ProjectStatus, ProjectType } from "./enums"
 import { Pagination } from "@/types/pagination/response.ts"
+import { ProjectMemberStatus, ProjectStatus, ProjectType } from "./enums"
 
 export interface AdminProjects {
   id: string
@@ -26,7 +26,7 @@ export interface ProjectMemberOnProject {
   firstName: string
   lastName: string
   email: string
-  roles: string[]
+  roles: [{ id: string; name: string }]
   status: ProjectMemberStatus
   joinedAt: Date
   leftAt: Date | null
@@ -72,6 +72,7 @@ export interface Project {
   id: string
   name: string
   description: string
+  projectOwner: string
   type: ProjectType
   status: ProjectStatus
   languages: LanguageOnProject[]
@@ -97,7 +98,7 @@ export interface ProjectMember {
   firstName: string
   lastName: string
   email: string
-  roles: string[]
+  roles: [{ id: string; name: string }]
   status: ProjectMemberStatus
   joinedAt: Date
   leftAt: Date | null

@@ -124,9 +124,9 @@ export const ProjectPage = () => {
         <Flex align={"center"} w={"100%"} wrap={"wrap"} p={"20px"} pt={0}>
           <Flex shrink={0}>
             <Text color={"firma.shade"} pr={2}>
-              Product Owner:
+              Project Owner:
             </Text>
-            {/* FIXME: add product owner once it's made */}
+            <Text pr={4}>{project.projectOwner}</Text>
           </Flex>
 
           <Flex shrink={0}>
@@ -138,7 +138,7 @@ export const ProjectPage = () => {
                 ({ userId, roles, status, firstName, lastName }) => {
                   if (
                     roles.some(
-                      (role) => role.toLowerCase() === "scrum master"
+                      (role) => role.name.toLowerCase() === "scrum master"
                     ) &&
                     status.toLowerCase() === "active"
                   ) {
