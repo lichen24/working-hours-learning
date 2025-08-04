@@ -96,7 +96,6 @@ export const ApplicationDetailsModal = ({ application, onClose }: Props) => {
       deleteButton
       deleteButtonText="Decline"
       saveButtonText="Accept"
-      saveButtonVariant="green"
       onSave={() => {
         setOpenAcceptModal(true)
       }}
