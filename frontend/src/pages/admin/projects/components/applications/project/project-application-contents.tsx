@@ -1,9 +1,9 @@
 import CheckedIcon from "@/assets/admin-checked-icon.png"
-import TrashCanIcon from "@/assets/admin-delete-icon.png"
 import InspectIcon from "@/assets/admin-inspect-icon.png"
 import { ApplicationStatus } from "@/types/application/enums"
 import { Application } from "@/types/application/response"
 import { PaginationFilter } from "@/types/pagination/response"
+import { CloseIcon } from "@chakra-ui/icons"
 import { Divider, Flex, Img, Td, Tr } from "@chakra-ui/react"
 import { useState } from "react"
 import { ApplicationPriorityConfig } from "./application-priority-dropdown"
@@ -41,7 +41,7 @@ export const ProjectApplicationContents = ({ applications, filter }: Props) => {
           <Td>{app.body}</Td>
           <Td>{ApplicationPriorityConfig[app.priority].text}</Td>
           <Td>
-            <Flex h="1rem" gap="0.5rem" alignItems="center">
+            <Flex h="1rem" gap="8%" alignItems="center">
               <Img
                 src={InspectIcon}
                 alt="Inspect application icon"
@@ -66,12 +66,11 @@ export const ProjectApplicationContents = ({ applications, filter }: Props) => {
               {!declined && (
                 <>
                   <Divider orientation="vertical" />
-                  <Img
-                    src={TrashCanIcon}
-                    alt="Reject application icon"
-                    h="20px"
+                  <CloseIcon
+                    aria-label="Decline application icon"
+                    color="firma.red"
+                    h="16px"
                     cursor="pointer"
-                    mr="1rem"
                     onClick={() => {
                       setOpenDeclineModal(true)
                       setApplicationId(app.id)

@@ -32,14 +32,7 @@ export const ProjectApplicationControls = ({
   }
 
   return (
-    <Flex
-      alignItems="center"
-      justify="space-between"
-      w="full"
-      wrap="wrap"
-      px="1%"
-      py="0"
-    >
+    <Flex alignItems="center" justify="space-between" w="full" wrap="wrap">
       <EntriesDropDown setTake={setTake} />
 
       <Flex alignItems="center" gap="3%">

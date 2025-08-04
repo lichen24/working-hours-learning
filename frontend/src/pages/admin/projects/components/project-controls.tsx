@@ -1,12 +1,11 @@
-import { Flex } from "@chakra-ui/react"
-import { SearchBar } from "../../components/searchbar"
-import { EntriesDropDown } from "../../components/entries-drop-down"
-import { ProjectStatusDropdown } from "./project-status-dropdown"
-import React from "react"
-import { ProjectStatus } from "@/types/project/enums"
-import { ProjectTypeDropdown } from "./project-type-dropdown"
-import { ProjectType } from "@/types/project/enums"
 import { PaginationFilter } from "@/types/pagination/response.ts"
+import { ProjectStatus, ProjectType } from "@/types/project/enums"
+import { Flex } from "@chakra-ui/react"
+import React from "react"
+import { EntriesDropDown } from "../../components/entries-drop-down"
+import { SearchBar } from "../../components/searchbar"
+import { ProjectStatusDropdown } from "./project-status-dropdown"
+import { ProjectTypeDropdown } from "./project-type-dropdown"
 
 interface Props {
   setTake: (take: number) => void
@@ -54,7 +53,6 @@ export const ProjectControls = ({ setTake, setFilter }: Props) => {
       gap={8}
       alignItems="center"
       justify="space-between"
-      py="10px"
       wrap="wrap"
       w="100%"
     >
