@@ -5,14 +5,27 @@ import {
 import {
   Application,
   ApplicationOpenPosition,
+  ApplicationsPaginated,
 } from "@/types/application/response"
+import { PaginationFilter } from "@/types/pagination/response"
+import { buildPaginationParams } from "@/utils/build-pagination-params.ts"
 import { safePathParam } from "@/utils/safe-path-param"
 import { API } from "../config"
 
 // Fetch all applications
-const getAll = async () => {
+const getAll = async (
+  offset?: number,
+  take?: number,
+  filters?: PaginationFilter
+) => {
   try {
-    const response = await API.get<Application[]>("/api/v1/application")
+    const params = buildPaginationParams(offset, take, filters)
+    const response = await API.get<ApplicationsPaginated>(
+      "/api/v1/application",
+      {
+        params,
+      }
+    )
     return response.data
   } catch (error) {
     console.error("Failed to fetch all applications:", error)
@@ -160,6 +173,38 @@ const updateById = async (
   }
 }
 
+// Accept an application by ID
+const acceptById = async (applicationId: string) => {
+  try {
+    const response = await API.put<void>(
+      `/api/v1/application/${safePathParam(applicationId)}/accept`
+    )
+    return response.data
+  } catch (error) {
+    console.error(
+      `Failed to accept application with ID '${applicationId}':`,
+      error
+    )
+    throw error
+  }
+}
+
+// Decline an application by ID
+const declineById = async (applicationId: string) => {
+  try {
+    const response = await API.put<void>(
+      `/api/v1/application/${safePathParam(applicationId)}/reject`
+    )
+    return response.data
+  } catch (error) {
+    console.error(
+      `Failed to decline application with ID '${applicationId}':`,
+      error
+    )
+    throw error
+  }
+}
+
 // Delete an application by ID
 const deleteById = async (applicationId: string) => {
   try {
@@ -181,6 +226,8 @@ export const applicationAPI = {
   getAll,
   getById,
   updateById,
+  acceptById,
+  declineById,
   deleteById,
   getAllOpen,
   getCountOfOpenApplications,

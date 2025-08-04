@@ -1,8 +1,8 @@
+import { PaginationFilter } from "@/types/pagination/response.ts"
 import { useState } from "react"
 import { AdminTable } from "../../../components/admin-table"
-import { ApplicationContents } from "./application-contents"
 import { ProjectControls } from "../project-controls"
-import { PaginationFilter } from "@/types/pagination/response.ts"
+import { ApplicationContents } from "./application-contents"
 
 export const ApplicationsTable = () => {
   const [offset, setOffset] = useState<number>(0)

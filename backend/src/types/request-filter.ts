@@ -90,8 +90,25 @@ export const filterRoleSkillSchema = {
   orderBy: z.enum(["desc", "asc"]).optional(),
 }
 
+export const filterApplicationSchema = {
+  filter: z.string().optional(),
+  take: z.number().int().optional(),
+  offset: z.number().int().optional(),
+  status: z.nativeEnum($Enums.ApplicationStatus).optional(),
+  priority: z.number({ coerce: true }).int().optional(),
+  project: z.string().optional(),
+  projectType: z.nativeEnum($Enums.ProjectType).optional(),
+  sortBy: z.enum(["projectId", "appliedAt", "roleId", "priority"]).optional(),
+  orderBy: z.enum(["asc", "desc"]).optional(),
+}
+
+type ZodFilterApplicationsSchema = z.infer<
+  z.ZodObject<typeof filterApplicationSchema>
+>
 type ZodFilterUserSchema = z.infer<z.ZodObject<typeof filterUserSchema>>
 type ZodFilterProjectSchema = z.infer<z.ZodObject<typeof filterProjectSchema>>
 
+export type FilterApplicationSchema<T = object> = ZodFilterApplicationsSchema &
+  T
 export type FilterAllUsersWithQuery<T = object> = ZodFilterUserSchema & T
 export type FilterAllProjectsWithQuery<T = object> = ZodFilterProjectSchema & T

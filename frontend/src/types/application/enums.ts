@@ -13,3 +13,9 @@ export enum RoleType {
   MARKETING = "MARKETING",
   QA = "QA",
 }
+
+export enum ApplicationPriority {
+  PRIMARY = 2,
+  SECONDARY = 1,
+  TERTIARY = 0,
+}
