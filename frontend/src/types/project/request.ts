@@ -36,3 +36,8 @@ export interface NoteCreatePayload {
 export interface NoteUpdatePayload {
   note: string
 }
+
+export interface AddStudentToProjectPayload {
+  userId: string
+  roleId: string
+}

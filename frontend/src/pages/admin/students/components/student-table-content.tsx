@@ -1,13 +1,14 @@
+import GraduateIcon from "@/assets/admin-graduate-icon.png"
+import InspectIcon from "@/assets/admin-inspect-icon.png"
 import { userAPI } from "@/services/API/user"
 import { Student } from "@/types/user/response"
 import { displayErrorToast } from "@/utils/toast-manager"
 import { CheckIcon } from "@chakra-ui/icons"
 import { Checkbox, Flex, Img, Switch, Td, Text, Tr } from "@chakra-ui/react"
-import GraduateIcon from "../../../../assets/admin-graduate-icon.png"
-import InspectIcon from "../../../../assets/admin-inspect-icon.png"
 
 interface Props {
   students: Student[]
+  viewProfile: (student: Student) => void
   selectedStudents: string[]
   setSelectedStudents: (ids: string[]) => void
 }
@@ -15,9 +16,11 @@ interface Props {
 // Table contents for active and inactive students
 export const StudentTableContent = ({
   students,
+  viewProfile,
   selectedStudents,
   setSelectedStudents,
 }: Props) => {
+  // Update student availability when the switch is clicked
   const handleAvailabilitySwitch = async (
     studentId: string,
     availableStatus: boolean
@@ -87,7 +90,13 @@ export const StudentTableContent = ({
       <Td>{student.user?.studentProfile?.graduationDate ? "Yes" : "No"}</Td>
       <Td>
         <Flex gap="10px">
-          <Img src={InspectIcon} alt="Inspect student icon" h="20px" />
+          <Img
+            onClick={() => viewProfile(student)}
+            cursor="pointer"
+            src={InspectIcon}
+            alt="Inspect student icon"
+            h="20px"
+          />
           <Img src={GraduateIcon} alt="Graduate student icon" h="20px" />
         </Flex>
       </Td>

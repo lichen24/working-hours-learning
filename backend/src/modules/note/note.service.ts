@@ -6,14 +6,16 @@ const getAllNotes = async () => {
   return notes
 }
 
-const getNotesByUser = async (unique: Prisma.NoteWhereUniqueInput) => {
-  const notes = await client.note.findUniqueOrThrow({ where: unique })
+const getNotesByUser = async (userId: string) => {
+  const notes = await client.note.findMany({
+    where: { userTarget: userId },
+  })
   return notes
 }
 
 const getLatestNote = async (input: Prisma.NoteWhereInput) => {
   let note = await client.note.findFirst({
-    where: { targetUsername: input.targetUsername },
+    where: input,
     select: {
       id: true,
       note: true,
