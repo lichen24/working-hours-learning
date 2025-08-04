@@ -14,18 +14,17 @@ import {
 } from "@chakra-ui/react"
 import { faBars, faSignOutAlt, faUser } from "@fortawesome/free-solid-svg-icons"
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome"
-import { Link, useRouter } from "@tanstack/react-router"
+import { Link } from "@tanstack/react-router"
 import { useAuth } from "../../hooks/use-auth"
 import { NavbarRoutes } from "./navbar-routes"
 
 interface Props {
   available: boolean
-  setAvailable: (available: boolean) => void
+  toggleAvailability: () => void
 }
 
-export const HamburgerMenu = ({ available, setAvailable }: Props) => {
+export const HamburgerMenu = ({ available, toggleAvailability }: Props) => {
   const { isOpen, onOpen, onClose } = useDisclosure()
-  const router = useRouter()
   const { user, signOut } = useAuth()
 
   return (
@@ -89,7 +88,7 @@ export const HamburgerMenu = ({ available, setAvailable }: Props) => {
                 <Text mr={"10px"}>Available for a new project:</Text>
                 <Switch
                   defaultChecked={available}
-                  onChange={() => setAvailable(!available)}
+                  onChange={() => toggleAvailability()}
                 />
               </Flex>
 

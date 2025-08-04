@@ -1,4 +1,3 @@
-import { userAPI } from "@/services/API/user"
 import {
   Button,
   Flex,
@@ -24,25 +23,12 @@ import { CourseModal } from "./components/courses-modal"
 
 interface Props {
   available: boolean
-  setAvailable: (available: boolean) => void
+  toggleAvailability: () => void
 }
 
-export const ProfileMenu = ({ available, setAvailable }: Props) => {
+export const ProfileMenu = ({ available, toggleAvailability }: Props) => {
   const { user, signOut } = useAuth()
   const [openModal, setOpenModal] = useState(false)
-
-  // Handle user availability toggle
-  const handleAvailabilityChange = async () => {
-    const updateAvailable = !available
-    setAvailable(updateAvailable)
-    if (user?.id) {
-      try {
-        await userAPI.updateProfile(user.id, { isAvailable: updateAvailable })
-      } catch (err) {
-        console.error("Failed to update availability:", err)
-      }
-    }
-  }
 
   return (
     <Menu>
@@ -84,7 +70,11 @@ export const ProfileMenu = ({ available, setAvailable }: Props) => {
       <MenuList>
         <Flex align={"center"} mx={"12px"} pb={"16px"}>
           <Text mr={"10px"}>Available for a new project:</Text>
-          <Switch isChecked={available} onChange={handleAvailabilityChange} />
+          <Switch
+            isChecked={available}
+            onChange={toggleAvailability}
+            variant="green"
+          />
         </Flex>
 
         {user?.id && (
