@@ -21,6 +21,7 @@ import {
   SearchAndFilterElement,
 } from "../../components/search-bar/search-and-filter-element.tsx"
 import { ProjectContainer } from "./components/project-container.tsx"
+import { useUserAvailability } from "@/hooks/user-user-availability.ts"
 
 const projectQuery = (offset: number, filters: PaginationFilter) => ({
   queryKey: ["projects", offset, filters],
@@ -62,6 +63,7 @@ export const Projects = () => {
   const { data: roleResponse } = useQuery(roleQuery())
   const { data: skillResponse } = useQuery(skillQuery())
   const { data: languages } = useQuery(languageQuery())
+  const { available, toggleAvailability } = useUserAvailability()
 
   // Update data on search bar value change
   useEffect(() => {
@@ -201,7 +203,12 @@ export const Projects = () => {
                 Available for a new project:
               </Text>
 
-              <Switch size="md" variant="green" />
+              <Switch
+                size="md"
+                variant="green"
+                isChecked={available ?? false}
+                onChange={toggleAvailability}
+              />
             </Flex>
           </Flex>
 
