@@ -24,11 +24,78 @@ const getUser = async (unique: Prisma.AccountWhereUniqueInput) => {
   })
 }
 
-const getUsers = async (input: Prisma.UserWhereInput) => {
-  return await client.user.findMany({
-    where: input,
-    select: userUtils.accountSelectInput,
+const getAllUsers = async (filterOptions?: AllPaginatedUsersFilter) => {
+  const filter = {
+    take: filterOptions?.take,
+    offset: filterOptions?.offset ?? 0,
+    name: String(filterOptions?.name ?? ""),
+    sortBy: filterOptions?.sortBy ?? "privilege",
+    orderBy: filterOptions?.orderBy ?? "asc",
+  }
+
+  let orderBy = {}
+  if (filter.sortBy === "privilege") {
+    orderBy = [
+      { privilege: filter.orderBy },
+      { user: { lastName: "asc" } },
+      { user: { firstName: "asc" } },
+    ]
+  }
+
+  const splitNames = filter.name.trim().split(" ")
+
+  const conditions = {
+    user: {
+      OR: [
+        {
+          AND: [
+            {
+              firstName: {
+                contains: splitNames[0],
+                mode: Prisma.QueryMode.insensitive,
+              },
+            },
+            {
+              lastName: {
+                contains: splitNames?.[1] ?? "",
+                mode: Prisma.QueryMode.insensitive,
+              },
+            },
+          ],
+        },
+        {
+          AND: [
+            {
+              firstName: {
+                contains: splitNames?.[1] ?? "",
+                mode: Prisma.QueryMode.insensitive,
+              },
+            },
+            {
+              lastName: {
+                contains: splitNames[0],
+                mode: Prisma.QueryMode.insensitive,
+              },
+            },
+          ],
+        },
+      ],
+    },
+  }
+
+  const data = await client.account.findMany({
+    where: conditions,
+    select: userUtils.accountSimpleSelectInput,
+    ...(filter?.take && { take: filter.take }),
+    skip: filter.offset,
+    orderBy,
   })
+
+  const count = await client.account.count({
+    where: conditions,
+  })
+
+  return { data, count }
 }
 
 const getUserSimple = async (unique: Prisma.AccountWhereUniqueInput) => {
@@ -543,7 +610,7 @@ const updateUserPrivilege = async ({
 
 export const userService = {
   getUser,
-  getUsers,
+  getAllUsers,
   getUserSimple,
   getUsersSimple,
   getUserLogo,

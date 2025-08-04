@@ -49,7 +49,7 @@ export const filterUserSchema = {
   years: z.array(z.string()).optional(),
   offset: z.coerce.number().int().min(0).optional(),
   take: z.coerce.number().int().min(1).optional(),
-  sortBy: z.enum(["name", "availability"]).optional(),
+  sortBy: z.enum(["name", "availability", "privilege"]).optional(),
   orderBy: z.enum(["desc", "asc"]).optional(),
 }
 

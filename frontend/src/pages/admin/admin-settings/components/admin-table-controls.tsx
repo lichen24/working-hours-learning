@@ -32,7 +32,7 @@ export const AdminTableControls = ({
   }
 
   return (
-    <Flex gap="4%" flexWrap="wrap">
+    <Flex gap="4%" flexWrap="wrap" w="100%">
       <EntriesDropDown setTake={setTake} />
       {options.map((option) => (
         <Button

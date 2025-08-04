@@ -11,6 +11,7 @@ interface Props {
   borderColor?: string
   borderRadius?: string
   onChange: (e: React.ChangeEvent<HTMLInputElement>) => void
+  mt?: string
 }
 
 export const TextInput = ({
@@ -24,9 +25,10 @@ export const TextInput = ({
   borderColor = "gray.200",
   borderRadius = "full",
   w = "full",
+  mt = "2%",
 }: Props) => {
   return (
-    <FormControl mt="2%" isRequired={isRequired} h="3.2rem" w={w}>
+    <FormControl mt={mt} isRequired={isRequired} w={w}>
       <Flex>
         <Text
           textAlign="left"
@@ -49,7 +51,7 @@ export const TextInput = ({
         type={type}
         value={value}
         onChange={onChange}
-        h="full"
+        h="3.2rem"
         w="full"
         pl="1.5rem"
         borderRadius={borderRadius}
