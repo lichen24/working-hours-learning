@@ -1,9 +1,9 @@
-import React from "react"
-import { Flex, Button } from "@chakra-ui/react"
-import { SearchBar } from "../../components/searchbar"
-import { EntriesDropDown } from "../../components/entries-drop-down"
-import { Tabs } from "./admin-settings-table"
 import { PaginationFilter } from "@/types/pagination/response.ts"
+import { Button, Flex } from "@chakra-ui/react"
+import React from "react"
+import { EntriesDropDown } from "../../components/entries-drop-down"
+import { SearchBar } from "../../components/searchbar"
+import { Tabs } from "./admin-settings-table"
 
 interface Props {
   dataType: string
