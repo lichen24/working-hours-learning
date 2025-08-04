@@ -4,7 +4,7 @@ import { DropdownMenu } from "@/pages/admin/components/dropdown-menu"
 import { TextInput } from "@/pages/admin/components/text-input"
 import { roleAPI } from "@/services/API/role"
 import { RoleType } from "@/types/role/enums"
-import { Box, useMediaQuery, useToast } from "@chakra-ui/react"
+import { Box, useToast } from "@chakra-ui/react"
 import { useQueryClient } from "@tanstack/react-query"
 import { useState } from "react"
 
@@ -25,7 +25,6 @@ const roleTypeConfig = {
 export const CreateRoleModal = ({ closeModal }: Props) => {
   const toast = useToast()
   const queryClient = useQueryClient()
-  const [isBigScreen] = useMediaQuery("(min-width: 1920px)")
   const [role, setRole] = useState("")
   const [type, setType] = useState<RoleType>()
 
@@ -56,7 +55,6 @@ export const CreateRoleModal = ({ closeModal }: Props) => {
         closeModal={() => closeModal(false)}
         heading="Add Role"
         contentGap="1.5rem"
-        size={isBigScreen ? "4xl" : "2xl"}
         mb="1rem"
         px="1%"
         modalContent={
