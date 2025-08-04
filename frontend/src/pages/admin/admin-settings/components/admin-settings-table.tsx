@@ -1,17 +1,17 @@
-import { useEffect, useState } from "react"
+import { roleAPI } from "@/services/API/role.ts"
+import { skillAPI } from "@/services/API/skill.ts"
+import { userAPI } from "@/services/API/user.ts"
+import { PaginationFilter } from "@/types/pagination/response.ts"
+import { PaginatedSkills, Skill } from "@/types/skill/response.ts"
 import {
   keepPreviousData,
   useQuery,
   useQueryClient,
 } from "@tanstack/react-query"
+import { useEffect, useState } from "react"
 import { AdminTable } from "../../components/admin-table"
 import { AdminTableContent } from "./admin-table-content"
 import { AdminTableControls } from "./admin-table-controls"
-import { PaginationFilter } from "@/types/pagination/response.ts"
-import { userAPI } from "@/services/API/user.ts"
-import { roleAPI } from "@/services/API/role.ts"
-import { skillAPI } from "@/services/API/skill.ts"
-import { Skill, PaginatedSkills } from "@/types/skill/response.ts"
 
 export enum Tabs {
   USER_MANAGEMENT = "User Management",
@@ -118,8 +118,8 @@ export const AdminSettingsTable = ({ setActiveTab, activeTab }: Props) => {
       : activeTab === Tabs.ROLES
         ? [
             { title: "No" },
-            { title: "Name" },
-            { title: "Skills", icon: true },
+            { title: "Name", icon: true },
+            { title: "Role Type" },
             { title: "Action" },
           ]
         : [

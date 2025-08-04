@@ -1,16 +1,16 @@
 import { AdminModal } from "@/pages/admin/components/admin-modal"
 import { ConfirmationModal } from "@/pages/admin/components/confirmation-modal"
 import { TextInput } from "@/pages/admin/components/text-input"
+import { userAPI } from "@/services/API/user.ts"
 import { Account } from "@/types/user/response"
 import { Box, Flex } from "@chakra-ui/react"
-import { useState } from "react"
-import { DropdownMenu } from "../../components/dropdown-menu"
 import {
   keepPreviousData,
   useQuery,
   useQueryClient,
 } from "@tanstack/react-query"
-import { userAPI } from "@/services/API/user.ts"
+import { useState } from "react"
+import { DropdownMenu } from "../../components/dropdown-menu"
 
 interface UserProps {
   setEditUserModalOpen: (value: boolean) => void
@@ -143,6 +143,8 @@ export const EditUserModal = ({
               required
               borderRadius="2xl"
               w="40%"
+              matchWidth
+              closeOnSelect
             />
           </>
         }

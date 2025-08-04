@@ -26,9 +26,11 @@ interface DropdownMenuProps<T extends string | number> {
   onSelect: (key: T) => void
   showCheckbox?: boolean
   renderCheckbox?: (checked: boolean, itemKey: T) => React.ReactNode
+  closeOnSelect?: boolean
   bg?: string
   borderRadius?: string
   w?: string
+  matchWidth?: boolean
 }
 
 export const DropdownMenu = <T extends string | number>({
@@ -44,12 +46,14 @@ export const DropdownMenu = <T extends string | number>({
   bg = "white",
   borderRadius = "full",
   w = "200px",
+  matchWidth,
+  closeOnSelect = false,
 }: DropdownMenuProps<T>) => {
   const selectedItem = selectedKey ? options[selectedKey] : undefined
 
   return (
     <Box>
-      <Menu closeOnSelect={false}>
+      <Menu closeOnSelect={closeOnSelect} matchWidth={matchWidth}>
         {labelOnTop && (
           <Flex fontSize="sm" mb="1%" fontWeight="medium">
             <Text> {label} </Text>
