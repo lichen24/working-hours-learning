@@ -6,7 +6,7 @@ import { TextInput } from "@/pages/admin/components/text-input"
 import { roleAPI } from "@/services/API/role"
 import { RoleType } from "@/types/role/enums"
 import { Role } from "@/types/role/response"
-import { Box, useMediaQuery, useToast } from "@chakra-ui/react"
+import { Box, useToast } from "@chakra-ui/react"
 import { useQueryClient } from "@tanstack/react-query"
 import { useState } from "react"
 import { DeleteRoleModal } from "./delete-role-modal"
@@ -36,7 +36,6 @@ export const EditRoleModal = ({
   const [type, setType] = useState<RoleType>(selectedRole.type)
   const [openConfirmModal, setOpenConfirmModal] = useState(false)
   const [openDeleteModal, setOpenDeleteModal] = useState(false)
-  const [isBigScreen] = useMediaQuery("(min-width: 1920px)")
 
   const editRole = async () => {
     try {
@@ -89,7 +88,6 @@ export const EditRoleModal = ({
         deleteButton
         contentGap="1.5rem"
         mb="1rem"
-        size={isBigScreen ? "4xl" : "2xl"}
         px="1%"
         modalContent={
           <>

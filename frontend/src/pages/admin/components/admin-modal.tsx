@@ -194,6 +194,7 @@ export const AdminModal = ({
                   onClick={onDelete}
                   isDisabled={isDisabled}
                   isLoading={isLoading}
+                  variant="red"
                 >
                   {deleteButtonText}
                 </Button>
