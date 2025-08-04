@@ -18,36 +18,57 @@ interface DropdownMenuItem {
 
 interface DropdownMenuProps<T extends string | number> {
   title?: string
+  labelOnTop?: boolean
+  label?: string
+  required?: boolean
   options: Record<T, DropdownMenuItem>
   selectedKey?: T | null
   onSelect: (key: T) => void
   showCheckbox?: boolean
   renderCheckbox?: (checked: boolean, itemKey: T) => React.ReactNode
+  bg?: string
+  borderRadius?: string
+  w?: string
 }
 
 export const DropdownMenu = <T extends string | number>({
   title,
+  labelOnTop = false,
+  label,
+  required,
   options,
   selectedKey,
   onSelect,
   showCheckbox = false,
   renderCheckbox,
+  bg = "white",
+  borderRadius = "full",
+  w = "200px",
 }: DropdownMenuProps<T>) => {
   const selectedItem = selectedKey ? options[selectedKey] : undefined
 
   return (
     <Box>
       <Menu closeOnSelect={false}>
+        {labelOnTop && (
+          <Flex fontSize="sm" mb="1%" fontWeight="medium">
+            <Text> {label} </Text>
+            {required && <Text color="firma.red"> * </Text>}
+          </Flex>
+        )}
+
         <MenuButton
           as={Button}
           variant="white"
           borderColor="shade.200"
           color={selectedItem?.textColor ?? "black"}
           h="50px"
-          w="200px"
+          w={w}
           textAlign="left"
           _hover={{ boxShadow: "none" }}
           m={0}
+          bg={bg}
+          borderRadius={borderRadius}
         >
           <Flex
             fontSize="sm"

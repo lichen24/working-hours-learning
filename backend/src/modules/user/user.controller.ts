@@ -1,5 +1,5 @@
 import { permissionMap } from "@/utils/permission"
-import { Privilege } from "@prisma/client"
+import { $Enums, Privilege } from "@prisma/client"
 import crypto from "crypto"
 import { Request, Response } from "express"
 import fs from "fs"
@@ -56,6 +56,15 @@ const getUserById = async (req: Request, res: Response) => {
   res.status(StatusCodes.OK).json(userUtils.accountResponseMap(user, !!course))
 }
 
+const getAllUsers = async (req: Request, res: Response) => {
+  const query = req.query as z.infer<
+    typeof userValidator.getUsersAdminValidator
+  >["query"]
+
+  const users = await userService.getAllUsers(query)
+  res.status(StatusCodes.OK).json(users)
+}
+
 const getUsersAdminByActivityStatus = async (req: Request, res: Response) => {
   const query = req.query as z.infer<
     typeof userValidator.getUsersAdminValidator
@@ -84,6 +93,10 @@ const getUserProfileImageById = async (req: Request, res: Response) => {
   }
 
   return res.status(StatusCodes.OK).sendFile(logoPath)
+}
+
+const getPrivileges = (_: Request, res: Response) => {
+  res.json(Object.values($Enums.Privilege))
 }
 
 const createAccount = async (req: Request, res: Response) => {
@@ -279,9 +292,11 @@ const updateUserPrivilege = async (req: Request, res: Response) => {
 }
 
 export const userController = {
+  getAllUsers,
   getUserById,
   getUserProfileImageById,
   getUsersAdminByActivityStatus,
+  getPrivileges,
   createAccount,
   createAccountAdmin,
   updateUserById,

@@ -31,7 +31,7 @@ const userQuery = (
   filters: PaginationFilter
 ) => ({
   queryKey: ["users", offset, take, filters],
-  queryFn: () => userAPI.getAllStudents(offset, take, filters),
+  queryFn: () => userAPI.getAll(offset, take, filters),
   placeholderData: keepPreviousData,
   enabled: activeTab === Tabs.USER_MANAGEMENT,
 })
@@ -111,21 +111,21 @@ export const AdminSettingsTable = ({ setActiveTab, activeTab }: Props) => {
     activeTab === Tabs.USER_MANAGEMENT
       ? [
           { title: "No" },
-          { title: "Name", icon: true },
-          { title: "User Group" },
+          { title: "Name" },
+          { title: "User Group", icon: true },
           { title: "Action" },
         ]
       : activeTab === Tabs.ROLES
         ? [
             { title: "No" },
-            { title: "Name", icon: true },
-            { title: "Skills" },
+            { title: "Name" },
+            { title: "Skills", icon: true },
             { title: "Action" },
           ]
         : [
             { title: "No" },
-            { title: "Name", icon: true },
-            { title: "Skill Type" },
+            { title: "Name" },
+            { title: "Skill Type", icon: true },
             { title: "Action" },
           ]
 

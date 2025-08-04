@@ -1,10 +1,36 @@
 import { PaginationFilter } from "@/types/pagination/response"
 import { FormatType } from "@/types/user/enums"
 import { UserCreatePayload, UserUpdatePayload } from "@/types/user/request"
-import { StudentAdminResponse, User, UserSimple } from "@/types/user/response"
+import {
+  StudentAdminResponse,
+  User,
+  UserSimple,
+  UserAdminResponse,
+} from "@/types/user/response"
 import { buildPaginationParams } from "@/utils/build-pagination-params.ts"
 import { safePathParam } from "@/utils/safe-path-param"
 import { API } from "../config"
+
+// Fetch all users with pagination offset and take
+const getAll = async (
+  offset?: number,
+  take?: number,
+  filters?: PaginationFilter
+) => {
+  try {
+    const params = buildPaginationParams(offset, take, filters)
+    const response = await API.get<UserAdminResponse>("/api/v1/user/", {
+      params,
+    })
+    return response.data
+  } catch (error) {
+    console.error(
+      `Failed to fetch paginated active students with offset '${offset}' and take '${take}':`,
+      error
+    )
+    throw error
+  }
+}
 
 // Fetch a user by ID
 const getById = async <T extends FormatType>(userId: string, format: T) => {
@@ -60,6 +86,17 @@ const getAllStudents = async (
       `Failed to fetch paginated active students with offset '${offset}' and take '${take}':`,
       error
     )
+    throw error
+  }
+}
+
+// Fetch all privileges
+const getPrivileges = async () => {
+  try {
+    const response = await API.get<string[]>("/api/v1/user/admin/privileges")
+    return response.data
+  } catch (error) {
+    console.error(`Failed to get all privileges:`, error)
     throw error
   }
 }
@@ -140,6 +177,23 @@ const updateProfile = async (
   }
 }
 
+// Update a user's privilege by ID
+const updatePrivilege = async (userId: string, privilege: string) => {
+  try {
+    const response = await API.put<void>(
+      `/api/v1/user/privilege-update/${safePathParam(userId)}`,
+      { newPrivilege: privilege }
+    )
+    return response.data
+  } catch (error) {
+    console.error(
+      `Failed to update profile privilege for user ID '${userId}':`,
+      error
+    )
+    throw error
+  }
+}
+
 // Confirm a user's email
 const confirmEmail = async (token: string) => {
   try {
@@ -167,13 +221,16 @@ const deleteById = async (userId: string) => {
 }
 
 export const userAPI = {
+  getAll,
   create,
   createAsAdmin,
   getById,
   updateProfile,
+  updatePrivilege,
   deleteById,
   getProfileImageById,
   getAllStudents,
+  getPrivileges,
   confirmEmail,
   sendPasswordResetRequest,
   resetPasswordWithToken,

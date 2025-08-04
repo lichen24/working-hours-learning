@@ -1,4 +1,5 @@
 import { Privilege } from "./enums"
+import { Pagination } from "@/types/pagination/response.ts"
 
 export interface RoleOnUser {
   id: string
@@ -36,6 +37,12 @@ export interface User {
   roles: RoleOnUser[]
   skills: SkillOnUser[]
   studentProfile: StudentProfileOnUser | null
+}
+
+export interface Account {
+  id: string
+  privilege: string
+  user: User
 }
 
 export interface StudentProfileOnUserSimple {
@@ -97,7 +104,6 @@ export interface ExtendedApplicant extends UserOnStudent {
   appliedAt?: Date
 }
 
-export interface StudentAdminResponse {
-  data: Student[]
-  count: number
-}
+export interface StudentAdminResponse extends Pagination<Student> {}
+
+export interface UserAdminResponse extends Pagination<Account> {}

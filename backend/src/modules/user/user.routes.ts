@@ -11,6 +11,14 @@ export const userRouter = express.Router()
 // Student Profile routes
 userRouter.use("/student-profile", studentProfileRouter)
 
+// Fetch all roles
+userRouter.get(
+  "/",
+  authMiddleware.verifyOrThrow,
+  validator(userValidator.getUsersAdminValidator),
+  userController.getAllUsers
+)
+
 // Fetch a user by ID
 userRouter.get(
   "/:userId",
@@ -34,6 +42,14 @@ userRouter.get(
   permissionMiddleware.isAdmin,
   validator(userValidator.getUsersAdminValidator),
   userController.getUsersAdminByActivityStatus
+)
+
+// Fetch user privileges
+userRouter.get(
+  "/admin/privileges",
+  authMiddleware.verifyOrThrow,
+  permissionMiddleware.isAdmin,
+  userController.getPrivileges
 )
 
 // Create a new user
