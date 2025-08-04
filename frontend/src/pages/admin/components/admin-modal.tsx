@@ -4,6 +4,7 @@ import {
   Divider,
   Flex,
   Heading,
+  Img,
   Modal,
   ModalBody,
   ModalCloseButton,
@@ -16,21 +17,28 @@ import {
 
 interface Props {
   closeModal: (value: boolean) => void
+  heading: string
+  modalContent: React.ReactNode
   h?: string
   w?: string
   minW?: string
   size?: string
   centerModal?: boolean
-  heading: string
   headingItem?: React.ReactNode
   headingColor?: string
+  headingButton?: boolean
+  headingButtonIcon?: string
+  headingButtonIconAlt?: string
+  handleHeadingButton?: () => void
   centerHeading?: boolean
   centerContent?: boolean
-  modalContent: React.ReactNode
+  mt?: string
   contentW?: string
   mb?: string // Adjust gap between modal content and bottom divider
   px?: string // Adjust empty space on the sides of the modal
   bottomDivider?: boolean
+  singleButton?: boolean
+  handleSingleButton?: () => void
   deleteButton?: boolean
   deleteButtonText?: string
   saveButtonText?: string
@@ -44,21 +52,28 @@ interface Props {
 
 export const AdminModal = ({
   closeModal,
+  modalContent,
+  heading,
   h = "fit-content",
   w,
   minW,
   size,
   centerModal = true,
-  heading,
   headingItem,
   headingColor = "firma.text",
+  headingButton,
+  headingButtonIcon,
+  headingButtonIconAlt,
+  handleHeadingButton = () => {},
   centerHeading,
   centerContent,
-  modalContent,
   contentW,
   mb = "5%",
+  mt,
   px = "2%",
   bottomDivider = true,
+  singleButton,
+  handleSingleButton,
   deleteButton,
   deleteButtonText = "Delete",
   saveButtonVariant,
@@ -85,6 +100,7 @@ export const AdminModal = ({
         minH={h}
         p="1%"
         px={px}
+        overflowY="auto"
       >
         <ModalHeader mt="5%">
           <ModalCloseButton
@@ -97,7 +113,6 @@ export const AdminModal = ({
             _hover={{ boxShadow: "0 1px 5px #EA3C3C" }}
             _focus={{ bg: "#EA3C3C" }}
           />
-
           <Flex
             justify={centerHeading ? "center" : "space-between"}
             w="100%"
@@ -110,7 +125,16 @@ export const AdminModal = ({
             >
               {heading}
             </Heading>
-
+            {headingButton && (
+              <Img
+                src={headingButtonIcon}
+                alt={headingButtonIconAlt}
+                maxH="26px"
+                maxW="26px"
+                onClick={handleHeadingButton}
+                cursor="pointer"
+              />
+            )}
             {headingItem && <Box pr="1rem">{headingItem}</Box>}
           </Flex>
           <Divider mt="3%" />
@@ -126,54 +150,65 @@ export const AdminModal = ({
             gap={contentGap}
             mb={centerContent ? "0" : mb}
             flexDirection="column"
+            mt={mt}
             w={contentW}
           >
             {modalContent}
           </Flex>
         </ModalBody>
 
-        <ModalFooter justifyContent="center" flexDirection="column">
+        <ModalFooter flexDirection="column" h="7rem">
           {bottomDivider && <Divider />}
-          <Flex
-            mt="2%"
-            w={deleteButton ? "55%" : "40%"}
-            alignItems="center"
-            gap="0.5rem"
-          >
-            <Button
-              w="100%"
-              maxH="100%"
-              px="15%"
-              py={deleteButton ? "6%" : "10%"}
-              variant={saveButtonVariant}
-              onClick={onSave}
-              isDisabled={isDisabled}
-              isLoading={isLoading}
+          {singleButton ? (
+            <Flex w="100%" justifyContent="flex-end" h="2rem">
+              <Button px="5%" py="4%" onClick={handleSingleButton}>
+                Add to Project
+              </Button>
+            </Flex>
+          ) : (
+            <Flex
+              mt="2%"
+              w={deleteButton ? "55%" : "40%"}
+              alignItems="center"
+              gap="0.5rem"
+              h="2.5rem"
             >
-              {saveButtonText}
-            </Button>
-            {deleteButton && (
               <Button
-                variant="red"
                 w="100%"
                 maxH="100%"
                 px="15%"
-                py="6%"
-                onClick={onDelete}
+                py={deleteButton ? "6%" : "10%"}
+                variant={saveButtonVariant}
+                onClick={onSave}
+                isDisabled={isDisabled}
+                isLoading={isLoading}
               >
-                {deleteButtonText}
+                {saveButtonText}
               </Button>
-            )}
-            <Button
-              w="100%"
-              px="15%"
-              py={deleteButton ? "6%" : "10%"}
-              variant="white"
-              onClick={() => closeModal(false)}
-            >
-              Cancel
-            </Button>
-          </Flex>
+              {deleteButton && (
+                <Button
+                  w="100%"
+                  maxH="100%"
+                  px="15%"
+                  py={deleteButton ? "6%" : "10%"}
+                  onClick={onDelete}
+                  isDisabled={isDisabled}
+                  isLoading={isLoading}
+                >
+                  {deleteButtonText}
+                </Button>
+              )}
+              <Button
+                w="100%"
+                px="15%"
+                py={deleteButton ? "6%" : "10%"}
+                variant="white"
+                onClick={() => closeModal(false)}
+              >
+                Cancel
+              </Button>
+            </Flex>
+          )}
         </ModalFooter>
       </ModalContent>
     </Modal>

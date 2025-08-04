@@ -417,6 +417,11 @@ const update = async (
         lastName: input.lastName,
         bio: input.bio,
         isAvailable: input.isAvailable,
+        studentProfile: {
+          update: {
+            studyTrackId: input.studyTrack,
+          },
+        },
       },
     },
   }
@@ -429,6 +434,16 @@ const update = async (
       throw new RequestError(StatusCodes.CONFLICT, "Email already in use")
     }
     data.username = input.email
+  }
+
+  if (input.id && input.id !== account.id) {
+    const exists = await client.account.findUnique({
+      where: { id: input.id },
+    })
+    if (exists) {
+      throw new RequestError(StatusCodes.CONFLICT, "ID already in use")
+    }
+    data.id = input.id
   }
 
   if (input.OldPassword && input.NewPassword) {

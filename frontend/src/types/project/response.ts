@@ -35,6 +35,7 @@ export interface ProjectMemberOnProject {
 export interface OpenPositionOnProject {
   id: string
   role: string
+  roleId: string
   skills: string[]
   count: number
 }
@@ -109,17 +110,12 @@ export interface LanguageOnProjectHistory {
   lang: string
 }
 
-export interface ProjectHistory {
-  id: string
+export interface StudentOnProject {
+  joinedAt: Date
+  leftAt: Date | null
   name: string
-  description: string
+  roles: string[]
   type: ProjectType
-  status: ProjectStatus
-  isUnderNDA: boolean
-  languages: LanguageOnProjectHistory[]
-  projectMembers: ProjectMember[]
-  startDate: Date
-  endDate: Date | null
 }
 
 export interface PaginatedProjects extends Pagination<Project> {}

@@ -2,6 +2,7 @@ import InspectIcon from "@/assets/admin-inspect-icon.png"
 import {
   CourseWiseData,
   StudentApplicationData,
+  StudentData,
   StudentProjectData,
   YearWiseData,
 } from "@/types/resource-page/response"
@@ -24,6 +25,7 @@ interface ResourcesTableProps {
   data: CourseWiseData[] | YearWiseData[]
   viewMode: "course" | "year"
   selectedCategories: string[]
+  viewProfile: (student: StudentData) => void
 }
 
 interface ProjectList {
@@ -81,6 +83,7 @@ export const ResourcesTable = ({
   data,
   viewMode,
   selectedCategories,
+  viewProfile,
 }: ResourcesTableProps) => {
   const headers =
     viewMode === "year"
@@ -244,6 +247,7 @@ export const ResourcesTable = ({
                           w="20px"
                         />
                       }
+                      onClick={() => viewProfile(student)}
                     />
                   </Td>
                 </Tr>

@@ -74,6 +74,8 @@ export const filterProjectSchema = {
   type: z.nativeEnum(ProjectType).array().optional(),
   offset: z.number().int().min(0).optional(),
   take: z.number().int().min(1).optional(),
+  sortBy: z.enum(["name"]).optional(),
+  orderBy: z.enum(["desc", "asc"]).optional(),
   name: z.coerce.string().optional(),
   skills: z.array(z.string()).optional(),
   role: z.array(z.string()).optional(),

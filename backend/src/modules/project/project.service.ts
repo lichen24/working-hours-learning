@@ -98,6 +98,8 @@ const getAllProjects = async <TSelect extends Prisma.ProjectSelect>(
     offset: Number(filterOptions?.offset ?? 0),
     take: Number(filterOptions?.take),
     name: String(filterOptions?.name ?? ""),
+    sortBy: filterOptions?.sortBy ?? "name",
+    orderDir: filterOptions?.orderBy ?? "asc",
     status: filterOptions?.status ?? ["COMPLETED", "ONGOING", "UPCOMING"],
     type: filterOptions?.type ?? ["INTERNAL", "EXTERNAL"],
     language: filterOptions?.language ?? undefined,
@@ -149,6 +151,7 @@ const getAllProjects = async <TSelect extends Prisma.ProjectSelect>(
     select: select as TSelect,
     skip: filters.offset,
     ...(filters.take && { take: filters.take }),
+    orderBy: { [filters.sortBy]: filters.orderDir },
   })
 
   return {
