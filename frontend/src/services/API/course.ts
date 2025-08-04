@@ -6,15 +6,20 @@ import {
   Course,
   CourseEnrollmentPercentage,
   CourseUsersCount,
+  PaginatedCourses,
   UsersCourses,
 } from "@/types/course/response"
 import { safePathParam } from "@/utils/safe-path-param"
 import { API } from "../config"
+import { buildPaginationParams } from "@/utils/build-pagination-params.ts"
 
 // Fetch all courses
-const getAll = async () => {
+const getAll = async (offset?: number, take?: number, filters?: object) => {
   try {
-    const response = await API.get<Course[]>("/api/v1/course")
+    const params = buildPaginationParams(offset, take, filters)
+    const response = await API.get<PaginatedCourses>("/api/v1/course", {
+      params,
+    })
     return response.data
   } catch (error) {
     console.error("Failed to fetch all courses:", error)

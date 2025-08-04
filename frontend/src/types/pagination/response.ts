@@ -1,5 +1,6 @@
 import { ApplicationStatus } from "@/types/application/enums"
 import { EventStatus } from "@/types/event/enums.ts"
+import { CourseStatus } from "@/types/course/enums.ts"
 import { ProjectStatus, ProjectType } from "@/types/project/enums.ts"
 import { StudentStatus } from "@/types/user/enums.ts"
 
@@ -18,7 +19,12 @@ export interface ApplicationPagination<T> {
 }
 
 export interface PaginationFilter {
-  status?: StudentStatus | ProjectStatus[] | EventStatus | ApplicationStatus
+  status?:
+    | StudentStatus
+    | ProjectStatus[]
+    | EventStatus
+    | ApplicationStatus
+    | CourseStatus[]
   project?: string
   name?: string
   courses?: string[]

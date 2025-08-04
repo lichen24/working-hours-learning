@@ -2,11 +2,47 @@ import { Prisma } from "@prisma/client"
 import { StatusCodes } from "http-status-codes"
 import { client } from "../../db/prisma"
 import { RequestError } from "../../utils/errors"
+import { AllPaginatedCoursesFilter } from "@/types/request-filter"
 
-const getAll = async () => {
-  const courses = await client.course.findMany()
+const getAll = async (filterOptions?: AllPaginatedCoursesFilter) => {
+  const filter = {
+    take: filterOptions?.take,
+    offset: filterOptions?.offset ?? 0,
+    name: String(filterOptions?.name ?? ""),
+    status: filterOptions?.status ?? [],
+  }
 
-  return courses
+  const now = new Date()
+  let endDate: object | undefined = undefined
+  if (
+    filter.status.includes("ONGOING") &&
+    !filter.status.includes("COMPLETED")
+  ) {
+    endDate = { gt: now }
+  } else if (
+    filter.status.includes("COMPLETED") &&
+    !filter.status.includes("ONGOING")
+  ) {
+    endDate = { lt: now }
+  }
+
+  const data = await client.course.findMany({
+    where: {
+      ...(endDate && { endDate }),
+      name: { contains: filter.name, mode: Prisma.QueryMode.insensitive },
+    },
+    ...(filter?.take && { take: filter.take }),
+    skip: filter.offset,
+  })
+
+  const count = await client.course.count({
+    where: {
+      ...(endDate && { endDate }),
+      name: { contains: filter.name, mode: Prisma.QueryMode.insensitive },
+    },
+  })
+
+  return { data, count }
 }
 
 const getById = async (unique: Prisma.CourseWhereUniqueInput) => {
