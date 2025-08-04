@@ -1,4 +1,5 @@
 import {
+  Box,
   Button,
   Divider,
   Flex,
@@ -21,14 +22,19 @@ interface Props {
   size?: string
   centerModal?: boolean
   heading: string
+  headingItem?: React.ReactNode
   headingColor?: string
   centerHeading?: boolean
   centerContent?: boolean
   modalContent: React.ReactNode
+  contentW?: string
   mb?: string // Adjust gap between modal content and bottom divider
   px?: string // Adjust empty space on the sides of the modal
   bottomDivider?: boolean
   deleteButton?: boolean
+  deleteButtonText?: string
+  saveButtonText?: string
+  saveButtonVariant?: string
   onSave?: () => void
   onDelete?: () => void
   contentGap?: string // Gap between modal content items
@@ -44,14 +50,19 @@ export const AdminModal = ({
   size,
   centerModal = true,
   heading,
+  headingItem,
   headingColor = "firma.text",
   centerHeading,
   centerContent,
   modalContent,
+  contentW,
   mb = "5%",
   px = "2%",
   bottomDivider = true,
   deleteButton,
+  deleteButtonText = "Delete",
+  saveButtonVariant,
+  saveButtonText = "Save",
   onSave = () => {},
   onDelete = () => {},
   contentGap = "1.5rem",
@@ -86,13 +97,22 @@ export const AdminModal = ({
             _hover={{ boxShadow: "0 1px 5px #EA3C3C" }}
             _focus={{ bg: "#EA3C3C" }}
           />
-          <Heading
-            fontSize="3xl"
-            color={headingColor}
-            textAlign={centerHeading ? "center" : "left"}
+
+          <Flex
+            justify={centerHeading ? "center" : "space-between"}
+            w="100%"
+            align="center"
           >
-            {heading}
-          </Heading>
+            <Heading
+              fontSize="3xl"
+              color={headingColor}
+              textAlign={centerHeading ? "center" : "left"}
+            >
+              {heading}
+            </Heading>
+
+            {headingItem && <Box pr="1rem">{headingItem}</Box>}
+          </Flex>
           <Divider mt="3%" />
         </ModalHeader>
 
@@ -106,6 +126,7 @@ export const AdminModal = ({
             gap={contentGap}
             mb={centerContent ? "0" : mb}
             flexDirection="column"
+            w={contentW}
           >
             {modalContent}
           </Flex>
@@ -124,11 +145,12 @@ export const AdminModal = ({
               maxH="100%"
               px="15%"
               py={deleteButton ? "6%" : "10%"}
+              variant={saveButtonVariant}
               onClick={onSave}
               isDisabled={isDisabled}
               isLoading={isLoading}
             >
-              Save
+              {saveButtonText}
             </Button>
             {deleteButton && (
               <Button
@@ -139,7 +161,7 @@ export const AdminModal = ({
                 py="6%"
                 onClick={onDelete}
               >
-                Delete
+                {deleteButtonText}
               </Button>
             )}
             <Button

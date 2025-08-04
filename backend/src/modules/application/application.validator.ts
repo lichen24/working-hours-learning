@@ -1,5 +1,12 @@
+import { filterApplicationSchema } from "@/types/request-filter"
 import { ApplicationStatus } from "@prisma/client"
 import { z } from "zod"
+
+const getAllApplicationsValidator = z.object({
+  query: z.object({
+    ...filterApplicationSchema,
+  }),
+})
 
 const getApplicationValidator = z.object({
   params: z.object({
@@ -81,6 +88,7 @@ const deleteApplicationValidator = z.object({
 })
 
 export const applicationValidator = {
+  getAllApplicationsValidator,
   getApplicationValidator,
   getApplicationsByUserIdValidator,
   getApplicationsByProjectIdValidator,

@@ -1,8 +1,8 @@
-import { ProjectsOpenApplications } from "@/pages/admin/projects/projects-open-application"
+import { OpenApplications } from "@/pages/admin/projects/open-applications"
 import { Privilege } from "@/types/user/enums"
 import { createFileRoute, redirect } from "@tanstack/react-router"
 
-export const Route = createFileRoute("/admin/projects/applications")({
+export const Route = createFileRoute("/admin/projects/applications/")({
   beforeLoad: ({ context }) => {
     const user = context.auth.user
 
@@ -12,5 +12,5 @@ export const Route = createFileRoute("/admin/projects/applications")({
       throw redirect({ to: "/login" })
     }
   },
-  component: ProjectsOpenApplications,
+  component: OpenApplications,
 })

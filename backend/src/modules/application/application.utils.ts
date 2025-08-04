@@ -22,7 +22,8 @@ const applicationSelectInput =
         studentProfile: {
           select: {
             enrollmentYear: true,
-            studyTrack: { select: { fullName: true } },
+            studyTrack: { select: { fullName: true, shortName: true } },
+            competenceTrack: { select: { fullName: true } },
           },
         },
       },

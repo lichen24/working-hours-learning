@@ -1,4 +1,5 @@
 import { projectAPI } from "@/services/API/project"
+import { PaginationFilter } from "@/types/pagination/response.ts"
 import { AdminProjectsPaginated } from "@/types/project/response"
 import { Flex, Img, Td, Tr } from "@chakra-ui/react"
 import { keepPreviousData, useQuery } from "@tanstack/react-query"
@@ -6,7 +7,6 @@ import InspectIcon from "../../../../assets/admin-inspect-icon.png"
 import noteIcon from "../../../../assets/notes.png"
 import { projectStatusTag } from "./project-status-tag"
 import { projectTypeTag } from "./project-type-tag"
-import { PaginationFilter } from "@/types/pagination/response.ts"
 
 const projectQuery = (
   offset: number,

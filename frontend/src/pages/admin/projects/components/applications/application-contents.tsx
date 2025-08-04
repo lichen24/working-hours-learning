@@ -1,8 +1,9 @@
 import { projectAPI } from "@/services/API/project"
 import { PaginationFilter } from "@/types/pagination/response.ts"
 import { AdminProjectsPaginated } from "@/types/project/response"
-import { Td, Tr } from "@chakra-ui/react"
+import { Box, Flex, Td, Text, Tr } from "@chakra-ui/react"
 import { keepPreviousData, useQuery } from "@tanstack/react-query"
+import { Link } from "@tanstack/react-router"
 import { projectStatusTag } from "../project-status-tag"
 import { projectTypeTag } from "../project-type-tag"
 
@@ -51,15 +52,16 @@ export const ApplicationContents = ({
         <Td>{project.technologies}</Td>
         <Td>{languages}</Td>
         <Td>
-          <span
-            style={{
-              textDecoration: "underline",
-              cursor: "pointer",
-            }}
-            onClick={() => {}}
-          >
-            Open Applications ({project.openApplications})
-          </span>
+          <Box h="full" w="full">
+            <Flex gap="2%" alignItems="center">
+              <Link to={project.id}>
+                <Text textDecor="underline" cursor="pointer">
+                  Open Applications
+                </Text>
+              </Link>
+              ({project.openApplications})
+            </Flex>
+          </Box>
         </Td>
         <Td>{projectTypeTag({ type: project.type })}</Td>
         <Td>{projectStatusTag({ status: project.status })}</Td>

@@ -1,15 +1,58 @@
+import { FilterApplicationSchema } from "@/types/request-filter"
 import { Prisma } from "@prisma/client"
 import { StatusCodes } from "http-status-codes"
 import { client } from "../../db/prisma"
 import { RequestError } from "../../utils/errors"
 import { applicationUtils } from "./application.utils"
 
-const getAllApplications = async () => {
+const getAllApplications = async (query?: FilterApplicationSchema) => {
+  const filter: FilterApplicationSchema = {
+    take: query?.take ? query.take : 10,
+    offset: query?.offset ? query.offset : 0,
+    filter: query?.filter ? query.filter : "",
+    status: query?.status ? query.status : undefined,
+    priority: typeof query?.priority === "number" ? query.priority : undefined,
+    project: query?.project ? query.project : undefined,
+    projectType: query?.projectType ? query.projectType : undefined,
+    sortBy: query?.sortBy ? query.sortBy : "projectId",
+    orderBy: query?.orderBy ? query.orderBy : "asc",
+  }
+
+  const where: Prisma.ApplicationsOnProjectWhereInput = {
+    applicant: {
+      OR: [
+        {
+          firstName: { contains: filter.filter, mode: "insensitive" },
+        },
+        {
+          lastName: { contains: filter.filter, mode: "insensitive" },
+        },
+      ],
+    },
+    status: filter.status,
+    priority: filter.priority,
+    projectId: filter.project,
+    project: {
+      type: filter.projectType,
+    },
+  }
+
+  const countOfApplication = await client.applicationsOnProject.count({ where })
+
   const applications = await client.applicationsOnProject.findMany({
+    where,
     select: applicationUtils.applicationSelectInput,
+    take: filter.take,
+    skip: filter.offset,
+    orderBy: { [filter.sortBy as string]: filter.orderBy },
   })
 
-  return applications
+  return {
+    applications,
+    countOfApplication,
+    offset: filter.offset,
+    take: filter.take,
+  }
 }
 
 const getOpenApplications = async () => {
@@ -256,11 +299,11 @@ const updateApplicationById = async (
 }
 
 const updateApplicationStatus = async (
-  unique: Prisma.ApplicationsOnProjectWhereUniqueInput
+  input: Prisma.ApplicationsOnProjectUncheckedUpdateInput
 ) => {
   const application = await client.applicationsOnProject.update({
-    where: unique,
-    data: { status: "ACCEPTED" },
+    where: { id: input.id as string },
+    data: { status: input.status },
   })
 
   return application

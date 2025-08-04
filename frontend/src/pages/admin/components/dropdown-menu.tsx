@@ -1,13 +1,13 @@
 import {
   Box,
   Button,
+  Checkbox,
   Flex,
   Menu,
   MenuButton,
   MenuItem,
   MenuList,
   Text,
-  Checkbox,
 } from "@chakra-ui/react"
 import { BsChevronDown } from "react-icons/bs"
 
@@ -16,7 +16,7 @@ interface DropdownMenuItem {
   textColor?: string
 }
 
-interface DropdownMenuProps<T extends string> {
+interface DropdownMenuProps<T extends string | number> {
   title?: string
   options: Record<T, DropdownMenuItem>
   selectedKey?: T | null
@@ -25,7 +25,7 @@ interface DropdownMenuProps<T extends string> {
   renderCheckbox?: (checked: boolean, itemKey: T) => React.ReactNode
 }
 
-export const DropdownMenu = <T extends string>({
+export const DropdownMenu = <T extends string | number>({
   title,
   options,
   selectedKey,
