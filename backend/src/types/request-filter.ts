@@ -5,6 +5,7 @@ import { skillValidator } from "@/modules/skill/skill.validator"
 import { userValidator } from "@/modules/user/user.validator"
 import { $Enums, ProjectStatus, ProjectType } from "@prisma/client"
 import { z } from "zod"
+import { courseValidator } from "@/modules/course/course.validator"
 
 export const filterSchema = {
   take: z.coerce.number().min(1).optional(),
@@ -31,6 +32,10 @@ export type AllPaginatedRolesFilter = Filter<
 
 export type AllPaginatedSkillsFilter = Filter<
   z.infer<typeof skillValidator.getPaginatedSkillsValidator>["query"]
+>
+
+export type AllPaginatedCoursesFilter = Filter<
+  z.infer<typeof courseValidator.getPaginatedCoursesValidator>["query"]
 >
 
 export type Filter<T = object> = ZodFilterSchema & T
@@ -90,6 +95,12 @@ export const filterRoleSkillSchema = {
   take: z.coerce.number().int().min(1).optional(),
   sortBy: z.enum(["name"]).optional(),
   orderBy: z.enum(["desc", "asc"]).optional(),
+}
+export const filterCourseSchema = {
+  status: z.enum(["ONGOING", "COMPLETED"]).array().optional(),
+  name: z.coerce.string().optional(),
+  offset: z.coerce.number().int().min(0).optional(),
+  take: z.coerce.number().int().min(1).optional(),
 }
 
 export const filterApplicationSchema = {

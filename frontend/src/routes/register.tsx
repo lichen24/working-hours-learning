@@ -13,12 +13,12 @@ export const Route = createFileRoute("/register")({
     if (user) throw redirect({ to: "/" })
   },
   loader: async () => {
-    const [competenceTracks, studyTracks, courses] = await Promise.all([
+    const [competenceTracks, studyTracks, coursesResponse] = await Promise.all([
       competenceTrackAPI.getAll(),
       studyTrackAPI.getAll(),
       courseAPI.getAll(),
     ])
-    return { competenceTracks, studyTracks, courses }
+    return { competenceTracks, studyTracks, coursesResponse }
   },
   errorComponent: Error,
   pendingComponent: Loading,

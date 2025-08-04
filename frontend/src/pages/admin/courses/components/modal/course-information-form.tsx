@@ -6,7 +6,7 @@ export const CourseFormData = () => {
   const { control } = useFormContext()
 
   return (
-    <Stack spacing={8} w="xl" maxW="600px">
+    <Stack spacing={8} w="xl" maxW="600px" ml={3}>
       <Controller
         name="name"
         control={control}
@@ -24,7 +24,7 @@ export const CourseFormData = () => {
         )}
       />
 
-      <Flex gap={6} maxW="md">
+      <Flex gap={6} maxW="600px">
         <Controller
           name="startDate"
           control={control}
@@ -64,7 +64,7 @@ export const CourseFormData = () => {
               value={field.value ?? ""}
               onChange={field.onChange}
               borderRadius="2xl"
-              placeholder={" -"}
+              placeholder={"-"}
             />
           )}
         />
@@ -80,7 +80,7 @@ export const CourseFormData = () => {
               value={field.value ?? ""}
               onChange={field.onChange}
               borderRadius="2xl"
-              placeholder={" -"}
+              placeholder={"-"}
             />
           )}
         />
@@ -89,9 +89,10 @@ export const CourseFormData = () => {
           control={control}
           render={({ field }) => (
             <FormControl>
-              <FormLabel mt={4}>Active course?</FormLabel>
+              <FormLabel mt={4} fontSize="sm" fontWeight="medium">
+                Active course?
+              </FormLabel>
               <Checkbox
-                ml={2}
                 isChecked={field.value}
                 onChange={(e) => field.onChange(e.target.checked)}
                 size="lg"

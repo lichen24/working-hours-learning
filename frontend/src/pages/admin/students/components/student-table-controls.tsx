@@ -42,7 +42,7 @@ export const TableControls = ({
     const fetchCourses = async () => {
       try {
         const courses = await courseAPI.getAll()
-        setCourses(courses)
+        setCourses(courses.data)
       } catch (error) {
         console.error("Failed to fetch courses:", error)
       }

@@ -24,7 +24,9 @@ import { LoginImg } from "../login/components/loginImg"
 import { FormContent } from "./components/form-content"
 
 export const Register = () => {
-  const { competenceTracks, studyTracks, courses } = Route.useLoaderData()
+  const { competenceTracks, studyTracks, coursesResponse } =
+    Route.useLoaderData()
+  const courses = coursesResponse.data
   const toast = useToast()
   const router = useRouter()
   const [firstName, setFirstName] = useState("")

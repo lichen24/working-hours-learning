@@ -42,7 +42,8 @@ export const CourseModal = ({ title, openModal, center = true }: Props) => {
     const fetchUserCourses = async () => {
       try {
         if (!userId) return
-        const courseData = await courseAPI.getAll()
+        const courseResponse = await courseAPI.getAll()
+        const courseData = courseResponse.data
         const userCourseData = await courseAPI.getByUserId(userId)
         console.log(courseData)
         setCourses(courseData)
