@@ -1,8 +1,8 @@
 import { Prisma } from "@prisma/client"
 import { StatusCodes } from "http-status-codes"
 import { client } from "../../db/prisma"
+import { AllPaginatedCoursesFilter } from "../../types/request-filter"
 import { RequestError } from "../../utils/errors"
-import { AllPaginatedCoursesFilter } from "@/types/request-filter"
 
 const getAll = async (filterOptions?: AllPaginatedCoursesFilter) => {
   const filter = {

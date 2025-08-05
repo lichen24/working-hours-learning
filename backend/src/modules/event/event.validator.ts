@@ -1,5 +1,5 @@
 import { z } from "zod"
-import { filterEventSchema } from "@/types/request-filter"
+import { filterEventSchema } from "../..//types/request-filter"
 
 const getPaginatedEventsValidator = z.object({
   query: z.object({

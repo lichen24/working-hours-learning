@@ -1,5 +1,5 @@
 import { z } from "zod"
-import { filterCourseSchema } from "@/types/request-filter"
+import { filterCourseSchema } from "../..//types/request-filter"
 
 const getPaginatedCoursesValidator = z.object({
   query: z.object({
