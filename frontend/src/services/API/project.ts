@@ -1,10 +1,10 @@
 import { PaginationFilter } from "@/types/pagination/response.ts"
 import {
   AddStudentToProjectPayload,
+  AssignApplicationDeadline,
   NoteCreatePayload,
   NoteUpdatePayload,
   ProjectCreatePayload,
-  ProjectUpdatePayload,
 } from "@/types/project/request"
 import {
   AdminProjectsPaginated,
@@ -189,7 +189,7 @@ const addNotes = async (projectId: string, noteData: NoteCreatePayload) => {
 // Update an existing project without changing language
 const updateById = async (
   projectId: string,
-  projectData: Partial<ProjectUpdatePayload>
+  projectData: Partial<ProjectCreatePayload>
 ) => {
   try {
     const response = await API.put<void>(
@@ -211,6 +211,18 @@ const updateNoteById = async (noteId: string, noteData: NoteUpdatePayload) => {
       noteData
     )
     return response.data
+  } catch (error) {
+    console.error("Failed to update project note:", error)
+    throw error
+  }
+}
+
+// Update an existing project note
+const assignProjectApplicationDeadline = async (
+  data: AssignApplicationDeadline
+) => {
+  try {
+    await API.put<void>(`/api/v1/project/application-deadline/set`, data)
   } catch (error) {
     console.error("Failed to update project note:", error)
     throw error
@@ -271,6 +283,7 @@ export const projectAPI = {
   getByUserId,
   updateById,
   updateNoteById,
+  assignProjectApplicationDeadline,
   removeStudentFromPhase,
   deleteById,
   deleteNoteById,

@@ -64,7 +64,7 @@ export const ProjectPositions = ({ roles, skills }: RoleProps) => {
             )}
           />
           <Controller
-            name={`openPositionsOnProject.${index}.count`}
+            name={`openPositionsOnProject.${index}.totalCount`}
             control={control}
             rules={{
               required: "Role count is required",

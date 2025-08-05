@@ -14,13 +14,13 @@ import {
   Spacer,
   Text,
 } from "@chakra-ui/react"
+import dayjs from "dayjs"
 import { useRef, useState } from "react"
 import { BsCalendar } from "react-icons/bs"
 import { PageContainer } from "../../components/page-container"
 import { Tag } from "../../components/tag"
 import { useAuth } from "../../hooks/use-auth"
 import { Route } from "../../routes/_auth/projects/$projectId"
-import { dateFormat } from "../../utils/date-utils"
 import { ApplyPositionForm } from "./components/apply-position-form"
 import { CreateTable } from "./components/create-table"
 
@@ -165,7 +165,9 @@ export const ProjectPage = () => {
                 <Text color={"firma.shade"} px={2}>
                   Start:
                 </Text>
-                <Text pr={4}>{dateFormat(project.startDate)}</Text>
+                <Text pr={4}>
+                  {dayjs(project.startDate).format("DD-MM-YYYY")}
+                </Text>
               </>
             )}
 
@@ -175,7 +177,9 @@ export const ProjectPage = () => {
                 <Text color={"firma.shade"} px={2}>
                   End:
                 </Text>
-                <Text pr={4}>{dateFormat(project.endDate)}</Text>
+                <Text pr={4}>
+                  {dayjs(project.endDate).format("DD-MM-YYYY")}
+                </Text>
               </>
             )}
           </Flex>
@@ -184,7 +188,9 @@ export const ProjectPage = () => {
             {/* TODO once data is in backend */}
             <Text color="firma.red">
               Application Deadline:{" "}
-              {project.endDate ? dateFormat(project.endDate) : "N/A"}
+              {project.endDate
+                ? dayjs(project.startDate).format("DD-MM-YYYY")
+                : "N/A"}
             </Text>
           </Flex>
         </Flex>
@@ -215,7 +221,7 @@ export const ProjectPage = () => {
           <Flex wrap={"wrap"} left={"-10px"} position={"relative"}>
             {project.skillsInProject.length ? (
               project.skillsInProject.map((technology) => {
-                return <Tag key={technology} text={technology} />
+                return <Tag key={technology.id} text={technology.name} />
               })
             ) : (
               <Text ml={"10px"}>Not yet selected</Text>

@@ -548,6 +548,17 @@ const updateProjectsAutomaticStatus = async () => {
   })
 }
 
+const assignProjectApplicationDeadline = async (
+  input: Prisma.ProjectUpdateInput
+) => {
+  await client.project.updateMany({
+    where: { OR: [{ status: "UPCOMING" }, { status: "ONGOING" }] },
+    data: {
+      applicationDeadline: input.applicationDeadline,
+    },
+  })
+}
+
 const removeStudentFromProject = async (
   input: Prisma.ProjectMemberPositionWhereInput
 ) => {
@@ -632,6 +643,7 @@ export const projectService = {
   startNewPhase,
   endProject,
   updateProject,
+  assignProjectApplicationDeadline,
   removeStudentFromProject,
   deleteProject,
   deleteProjectNote,

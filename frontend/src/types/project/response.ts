@@ -38,6 +38,7 @@ export interface OpenPositionOnProject {
   roleId: string
   skills: string[]
   count: number
+  totalCount: number
 }
 
 export interface UserOnProjectMember {
@@ -80,10 +81,16 @@ export interface Project {
   projectMembers: ProjectMemberOnProject[]
   isUnderNDA: boolean
   openPositionsOnProject: OpenPositionOnProject[]
-  skillsInProject: string[]
-  startDate: Date
-  endDate: Date
+  skillsInProject: ProjectSkills[]
+  startDate: string
+  deadLine: string
+  endDate: string
   projectPhases: PhaseOnProject[]
+}
+
+export interface ProjectSkills {
+  id: string
+  name: string
 }
 
 export interface ProjectNote {
