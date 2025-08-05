@@ -1,4 +1,5 @@
 import { Route } from "@/routes/_auth/profile.$profileId"
+import { ProjectType } from "@/types/project/enums.ts"
 import {
   Flex,
   Table,

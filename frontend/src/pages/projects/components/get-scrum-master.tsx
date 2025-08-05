@@ -45,7 +45,7 @@ export const GetScrumMaster = ({ project, memberName }: Props) => {
           </Text>
 
           {member.roles.map(
-            (role) => member.roles && <Tag text={role} key={role} />
+            (role) => member.roles && <Tag text={role.name} key={role.id} />
           )}
 
           <Tag
@@ -59,7 +59,9 @@ export const GetScrumMaster = ({ project, memberName }: Props) => {
 
   // If scrumMaster exists -> show scrumMaster
   const scrumMaster = project.projectMembers.find((member) =>
-    member.roles.includes("scrum master")
+    member.roles.some((role) =>
+      role.name.toLowerCase().includes("scrum master")
+    )
   )
 
   if (scrumMaster) {

@@ -221,7 +221,7 @@ export const Profile = () => {
               </TabPanel>
 
               <TabPanel>
-                <ProjectHistory profileId={user.id} />
+                <ProjectHistory />
               </TabPanel>
 
               <TabPanel>
