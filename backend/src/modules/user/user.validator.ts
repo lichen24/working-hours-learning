@@ -1,6 +1,6 @@
 import { Privilege } from "@prisma/client"
 import { z } from "zod"
-import { filterUserSchema } from "../..//types/request-filter"
+import { filterUserSchema } from "../../types/request-filter"
 const firstName = z.string().min(1).max(50)
 const lastName = z.string().min(1).max(50)
 const email = z

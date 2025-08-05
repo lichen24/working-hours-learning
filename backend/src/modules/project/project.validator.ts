@@ -1,6 +1,6 @@
 import { ProjectStatus, ProjectType } from "@prisma/client"
 import { z } from "zod"
-import { filterProjectSchema } from "../..//types/request-filter"
+import { filterProjectSchema } from "../../types/request-filter"
 
 const getAllProjectsValidator = z.object({
   query: z.object({
