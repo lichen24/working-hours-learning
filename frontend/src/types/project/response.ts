@@ -123,6 +123,7 @@ export interface StudentOnProject {
   name: string
   roles: string[]
   type: ProjectType
+  status: ProjectStatus
 }
 
 export interface PaginatedProjects extends Pagination<Project> {}

@@ -38,6 +38,7 @@ const userProjectResponseMap = (project: PrismaProjectPayload) => {
     // Basic information
     name: project.name,
     type: project.type,
+    status: project.status,
     // user info
     joinedAt: latestProjectPhase.projectMembers[0]?.joinedAt,
     leftAt: latestProjectPhase.projectMembers[0]?.leftAt,
