@@ -1,12 +1,15 @@
 import { projectAPI } from "@/services/API/project"
+import { PaginationFilter } from "@/types/pagination/response.ts"
 import { AdminProjectsPaginated } from "@/types/project/response"
-import { Flex, Img, Td, Tr } from "@chakra-ui/react"
+import { Flex, IconButton, Img, Td, Tr } from "@chakra-ui/react"
 import { keepPreviousData, useQuery } from "@tanstack/react-query"
+import { Link } from "@tanstack/react-router"
+import { useEffect, useState } from "react"
 import InspectIcon from "../../../../assets/admin-inspect-icon.png"
 import noteIcon from "../../../../assets/notes.png"
+import { ProjectModal } from "./project-modal"
 import { projectStatusTag } from "./project-status-tag"
 import { projectTypeTag } from "./project-type-tag"
-import { PaginationFilter } from "@/types/pagination/response.ts"
 
 const projectQuery = (
   offset: number,
@@ -29,10 +32,15 @@ export const ProjectContents = ({ offset, take, filter, setCount }: Props) => {
   const { data: adminProjectResponse } = useQuery<AdminProjectsPaginated>(
     projectQuery(offset, take, filter)
   )
-
+  const [editModalOpen, setEditModalOpen] = useState(false)
+  const [projectId, setProjectId] = useState("")
   const adminProjects = adminProjectResponse?.data ?? []
 
-  setCount(adminProjectResponse?.count ?? 0)
+  useEffect(() => {
+    if (adminProjectResponse?.count !== undefined) {
+      setCount(adminProjectResponse.count)
+    }
+  }, [adminProjectResponse?.count, setCount])
 
   return adminProjects.map((project, index) => {
     const languages = project.language
@@ -52,8 +60,68 @@ export const ProjectContents = ({ offset, take, filter, setCount }: Props) => {
         <Td>{projectStatusTag({ status: project.status })}</Td>
         <Td>
           <Flex gap={1} alignItems="center">
-            <Img src={InspectIcon} alt="Inspect icon" h="20px" />
-            <Img src={noteIcon} alt="Note icon" h="20px" />
+            <Link to={`${project.id}`}>
+              <IconButton
+                aria-label="View Project"
+                size="sm"
+                variant="outline"
+                border="none"
+                color="#2B2E48"
+                _hover={{ bg: "transparent" }}
+                _focus={{
+                  bg: "transparent",
+                  boxShadow: "none",
+                  outline: "none",
+                }}
+                _active={{
+                  bg: "transparent",
+                  boxShadow: "none",
+                  outline: "none",
+                }}
+                onClick={() => {}}
+                icon={
+                  <Img
+                    src={InspectIcon}
+                    alt="Inspect project icon"
+                    h="20px"
+                    w="20px"
+                  />
+                }
+              />
+            </Link>
+
+            <IconButton
+              aria-label="Edit Project"
+              size="sm"
+              variant="outline"
+              border="none"
+              color="#2B2E48"
+              _hover={{ bg: "transparent" }}
+              _focus={{
+                bg: "transparent",
+                boxShadow: "none",
+                outline: "none",
+              }}
+              _active={{
+                bg: "transparent",
+                boxShadow: "none",
+                outline: "none",
+              }}
+              onClick={() => {
+                setProjectId(project.id)
+                setEditModalOpen(true)
+              }}
+              icon={
+                <Img src={noteIcon} alt="Edit project icon" h="20px" w="20px" />
+              }
+            />
+            {editModalOpen && (
+              <ProjectModal
+                closeModal={setEditModalOpen}
+                projectId={projectId}
+                title={"Edit a project"}
+              />
+            )}
           </Flex>
         </Td>
       </Tr>

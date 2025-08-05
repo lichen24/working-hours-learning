@@ -1,76 +1,95 @@
-// src/pages/admin/adminsettings/components/create-role-modal.tsx
-import {
-  Heading,
-  Modal,
-  ModalOverlay,
-  ModalContent,
-  ModalHeader,
-  ModalBody,
-  ModalCloseButton,
-  ModalFooter,
-  Button,
-  Divider,
-  Box,
-  Flex,
-} from "@chakra-ui/react"
-import { InputField } from "./input-field"
+import { toastBaseConfig } from "@/config/toast"
+import { AdminModal } from "@/pages/admin/components/admin-modal"
+import { DropdownMenu } from "@/pages/admin/components/dropdown-menu"
+import { TextInput } from "@/pages/admin/components/text-input"
+import { roleAPI } from "@/services/API/role"
+import { RoleType } from "@/types/role/enums"
+import { Box, useToast } from "@chakra-ui/react"
+import { useQueryClient } from "@tanstack/react-query"
+import { useState } from "react"
 
 interface Props {
   closeModal: (value: boolean) => void
 }
 
+const roleTypeConfig = {
+  [RoleType.SM]: { text: "Scrum master" },
+  [RoleType.DEVELOPER]: { text: "Developer" },
+  [RoleType.DESIGNER]: { text: "Designer" },
+  [RoleType.MENTOR]: { text: "Mentor" },
+  [RoleType.SOME]: { text: "Some" },
+  [RoleType.MARKETING]: { text: "Marketing" },
+  [RoleType.QA]: { text: "Quality assurance" },
+}
+
 export const CreateRoleModal = ({ closeModal }: Props) => {
+  const toast = useToast()
+  const queryClient = useQueryClient()
+  const [role, setRole] = useState("")
+  const [type, setType] = useState<RoleType>()
+
+  const createRole = async () => {
+    try {
+      await roleAPI.create({
+        name: role,
+        type: type!,
+      })
+
+      queryClient.invalidateQueries({
+        queryKey: ["roles"],
+      })
+      closeModal(false)
+      toast({
+        ...toastBaseConfig.success,
+        title: "Role created",
+        description: "The role has been created successfully",
+      })
+    } catch (error) {
+      console.error("Error creating role: ", error)
+    }
+  }
+
   return (
-    <Modal isOpen={true} onClose={() => closeModal(false)} size="xl">
-      <ModalOverlay bg="blackAlpha.600" />
-      <ModalContent borderRadius="none" maxW="700px" h="500px" p="20px">
-        <ModalHeader mt="30px">
-          <ModalCloseButton
-            m="30px 20px 0 0"
-            bg="#EA3C3C"
-            border="0"
-            color="white"
-            _hover={{ boxShadow: "0 1px 5px #EA3C3C" }}
-            _focus={{ bg: "#EA3C3C" }}
-          />
-          <Heading fontSize="30px" lineHeight="40px">
-            Add Role
-          </Heading>
-          <Divider my="15px" />
-        </ModalHeader>
+    <Box>
+      <AdminModal
+        closeModal={() => closeModal(false)}
+        heading="Add Role"
+        contentGap="1.5rem"
+        mb="1rem"
+        px="1%"
+        modalContent={
+          <>
+            <TextInput
+              placeholder="Enter Role Name"
+              type="text"
+              label="Role Name"
+              value={role}
+              onChange={(e) => setRole(e.target.value)}
+              w="50%"
+              isRequired
+              mt="0"
+            />
 
-        <ModalBody>
-          <InputField
-            placeholder="Enter Role Name"
-            type="text"
-            label="Role Name"
-            width="100%"
-          />
-          <InputField
-            placeholder="Enter Skill Name"
-            type="text"
-            label="Skills(Optional)"
-            width="100%"
-          />
-        </ModalBody>
-
-        <ModalFooter justifyContent="center" flexDirection="column">
-          <Divider />
-          <Box mt="10px">
-            <Button w="120px" h="48px">
-              Save
-            </Button>
-            <Button
-              w="120px"
-              h="48px"
-              variant="white"
-              onClick={() => closeModal(false)}
-            >
-              Cancel
-            </Button>
-          </Box>
-        </ModalFooter>
-      </ModalContent>
-    </Modal>
+            <DropdownMenu
+              options={roleTypeConfig}
+              selectedKey={type}
+              onSelect={(type) => setType(type)}
+              bg="gray.50"
+              label="Role Type"
+              labelOnTop
+              required
+              borderRadius="2xl"
+              w="50%"
+              matchWidth
+              closeOnSelect
+            />
+          </>
+        }
+        onSave={() => {
+          createRole()
+        }}
+        isDisabled={role.trim() && type ? false : true}
+      />
+    </Box>
   )
 }

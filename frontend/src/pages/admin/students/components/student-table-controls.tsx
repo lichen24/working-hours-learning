@@ -1,13 +1,13 @@
-import React, { useEffect, useState } from "react"
 import { courseAPI } from "@/services/API/course"
 import { Course } from "@/types/course/response"
+import { PaginationFilter } from "@/types/pagination/response.ts"
 import { StudentStatus } from "@/types/user/enums"
 import { Button, Flex } from "@chakra-ui/react"
+import React, { useEffect, useState } from "react"
 import { EntriesDropDown } from "../../components/entries-drop-down"
 import { SearchBar } from "../../components/searchbar"
 import { DropdownMenu } from "./drop-down-menu.tsx"
 import { TwoColumnDropdownMenu } from "./two-column-drop-down-menu.tsx"
-import { PaginationFilter } from "@/types/pagination/response.ts"
 
 interface Props {
   markStudentAs: string | null
@@ -42,7 +42,7 @@ export const TableControls = ({
     const fetchCourses = async () => {
       try {
         const courses = await courseAPI.getAll()
-        setCourses(courses)
+        setCourses(courses.data)
       } catch (error) {
         console.error("Failed to fetch courses:", error)
       }
@@ -67,7 +67,7 @@ export const TableControls = ({
   }
 
   return (
-    <Flex gap="8" alignItems="center" py="10px" wrap="wrap" w="100%">
+    <Flex gap="2%" alignItems="center" wrap="wrap" w="100%">
       <EntriesDropDown setTake={setTake} />
       {studentStatusOptions.map(({ status, label }) => (
         <Button

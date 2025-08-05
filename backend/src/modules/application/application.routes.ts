@@ -12,6 +12,7 @@ applicationRouter.get(
   "/",
   authMiddleware.verifyOrThrow,
   permissionMiddleware.isAdmin,
+  validator(applicationValidator.getAllApplicationsValidator),
   applicationController.getAllApplications
 )
 
@@ -88,6 +89,15 @@ applicationRouter.put(
   authMiddleware.verifyOrThrow,
   validator(applicationValidator.updateApplicationValidator),
   applicationController.updateApplicationById
+)
+
+// Reject application by project ID
+applicationRouter.put(
+  "/:applicationId/reject",
+  authMiddleware.verifyOrThrow,
+  permissionMiddleware.isAdmin,
+  validator(applicationValidator.getApplicationValidator),
+  applicationController.rejectApplication
 )
 
 // Accept an application for a project by ID

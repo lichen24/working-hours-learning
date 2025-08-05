@@ -14,7 +14,7 @@ const getNotesByUser = async (req: Request, res: Response) => {
     typeof notesValidator.getNotesByUserValidator
   >["params"]
 
-  const notes = await notesService.getNotesByUser({ id: userId })
+  const notes = await notesService.getNotesByUser(userId)
 
   res.status(StatusCodes.OK).json(notes)
 }
@@ -31,7 +31,7 @@ const createNote = async (req: Request, res: Response) => {
 
   await notesService.createNote(noteData)
 
-  res.status(StatusCodes.NO_CONTENT)
+  res.sendStatus(StatusCodes.NO_CONTENT)
 }
 
 const updateNote = async (req: Request, res: Response) => {

@@ -54,6 +54,7 @@ const updateGraduations = async (
     return response.data
   } catch (error) {
     console.error(`Failed to graduate students: ${error}`)
+    throw error
   }
 }
 

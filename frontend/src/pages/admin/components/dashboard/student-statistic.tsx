@@ -1,3 +1,4 @@
+import peoplesmall from "@/assets/peoplesmall.png"
 import { useAuth } from "@/hooks/use-auth"
 import { courseAPI } from "@/services/API/course"
 import { CourseEnrollmentPercentage } from "@/types/course/response"
@@ -112,7 +113,7 @@ export const StudentStatistic = () => {
               ))}
           </svg>
           <img
-            src="/src/assets/peoplesmall.png"
+            src={peoplesmall}
             alt="Student Statistics"
             style={{
               position: "absolute",

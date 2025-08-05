@@ -98,6 +98,8 @@ const getAllProjects = async <TSelect extends Prisma.ProjectSelect>(
     offset: Number(filterOptions?.offset ?? 0),
     take: Number(filterOptions?.take),
     name: String(filterOptions?.name ?? ""),
+    sortBy: filterOptions?.sortBy ?? "name",
+    orderDir: filterOptions?.orderBy ?? "asc",
     status: filterOptions?.status ?? ["COMPLETED", "ONGOING", "UPCOMING"],
     type: filterOptions?.type ?? ["INTERNAL", "EXTERNAL"],
     language: filterOptions?.language ?? undefined,
@@ -149,6 +151,7 @@ const getAllProjects = async <TSelect extends Prisma.ProjectSelect>(
     select: select as TSelect,
     skip: filters.offset,
     ...(filters.take && { take: filters.take }),
+    orderBy: { [filters.sortBy]: filters.orderDir },
   })
 
   return {
@@ -545,6 +548,17 @@ const updateProjectsAutomaticStatus = async () => {
   })
 }
 
+const assignProjectApplicationDeadline = async (
+  input: Prisma.ProjectUpdateInput
+) => {
+  await client.project.updateMany({
+    where: { OR: [{ status: "UPCOMING" }, { status: "ONGOING" }] },
+    data: {
+      applicationDeadline: input.applicationDeadline,
+    },
+  })
+}
+
 const removeStudentFromProject = async (
   input: Prisma.ProjectMemberPositionWhereInput
 ) => {
@@ -629,6 +643,7 @@ export const projectService = {
   startNewPhase,
   endProject,
   updateProject,
+  assignProjectApplicationDeadline,
   removeStudentFromProject,
   deleteProject,
   deleteProjectNote,

@@ -11,7 +11,7 @@ GET http://localhost:3001/api/v1/project/project_one/open-positions
 GET http://localhost:3001/api/v1/project/project-notes
 
 ### Get a project by its ID
-GET http://localhost:3001/api/v1/project/project_one
+GET http://localhost:3001/api/v1/project/ee9ce6e3-a146-4407-b7ab-a3a569c895c7
 
 ### Get project notes by project ID
 GET http://localhost:3001/api/v1/project/project-notes/project_four
@@ -142,6 +142,15 @@ Content-Type: application/json
     "userId": "student",
     "roleId": "designer"
 }
+
+### Assign project application deadline for all upcoming and ongoing projects
+PUT http://localhost:3001/api/v1/project/application-deadline/set
+Content-Type: application/json
+
+{
+    "applicationDeadline": "2025-08-08T00:00:00.000Z"
+}
+
 
 ### Delete an existing project by it's ID
 ### ! Does not work

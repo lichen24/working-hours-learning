@@ -1,20 +1,21 @@
+import { PaginationFilter } from "@/types/pagination/response.ts"
 import {
+  AddStudentToProjectPayload,
+  AssignApplicationDeadline,
   NoteCreatePayload,
   NoteUpdatePayload,
   ProjectCreatePayload,
-  ProjectUpdatePayload,
 } from "@/types/project/request"
 import {
-  Project,
-  ProjectHistory,
-  ProjectNote,
-  PaginatedProjects,
   AdminProjectsPaginated,
+  PaginatedProjects,
+  Project,
+  ProjectNote,
+  StudentOnProject,
 } from "@/types/project/response"
+import { buildPaginationParams } from "@/utils/build-pagination-params.ts"
 import { safePathParam } from "@/utils/safe-path-param"
 import { API } from "../config"
-import { PaginationFilter } from "@/types/pagination/response.ts"
-import { buildPaginationParams } from "@/utils/build-pagination-params.ts"
 
 // Fetch all projects with pagination
 const getAll = async (
@@ -118,27 +119,14 @@ const getNotesByProject = async (projectId: string) => {
 }
 
 // Fetch projects by user ID
-const getByUserId = async (userId: string) => {
+const getByUserId = async (userId: string, status: string) => {
   try {
-    const response = await API.get<Project[]>(
-      `/api/v1/project/user/${safePathParam(userId)}`
+    const response = await API.get<StudentOnProject[]>(
+      `/api/v1/project/user/${safePathParam(userId)}?status=${status}`
     )
     return response.data
   } catch (error) {
     console.error("Failed to fetch projects by user:", error)
-    throw error
-  }
-}
-
-// Fetch project history by user ID
-const getHistory = async (userId: string) => {
-  try {
-    const response = await API.get<ProjectHistory[]>(
-      `/api/v1/project/user/${safePathParam(userId)}/history`
-    )
-    return response.data
-  } catch (error) {
-    console.error("Failed to fetch user project history:", error)
     throw error
   }
 }
@@ -154,15 +142,19 @@ const create = async (projectData: ProjectCreatePayload) => {
   }
 }
 
-// Add a student to a project phase
-const addStudentToPhase = async (projectPhaseId: string) => {
+// Add student to a project
+const addStudentToProject = async (
+  projectId: string,
+  data: AddStudentToProjectPayload
+) => {
   try {
     const response = await API.post<void>(
-      `/api/v1/project/${safePathParam(projectPhaseId)}/add`
+      `/api/v1/project/${safePathParam(projectId)}/add`,
+      data
     )
     return response.data
   } catch (error) {
-    console.error("Failed to add student to phase:", error)
+    console.error("Failed to add student to project:", error)
     throw error
   }
 }
@@ -197,7 +189,7 @@ const addNotes = async (projectId: string, noteData: NoteCreatePayload) => {
 // Update an existing project without changing language
 const updateById = async (
   projectId: string,
-  projectData: Partial<ProjectUpdatePayload>
+  projectData: Partial<ProjectCreatePayload>
 ) => {
   try {
     const response = await API.put<void>(
@@ -219,6 +211,18 @@ const updateNoteById = async (noteId: string, noteData: NoteUpdatePayload) => {
       noteData
     )
     return response.data
+  } catch (error) {
+    console.error("Failed to update project note:", error)
+    throw error
+  }
+}
+
+// Update an existing project note
+const assignProjectApplicationDeadline = async (
+  data: AssignApplicationDeadline
+) => {
+  try {
+    await API.put<void>(`/api/v1/project/application-deadline/set`, data)
   } catch (error) {
     console.error("Failed to update project note:", error)
     throw error
@@ -266,7 +270,7 @@ const deleteNoteById = async (noteId: string) => {
 
 export const projectAPI = {
   create,
-  addStudentToPhase,
+  addStudentToProject,
   startNewPhase,
   addNotes,
   getAll,
@@ -277,9 +281,9 @@ export const projectAPI = {
   getCurrentWeekNotes,
   getNotesByProject,
   getByUserId,
-  getHistory,
   updateById,
   updateNoteById,
+  assignProjectApplicationDeadline,
   removeStudentFromPhase,
   deleteById,
   deleteNoteById,

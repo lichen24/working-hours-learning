@@ -9,16 +9,23 @@ type LinksProps = {
   href: string
   position?: string
   zIndex?: number
+  disabled?: boolean
 }
 
-export const Links = ({ id, src, text, href }: LinksProps) => {
+export const Links = ({
+  id,
+  src,
+  text,
+  href,
+  disabled = false,
+}: LinksProps) => {
   const [isHovering, setIsHovering] = useState(false)
 
   function handleMouseEnter() {
-    setIsHovering(true)
+    if (!disabled) setIsHovering(true)
   }
   function handleMouseLeave() {
-    setIsHovering(false)
+    if (!disabled) setIsHovering(false)
   }
 
   return (
@@ -30,7 +37,20 @@ export const Links = ({ id, src, text, href }: LinksProps) => {
         flex="1"
         onMouseEnter={() => handleMouseEnter()}
         onMouseLeave={() => handleMouseLeave()}
+        pointerEvents={disabled ? "none" : "auto"}
       >
+        {disabled && (
+          <Box
+            position="absolute"
+            top={0}
+            left={11}
+            width="100%"
+            height="100%"
+            bg="gray.700"
+            opacity={0.5}
+            zIndex={1}
+          />
+        )}
         <Box
           position="relative"
           display="inline-block"

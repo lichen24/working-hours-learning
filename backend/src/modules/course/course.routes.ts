@@ -8,7 +8,11 @@ import { courseValidator } from "./course.validator"
 export const courseRouter = express.Router()
 
 // Fetch all courses
-courseRouter.get("/", courseController.getAllCourses)
+courseRouter.get(
+  "/",
+  validator(courseValidator.getPaginatedCoursesValidator),
+  courseController.getAllCourses
+)
 
 // Fetch a course by ID
 courseRouter.get(

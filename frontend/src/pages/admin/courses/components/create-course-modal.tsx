@@ -79,7 +79,7 @@ export const CreateCourseModal = ({ closeModal }: Props) => {
 
   return (
     <Modal isOpen={true} size="xl" onClose={() => closeModal(false)}>
-      <ModalContent as={Flex} h="40vh" maxW="650px">
+      <ModalContent as={Flex} maxW="650px" w="full">
         <ModalHeader>Create a course</ModalHeader>
         <Divider ml={10} maxW="600px" />
         <ModalCloseButton
@@ -92,39 +92,23 @@ export const CreateCourseModal = ({ closeModal }: Props) => {
         <FormProvider {...methods}>
           <Box
             as="form"
-            h="100%"
-            flex="1"
             display="flex"
             flexDir="column"
             onSubmit={handleSubmit}
           >
-            <ModalBody
-              h="100%"
-              overflowY="auto"
-              flex="1"
-              p={4}
-              display="flex"
-              flexDir="column"
-            >
+            <ModalBody p={4} display="flex" flexDir="column">
               <Flex gap={12} flex="1">
                 <CourseFormData />
               </Flex>
-              <ModalFooter
-                as={Flex}
-                flexDir="column"
-                gap={4}
-                w="100%"
-                mt="auto"
-              >
-                <Divider w="2xl" />
-                <Flex>
-                  <Button type="submit">Save</Button>
-                  <Button variant="white" onClick={() => closeModal(false)}>
-                    Cancel
-                  </Button>
-                </Flex>
-              </ModalFooter>
             </ModalBody>
+            <ModalFooter as={Flex} flexDir="column" gap={4} w="100%" mt="auto">
+              <Flex>
+                <Button type="submit">Save</Button>
+                <Button variant="white" onClick={() => closeModal(false)}>
+                  Cancel
+                </Button>
+              </Flex>
+            </ModalFooter>
           </Box>
         </FormProvider>
       </ModalContent>

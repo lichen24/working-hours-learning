@@ -1,21 +1,36 @@
-import React from "react"
 import { Breadcrumb, BreadcrumbItem, BreadcrumbLink } from "@chakra-ui/react"
 import { useLocation } from "@tanstack/react-router"
 import { SlArrowRight } from "react-icons/sl"
 
 interface BreadcrumbsProps {
+  firstSegment?: string
   previousSegment: string
   currentSegment: string
+  mb?: string
 }
 
-export const Breadcrumbs: React.FC<BreadcrumbsProps> = ({
+export const Breadcrumbs = ({
+  firstSegment,
   previousSegment,
   currentSegment,
-}) => {
+  mb,
+}: BreadcrumbsProps) => {
   const location = useLocation()
   const pathSegments = location.pathname.split("/").filter(Boolean)
+  const segments = []
 
-  const lastSegments = pathSegments.slice(-2)
+  if (firstSegment) {
+    segments.push({
+      text: firstSegment,
+      path: `/${pathSegments.slice(0, -2).join("/")}`,
+    })
+  }
+
+  segments.push({
+    text: previousSegment,
+    path: `/${pathSegments.slice(0, -1).join("/")}`,
+  })
+  segments.push({ text: currentSegment, path: location.pathname })
 
   return (
     <Breadcrumb
@@ -23,23 +38,17 @@ export const Breadcrumbs: React.FC<BreadcrumbsProps> = ({
       aria-label="breadcrumb"
       size={"lg"}
     >
-      {lastSegments.map((segment, index) => {
-        const path =
-          "/" +
-          pathSegments
-            .slice(0, pathSegments.length - lastSegments.length + index + 1)
-            .join("/")
-
-        const displayText = index === 0 ? previousSegment : currentSegment
+      {segments.map((item) => {
+        const isCurrentPage = item.path === location.pathname
 
         return (
-          <BreadcrumbItem key={path}>
+          <BreadcrumbItem key={item.path} mb={mb}>
             <BreadcrumbLink
-              href={index === 1 ? undefined : path}
+              href={isCurrentPage ? undefined : item.path}
               _hover={{ textDecoration: "none" }}
-              color={index === 0 ? "gray.500" : "inherit"}
+              color={isCurrentPage ? "firma.text" : "gray.500"}
             >
-              {displayText.charAt(0).toUpperCase() + displayText.slice(1)}
+              {item.text.charAt(0).toUpperCase() + item.text.slice(1)}
             </BreadcrumbLink>
           </BreadcrumbItem>
         )

@@ -87,8 +87,8 @@ function generateFakeProjects(
   const projectType = [ProjectType.EXTERNAL, ProjectType.INTERNAL]
 
   const languages = [
-    { lang: "fin", name: "finnish" },
-    { lang: "eng", name: "english" },
+    { lang: "FIN", name: "Finnish" },
+    { lang: "ENG", name: "English" },
   ]
 
   return Array.from({ length: amount }).map(() => {
@@ -348,7 +348,7 @@ export const hardcodedProjects: Omit<CreateProjectSeed, "projectPhases">[] = [
     applicationDeadline: new Date("2023-12-21"),
     endDate: null,
     deadLine: new Date(),
-    languages: [{ lang: "fin" }, { lang: "eng" }],
+    languages: [{ lang: "FIN" }, { lang: "ENG" }],
 
     isUnderNDA: false,
   },
@@ -363,7 +363,7 @@ export const hardcodedProjects: Omit<CreateProjectSeed, "projectPhases">[] = [
     applicationDeadline: new Date("2023-2-21"),
     endDate: new Date(Date.now() - 7),
     deadLine: new Date(),
-    languages: [{ lang: "fin" }, { lang: "eng" }],
+    languages: [{ lang: "FIN" }, { lang: "ENG" }],
 
     isUnderNDA: true,
   },
@@ -378,7 +378,7 @@ export const hardcodedProjects: Omit<CreateProjectSeed, "projectPhases">[] = [
     applicationDeadline: new Date("2023-12-21"),
     endDate: null,
     deadLine: new Date(),
-    languages: [{ lang: "fin" }],
+    languages: [{ lang: "FIN" }],
 
     isUnderNDA: false,
   },
@@ -393,7 +393,7 @@ export const hardcodedProjects: Omit<CreateProjectSeed, "projectPhases">[] = [
     endDate: null,
     applicationDeadline: new Date("2023-12-21"),
     deadLine: new Date(),
-    languages: [{ lang: "eng" }],
+    languages: [{ lang: "ENG" }],
 
     isUnderNDA: false,
   },

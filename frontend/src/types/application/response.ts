@@ -1,4 +1,5 @@
-import { ApplicationStatus, RoleType } from "./enums"
+import { ApplicationPagination } from "@/types/pagination/response"
+import { ApplicationPriority, ApplicationStatus, RoleType } from "./enums"
 
 export interface ApplicantOnApplication {
   id: string
@@ -8,6 +9,33 @@ export interface ApplicantOnApplication {
   account: {
     username: string
   }
+  skills: SkillsOnApplicant[]
+  studentProfile: StudentProfileOnApplicant
+}
+
+export interface SkillsOnApplicant {
+  skill: SkillOnSkills
+}
+
+export interface SkillOnSkills {
+  name: string
+  id: string
+  type: string
+}
+
+export interface StudentProfileOnApplicant {
+  enrollmentYear: number
+  studyTrack: StudyTrackOnStudentProfile
+  competenceTrack: CompetenceTrackOnStudentProfile
+}
+
+export interface StudyTrackOnStudentProfile {
+  fullName: string
+  shortName: string
+}
+
+export interface CompetenceTrackOnStudentProfile {
+  fullName: string
 }
 
 export interface ProjectOnApplication {
@@ -24,13 +52,16 @@ export interface RoleOnApplication {
 export interface Application {
   status: ApplicationStatus
   body: string
-  priority: number
+  priority: ApplicationPriority
   id: string
   appliedAt: Date
   applicant: ApplicantOnApplication
   project: ProjectOnApplication
   role: RoleOnApplication
 }
+
+export interface ApplicationsPaginated
+  extends ApplicationPagination<Application> {}
 
 export interface ApplicationOpen {
   id: string

@@ -44,7 +44,7 @@ const getAllOpenPositionsOnProjectValidator = z.object({
 const createProjectValidator = z.object({
   body: z.object({
     name: z.string().min(2).max(40),
-    description: z.string().min(0).max(150),
+    description: z.string().min(0).max(500),
     isUnderNDA: z.boolean(),
     projectOwner: z.string().min(1).max(40),
     type: z.enum([ProjectType.INTERNAL, ProjectType.EXTERNAL]),
@@ -113,7 +113,7 @@ const projectIdValidator = z.object({
 const updateProjectValidator = z.object({
   body: z.object({
     name: z.string().min(2).max(40).optional(),
-    description: z.string().min(0).max(150).optional(),
+    description: z.string().min(0).max(500).optional(),
     isUnderNDA: z.boolean().optional(),
     type: z.enum([ProjectType.INTERNAL, ProjectType.EXTERNAL]).optional(),
     status: z
@@ -124,8 +124,25 @@ const updateProjectValidator = z.object({
       ])
       .optional(),
     startDate: z.string().datetime().optional(),
+    deadLine: z.string().datetime().optional(),
     endDate: z.string().datetime().optional(),
+    skills: z.string().array().optional(),
+    openPositionsOnProject: z
+      .object({
+        roleId: z.string(),
+        count: z.number(),
+        skills: z.string().array(),
+      })
+      .array()
+      .optional(),
   }),
+  projectMembers: z
+    .object({
+      userId: z.string(),
+      roleId: z.string(),
+    })
+    .array()
+    .optional(),
   params: z.object({
     projectId: z.string(),
   }),
@@ -146,6 +163,12 @@ const updateProjectNotesValidator = z.object({
   }),
   body: z.object({
     note: z.string(),
+  }),
+})
+
+const assignProjectApplicationDeadlineValidator = z.object({
+  body: z.object({
+    applicationDeadline: z.string(),
   }),
 })
 
@@ -176,6 +199,7 @@ export const projectValidator = {
   updateProjectValidator,
   updatePositionOnProjectValidator,
   updateProjectNotesValidator,
+  assignProjectApplicationDeadlineValidator,
   deletePositionOnProjectValidator,
   deleteProjectNotesValidator,
 }
