@@ -1,7 +1,7 @@
 import { Prisma, SkillType } from "@prisma/client"
 import { StatusCodes } from "http-status-codes"
-import { AllPaginatedSkillsFilter } from "../..//types/request-filter"
 import { client } from "../../db/prisma"
+import { AllPaginatedSkillsFilter } from "../../types/request-filter"
 import { RequestError } from "../../utils/errors"
 import { updateSkillOnUser } from "./skill.types"
 
