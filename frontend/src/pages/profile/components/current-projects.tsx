@@ -1,4 +1,5 @@
 import { Route } from "@/routes/_auth/profile.$profileId"
+import { ProjectType } from "@/types/project/enums.ts"
 import {
   Flex,
   Table,
@@ -12,7 +13,6 @@ import {
 } from "@chakra-ui/react"
 import { Link } from "@tanstack/react-router"
 import { useEffect, useState } from "react"
-import { ProjectType } from "@/types/project/enums.ts"
 
 interface Props {
   profileId: string
