@@ -113,10 +113,18 @@ export const InfoBox = () => {
 
         <Flex justifyContent="space-between" w="100%" my="20px" p={""}>
           <Flex ml="5" w="50%">
-            <Text>Members</Text>
+            {project.status === "COMPLETED" ? (
+              <Text> Former Members</Text>
+            ) : (
+              <Text> Current Members</Text>
+            )}
           </Flex>
           <Flex mr="5" alignItems={"start"}>
-            <Text>{project.projectMembers.length}</Text>
+            <Text>
+              {project.status === "COMPLETED"
+                ? project.projectMembers.length
+                : project.memberCount}
+            </Text>
           </Flex>
         </Flex>
       </Flex>

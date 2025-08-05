@@ -82,6 +82,7 @@ export interface Project {
   isUnderNDA: boolean
   openPositionsOnProject: OpenPositionOnProject[]
   skillsInProject: ProjectSkills[]
+  memberCount: number
   startDate: string
   deadLine: string
   endDate: string
