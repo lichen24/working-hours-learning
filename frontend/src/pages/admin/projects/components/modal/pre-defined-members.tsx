@@ -1,25 +1,35 @@
 import TrashIcon from "@/assets/admin-delete-icon.png"
 import { TextInput } from "@/pages/admin/components/text-input"
+import { Role } from "@/types/role/response"
 import {
   Button,
   Flex,
   FormControl,
   FormLabel,
+  Img,
   Select,
   Stack,
-  Img,
 } from "@chakra-ui/react"
+import { useEffect } from "react"
 import { Controller, useFieldArray, useFormContext } from "react-hook-form"
-import { Role } from "@/types/role/response"
+import { Members } from "../project-modal"
 interface RoleProps {
   roles: Role[]
+  existingMembers?: Members[]
 }
-export const ProjectMemberSelection = ({ roles }: RoleProps) => {
+export const ProjectMemberSelection = ({
+  roles,
+  existingMembers,
+}: RoleProps) => {
   const { control } = useFormContext()
   const { fields, append, remove } = useFieldArray({
     control,
     name: "members",
   })
+
+  useEffect(() => {
+    append(existingMembers)
+  }, [existingMembers])
 
   return (
     <Stack spacing={8} w="2xl" maxW="482px">
@@ -43,7 +53,7 @@ export const ProjectMemberSelection = ({ roles }: RoleProps) => {
       {fields.map((field, index) => (
         <Flex gap={4} key={field.id}>
           <Controller
-            name={`members.${index}.name`}
+            name={`members.${index}.userId`}
             control={control}
             render={({ field }) => (
               <TextInput
@@ -100,6 +110,7 @@ export const ProjectMemberSelection = ({ roles }: RoleProps) => {
         </Flex>
       ))}
       {/* adds more members if needed */}
+
       <Flex justifyContent="flex-end">
         <Button
           w="40%"

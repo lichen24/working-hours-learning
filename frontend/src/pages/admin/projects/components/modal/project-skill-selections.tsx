@@ -1,4 +1,5 @@
 import { SkillType } from "@/types/skill/enums"
+import { Skill } from "@/types/skill/response"
 import {
   Flex,
   FormControl,
@@ -9,14 +10,19 @@ import {
   TagLabel,
   Wrap,
 } from "@chakra-ui/react"
-import { useMemo, useEffect } from "react"
+import { useEffect, useMemo } from "react"
 import { Controller, useFormContext, useWatch } from "react-hook-form"
-import { Skill } from "@/types/skill/response"
 
 interface ProjectSkillProps {
   skills: Skill[]
+
+  existingSkills?: string[]
 }
-export const ProjectSkillSelections = ({ skills }: ProjectSkillProps) => {
+export const ProjectSkillSelections = ({
+  skills,
+
+  existingSkills,
+}: ProjectSkillProps) => {
   const { control, setValue } = useFormContext()
 
   const softSkills = useWatch({ control, name: "softSkills" })
@@ -25,15 +31,49 @@ export const ProjectSkillSelections = ({ skills }: ProjectSkillProps) => {
   const { softSkillsList, technologySkillsList } = useMemo(() => {
     if (!skills) return { softSkillsList: [], technologySkillsList: [] }
 
+    const softSkillsList = skills.filter(
+      (skill) => skill.type === SkillType.SOFTSKILL
+    )
+
+    const technologySkillsList = skills.filter(
+      (skill) => skill.type === SkillType.TECHNOLOGY
+    )
+
     return {
-      softSkillsList: skills.filter(
-        (skill) => skill.type === SkillType.SOFTSKILL
-      ),
-      technologySkillsList: skills.filter(
-        (skill) => skill.type === SkillType.TECHNOLOGY
-      ),
+      softSkillsList,
+      technologySkillsList,
     }
   }, [skills])
+
+  // Now set values in a useEffect, running when existingSkills or filtered lists change
+  useEffect(() => {
+    if (!softSkillsList || !technologySkillsList) return
+
+    const existingSoftSkills = softSkillsList
+      .map((t) => {
+        for (const skill of existingSkills || []) {
+          if (skill.match(t.id)) {
+            return t.id
+          }
+        }
+        return null
+      })
+      .filter(Boolean)
+
+    const existingTechnologySkills = technologySkillsList
+      .map((t) => {
+        for (const skill of existingSkills || []) {
+          if (skill.match(t.id)) {
+            return t.id
+          }
+        }
+        return null
+      })
+      .filter(Boolean)
+
+    setValue("softSkills", existingSoftSkills)
+    setValue("technologySkills", existingTechnologySkills)
+  }, [existingSkills, softSkillsList, technologySkillsList, setValue])
 
   // Combine both arrays into a single skills array whenever either changes
   useEffect(() => {
@@ -47,7 +87,6 @@ export const ProjectSkillSelections = ({ skills }: ProjectSkillProps) => {
     onChange: (value: string[]) => void
   ) => {
     if (!selectedIds || selectedIds.length === 0) return null
-
     return (
       <Wrap mt={3}>
         {selectedIds.map((id) => {
@@ -56,6 +95,7 @@ export const ProjectSkillSelections = ({ skills }: ProjectSkillProps) => {
           return (
             <Tag key={id} colorScheme="gray" borderRadius="full">
               <TagLabel>{skill.name}</TagLabel>
+
               <TagCloseButton
                 onClick={() =>
                   onChange(selectedIds.filter((value) => value !== id))
@@ -77,6 +117,7 @@ export const ProjectSkillSelections = ({ skills }: ProjectSkillProps) => {
         render={({ field }) => (
           <FormControl>
             <FormLabel>Soft Skills</FormLabel>
+
             <Select
               placeholder="Select soft skills"
               value=""
@@ -105,6 +146,7 @@ export const ProjectSkillSelections = ({ skills }: ProjectSkillProps) => {
                 </option>
               ))}
             </Select>
+
             {renderSkillTags(field.value || [], field.onChange)}
           </FormControl>
         )}
@@ -117,6 +159,7 @@ export const ProjectSkillSelections = ({ skills }: ProjectSkillProps) => {
         render={({ field }) => (
           <FormControl>
             <FormLabel>Technology Skills</FormLabel>
+
             <Select
               placeholder="Select tech skills"
               value=""

@@ -8,8 +8,12 @@ import { projectService } from "../project/project.service"
 import { applicationService } from "./application.service"
 import { applicationValidator } from "./application.validator"
 
-const getAllApplications = async (_: Request, res: Response) => {
-  const applications = await applicationService.getAllApplications()
+const getAllApplications = async (req: Request, res: Response) => {
+  const query = req.query as z.infer<
+    typeof applicationValidator.getAllApplicationsValidator
+  >["query"]
+
+  const applications = await applicationService.getAllApplications(query)
   res.status(StatusCodes.OK).json(applications)
 }
 
@@ -174,6 +178,7 @@ const acceptApplication = async (req: Request, res: Response) => {
 
   const application = await applicationService.updateApplicationStatus({
     id: applicationId,
+    status: "ACCEPTED",
   })
 
   const phaseId = await projectService.getLatestProjectPhase({
@@ -191,6 +196,18 @@ const acceptApplication = async (req: Request, res: Response) => {
   })
 
   res.sendStatus(StatusCodes.NO_CONTENT)
+}
+const rejectApplication = async (req: Request, res: Response) => {
+  const { applicationId } = req.params as z.infer<
+    typeof applicationValidator.getApplicationValidator
+  >["params"]
+
+  await applicationService.updateApplicationStatus({
+    id: applicationId,
+    status: "REJECTED",
+  })
+
+  res.sendStatus(StatusCodes.OK)
 }
 
 const deleteApplicationById = async (req: Request, res: Response) => {
@@ -223,6 +240,7 @@ export const applicationController = {
   getCountOfOpenPositionsOnProject,
   createApplication,
   acceptApplication,
+  rejectApplication,
   updateApplicationById,
   deleteApplicationById,
 }

@@ -17,6 +17,7 @@ import { ProjectSkillSelections } from "./project-skill-selections"
 
 interface SkillProps {
   skills: Skill[]
+  existingSkills?: string[]
 }
 
 const projectTypeSetup = {
@@ -29,7 +30,7 @@ const languageSetup = {
   [ProjectLanguage.SWEDISH]: { text: "SE" },
 } as const
 
-export const ProjectDetailsForm = ({ skills }: SkillProps) => {
+export const ProjectDetailsForm = ({ skills, existingSkills }: SkillProps) => {
   const { control } = useFormContext()
 
   return (
@@ -75,7 +76,7 @@ export const ProjectDetailsForm = ({ skills }: SkillProps) => {
           render={({ field }) => (
             <TextInput
               w="sm"
-              label="Deadline"
+              label="DeadLine"
               placeholder="YYYY-MM-DD"
               type="date"
               isRequired
@@ -198,7 +199,7 @@ export const ProjectDetailsForm = ({ skills }: SkillProps) => {
         />
       </Flex>
 
-      <ProjectSkillSelections skills={skills} />
+      <ProjectSkillSelections existingSkills={existingSkills} skills={skills} />
     </Stack>
   )
 }

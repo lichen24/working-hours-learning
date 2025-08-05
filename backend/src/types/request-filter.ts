@@ -5,6 +5,7 @@ import { skillValidator } from "@/modules/skill/skill.validator"
 import { userValidator } from "@/modules/user/user.validator"
 import { $Enums, ProjectStatus, ProjectType } from "@prisma/client"
 import { z } from "zod"
+import { courseValidator } from "@/modules/course/course.validator"
 
 export const filterSchema = {
   take: z.coerce.number().min(1).optional(),
@@ -33,6 +34,10 @@ export type AllPaginatedSkillsFilter = Filter<
   z.infer<typeof skillValidator.getPaginatedSkillsValidator>["query"]
 >
 
+export type AllPaginatedCoursesFilter = Filter<
+  z.infer<typeof courseValidator.getPaginatedCoursesValidator>["query"]
+>
+
 export type Filter<T = object> = ZodFilterSchema & T
 
 export type FilterWithQuery<T = object> = Filter<{ query?: string }> & T
@@ -49,7 +54,7 @@ export const filterUserSchema = {
   years: z.array(z.string()).optional(),
   offset: z.coerce.number().int().min(0).optional(),
   take: z.coerce.number().int().min(1).optional(),
-  sortBy: z.enum(["name", "availability"]).optional(),
+  sortBy: z.enum(["name", "availability", "privilege"]).optional(),
   orderBy: z.enum(["desc", "asc"]).optional(),
 }
 
@@ -74,6 +79,8 @@ export const filterProjectSchema = {
   type: z.nativeEnum(ProjectType).array().optional(),
   offset: z.number().int().min(0).optional(),
   take: z.number().int().min(1).optional(),
+  sortBy: z.enum(["name"]).optional(),
+  orderBy: z.enum(["desc", "asc"]).optional(),
   name: z.coerce.string().optional(),
   skills: z.array(z.string()).optional(),
   role: z.array(z.string()).optional(),
@@ -89,9 +96,32 @@ export const filterRoleSkillSchema = {
   sortBy: z.enum(["name"]).optional(),
   orderBy: z.enum(["desc", "asc"]).optional(),
 }
+export const filterCourseSchema = {
+  status: z.enum(["ONGOING", "COMPLETED"]).array().optional(),
+  name: z.coerce.string().optional(),
+  offset: z.coerce.number().int().min(0).optional(),
+  take: z.coerce.number().int().min(1).optional(),
+}
 
+export const filterApplicationSchema = {
+  filter: z.string().optional(),
+  take: z.number().int().optional(),
+  offset: z.number().int().optional(),
+  status: z.nativeEnum($Enums.ApplicationStatus).optional(),
+  priority: z.number({ coerce: true }).int().optional(),
+  project: z.string().optional(),
+  projectType: z.nativeEnum($Enums.ProjectType).optional(),
+  sortBy: z.enum(["projectId", "appliedAt", "roleId", "priority"]).optional(),
+  orderBy: z.enum(["asc", "desc"]).optional(),
+}
+
+type ZodFilterApplicationsSchema = z.infer<
+  z.ZodObject<typeof filterApplicationSchema>
+>
 type ZodFilterUserSchema = z.infer<z.ZodObject<typeof filterUserSchema>>
 type ZodFilterProjectSchema = z.infer<z.ZodObject<typeof filterProjectSchema>>
 
+export type FilterApplicationSchema<T = object> = ZodFilterApplicationsSchema &
+  T
 export type FilterAllUsersWithQuery<T = object> = ZodFilterUserSchema & T
 export type FilterAllProjectsWithQuery<T = object> = ZodFilterProjectSchema & T

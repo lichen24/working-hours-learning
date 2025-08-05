@@ -1,3 +1,5 @@
+import { PaginationFilter } from "@/types/pagination/response.ts"
+import { StudentStatus } from "@/types/user/enums"
 import {
   Box,
   Button,
@@ -11,8 +13,6 @@ import {
   Text,
 } from "@chakra-ui/react"
 import { BsChevronDown } from "react-icons/bs"
-import { StudentStatus } from "@/types/user/enums"
-import { PaginationFilter } from "@/types/pagination/response.ts"
 
 interface Props {
   title: string
@@ -30,7 +30,7 @@ export const DropdownMenu = ({
   setSelected,
 }: Props) => {
   const handleSelect = (status: string) => {
-    status === selected ? setSelected(null) : setSelected(status)
+    setSelected(status === selected ? null : status)
   }
   // Remove mark as active if active students are selected
   const filteredStatus =

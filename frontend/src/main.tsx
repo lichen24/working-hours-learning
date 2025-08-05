@@ -3,6 +3,7 @@ import { StrictMode } from "react"
 import ReactDOM from "react-dom/client"
 import { App } from "./app"
 import { AuthProvider } from "./contexts/auth"
+import { UserAvailabilityProvider } from "./contexts/user-availability"
 import "./index.css"
 import theme from "./theme"
 
@@ -14,7 +15,9 @@ if (!rootElement.innerHTML) {
     <StrictMode>
       <ChakraBaseProvider theme={theme}>
         <AuthProvider>
-          <App />
+          <UserAvailabilityProvider>
+            <App />
+          </UserAvailabilityProvider>
         </AuthProvider>
       </ChakraBaseProvider>
     </StrictMode>

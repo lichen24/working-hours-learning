@@ -28,7 +28,7 @@ export const ConfirmationModal = ({
       modalContent={
         <Box textAlign="center">
           <Text fontSize="2xl">
-            Are you sure , you want to{" "}
+            Are you sure you want to{" "}
             <Text as="span" color={color} fontWeight="bold">
               {action}{" "}
             </Text>

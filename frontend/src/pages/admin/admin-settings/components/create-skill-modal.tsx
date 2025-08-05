@@ -6,8 +6,8 @@ import { displayErrorToast } from "@/utils/toast-manager"
 import { Box, useToast } from "@chakra-ui/react"
 import { HttpStatusCode } from "axios"
 import { useState } from "react"
-import { SkillInputField, TextFieldLabel } from "./input-field"
 import { TextInput } from "../../components/text-input"
+import { SkillInputField, TextFieldLabel } from "./input-field"
 interface Props {
   closeModal: (value: boolean) => void
 }
@@ -43,8 +43,8 @@ export const CreateSkillModal = ({ closeModal }: Props) => {
       <AdminModal
         closeModal={() => closeModal(false)}
         heading="Add Skill"
-        contentGap="3rem"
-        mb="0"
+        contentGap="1.5rem"
+        mb="3%"
         modalContent={
           <>
             <TextInput

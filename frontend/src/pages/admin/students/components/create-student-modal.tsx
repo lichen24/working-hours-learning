@@ -66,7 +66,7 @@ export const CreateStudentModal = ({ closeModal }: Props) => {
 
       const fetchCoursesData = async () => {
         const courses = await courseAPI.getAll()
-        setCourses(courses)
+        setCourses(courses.data)
       }
       fetchCoursesData()
       fetchCompetenceTracksData()

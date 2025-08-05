@@ -163,6 +163,15 @@ projectRouter.put(
   projectController.updateProjectNotesByNoteId
 )
 
+//Assign application deadline for all upcoming and ongoing projects
+projectRouter.put(
+  "/application-deadline/set",
+  authMiddleware.verifyOrThrow,
+  permissionMiddleware.isTeacher,
+  validator(projectValidator.assignProjectApplicationDeadlineValidator),
+  projectController.assignProjectApplicationDeadline
+)
+
 // Remove a student from a project phase
 projectRouter.delete(
   "/:projectPhaseId/remove",

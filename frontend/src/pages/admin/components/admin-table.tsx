@@ -1,4 +1,4 @@
-import React from "react"
+import { DynamicPaginator } from "@/components/dynamic-paginator"
 import { CheckIcon } from "@chakra-ui/icons"
 import {
   Box,
@@ -11,9 +11,10 @@ import {
   Th,
   Thead,
   Tr,
+  useMediaQuery,
 } from "@chakra-ui/react"
+import React from "react"
 import OrderIcon from "../../../assets/admin-order-icon.png"
-import { DynamicPaginator } from "@/components/dynamic-paginator"
 
 interface PaginatorProps {
   offset: number
@@ -39,28 +40,31 @@ export const AdminTable = ({
   onSort,
   pagination,
 }: Props) => {
+  const [isBigScreen] = useMediaQuery("(min-width: 1920px)")
   return (
     <Box border="1px solid #E4E7EB" w="100%">
       <Flex fontWeight="500" direction="column">
         {/* Table toolbar */}
-        <Flex m="15px">{controls ?? <></>}</Flex>
+        <Flex py="1%" px="2%">
+          {controls ?? <></>}
+        </Flex>
 
-        <Box maxW="1540px">
+        <Box overflowX="auto" w="100%">
           <Table
             variant="simple"
-            gap="5px"
-            fontWeight="500"
-            fontSize="14px"
-            color="#2B2E48"
-            __css={{
-              w: "100%",
-            }}
+            fontWeight="medium"
+            fontSize="sm"
+            color="firma.text"
+            layout={isBigScreen ? "auto" : "fixed"}
+            w="full"
+            minW="1100px"
+            size={isBigScreen ? "md" : "sm"}
           >
             {/* Table headers */}
             <Thead p="0" bg="#F8F9FA">
               <Tr>
                 {checkbox && (
-                  <Th w="10px" maxH="20px">
+                  <Th w="10px">
                     <Checkbox
                       size="lg"
                       variant="rounded"
@@ -73,13 +77,13 @@ export const AdminTable = ({
                 {headers.map((header) => (
                   <Th
                     key={header.title}
-                    fontWeight="400"
-                    fontSize="14px"
-                    lineHeight="21px"
+                    fontWeight="normal"
+                    fontSize="sm"
                     textTransform="none"
-                    color="#847B8B"
+                    color="firma.shade"
+                    height="4rem"
                   >
-                    <Flex gap="2px" alignItems="center">
+                    <Flex gap="2%" alignItems="center">
                       <Text>{header.title}</Text>
                       {header.icon && (
                         <Img
@@ -89,7 +93,9 @@ export const AdminTable = ({
                           w="18px"
                           cursor="pointer"
                           onClick={() => {
-                            onSort && onSort(header.title)
+                            if (onSort) {
+                              onSort(header.title)
+                            }
                           }}
                         />
                       )}

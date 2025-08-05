@@ -13,6 +13,7 @@ const projectSelectInput = Prisma.validator<Prisma.ProjectSelect>()({
   id: true,
   name: true,
   description: true,
+  projectOwner: true,
   languages: {
     select: {
       language: true,
@@ -22,7 +23,7 @@ const projectSelectInput = Prisma.validator<Prisma.ProjectSelect>()({
   type: true,
   status: true,
   skillsInProject: {
-    select: { skill: { select: { name: true } } },
+    select: { skill: { select: { id: true, name: true } } },
   },
   startDate: true,
   endDate: true,
@@ -40,7 +41,12 @@ const projectSelectInput = Prisma.validator<Prisma.ProjectSelect>()({
               account: { select: { username: true } },
             },
           },
-          roleId: true,
+          role: {
+            select: {
+              id: true,
+              name: true,
+            },
+          },
         },
       },
     },
@@ -89,6 +95,76 @@ const adminProjectSelectInput = Prisma.validator<Prisma.ProjectSelect>()({
   },
 })
 
+const getOpenPositionCount = (
+  roleId: string,
+  count: number,
+  projectPhases: ({
+    projectMembers: {
+      leftAt: Date | null
+      joinedAt: Date
+      user: {
+        id: string
+        firstName: string
+        lastName: string
+        account: { username: string }
+      }
+      role: { id: string; name: string }
+    }[]
+  } & {
+    id: string
+    startDate: Date
+    endDate: Date | null
+    phase: number
+    projectId: string
+  })[]
+) => {
+  const latestProjectPhase = projectPhases.find(
+    (phase) => phase.endDate === null
+  )
+  const filteredProjectMembers = latestProjectPhase?.projectMembers.filter(
+    (member) => member.leftAt === null && member.role.id.match(roleId)
+  )
+
+  if (filteredProjectMembers) {
+    return count - filteredProjectMembers.length
+  } else {
+    return count
+  }
+}
+
+const getMemberCount = (
+  projectPhases: ({
+    projectMembers: {
+      leftAt: Date | null
+      joinedAt: Date
+      user: {
+        id: string
+        firstName: string
+        lastName: string
+        account: { username: string }
+      }
+      role: { id: string; name: string }
+    }[]
+  } & {
+    id: string
+    startDate: Date
+    endDate: Date | null
+    phase: number
+    projectId: string
+  })[]
+) => {
+  let count = 0
+
+  projectPhases.map((phase) => {
+    const activeMembers = phase.projectMembers.filter(
+      (member) => member.leftAt === null
+    )
+    count += activeMembers.length
+  })
+
+  return count
+}
+
 /**
  * Map a Prisma project response to a simpler object
  */
@@ -102,12 +178,18 @@ const projectResponseMap = (project: PrismaProjectPayload) => {
     firstName: member.user.firstName,
     lastName: member.user.lastName,
     email: member.user.account.username,
-    roles: latestProjectPhase.projectMembers.reduce((acc: string[], mem) => {
-      if (mem.user.id == member.user.id) {
-        acc.push(mem.roleId)
-      }
-      return acc
-    }, []),
+    roles: latestProjectPhase.projectMembers.reduce(
+      (acc: { id: string; name: string }[], mem) => {
+        if (mem.user.id === member.user.id) {
+          acc.push({
+            id: mem.role.id,
+            name: mem.role.name,
+          })
+        }
+        return acc
+      },
+      []
+    ),
 
     status: member.leftAt
       ? ProjectMemberStatus.INACTIVE
@@ -140,26 +222,32 @@ const projectResponseMap = (project: PrismaProjectPayload) => {
     description: project.description,
     type: project.type,
     status: project.status,
+    projectOwner: project.projectOwner,
 
     languages: project.languages.map((language) => language.language),
 
     // Members
     projectMembers: membersOnProjectsFiltered,
+    memberCount: getMemberCount(project.projectPhases),
 
     isUnderNDA: project.isUnderNDA,
 
     // Opens positions and skills
     openPositionsOnProject: project.openPositionsOnProject.map(
-      ({ id, count, role, skillsOnOpenPositions }) => ({
+      ({ id, role, count, skillsOnOpenPositions }) => ({
         id: id,
         roleId: role.id,
         role: role.name,
         skills: skillsOnOpenPositions.map(({ skill }) => skill.name),
-        count: count,
+        count: getOpenPositionCount(role.id, count, project.projectPhases),
+        totalCount: count,
       })
     ),
 
-    skillsInProject: project.skillsInProject.map(({ skill }) => skill.name),
+    skillsInProject: project.skillsInProject.map(({ skill }) => ({
+      id: skill.id,
+      name: skill.name,
+    })),
 
     // Dates
     startDate: project.startDate,

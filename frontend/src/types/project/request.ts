@@ -15,6 +15,7 @@ export interface ProjectCreatePayload {
     roleId: string
     count: number
     skills: string[]
+    totalCount?: number
   }[]
   skills: string[]
 }
@@ -25,8 +26,17 @@ export interface ProjectUpdatePayload {
   isUnderNDA: boolean
   type: ProjectType
   status: ProjectStatus
-  startDate: Date
-  endDate: Date
+  startDate: string
+  deadLine: string
+  languages: ProjectLanguage[]
+  projectOwner: string
+  projectMembers: { userId: string; roleId: string }[]
+  openPositionsOnProject: {
+    roleId: string
+    count: number
+    skills: string[]
+  }[]
+  skills: string[]
 }
 
 export interface NoteCreatePayload {
@@ -35,4 +45,12 @@ export interface NoteCreatePayload {
 
 export interface NoteUpdatePayload {
   note: string
+}
+
+export interface AssignApplicationDeadline {
+  applicationDeadline: string
+}
+export interface AddStudentToProjectPayload {
+  userId: string
+  roleId: string
 }

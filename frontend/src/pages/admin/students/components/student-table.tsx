@@ -1,19 +1,17 @@
-import { Box, useToast } from "@chakra-ui/react"
-import { toastBaseConfig } from "@/config/toast"
 import { userAPI } from "@/services/API/user"
+import { PaginationFilter } from "@/types/pagination/response"
 import { StudentStatus } from "@/types/user/enums"
 import { StudentAdminResponse } from "@/types/user/response"
-import { ConfirmationModal } from "@/pages/admin/components/confirmation-modal"
-import { studentProfileAPI } from "@/services/API/student-profile"
+import { Box } from "@chakra-ui/react"
+import { keepPreviousData, useQuery } from "@tanstack/react-query"
 import { useEffect, useState } from "react"
 import { AdminTable } from "../../components/admin-table"
+import { GraduateStudentsModal } from "./graduate-students-modal.tsx"
 import {
   GraduatedStudentTableContent,
   StudentTableContent,
 } from "./student-table-content"
 import { TableControls } from "./student-table-controls"
-import { PaginationFilter } from "@/types/pagination/response"
-import { keepPreviousData, useQuery } from "@tanstack/react-query"
 
 const studentQuery = (
   offset: number,
@@ -31,7 +29,6 @@ export const StudentTable = () => {
   const [filter, setFilter] = useState<PaginationFilter>({
     status: StudentStatus.ACTIVE,
   })
-  const toast = useToast()
 
   const { data: studentResponse } = useQuery<StudentAdminResponse>(
     studentQuery(offset, take, filter)
@@ -64,7 +61,7 @@ export const StudentTable = () => {
   // Mark checked students as inactive or graduated
   const [selectedStudents, setSelectedStudents] = useState<string[]>([])
   const [markStudentAs, setMarkStudentAs] = useState<string | null>(null)
-  const [openModal, setOpenModal] = useState(false)
+  const [openGraduateModal, setOpenGraduateModal] = useState(false)
 
   // Unselect students and mark as if student table content changes
   useEffect(() => {
@@ -76,35 +73,13 @@ export const StudentTable = () => {
     if (selectedStudents.length === 0 && markStudentAs) {
       setMarkStudentAs(null)
     } else if (selectedStudents.length > 0 && markStudentAs) {
-      setOpenModal(true)
+      setOpenGraduateModal(true)
     }
   }, [selectedStudents, markStudentAs])
 
-  // TODO: Add mark student/s as inactive/active when added to backend
-  const markStudentsAsGraduate = async () => {
-    try {
-      await studentProfileAPI.updateGraduations({
-        graduationDate: new Date(),
-        users: selectedStudents,
-      })
-
-      toast({
-        ...toastBaseConfig,
-        title: "Student/s marked as graduate",
-        description: "Selected student/s have been marked as graduate",
-        status: "success",
-      })
-      setSelectedStudents([])
-      setMarkStudentAs(null)
-      setOpenModal(false)
-    } catch (error) {
-      console.error("Failed to mark students as graduate:", error)
-    }
-  }
-
   const handleCloseModal = () => {
     setMarkStudentAs(null)
-    setOpenModal(false)
+    setOpenGraduateModal(false)
   }
 
   // Table headers for graduated, active and inactive students
@@ -157,13 +132,13 @@ export const StudentTable = () => {
         pagination={{ offset, take, count, setOffset }}
       />
 
-      {/* Confirmation modal for mark student/s as inactive or graduated */}
-      {openModal && (
-        <ConfirmationModal
+      {/* Confirmation modal for mark student/s as graduated */}
+      {openGraduateModal && (
+        <GraduateStudentsModal
           closeModal={handleCloseModal}
-          onSave={markStudentsAsGraduate}
-          title="Status Mark"
-          action={"mark selected student/s to " + markStudentAs}
+          selectedStudents={selectedStudents}
+          setSelectedStudents={setSelectedStudents}
+          setMarkStudentAs={setMarkStudentAs}
         />
       )}
     </Box>

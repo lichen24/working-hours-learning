@@ -14,13 +14,13 @@ import {
   Spacer,
   Text,
 } from "@chakra-ui/react"
+import dayjs from "dayjs"
 import { useRef, useState } from "react"
 import { BsCalendar } from "react-icons/bs"
 import { PageContainer } from "../../components/page-container"
 import { Tag } from "../../components/tag"
 import { useAuth } from "../../hooks/use-auth"
 import { Route } from "../../routes/_auth/projects/$projectId"
-import { dateFormat } from "../../utils/date-utils"
 import { ApplyPositionForm } from "./components/apply-position-form"
 import { CreateTable } from "./components/create-table"
 
@@ -100,6 +100,7 @@ export const ProjectPage = () => {
                   <ApplyPositionForm
                     ref={formRef} // Reference to trigger form submission
                     openPositions={project.openPositionsOnProject} // Pass openPositions to the form
+                    closeModal={closeModal}
                   />
                 </ModalBody>
                 <ModalFooter justifyContent="center">
@@ -123,9 +124,9 @@ export const ProjectPage = () => {
         <Flex align={"center"} w={"100%"} wrap={"wrap"} p={"20px"} pt={0}>
           <Flex shrink={0}>
             <Text color={"firma.shade"} pr={2}>
-              Product Owner:
+              Project Owner:
             </Text>
-            {/* FIXME: add product owner once it's made */}
+            <Text pr={4}>{project.projectOwner}</Text>
           </Flex>
 
           <Flex shrink={0}>
@@ -137,7 +138,7 @@ export const ProjectPage = () => {
                 ({ userId, roles, status, firstName, lastName }) => {
                   if (
                     roles.some(
-                      (role) => role.toLowerCase() === "scrum master"
+                      (role) => role.name.toLowerCase() === "scrum master"
                     ) &&
                     status.toLowerCase() === "active"
                   ) {
@@ -164,7 +165,9 @@ export const ProjectPage = () => {
                 <Text color={"firma.shade"} px={2}>
                   Start:
                 </Text>
-                <Text pr={4}>{dateFormat(project.startDate)}</Text>
+                <Text pr={4}>
+                  {dayjs(project.startDate).format("DD-MM-YYYY")}
+                </Text>
               </>
             )}
 
@@ -174,7 +177,9 @@ export const ProjectPage = () => {
                 <Text color={"firma.shade"} px={2}>
                   End:
                 </Text>
-                <Text pr={4}>{dateFormat(project.endDate)}</Text>
+                <Text pr={4}>
+                  {dayjs(project.endDate).format("DD-MM-YYYY")}
+                </Text>
               </>
             )}
           </Flex>
@@ -183,7 +188,9 @@ export const ProjectPage = () => {
             {/* TODO once data is in backend */}
             <Text color="firma.red">
               Application Deadline:{" "}
-              {project.endDate ? dateFormat(project.endDate) : "N/A"}
+              {project.endDate
+                ? dayjs(project.startDate).format("DD-MM-YYYY")
+                : "N/A"}
             </Text>
           </Flex>
         </Flex>
@@ -214,7 +221,7 @@ export const ProjectPage = () => {
           <Flex wrap={"wrap"} left={"-10px"} position={"relative"}>
             {project.skillsInProject.length ? (
               project.skillsInProject.map((technology) => {
-                return <Tag key={technology} text={technology} />
+                return <Tag key={technology.id} text={technology.name} />
               })
             ) : (
               <Text ml={"10px"}>Not yet selected</Text>

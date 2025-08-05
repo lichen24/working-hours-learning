@@ -90,7 +90,7 @@ export const ProjectContainer = ({ project, memberName }: Props) => {
 
           <Text color={"firma.shade"} m={"10px"}>
             {project.skillsInProject.length
-              ? project.skillsInProject.join("・")
+              ? project.skillsInProject.map((skill) => skill.name + ", ")
               : "No technologies"}
           </Text>
         </Flex>

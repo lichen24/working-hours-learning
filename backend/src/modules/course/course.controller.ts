@@ -6,8 +6,11 @@ import { courseService } from "./course.service"
 import { courseUtils } from "./course.utils"
 import { courseValidator } from "./course.validator"
 
-const getAllCourses = async (_: Request, res: Response) => {
-  const courses = await courseService.getAll()
+const getAllCourses = async (req: Request, res: Response) => {
+  const query = req.query as z.infer<
+    typeof courseValidator.getPaginatedCoursesValidator
+  >["query"]
+  const courses = await courseService.getAll(query)
   res.status(StatusCodes.OK).json(courses)
 }
 

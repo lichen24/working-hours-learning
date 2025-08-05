@@ -1,4 +1,5 @@
 import { CourseStatus } from "./enums"
+import { Pagination } from "@/types/pagination/response.ts"
 
 export interface Course {
   id: string
@@ -37,3 +38,4 @@ export interface UsersCourses {
     priorityIndex: number
   }
 }
+export interface PaginatedCourses extends Pagination<Course> {}

@@ -13,6 +13,9 @@ export interface UserCreatePayload {
 export interface UserUpdatePayload {
   firstName: string
   lastName: string
+  email: string
+  id: string
+  studyTrack: string
   NewPassword: string
   OldPassword: string
   bio: string | null

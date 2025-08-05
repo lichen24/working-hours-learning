@@ -1,4 +1,11 @@
 import { z } from "zod"
+import { filterCourseSchema } from "@/types/request-filter"
+
+const getPaginatedCoursesValidator = z.object({
+  query: z.object({
+    ...filterCourseSchema,
+  }),
+})
 
 const getCourseValidator = z.object({
   params: z.object({
@@ -51,6 +58,7 @@ const deleteCourseValidator = z.object({
 })
 
 export const courseValidator = {
+  getPaginatedCoursesValidator,
   createCourseValidator,
   updateCourseValidator,
   getCourseValidator,
