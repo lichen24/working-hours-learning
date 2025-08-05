@@ -132,6 +132,39 @@ const getOpenPositionCount = (
   }
 }
 
+const getMemberCount = (
+  projectPhases: ({
+    projectMembers: {
+      leftAt: Date | null
+      joinedAt: Date
+      user: {
+        id: string
+        firstName: string
+        lastName: string
+        account: { username: string }
+      }
+      role: { id: string; name: string }
+    }[]
+  } & {
+    id: string
+    startDate: Date
+    endDate: Date | null
+    phase: number
+    projectId: string
+  })[]
+) => {
+  let count = 0
+
+  projectPhases.map((phase) => {
+    const activeMembers = phase.projectMembers.filter(
+      (member) => member.leftAt === null
+    )
+    count += activeMembers.length
+  })
+
+  return count
+}
+
 /**
  * Map a Prisma project response to a simpler object
  */
@@ -195,6 +228,7 @@ const projectResponseMap = (project: PrismaProjectPayload) => {
 
     // Members
     projectMembers: membersOnProjectsFiltered,
+    memberCount: getMemberCount(project.projectPhases),
 
     isUnderNDA: project.isUnderNDA,
 
