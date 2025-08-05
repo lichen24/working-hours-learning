@@ -23,7 +23,7 @@ const projectSelectInput = Prisma.validator<Prisma.ProjectSelect>()({
   type: true,
   status: true,
   skillsInProject: {
-    select: { skill: { select: { name: true } } },
+    select: { skill: { select: { id: true, name: true } } },
   },
   startDate: true,
   endDate: true,
@@ -95,6 +95,43 @@ const adminProjectSelectInput = Prisma.validator<Prisma.ProjectSelect>()({
   },
 })
 
+const getOpenPositionCount = (
+  roleId: string,
+  count: number,
+  projectPhases: ({
+    projectMembers: {
+      leftAt: Date | null
+      joinedAt: Date
+      user: {
+        id: string
+        firstName: string
+        lastName: string
+        account: { username: string }
+      }
+      role: { id: string; name: string }
+    }[]
+  } & {
+    id: string
+    startDate: Date
+    endDate: Date | null
+    phase: number
+    projectId: string
+  })[]
+) => {
+  const latestProjectPhase = projectPhases.find(
+    (phase) => phase.endDate === null
+  )
+  const filteredProjectMembers = latestProjectPhase?.projectMembers.filter(
+    (member) => member.leftAt === null && member.role.id.match(roleId)
+  )
+
+  if (filteredProjectMembers) {
+    return count - filteredProjectMembers.length
+  } else {
+    return count
+  }
+}
+
 /**
  * Map a Prisma project response to a simpler object
  */
@@ -163,16 +200,20 @@ const projectResponseMap = (project: PrismaProjectPayload) => {
 
     // Opens positions and skills
     openPositionsOnProject: project.openPositionsOnProject.map(
-      ({ id, count, role, skillsOnOpenPositions }) => ({
+      ({ id, role, count, skillsOnOpenPositions }) => ({
         id: id,
         roleId: role.id,
         role: role.name,
         skills: skillsOnOpenPositions.map(({ skill }) => skill.name),
-        count: count,
+        count: getOpenPositionCount(role.id, count, project.projectPhases),
+        totalCount: count,
       })
     ),
 
-    skillsInProject: project.skillsInProject.map(({ skill }) => skill.name),
+    skillsInProject: project.skillsInProject.map(({ skill }) => ({
+      id: skill.id,
+      name: skill.name,
+    })),
 
     // Dates
     startDate: project.startDate,

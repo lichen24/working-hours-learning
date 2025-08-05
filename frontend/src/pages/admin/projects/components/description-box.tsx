@@ -1,0 +1,160 @@
+import { Route } from "@/routes/admin/projects/$projectId"
+import {
+  Box,
+  Button,
+  Divider,
+  Flex,
+  Tab,
+  TabList,
+  TabPanel,
+  TabPanels,
+  Tabs,
+  Text,
+} from "@chakra-ui/react"
+import { ProjectMemberTable } from "./project-members-table"
+import { ProjectOpenPositionsTable } from "./project-open-positions-table"
+import { projectTypeTag } from "./project-type-tag"
+
+export const DescriptionBox = () => {
+  const { project } = Route.useLoaderData()
+
+  return (
+    <Box w="95%" border="1px" borderColor="#E9ECEF">
+      <Flex>
+        <Flex justifyContent="space-between" w="100%" my="20px" ml="5">
+          <Box>
+            <Text color="#8385A4">DESCRIPTION </Text>
+            <Text
+              fontWeight={"semibold"}
+              fontSize="15"
+              textAlign={"left"}
+              mt="5"
+            >
+              {project.description}
+            </Text>
+          </Box>
+        </Flex>
+      </Flex>
+
+      <Flex justifyContent="space-between" w="100%" ml="5">
+        <Box>
+          <Text color="#8385A4">SKILLS: </Text>
+          <Text fontWeight={"semibold"} fontSize="15" textAlign={"left"} mt="1">
+            {project.skillsInProject.map((t) => (
+              <Button
+                key={t.id}
+                bg="#F8F9FA"
+                borderColor={"#E9ECEF"}
+                textColor={"black"}
+              >
+                {t.name}{" "}
+              </Button>
+            ))}
+          </Text>
+        </Box>
+      </Flex>
+
+      <Flex>
+        <Flex justifyContent="space-between" w="100%" my="20px" ml="5">
+          <Box>
+            <Text color="#8385A4">PROJECT TYPE </Text>
+            <Flex mt="2" pr={"2"}>
+              {projectTypeTag({ type: project.type })}
+            </Flex>
+          </Box>
+        </Flex>
+      </Flex>
+      <Flex alignContent={"center"}>
+        <Divider w="80%" ml="20" />
+      </Flex>
+
+      <Flex justifyContent="space-between" w="100%" my="20px" ml="5">
+        <Box>
+          <Tabs size={"mg"} variant={"solid-rounded"}>
+            <TabList gap="2">
+              <Flex mt="3">
+                <Text color="#8385A4">PROJECT MEMBERS </Text>
+              </Flex>
+              <Flex>
+                <Tab
+                  borderRadius="full"
+                  backgroundColor="white"
+                  textColor="firma.main"
+                  margin="4px"
+                  p="1"
+                  pl="3"
+                  pr="3"
+                  fontWeight={"light"}
+                  fontSize={"16"}
+                  border="1px solid #6473FF"
+                  _selected={{
+                    backgroundColor: "firma.main",
+                    textColor: "white",
+                  }}
+                >
+                  Current
+                </Tab>
+                <Tab
+                  borderRadius="full"
+                  backgroundColor="white"
+                  textColor="firma.main"
+                  margin="4px"
+                  p="1"
+                  pl="3"
+                  pr="3"
+                  fontWeight={"light"}
+                  fontSize={"16"}
+                  border="1px solid #6473FF"
+                  _selected={{
+                    backgroundColor: "firma.main",
+                    textColor: "white",
+                  }}
+                >
+                  Former
+                </Tab>
+              </Flex>
+            </TabList>
+            <TabPanels>
+              <TabPanel>
+                <Box>
+                  <Flex>
+                    <ProjectMemberTable
+                      members={project.projectMembers}
+                      status={"current"}
+                    />
+                  </Flex>
+                </Box>
+              </TabPanel>
+              <TabPanel>
+                <Box>
+                  <Flex>
+                    <ProjectMemberTable
+                      members={project.projectMembers}
+                      status={"former"}
+                    />
+                  </Flex>
+                </Box>
+              </TabPanel>
+            </TabPanels>
+          </Tabs>
+        </Box>
+      </Flex>
+      <Flex alignContent={"center"}>
+        <Divider w="80%" ml="20" />
+      </Flex>
+
+      <Flex>
+        <Flex justifyContent="space-between" w="100%" my="20px" ml="5" mb="10">
+          <Box>
+            <Text color="#8385A4">OPEN POSITION </Text>
+            <Flex mt="2" pr={"2"}>
+              <ProjectOpenPositionsTable
+                openPositions={project.openPositionsOnProject}
+              />
+            </Flex>
+          </Box>
+        </Flex>
+      </Flex>
+    </Box>
+  )
+}

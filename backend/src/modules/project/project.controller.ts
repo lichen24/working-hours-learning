@@ -276,7 +276,15 @@ const updateProjectById = async (req: Request, res: Response) => {
     typeof projectValidator.updateProjectValidator
   >["params"]
 
-  await projectService.updateProject({ id: projectId }, body)
+  const { openPositionsOnProject, ...data } = body
+
+  await projectService.updateProject(
+    { id: projectId },
+    {
+      ...data,
+      openPositionsOnProject: { createMany: { data: openPositionsOnProject! } },
+    }
+  )
 
   res.sendStatus(StatusCodes.NO_CONTENT)
 }
@@ -315,6 +323,19 @@ const removeStudentFromProjectByPhaseId = async (
   await projectService.removeStudentFromProject({ projectPhaseId, userId })
 
   res.sendStatus(StatusCodes.NO_CONTENT)
+}
+
+const assignProjectApplicationDeadline = async (
+  req: Request,
+  res: Response
+) => {
+  const { applicationDeadline } = req.body as z.infer<
+    typeof projectValidator.assignProjectApplicationDeadlineValidator
+  >["body"]
+
+  await projectService.assignProjectApplicationDeadline({ applicationDeadline })
+
+  res.sendStatus(StatusCodes.OK)
 }
 
 const deleteProjectById = async (req: Request, res: Response) => {
@@ -366,6 +387,7 @@ export const projectController = {
   endProjectById,
   updateProjectById,
   updatePositionOnProject,
+  assignProjectApplicationDeadline,
   removeStudentFromProjectByPhaseId,
   deleteProjectById,
   deletePositionOnProject,
