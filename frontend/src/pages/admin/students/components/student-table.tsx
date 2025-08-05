@@ -1,15 +1,12 @@
-import { toastBaseConfig } from "@/config/toast"
-import { ConfirmationModal } from "@/pages/admin/components/confirmation-modal"
-import { studentProfileAPI } from "@/services/API/student-profile"
 import { userAPI } from "@/services/API/user"
 import { PaginationFilter } from "@/types/pagination/response"
 import { StudentStatus } from "@/types/user/enums"
-import { Student, StudentAdminResponse } from "@/types/user/response"
-import { Box, useToast } from "@chakra-ui/react"
+import { StudentAdminResponse } from "@/types/user/response"
+import { Box } from "@chakra-ui/react"
 import { keepPreviousData, useQuery } from "@tanstack/react-query"
 import { useEffect, useState } from "react"
 import { AdminTable } from "../../components/admin-table"
-import { StudentProfileModal } from "../../components/student-profile/student-profile-modal.tsx"
+import { GraduateStudentsModal } from "./graduate-students-modal.tsx"
 import {
   GraduatedStudentTableContent,
   StudentTableContent,
@@ -32,7 +29,6 @@ export const StudentTable = () => {
   const [filter, setFilter] = useState<PaginationFilter>({
     status: StudentStatus.ACTIVE,
   })
-  const toast = useToast()
 
   const { data: studentResponse } = useQuery<StudentAdminResponse>(
     studentQuery(offset, take, filter)
@@ -62,22 +58,10 @@ export const StudentTable = () => {
     setOffset(0)
   }, [filter, take])
 
-  // The student data that is displayed in the student profile modal
-  const [studentData, setStudentData] = useState<Student>()
-  const [openProfileModal, setOpenProfileModal] = useState(false)
-
-  // Opens the student profile modal with the clicked student's data
-  const viewProfile = (student: Student) => {
-    setOpenProfileModal(true)
-    setStudentData(student)
-  }
-
-  const closeProfile = () => setOpenProfileModal(false)
-
   // Mark checked students as inactive or graduated
   const [selectedStudents, setSelectedStudents] = useState<string[]>([])
   const [markStudentAs, setMarkStudentAs] = useState<string | null>(null)
-  const [openConfirmModal, setOpenConfirmModal] = useState(false)
+  const [openGraduateModal, setOpenGraduateModal] = useState(false)
 
   // Unselect students and mark as if student table content changes
   useEffect(() => {
@@ -89,35 +73,13 @@ export const StudentTable = () => {
     if (selectedStudents.length === 0 && markStudentAs) {
       setMarkStudentAs(null)
     } else if (selectedStudents.length > 0 && markStudentAs) {
-      setOpenConfirmModal(true)
+      setOpenGraduateModal(true)
     }
   }, [selectedStudents, markStudentAs])
 
-  // TODO: Add mark student/s as inactive/active when added to backend
-  const markStudentsAsGraduate = async () => {
-    try {
-      await studentProfileAPI.updateGraduations({
-        graduationDate: new Date(),
-        users: selectedStudents,
-      })
-
-      toast({
-        ...toastBaseConfig,
-        title: "Student/s marked as graduate",
-        description: "Selected student/s have been marked as graduate",
-        status: "success",
-      })
-      setSelectedStudents([])
-      setMarkStudentAs(null)
-      setOpenConfirmModal(false)
-    } catch (error) {
-      console.error("Failed to mark students as graduate:", error)
-    }
-  }
-
   const handleCloseModal = () => {
     setMarkStudentAs(null)
-    setOpenConfirmModal(false)
+    setOpenGraduateModal(false)
   }
 
   // Table headers for graduated, active and inactive students
@@ -154,7 +116,6 @@ export const StudentTable = () => {
               students={students}
               selectedStudents={selectedStudents}
               setSelectedStudents={setSelectedStudents}
-              viewProfile={viewProfile}
             />
           )
         }
@@ -170,20 +131,14 @@ export const StudentTable = () => {
         onSort={handleSort}
         pagination={{ offset, take, count, setOffset }}
       />
-      {openProfileModal && studentData && (
-        <StudentProfileModal
-          closeModal={closeProfile}
-          studentData={studentData}
-        />
-      )}
 
-      {/* Confirmation modal for mark student/s as inactive or graduated */}
-      {openConfirmModal && (
-        <ConfirmationModal
+      {/* Confirmation modal for mark student/s as graduated */}
+      {openGraduateModal && (
+        <GraduateStudentsModal
           closeModal={handleCloseModal}
-          onSave={markStudentsAsGraduate}
-          title="Status Mark"
-          action={"mark selected student/s to " + markStudentAs}
+          selectedStudents={selectedStudents}
+          setSelectedStudents={setSelectedStudents}
+          setMarkStudentAs={setMarkStudentAs}
         />
       )}
     </Box>

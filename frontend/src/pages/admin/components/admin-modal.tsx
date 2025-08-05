@@ -114,9 +114,16 @@ export const AdminModal = ({
             _focus={{ bg: "#EA3C3C" }}
           />
           <Flex
-            justify={centerHeading ? "center" : "space-between"}
+            justify={
+              centerHeading
+                ? "center"
+                : headingButton
+                  ? "flex-start"
+                  : "space-between"
+            }
             w="100%"
             align="center"
+            gap={headingButton ? "2%" : "0"}
           >
             <Heading
               fontSize="3xl"
@@ -125,6 +132,7 @@ export const AdminModal = ({
             >
               {heading}
             </Heading>
+
             {headingButton && (
               <Img
                 src={headingButtonIcon}
@@ -161,7 +169,7 @@ export const AdminModal = ({
           {bottomDivider && <Divider />}
           {singleButton ? (
             <Flex w="100%" justifyContent="flex-end" h="2rem">
-              <Button px="5%" py="4%" onClick={handleSingleButton}>
+              <Button px="5%" py="1.5rem" onClick={handleSingleButton}>
                 Add to Project
               </Button>
             </Flex>
@@ -177,7 +185,7 @@ export const AdminModal = ({
                 w="100%"
                 maxH="100%"
                 px="15%"
-                py={deleteButton ? "6%" : "10%"}
+                py={deleteButton ? "6%" : "8%"}
                 variant={saveButtonVariant}
                 onClick={onSave}
                 isDisabled={isDisabled}
@@ -190,7 +198,7 @@ export const AdminModal = ({
                   w="100%"
                   maxH="100%"
                   px="15%"
-                  py={deleteButton ? "6%" : "10%"}
+                  py="6%"
                   onClick={onDelete}
                   isDisabled={isDisabled}
                   isLoading={isLoading}
@@ -202,7 +210,7 @@ export const AdminModal = ({
               <Button
                 w="100%"
                 px="15%"
-                py={deleteButton ? "6%" : "10%"}
+                py={deleteButton ? "6%" : "8%"}
                 variant="white"
                 onClick={() => closeModal(false)}
               >
