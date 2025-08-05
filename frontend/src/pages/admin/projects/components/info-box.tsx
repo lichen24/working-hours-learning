@@ -21,7 +21,7 @@ export const InfoBox = () => {
   const navigate = useNavigate()
 
   const handleProjectApplications = () => {
-    navigate({ to: "/admin/projects/applications" })
+    navigate({ to: `/admin/projects/applications/${project.id}` })
   }
 
   const [modalOpen, setModalOpen] = useState(false)
@@ -132,7 +132,6 @@ export const InfoBox = () => {
               closeModal={setModalOpen}
               projectId={project.id}
               title={"Edit a project"}
-              disabled={false}
             />
           )}
         </Flex>

@@ -61,7 +61,16 @@ export const ProjectMemberTable = ({ members, status }: Props) => {
             : members.map((member, index) => (
                 <Tr key={index}>
                   {member.leftAt !== null && (
-                    <Td>{member.firstName + " " + member.lastName}</Td>
+                    <>
+                      <Td>{member.firstName + " " + member.lastName}</Td>
+                      <Td>
+                        {member.roles.map((role, idx) =>
+                          idx !== member.roles.length - 1
+                            ? role.name + ","
+                            : role.name
+                        )}
+                      </Td>
+                    </>
                   )}
                 </Tr>
               ))}
