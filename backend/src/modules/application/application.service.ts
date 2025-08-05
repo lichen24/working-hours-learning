@@ -1,7 +1,7 @@
-import { FilterApplicationSchema } from "@/types/request-filter"
 import { Prisma } from "@prisma/client"
 import { StatusCodes } from "http-status-codes"
 import { client } from "../../db/prisma"
+import { FilterApplicationSchema } from "../../types/request-filter"
 import { RequestError } from "../../utils/errors"
 import { applicationUtils } from "./application.utils"
 

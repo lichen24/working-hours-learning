@@ -1,9 +1,9 @@
 import { Prisma, RoleType } from "@prisma/client"
 import { StatusCodes } from "http-status-codes"
 import { client } from "../../db/prisma"
+import { AllPaginatedRolesFilter } from "../../types/request-filter"
 import { RequestError } from "../../utils/errors"
 import { updateRoleOnUser } from "./role.types"
-import { AllPaginatedRolesFilter } from "@/types/request-filter"
 
 const getAllRoles = async (filterOptions?: AllPaginatedRolesFilter) => {
   const filter = {

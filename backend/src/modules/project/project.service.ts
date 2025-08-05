@@ -1,7 +1,7 @@
-import { AllPaginatedProjectsFilter } from "@/types/request-filter"
 import { Prisma, ProjectStatus } from "@prisma/client"
 import { StatusCodes } from "http-status-codes"
 import cron from "node-cron"
+import { AllPaginatedProjectsFilter } from "../..//types/request-filter"
 import { languageMap } from "../../db/languages"
 import { client } from "../../db/prisma"
 import { RequestError } from "../../utils/errors"

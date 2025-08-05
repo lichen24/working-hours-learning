@@ -1,8 +1,8 @@
 import { Prisma } from "@prisma/client"
 import { StatusCodes } from "http-status-codes"
+import { AllPaginatedEventsFilter } from "../..//types/request-filter"
 import { client } from "../../db/prisma"
 import { RequestError } from "../../utils/errors"
-import { AllPaginatedEventsFilter } from "@/types/request-filter"
 
 const getAllEventTypes = async () => {
   const eventTypes = await client.eventType.findMany()

@@ -1,6 +1,6 @@
-import { filterApplicationSchema } from "@/types/request-filter"
 import { ApplicationStatus } from "@prisma/client"
 import { z } from "zod"
+import { filterApplicationSchema } from "../../types/request-filter"
 
 const getAllApplicationsValidator = z.object({
   query: z.object({
