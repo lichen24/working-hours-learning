@@ -1,6 +1,6 @@
+import { TextInput } from "@/components/text-input"
 import { AdminModal } from "@/pages/admin/components/admin-modal"
 import { ConfirmationModal } from "@/pages/admin/components/confirmation-modal"
-import { TextInput } from "@/pages/admin/components/text-input"
 import { userAPI } from "@/services/API/user.ts"
 import { Account } from "@/types/user/response"
 import { Box, Flex } from "@chakra-ui/react"

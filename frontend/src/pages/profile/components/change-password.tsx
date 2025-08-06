@@ -1,49 +1,38 @@
+import { ErrorMessage } from "@/components/error-message"
+import { PageContainer } from "@/components/page-container"
+import { TextInput } from "@/components/text-input"
 import { toastBaseConfig } from "@/config/toast"
+import { Route } from "@/routes/_auth/profile.$profileId/change-password"
 import { userAPI } from "@/services/API/user"
-import { displayErrorToast } from "@/utils/toast-manager"
-import {
-  Box,
-  Button,
-  Divider,
-  Flex,
-  FormControl,
-  FormLabel,
-  Input,
-  Text,
-  VStack,
-  useToast,
-} from "@chakra-ui/react"
+import { Box, Button, Divider, Flex, Text, useToast } from "@chakra-ui/react"
 import { useRouter } from "@tanstack/react-router"
-import { HttpStatusCode } from "axios"
+import { AxiosError } from "axios"
 import { useState } from "react"
-import { PageContainer } from "../../../components/page-container"
-import { Route } from "../../../routes/_auth/profile.$profileId/change-password"
 import { ProfileBackground } from "./profile-background"
 
-/*
-TODO: this page needs to be refactored
-
-it should tell the user what the requirements are for a strong password,
-as well as validating it and giving the user visual feedback,
-if the password is not strong enough
-*/
 export const ChangePassword = () => {
   const toast = useToast()
   const { user } = Route.useLoaderData()
   const router = useRouter()
-
+  const [errorMessage, setErrorMessage] = useState("")
+  const [openError, setOpenError] = useState(false)
+  const [errorTitle, setErrorTitle] = useState("")
   const [currentPassword, setCurrentPassword] = useState("")
   const [newPassword, setNewPassword] = useState("")
   const [confirmPassword, setConfirmPassword] = useState("")
+  const closeError = () => {
+    setOpenError(false)
+    setErrorMessage("")
+    setErrorTitle("")
+  }
 
   const handleSave = async () => {
     if (newPassword !== confirmPassword) {
-      toast({
-        ...toastBaseConfig.error,
-        title: "Passwords do not match",
-        description:
-          "Please ensure both password fields are the same and try again",
-      })
+      setErrorTitle("Password Mismatch")
+      setErrorMessage(
+        "Please ensure the new password and confirmation password are the same"
+      )
+      setOpenError(true)
       return
     }
 
@@ -61,13 +50,25 @@ export const ChangePassword = () => {
 
       router.history.back()
     } catch (error) {
-      displayErrorToast(error, {
-        [HttpStatusCode.BadRequest]: {
-          title: "Password change failed",
-          description:
-            "Please ensure your new password meets the requirements and try again",
-        },
-      })
+      if (error instanceof AxiosError) {
+        const errorMessage = error.response?.data?.message
+
+        if (errorMessage.includes("validation failed")) {
+          setErrorTitle("Password is too weak")
+          setErrorMessage(
+            "Please ensure the new password is at least 8 characters long and includes a mix of letters, numbers, and special characters"
+          )
+          setOpenError(true)
+        } else if (errorMessage.includes("Incorrect password")) {
+          setErrorTitle("Incorrect password")
+          setErrorMessage("The current password you entered is incorrect")
+          setOpenError(true)
+        } else {
+          setErrorTitle("Error updating password")
+          setErrorMessage("Something went wrong, please try again later")
+          setOpenError(true)
+        }
+      }
     }
   }
 
@@ -96,50 +97,40 @@ export const ChangePassword = () => {
           flexDirection="column"
           alignItems="flex-start"
         >
-          <Text fontSize="2xl" fontWeight="bold" mb="6">
+          <Text fontSize="2xl" fontWeight="medium">
             Change Password
           </Text>
 
-          <VStack spacing="4" width="100%" align="flex-start">
-            <FormControl isRequired>
-              <FormLabel>Current Password</FormLabel>
-              <Input
-                type="password"
-                placeholder="Enter your current password"
-                value={currentPassword}
-                width="100%"
-                maxW="500px"
-                borderRadius="40px"
-                onChange={(e) => setCurrentPassword(e.target.value)}
-              />
-            </FormControl>
-
-            <FormControl isRequired>
-              <FormLabel>New Password</FormLabel>
-              <Input
-                type="password"
-                placeholder="Enter your new password"
-                value={newPassword}
-                width="100%"
-                maxW="500px"
-                borderRadius="40px"
-                onChange={(e) => setNewPassword(e.target.value)}
-              />
-            </FormControl>
-
-            <FormControl isRequired>
-              <FormLabel>Re-enter New Password</FormLabel>
-              <Input
-                type="password"
-                placeholder="Re-enter your new password to confirm"
-                width="100%"
-                maxW="500px"
-                borderRadius="40px"
-                value={confirmPassword}
-                onChange={(e) => setConfirmPassword(e.target.value)}
-              />
-            </FormControl>
-          </VStack>
+          <TextInput
+            placeholder="Enter your current password"
+            type="password"
+            label="Current Password"
+            value={currentPassword}
+            onChange={(e) => setCurrentPassword(e.target.value)}
+            isRequired
+            bg="#f0f0f0"
+            w="30%"
+          />
+          <TextInput
+            placeholder="Enter your new password"
+            type="password"
+            label="New Password"
+            value={newPassword}
+            onChange={(e) => setNewPassword(e.target.value)}
+            isRequired
+            bg="#f0f0f0"
+            w="30%"
+          />
+          <TextInput
+            placeholder="Re-enter your new password to confirm"
+            type="password"
+            label="Re-enter New Password"
+            value={confirmPassword}
+            onChange={(e) => setConfirmPassword(e.target.value)}
+            isRequired
+            bg="#f0f0f0"
+            w="30%"
+          />
         </Box>
 
         <Flex m="8" gap="4" alignItems="center" justifyContent="center">
@@ -148,6 +139,7 @@ export const ChangePassword = () => {
             width="200px"
             height="56px"
             onClick={handleSave}
+            disabled={!currentPassword || !newPassword || !confirmPassword}
           >
             Save
           </Button>
@@ -164,6 +156,15 @@ export const ChangePassword = () => {
           </Button>
         </Flex>
       </Box>
+
+      {openError && (
+        <ErrorMessage
+          title={errorTitle}
+          description={errorMessage}
+          closeModal={closeError}
+          w="90%"
+        />
+      )}
     </PageContainer>
   )
 }

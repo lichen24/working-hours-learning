@@ -1,4 +1,4 @@
-import { TextInput } from "@/pages/admin/components/text-input"
+import { TextInput } from "@/components/text-input"
 import { Checkbox, Flex, FormControl, FormLabel, Stack } from "@chakra-ui/react"
 import { Controller, useFormContext } from "react-hook-form"
 

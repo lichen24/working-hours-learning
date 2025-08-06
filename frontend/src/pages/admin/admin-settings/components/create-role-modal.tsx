@@ -1,7 +1,7 @@
+import { TextInput } from "@/components/text-input"
 import { toastBaseConfig } from "@/config/toast"
 import { AdminModal } from "@/pages/admin/components/admin-modal"
 import { DropdownMenu } from "@/pages/admin/components/dropdown-menu"
-import { TextInput } from "@/pages/admin/components/text-input"
 import { roleAPI } from "@/services/API/role"
 import { RoleType } from "@/types/role/enums"
 import { Box, useToast } from "@chakra-ui/react"
