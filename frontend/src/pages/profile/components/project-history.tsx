@@ -4,7 +4,7 @@ import { ProjectDateTag, ProjectStatusTag } from "./project-history-tags"
 
 export const ProjectHistory = () => {
   const { projectHistory } = Route.useLoaderData()
-  const border = "1px solid #cbd5e0"
+  const border = "1px solid #E9ECEF"
   const tableHeaders = [
     { title: "Project Name" },
     { title: "Status" },
@@ -19,9 +19,9 @@ export const ProjectHistory = () => {
       </Text>
 
       {projectHistory.length !== 0 ? (
-        <Table w="100%" layout="auto">
+        <Table w="100%" layout="auto" fontWeight="medium">
           <Thead>
-            <Tr bg="gray.100" h="3rem">
+            <Tr bg="#ECECEC" h="3rem">
               {tableHeaders.map((header) => (
                 <Th key={header.title} border={border}>
                   <Text
@@ -37,15 +37,9 @@ export const ProjectHistory = () => {
             </Tr>
           </Thead>
 
-          <Tbody bg="gray.50">
+          <Tbody bg="white">
             {projectHistory?.map((project) => (
-              <Tr
-                border={border}
-                key={project.name}
-                fontSize="sm"
-                fontWeight="medium"
-                color="firma.text"
-              >
+              <Tr border={border} key={project.name} fontSize="sm">
                 <Td border={border}>{project.name}</Td>
                 <Td border={border}>
                   <ProjectStatusTag status={project.status} />
