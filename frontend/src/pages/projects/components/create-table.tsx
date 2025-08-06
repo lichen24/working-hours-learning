@@ -136,8 +136,8 @@ export const CreateTable = ({ data, topicTitle }: Props) => {
                           left={"-10px"}
                           position={"relative"}
                         >
-                          {skills.map((skill: string) => {
-                            return <Tag key={skill} text={skill} />
+                          {skills.map((skill) => {
+                            return <Tag key={skill.id} text={skill.name} />
                           })}
                         </Flex>
                       </Td>

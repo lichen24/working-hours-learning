@@ -51,7 +51,7 @@ export const ProjectOpenPositionsTable = ({ openPositions }: Props) => {
                       borderColor={"#E9ECEF"}
                       textColor={"black"}
                     >
-                      {skill}{" "}
+                      {skill.name}{" "}
                     </Button>
                   ) : (
                     <Button
@@ -60,7 +60,7 @@ export const ProjectOpenPositionsTable = ({ openPositions }: Props) => {
                       borderColor={"#E9ECEF"}
                       textColor={"black"}
                     >
-                      {skill}{" "}
+                      {skill.name}{" "}
                     </Button>
                   )
                 )}

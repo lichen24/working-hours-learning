@@ -1,3 +1,4 @@
+import { $Enums } from "@prisma/client"
 import { Request, Response } from "express"
 import { StatusCodes } from "http-status-codes"
 import { z } from "zod"
@@ -139,8 +140,15 @@ const createProject = async (req: Request, res: Response) => {
     ...projectCreateData
   } = body
 
+  let status: $Enums.ProjectStatus = "UPCOMING"
+
+  if (new Date(projectCreateData.startDate) < new Date()) {
+    status = "ONGOING"
+  }
+
   await projectService.createProject({
     ...projectCreateData,
+    status: status,
     projectPhases: {
       create: {
         startDate: new Date(),
@@ -276,13 +284,53 @@ const updateProjectById = async (req: Request, res: Response) => {
     typeof projectValidator.updateProjectValidator
   >["params"]
 
-  const { openPositionsOnProject, ...data } = body
+  const { openPositionsOnProject, skills, ...data } = body
+
+  let status: $Enums.ProjectStatus = "UPCOMING"
+  if (data.startDate) {
+    if (new Date(data.startDate) < new Date()) {
+      status = "ONGOING"
+    }
+  }
+
+  await projectService.deleteOpenPositions({ id: projectId })
 
   await projectService.updateProject(
     { id: projectId },
     {
       ...data,
-      openPositionsOnProject: { createMany: { data: openPositionsOnProject! } },
+      status: status,
+      skillsInProject: {
+        createMany: {
+          data: skills!.map((skill) => ({ skillId: skill })) || [],
+          skipDuplicates: true,
+        },
+      },
+      openPositionsOnProject: {
+        upsert:
+          openPositionsOnProject?.map((position) => ({
+            where: {
+              projectId_roleId: {
+                projectId: projectId,
+                roleId: position.roleId,
+              },
+            },
+            create: {
+              roleId: position.roleId,
+              count: position.count,
+              skillsOnOpenPositions: {
+                create: position.skills.map((skill) => ({ skillId: skill })),
+              },
+            },
+            update: {
+              roleId: position.roleId,
+              count: position.count,
+              skillsOnOpenPositions: {
+                create: position.skills.map((skill) => ({ skillId: skill })),
+              },
+            },
+          })) || [],
+      },
     }
   )
 

@@ -188,8 +188,8 @@ export const ProjectPage = () => {
             {/* TODO once data is in backend */}
             <Text color="firma.red">
               Application Deadline:{" "}
-              {project.endDate
-                ? dayjs(project.startDate).format("DD-MM-YYYY")
+              {project.applicationDeadline
+                ? dayjs(project.applicationDeadline).format("DD-MM-YYYY")
                 : "N/A"}
             </Text>
           </Flex>

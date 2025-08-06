@@ -36,7 +36,7 @@ export interface OpenPositionOnProject {
   id: string
   role: string
   roleId: string
-  skills: string[]
+  skills: { id: string; name: string }[]
   count: number
   totalCount: number
 }
@@ -86,6 +86,7 @@ export interface Project {
   startDate: string
   deadLine: string
   endDate: string
+  applicationDeadline: string
   projectPhases: PhaseOnProject[]
 }
 

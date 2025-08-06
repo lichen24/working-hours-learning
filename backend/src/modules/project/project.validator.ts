@@ -55,6 +55,7 @@ const createProjectValidator = z.object({
     ]),
     startDate: z.string().datetime(),
     deadLine: z.string().datetime(),
+    applicationDeadline: z.string().datetime(),
     languages: z.string().min(3).max(3).array(),
     projectMembers: z
       .object({
@@ -126,6 +127,7 @@ const updateProjectValidator = z.object({
     startDate: z.string().datetime().optional(),
     deadLine: z.string().datetime().optional(),
     endDate: z.string().datetime().optional(),
+    applicationDeadline: z.string().datetime().optional(),
     skills: z.string().array().optional(),
     openPositionsOnProject: z
       .object({

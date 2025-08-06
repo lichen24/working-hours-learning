@@ -619,6 +619,18 @@ cron.schedule("0 3 * * 0", updateProjectsAutomaticStatus, {
   timezone: "Europe/Helsinki",
 })
 
+const deleteOpenPositions = async (unique: Prisma.ProjectWhereUniqueInput) => {
+  await client.openPositionsOnProject.deleteMany({
+    where: {
+      project: unique,
+    },
+  })
+
+  return await client.openPositionsOnProject.findMany({
+    where: { project: unique },
+  })
+}
+
 export const projectService = {
   getAllProjects,
   getAllProjectsAdminCountPart,
@@ -648,4 +660,5 @@ export const projectService = {
   deleteProject,
   deleteProjectNote,
   deletePositionOnProject,
+  deleteOpenPositions,
 }
