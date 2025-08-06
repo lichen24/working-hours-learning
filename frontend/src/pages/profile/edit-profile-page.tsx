@@ -45,9 +45,9 @@ export const EditProfile = () => {
 
     const skillRemovals = profile!.skills
       .filter((skill) => !profileData!.skills.some(({ id }) => id === skill.id))
-      .map((skill) =>
+      .map((skill) => {
         skillAPI.removeFromUser(profile!.id, { skillId: skill.id })
-      )
+      })
 
     await Promise.all([...roleRemovals, ...skillRemovals])
   }

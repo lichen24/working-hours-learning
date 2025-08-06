@@ -1,8 +1,9 @@
+import DeleteIcon from "@/assets/admin-delete-icon.png"
 import EditIcon from "@/assets/admin-edit-icon.png"
 import { Role } from "@/types/role/response"
 import { Skill } from "@/types/skill/response"
 import { Account } from "@/types/user/response"
-import { Flex, Img, Td, Tr } from "@chakra-ui/react"
+import { Divider, Flex, Img, Td, Tr } from "@chakra-ui/react"
 import { useState } from "react"
 import { Tabs } from "./admin-settings-table"
 import { DeleteRoleModal } from "./delete-role-modal"
@@ -73,7 +74,7 @@ export const AdminTableContent = ({
                   }
                 }}
               />
-              {/* Hide delete modal for this version, will be available later
+              {/* Hide delete modal for this version, will be available later*/}
               {activeTab !== Tabs.USER_MANAGEMENT && (
                 <>
                   <Divider orientation="vertical" />
@@ -87,9 +88,13 @@ export const AdminTableContent = ({
                         setSelectedSkill(item as Skill)
                         setIsDeleteSkillModalOpen(true)
                       }
+                      {
+                        /*
                       if (activeTab === Tabs.USER_MANAGEMENT) {
                         setSelectedUser(item as Account)
                         setIsDeleteUserModalOpen(true)
+                      }
+                        */
                       }
                       if (activeTab === Tabs.ROLES) {
                         setSelectedRole(item as Role)
@@ -99,7 +104,6 @@ export const AdminTableContent = ({
                   />
                 </>
               )}
-              */}
             </Flex>
           </Td>
         </Tr>
