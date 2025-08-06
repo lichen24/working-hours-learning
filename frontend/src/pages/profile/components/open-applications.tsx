@@ -96,13 +96,12 @@ export const OpenApplications = () => {
       {openApplications.length > 0 ? (
         <TableContainer mt={"15px"}>
           <Flex>
-            <Table>
+            <Table fontWeight="medium">
               <Thead>
-                <Tr bg={"#F8F9FA"} height="60px">
+                <Tr bg={"#ECECEC"} h="3rem">
                   <Td
                     color="firma.shade"
                     fontSize="15px"
-                    fontWeight="medium"
                     border={border}
                     py="2"
                     pl="2"
@@ -113,7 +112,6 @@ export const OpenApplications = () => {
                   <Td
                     color="firma.shade"
                     fontSize="15px"
-                    fontWeight="medium"
                     border={border}
                     py="2"
                     pl="2"
@@ -124,7 +122,6 @@ export const OpenApplications = () => {
                   <Td
                     color="firma.shade"
                     fontSize="15px"
-                    fontWeight="medium"
                     border={border}
                     py="2"
                     pl="2"
@@ -135,7 +132,6 @@ export const OpenApplications = () => {
                   <Td
                     color="firma.shade"
                     fontSize="15px"
-                    fontWeight="medium"
                     border={border}
                     py="2"
                     pl="2"
@@ -145,7 +141,7 @@ export const OpenApplications = () => {
                   </Td>
                 </Tr>
               </Thead>
-              <Tbody>
+              <Tbody bg="gray.50">
                 {openApplications.map((application) => (
                   <Tr
                     key={application.id}
@@ -242,13 +238,12 @@ export const OpenApplications = () => {
       {rejectedApplications.length > 0 || acceptedApplications.length > 0 ? (
         <TableContainer mt={"15px"}>
           <Flex>
-            <Table>
+            <Table fontWeight="medium">
               <Thead>
-                <Tr bg={"#F8F9FA"} height="60px">
+                <Tr bg={"#ECECEC"} h="3rem">
                   <Td
                     color="firma.shade"
                     fontSize="15px"
-                    fontWeight="medium"
                     border={border}
                     py="2"
                     pl="2"
@@ -259,7 +254,6 @@ export const OpenApplications = () => {
                   <Td
                     color="firma.shade"
                     fontSize="15px"
-                    fontWeight="medium"
                     border={border}
                     py="2"
                     pl="2"
@@ -270,7 +264,6 @@ export const OpenApplications = () => {
                   <Td
                     color="firma.shade"
                     fontSize="15px"
-                    fontWeight="medium"
                     border={border}
                     py="2"
                     pl="2"
@@ -281,7 +274,6 @@ export const OpenApplications = () => {
                   <Td
                     color="firma.shade"
                     fontSize="15px"
-                    fontWeight="medium"
                     border={border}
                     py="2"
                     pl="2"
