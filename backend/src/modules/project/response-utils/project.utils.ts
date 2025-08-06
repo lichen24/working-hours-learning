@@ -27,6 +27,8 @@ const projectSelectInput = Prisma.validator<Prisma.ProjectSelect>()({
   },
   startDate: true,
   endDate: true,
+  deadLine: true,
+  applicationDeadline: true,
   projectPhases: {
     include: {
       projectMembers: {
@@ -238,7 +240,10 @@ const projectResponseMap = (project: PrismaProjectPayload) => {
         id: id,
         roleId: role.id,
         role: role.name,
-        skills: skillsOnOpenPositions.map(({ skill }) => skill.name),
+        skills: skillsOnOpenPositions.map(({ skill }) => ({
+          id: skill.id,
+          name: skill.name,
+        })),
         count: getOpenPositionCount(role.id, count, project.projectPhases),
         totalCount: count,
       })
@@ -251,7 +256,9 @@ const projectResponseMap = (project: PrismaProjectPayload) => {
 
     // Dates
     startDate: project.startDate,
+    deadLine: project.deadLine,
     endDate: project.endDate,
+    applicationDeadline: project.applicationDeadline,
     projectPhases: project.projectPhases,
     overdue: overdue,
   }

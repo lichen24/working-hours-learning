@@ -79,6 +79,9 @@ export const ProjectModal = ({ closeModal, projectId, title }: Props) => {
           description: project.description,
           startDate: dayjs(project.startDate).format("YYYY-MM-DD"),
           deadLine: dayjs(project.deadLine).format("YYYY-MM-DD"),
+          applicationDeadline: dayjs(project.applicationDeadline).format(
+            "YYYY-MM-DD"
+          ),
           type: project.type,
           languages: project.languages.map((t) => {
             return t.lang as ProjectLanguage
@@ -91,7 +94,11 @@ export const ProjectModal = ({ closeModal, projectId, title }: Props) => {
             userId: member.userId,
             roleId: member.roles[0].id,
           })),
-          openPositionsOnProject: project.openPositionsOnProject,
+          openPositionsOnProject: project.openPositionsOnProject.map((t) => ({
+            roleId: t.roleId,
+            totalCount: t.totalCount,
+            skills: t.skills.map((skill) => skill.id),
+          })),
         })
       }
       setIsLoading(false)
@@ -122,6 +129,7 @@ export const ProjectModal = ({ closeModal, projectId, title }: Props) => {
         description: data.description,
         startDate: new Date(data.startDate).toISOString(),
         deadLine: new Date(data.deadLine).toISOString(),
+        applicationDeadline: new Date(data.applicationDeadline).toISOString(),
         type: data.type,
         isUnderNDA: data.isUnderNDA,
         status: data.status,
@@ -215,25 +223,25 @@ export const ProjectModal = ({ closeModal, projectId, title }: Props) => {
                       />
                       <ProjectPositions roles={roles} skills={skills} />
                     </Flex>
-                    <ModalFooter
-                      as={Flex}
-                      flexDir="column"
-                      gap={4}
-                      w="100%"
-                      mt="auto"
-                    >
-                      <Divider w="2xl" />
-                      <Flex>
-                        <Button type="submit">Save</Button>
-                        <Button
-                          variant="white"
-                          onClick={() => closeModal(false)}
-                        >
-                          Cancel
-                        </Button>
-                      </Flex>
-                    </ModalFooter>
                   </ModalBody>
+                  <ModalFooter
+                    bg="white"
+                    position="sticky"
+                    as={Flex}
+                    bottom="0"
+                    flexDir="column"
+                    gap={4}
+                    w="100%"
+                    mt="auto"
+                  >
+                    <Divider w="2xl" />
+                    <Flex gap={12} flex="1">
+                      <Button type="submit">Save</Button>
+                      <Button variant="white" onClick={() => closeModal(false)}>
+                        Cancel
+                      </Button>
+                    </Flex>
+                  </ModalFooter>
                 </Box>
               </FormProvider>
             </>
