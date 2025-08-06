@@ -1,4 +1,4 @@
-import { TextInput } from "@/pages/admin/components/text-input"
+import { TextInput } from "@/components/text-input"
 import { ProjectLanguage, ProjectType } from "@/types/project/enums"
 import { Skill } from "@/types/skill/response"
 import {
