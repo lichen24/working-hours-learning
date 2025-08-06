@@ -5,10 +5,10 @@ import {
   RoleUpdatePayload,
   RoleUpdateUserPayload,
 } from "@/types/role/request"
-import { Role, PaginatedRoles } from "@/types/role/response"
+import { PaginatedRoles, Role } from "@/types/role/response"
+import { buildPaginationParams } from "@/utils/build-pagination-params.ts"
 import { safePathParam } from "@/utils/safe-path-param"
 import { API } from "../config"
-import { buildPaginationParams } from "@/utils/build-pagination-params.ts"
 
 // Fetch all roles with pagination and filters
 const getAll = async (offset?: number, take?: number, filters?: object) => {
@@ -85,7 +85,7 @@ const removeFromUser = async (
     const response = await API.delete<void>(
       `/api/v1/role/${safePathParam(userId)}/remove`,
       {
-        data: { body: roleData },
+        data: roleData,
       }
     )
     return response.data
