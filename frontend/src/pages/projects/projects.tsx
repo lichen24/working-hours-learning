@@ -8,7 +8,7 @@ import { PaginationFilter } from "@/types/pagination/response.ts"
 import { ProjectStatus, ProjectType } from "@/types/project/enums"
 import { Role } from "@/types/role/response"
 import { Skill } from "@/types/skill/response"
-import { Flex, Heading, Icon, Switch, Text } from "@chakra-ui/react"
+import { Flex, Heading, Icon, Text } from "@chakra-ui/react"
 import { keepPreviousData, useQuery } from "@tanstack/react-query"
 import { Link } from "@tanstack/react-router"
 import { useEffect, useState } from "react"
@@ -21,7 +21,6 @@ import {
   SearchAndFilterElement,
 } from "../../components/search-bar/search-and-filter-element.tsx"
 import { ProjectContainer } from "./components/project-container.tsx"
-import { useUserAvailability } from "@/hooks/user-user-availability.ts"
 
 const projectQuery = (offset: number, filters: PaginationFilter) => ({
   queryKey: ["projects", offset, filters],
@@ -63,7 +62,6 @@ export const Projects = () => {
   const { data: roleResponse } = useQuery(roleQuery())
   const { data: skillResponse } = useQuery(skillQuery())
   const { data: languages } = useQuery(languageQuery())
-  const { available, toggleAvailability } = useUserAvailability()
 
   // Update data on search bar value change
   useEffect(() => {
@@ -197,19 +195,6 @@ export const Projects = () => {
         <Flex direction={"column"}>
           <Flex align={"baseline"} justify={"space-between"} wrap={"wrap"}>
             <Heading pr={"20px"}>Find Projects</Heading>
-
-            <Flex alignItems="center" h={"84px"} gap={2}>
-              <Text fontWeight={500} fontSize={"18px"}>
-                Available for a new project:
-              </Text>
-
-              <Switch
-                size="md"
-                variant="green"
-                isChecked={available ?? false}
-                onChange={toggleAvailability}
-              />
-            </Flex>
           </Flex>
 
           <Flex
