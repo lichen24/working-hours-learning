@@ -9,6 +9,40 @@ const getAll = async (reservableType?: ReservableType) => {
   })
 }
 
+const getAllNotReserved = async (reservableType?: ReservableType) => {
+  const startOfToday = new Date(new Date().setHours(0, 0, 0, 0))
+  const startHour = new Date()
+  const endOfToday = new Date(new Date().setHours(23, 59, 59, 999))
+  const notReserved = await client.reservable.findMany({
+    where: {
+      type: reservableType,
+      NOT: {
+        booking: {
+          some: {
+            date: {
+              gte: startOfToday,
+              lte: endOfToday,
+            },
+            OR: [
+              {
+                startTime: {
+                  lte: startHour.getHours(),
+                },
+              },
+              {
+                endTime: {
+                  gt: startHour.getHours() + 2,
+                },
+              },
+            ],
+          },
+        },
+      },
+    },
+  })
+  return notReserved
+}
+
 const getById = async (unique: Prisma.ReservableWhereUniqueInput) => {
   const existingReservable = await client.reservable.findUniqueOrThrow({
     where: unique,
@@ -70,4 +104,5 @@ export const reservableService = {
   remove,
   getAll,
   getById,
+  getAllNotReserved,
 }
