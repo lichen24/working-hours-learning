@@ -26,6 +26,16 @@ const getAll = async (req: Request, res: Response) => {
   res.status(StatusCodes.OK).json(sorted)
 }
 
+const getAllNotReserved = async (req: Request, res: Response) => {
+  const { type } = req.query as z.infer<
+    typeof reservableValidator.getAllReservableValidator
+  >["query"]
+
+  const reservableItems = await reservableService.getAllNotReserved(type)
+
+  res.status(StatusCodes.OK).json(reservableItems)
+}
+
 const getById = async (req: Request, res: Response) => {
   const { reservableId } = req.params as z.infer<
     typeof reservableValidator.getReservableValidator
@@ -75,5 +85,6 @@ export const reservableController = {
   updateById,
   deleteById,
   getAll,
+  getAllNotReserved,
   getById,
 }

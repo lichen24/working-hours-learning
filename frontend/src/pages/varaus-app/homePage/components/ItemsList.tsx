@@ -7,6 +7,8 @@ import ReservableCardList from "./ReservableCardList"
 
 interface Props {
   type: ReservableType
+  sortingValues: string[]
+  nameSearchValue?: string
 }
 
 const ItemsList = (props: Props) => {
@@ -18,8 +20,13 @@ const ItemsList = (props: Props) => {
       setItems([])
     } else {
       const fetchItems = async () => {
-        const response = await varausAppService.getAllReservable(props.type)
-        setItems(response!)
+        let data: Reservable[]
+        if (props.sortingValues.length) {
+          data = (await varausAppService.getAllNotReserved(props.type)) || []
+        } else {
+          data = (await varausAppService.getAllReservable(props.type)) || []
+        }
+        setItems(data)
         setLoading(false)
       }
       fetchItems()
