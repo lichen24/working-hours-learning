@@ -11,6 +11,7 @@ import { Skill } from "@/types/skill/response"
 import { Flex, Heading, Icon, Text } from "@chakra-ui/react"
 import { keepPreviousData, useQuery } from "@tanstack/react-query"
 import { Link } from "@tanstack/react-router"
+import dayjs from "dayjs"
 import { useEffect, useState } from "react"
 import { BsCalendar, BsCode, BsGear, BsList, BsPeople } from "react-icons/bs"
 import projectsPageHero from "../../assets/projects-page-hero.png"
@@ -208,7 +209,13 @@ export const Projects = () => {
               <Icon as={BsCalendar} color="firma.red" mr={"4px"} />
 
               {/* TODO once data is in backend */}
-              <Text color="firma.red">Application Deadline: TODO</Text>
+              <Text color="firma.red">
+                Application Deadline:
+                {" " +
+                  dayjs(projectResponse?.data[0]?.applicationDeadline).format(
+                    "DD-MM-YYYY"
+                  )}
+              </Text>
             </Flex>
           </Flex>
         </Flex>
