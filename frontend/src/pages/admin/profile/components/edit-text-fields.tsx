@@ -1,10 +1,10 @@
-import React from "react"
-import { Flex } from "@chakra-ui/react"
 import NameIcon from "@/assets/register-icon.png"
 import EmailIcon from "@/assets/sms.png"
-import { TextInput } from "@/pages/admin/components/text-input.tsx"
-import { ChangedData } from "@/pages/admin/profile/edit-profile.tsx"
 import { IconInput } from "@/components/icon-input.tsx"
+import { TextInput } from "@/components/text-input"
+import { ChangedData } from "@/pages/admin/profile/edit-profile.tsx"
+import { Flex } from "@chakra-ui/react"
+import React from "react"
 
 interface Props {
   data: ChangedData

@@ -1,15 +1,15 @@
-import React, { useState } from "react"
-import { HttpStatusCode, isAxiosError } from "axios"
-import { Button, Flex, useToast } from "@chakra-ui/react"
-import { useNavigate } from "@tanstack/react-router"
+import { TextInput } from "@/components/text-input.tsx"
+import { toastBaseConfig } from "@/config/toast.ts"
 import { AdminLayout } from "@/layouts/admin"
 import { AdminHeader } from "@/pages/admin/components/admin-header"
-import { Route } from "@/routes/admin/profile.$profileId/change-password.tsx"
 import { ConfirmationModal } from "@/pages/admin/components/confirmation-modal.tsx"
-import { TextInput } from "@/pages/admin/components/text-input.tsx"
-import { toastBaseConfig } from "@/config/toast.ts"
+import { Route } from "@/routes/admin/profile.$profileId/change-password.tsx"
 import { userAPI } from "@/services/API/user.ts"
 import { displayErrorToast } from "@/utils/toast-manager.ts"
+import { Button, Flex, useToast } from "@chakra-ui/react"
+import { useNavigate } from "@tanstack/react-router"
+import { HttpStatusCode, isAxiosError } from "axios"
+import { useState } from "react"
 
 export const ChangePassword = () => {
   const { user } = Route.useLoaderData()
