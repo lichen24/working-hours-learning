@@ -13,6 +13,12 @@ const getPaginatedRolesValidator = z.object({
   }),
 })
 
+const createRoleTypeValidator = z.object({
+  body: z.object({
+    name: z.string(),
+  }),
+})
+
 const createRoleValidator = z.object({
   body: z.object({
     name: z.string(),
@@ -55,12 +61,20 @@ const deleteRoleValidator = z.object({
   }),
 })
 
+const deleteRoleTypeValidator = z.object({
+  params: z.object({
+    name: z.string(),
+  }),
+})
+
 export const roleValidator = {
   getRoleValidator,
   getPaginatedRolesValidator,
+  createRoleTypeValidator,
   createRoleValidator,
   updateRoleValidator,
   addRoleOnUserValidator,
   removeRoleOnUserValidator,
   deleteRoleValidator,
+  deleteRoleTypeValidator,
 }

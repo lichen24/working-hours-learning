@@ -4,26 +4,20 @@ import { AdminModal } from "@/pages/admin/components/admin-modal"
 import { ConfirmationModal } from "@/pages/admin/components/confirmation-modal"
 import { DropdownMenu } from "@/pages/admin/components/dropdown-menu"
 import { roleAPI } from "@/services/API/role"
-import { RoleType } from "@/types/role/enums"
 import { Role } from "@/types/role/response"
 import { Box, useToast } from "@chakra-ui/react"
 import { useQueryClient } from "@tanstack/react-query"
-import { useState } from "react"
+import { useEffect, useState } from "react"
 import { DeleteRoleModal } from "./delete-role-modal"
+
+interface DropdownMenuItem {
+  text: string
+  textColor?: string
+}
 
 interface RoleProps {
   setEditRoleModalOpen: (value: boolean) => void
   selectedRole: Role
-}
-
-const roleTypeConfig = {
-  [RoleType.SM]: { text: "Scrum master" },
-  [RoleType.DEVELOPER]: { text: "Developer" },
-  [RoleType.DESIGNER]: { text: "Designer" },
-  [RoleType.MENTOR]: { text: "Mentor" },
-  [RoleType.SOME]: { text: "Some" },
-  [RoleType.MARKETING]: { text: "Marketing" },
-  [RoleType.QA]: { text: "Quality assurance" },
 }
 
 export const EditRoleModal = ({
@@ -33,9 +27,29 @@ export const EditRoleModal = ({
   const toast = useToast()
   const queryClient = useQueryClient()
   const [role, setRole] = useState(selectedRole.name)
-  const [type, setType] = useState<RoleType>(selectedRole.type)
+  const [type, setType] = useState(selectedRole.type)
   const [openConfirmModal, setOpenConfirmModal] = useState(false)
   const [openDeleteModal, setOpenDeleteModal] = useState(false)
+  const [roleTypes, setRoleTypes] = useState({})
+
+  useEffect(() => {
+    const getRoleTypes = async () => {
+      try {
+        const response = await roleAPI.getAllRoleTypes()
+        const optionsRecord: Record<string, DropdownMenuItem> = response.reduce(
+          (acc, type) => {
+            acc[type.name] = { text: type.name }
+            return acc
+          },
+          {} as Record<string, DropdownMenuItem>
+        )
+        setRoleTypes(optionsRecord)
+      } catch (error) {
+        console.error("Failed to get role types", error)
+      }
+    }
+    getRoleTypes()
+  }, [])
 
   const editRole = async () => {
     try {
@@ -103,7 +117,7 @@ export const EditRoleModal = ({
             />
 
             <DropdownMenu
-              options={roleTypeConfig}
+              options={roleTypes}
               selectedKey={type}
               onSelect={(type) => setType(type)}
               bg="gray.50"
