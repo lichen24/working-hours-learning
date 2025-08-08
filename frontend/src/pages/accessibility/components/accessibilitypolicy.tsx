@@ -2,29 +2,47 @@ import { Box, Text } from "@chakra-ui/react"
 
 type Section = {
   title: string
-  content: string
+  content: string[]
 }
 
 const sections: Section[] = [
   {
-    title: "WHAT IS MEANT BY LOREM IPSUM IN WEBSITE?",
-    content:
-      "The word Lorem Ipsum is derived from the Latin word which means “pain itself.” It is a kind of a text filler tool that is used by the webmaster on the website. Basically, this tool is used to create dummy content on the website when it’s new.",
+    title: "Accessibility statement of theFIRMA’s Project Gate 2.0",
+    content: [
+      "This accessibility statement was created on 07.08.2025.",
+      "theFIRMA is committed to improving the accessibility of digital services. The implementation of the website has considered usability and functionalities for meeting the requirements set by the EU Web Accessibility Directive and WCAG (Web Content Accessibility Guidelines) at levels A and AA. We take the accessibility of the site into account in the daily content production and further development of the site.",
+      "The website will be extensively tested with various accessibility tools using automation and manual expert assessment.",
+    ],
   },
   {
-    title: "WHY LOREM IPSUM IS USED?",
-    content:
-      "It helps the designer plan where the content will sit. It helps in creating drafts of the content on the pages of the website. It originates from the Latin text but is seen as gibberish. Sometimes, the reader gets distracted while creating or working on the website. That’s why this language is important. This tool makes the work easier for the webmaster.",
+    title: "Non-accessible content",
+    content: [
+      "Non-accessible content will be listed after accessibility testing.",
+    ],
   },
   {
-    title: "HOW LOREM IPSUM CAN BE USED?",
-    content:
-      "When using Lorem Ipsum for creating dummy content for your newly created website, you can select the text formats you want from the tool. Like, words, sentences, or paragraphs. Then, you can select whether you want HTML markup in your dummy content or not. Then, you can choose the number of words and paragraphs for your dummy content and execute the plan accordingly. You can use this tool at incrementors.com for free.",
+    title: "Did you notice an accessibility problem in our digital service?",
+    content: [
+      "Tell us about it and we’ll do our best to correct the deficiency. You can contact us by email at marika.saisa@turkuamk.fi",
+      "Please note that the website is still under development and accessibility is being improved.",
+    ],
   },
   {
-    title: "HOW CAN I USE LOREM IPSUM TOOL FOR MY WEBSITE?",
-    content:
-      "You can click on the ‘item to generate’ column and select the format you want content in. Below that, you can select if you want an HTML tag in your content or not. After that, you can choose how many paragraphs you want in the ‘how many items to generate’ column. Then, you can choose the minimum and maximum words you want per sentence. Later, you can select the minimum and maximum sentences you want per paragraph. Finally, click on the button ‘generate’. Taddaala! You got your Lorem Ipsum content for your website.",
+    title: "Supervising authority",
+    content: [
+      "If you notice any accessibility problems on the site, please first give feedback to us, the site administrator. You can contact us by email at marika.saisa@turkuamk.fi. It may take up to 14 days to respond.",
+      "If you are not satisfied with the response you receive, or if you do not receive a response at all within two weeks, you can report the matter to the Finnish Transport and Communications Agency Traficom. The Finnish Transport and Communications Agency Traficom’s page explains exactly how to report the matter and how it will be handled.",
+    ],
+  },
+  {
+    title: "Contact information to the supervising authority",
+    content: [
+      "Finnish Transport and Communications Agency Traficom",
+      "Digital Accessibility Supervision Unit",
+      "www.webaccessibility.fi",
+      "saavutettavuus@traficom.fi",
+      "telephone switchboard 029 534 5000",
+    ],
   },
 ]
 
@@ -43,9 +61,18 @@ export const AccessibilityPolicy = () => {
           >
             {section.title}
           </Text>
-          <Text color="#2B2E48" fontSize="md" fontWeight="400" lineHeight="1.6">
-            {section.content}
-          </Text>
+          {section.content.map((paragraph, i) => (
+            <Text
+              key={i}
+              color="#2B2E48"
+              fontSize="md"
+              fontWeight="400"
+              lineHeight="1.6"
+              pb="3"
+            >
+              {paragraph}
+            </Text>
+          ))}
         </Box>
       ))}
     </Box>
