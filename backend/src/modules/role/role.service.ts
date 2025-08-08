@@ -42,6 +42,11 @@ const getAllRoles = async (filterOptions?: AllPaginatedRolesFilter) => {
   return { data, count }
 }
 
+const getAllRoleTypes = async () => {
+  const roleTypes = await client.roleType.findMany({})
+  return roleTypes
+}
+
 const getRoleById = async (unique: Prisma.RoleWhereUniqueInput) => {
   const role = await client.role.findUniqueOrThrow({
     where: unique,
@@ -63,6 +68,10 @@ const getRoleById = async (unique: Prisma.RoleWhereUniqueInput) => {
       name: skill.name,
     })),
   }
+}
+
+const createRoleType = async (input: Prisma.RoleTypeCreateInput) => {
+  await client.roleType.create({ data: input })
 }
 
 const createRole = async (input: Prisma.RoleUncheckedCreateInput) => {
@@ -151,12 +160,19 @@ const deleteRole = async (unique: Prisma.RoleWhereUniqueInput) => {
   await client.role.delete({ where: unique })
 }
 
+const deleteRoleType = async (unique: Prisma.RoleTypeWhereUniqueInput) => {
+  await client.roleType.delete({ where: unique })
+}
+
 export const roleService = {
   getAllRoles,
+  getAllRoleTypes,
   getRoleById,
+  createRoleType,
   createRole,
   updateRole,
   addRoleOnUser,
   removeRoleOnUser,
   deleteRole,
+  deleteRoleType,
 }

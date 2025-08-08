@@ -23,6 +23,12 @@ const getAllRoles = async (req: Request, res: Response) => {
   res.status(StatusCodes.OK).json(roles)
 }
 
+const getAllRoleTypes = async (_: Request, res: Response) => {
+  const roleTypes = await roleService.getAllRoleTypes()
+
+  res.status(StatusCodes.OK).json(roleTypes)
+}
+
 const getRoleById = async (req: Request, res: Response) => {
   const { roleId } = req.params as z.infer<
     typeof roleValidator.getRoleValidator
@@ -31,6 +37,16 @@ const getRoleById = async (req: Request, res: Response) => {
   const role = await roleService.getRoleById({ id: roleId })
 
   res.status(StatusCodes.OK).json(role)
+}
+
+const createRoleType = async (req: Request, res: Response) => {
+  const { name } = req.body as z.infer<
+    typeof roleValidator.createRoleTypeValidator
+  >["body"]
+
+  await roleService.createRoleType({ name })
+
+  res.sendStatus(StatusCodes.CREATED)
 }
 
 const createRole = async (req: Request, res: Response) => {
@@ -109,12 +125,24 @@ const deleteRoleById = async (req: Request, res: Response) => {
   res.sendStatus(StatusCodes.NO_CONTENT)
 }
 
+const deleteRoleType = async (req: Request, res: Response) => {
+  const { name } = req.params as z.infer<
+    typeof roleValidator.deleteRoleTypeValidator
+  >["params"]
+
+  await roleService.deleteRoleType({ name })
+  res.sendStatus(StatusCodes.NO_CONTENT)
+}
+
 export const roleController = {
   getAllRoles,
+  getAllRoleTypes,
   getRoleById,
+  createRoleType,
   createRole,
   updateRoleById,
   addRoleOnUserByUserId,
   removeRoleOnUserByUserId,
   deleteRoleById,
+  deleteRoleType,
 }
