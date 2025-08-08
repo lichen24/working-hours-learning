@@ -1,6 +1,6 @@
-import { useState } from "react"
-import { Box, Link, Text, Image } from "@chakra-ui/react"
 import { ArrowRightIcon } from "@chakra-ui/icons"
+import { Box, Image, Link, Text } from "@chakra-ui/react"
+import { useState } from "react"
 
 type LinksProps = {
   id: string
@@ -39,18 +39,6 @@ export const Links = ({
         onMouseLeave={() => handleMouseLeave()}
         pointerEvents={disabled ? "none" : "auto"}
       >
-        {disabled && (
-          <Box
-            position="absolute"
-            top={0}
-            left={11}
-            width="100%"
-            height="100%"
-            bg="gray.700"
-            opacity={0.5}
-            zIndex={1}
-          />
-        )}
         <Box
           position="relative"
           display="inline-block"
@@ -59,6 +47,18 @@ export const Links = ({
           borderColor="firma.main"
           // borderWidth={isHovering ? "3px" : "0px"}
         >
+          {disabled && (
+            <Box
+              position="absolute"
+              top={0}
+              left={0}
+              width="100%"
+              height="100%"
+              bg="gray.700"
+              opacity={0.5}
+              zIndex={1}
+            />
+          )}
           <Image src={src} width="100%" height="100%" objectFit="cover" />
           <Text
             position="absolute"
