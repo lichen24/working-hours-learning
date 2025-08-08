@@ -1,4 +1,3 @@
-import { $Enums } from "@prisma/client"
 import { z } from "zod"
 import { filterRoleSkillSchema } from "../../types/request-filter"
 
@@ -17,7 +16,7 @@ const getPaginatedRolesValidator = z.object({
 const createRoleValidator = z.object({
   body: z.object({
     name: z.string(),
-    type: z.nativeEnum($Enums.RoleType),
+    type: z.string(),
   }),
 })
 
@@ -27,7 +26,7 @@ const updateRoleValidator = z.object({
   }),
   body: z.object({
     name: z.string(),
-    type: z.nativeEnum($Enums.RoleType),
+    type: z.string(),
   }),
 })
 

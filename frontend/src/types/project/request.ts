@@ -8,7 +8,7 @@ export interface ProjectCreatePayload {
   status: ProjectStatus
   startDate: string
   deadLine: string
-  applicationDeadline: string
+  applicationDeadline: string | undefined
   languages: ProjectLanguage[]
   projectOwner: string
   projectMembers: { userId: string; roleId: string }[]
