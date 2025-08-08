@@ -45,7 +45,7 @@ export const ApplyPositionForm = forwardRef(
       const data = {
         openPositionId: positionId,
         body: applicationText,
-        priority: priority === "high" ? 2 : priority === "medium" ? 1 : 0,
+        priority: priority === "First" ? 2 : priority === "Second" ? 1 : 0,
       }
 
       try {
@@ -109,9 +109,9 @@ export const ApplyPositionForm = forwardRef(
               onChange={(e) => setPriority(e.target.value)}
             >
               <option value="">Select a priority</option>
-              <option value="high">High</option>
-              <option value="medium">Medium</option>
-              <option value="low">Low</option>
+              <option value="First">First</option>
+              <option value="Second">Second</option>
+              <option value="Third">Third</option>
             </Select>
             <Text
               sx={{ fontSize: "xs", fontStyle: "italic" }}
