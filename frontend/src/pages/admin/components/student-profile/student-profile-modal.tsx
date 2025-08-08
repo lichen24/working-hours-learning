@@ -1,21 +1,21 @@
 import EditIcon from "@/assets/admin-user-edit.png"
-import { AdminModal } from "../admin-modal.tsx"
+import { courseAPI } from "@/services/API/course.ts"
 import { noteAPI } from "@/services/API/note.ts"
 import { projectAPI } from "@/services/API/project.ts"
+import { userAPI } from "@/services/API/user.ts"
+import { UsersCourses } from "@/types/course/response.ts"
 import { Note } from "@/types/note/response.ts"
 import { StudentOnProject } from "@/types/project/response.ts"
+import { StudentData } from "@/types/resource-page/response.ts"
+import { FormatType } from "@/types/user/enums.ts"
 import { Student, User } from "@/types/user/response.ts"
 import { Box, Button, Flex, Heading } from "@chakra-ui/react"
 import { keepPreviousData, useQuery } from "@tanstack/react-query"
 import { useState } from "react"
+import { AdminModal } from "../admin-modal.tsx"
 import { AddStudentToProjectModal } from "./add-student-to-project-modal.tsx"
 import { EditStudentProfileModal } from "./edit-student-profile-modal.tsx"
 import { ProfileRow, ProjectRow } from "./student-profile-modal-rows.tsx"
-import { StudentData } from "@/types/resource-page/response.ts"
-import { userAPI } from "@/services/API/user.ts"
-import { FormatType } from "@/types/user/enums.ts"
-import { UsersCourses } from "@/types/course/response.ts"
-import { courseAPI } from "@/services/API/course.ts"
 
 interface Props {
   closeModal: (value: boolean) => void
@@ -28,35 +28,35 @@ export const StudentProfileModal = ({ closeModal, studentData }: Props) => {
   const [projectStatus, setProjectStatus] = useState<"current" | "former">(
     "current"
   )
-  const [studentId, setStudentId] = useState(studentData.id)
+  const userId = studentData.id //user's uuid
 
   const { data: user } = useQuery<User>({
     queryKey: ["student"],
-    queryFn: () => userAPI.getById(studentId, FormatType.FULL),
+    queryFn: () => userAPI.getById(userId, FormatType.FULL),
     placeholderData: keepPreviousData,
   })
 
   const { data: n } = useQuery<Note[]>({
-    queryKey: ["notes", studentId],
-    queryFn: () => noteAPI.getByUserId(studentId),
+    queryKey: ["notes", userId],
+    queryFn: () => noteAPI.getByUserId(userId),
   })
   const notes = n?.map((note) => note.note) ?? []
 
   const { data: current } = useQuery<StudentOnProject[]>({
     queryKey: ["currentProjects"],
-    queryFn: () => projectAPI.getByUserId(studentId, "current"),
+    queryFn: () => projectAPI.getByUserId(userId, "current"),
   })
   const currentProjects = current ?? []
 
   const { data: former } = useQuery<StudentOnProject[]>({
     queryKey: ["formerProjects"],
-    queryFn: () => projectAPI.getByUserId(studentId, "history"),
+    queryFn: () => projectAPI.getByUserId(userId, "history"),
   })
   const formerProjects = former ?? []
 
   const { data: c } = useQuery<UsersCourses[]>({
     queryKey: ["courses"],
-    queryFn: () => courseAPI.getByUserId(studentId),
+    queryFn: () => courseAPI.getByUserId(userId),
   })
   const courses = c ?? []
 
@@ -89,7 +89,6 @@ export const StudentProfileModal = ({ closeModal, studentData }: Props) => {
       <EditStudentProfileModal
         closeModal={() => setOpenEditProfileModal(false)}
         studentData={user}
-        setStudentId={setStudentId}
       />
     )
   }
@@ -122,7 +121,10 @@ export const StudentProfileModal = ({ closeModal, studentData }: Props) => {
               title="Studying"
               value={user?.studentProfile?.studyTrack}
             />
-            <ProfileRow title="Student ID" value={studentId} />
+            <ProfileRow
+              title="Student ID"
+              value={user?.studentProfile?.studentId} //student id number
+            />
             <ProfileRow
               title="Course"
               value={courses.map((course) => course.course.name).join(", ")}

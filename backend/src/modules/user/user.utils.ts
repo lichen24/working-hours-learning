@@ -127,6 +127,7 @@ const accountAdminSelectInput = Prisma.validator<Prisma.AccountSelect>()({
             },
           },
           graduationDate: true,
+          studentId: true,
         },
       },
     },
