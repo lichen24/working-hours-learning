@@ -10,8 +10,8 @@ import {
   Text,
   UnorderedList,
 } from "@chakra-ui/react"
-import footerthefirma from "../assets/footer-thefirma.png"
-import footerturkuamk from "../assets/footer-turkuamk.png"
+import footerthefirma from "../assets/firmaLogoBright.png"
+import footerturkuamk from "../assets/TURKU_AMK_logo.png"
 
 export const Footer = () => {
   const { user } = useAuth()
