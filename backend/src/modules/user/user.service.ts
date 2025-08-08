@@ -410,41 +410,7 @@ const update = async (
     where: unique,
   })
 
-  const data: Prisma.AccountUpdateInput = {
-    user: {
-      update: {
-        firstName: input.firstName,
-        lastName: input.lastName,
-        bio: input.bio,
-        isAvailable: input.isAvailable,
-        studentProfile: {
-          update: {
-            studyTrackId: input.studyTrack,
-          },
-        },
-      },
-    },
-  }
-
-  if (input.email && input.email !== account.username) {
-    const exists = await client.account.findUnique({
-      where: { username: input.email },
-    })
-    if (exists) {
-      throw new RequestError(StatusCodes.CONFLICT, "Email already in use")
-    }
-    data.username = input.email
-  }
-
-  if (input.id && input.id !== account.id) {
-    const exists = await client.account.findUnique({
-      where: { id: input.id },
-    })
-    if (exists) {
-      throw new RequestError(StatusCodes.CONFLICT, "ID already in use")
-    }
-    data.id = input.id
-  }
+  let password: string | undefined
 
   if (input.OldPassword && input.NewPassword) {
     const correct = await bcrypt.compare(input.OldPassword, account.password)
@@ -463,12 +429,28 @@ const update = async (
         "New password cannot be the same as the old one"
       )
     }
-    data.password = await bcrypt.hash(input.NewPassword, 10)
+    password = await bcrypt.hash(input.NewPassword, 10)
   }
 
   await client.account.update({
     where: unique,
-    data,
+    data: {
+      password: password,
+      user: {
+        update: {
+          firstName: input.firstName,
+          lastName: input.lastName,
+          bio: input.bio,
+          isAvailable: input.isAvailable,
+          studentProfile: {
+            update: {
+              studyTrackId: input.studyTrack,
+              studentId: input.studentId,
+            },
+          },
+        },
+      },
+    },
   })
 }
 
@@ -487,14 +469,12 @@ const confirmUserEmail = async (token: string) => {
   )
   console.log("Confirmed token: ", confirmedToken)
 
-  const updatedAccount = await client.account.update({
+  await client.account.update({
     where: { id: confirmedToken.accountId },
     data: {
       isEmailConfirmed: true,
     },
   })
-
-  console.log("Updated account: ", updatedAccount)
 
   await client.accountConfirmationToken.delete({ where: { token } })
 }

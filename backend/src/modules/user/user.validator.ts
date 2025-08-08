@@ -103,7 +103,7 @@ const updateUserValidator = z.object({
     firstName: firstName.optional(),
     lastName: lastName.optional(),
     email: z.string().email().optional(),
-    id: z.string().optional(),
+    studentId: z.string().optional(),
     studyTrack: z.string().optional(),
     OldPassword: z.string().optional(),
     NewPassword: password.optional(),

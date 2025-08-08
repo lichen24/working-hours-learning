@@ -14,7 +14,7 @@ export interface UserUpdatePayload {
   firstName: string
   lastName: string
   email: string
-  id: string
+  studentId: string
   studyTrack: string
   NewPassword: string
   OldPassword: string
