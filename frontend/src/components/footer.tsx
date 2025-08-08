@@ -11,7 +11,7 @@ import {
   UnorderedList,
 } from "@chakra-ui/react"
 import footerthefirma from "../assets/firmaLogoBright.png"
-import footerturkuamk from "../assets/TURKU_AMK_logo.png"
+import footerturkuamk from "../assets/turkuamkLogoBright.png"
 
 export const Footer = () => {
   const { user } = useAuth()
