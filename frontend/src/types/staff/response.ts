@@ -1,47 +1,38 @@
-import { Privilege } from "../user/enums"
-import { StaffRole } from "./enums"
-
 export interface StaffProfile {
-  id: string
-  account: {
-    username: string
+  role?: {
+    name: string
+    type: string
   }
-  firstName: string
-  lastName: string
-  discordUsername: string | null
-  linkedInLink: string | null
+  user: {
+    account: {
+      username: string
+    }
+    id: string
+    firstName: string
+    lastName: string
+    discordUsername: string | null
+    linkedInLink: string | null
+  }
 }
 
 export interface Staff {
-  [StaffRole.ADMIN]: {
-    jobTitle: string
-    user: StaffProfile
-  }[]
-  [StaffRole.DESIGNER]: {
-    user: StaffProfile
-  }[]
-  [StaffRole.DEVELOPER]: {
-    user: StaffProfile
-  }[]
-  [StaffRole.MENTOR]: {
-    user: StaffProfile
-  }[]
-  [StaffRole.SM]: {
-    user: StaffProfile
-  }[]
-  [StaffRole.TEACHER]: {
-    privilege: Privilege
-    lastLogin: Date
-    user: StaffProfile | null
-  }[]
-  [StaffRole.QA]: {
-    privilege: Privilege
-    lastLogin: Date
-    user: StaffProfile | null
-  }[]
-  [StaffRole.SOME]: {
-    privilege: Privilege
-    lastLogin: Date
-    user: StaffProfile | null
+  data: {
+    type: string
+    users: {
+      role?: {
+        name: string
+        type: string
+      }
+      user: {
+        account: {
+          username: string
+        }
+        id: string
+        firstName: string
+        lastName: string
+        discordUsername: string | null
+        linkedInLink: string | null
+      }
+    }[]
   }[]
 }

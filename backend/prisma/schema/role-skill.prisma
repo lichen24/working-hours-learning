@@ -19,8 +19,9 @@ enum SkillType {
 model Role {
     id   String   @id @default(uuid())
     name String   @db.VarChar(50)
-    type RoleType
-
+    type String
+    
+    roleType RoleType  @relation(fields: [type], references: [name])
     users RolesOnUser[] @relation("roles")
 
     applications           ApplicationsOnProject[]
@@ -32,15 +33,17 @@ model Role {
     @@map("roles")
 }
 
-enum RoleType {
-    SM
-    DEVELOPER
-    DESIGNER
-    MENTOR
-    SOME
-    MARKETING
-    QA
+model RoleType {
+    name    String  @id
+    createdAt DateTime @default(now())
+    updatedAt   DateTime @updatedAt
+
+    role Role[]
+
+    @@map("role_type")
 }
+
+
 
 model RolesOnSkills {
     skillId String

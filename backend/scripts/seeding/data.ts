@@ -11,7 +11,6 @@ import {
   ProjectMemberPosition,
   ProjectStatus,
   ProjectType,
-  RoleType,
 } from "@prisma/client"
 import bcrypt from "bcrypt"
 import { v4 as uuid } from "uuid"
@@ -432,11 +431,57 @@ export const hardcodedCompetenceTracks = [
   },
 ]
 
-export const hardcodedRoles = [
-  { id: "manager", name: "Scrum Master", type: RoleType.SM },
-  { id: "frontend", name: "Frontend Developer", type: RoleType.DEVELOPER },
-  { id: "backend", name: "Backend Developer", type: RoleType.DEVELOPER },
-  { id: "designer", name: "UI/UX Designer", type: RoleType.DESIGNER },
+export const hardcodedRoles: Prisma.RoleCreateInput[] = [
+  {
+    id: "manager",
+    name: "Scrum Master",
+    roleType: {
+      connectOrCreate: {
+        where: { name: "Scrum_master" },
+        create: { name: "Scrum_master" },
+      },
+    },
+  },
+  {
+    id: "frontend",
+    name: "Frontend Developer",
+    roleType: {
+      connectOrCreate: {
+        where: { name: "Developer" },
+        create: { name: "Developer" },
+      },
+    },
+  },
+  {
+    id: "backend",
+    name: "Backend Developer",
+    roleType: {
+      connectOrCreate: {
+        where: { name: "Developer" },
+        create: { name: "Developer" },
+      },
+    },
+  },
+  {
+    id: "designer",
+    name: "UI/UX Designer",
+    roleType: {
+      connectOrCreate: {
+        where: { name: "Designer" },
+        create: { name: "Designer" },
+      },
+    },
+  },
+  {
+    id: "CEO",
+    name: "theFirma CEO",
+    roleType: {
+      connectOrCreate: {
+        where: { name: "Mini management" },
+        create: { name: "Mini management" },
+      },
+    },
+  },
 ]
 
 export const hardcodedSkills = [

@@ -74,14 +74,18 @@ export const ProjectModal = ({ closeModal, projectId, title }: Props) => {
             roleId: t.roles[0].id,
           }))
         )
+        let applicationDeadline = undefined
+        if (project.applicationDeadline) {
+          applicationDeadline = dayjs(project.applicationDeadline).format(
+            "YYYY-MM-DD"
+          )
+        }
         methods.reset({
           name: project.name,
           description: project.description,
           startDate: dayjs(project.startDate).format("YYYY-MM-DD"),
           deadLine: dayjs(project.deadLine).format("YYYY-MM-DD"),
-          applicationDeadline: dayjs(project.applicationDeadline).format(
-            "YYYY-MM-DD"
-          ),
+          applicationDeadline: applicationDeadline,
           type: project.type,
           languages: project.languages.map((t) => {
             return t.lang as ProjectLanguage
@@ -124,12 +128,17 @@ export const ProjectModal = ({ closeModal, projectId, title }: Props) => {
 
   const createProject = useMutation({
     mutationFn: async (data: ProjectCreatePayload) => {
+      if (data.applicationDeadline) {
+        data.applicationDeadline = new Date(
+          data.applicationDeadline
+        ).toISOString()
+      }
       const payload: ProjectCreatePayload = {
         name: data.name,
         description: data.description,
         startDate: new Date(data.startDate).toISOString(),
         deadLine: new Date(data.deadLine).toISOString(),
-        applicationDeadline: new Date(data.applicationDeadline).toISOString(),
+        applicationDeadline: data.applicationDeadline,
         type: data.type,
         isUnderNDA: data.isUnderNDA,
         status: data.status,
