@@ -14,4 +14,6 @@ export type UpdateUserInput = {
   lastName?: string
   bio?: string
   isAvailable?: boolean
+  discordUsername?: string | null
+  linkedInLink?: string | null
 }
