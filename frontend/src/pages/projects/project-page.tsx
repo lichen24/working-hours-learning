@@ -183,16 +183,17 @@ export const ProjectPage = () => {
               </>
             )}
           </Flex>
-          <Flex align="center">
-            <Icon as={BsCalendar} color="firma.red" mr={"4px"} />
-            {/* TODO once data is in backend */}
-            <Text color="firma.red">
-              Application Deadline:{" "}
-              {project.applicationDeadline
-                ? dayjs(project.applicationDeadline).format("DD-MM-YYYY")
-                : "N/A"}
-            </Text>
-          </Flex>
+          {dayjs(project.applicationDeadline) >= dayjs(currentDate) ? (
+            <Flex align="center">
+              <Icon as={BsCalendar} color="firma.red" mr={"4px"} />
+              <Text color="firma.red">
+                {"Application Deadline: " +
+                  dayjs(project.applicationDeadline).format("DD-MM-YYYY")}
+              </Text>
+            </Flex>
+          ) : (
+            ""
+          )}
         </Flex>
 
         <Divider />

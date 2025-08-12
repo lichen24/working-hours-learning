@@ -57,6 +57,8 @@ export const Projects = () => {
   const projectTypes = Object.values(ProjectType)
   const openPositionsLabel = "Open Positions"
 
+  const currentDate = new Date()
+
   const { data: projectResponse } = useQuery(
     projectQuery(offset, projectFilter)
   )
@@ -205,18 +207,20 @@ export const Projects = () => {
             pb={"10px"}
             gap={4}
           >
-            <Flex align="center">
-              <Icon as={BsCalendar} color="firma.red" mr={"4px"} />
-
-              {/* TODO once data is in backend */}
-              <Text color="firma.red">
-                Application Deadline:
-                {" " +
-                  dayjs(projectResponse?.data[0]?.applicationDeadline).format(
-                    "DD-MM-YYYY"
-                  )}
-              </Text>
-            </Flex>
+            {dayjs(projectResponse?.data[0]?.applicationDeadline) >=
+            dayjs(currentDate) ? (
+              <Flex align="center">
+                <Icon as={BsCalendar} color="firma.red" mr={"4px"} />
+                <Text color="firma.red">
+                  {"Application Deadline: " +
+                    dayjs(projectResponse?.data[0]?.applicationDeadline).format(
+                      "DD-MM-YYYY"
+                    )}
+                </Text>
+              </Flex>
+            ) : (
+              ""
+            )}
           </Flex>
         </Flex>
 
