@@ -172,13 +172,13 @@ projectRouter.put(
   projectController.assignProjectApplicationDeadline
 )
 
-// Remove a student from a project phase
-projectRouter.delete(
-  "/:projectPhaseId/remove",
+// Remove a student from a project
+projectRouter.put(
+  "/:projectId/remove",
   authMiddleware.verifyOrThrow,
   permissionMiddleware.isAdmin,
-  validator(projectValidator.addStudentToProjectValidator),
-  projectController.removeStudentFromProjectByPhaseId
+  validator(projectValidator.removeStudentFromProjectValidator),
+  projectController.removeStudentFromProject
 )
 
 // Delete a position on a project
