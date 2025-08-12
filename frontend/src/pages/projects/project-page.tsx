@@ -272,7 +272,9 @@ export const ProjectPage = () => {
             />
           )}
           <CreateTable
-            data={project.openPositionsOnProject}
+            data={project.openPositionsOnProject.filter((pos) => {
+              return pos.count > 0
+            })}
             topicTitle={"OPEN POSITIONS"}
           />
         </Flex>
