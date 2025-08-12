@@ -23,6 +23,7 @@ interface DropdownMenuProps<T extends string | number> {
   required?: boolean
   options: Record<T, DropdownMenuItem>
   selectedKey?: T | null
+  selectedKeys?: T[]
   onSelect: (key: T) => void
   showCheckbox?: boolean
   renderCheckbox?: (checked: boolean, itemKey: T) => React.ReactNode
@@ -40,6 +41,7 @@ export const DropdownMenu = <T extends string | number>({
   required,
   options,
   selectedKey,
+  selectedKeys,
   onSelect,
   showCheckbox = false,
   renderCheckbox,
@@ -49,7 +51,13 @@ export const DropdownMenu = <T extends string | number>({
   matchWidth,
   closeOnSelect = false,
 }: DropdownMenuProps<T>) => {
+  // For single-select, show selectedItem text
   const selectedItem = selectedKey ? options[selectedKey] : undefined
+  // For multi-select, show selectedKeys text
+  const selectedItemsText =
+    selectedKeys && selectedKeys.length > 0
+      ? selectedKeys.map((k) => options[k].text).join(", ")
+      : undefined
 
   return (
     <Box>
@@ -87,7 +95,7 @@ export const DropdownMenu = <T extends string | number>({
                 isTruncated
                 whiteSpace="nowrap"
               >
-                {selectedItem?.text ?? "Select"}
+                {selectedItemsText ?? selectedItem?.text ?? "Select"}
               </Text>
             </Flex>
             <Box w="1/10">
@@ -102,7 +110,11 @@ export const DropdownMenu = <T extends string | number>({
               text: string
               textColor: string
             }
-            const checked = key === selectedKey
+            // Multi-select: checked if key is in selectedKeys
+            // Single-select: checked if key === selectedKey
+            const checked = selectedKeys
+              ? selectedKeys.includes(key as T)
+              : key === selectedKey
             return (
               <MenuItem
                 fontWeight={500}
