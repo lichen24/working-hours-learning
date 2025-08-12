@@ -399,35 +399,15 @@ const createPositionOnProject = async (
 }
 
 const addStudentToProject = async (
-  input: Prisma.ProjectMemberPositionUncheckedCreateInput
+  input: Prisma.ProjectMemberPositionUncheckedCreateInput[]
 ) => {
-  const existingMember = await client.projectMemberPosition.findFirst({
-    where: {
-      userId: input.userId,
-      projectPhaseId: input.projectPhaseId,
-      roleId: input.roleId,
-    },
+  await client.projectMemberPosition.createMany({
+    data: input,
+    skipDuplicates: true,
   })
 
-  if (!existingMember) {
-    await client.projectMemberPosition.create({ data: input })
-    return
-  }
-
-  if (!existingMember.leftAt) {
-    throw new RequestError(
-      StatusCodes.CONFLICT,
-      "User is already in this project"
-    )
-  }
-  await client.projectMemberPosition.update({
-    where: {
-      userId_projectPhaseId_roleId: {
-        userId: existingMember.userId,
-        projectPhaseId: existingMember.projectPhaseId,
-        roleId: existingMember.roleId,
-      },
-    },
+  await client.projectMemberPosition.updateMany({
+    where: { OR: input },
     data: { leftAt: null },
   })
 }

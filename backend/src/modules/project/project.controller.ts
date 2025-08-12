@@ -251,7 +251,7 @@ const addStudentToProject = async (req: Request, res: Response) => {
     id: projectId,
   })
 
-  await projectService.addStudentToProject({ projectPhaseId, userId, roleId })
+  await projectService.addStudentToProject([{ projectPhaseId, userId, roleId }])
 
   res.sendStatus(StatusCodes.CREATED)
 }
@@ -284,7 +284,7 @@ const updateProjectById = async (req: Request, res: Response) => {
     typeof projectValidator.updateProjectValidator
   >["params"]
 
-  const { openPositionsOnProject, skills, ...data } = body
+  const { openPositionsOnProject, skills, projectMembers, ...data } = body
 
   let status: $Enums.ProjectStatus = "UPCOMING"
   if (data.startDate) {
@@ -333,6 +333,18 @@ const updateProjectById = async (req: Request, res: Response) => {
       },
     }
   )
+  const currentProjectPhase = await projectService.getLatestProjectPhase({
+    id: projectId,
+  })
+  if (projectMembers) {
+    const projectMembersMapped = projectMembers.map((member) => ({
+      userId: member.userId,
+      roleId: member.roleId,
+      projectPhaseId: currentProjectPhase,
+    }))
+
+    projectService.addStudentToProject(projectMembersMapped)
+  }
 
   res.sendStatus(StatusCodes.NO_CONTENT)
 }
