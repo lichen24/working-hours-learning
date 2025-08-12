@@ -198,11 +198,13 @@ const acceptApplication = async (req: Request, res: Response) => {
     id: applicationId,
   })
 
-  await projectService.addStudentToProject({
-    userId: applicant.id,
-    projectPhaseId: phaseId,
-    roleId: application.roleId,
-  })
+  await projectService.addStudentToProject([
+    {
+      userId: applicant.id,
+      projectPhaseId: phaseId,
+      roleId: application.roleId,
+    },
+  ])
 
   res.sendStatus(StatusCodes.NO_CONTENT)
 }

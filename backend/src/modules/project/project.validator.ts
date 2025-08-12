@@ -137,14 +137,15 @@ const updateProjectValidator = z.object({
       })
       .array()
       .optional(),
+    projectMembers: z
+      .object({
+        userId: z.string(),
+        roleId: z.string(),
+      })
+      .array()
+      .optional(),
   }),
-  projectMembers: z
-    .object({
-      userId: z.string(),
-      roleId: z.string(),
-    })
-    .array()
-    .optional(),
+
   params: z.object({
     projectId: z.string(),
   }),
