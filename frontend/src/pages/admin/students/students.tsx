@@ -1,5 +1,5 @@
 import { AdminLayout } from "@/layouts/admin"
-import { Flex } from "@chakra-ui/react"
+import { Flex, Button } from "@chakra-ui/react"
 import { useState } from "react"
 import { AdminHeader } from "../components/admin-header"
 import { CreateStudentModal } from "./components/create-student-modal"
@@ -13,7 +13,13 @@ export const Students = () => {
       <Flex direction="column" maxW="1540px" w="100%">
         <AdminHeader
           title="Students"
-          buttonText="Create Student"
+          buttonText={
+            <Button
+            whiteSpace="normal"
+            >
+          Create Student
+          </Button>
+           }
           onButtonClick={() => setOpenModal(true)}
         />
         {openModal && <CreateStudentModal closeModal={setOpenModal} />}
