@@ -175,6 +175,15 @@ const assignProjectApplicationDeadlineValidator = z.object({
   }),
 })
 
+const removeStudentFromProjectValidator = z.object({
+  params: z.object({
+    projectId: z.string(),
+  }),
+  body: z.object({
+    userId: z.string(),
+  }),
+})
+
 const deletePositionOnProjectValidator = z.object({
   params: z.object({
     projectId: z.string(),
@@ -203,6 +212,7 @@ export const projectValidator = {
   updatePositionOnProjectValidator,
   updateProjectNotesValidator,
   assignProjectApplicationDeadlineValidator,
+  removeStudentFromProjectValidator,
   deletePositionOnProjectValidator,
   deleteProjectNotesValidator,
 }

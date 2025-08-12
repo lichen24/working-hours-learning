@@ -364,10 +364,7 @@ const updatePositionOnProject = async (req: Request, res: Response) => {
   res.sendStatus(StatusCodes.OK)
 }
 
-const removeStudentFromProjectByPhaseId = async (
-  req: Request,
-  res: Response
-) => {
+const removeStudentFromProject = async (req: Request, res: Response) => {
   const { projectId } = req.params as z.infer<
     typeof projectValidator.addStudentToProjectValidator
   >["params"]
@@ -448,7 +445,7 @@ export const projectController = {
   updateProjectById,
   updatePositionOnProject,
   assignProjectApplicationDeadline,
-  removeStudentFromProjectByPhaseId,
+  removeStudentFromProject,
   deleteProjectById,
   deletePositionOnProject,
   deleteProjectNoteByNoteId,

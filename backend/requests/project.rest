@@ -135,12 +135,11 @@ Content-Type: application/json
 }
 
 ### Remove student from project
-DELETE http://localhost:3001/api/v1/project/project_one_phase_one/remove
+PUT http://localhost:3001/api/v1/project/b02c1249-dcaa-4e28-9062-93e98a7e315b/remove
 Content-Type: application/json
 
 {
-    "userId": "student",
-    "roleId": "designer"
+    "userId": "some"
 }
 
 ### Assign project application deadline for all upcoming and ongoing projects

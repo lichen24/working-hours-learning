@@ -230,12 +230,15 @@ const assignProjectApplicationDeadline = async (
 }
 
 // Remove a student from a project phase
-const removeStudentFromPhase = async (projectPhaseId: string) => {
+const removeStudentFromPhase = async (
+  projectId: string,
+  body: { userId: string }
+) => {
   try {
-    const response = await API.delete<void>(
-      `/api/v1/project/${safePathParam(projectPhaseId)}/remove`
+    await API.put<void>(
+      `/api/v1/project/${safePathParam(projectId)}/remove`,
+      body
     )
-    return response.data
   } catch (error) {
     console.error("Failed to remove student from phase:", error)
     throw error
