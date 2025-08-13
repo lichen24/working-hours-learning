@@ -171,12 +171,14 @@ export const EditProfile = () => {
 
                   <Flex direction={"row"} gap={"12px"}>
                     <InputElement
+                      disabled={true}
                       text={"First Name"}
                       value={profile.firstName ?? ""}
                       icon={<BsPerson />}
                       setter={setProfileData}
                     />
                     <InputElement
+                      disabled={true}
                       text={"Last Name"}
                       value={profile.lastName ?? ""}
                       icon={<BsPerson />}

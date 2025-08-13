@@ -14,6 +14,7 @@ interface InputElementProps {
   type?: string
   icon: React.ReactNode
   setter: Dispatch<SetStateAction<User>>
+  disabled?: boolean
 }
 
 export const InputElement = ({
@@ -22,6 +23,7 @@ export const InputElement = ({
   type,
   icon,
   setter,
+  disabled,
 }: InputElementProps) => {
   return (
     <Flex direction={"column"} mt={"16px"}>
@@ -50,6 +52,7 @@ export const InputElement = ({
               : setter((prev) => ({ ...prev, lastName: event.target.value }))
           }
           required
+          disabled={disabled}
         />
       </InputGroup>
     </Flex>
