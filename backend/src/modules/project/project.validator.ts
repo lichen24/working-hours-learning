@@ -55,6 +55,7 @@ const createProjectValidator = z.object({
     ]),
     startDate: z.string().datetime(),
     deadLine: z.string().datetime(),
+    applicationDeadline: z.string().datetime().optional(),
     languages: z.string().min(3).max(3).array(),
     projectMembers: z
       .object({
@@ -126,6 +127,7 @@ const updateProjectValidator = z.object({
     startDate: z.string().datetime().optional(),
     deadLine: z.string().datetime().optional(),
     endDate: z.string().datetime().optional(),
+    applicationDeadline: z.string().datetime().optional(),
     skills: z.string().array().optional(),
     openPositionsOnProject: z
       .object({
@@ -135,14 +137,15 @@ const updateProjectValidator = z.object({
       })
       .array()
       .optional(),
+    projectMembers: z
+      .object({
+        userId: z.string(),
+        roleId: z.string(),
+      })
+      .array()
+      .optional(),
   }),
-  projectMembers: z
-    .object({
-      userId: z.string(),
-      roleId: z.string(),
-    })
-    .array()
-    .optional(),
+
   params: z.object({
     projectId: z.string(),
   }),
@@ -169,6 +172,15 @@ const updateProjectNotesValidator = z.object({
 const assignProjectApplicationDeadlineValidator = z.object({
   body: z.object({
     applicationDeadline: z.string(),
+  }),
+})
+
+const removeStudentFromProjectValidator = z.object({
+  params: z.object({
+    projectId: z.string(),
+  }),
+  body: z.object({
+    userId: z.string(),
   }),
 })
 
@@ -200,6 +212,7 @@ export const projectValidator = {
   updatePositionOnProjectValidator,
   updateProjectNotesValidator,
   assignProjectApplicationDeadlineValidator,
+  removeStudentFromProjectValidator,
   deletePositionOnProjectValidator,
   deleteProjectNotesValidator,
 }

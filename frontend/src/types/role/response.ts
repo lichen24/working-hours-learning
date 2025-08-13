@@ -1,4 +1,3 @@
-import { RoleType } from "./enums"
 import { Pagination } from "@/types/pagination/response.ts"
 
 export interface SkillOnRole {
@@ -9,8 +8,14 @@ export interface SkillOnRole {
 export interface Role {
   id: string
   name: string
-  type: RoleType
+  type: string
   skills: SkillOnRole[]
+}
+
+export interface RoleType {
+  name: string
+  updatedAt: Date
+  createdAt: Date
 }
 
 export interface PaginatedRoles extends Pagination<Role> {}

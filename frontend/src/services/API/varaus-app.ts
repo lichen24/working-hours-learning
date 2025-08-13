@@ -60,6 +60,17 @@ const createReservable = async (create: CreateReservable) => {
   }
 }
 
+const getAllNotReserved = async (type?: ReservableType) => {
+  try {
+    const response = await API.get(
+      `api/v1/varausapp/reservable/all/notReserved?type=${type}`
+    )
+    return response.data
+  } catch (error) {
+    console.error("Failed to get reservables", error)
+  }
+}
+
 const createReservation = async (reservableId: string, data: CreateBooking) => {
   try {
     const response = await API.post(
@@ -111,6 +122,7 @@ export const varausAppService = {
   getAllBookings,
   getAllBookingsByReservableId,
   getAllReservable,
+  getAllNotReserved,
   getBookingsByUserId,
   createReservable,
   createReservation,

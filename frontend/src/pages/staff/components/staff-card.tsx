@@ -1,11 +1,12 @@
-import { useState } from "react"
-import { useQuery } from "@tanstack/react-query"
+import { userAPI } from "@/services/API/user.ts"
+import { StaffProfile } from "@/types/staff/response"
 import { Box, Button, Flex, Image, Text, useClipboard } from "@chakra-ui/react"
+import { useQuery } from "@tanstack/react-query"
+import { Link } from "@tanstack/react-router"
+import { useState } from "react"
 import { BiMailSend } from "react-icons/bi"
 import { BsDiscord, BsLinkedin } from "react-icons/bs"
 import { GoMail } from "react-icons/go"
-import { StaffProfile } from "@/types/staff/response"
-import { userAPI } from "@/services/API/user.ts"
 
 interface Props {
   profile: StaffProfile
@@ -13,12 +14,14 @@ interface Props {
 
 const profilePictureQuery = (profile: StaffProfile) => ({
   queryKey: ["staff", profile],
-  queryFn: () => userAPI.getProfileImageById(profile.id),
+  queryFn: () => userAPI.getProfileImageById(profile.user.id),
 })
 
 export const StaffCard = ({ profile }: Props) => {
-  const { onCopy: onCopyEmail } = useClipboard(profile.account.username)
-  const { onCopy: onCopyDiscord } = useClipboard(profile.discordUsername || "")
+  const { onCopy: onCopyEmail } = useClipboard(profile.user.account.username)
+  const { onCopy: onCopyDiscord } = useClipboard(
+    profile.user.discordUsername || ""
+  )
   const [isHoveringEmail, setIsHoveringEmail] = useState(false)
   const [isHoveringDiscord, setIsHoveringDiscord] = useState(false)
   const [isHoveringlinkedIn, setIsHoveringLinkedIn] = useState(false)
@@ -46,8 +49,14 @@ export const StaffCard = ({ profile }: Props) => {
       />
 
       <Text marginTop="10px" fontWeight={600} textDecor={""}>
-        {profile.lastName} {profile.firstName}
+        <Link
+          to={"/profile/$profileId"}
+          params={{ profileId: profile.user.id }}
+        >
+          {profile.user.lastName} {profile.user.firstName}
+        </Link>
       </Text>
+      {profile.role ? <Text>{profile.role.name}</Text> : <Flex></Flex>}
 
       <Box
         position="relative"
@@ -56,7 +65,7 @@ export const StaffCard = ({ profile }: Props) => {
       >
         <Text
           as={"a"}
-          href={`mailto:${profile.account.username}`}
+          href={`mailto:${profile.user.account.username}`}
           target="_blank"
           rel="noopener noreferrer"
           fontSize={"14px"}
@@ -76,7 +85,7 @@ export const StaffCard = ({ profile }: Props) => {
         {isHoveringEmail && (
           <Flex
             position="absolute"
-            top="-25px"
+            top="25px"
             left="50%"
             transform="translateX(-50%)"
             zIndex={2}
@@ -105,12 +114,12 @@ export const StaffCard = ({ profile }: Props) => {
                 <GoMail color="white" size={"15px"} />
               </Flex>
               <Text fontSize="11px" color={"white"} display={"flex"}>
-                copy {profile.account.username}
+                copy {profile.user.account.username}
               </Text>
             </Button>
             <Button
               as="a"
-              href={`mailto:${profile.account.username}`}
+              href={`mailto:${profile.user.account.username}`}
               aria-label="Send Email"
               size="sm"
               variant={"ghost"}
@@ -131,7 +140,7 @@ export const StaffCard = ({ profile }: Props) => {
         )}
       </Box>
 
-      {profile.discordUsername && (
+      {profile.user.discordUsername && (
         <Box
           position={"relative"}
           onMouseEnter={() => setIsHoveringDiscord(true)}
@@ -156,7 +165,7 @@ export const StaffCard = ({ profile }: Props) => {
           {isHoveringDiscord && (
             <Flex
               position="absolute"
-              top="-25px"
+              top="25px"
               left="50%"
               transform="translateX(-50%)"
               zIndex={2}
@@ -184,7 +193,7 @@ export const StaffCard = ({ profile }: Props) => {
                 h={"30px"}
               >
                 <Text fontSize="11px" color={"white"}>
-                  {profile.discordUsername}
+                  {profile.user.discordUsername}
                 </Text>
               </Button>
             </Flex>
@@ -192,7 +201,7 @@ export const StaffCard = ({ profile }: Props) => {
         </Box>
       )}
 
-      {profile.linkedInLink && (
+      {profile.user.linkedInLink && (
         <Box
           position={"relative"}
           onMouseEnter={() => setIsHoveringLinkedIn(true)}
@@ -200,7 +209,7 @@ export const StaffCard = ({ profile }: Props) => {
         >
           <Flex
             as={"a"}
-            href={profile.linkedInLink}
+            href={profile.user.linkedInLink}
             target="_blank"
             rel="noopener noreferrer"
             align={"center"}
@@ -219,7 +228,7 @@ export const StaffCard = ({ profile }: Props) => {
           {isHoveringlinkedIn && (
             <Flex
               position="absolute"
-              top="-25px"
+              top="25px"
               left="50%"
               transform="translateX(-50%)"
               zIndex={2}
@@ -235,7 +244,7 @@ export const StaffCard = ({ profile }: Props) => {
             >
               <Button
                 as="a"
-                href={profile.linkedInLink}
+                href={profile.user.linkedInLink}
                 aria-label="Go to Discord Profile"
                 size="sm"
                 variant={"ghost"}
@@ -248,7 +257,7 @@ export const StaffCard = ({ profile }: Props) => {
                 h={"30px"}
               >
                 <Text fontSize="11px" color={"white"}>
-                  {profile.linkedInLink}
+                  {profile.user.linkedInLink}
                 </Text>
               </Button>
             </Flex>

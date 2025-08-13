@@ -1,3 +1,4 @@
+import { TextInput } from "@/components/text-input"
 import { projectAPI } from "@/services/API/project"
 import { AssignApplicationDeadline } from "@/types/project/request"
 import {
@@ -14,7 +15,6 @@ import {
 } from "@chakra-ui/react"
 import { useMutation } from "@tanstack/react-query"
 import { Controller, FormProvider, useForm } from "react-hook-form"
-import { TextInput } from "../../components/text-input"
 
 interface Props {
   closeModal: (value: boolean) => void

@@ -14,6 +14,14 @@ reservableRouter.get(
   reservableController.getAll
 )
 
+//Fetch all unreserved items
+reservableRouter.get(
+  "/all/notReserved",
+  authMiddleware.verifyOrThrow,
+  validator(reservableValidator.getAllReservableValidator),
+  reservableController.getAllNotReserved
+)
+
 // Fetch a reservable by ID
 reservableRouter.get(
   "/:reservableId",

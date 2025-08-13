@@ -15,12 +15,28 @@ roleRouter.get(
   roleController.getAllRoles
 )
 
+// Fetch all role types
+roleRouter.get(
+  "/role-type/getAll/",
+  authMiddleware.verifyOrThrow,
+  roleController.getAllRoleTypes
+)
+
 // Fetch a role by ID
 roleRouter.get(
   "/:roleId",
   authMiddleware.verifyOrThrow,
   validator(roleValidator.getRoleValidator),
   roleController.getRoleById
+)
+
+// Create role type
+roleRouter.post(
+  "/role-type/",
+  authMiddleware.verifyOrThrow,
+  permissionMiddleware.isAdmin,
+  validator(roleValidator.createRoleTypeValidator),
+  roleController.createRoleType
 )
 
 // Create a new role
@@ -64,4 +80,13 @@ roleRouter.delete(
   permissionMiddleware.isAdmin,
   validator(roleValidator.deleteRoleValidator),
   roleController.deleteRoleById
+)
+
+// Delete role type by name
+roleRouter.delete(
+  "/role-type/:name",
+  authMiddleware.verifyOrThrow,
+  permissionMiddleware.isAdmin,
+  validator(roleValidator.deleteRoleTypeValidator),
+  roleController.deleteRoleType
 )

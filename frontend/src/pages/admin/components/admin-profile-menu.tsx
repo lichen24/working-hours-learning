@@ -1,5 +1,5 @@
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome"
-import { Link, useRouter } from "@tanstack/react-router"
+import { Link } from "@tanstack/react-router"
 import { useAuth } from "../../../hooks/use-auth"
 import {
   faCaretDown,
@@ -19,7 +19,6 @@ import {
 } from "@chakra-ui/react"
 
 export const AdminProfileMenu = () => {
-  const router = useRouter()
   const { user, signOut } = useAuth()
 
   return (
@@ -55,7 +54,7 @@ export const AdminProfileMenu = () => {
       <MenuList>
         {user?.id && (
           <Link
-            to={"/profile/$profileId"} // This goes to admin profile in /ADMIN
+            to={"/admin/profile/$profileId"}
             params={{
               profileId: user.id,
             }}

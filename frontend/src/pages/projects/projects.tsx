@@ -8,9 +8,10 @@ import { PaginationFilter } from "@/types/pagination/response.ts"
 import { ProjectStatus, ProjectType } from "@/types/project/enums"
 import { Role } from "@/types/role/response"
 import { Skill } from "@/types/skill/response"
-import { Flex, Heading, Icon, Switch, Text } from "@chakra-ui/react"
+import { Flex, Heading, Icon, Text } from "@chakra-ui/react"
 import { keepPreviousData, useQuery } from "@tanstack/react-query"
 import { Link } from "@tanstack/react-router"
+import dayjs from "dayjs"
 import { useEffect, useState } from "react"
 import { BsCalendar, BsCode, BsGear, BsList, BsPeople } from "react-icons/bs"
 import projectsPageHero from "../../assets/projects-page-hero.png"
@@ -21,7 +22,6 @@ import {
   SearchAndFilterElement,
 } from "../../components/search-bar/search-and-filter-element.tsx"
 import { ProjectContainer } from "./components/project-container.tsx"
-import { useUserAvailability } from "@/hooks/user-user-availability.ts"
 
 const projectQuery = (offset: number, filters: PaginationFilter) => ({
   queryKey: ["projects", offset, filters],
@@ -57,13 +57,14 @@ export const Projects = () => {
   const projectTypes = Object.values(ProjectType)
   const openPositionsLabel = "Open Positions"
 
+  const currentDate = new Date()
+
   const { data: projectResponse } = useQuery(
     projectQuery(offset, projectFilter)
   )
   const { data: roleResponse } = useQuery(roleQuery())
   const { data: skillResponse } = useQuery(skillQuery())
   const { data: languages } = useQuery(languageQuery())
-  const { available, toggleAvailability } = useUserAvailability()
 
   // Update data on search bar value change
   useEffect(() => {
@@ -197,19 +198,6 @@ export const Projects = () => {
         <Flex direction={"column"}>
           <Flex align={"baseline"} justify={"space-between"} wrap={"wrap"}>
             <Heading pr={"20px"}>Find Projects</Heading>
-
-            <Flex alignItems="center" h={"84px"} gap={2}>
-              <Text fontWeight={500} fontSize={"18px"}>
-                Available for a new project:
-              </Text>
-
-              <Switch
-                size="md"
-                variant="green"
-                isChecked={available ?? false}
-                onChange={toggleAvailability}
-              />
-            </Flex>
           </Flex>
 
           <Flex
@@ -219,12 +207,20 @@ export const Projects = () => {
             pb={"10px"}
             gap={4}
           >
-            <Flex align="center">
-              <Icon as={BsCalendar} color="firma.red" mr={"4px"} />
-
-              {/* TODO once data is in backend */}
-              <Text color="firma.red">Application Deadline: TODO</Text>
-            </Flex>
+            {dayjs(projectResponse?.data[0]?.applicationDeadline) >=
+            dayjs(currentDate) ? (
+              <Flex align="center">
+                <Icon as={BsCalendar} color="firma.red" mr={"4px"} />
+                <Text color="firma.red">
+                  {"Application Deadline: " +
+                    dayjs(projectResponse?.data[0]?.applicationDeadline).format(
+                      "DD-MM-YYYY"
+                    )}
+                </Text>
+              </Flex>
+            ) : (
+              ""
+            )}
           </Flex>
         </Flex>
 

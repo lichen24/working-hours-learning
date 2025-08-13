@@ -6,7 +6,7 @@ export type ChangePassword = {
 
 export type UpdateUserInput = {
   email?: string
-  id?: string
+  studentId?: string
   studyTrack?: string
   OldPassword?: string
   NewPassword?: string
@@ -14,4 +14,6 @@ export type UpdateUserInput = {
   lastName?: string
   bio?: string
   isAvailable?: boolean
+  discordUsername?: string | null
+  linkedInLink?: string | null
 }

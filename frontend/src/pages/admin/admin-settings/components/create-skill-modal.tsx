@@ -1,3 +1,4 @@
+import { TextInput } from "@/components/text-input"
 import { toastBaseConfig } from "@/config/toast"
 import { AdminModal } from "@/pages/admin/components/admin-modal"
 import { skillAPI } from "@/services/API/skill"
@@ -6,7 +7,6 @@ import { displayErrorToast } from "@/utils/toast-manager"
 import { Box, useToast } from "@chakra-ui/react"
 import { HttpStatusCode } from "axios"
 import { useState } from "react"
-import { TextInput } from "../../components/text-input"
 import { SkillInputField, TextFieldLabel } from "./input-field"
 interface Props {
   closeModal: (value: boolean) => void

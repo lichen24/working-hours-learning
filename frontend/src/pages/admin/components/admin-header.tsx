@@ -1,9 +1,9 @@
 import { Box, Button, Flex, Text } from "@chakra-ui/react"
-
+import { ReactNode } from "react"
 interface AdminHeaderProps {
   title: string
   onButtonClick?: () => void
-  buttonText?: string
+  buttonText?: ReactNode
 }
 
 /** Admin Header

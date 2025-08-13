@@ -49,6 +49,7 @@ export const ProjectPositions = ({ roles, skills }: RoleProps) => {
                   _focus={{
                     borderColor: "blue.500",
                   }}
+                  w={"13rem"}
                   bg="gray.50"
                   borderRadius="xl"
                   size="lg"
@@ -77,7 +78,7 @@ export const ProjectPositions = ({ roles, skills }: RoleProps) => {
               <FormControl>
                 <FormLabel>Amount</FormLabel>
                 <Input
-                  placeholder="Select number for this role"
+                  placeholder=""
                   type="number"
                   fontSize="l"
                   value={field.value}
@@ -89,6 +90,7 @@ export const ProjectPositions = ({ roles, skills }: RoleProps) => {
                   bg="gray.50"
                   borderRadius="xl"
                   size="lg"
+                  w="4rem"
                   color="firma.text"
                 />
               </FormControl>
@@ -118,6 +120,7 @@ export const ProjectPositions = ({ roles, skills }: RoleProps) => {
                         ? "var(--chakra-colors-blue-500)"
                         : "#EBEDF0",
                       borderRadius: "0.75rem",
+                      minWidth: "14rem",
                       minHeight: "48px",
                       fontSize: "1rem",
                       color: "var(--chakra-colors-firma-text)",

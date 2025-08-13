@@ -10,7 +10,6 @@ import { StaffContainer } from "./components/staff-container"
 export const Staff = () => {
   const { staff } = Route.useLoaderData()
   const [nameSearchValue, setNameSearchValue] = useState<string>("")
-
   return (
     <PageContainer>
       <Flex direction="column" justifyContent="center" w="100%" mx="auto">

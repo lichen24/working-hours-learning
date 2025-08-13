@@ -90,12 +90,17 @@ const permissionCheck = async (
   _res: Response,
   next: NextFunction
 ) => {
-  const authenticatedUser = req.user as { userId: string; privilege: Privilege }
+  const {userId: authenticatedUser, privilege: viewerPrivilege} = req.user as {
+     userId: string; privilege: Privilege
+     }
   const requestedUserId = req.params.userId
 
-  if (authenticatedUser.userId === requestedUserId) {
+  if (authenticatedUser == requestedUserId ||
+     viewerPrivilege == "ADMIN" ||
+     viewerPrivilege == "TEACHER") {
     return next()
   }
+
 
   const requestedUser = await client.account.findUniqueOrThrow({
     where: { id: requestedUserId },
@@ -105,7 +110,20 @@ const permissionCheck = async (
 
   const authenticatedViewers = permissionMap[requestedUserPrivilege]
 
-  if (!authenticatedViewers.includes(authenticatedUser.privilege)) {
+  if (viewerPrivilege == "SUPERADMIN") {
+    if (requestedUserPrivilege == "TEACHER") {
+      return next()
+    }
+  }
+
+  if (requestedUserPrivilege == viewerPrivilege) {
+     throw new RequestError(
+      StatusCodes.FORBIDDEN,
+      "Cannot view other users' profiles."
+    )
+  }
+
+  if (!authenticatedViewers.includes(viewerPrivilege)) {
     throw new RequestError(
       StatusCodes.FORBIDDEN,
       "Cannot view other users' profiles."

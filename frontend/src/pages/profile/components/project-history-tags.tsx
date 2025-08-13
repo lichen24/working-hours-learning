@@ -49,9 +49,9 @@ export const ProjectDateTag = ({ date, dateText }: Props) => {
       <Box
         p="4%"
         px="10%"
-        bg="gray.100"
+        bg="#F2F2F2"
         borderRadius="full"
-        border="1px solid #cbd5e0"
+        border="1px solid lightgray"
       >
         <Text>{new Date(date!).toLocaleDateString()}</Text>
       </Box>

@@ -9,9 +9,9 @@ import {
   SkillUpdateUserPayload,
 } from "@/types/skill/request"
 import { PaginatedSkills } from "@/types/skill/response"
+import { buildPaginationParams } from "@/utils/build-pagination-params.ts"
 import { safePathParam } from "@/utils/safe-path-param"
 import { API } from "../config"
-import { buildPaginationParams } from "@/utils/build-pagination-params.ts"
 
 // Fetch all skills with pagination and filters
 const getAll = async (offset?: number, take?: number, filters?: object) => {
@@ -155,7 +155,7 @@ const removeFromUser = async (
     const response = await API.delete<void>(
       `/api/v1/skill/remove-from-user/${safePathParam(userId)}`,
       {
-        data: { body: userData },
+        data: userData,
       }
     )
     return response.data

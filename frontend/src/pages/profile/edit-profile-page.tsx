@@ -45,9 +45,9 @@ export const EditProfile = () => {
 
     const skillRemovals = profile!.skills
       .filter((skill) => !profileData!.skills.some(({ id }) => id === skill.id))
-      .map((skill) =>
+      .map((skill) => {
         skillAPI.removeFromUser(profile!.id, { skillId: skill.id })
-      )
+      })
 
     await Promise.all([...roleRemovals, ...skillRemovals])
   }
@@ -171,12 +171,14 @@ export const EditProfile = () => {
 
                   <Flex direction={"row"} gap={"12px"}>
                     <InputElement
+                      disabled={true}
                       text={"First Name"}
                       value={profile.firstName ?? ""}
                       icon={<BsPerson />}
                       setter={setProfileData}
                     />
                     <InputElement
+                      disabled={true}
                       text={"Last Name"}
                       value={profile.lastName ?? ""}
                       icon={<BsPerson />}

@@ -30,7 +30,7 @@ const HomePage = () => {
   const filter: FilterCategories[] = [
     {
       label: "What to show",
-      content: { "Reserve Status": ["Reserved", "Not reserved"] },
+      content: { "Reserve Status": ["Not reserved"] },
     },
   ]
 
@@ -55,7 +55,11 @@ const HomePage = () => {
         top={"-180px"} // 'SearchAndFilterElement' is moved on top of the hero image - this has to follow :)
       >
         <Box w="100%">
-          <ItemsList type={page} />
+          <ItemsList
+            type={page}
+            sortingValues={sortingValues}
+            nameSearchValue={nameSearchValue}
+          />
         </Box>
       </Flex>
     </PageContainer>

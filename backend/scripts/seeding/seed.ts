@@ -538,9 +538,11 @@ const createCourses = async () => {
 
 // Create roles
 const createRoles = async () => {
-  await client.role.createMany({
-    data: hardcodedRoles,
-  })
+  for (const role of hardcodedRoles) {
+    await client.role.create({
+      data: role,
+    })
+  }
 
   console.log("Created Roles")
 }
@@ -591,7 +593,7 @@ const createProject = async () => {
 // Create open Positions
 const createOpenPositions = async () => {
   const projects = await client.project.findMany({ select: { id: true } })
-  const roles = await client.role.findMany()
+  const roles = await client.role.findMany({ where: { id: { not: "CEO" } } })
   const skills = await client.skill.findMany()
 
   const openPositions = generateFakeOpenPositions(projects, roles)

@@ -1,40 +1,43 @@
-import { useEffect, useState, useRef } from "react"
-import { Box, Flex, Text, Textarea } from "@chakra-ui/react"
-import { useQueryClient } from "@tanstack/react-query"
-import { isAxiosError } from "axios"
 import BookIcon from "@/assets/register-book.png"
 import NameIcon from "@/assets/register-icon.png"
 import UserIcon from "@/assets/register-user-tag.png"
 import EmailIcon from "@/assets/sms.png"
 import { IconInput } from "@/components/icon-input.tsx"
-import { AdminModal } from "../admin-modal.tsx"
-import { ConfirmationModal } from "../confirmation-modal.tsx"
+import { useAuth } from "@/hooks/use-auth.ts"
 import { DropdownList } from "@/pages/register/components/drop-down-list.tsx"
+import { noteAPI } from "@/services/API/note.ts"
 import { studyTrackAPI } from "@/services/API/study-track.ts"
+import { userAPI } from "@/services/API/user.ts"
 import { StudyTrack } from "@/types/study-track/response.ts"
 import { User } from "@/types/user/response.ts"
-import { userAPI } from "@/services/API/user.ts"
 import { displayErrorToast } from "@/utils/toast-manager.ts"
-import { useAuth } from "@/hooks/use-auth.ts"
-import { noteAPI } from "@/services/API/note.ts"
+import { Box, Flex, Text, Textarea } from "@chakra-ui/react"
+import { useQueryClient } from "@tanstack/react-query"
+import { isAxiosError } from "axios"
+import { useEffect, useRef, useState } from "react"
+import { AdminModal } from "../admin-modal.tsx"
+import { ConfirmationModal } from "../confirmation-modal.tsx"
 
 interface Props {
   closeModal: (value: boolean) => void
   studentData: User
-  setStudentId: (value: string) => void
+  // setStudentId: (value: string) => void
 }
 
 export const EditStudentProfileModal = ({
   closeModal,
   studentData,
-  setStudentId,
+  // setStudentId,
 }: Props) => {
   const { user } = useAuth()
   const [openConfirmationModal, setOpenConfirmationModal] = useState(false)
   const [firstName, setFirstName] = useState(studentData.firstName)
   const [lastName, setLastName] = useState(studentData.lastName)
   const [username, setUsername] = useState(studentData.username)
-  const [userId, setUserId] = useState(studentData.id)
+  // const [userId, setUserId] = useState(studentData.id) // is this needed ?
+  const [studentId, setStudentId] = useState(
+    studentData.studentProfile?.studentId ?? ""
+  ) // student id number
   const [studyTracks, setStudyTracks] = useState<StudyTrack[]>([])
   const [studyTrack, setStudyTrack] = useState<string>()
   const [note, setNote] = useState("")
@@ -68,7 +71,7 @@ export const EditStudentProfileModal = ({
       firstName !== studentData.firstName ||
       lastName !== studentData.lastName ||
       username !== studentData.username ||
-      userId !== studentData.id ||
+      studentId !== studentData.studentProfile?.studentId ||
       studyTrack !== initStudyTrack.current
     )
   }
@@ -81,10 +84,10 @@ export const EditStudentProfileModal = ({
           firstName,
           lastName,
           email: username,
-          id: userId,
+          studentId: studentId,
           studyTrack: studyTrack,
         })
-        setStudentId(userId)
+        // setStudentId(userId) // change ?
         refreshResourcePage = true
         await queryClient.invalidateQueries({ queryKey: ["student"] })
       }
@@ -181,8 +184,8 @@ export const EditStudentProfileModal = ({
             placeholder="Enter student ID number"
             type="text"
             icon={UserIcon}
-            value={userId}
-            onChange={(e) => setUserId(e.target.value)}
+            value={studentId}
+            onChange={(e) => setStudentId(e.target.value)}
           />
 
           <DropdownList

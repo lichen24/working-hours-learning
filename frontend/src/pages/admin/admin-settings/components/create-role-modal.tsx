@@ -1,38 +1,52 @@
+import { TextInput } from "@/components/text-input"
 import { toastBaseConfig } from "@/config/toast"
 import { AdminModal } from "@/pages/admin/components/admin-modal"
 import { DropdownMenu } from "@/pages/admin/components/dropdown-menu"
-import { TextInput } from "@/pages/admin/components/text-input"
 import { roleAPI } from "@/services/API/role"
-import { RoleType } from "@/types/role/enums"
 import { Box, useToast } from "@chakra-ui/react"
 import { useQueryClient } from "@tanstack/react-query"
-import { useState } from "react"
+import { useEffect, useState } from "react"
 
 interface Props {
   closeModal: (value: boolean) => void
 }
 
-const roleTypeConfig = {
-  [RoleType.SM]: { text: "Scrum master" },
-  [RoleType.DEVELOPER]: { text: "Developer" },
-  [RoleType.DESIGNER]: { text: "Designer" },
-  [RoleType.MENTOR]: { text: "Mentor" },
-  [RoleType.SOME]: { text: "Some" },
-  [RoleType.MARKETING]: { text: "Marketing" },
-  [RoleType.QA]: { text: "Quality assurance" },
+interface DropdownMenuItem {
+  text: string
+  textColor?: string
 }
 
 export const CreateRoleModal = ({ closeModal }: Props) => {
   const toast = useToast()
   const queryClient = useQueryClient()
   const [role, setRole] = useState("")
-  const [type, setType] = useState<RoleType>()
+  const [type, setType] = useState("")
+  const [roleTypes, setRoleTypes] = useState({})
+
+  useEffect(() => {
+    const getRoleTypes = async () => {
+      try {
+        const response = await roleAPI.getAllRoleTypes()
+        const optionsRecord: Record<string, DropdownMenuItem> = response.reduce(
+          (acc, type) => {
+            acc[type.name] = { text: type.name }
+            return acc
+          },
+          {} as Record<string, DropdownMenuItem>
+        )
+        setRoleTypes(optionsRecord)
+      } catch (error) {
+        console.error("Failed to get role types", error)
+      }
+    }
+    getRoleTypes()
+  }, [])
 
   const createRole = async () => {
     try {
       await roleAPI.create({
         name: role,
-        type: type!,
+        type: type,
       })
 
       queryClient.invalidateQueries({
@@ -71,7 +85,7 @@ export const CreateRoleModal = ({ closeModal }: Props) => {
             />
 
             <DropdownMenu
-              options={roleTypeConfig}
+              options={roleTypes}
               selectedKey={type}
               onSelect={(type) => setType(type)}
               bg="gray.50"

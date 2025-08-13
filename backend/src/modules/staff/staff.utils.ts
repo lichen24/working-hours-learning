@@ -1,16 +1,5 @@
 import { Prisma } from "@prisma/client"
 
-export enum StaffRole {
-  TEACHER = "TEACHER",
-  ADMIN = "ADMIN",
-  SM = "SM",
-  MENTOR = "MENTOR",
-  DEVELOPER = "DEVELOPER",
-  DESIGNER = "DESIGNER",
-  QA = "QA",
-  SOME = "SOME",
-}
-
 const userStaffSelect = Prisma.validator<Prisma.UserSelect>()({
   id: true,
   firstName: true,

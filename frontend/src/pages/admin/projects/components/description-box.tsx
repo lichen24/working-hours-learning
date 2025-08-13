@@ -121,6 +121,7 @@ export const DescriptionBox = () => {
                     <ProjectMemberTable
                       members={project.projectMembers}
                       status={"current"}
+                      projectId={project.id}
                     />
                   </Flex>
                 </Box>

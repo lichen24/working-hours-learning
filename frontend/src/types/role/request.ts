@@ -1,13 +1,11 @@
-import { RoleType } from "./enums"
-
 export interface RoleCreatePayload {
   name: string
-  type: RoleType
+  type: string
 }
 
 export interface RoleUpdatePayload {
   name: string
-  type: RoleType
+  type: string
 }
 
 export interface RoleUpdateUserPayload {

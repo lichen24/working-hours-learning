@@ -1,3 +1,4 @@
+import { $Enums } from "@prisma/client"
 import { Request, Response } from "express"
 import { StatusCodes } from "http-status-codes"
 import { z } from "zod"
@@ -139,8 +140,15 @@ const createProject = async (req: Request, res: Response) => {
     ...projectCreateData
   } = body
 
+  let status: $Enums.ProjectStatus = "UPCOMING"
+
+  if (new Date(projectCreateData.startDate) < new Date()) {
+    status = "ONGOING"
+  }
+
   await projectService.createProject({
     ...projectCreateData,
+    status: status,
     projectPhases: {
       create: {
         startDate: new Date(),
@@ -243,7 +251,7 @@ const addStudentToProject = async (req: Request, res: Response) => {
     id: projectId,
   })
 
-  await projectService.addStudentToProject({ projectPhaseId, userId, roleId })
+  await projectService.addStudentToProject([{ projectPhaseId, userId, roleId }])
 
   res.sendStatus(StatusCodes.CREATED)
 }
@@ -276,15 +284,67 @@ const updateProjectById = async (req: Request, res: Response) => {
     typeof projectValidator.updateProjectValidator
   >["params"]
 
-  const { openPositionsOnProject, ...data } = body
+  const { openPositionsOnProject, skills, projectMembers, ...data } = body
+
+  let status: $Enums.ProjectStatus = "UPCOMING"
+  if (data.startDate) {
+    if (new Date(data.startDate) < new Date()) {
+      status = "ONGOING"
+    }
+  }
+
+  await projectService.deleteOpenPositions({ id: projectId })
 
   await projectService.updateProject(
     { id: projectId },
     {
       ...data,
-      openPositionsOnProject: { createMany: { data: openPositionsOnProject! } },
+      status: status,
+      skillsInProject: {
+        createMany: {
+          data: skills!.map((skill) => ({ skillId: skill })) || [],
+          skipDuplicates: true,
+        },
+      },
+      openPositionsOnProject: {
+        upsert:
+          openPositionsOnProject?.map((position) => ({
+            where: {
+              projectId_roleId: {
+                projectId: projectId,
+                roleId: position.roleId,
+              },
+            },
+            create: {
+              roleId: position.roleId,
+              count: position.count,
+              skillsOnOpenPositions: {
+                create: position.skills.map((skill) => ({ skillId: skill })),
+              },
+            },
+            update: {
+              roleId: position.roleId,
+              count: position.count,
+              skillsOnOpenPositions: {
+                create: position.skills.map((skill) => ({ skillId: skill })),
+              },
+            },
+          })) || [],
+      },
     }
   )
+  const currentProjectPhase = await projectService.getLatestProjectPhase({
+    id: projectId,
+  })
+  if (projectMembers) {
+    const projectMembersMapped = projectMembers.map((member) => ({
+      userId: member.userId,
+      roleId: member.roleId,
+      projectPhaseId: currentProjectPhase,
+    }))
+
+    projectService.addStudentToProject(projectMembersMapped)
+  }
 
   res.sendStatus(StatusCodes.NO_CONTENT)
 }
@@ -304,10 +364,7 @@ const updatePositionOnProject = async (req: Request, res: Response) => {
   res.sendStatus(StatusCodes.OK)
 }
 
-const removeStudentFromProjectByPhaseId = async (
-  req: Request,
-  res: Response
-) => {
+const removeStudentFromProject = async (req: Request, res: Response) => {
   const { projectId } = req.params as z.infer<
     typeof projectValidator.addStudentToProjectValidator
   >["params"]
@@ -388,7 +445,7 @@ export const projectController = {
   updateProjectById,
   updatePositionOnProject,
   assignProjectApplicationDeadline,
-  removeStudentFromProjectByPhaseId,
+  removeStudentFromProject,
   deleteProjectById,
   deletePositionOnProject,
   deleteProjectNoteByNoteId,

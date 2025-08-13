@@ -5,10 +5,10 @@ import {
   RoleUpdatePayload,
   RoleUpdateUserPayload,
 } from "@/types/role/request"
-import { Role, PaginatedRoles } from "@/types/role/response"
+import { PaginatedRoles, Role, RoleType } from "@/types/role/response"
+import { buildPaginationParams } from "@/utils/build-pagination-params.ts"
 import { safePathParam } from "@/utils/safe-path-param"
 import { API } from "../config"
-import { buildPaginationParams } from "@/utils/build-pagination-params.ts"
 
 // Fetch all roles with pagination and filters
 const getAll = async (offset?: number, take?: number, filters?: object) => {
@@ -17,6 +17,17 @@ const getAll = async (offset?: number, take?: number, filters?: object) => {
     const response = await API.get<PaginatedRoles>("/api/v1/role", {
       params,
     })
+    return response.data
+  } catch (error) {
+    console.error("Failed to fetch all roles:", error)
+    throw error
+  }
+}
+
+// Fetch all roles with pagination and filters
+const getAllRoleTypes = async () => {
+  try {
+    const response = await API.get<RoleType[]>("/api/v1/role/role-type/getAll/")
     return response.data
   } catch (error) {
     console.error("Failed to fetch all roles:", error)
@@ -41,6 +52,17 @@ const getById = async (roleId: string) => {
 const create = async (roleData: RoleCreatePayload) => {
   try {
     const response = await API.post<void>("/api/v1/role", roleData)
+    return response.data
+  } catch (error) {
+    console.error("Failed to create role:", error)
+    throw error
+  }
+}
+
+// Create role type
+const createType = async (roleData: { name: string }) => {
+  try {
+    const response = await API.post<void>("/api/v1/role/role-type/", roleData)
     return response.data
   } catch (error) {
     console.error("Failed to create role:", error)
@@ -85,7 +107,7 @@ const removeFromUser = async (
     const response = await API.delete<void>(
       `/api/v1/role/${safePathParam(userId)}/remove`,
       {
-        data: { body: roleData },
+        data: roleData,
       }
     )
     return response.data
@@ -111,12 +133,29 @@ const deleteById = async (roleId: string, roleData: RoleDeletePayload) => {
   }
 }
 
+// Delete a role type by name
+const deleteType = async (name: string, typeData: { name: string }) => {
+  try {
+    const response = await API.delete<void>(
+      `/api/v1/role/role-type/${safePathParam(name)}`,
+      { data: { body: typeData } }
+    )
+    return response.data
+  } catch (error) {
+    console.error(`Failed to delete role with ID '${name}':`, error)
+    throw error
+  }
+}
+
 export const roleAPI = {
   getById,
   getAll,
+  getAllRoleTypes,
   create,
+  createType,
   updateById,
   addToUser,
   removeFromUser,
   deleteById,
+  deleteType,
 }

@@ -1,4 +1,4 @@
-import { TextInput } from "@/pages/admin/components/text-input"
+import { TextInput } from "@/components/text-input"
 import { ProjectLanguage, ProjectType } from "@/types/project/enums"
 import { Skill } from "@/types/skill/response"
 import {
@@ -100,6 +100,23 @@ export const ProjectDetailsForm = ({ skills, existingSkills }: SkillProps) => {
                 variant="rounded"
               />
             </FormControl>
+          )}
+        />
+      </Flex>
+      <Flex w="12">
+        <Controller
+          name="applicationDeadline"
+          control={control}
+          render={({ field }) => (
+            <TextInput
+              w="sm"
+              label="Application DeadLine"
+              placeholder="YYYY-MM-DD"
+              type="date"
+              value={field.value ?? ""}
+              onChange={field.onChange}
+              borderRadius="2xl"
+            />
           )}
         />
       </Flex>

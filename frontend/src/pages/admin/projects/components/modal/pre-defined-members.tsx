@@ -1,5 +1,5 @@
 import TrashIcon from "@/assets/admin-delete-icon.png"
-import { TextInput } from "@/pages/admin/components/text-input"
+import { TextInput } from "@/components/text-input"
 import { Role } from "@/types/role/response"
 import {
   Button,

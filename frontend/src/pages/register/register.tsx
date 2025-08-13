@@ -1,4 +1,4 @@
-import PGlogo from "@/assets/project-gate-full-logo.svg"
+import PGlogo from "../../assets/project-gate-small-logo.svg"
 import { ErrorMessage } from "@/components/error-message"
 import { toastBaseConfig } from "@/config/toast"
 import { Route } from "@/routes/register"
@@ -20,7 +20,7 @@ import { useRouter } from "@tanstack/react-router"
 import { HttpStatusCode, isAxiosError } from "axios"
 import { useState } from "react"
 import { ZodIssue } from "zod"
-import { LoginImg } from "../login/components/loginImg"
+import { Sideimage } from "../login/components/sideimage.tsx"
 import { FormContent } from "./components/form-content"
 
 export const Register = () => {
@@ -41,7 +41,7 @@ export const Register = () => {
   const [errorMessage, setErrorMessage] = useState("")
   const [errorTitle, setErrorTitle] = useState("")
   const [openErrorModal, setOpenErrorModal] = useState(false)
-  const [isBigScreen] = useMediaQuery("(min-width: 1920px)")
+  const [isBigScreen] = useMediaQuery("(min-width: 1480px)")
   const [courseId, setCourseId] = useState("")
 
   const isFormFilled =
@@ -132,22 +132,28 @@ export const Register = () => {
   return (
     <Box bg="white" minH="100vh" position="relative">
       {!isBigScreen && (
-        <Link href="/">
-          <Box top="16px" left="16px" position="absolute" overflow="hidden">
-            <Image src={PGlogo} alt="Project Gate Logo" w="100%" maxW="150px" />
-          </Box>
+        <Link href="login">
+          <Image
+            src={PGlogo}
+            alt="Project Gate Logo"
+            position="absolute"
+            top="40px"
+            left="60px"
+            w="200px"
+            h="auto"
+          />
         </Link>
       )}
       <Flex
         w="100%"
         maxW="1920px"
-        h={isBigScreen ? "940px" : "auto"}
+        h={isBigScreen ? "1440px" : "auto"}
         minH={isBigScreen ? "auto" : "100vh"}
       >
-        {isBigScreen && <LoginImg />}
+        {isBigScreen && <Sideimage />}
         <Center
           w={isBigScreen ? "calc(100% - 960px)" : "100%"}
-          minH={isBigScreen ? "940px" : "100vh"}
+          minH={isBigScreen ? "1440px" : "100vh"}
           px={{ base: "16px", md: "32px" }}
           pt={isBigScreen ? "15px" : "80px"}
           py={isBigScreen ? "15px" : "80px"}

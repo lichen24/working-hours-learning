@@ -45,7 +45,6 @@ export const CourseModal = ({ title, openModal, center = true }: Props) => {
         const courseResponse = await courseAPI.getAll()
         const courseData = courseResponse.data
         const userCourseData = await courseAPI.getByUserId(userId)
-        console.log(courseData)
         setCourses(courseData)
         setUsersCourses(userCourseData)
       } catch (err) {

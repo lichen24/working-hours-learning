@@ -5,6 +5,7 @@ import { StatusCodes } from "http-status-codes"
 import { z } from "zod"
 import { RequestError } from "../../utils/errors"
 import { projectService } from "../project/project.service"
+import { userService } from "../user/user.service"
 import { applicationService } from "./application.service"
 import { applicationValidator } from "./application.validator"
 
@@ -136,6 +137,14 @@ const createApplication = async (req: Request, res: Response) => {
     typeof applicationValidator.createApplicationValidator
   >["body"]
 
+  const userInformation = await userService.getUser({ id: req.user!.userId })
+
+  if (!userInformation.user?.studentProfile) {
+    throw new RequestError(
+      StatusCodes.BAD_REQUEST,
+      "User must have student profile to apply for projects"
+    )
+  }
   const openPositionOnProject = await applicationService.getOpenPositionById({
     id: body.openPositionId,
   })
@@ -189,11 +198,13 @@ const acceptApplication = async (req: Request, res: Response) => {
     id: applicationId,
   })
 
-  await projectService.addStudentToProject({
-    userId: applicant.id,
-    projectPhaseId: phaseId,
-    roleId: application.roleId,
-  })
+  await projectService.addStudentToProject([
+    {
+      userId: applicant.id,
+      projectPhaseId: phaseId,
+      roleId: application.roleId,
+    },
+  ])
 
   res.sendStatus(StatusCodes.NO_CONTENT)
 }

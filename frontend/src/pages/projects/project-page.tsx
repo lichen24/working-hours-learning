@@ -183,16 +183,17 @@ export const ProjectPage = () => {
               </>
             )}
           </Flex>
-          <Flex align="center">
-            <Icon as={BsCalendar} color="firma.red" mr={"4px"} />
-            {/* TODO once data is in backend */}
-            <Text color="firma.red">
-              Application Deadline:{" "}
-              {project.endDate
-                ? dayjs(project.startDate).format("DD-MM-YYYY")
-                : "N/A"}
-            </Text>
-          </Flex>
+          {dayjs(project.applicationDeadline) >= dayjs(currentDate) ? (
+            <Flex align="center">
+              <Icon as={BsCalendar} color="firma.red" mr={"4px"} />
+              <Text color="firma.red">
+                {"Application Deadline: " +
+                  dayjs(project.applicationDeadline).format("DD-MM-YYYY")}
+              </Text>
+            </Flex>
+          ) : (
+            ""
+          )}
         </Flex>
 
         <Divider />
@@ -271,7 +272,9 @@ export const ProjectPage = () => {
             />
           )}
           <CreateTable
-            data={project.openPositionsOnProject}
+            data={project.openPositionsOnProject.filter((pos) => {
+              return pos.count > 0
+            })}
             topicTitle={"OPEN POSITIONS"}
           />
         </Flex>

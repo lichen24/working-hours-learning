@@ -6,6 +6,7 @@ import {
   Flex,
   FormControl,
   FormLabel,
+  Grid,
   HStack,
   Image,
   Input,
@@ -22,18 +23,19 @@ import {
 import { HttpStatusCode } from "axios"
 import { FormEvent, useState } from "react"
 import lock from "../../assets/lock.png"
-import loginscreen from "../../assets/loginscreen.png"
-import PGlogo from "../../assets/project-gate-full-logo.svg"
 import sms from "../../assets/sms.png"
 import { useAuth } from "../../hooks/use-auth"
 import { LoginHeader } from "./components/loginHeader"
-
+import { Sideimage } from "./components/sideimage"
+import firmalogodark from "../../assets/firmaLogoDark.png"
+import turkuamklogodark from "../../assets/TURKU_AMK_logo.png"
+import PGlogo from "../../assets/project-gate-small-logo.svg"
 export const Login = () => {
   const { signIn } = useAuth()
   const [email, setEmail] = useState("")
   const [password, setPassword] = useState("")
-  const [bigScreen] = useMediaQuery("(min-width: 1920px)")
-  const [smallScreen] = useMediaQuery("(max-width: 1919px)")
+  const [bigScreen] = useMediaQuery("(min-width: 1480px)")
+  const [smallScreen] = useMediaQuery("(max-width: 1479px)")
   const [tabIndex, setTabIndex] = useState(0)
 
   const login = async (e: FormEvent<HTMLFormElement>) => {
@@ -65,25 +67,24 @@ export const Login = () => {
   }
 
   return (
-    <Flex w="100%" maxW="1920px" h="940px">
+    <Flex w="100%" maxW="1920px" h="1440px">
       {bigScreen && (
-        <Box display={{ base: "none", md: "block" }} w="50%" h="100%">
-          <Image
-            src={loginscreen}
-            alt="A person with their face obscured is sitting in front of a laptop with lines of code on the screen,
-            indicating they are programming. The environment suggests a modern
-            office setting with reflections of code on the glass surface behind them. There is also a disposable coffee cup on the table,
-            adding to the work environment ambiance."
-            w="960px"
-            h="940px"
-            objectFit="cover"
-          />
+        <Box>
+          <Sideimage />
         </Box>
       )}
-      {smallScreen && (
-        <Box position="absolute" top="16px" left="16px">
-          <Image src={PGlogo} alt="Project Gate Logo" w="100%" />
-        </Box>
+      {!bigScreen && (
+        <Link href="login">
+          <Image
+            src={PGlogo}
+            alt="Project Gate Logo"
+            position="absolute"
+            top="40px"
+            left="60px"
+            w="200px"
+            h="auto"
+          />
+        </Link>
       )}
       <Center w={bigScreen ? "50%" : "100%"} h="100%">
         <Box
@@ -224,6 +225,17 @@ export const Login = () => {
                     Register
                   </Link>
                 </Text>
+                {!bigScreen && (
+                  <Grid templateColumns="repeat(2, 1fr)" gap="15px">
+                    <Link href="https://thefirma.fi" isExternal>
+                      <Image src={firmalogodark} alt="The Firma Logo" />
+                    </Link>
+                    <Link href="https://www.turkuamk.fi" isExternal>
+                      <Image src={turkuamklogodark} alt="Turku AMK Logo" />
+                    </Link>
+                  </Grid>
+                )}
+
                 {import.meta.env.MODE === "development" && (
                   <>
                     <Button
