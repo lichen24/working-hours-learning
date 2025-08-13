@@ -1,12 +1,14 @@
 import { AdminLayout } from "@/layouts/admin"
 import { AdminHeader } from "@/pages/admin/components/admin-header"
-import { Flex } from "@chakra-ui/react"
+import { Button, Flex } from "@chakra-ui/react"
 import { useState } from "react"
 import { CreateEventModal } from "./components/create-event-modal"
+import { CreateEventTypeModal } from "./components/create-event-type-modal"
 import { EventTable } from "./components/event-table"
 
 export const Events = () => {
-  const [openModal, setOpenModal] = useState(false)
+  const [openEventModal, setOpenEventModal] = useState(false)
+  const [openEventTypeModal, setOpenEventTypeModal] = useState(false)
   const [eventTableKey, setEventTableKey] = useState(0)
   const reloadEvents = () => {
     setEventTableKey((prev) => prev + 1)
@@ -14,18 +16,30 @@ export const Events = () => {
 
   return (
     <AdminLayout>
-      <Flex direction="column" maxW="1540px">
+      <Flex alignItems="center" justifyContent="space-between" mb={4}>
         <AdminHeader
           title="Events"
-          onButtonClick={() => setOpenModal(true)}
-          buttonText="Create Event"
         />
-        {openModal && (
-          <CreateEventModal
-            closeModal={setOpenModal}
-            reloadEvents={reloadEvents}
-          />
-        )}
+        <Flex gap={4}>
+        <Button onClick={() => setOpenEventTypeModal(true)}>
+          {openEventTypeModal && (
+            <CreateEventTypeModal 
+              closeModal={setOpenEventTypeModal} 
+              reloadEvents={reloadEvents} />
+          )}
+          Create Event Type
+        </Button>
+
+        <Button onClick={() => setOpenEventModal(true)}>
+          {openEventModal && (
+            <CreateEventModal 
+              closeModal={setOpenEventModal} 
+              reloadEvents={reloadEvents} />
+          )}
+          Create Event
+        </Button>
+
+      </Flex>
       </Flex>
       <Flex>
         <EventTable key={eventTableKey} />
