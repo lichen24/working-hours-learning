@@ -12,4 +12,10 @@ export interface Role {
   skills: SkillOnRole[]
 }
 
+export interface RoleType {
+  name: string
+  updatedAt: Date
+  createdAt: Date
+}
+
 export interface PaginatedRoles extends Pagination<Role> {}
