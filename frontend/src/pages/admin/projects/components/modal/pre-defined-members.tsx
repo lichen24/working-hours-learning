@@ -1,6 +1,8 @@
 import TrashIcon from "@/assets/admin-delete-icon.png"
 import { TextInput } from "@/components/text-input"
+import { userAPI } from "@/services/API/user"
 import { Role } from "@/types/role/response"
+import { UserAdminResponse } from "@/types/user/response"
 import {
   Button,
   Flex,
@@ -10,12 +12,19 @@ import {
   Select,
   Stack,
 } from "@chakra-ui/react"
+import { useQuery } from "@tanstack/react-query"
 import { useEffect } from "react"
 import { Controller, useFieldArray, useFormContext } from "react-hook-form"
+import ReactSelect, { SingleValue } from "react-select"
 import { Members } from "../project-modal"
+
 interface RoleProps {
   roles: Role[]
   existingMembers?: Members[]
+}
+type OptionType = {
+  value: string
+  label: string
 }
 export const ProjectMemberSelection = ({
   roles,
@@ -24,15 +33,21 @@ export const ProjectMemberSelection = ({
   const { control } = useFormContext()
   const { fields, append, remove } = useFieldArray({
     control,
-    name: "members",
+    name: "projectMembers",
   })
 
   useEffect(() => {
     append(existingMembers)
-  }, [existingMembers])
+  }, [append, existingMembers])
+
+  const { data: userData } = useQuery<UserAdminResponse>({
+    queryKey: ["users,"],
+    queryFn: () => userAPI.getAll(),
+  })
+  const users = userData?.data.map((data) => data.user) ?? []
 
   return (
-    <Stack spacing={8} w="2xl" maxW="482px">
+    <Stack spacing={8} w="2xl" maxW="500px">
       <Controller
         name="projectOwner"
         control={control}
@@ -50,30 +65,69 @@ export const ProjectMemberSelection = ({
           />
         )}
       />
+
       {fields.map((field, index) => (
         <Flex gap={4} key={field.id}>
           <Controller
-            name={`members.${index}.userId`}
+            name={`projectMembers.${index}.userId`}
             control={control}
             render={({ field }) => (
-              <TextInput
-                label="Pre-defined Member Name"
-                placeholder="Enter Name..."
-                type="text"
-                value={field.value ?? ""}
-                onChange={field.onChange}
-                borderRadius="2xl"
-                w="50%"
-              />
+              <FormControl>
+                <FormLabel fontSize="sm">Member Name</FormLabel>
+
+                <ReactSelect
+                  isSearchable={true}
+                  options={users.map((user) => ({
+                    value: user.id,
+                    label: user.firstName + " " + user.lastName,
+                  }))}
+                  value={users
+                    .filter((user) => field.value?.includes(user.id))
+                    .map((user) => ({
+                      value: user.id,
+                      label: user.firstName + " " + user.lastName,
+                    }))}
+                  onChange={(newValue: SingleValue<OptionType>) =>
+                    field.onChange(newValue?.value)
+                  }
+                  placeholder="Enter name..."
+                  styles={{
+                    control: (base, state) => ({
+                      ...base,
+                      backgroundColor: "var(--chakra-colors-gray-50)",
+                      borderColor: state.isFocused
+                        ? "var(--chakra-colors-blue-500)"
+                        : "#EBEDF0",
+                      borderRadius: "0.75rem",
+                      width: "12rem",
+                      minHeight: "48px",
+                      fontSize: "1rem",
+                      color: "var(--chakra-colors-firma-text)",
+                      boxShadow: state.isFocused
+                        ? "0 0 0 1px var(--chakra-colors-blue-500)"
+                        : base.boxShadow,
+                      "&:hover": {
+                        borderColor: state.isFocused
+                          ? "var(--chakra-colors-blue-500)"
+                          : "#EBEDF0",
+                      },
+                    }),
+                    placeholder: (base) => ({
+                      ...base,
+                      color: "var(--chakra-colors-firma-text)",
+                    }),
+                  }}
+                ></ReactSelect>
+              </FormControl>
             )}
           />
 
           <Controller
-            name={`members.${index}.roleId`}
+            name={`projectMembers.${index}.roleId`}
             control={control}
             render={({ field }) => (
-              <FormControl w="50%" mt="1%">
-                <FormLabel>Role to be assigned</FormLabel>
+              <FormControl>
+                <FormLabel fontSize="sm">Role to be assigned</FormLabel>
                 <Select
                   placeholder="Select Role"
                   value={field.value}
@@ -86,6 +140,7 @@ export const ProjectMemberSelection = ({
                   bg="gray.50"
                   borderRadius="xl"
                   size="lg"
+                  w="12rem"
                   color="firma.text"
                 >
                   {roles?.map((role) => (
@@ -113,8 +168,8 @@ export const ProjectMemberSelection = ({
 
       <Flex justifyContent="flex-end">
         <Button
-          w="40%"
-          onClick={() => append({ name: "", roleId: "" })}
+          // maxW="40%"
+          onClick={() => append({ userId: "", roleId: "" })}
           bg="firma.main"
           color="white"
           _hover={{

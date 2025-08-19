@@ -189,7 +189,7 @@ export const ProjectModal = ({ closeModal, projectId, title }: Props) => {
 
   return (
     <Modal isOpen={true} size="full" onClose={() => closeModal(false)}>
-      <ModalContent as={Flex} h="100vh" maxW="1920px">
+      <ModalContent as={Flex} h="100vh">
         <>
           <ModalHeader>{title}</ModalHeader>
           <Divider ml={10} maxW="600px" />

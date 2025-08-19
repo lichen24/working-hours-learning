@@ -31,7 +31,7 @@ export const ProjectPositions = ({ roles, skills }: RoleProps) => {
   })
 
   return (
-    <Stack spacing={8} w="2xl" maxW="600">
+    <Stack spacing={8} maxW="500px">
       {fields.map((field, index) => (
         <Flex key={field.id} gap={4}>
           <Controller
@@ -39,7 +39,7 @@ export const ProjectPositions = ({ roles, skills }: RoleProps) => {
             control={control}
             render={({ field }) => (
               <FormControl>
-                <FormLabel>Position Name</FormLabel>
+                <FormLabel fontSize="sm">Position Name</FormLabel>
                 <Select
                   placeholder="Select Role"
                   value={field.value}
@@ -49,7 +49,7 @@ export const ProjectPositions = ({ roles, skills }: RoleProps) => {
                   _focus={{
                     borderColor: "blue.500",
                   }}
-                  w={"13rem"}
+                  w={"12rem"}
                   bg="gray.50"
                   borderRadius="xl"
                   size="lg"
@@ -76,7 +76,7 @@ export const ProjectPositions = ({ roles, skills }: RoleProps) => {
             }}
             render={({ field }) => (
               <FormControl>
-                <FormLabel>Amount</FormLabel>
+                <FormLabel fontSize="sm">Amount</FormLabel>
                 <Input
                   placeholder=""
                   type="number"
@@ -101,9 +101,10 @@ export const ProjectPositions = ({ roles, skills }: RoleProps) => {
             control={control}
             render={({ field }) => (
               <FormControl>
-                <FormLabel>Skills on role</FormLabel>
+                <FormLabel fontSize="sm">Skills on role</FormLabel>
                 <ReactSelect
                   isMulti
+                  closeMenuOnSelect={false}
                   options={skills.map((s) => ({ value: s.id, label: s.name }))}
                   value={skills
                     .filter((s) => field.value?.includes(s.id))
@@ -120,7 +121,7 @@ export const ProjectPositions = ({ roles, skills }: RoleProps) => {
                         ? "var(--chakra-colors-blue-500)"
                         : "#EBEDF0",
                       borderRadius: "0.75rem",
-                      minWidth: "14rem",
+                      minWidth: "12rem",
                       minHeight: "48px",
                       fontSize: "1rem",
                       color: "var(--chakra-colors-firma-text)",
