@@ -1,32 +1,26 @@
 import { PaginationFilter } from "@/types/pagination/response.ts"
-import { ProjectStatus, ProjectType } from "@/types/project/enums"
+import { ProjectType } from "@/types/project/enums"
 import { Flex } from "@chakra-ui/react"
 import React from "react"
 import { EntriesDropDown } from "../../components/entries-drop-down"
 import { SearchBar } from "../../components/searchbar"
-import { ProjectStatusDropdown } from "./project-status-dropdown"
 import { ProjectTypeDropdown } from "./project-type-dropdown"
 
 interface Props {
   setTake: (take: number) => void
   setFilter: React.Dispatch<React.SetStateAction<PaginationFilter>>
+  statusDropdown?: React.ReactNode
 }
 
-export const ProjectControls = ({ setTake, setFilter }: Props) => {
-  const [selectedStatus, setSelectedStatus] =
-    React.useState<ProjectStatus | null>(null)
+export const ProjectControls = ({
+  setTake,
+  setFilter,
+  statusDropdown,
+}: Props) => {
   const [selectedType, setSelectedType] = React.useState<ProjectType | null>(
     null
   )
 
-  const handleStatusSelect = (item: ProjectStatus) => {
-    const newStatus = item === selectedStatus ? undefined : item
-    setSelectedStatus(newStatus ?? null)
-    setFilter((prev) => ({
-      ...prev,
-      status: newStatus ? [newStatus] : undefined,
-    }))
-  }
   const handleTypeSelect = (item: ProjectType) => {
     const newType = item === selectedType ? undefined : item
     setSelectedType(newType ?? null)
@@ -63,11 +57,7 @@ export const ProjectControls = ({ setTake, setFilter }: Props) => {
           selected={selectedType}
           onSelect={handleTypeSelect}
         />
-
-        <ProjectStatusDropdown
-          selected={selectedStatus}
-          onSelect={handleStatusSelect}
-        />
+        {statusDropdown}
       </Flex>
     </Flex>
   )
