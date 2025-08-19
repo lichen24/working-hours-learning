@@ -53,10 +53,18 @@ skillRouter.put(
 
 // Add a skill to a user by user ID
 skillRouter.put(
-  "/:userId/add",
+  "/:userId/",
   authMiddleware.verifyOrThrow,
   validator(skillValidator.addSkillOnUserValidator),
   skillController.addSkillOnUserByUserId
+)
+
+// Add many skills to a user by user ID
+skillRouter.put(
+  "/:userId/many",
+  authMiddleware.verifyOrThrow,
+  validator(skillValidator.addManySkillOnUserValidator),
+  skillController.addManySkillOnUserByUserId
 )
 
 // Change the type of a skill by skill ID
@@ -92,6 +100,14 @@ skillRouter.delete(
   authMiddleware.verifyOrThrow,
   validator(skillValidator.removeSkillOnUserValidator),
   skillController.removeSkillOnUserByUserId
+)
+
+// Remove many skills from a user by user ID
+skillRouter.delete(
+  "/remove-from-user/:userId/many",
+  authMiddleware.verifyOrThrow,
+  validator(skillValidator.removeManySkillOnUserValidator),
+  skillController.removeManySkillOnUserByUserId
 )
 
 // Delete a skill by ID

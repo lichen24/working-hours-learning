@@ -31,12 +31,41 @@ Content-Type: application/json
     "isInterested": true
 }
 
+### Add many role on user
+PUT http://localhost:3001/api/v1/role/student/many
+Content-Type: application/json
+
+{
+    "roles": 
+    [
+        {
+            "role": "backend",
+            "isInterested": false
+        },
+        {
+            "role": "frontend",
+            "isInterested": true
+        }
+    ]
+}
+
 ### Remove role from user
-DELETE http://localhost:3001/api/v1/role/admin/remove
+DELETE http://localhost:3001/api/v1/role/student/
 Content-Type: application/json
 
 {
     "role":"backend"
+}
+
+### Remove many role from user
+DELETE http://localhost:3001/api/v1/role/student/many
+Content-Type: application/json
+
+{
+    "roles": [
+        "backend",
+        "frontend"
+    ]
 }
 
 ### Delete role

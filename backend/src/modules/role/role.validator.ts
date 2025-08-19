@@ -46,12 +46,35 @@ const addRoleOnUserValidator = z.object({
   }),
 })
 
+const addManyRoleOnUserValidator = z.object({
+  params: z.object({
+    userId: z.string(),
+  }),
+  body: z.object({
+    roles: z
+      .object({
+        role: z.string(),
+        isInterested: z.boolean(),
+      })
+      .array(),
+  }),
+})
+
 const removeRoleOnUserValidator = z.object({
   params: z.object({
     userId: z.string(),
   }),
   body: z.object({
     role: z.string(),
+  }),
+})
+
+const removeManyRoleOnUserValidator = z.object({
+  params: z.object({
+    userId: z.string(),
+  }),
+  body: z.object({
+    roles: z.string().array(),
   }),
 })
 
@@ -74,7 +97,9 @@ export const roleValidator = {
   createRoleValidator,
   updateRoleValidator,
   addRoleOnUserValidator,
+  addManyRoleOnUserValidator,
   removeRoleOnUserValidator,
+  removeManyRoleOnUserValidator,
   deleteRoleValidator,
   deleteRoleTypeValidator,
 }

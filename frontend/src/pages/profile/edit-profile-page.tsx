@@ -38,31 +38,51 @@ export const EditProfile = () => {
   const toast = useToast()
   const router = useRouter()
 
-  const removeSkillsAndRoles = async () => {
-    const roleRemovals = profile!.roles
-      .filter((role) => !profileData!.roles.some(({ id }) => id === role.id))
-      .map((role) => roleAPI.removeFromUser(profile!.id, { role: role.id }))
+  const removeRoles = async () => {
+    const roleRemovals = {
+      roles: profile!.roles
+        .filter((role) => !profileData!.roles.some(({ id }) => id === role.id))
+        .map((role) => role.id),
+    }
 
-    const skillRemovals = profile!.skills
-      .filter((skill) => !profileData!.skills.some(({ id }) => id === skill.id))
-      .map((skill) => {
-        skillAPI.removeFromUser(profile!.id, { skillId: skill.id })
-      })
-
-    await Promise.all([...roleRemovals, ...skillRemovals])
+    await roleAPI.removeManyFromUser(profile!.id, roleRemovals)
   }
 
-  const addSkillsAndRoles = async () => {
+  const removeSkills = async () => {
+    const skillRemovals = {
+      skillIds: profile!.skills
+        .filter(
+          (skill) => !profileData!.skills.some(({ id }) => id === skill.id)
+        )
+        .map((skill) => skill.id),
+    }
+
+    await skillAPI.removeManyFromUser(profile!.id, skillRemovals)
+  }
+
+  const addRoles = async () => {
     if (profileData) {
-      const rolePromises = profileData.roles.map(({ id, isInterested }) =>
-        roleAPI.addToUser(profile!.id, { role: id, isInterested })
-      )
+      const rolesUpdate = {
+        roles: profileData.roles.map(({ id, isInterested }) => ({
+          role: id,
+          isInterested: isInterested,
+        })),
+      }
 
-      const skillPromises = profileData.skills.map(({ id, wantToLearn }) =>
-        skillAPI.addToUser(profile!.id, { skillId: id, wantToLearn })
-      )
+      await roleAPI.addManyToUser(profile!.id, rolesUpdate)
+    }
+  }
 
-      await Promise.all([...rolePromises, ...skillPromises])
+  const addSkills = async () => {
+    if (profileData) {
+      const skillsUpdate = {
+        skills: profileData.skills.map(({ id, wantToLearn }) => ({
+          skillId: id,
+          wantToLearn: wantToLearn,
+        })),
+      }
+
+      await skillAPI.addManyToUser(profile!.id, skillsUpdate)
     }
   }
 
@@ -93,8 +113,10 @@ export const EditProfile = () => {
       await userAPI.updateProfile(profile.id, basic)
       await studentProfileAPI.update(profile.id, studentProfile)
 
-      await removeSkillsAndRoles()
-      await addSkillsAndRoles()
+      await removeRoles()
+      await removeSkills()
+      await addRoles()
+      await addSkills()
 
       toast({
         ...toastBaseConfig.success,

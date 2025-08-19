@@ -1,7 +1,6 @@
 import { Request, Response } from "express"
 import { StatusCodes } from "http-status-codes"
 import { z } from "zod"
-import { RequestError } from "../../utils/errors"
 import { roleService } from "./role.service"
 import { roleValidator } from "./role.validator"
 
@@ -78,39 +77,63 @@ const addRoleOnUserByUserId = async (req: Request, res: Response) => {
     typeof roleValidator.addRoleOnUserValidator
   >["params"]
 
-  if (req.user?.userId !== userId) {
-    throw new RequestError(StatusCodes.UNAUTHORIZED, "Insufficient permissions")
-  }
-
   const body = req.body as z.infer<
     typeof roleValidator.addRoleOnUserValidator
   >["body"]
 
   await roleService.addRoleOnUser({ id: userId }, body, {
-    userId: userId,
+    userId: req.user!.userId,
     roleId: body.role,
   })
 
   res.sendStatus(StatusCodes.NO_CONTENT)
 }
 
-const removeRoleOnUserByUserId = async (req: Request, res: Response) => {
-  const params = req.params as z.infer<
-    typeof roleValidator.removeRoleOnUserValidator
+const addManyRoleOnUserByUserId = async (req: Request, res: Response) => {
+  const { userId } = req.params as z.infer<
+    typeof roleValidator.addManyRoleOnUserValidator
   >["params"]
 
-  if (req.user?.userId !== params.userId) {
-    throw new RequestError(StatusCodes.UNAUTHORIZED, "Insufficient permissions")
-  }
+  const body = req.body as z.infer<
+    typeof roleValidator.addManyRoleOnUserValidator
+  >["body"]
 
+  const promises = body.roles.map((element) =>
+    roleService.addRoleOnUser({ id: userId }, element, {
+      userId: req.user!.userId,
+      roleId: element.role,
+    })
+  )
+
+  await Promise.all(promises)
+
+  res.sendStatus(StatusCodes.NO_CONTENT)
+}
+
+const removeRoleOnUserByUserId = async (req: Request, res: Response) => {
   const body = req.body as z.infer<
     typeof roleValidator.removeRoleOnUserValidator
   >["body"]
 
   await roleService.removeRoleOnUser({
-    userId: params.userId,
+    userId: req.user!.userId,
     roleId: body.role,
   })
+
+  res.sendStatus(StatusCodes.NO_CONTENT)
+}
+
+const removeManyRoleOnUserByUserId = async (req: Request, res: Response) => {
+  const body = req.body as z.infer<
+    typeof roleValidator.removeManyRoleOnUserValidator
+  >["body"]
+
+  const removals = body.roles.map((role) => ({
+    userId: req.user!.userId,
+    roleId: role,
+  }))
+
+  await roleService.removeManyRoleOnUser(removals)
 
   res.sendStatus(StatusCodes.NO_CONTENT)
 }
@@ -142,7 +165,9 @@ export const roleController = {
   createRole,
   updateRoleById,
   addRoleOnUserByUserId,
+  addManyRoleOnUserByUserId,
   removeRoleOnUserByUserId,
+  removeManyRoleOnUserByUserId,
   deleteRoleById,
   deleteRoleType,
 }

@@ -59,6 +59,20 @@ const addSkillOnUserValidator = z.object({
   }),
 })
 
+const addManySkillOnUserValidator = z.object({
+  params: z.object({
+    userId: z.string(),
+  }),
+  body: z.object({
+    skills: z
+      .object({
+        skillId: z.string(),
+        wantToLearn: z.boolean(),
+      })
+      .array(),
+  }),
+})
+
 const removeSkillOnRoleValidator = z.object({
   params: z.object({
     skillId: z.string(),
@@ -86,6 +100,15 @@ const removeSkillOnUserValidator = z.object({
   }),
 })
 
+const removeManySkillOnUserValidator = z.object({
+  params: z.object({
+    userId: z.string(),
+  }),
+  body: z.object({
+    skillIds: z.string().array(),
+  }),
+})
+
 export const skillValidator = {
   createSkillValidator,
   getPaginatedSkillsValidator,
@@ -94,7 +117,9 @@ export const skillValidator = {
   addSkillOnRoleValidator,
   addSkillOnProjectValidator,
   addSkillOnUserValidator,
+  addManySkillOnUserValidator,
   removeSkillOnRoleValidator,
   removeSkillOnProjectValidator,
   removeSkillOnUserValidator,
+  removeManySkillOnUserValidator,
 }

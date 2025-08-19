@@ -13,8 +13,16 @@ export interface RoleUpdateUserPayload {
   isInterested: boolean
 }
 
+export interface RoleUpdateManyUserPayload {
+  roles: RoleUpdateUserPayload[]
+}
+
 export interface RoleDeleteUserPayload {
   role: string
+}
+
+export interface RoleDeleteManyUserPayload {
+  roles: string[]
 }
 
 export interface RoleDeletePayload {

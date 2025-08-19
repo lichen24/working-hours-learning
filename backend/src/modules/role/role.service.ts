@@ -142,11 +142,20 @@ const removeRoleOnUser = async (
   })
 
   if (!existingRoleOnUser) {
-    throw new RequestError(StatusCodes.NOT_FOUND, "No such role found on user")
+    throw new RequestError(
+      StatusCodes.NOT_FOUND,
+      `No such role found on user: ${roleUserId.roleId}`
+    )
   }
 
   await client.rolesOnUser.delete({
     where: { userId_roleId: roleUserId },
+  })
+}
+
+const removeManyRoleOnUser = async (roles: Prisma.RolesOnUserWhereInput[]) => {
+  await client.rolesOnUser.deleteMany({
+    where: { AND: roles },
   })
 }
 
@@ -173,6 +182,7 @@ export const roleService = {
   updateRole,
   addRoleOnUser,
   removeRoleOnUser,
+  removeManyRoleOnUser,
   deleteRole,
   deleteRoleType,
 }

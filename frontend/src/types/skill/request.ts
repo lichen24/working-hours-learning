@@ -23,6 +23,10 @@ export interface SkillUpdateUserPayload {
   wantToLearn: boolean
 }
 
+export interface SkillUpdateManyUserPayload {
+  skills: SkillUpdateUserPayload[]
+}
+
 export interface SkillDeleteRolePayload {
   roleId: string
 }
@@ -33,4 +37,8 @@ export interface SkillDeleteProjectPayload {
 
 export interface SkillDeleteUserPayload {
   skillId: string
+}
+
+export interface SkillDeleteManyUserPayload {
+  skillIds: string[]
 }

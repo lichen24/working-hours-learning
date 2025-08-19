@@ -1,7 +1,9 @@
 import {
   RoleCreatePayload,
+  RoleDeleteManyUserPayload,
   RoleDeletePayload,
   RoleDeleteUserPayload,
+  RoleUpdateManyUserPayload,
   RoleUpdatePayload,
   RoleUpdateUserPayload,
 } from "@/types/role/request"
@@ -88,7 +90,24 @@ const updateById = async (roleId: string, roleData: RoleUpdatePayload) => {
 const addToUser = async (userId: string, roleData: RoleUpdateUserPayload) => {
   try {
     const response = await API.put<void>(
-      `/api/v1/role/${safePathParam(userId)}/add`,
+      `/api/v1/role/${safePathParam(userId)}/`,
+      roleData
+    )
+    return response.data
+  } catch (error) {
+    console.error(`Failed to add role to user ID '${userId}':`, error)
+    throw error
+  }
+}
+
+// Add many roles to a user by user ID
+const addManyToUser = async (
+  userId: string,
+  roleData: RoleUpdateManyUserPayload
+) => {
+  try {
+    const response = await API.put<void>(
+      `/api/v1/role/${safePathParam(userId)}/many`,
       roleData
     )
     return response.data
@@ -105,7 +124,26 @@ const removeFromUser = async (
 ) => {
   try {
     const response = await API.delete<void>(
-      `/api/v1/role/${safePathParam(userId)}/remove`,
+      `/api/v1/role/${safePathParam(userId)}/`,
+      {
+        data: roleData,
+      }
+    )
+    return response.data
+  } catch (error) {
+    console.error(`Failed to remove role from user ID '${userId}':`, error)
+    throw error
+  }
+}
+
+// Remove a role from a user by user ID
+const removeManyFromUser = async (
+  userId: string,
+  roleData: RoleDeleteManyUserPayload
+) => {
+  try {
+    const response = await API.delete<void>(
+      `/api/v1/role/${safePathParam(userId)}/many`,
       {
         data: roleData,
       }
@@ -155,7 +193,9 @@ export const roleAPI = {
   createType,
   updateById,
   addToUser,
+  addManyToUser,
   removeFromUser,
+  removeManyFromUser,
   deleteById,
   deleteType,
 }

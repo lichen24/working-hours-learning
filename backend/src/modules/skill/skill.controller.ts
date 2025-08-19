@@ -1,7 +1,6 @@
 import { Request, Response } from "express"
 import { StatusCodes } from "http-status-codes"
 import { z } from "zod"
-import { RequestError } from "../../utils/errors"
 import { skillService } from "./skill.service"
 import { skillValidator } from "./skill.validator"
 
@@ -70,18 +69,35 @@ const addSkillOnUserByUserId = async (req: Request, res: Response) => {
     typeof skillValidator.addSkillOnUserValidator
   >["params"]
 
-  if (req.user?.userId !== userId) {
-    throw new RequestError(StatusCodes.UNAUTHORIZED, "Insufficient permissions")
-  }
-
   const body = req.body as z.infer<
     typeof skillValidator.addSkillOnUserValidator
   >["body"]
 
   await skillService.addSkillOnUser({ id: userId }, body, {
-    userId: userId,
+    userId: req.user!.userId,
     skillId: body.skillId,
   })
+
+  res.sendStatus(StatusCodes.NO_CONTENT)
+}
+
+const addManySkillOnUserByUserId = async (req: Request, res: Response) => {
+  const { userId } = req.params as z.infer<
+    typeof skillValidator.addManySkillOnUserValidator
+  >["params"]
+
+  const body = req.body as z.infer<
+    typeof skillValidator.addManySkillOnUserValidator
+  >["body"]
+
+  const promises = body.skills.map((element) =>
+    skillService.addSkillOnUser({ id: userId }, element, {
+      userId: req.user!.userId,
+      skillId: element.skillId,
+    })
+  )
+
+  await Promise.all(promises)
 
   res.sendStatus(StatusCodes.NO_CONTENT)
 }
@@ -128,22 +144,29 @@ const removeSkillOnProjectById = async (req: Request, res: Response) => {
 }
 
 const removeSkillOnUserByUserId = async (req: Request, res: Response) => {
-  const params = req.params as z.infer<
-    typeof skillValidator.removeSkillOnUserValidator
-  >["params"]
-
-  if (req.user?.userId !== params.userId) {
-    throw new RequestError(StatusCodes.UNAUTHORIZED, "Insufficient permissions")
-  }
-
   const body = req.body as z.infer<
     typeof skillValidator.removeSkillOnUserValidator
   >["body"]
 
   await skillService.removeSkillOnUser({
-    userId: params.userId,
+    userId: req.user!.userId,
     skillId: body.skillId,
   })
+
+  res.sendStatus(StatusCodes.NO_CONTENT)
+}
+
+const removeManySkillOnUserByUserId = async (req: Request, res: Response) => {
+  const body = req.body as z.infer<
+    typeof skillValidator.removeManySkillOnUserValidator
+  >["body"]
+
+  const removals = body.skillIds.map((skill) => ({
+    userId: req.user!.userId,
+    skillId: skill,
+  }))
+
+  await skillService.removeManySkillOnUser(removals)
 
   res.sendStatus(StatusCodes.NO_CONTENT)
 }
@@ -165,9 +188,11 @@ export const skillController = {
   addSkillOnRoleById,
   addSkillOnProjectById,
   addSkillOnUserByUserId,
+  addManySkillOnUserByUserId,
   changeSkillTypeById,
   removeSkillOnRoleById,
   removeSkillOnProjectById,
   removeSkillOnUserByUserId,
+  removeManySkillOnUserByUserId,
   deleteSkillById,
 }

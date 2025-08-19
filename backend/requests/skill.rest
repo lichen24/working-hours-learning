@@ -20,13 +20,32 @@ Content-Type: application/json
 }
 
 ### add skill for user
-PUT http://localhost:3001/api/v1/skills/admin/add
+PUT http://localhost:3001/api/v1/skill/admin/
 Content-Type: application/json
 
 {
     "skill": "leadership",
     "wantToLearn": false
 }
+
+### add many skills for user
+PUT http://localhost:3001/api/v1/skill/student/many
+Content-Type: application/json
+
+{
+    "skills":
+    [
+        {
+            "skillId": "leadership",
+            "wantToLearn": true
+        },
+        {
+            "skillId": "react",
+            "wantToLearn": false
+        }
+    ]
+}
+
 
 ### add skill on role
 POST http://localhost:3001/api/v1/skills/figma/add
@@ -48,11 +67,22 @@ Content-Type: application/json
 PUT http://localhost:3001/api/v1/skills/figma/change-type
 
 ###remove skill from user
-DELETE http://localhost:3001/api/v1/skills/remove-from-user/admin
+DELETE http://localhost:3001/api/v1/skill/remove-from-user/student
 Content-Type: application/json
 
 {
-    "skill": "leadership"
+    "skillId": "react"
+}
+
+### remove skills from user
+DELETE http://localhost:3001/api/v1/skill/remove-from-user/student/many
+Content-Type: application/json
+
+{
+    "skillIds": [
+        "leadership",
+        "react"
+    ]
 }
 
 ### remove skill on role
