@@ -1,8 +1,10 @@
 import {
   SkillCreatePayload,
+  SkillDeleteManyUserPayload,
   SkillDeleteProjectPayload,
   SkillDeleteRolePayload,
   SkillDeleteUserPayload,
+  SkillUpdateManyUserPayload,
   SkillUpdatePayload,
   SkillUpdateProjectPayload,
   SkillUpdateRolePayload,
@@ -87,7 +89,24 @@ const updateById = async (skillId: string, skillData: SkillUpdatePayload) => {
 const addToUser = async (userId: string, userData: SkillUpdateUserPayload) => {
   try {
     const response = await API.put<void>(
-      `/api/v1/skill/${safePathParam(userId)}/add`,
+      `/api/v1/skill/${safePathParam(userId)}/`,
+      userData
+    )
+    return response.data
+  } catch (error) {
+    console.error(`Failed to add skill to user ID '${userId}':`, error)
+    throw error
+  }
+}
+
+// Add many skills to a user by user ID
+const addManyToUser = async (
+  userId: string,
+  userData: SkillUpdateManyUserPayload
+) => {
+  try {
+    const response = await API.put<void>(
+      `/api/v1/skill/${safePathParam(userId)}/many`,
       userData
     )
     return response.data
@@ -165,6 +184,25 @@ const removeFromUser = async (
   }
 }
 
+// Remove many skills from a user by user ID
+const removeManyFromUser = async (
+  userId: string,
+  userData: SkillDeleteManyUserPayload
+) => {
+  try {
+    const response = await API.delete<void>(
+      `/api/v1/skill/remove-from-user/${safePathParam(userId)}/many`,
+      {
+        data: userData,
+      }
+    )
+    return response.data
+  } catch (error) {
+    console.error(`Failed to remove skills from user ID '${userId}':`, error)
+    throw error
+  }
+}
+
 // Delete a skill by ID
 const deleteById = async (skillId: string) => {
   try {
@@ -185,9 +223,11 @@ export const skillAPI = {
   addToRole,
   addOnProject,
   addToUser,
+  addManyToUser,
   changeType,
   removeFromRole,
   removeFromProject,
   removeFromUser,
+  removeManyFromUser,
   deleteById,
 }

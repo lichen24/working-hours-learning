@@ -151,11 +151,22 @@ const removeSkillOnUser = async (
   })
 
   if (!skillOnUser) {
-    throw new RequestError(StatusCodes.NOT_FOUND, "No such skill found on user")
+    throw new RequestError(
+      StatusCodes.NOT_FOUND,
+      `Skill not found: ${userSkillId.skillId}`
+    )
   }
 
   await client.skillsOnUser.delete({
     where: { userId_skillId: userSkillId },
+  })
+}
+
+const removeManySkillOnUser = async (
+  skills: Prisma.SkillsOnUserWhereInput[]
+) => {
+  await client.skillsOnUser.deleteMany({
+    where: { AND: skills },
   })
 }
 
@@ -184,5 +195,6 @@ export const skillService = {
   removeSkillOnRole,
   removeSkillOnProject,
   removeSkillOnUser,
+  removeManySkillOnUser,
   deleteSkillById,
 }
