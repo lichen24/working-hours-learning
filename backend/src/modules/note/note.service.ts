@@ -1,5 +1,5 @@
-import { client } from "@/db/prisma"
 import { Prisma } from "@prisma/client"
+import { client } from "../../db/prisma"
 
 const getAllNotes = async () => {
   const notes = await client.note.findMany()

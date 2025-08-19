@@ -21,16 +21,17 @@ export const TeacherTableContent = ({
     )
   }
 
+  console.log("teachers: ", teachers)
   return (
     <>
       {teachers.map((teacher, index) => {
         const user = teacher.user
         return (
-          <Tr key={teacher.user?.id || index}>
+          <Tr key={teacher.user?.user.id || index}>
             <Td>{index + 1}</Td>
-            <Td>{user?.firstName || "-"}</Td>
-            <Td>{user?.lastName || "-"}</Td>
-            <Td>{user?.account.username || "-"}</Td>
+            <Td>{user?.user.firstName || "-"}</Td>
+            <Td>{user?.user.lastName || "-"}</Td>
+            <Td>{user?.user.account.username || "-"}</Td>
             <Td>Teacher</Td>
             <Td>
               <IconButton

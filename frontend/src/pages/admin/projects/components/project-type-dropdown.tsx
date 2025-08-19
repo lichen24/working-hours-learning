@@ -1,6 +1,6 @@
+import { ProjectType } from "@/types/project/enums"
 import { Checkbox, Circle } from "@chakra-ui/react"
 import { DropdownMenu } from "../../components/dropdown-menu"
-import { ProjectType } from "@/types/project/enums"
 
 const projectTypeConfig = {
   [ProjectType.INTERNAL]: {
@@ -21,7 +21,7 @@ interface ProjectTypeDropdownProps {
 export const ProjectTypeDropdown: React.FC<ProjectTypeDropdownProps> = ({
   selected,
   onSelect,
-}) => (
+}: ProjectTypeDropdownProps) => (
   <DropdownMenu<ProjectType>
     title="Project Type"
     options={projectTypeConfig}

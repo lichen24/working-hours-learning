@@ -1,9 +1,9 @@
-import { permissionMap } from "@/utils/permission"
 import { Privilege } from "@prisma/client"
 import { Request, Response } from "express"
 import { StatusCodes } from "http-status-codes"
 import { z } from "zod"
 import { RequestError } from "../../../utils/errors"
+import { permissionMap } from "../../../utils/permission"
 import { bookingService } from "./booking.service"
 import { bookingValidator } from "./booking.validator"
 

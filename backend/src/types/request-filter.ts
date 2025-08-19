@@ -1,11 +1,11 @@
-import { courseValidator } from "@/modules/course/course.validator"
-import { eventValidator } from "@/modules/event/event.validator"
-import { projectValidator } from "@/modules/project/project.validator"
-import { roleValidator } from "@/modules/role/role.validator"
-import { skillValidator } from "@/modules/skill/skill.validator"
-import { userValidator } from "@/modules/user/user.validator"
 import { $Enums, ProjectStatus, ProjectType } from "@prisma/client"
 import { z } from "zod"
+import { courseValidator } from "../modules/course/course.validator"
+import { eventValidator } from "../modules/event/event.validator"
+import { projectValidator } from "../modules/project/project.validator"
+import { roleValidator } from "../modules/role/role.validator"
+import { skillValidator } from "../modules/skill/skill.validator"
+import { userValidator } from "../modules/user/user.validator"
 
 export const filterSchema = {
   take: z.coerce.number().min(1).optional(),

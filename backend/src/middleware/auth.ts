@@ -1,10 +1,9 @@
+import { Privilege } from "@prisma/client"
 import { NextFunction, Request, Response } from "express"
 import { StatusCodes } from "http-status-codes"
 import jwt from "jsonwebtoken"
 import { client } from "../db/prisma"
 import { RequestError } from "../utils/errors"
-import { permissionMap } from "@/utils/permission"
-import { Privilege } from "@prisma/client"
 import {
   JWT_ACCESS_TOKEN_COOKIE,
   JWT_ACCESS_TOKEN_PUBLIC_KEY,
@@ -12,6 +11,7 @@ import {
   JWT_ISSUER,
   JwtTokenPayload,
 } from "../utils/jwt"
+import { permissionMap } from "../utils/permission"
 
 /**
  * Verifies the access token and, if the token is valid, adds the authenticated
@@ -90,17 +90,20 @@ const permissionCheck = async (
   _res: Response,
   next: NextFunction
 ) => {
-  const {userId: authenticatedUser, privilege: viewerPrivilege} = req.user as {
-     userId: string; privilege: Privilege
-     }
+  const { userId: authenticatedUser, privilege: viewerPrivilege } =
+    req.user as {
+      userId: string
+      privilege: Privilege
+    }
   const requestedUserId = req.params.userId
 
-  if (authenticatedUser == requestedUserId ||
-     viewerPrivilege == "ADMIN" ||
-     viewerPrivilege == "TEACHER") {
+  if (
+    authenticatedUser == requestedUserId ||
+    viewerPrivilege == "ADMIN" ||
+    viewerPrivilege == "TEACHER"
+  ) {
     return next()
   }
-
 
   const requestedUser = await client.account.findUniqueOrThrow({
     where: { id: requestedUserId },
@@ -117,7 +120,7 @@ const permissionCheck = async (
   }
 
   if (requestedUserPrivilege == viewerPrivilege) {
-     throw new RequestError(
+    throw new RequestError(
       StatusCodes.FORBIDDEN,
       "Cannot view other users' profiles."
     )

@@ -1,3 +1,5 @@
+import { Privilege } from "../user/enums"
+
 export interface StaffProfile {
   role?: {
     name: string
@@ -6,6 +8,7 @@ export interface StaffProfile {
   user: {
     account: {
       username: string
+      privilege: Privilege
     }
     id: string
     firstName: string
@@ -26,6 +29,7 @@ export interface Staff {
       user: {
         account: {
           username: string
+          privilege: Privilege
         }
         id: string
         firstName: string

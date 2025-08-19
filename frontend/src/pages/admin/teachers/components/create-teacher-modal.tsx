@@ -37,24 +37,32 @@ export const CreateTeacherModal = ({
   onSave,
 }: CreateTeacherModalProps) => {
   // Pre-fill fields if editing
-  const [firstName, setFirstName] = useState(teacher?.user?.firstName || "")
-  const [lastName, setLastName] = useState(teacher?.user?.lastName || "")
-  const [email, setEmail] = useState(teacher?.user?.account?.username || "")
+  const [firstName, setFirstName] = useState(
+    teacher?.user?.user.firstName || ""
+  )
+  const [lastName, setLastName] = useState(teacher?.user?.user.lastName || "")
+  const [email, setEmail] = useState(
+    teacher?.user?.user.account?.username || ""
+  )
   const [role, setRole] = useState<Privilege>(
-    teacher?.privilege || Privilege.TEACHER
+    teacher?.user?.user.account.privilege || Privilege.TEACHER
   )
   const [showRoleChangeConfirm, setShowRoleChangeConfirm] = useState(false)
 
   useEffect(() => {
-    setFirstName(teacher?.user?.firstName || "")
-    setLastName(teacher?.user?.lastName || "")
-    setEmail(teacher?.user?.account?.username || "")
-    setRole(teacher?.privilege || Privilege.TEACHER)
+    setFirstName(teacher?.user?.user.firstName || "")
+    setLastName(teacher?.user?.user.lastName || "")
+    setEmail(teacher?.user?.user.account?.username || "")
+    setRole(teacher?.user?.user.account.privilege || Privilege.TEACHER)
   }, [teacher])
 
   const handleSave = async () => {
     // If editing and role has changed, show confirmation modal
-    if (teacher && teacher.user?.id && role !== teacher.privilege) {
+    if (
+      teacher &&
+      teacher.user?.user.id &&
+      role !== teacher.user?.user.account.privilege
+    ) {
       setShowRoleChangeConfirm(true)
       return
     }
@@ -66,8 +74,8 @@ export const CreateTeacherModal = ({
       privilege: role,
     }
 
-    if (teacher && teacher.user?.id) {
-      await userAPI.updateTeacher(teacher.user.id, payload)
+    if (teacher && teacher.user?.user.id) {
+      await userAPI.updateTeacher(teacher.user.user.id, payload)
     } else {
       await userAPI.createTeacher(payload)
     }
@@ -161,14 +169,14 @@ export const CreateTeacherModal = ({
             isOpen={showRoleChangeConfirm}
             onClose={() => setShowRoleChangeConfirm(false)}
             onEdit={async () => {
-              if (!teacher?.user?.id) return
+              if (!teacher?.user?.user.id) return
               const payload: UserTeacherCreatePayload = {
                 firstName,
                 lastName,
                 email,
                 privilege: role,
               }
-              await userAPI.updateTeacher(teacher.user.id, payload)
+              await userAPI.updateTeacher(teacher.user.user.id, payload)
               setShowRoleChangeConfirm(false)
               onSave(payload)
             }}

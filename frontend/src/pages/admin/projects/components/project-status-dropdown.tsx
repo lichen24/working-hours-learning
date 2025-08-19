@@ -1,4 +1,3 @@
-/* eslint-disable react/prop-types */
 import { ProjectStatus } from "@/types/project/enums"
 import { CheckIcon } from "@chakra-ui/icons"
 import { Checkbox } from "@chakra-ui/react"
@@ -10,10 +9,10 @@ export interface ProjectStatusDropdownProps {
   onSelect: (statuses: ProjectStatus[]) => void
 }
 
-export const ProjectStatusDropdown: React.FC<ProjectStatusDropdownProps> = ({
+export const ProjectStatusDropdown = ({
   selected,
   onSelect,
-}) => {
+}: ProjectStatusDropdownProps) => {
   const handleSelect = (status: ProjectStatus) => {
     if (selected.includes(status)) {
       onSelect(selected.filter((s) => s !== status))

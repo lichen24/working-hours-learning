@@ -1,7 +1,7 @@
-import { RequestError } from "@/utils/errors"
 import { Request, Response } from "express"
 import { StatusCodes } from "http-status-codes"
 import { z } from "zod"
+import { RequestError } from "../../utils/errors"
 import { courseService } from "./course.service"
 import { courseUtils } from "./course.utils"
 import { courseValidator } from "./course.validator"

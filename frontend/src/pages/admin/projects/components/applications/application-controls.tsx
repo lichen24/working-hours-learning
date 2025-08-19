@@ -13,17 +13,15 @@ interface Props {
 }
 
 export const ProjectControls = ({ setTake, setFilter }: Props) => {
-  const [selectedStatus, setSelectedStatus] = useState<ProjectStatus | null>(
-    null
-  )
+  const [selectedStatus, setSelectedStatus] = useState<ProjectStatus[]>([])
+
   const [selectedType, setSelectedType] = useState<ProjectType | null>(null)
 
-  const handleStatusSelect = (item: ProjectStatus) => {
-    const newStatus = item === selectedStatus ? undefined : item
-    setSelectedStatus(newStatus ?? null)
+  const handleStatusSelect = (statuses: ProjectStatus[]) => {
+    setSelectedStatus(statuses)
     setFilter((prev) => ({
       ...prev,
-      status: newStatus ? [newStatus] : undefined,
+      status: statuses.length > 0 ? statuses : undefined,
     }))
   }
   const handleTypeSelect = (item: ProjectType) => {

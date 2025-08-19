@@ -1,7 +1,7 @@
-import { authMiddleware } from "@/middleware/auth"
-import { permissionMiddleware } from "@/middleware/permission"
-import { validator } from "@/middleware/validator"
 import { Router } from "express"
+import { validator } from "../..//middleware/validator"
+import { authMiddleware } from "../../middleware/auth"
+import { permissionMiddleware } from "../../middleware/permission"
 import { notesController } from "./note.controller"
 import { notesValidator } from "./note.validator"
 

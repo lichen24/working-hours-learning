@@ -1,7 +1,7 @@
-import { validator } from "@/middleware/validator"
 import express from "express"
 import { authMiddleware } from "../../middleware/auth"
 import { permissionMiddleware } from "../../middleware/permission"
+import { validator } from "../../middleware/validator"
 import { roleController } from "./role.controller"
 import { roleValidator } from "./role.validator"
 

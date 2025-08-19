@@ -1,6 +1,6 @@
-import { authMiddleware } from "@/middleware/auth"
-import { permissionMiddleware } from "@/middleware/permission"
 import express from "express"
+import { authMiddleware } from "../../middleware/auth"
+import { permissionMiddleware } from "../../middleware/permission"
 import { statisticsController } from "./statistics.controller"
 
 export const statisticsRouter = express.Router()

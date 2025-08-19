@@ -1,5 +1,4 @@
 import { StaffProfile } from "@/types/staff/response"
-import { Privilege } from "@/types/user/enums"
 import { Box } from "@chakra-ui/react"
 import { useState } from "react"
 import { AdminTable } from "../../components/admin-table"
@@ -13,8 +12,6 @@ interface TeacherTableProps {
 }
 
 export interface Teacher {
-  privilege: Privilege
-  lastLogin: Date
   user: StaffProfile | null
 }
 
@@ -35,7 +32,7 @@ export const TeacherTable = ({
   ]
 
   return (
-    <Box>
+    <Box minWidth="100%">
       <AdminTable
         headers={headers}
         contents={
