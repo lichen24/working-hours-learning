@@ -34,7 +34,7 @@ export const ProjectDetailsForm = ({ skills, existingSkills }: SkillProps) => {
   const { control } = useFormContext()
 
   return (
-    <Stack spacing={8} w="2xl" maxW="600px">
+    <Stack spacing={8} maxW="450px">
       <Controller
         name="name"
         control={control}
@@ -52,7 +52,7 @@ export const ProjectDetailsForm = ({ skills, existingSkills }: SkillProps) => {
         )}
       />
 
-      <Flex gap={6} maxW="md">
+      <Flex gap={6}>
         <Controller
           name="startDate"
           control={control}
@@ -91,7 +91,9 @@ export const ProjectDetailsForm = ({ skills, existingSkills }: SkillProps) => {
           control={control}
           render={({ field }) => (
             <FormControl>
-              <FormLabel mt={4}>NDA?</FormLabel>
+              <FormLabel fontSize="sm" mt={4}>
+                NDA?
+              </FormLabel>
               <Checkbox
                 ml={2}
                 isChecked={field.value}
@@ -127,7 +129,9 @@ export const ProjectDetailsForm = ({ skills, existingSkills }: SkillProps) => {
         rules={{ required: "Description is required" }}
         render={({ field }) => (
           <FormControl isRequired>
-            <FormLabel mt={5}>Description</FormLabel>
+            <FormLabel fontSize="sm" mt={5}>
+              Description
+            </FormLabel>
             <Textarea
               {...field}
               placeholder="Write here.."
@@ -151,7 +155,7 @@ export const ProjectDetailsForm = ({ skills, existingSkills }: SkillProps) => {
           rules={{ required: "Project type is required" }}
           render={({ field }) => (
             <FormControl isRequired>
-              <FormLabel>Project Type</FormLabel>
+              <FormLabel fontSize="sm">Project Type</FormLabel>
               <Select
                 {...field}
                 placeholder="Select project type"
@@ -181,7 +185,7 @@ export const ProjectDetailsForm = ({ skills, existingSkills }: SkillProps) => {
           }}
           render={({ field }) => (
             <FormControl isRequired>
-              <FormLabel>Languages</FormLabel>
+              <FormLabel fontSize="sm">Languages</FormLabel>
               <ButtonGroup>
                 {Object.entries(languageSetup).map(([value, { text }]) => {
                   const isSelected = field.value?.includes(value)

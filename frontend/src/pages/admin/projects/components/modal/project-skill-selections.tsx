@@ -116,7 +116,7 @@ export const ProjectSkillSelections = ({
         defaultValue={[]}
         render={({ field }) => (
           <FormControl>
-            <FormLabel>Soft Skills</FormLabel>
+            <FormLabel fontSize="sm">Soft Skills</FormLabel>
 
             <Select
               placeholder="Select soft skills"
@@ -158,7 +158,7 @@ export const ProjectSkillSelections = ({
         defaultValue={[]}
         render={({ field }) => (
           <FormControl>
-            <FormLabel>Technology Skills</FormLabel>
+            <FormLabel fontSize="sm">Technology Skills</FormLabel>
 
             <Select
               placeholder="Select tech skills"
