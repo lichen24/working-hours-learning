@@ -1,3 +1,5 @@
+import { Privilege } from "./enums"
+
 export interface UserCreatePayload {
   firstName: string
   lastName: string
@@ -34,4 +36,11 @@ export interface UserAdminCreatePayload {
   competenceTrackId: string
   studentId: string
   courseId: string
+}
+
+export interface UserTeacherCreatePayload {
+  firstName: string
+  lastName: string
+  email: string
+  privilege: Privilege
 }
