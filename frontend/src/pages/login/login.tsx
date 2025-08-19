@@ -22,20 +22,19 @@ import {
 } from "@chakra-ui/react"
 import { HttpStatusCode } from "axios"
 import { FormEvent, useState } from "react"
+import firmalogodark from "../../assets/firmaLogoDark.png"
 import lock from "../../assets/lock.png"
+import PGlogo from "../../assets/project-gate-small-logo.svg"
 import sms from "../../assets/sms.png"
+import turkuamklogodark from "../../assets/TURKU_AMK_logo.png"
 import { useAuth } from "../../hooks/use-auth"
 import { LoginHeader } from "./components/loginHeader"
 import { Sideimage } from "./components/sideimage"
-import firmalogodark from "../../assets/firmaLogoDark.png"
-import turkuamklogodark from "../../assets/TURKU_AMK_logo.png"
-import PGlogo from "../../assets/project-gate-small-logo.svg"
 export const Login = () => {
   const { signIn } = useAuth()
   const [email, setEmail] = useState("")
   const [password, setPassword] = useState("")
   const [bigScreen] = useMediaQuery("(min-width: 1480px)")
-  const [smallScreen] = useMediaQuery("(max-width: 1479px)")
   const [tabIndex, setTabIndex] = useState(0)
 
   const login = async (e: FormEvent<HTMLFormElement>) => {
@@ -131,17 +130,14 @@ export const Login = () => {
                 <FormControl id="email">
                   <FormLabel>E-mail</FormLabel>
                   <InputGroup>
-                    <InputLeftElement
-                      pl="24px"
-                      h="56px"
-                      pointerEvents="none"
-                      children={<Image src={sms} alt="SMS icon" />}
-                    />
+                    <InputLeftElement pl="24px" h="56px" pointerEvents="none">
+                      <Image src={sms} alt="SMS icon" />
+                    </InputLeftElement>
                     <Input
                       color="#8385A4"
                       pl="48px"
                       h="56px"
-                      type="email"
+                      type="text"
                       placeholder={
                         tabIndex === 1
                           ? "Enter your school e-mail"
@@ -163,12 +159,10 @@ export const Login = () => {
                 <FormControl id="password">
                   <FormLabel>Password</FormLabel>
                   <InputGroup>
-                    <InputLeftElement
-                      pl="24px"
-                      h="56px"
-                      pointerEvents="none"
-                      children={<Image src={lock} alt="LOCK icon" />}
-                    />
+                    <InputLeftElement pl="24px" h="56px" pointerEvents="none">
+                      <Image src={lock} alt="LOCK icon" />
+                    </InputLeftElement>
+
                     <Input
                       color="#8385A4"
                       pl="48px"
@@ -220,7 +214,7 @@ export const Login = () => {
                   fontSize="16px"
                   mt="16px"
                 >
-                  Don't have an account?{" "}
+                  {"Don't have an account?"}
                   <Link fontWeight="500" color="#6473FF" href="/register">
                     Register
                   </Link>
