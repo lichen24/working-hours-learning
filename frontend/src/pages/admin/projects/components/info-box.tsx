@@ -1,3 +1,4 @@
+import { GetScrumMaster } from "@/pages/projects/components/get-scrum-master"
 import { Route } from "@/routes/admin/projects/$projectId"
 import {
   Box,
@@ -19,12 +20,20 @@ export const InfoBox = () => {
   const { project } = Route.useLoaderData()
 
   const navigate = useNavigate()
+  const [modalOpen, setModalOpen] = useState(false)
 
   const handleProjectApplications = () => {
     navigate({ to: `/admin/projects/applications/${project.id}` })
   }
 
-  const [modalOpen, setModalOpen] = useState(false)
+  // Filter members
+  const currentMembers = project.projectMembers.filter((m) =>
+    m.roles.some((r) => r.leftAt === null)
+  )
+
+  const formerMembers = project.projectMembers.filter((m) =>
+    m.roles.every((r) => r.leftAt !== null)
+  )
 
   return (
     <Box w="95%">
@@ -46,9 +55,7 @@ export const InfoBox = () => {
         <Flex ml={"5"} mt={"5"}>
           <Box>
             <Text color="#8385A4">Scrum master:</Text>
-            <Text fontSize="large" mt="3" mb="4">
-              {"TODO"}
-            </Text>
+            <GetScrumMaster project={project} />
           </Box>
         </Flex>
         <Box px="15px">
@@ -57,7 +64,7 @@ export const InfoBox = () => {
       </Flex>
 
       <Flex border="1px" mt="10" borderColor="#E9ECEF" direction="column">
-        <Flex justifyContent="space-between" w="100%" my="20px" p={""}>
+        <Flex justifyContent="space-between" w="100%" my="20px">
           <Flex ml="5" w="50%">
             <Text>Project Start</Text>
           </Flex>
@@ -69,7 +76,7 @@ export const InfoBox = () => {
 
         <Divider w="85%" alignSelf={"center"} />
 
-        <Flex justifyContent="space-between" w="100%" my="20px" p={""}>
+        <Flex justifyContent="space-between" w="100%" my="20px">
           <Flex ml="5" w="50%">
             <Text>Project End</Text>
           </Flex>
@@ -82,7 +89,7 @@ export const InfoBox = () => {
 
         <Divider w="85%" alignSelf={"center"} />
 
-        <Flex justifyContent="space-between" w="100%" my="20px" p={""}>
+        <Flex justifyContent="space-between" w="100%" my="20px">
           <Flex ml="5" w="50%">
             <Text>Deadline</Text>
           </Flex>
@@ -94,45 +101,45 @@ export const InfoBox = () => {
 
         <Divider w="85%" alignSelf={"center"} />
 
-        <Flex justifyContent="space-between" w="100%" my="20px" p={""}>
+        <Flex justifyContent="space-between" w="100%" my="20px">
           <Flex ml="5" w="50%">
             <Text>Languages</Text>
           </Flex>
           <Flex mr="5" alignItems={"start"}>
-            {project.languages.map((language, index) => (
-              <Text key={language.lang}>
-                {language.name.charAt(0).toUpperCase()}
-                {language.name.slice(1)}
-                {project.languages.length - 1 !== index && ","}
-              </Text>
-            ))}
+            <Text>
+              {project.languages
+                .map(
+                  (lang) =>
+                    lang.name.charAt(0).toUpperCase() + lang.name.slice(1)
+                )
+                .join(", ")}
+            </Text>
           </Flex>
         </Flex>
 
         <Divider w="85%" alignSelf={"center"} />
 
-        <Flex justifyContent="space-between" w="100%" my="20px" p={""}>
+        <Flex justifyContent="space-between" w="100%" my="20px">
           <Flex ml="5" w="50%">
             {project.status === "COMPLETED" ? (
-              <Text> Former Members</Text>
+              <Text>Former Members</Text>
             ) : (
-              <Text> Current Members</Text>
+              <Text>Current Members</Text>
             )}
           </Flex>
-          <Flex mr="5" alignItems={"start"}>
+          <Flex mr="5" alignItems="start">
             <Text>
               {project.status === "COMPLETED"
-                ? project.projectMembers.length
-                : project.memberCount}
+                ? formerMembers.length
+                : currentMembers.length}
             </Text>
           </Flex>
         </Flex>
       </Flex>
 
-      <Flex mt="7" ml="8" gap={"5"} w="100%" p={""}>
+      <Flex mt="7" ml="8" gap={"5"} w="100%">
         <Flex>
           <Button p="6" onClick={() => setModalOpen(true)}>
-            {" "}
             Edit project
           </Button>
           {modalOpen && (
@@ -147,9 +154,9 @@ export const InfoBox = () => {
           <Button p="6"> Delete project</Button>
         </Flex>
       </Flex>
+
       <Flex mt="5" ml="20" width={"100%"}>
         <Button p="6" onClick={handleProjectApplications}>
-          {" "}
           Project Applications
         </Button>
       </Flex>

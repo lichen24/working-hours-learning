@@ -7,7 +7,7 @@ export interface AdminProjects {
   status: ProjectStatus
   type: ProjectType
   language: string[]
-  projectManagers: string[]
+  projectManagers: { id: string; name: string }[]
   technologies: string[]
   openApplications: number
   memberCount: number
@@ -21,15 +21,21 @@ export interface LanguageOnProject {
   lang: string
 }
 
+export interface ProjectMemberRole {
+  id: string
+  name: string
+  joinedAt: Date
+  leftAt: Date | null
+  status: ProjectMemberStatus
+  phase: number
+}
+
 export interface ProjectMemberOnProject {
   userId: string
   firstName: string
   lastName: string
   email: string
-  roles: [{ id: string; name: string }]
-  status: ProjectMemberStatus
-  joinedAt: Date
-  leftAt: Date | null
+  roles: ProjectMemberRole[]
 }
 
 export interface OpenPositionOnProject {

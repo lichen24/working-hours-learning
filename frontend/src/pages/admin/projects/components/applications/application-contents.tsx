@@ -48,7 +48,9 @@ export const ApplicationContents = ({
       <Tr key={project.id}>
         <Td>{index + 1}</Td>
         <Td>{project.name}</Td>
-        <Td>{project.projectManagers}</Td>
+        <Td>
+          {project.projectManagers.map((manager) => manager.name).join(", ")}
+        </Td>
         <Td>{project.technologies}</Td>
         <Td>{languages}</Td>
         <Td>

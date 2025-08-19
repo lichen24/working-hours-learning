@@ -1,4 +1,4 @@
-import { Project, ProjectMember } from "@/types/project/response"
+import { Project } from "@/types/project/response"
 import { Flex, Text } from "@chakra-ui/react"
 import { Tag } from "../../../components/tag"
 
@@ -8,33 +8,25 @@ interface Props {
 }
 
 export const GetScrumMaster = ({ project, memberName }: Props) => {
-  /*
-    This will check if there are any projectMembers in the project
-    If there is a scrum master => sm will be shown
-    Otherwise => first participant will be shown
+  // Only include active members
+  const activeMembers = project.projectMembers.filter(
+    (member) => !member.roles.some((role) => role.leftAt) // or member.leftAt if it's on member
+  )
 
-    In case search by memberName and match is found => show that user
-
-    ! If backend includes former members in projectMembers, handle that
-  */
-
-  const numberOfParticipants = project.projectMembers.length
-  if (!numberOfParticipants) {
+  if (!activeMembers.length) {
     return (
       <Text margin={"10px"} color={"firma.shade"}>
-        No project members
+        No active project members
       </Text>
     )
   }
 
-  // If search by name -> show memberName
+  // Search by name if provided
   if (memberName) {
-    const member = project.projectMembers.find(
-      ({ firstName, lastName }: ProjectMember) => {
-        const name = `${firstName} ${lastName}`
-
-        return name.toLowerCase().startsWith(memberName)
-      }
+    const member = activeMembers.find(({ firstName, lastName }) =>
+      `${firstName} ${lastName}`
+        .toLowerCase()
+        .startsWith(memberName.toLowerCase().trim())
     )
 
     if (member) {
@@ -44,12 +36,12 @@ export const GetScrumMaster = ({ project, memberName }: Props) => {
             {member.firstName} {member.lastName}
           </Text>
 
-          {member.roles.map(
-            (role) => member.roles && <Tag text={role.name} key={role.id} />
-          )}
+          {member.roles.map((role) => (
+            <Tag text={role.name} key={role.id} />
+          ))}
 
           <Tag
-            text={`+${project.projectMembers.length}`}
+            text={`+${activeMembers.length}`}
             category={"projectMembersNumber"}
           />
         </Flex>
@@ -57,8 +49,8 @@ export const GetScrumMaster = ({ project, memberName }: Props) => {
     }
   }
 
-  // If scrumMaster exists -> show scrumMaster
-  const scrumMaster = project.projectMembers.find((member) =>
+  // Get current Scrum Master
+  const scrumMaster = activeMembers.find((member) =>
     member.roles.some((role) =>
       role.name.toLowerCase().includes("scrum master")
     )
@@ -75,9 +67,9 @@ export const GetScrumMaster = ({ project, memberName }: Props) => {
 
         <Tag key={"scrum master"} text={"scrum master"} />
 
-        {numberOfParticipants > 1 && (
+        {activeMembers.length > 1 && (
           <Tag
-            text={`+${numberOfParticipants - 1}`}
+            text={`+${activeMembers.length - 1}`}
             category={"projectMembersNumber"}
           />
         )}
@@ -85,16 +77,18 @@ export const GetScrumMaster = ({ project, memberName }: Props) => {
     )
   }
 
-  // Otherwise -> show first participant
+  // Fallback -> first active member
+  const firstMember = activeMembers[0]
+
   return (
     <Flex align={"baseline"} wrap={"wrap"}>
       <Text color={"firma.shade"} m={"10px"}>
-        {`${project.projectMembers[0].firstName} ${project.projectMembers[0].lastName}`}
+        {firstMember.firstName} {firstMember.lastName}
       </Text>
 
-      {numberOfParticipants > 1 && (
+      {activeMembers.length > 1 && (
         <Tag
-          text={`+${numberOfParticipants - 1}`}
+          text={`+${activeMembers.length - 1}`}
           category={"projectMembersNumber"}
         />
       )}

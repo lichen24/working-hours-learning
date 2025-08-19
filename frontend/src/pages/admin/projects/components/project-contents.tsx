@@ -52,7 +52,10 @@ export const ProjectContents = ({ offset, take, filter, setCount }: Props) => {
       <Tr key={project.id}>
         <Td>{index + 1}</Td>
         <Td>{project.name}</Td>
-        <Td>{project.projectManagers}</Td>
+        <Td>
+          {project.projectManagers.map((manager) => manager.name).join(", ")}
+        </Td>
+
         <Td>{project.memberCount}</Td>
         <Td>{languages}</Td>
         <Td>{project.openPositions}</Td>

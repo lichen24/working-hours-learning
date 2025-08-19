@@ -13,7 +13,8 @@ import {
   Tr,
 } from "@chakra-ui/react"
 import { useRouter } from "@tanstack/react-router"
-import { useEffect, useState } from "react"
+import { useCallback, useState } from "react"
+import { ConfirmationModal } from "../../components/confirmation-modal"
 
 interface Props {
   members: ProjectMemberOnProject[]
@@ -22,32 +23,49 @@ interface Props {
 }
 
 export const ProjectMemberTable = ({ members, status, projectId }: Props) => {
-  const [member, setMember] = useState<string>()
+  const [selectedMember, setSelectedMember] =
+    useState<ProjectMemberOnProject | null>(null)
+  const [isModalOpen, setIsModalOpen] = useState(false)
+  const [isLoading, setIsLoading] = useState(false)
   const router = useRouter()
 
   const headers =
     status === "current" ? ["Name", "Role", "Remove"] : ["Name", "Role"]
 
-  const refreshProject = () => {
+  const refreshProject = useCallback(() => {
     router.invalidate()
+  }, [router])
+
+  // Filter members according to status
+  const filteredMembers = members.filter((m) => {
+    if (status === "current") {
+      return m.roles.some((r) => !r.leftAt) // any active role
+    } else {
+      return m.roles.every((r) => r.leftAt) // all roles ended
+    }
+  })
+
+  const handleRemoveClick = (member: ProjectMemberOnProject) => {
+    setSelectedMember(member)
+    setIsModalOpen(true)
   }
 
-  useEffect(() => {
-    const handleRemoveUser = async () => {
-      if (member) {
-        try {
-          await projectAPI.removeStudentFromPhase(projectId!, {
-            userId: member!,
-          })
-          setMember(undefined)
-          refreshProject()
-        } catch (error) {
-          console.error("Something went wrong", error)
-        }
-      }
+  const handleConfirmRemove = async () => {
+    if (!selectedMember || !projectId) return
+    setIsLoading(true)
+    try {
+      await projectAPI.removeStudentFromPhase(projectId, {
+        userId: selectedMember.userId,
+      })
+      setSelectedMember(null)
+      setIsModalOpen(false)
+      refreshProject()
+    } catch (error) {
+      console.error("Something went wrong", error)
+    } finally {
+      setIsLoading(false)
     }
-    handleRemoveUser()
-  }, [member])
+  }
 
   return (
     <Box>
@@ -85,55 +103,44 @@ export const ProjectMemberTable = ({ members, status, projectId }: Props) => {
           </Tr>
         </Thead>
         <Tbody>
-          {status === "current"
-            ? members.map((member, index) => (
-                <Tr key={index}>
-                  {member.leftAt === null && (
-                    <>
-                      <Td>{member.firstName + " " + member.lastName}</Td>
-                      <Td>
-                        {member.roles.map((role, idx) =>
-                          idx !== member.roles.length - 1
-                            ? role.name + ","
-                            : role.name
-                        )}
-                      </Td>
-
-                      <Td>
-                        <Flex pl="1rem">
-                          <Img
-                            mt="9%"
-                            src={TrashIcon}
-                            alt="Delete position"
-                            w="20px"
-                            h="20px"
-                            bg="white"
-                            onClick={() => setMember(member.userId)}
-                          />
-                        </Flex>
-                      </Td>
-                    </>
-                  )}
-                </Tr>
-              ))
-            : members.map((member, index) => (
-                <Tr key={index}>
-                  {member.leftAt !== null && (
-                    <>
-                      <Td>{member.firstName + " " + member.lastName}</Td>
-                      <Td>
-                        {member.roles.map((role, idx) =>
-                          idx !== member.roles.length - 1
-                            ? role.name + ","
-                            : role.name
-                        )}
-                      </Td>
-                    </>
-                  )}
-                </Tr>
-              ))}
+          {filteredMembers.map((member, index) => (
+            <Tr key={index}>
+              <Td>{member.firstName + " " + member.lastName}</Td>
+              <Td>
+                {member.roles.map((role, idx) =>
+                  idx !== member.roles.length - 1 ? role.name + ", " : role.name
+                )}
+              </Td>
+              {status === "current" && (
+                <Td>
+                  <Flex pl="1rem">
+                    <Img
+                      mt="9%"
+                      src={TrashIcon}
+                      alt="Delete position"
+                      w="20px"
+                      h="20px"
+                      cursor="pointer"
+                      onClick={() => handleRemoveClick(member)}
+                    />
+                  </Flex>
+                </Td>
+              )}
+            </Tr>
+          ))}
         </Tbody>
       </Table>
+
+      {isModalOpen && selectedMember && (
+        <ConfirmationModal
+          closeModal={(value) => setIsModalOpen(value)}
+          onSave={handleConfirmRemove}
+          title="Remove Project Member"
+          action="remove"
+          subject={`${selectedMember.firstName} ${selectedMember.lastName} from this project`}
+          isLoading={isLoading}
+        />
+      )}
     </Box>
   )
 }

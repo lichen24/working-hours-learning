@@ -18,6 +18,16 @@ import { projectTypeTag } from "./project-type-tag"
 export const DescriptionBox = () => {
   const { project } = Route.useLoaderData()
 
+  const currentMembers = project.projectMembers.filter((member) =>
+    member.roles.some((role) => !role.leftAt)
+  )
+
+  console.log("Current Members:", currentMembers)
+  const formerMembers = project.projectMembers.filter((member) =>
+    member.roles.every((role) => role.leftAt)
+  )
+  console.log("Former Members:", formerMembers)
+
   return (
     <Box w="95%" border="1px" borderColor="#E9ECEF">
       <Flex>
@@ -47,7 +57,7 @@ export const DescriptionBox = () => {
                 borderColor={"#E9ECEF"}
                 textColor={"black"}
               >
-                {t.name}{" "}
+                {t.name}
               </Button>
             ))}
           </Text>
@@ -119,7 +129,7 @@ export const DescriptionBox = () => {
                 <Box>
                   <Flex>
                     <ProjectMemberTable
-                      members={project.projectMembers}
+                      members={currentMembers}
                       status={"current"}
                       projectId={project.id}
                     />
@@ -130,7 +140,7 @@ export const DescriptionBox = () => {
                 <Box>
                   <Flex>
                     <ProjectMemberTable
-                      members={project.projectMembers}
+                      members={formerMembers}
                       status={"former"}
                     />
                   </Flex>

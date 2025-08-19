@@ -1,4 +1,6 @@
 import { Breadcrumbs } from "@/components/breadcrumbs"
+import { ProjectMemberStatus } from "@/types/project/enums"
+import { ProjectMemberOnProject } from "@/types/project/response"
 import {
   Button,
   Divider,
@@ -29,28 +31,59 @@ export const ProjectPage = () => {
   const [currentProjectMembers, setCurrentProjectMembers] = useState(true)
   const { user } = useAuth()
   const [isOpen, setIsOpen] = useState(false)
+  const formRef = useRef<{ submitForm: () => void }>(null)
+
   const isMember = project.projectMembers.some(
     ({ userId }) => userId === user?.id
   )
 
-  const openModal = () => {
-    setIsOpen(true)
-  }
+  const openModal = () => setIsOpen(true)
   const closeModal = () => setIsOpen(false)
-
-  const formRef = useRef<{ submitForm: () => void }>(null)
 
   const currentDate = new Date()
   const projectEndDate = project.endDate ? new Date(project.endDate) : null
   const isDeadlinePassed = projectEndDate && currentDate >= projectEndDate
 
+  const groupedMembers = project.projectMembers.reduce(
+    (acc, member: ProjectMemberOnProject) => {
+      if (!acc[member.userId]) acc[member.userId] = member
+      return acc
+    },
+    {} as Record<string, ProjectMemberOnProject>
+  )
+
+  const currentMembers: ProjectMemberOnProject[] = Object.values(groupedMembers)
+    .map((member) => {
+      const activeRoles = member.roles.filter(
+        (role) => role.status === ProjectMemberStatus.ACTIVE
+      )
+      if (!activeRoles.length) return null
+
+      return {
+        ...member,
+        roles: activeRoles,
+      }
+    })
+    .filter(Boolean) as ProjectMemberOnProject[]
+
+  const formerMembers: ProjectMemberOnProject[] = Object.values(groupedMembers)
+    .map((member) => {
+      const inactiveRoles = member.roles.filter(
+        (role) => role.status === ProjectMemberStatus.INACTIVE
+      )
+      if (!inactiveRoles.length) return null
+
+      return {
+        ...member,
+        roles: inactiveRoles,
+      }
+    })
+    .filter(Boolean) as ProjectMemberOnProject[]
+
   return (
     <PageContainer>
       <Flex align={"center"} w={"80%"} mt={"20px"}>
-        <Breadcrumbs
-          previousSegment="Projects"
-          currentSegment={project.name}
-        ></Breadcrumbs>
+        <Breadcrumbs previousSegment="Projects" currentSegment={project.name} />
       </Flex>
 
       <Flex
@@ -77,18 +110,14 @@ export const ProjectPage = () => {
               category={"projectStatus"}
             />
 
-            {/*Button and Modal for "Apply Position" functionality. 
-            Checks if the project is not completed and if there are open positions*/}
             {project.status !== "COMPLETED" &&
               !isDeadlinePassed &&
               project.openPositionsOnProject.length > 0 && (
                 <Button ml={4} onClick={openModal}>
-                  {/*Opens the modal when "Apply Position" is clicked*/}
                   Apply Position
                 </Button>
               )}
 
-            {/*Modal/popup window for applying to a position */}
             <Modal isOpen={isOpen} onClose={closeModal}>
               <ModalOverlay />
               <ModalContent borderRadius="8px">
@@ -98,8 +127,8 @@ export const ProjectPage = () => {
                 <ModalCloseButton />
                 <ModalBody>
                   <ApplyPositionForm
-                    ref={formRef} // Reference to trigger form submission
-                    openPositions={project.openPositionsOnProject} // Pass openPositions to the form
+                    ref={formRef}
+                    openPositions={project.openPositionsOnProject}
                     closeModal={closeModal}
                   />
                 </ModalBody>
@@ -109,7 +138,6 @@ export const ProjectPage = () => {
                   </Button>
                   <Button
                     type="submit"
-                    // Calls form submission function from ApplyPositionForm
                     onClick={() => formRef.current?.submitForm()}
                   >
                     Submit
@@ -120,7 +148,6 @@ export const ProjectPage = () => {
           </Flex>
         </Flex>
 
-        {/* product owner, scrum master, dates */}
         <Flex align={"center"} w={"100%"} wrap={"wrap"} p={"20px"} pt={0}>
           <Flex shrink={0}>
             <Text color={"firma.shade"} pr={2}>
@@ -133,21 +160,25 @@ export const ProjectPage = () => {
             <Text color={"firma.shade"} pr={2}>
               Scrum master:
             </Text>
+
             {project.projectMembers.length ? (
               project.projectMembers.map(
-                ({ userId, roles, status, firstName, lastName }) => {
-                  if (
-                    roles.some(
-                      (role) => role.name.toLowerCase() === "scrum master"
-                    ) &&
-                    status.toLowerCase() === "active"
-                  ) {
+                ({ userId, roles, firstName, lastName }) => {
+                  // Check if this user has at least one active "scrum master" role
+                  const hasActiveScrumMaster = roles.some(
+                    (role) =>
+                      role.name.toLowerCase() === "scrum master" &&
+                      role.status.toLowerCase() === "active"
+                  )
+
+                  if (hasActiveScrumMaster) {
                     return (
                       <Text key={userId} pr={4}>
                         {firstName} {lastName}
                       </Text>
                     )
                   }
+                  return null
                 }
               )
             ) : (
@@ -157,7 +188,6 @@ export const ProjectPage = () => {
 
           <Spacer />
 
-          {/* Start and end dates */}
           <Flex align={"center"} wrap={"wrap"} py={1}>
             {project.startDate && (
               <>
@@ -183,7 +213,8 @@ export const ProjectPage = () => {
               </>
             )}
           </Flex>
-          {dayjs(project.applicationDeadline) >= dayjs(currentDate) ? (
+
+          {dayjs(project.applicationDeadline) >= dayjs(currentDate) && (
             <Flex align="center">
               <Icon as={BsCalendar} color="firma.red" mr={"4px"} />
               <Text color="firma.red">
@@ -191,14 +222,11 @@ export const ProjectPage = () => {
                   dayjs(project.applicationDeadline).format("DD-MM-YYYY")}
               </Text>
             </Flex>
-          ) : (
-            ""
           )}
         </Flex>
 
         <Divider />
 
-        {/* From description to project status */}
         <Flex direction={"column"} w={"full"} p={"20px"}>
           <Text color={"firma.shade"} py={"5px"}>
             DESCRIPTION
@@ -221,9 +249,9 @@ export const ProjectPage = () => {
           </Text>
           <Flex wrap={"wrap"} left={"-10px"} position={"relative"}>
             {project.skillsInProject.length ? (
-              project.skillsInProject.map((technology) => {
-                return <Tag key={technology.id} text={technology.name} />
-              })
+              project.skillsInProject.map((tech) => (
+                <Tag key={tech.id} text={tech.name} />
+              ))
             ) : (
               <Text ml={"10px"}>Not yet selected</Text>
             )}
@@ -237,6 +265,7 @@ export const ProjectPage = () => {
           </Flex>
 
           <Divider pt={"30px"} />
+
           <Flex align={"center"} mt={"20px"}>
             <Text color={"firma.shade"}>PROJECT MEMBERS</Text>
             <Button
@@ -257,24 +286,22 @@ export const ProjectPage = () => {
             </Button>
           </Flex>
 
-          {/* Tables */}
           {currentProjectMembers ? (
             <CreateTable
-              data={project.projectMembers.filter((member) => !member.leftAt)}
+              data={currentMembers}
               topicTitle={"PROJECT MEMBERS"}
               isMember={isMember}
             />
           ) : (
             <CreateTable
-              data={project.projectMembers.filter((member) => member.leftAt)}
+              data={formerMembers}
               topicTitle={"PROJECT MEMBERS"}
               isMember={isMember}
             />
           )}
+
           <CreateTable
-            data={project.openPositionsOnProject.filter((pos) => {
-              return pos.count > 0
-            })}
+            data={project.openPositionsOnProject.filter((pos) => pos.count > 0)}
             topicTitle={"OPEN POSITIONS"}
           />
         </Flex>
