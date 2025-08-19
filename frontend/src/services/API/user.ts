@@ -1,11 +1,15 @@
 import { PaginationFilter } from "@/types/pagination/response"
 import { FormatType } from "@/types/user/enums"
-import { UserCreatePayload, UserUpdatePayload } from "@/types/user/request"
+import {
+  UserCreatePayload,
+  UserTeacherCreatePayload,
+  UserUpdatePayload,
+} from "@/types/user/request"
 import {
   StudentAdminResponse,
   User,
-  UserSimple,
   UserAdminResponse,
+  UserSimple,
 } from "@/types/user/response"
 import { buildPaginationParams } from "@/utils/build-pagination-params.ts"
 import { safePathParam } from "@/utils/safe-path-param"
@@ -123,6 +127,17 @@ const createAsAdmin = async (userData: UserCreatePayload) => {
   }
 }
 
+// Create a new teacher
+const createTeacher = async (userData: UserTeacherCreatePayload) => {
+  try {
+    const response = await API.post<void>("/api/v1/user/super-admin/", userData)
+    return response.data
+  } catch (error) {
+    console.error(`Failed to create a new user ${error}`)
+    throw error
+  }
+}
+
 // Send password reset request
 const sendPasswordResetRequest = async (email: string) => {
   try {
@@ -177,6 +192,22 @@ const updateProfile = async (
   }
 }
 
+const updateTeacher = async (
+  userId: string,
+  userData: UserTeacherCreatePayload
+) => {
+  try {
+    const response = await API.put<void>(
+      `/api/v1/user/${safePathParam(userId)}`,
+      userData
+    )
+    return response.data
+  } catch (error) {
+    console.error(`Failed to update teacher for user ID '${userId}':`, error)
+    throw error
+  }
+}
+
 // Update a user's privilege by ID
 const updatePrivilege = async (userId: string, privilege: string) => {
   try {
@@ -224,8 +255,10 @@ export const userAPI = {
   getAll,
   create,
   createAsAdmin,
+  createTeacher,
   getById,
   updateProfile,
+  updateTeacher,
   updatePrivilege,
   deleteById,
   getProfileImageById,
