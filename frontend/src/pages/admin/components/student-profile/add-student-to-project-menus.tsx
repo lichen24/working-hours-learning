@@ -140,22 +140,26 @@ export const PositionMenu = ({
 
           <MenuList>
             {selectedProject &&
-            selectedProject.openPositionsOnProject.length > 0 ? (
-              selectedProject.openPositionsOnProject.map((position) => (
-                <MenuItem
-                  key={position.roleId}
-                  onClick={() => {
-                    setSelectedPosition(position.role)
-                    setSelectedRole(position.role)
-                    setSelectedRoleId(position.roleId)
-                  }}
-                >
-                  {position.role}
-                </MenuItem>
-              ))
-            ) : (
-              <MenuItem isDisabled>No open positions</MenuItem>
-            )}
+              (selectedProject.openPositionsOnProject.filter(
+                (position) => position.count > 0
+              ).length > 0 ? (
+                selectedProject.openPositionsOnProject
+                  .filter((position) => position.count > 0)
+                  .map((position) => (
+                    <MenuItem
+                      key={position.roleId}
+                      onClick={() => {
+                        setSelectedPosition(position.role)
+                        setSelectedRole(position.role)
+                        setSelectedRoleId(position.roleId)
+                      }}
+                    >
+                      {position.role}
+                    </MenuItem>
+                  ))
+              ) : (
+                <MenuItem isDisabled>No open positions</MenuItem>
+              ))}
           </MenuList>
         </Menu>
       </Flex>
