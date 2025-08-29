@@ -214,7 +214,7 @@ export const Login = () => {
                   fontSize="16px"
                   mt="16px"
                 >
-                  {"Don't have an account?"}
+                  {"Don't have an account? "}
                   <Link fontWeight="500" color="#6473FF" href="/register">
                     Register
                   </Link>
