@@ -12,7 +12,7 @@ export const Route = createRootRouteWithContext<RouteContext>()({
   component: () => (
     <>
       <Outlet />
-      <TanStackRouterDevtools />
+      {import.meta.env.MODE === "development" && <TanStackRouterDevtools />}
     </>
   ),
 })
