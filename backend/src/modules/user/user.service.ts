@@ -510,10 +510,17 @@ const requestPasswordReset = async (input: { email: string }) => {
       // TODO: Needs refactoring
       await emailUtils.sendMail({
         email: user.username,
-        subject: "Password reset request",
-        text: `Ola! It seems you dare to forget 
-      your password and now I need to do some magic tricks to make YOU able to
-      log back into all mighty Project Gate! Here is your reset link: ${resetLink}`,
+        subject: "Reset your Project Gate password",
+        text: `Hey ${user.username},
+Looks like you've misplaced your Project Gate password! 
+No worries—we've conjured up a reset link for you:
+
+${resetLink}
+
+Click the link to set a new password. If you didn't ask for this, just ignore this message and your account will stay safe.
+
+Cheers,  
+The Project Gate Team`,
       })
     }
   } catch {
@@ -580,11 +587,16 @@ const resetPassword = async (token: string, newPassword: string) => {
   // TODO: Needs refactoring
   await emailUtils.sendMail({
     email: user.username,
-    subject: "Password been reset",
-    text: `Ola! It seems your password has been reset. 
-    Please contact someone if you didn't do this.
+    subject: "Your Project Gate password has been reset",
+    text: `Hi ${user.username},
 
-    Best Regards, Project Gate BOT`,
+Your password for Project Gate has just been reset successfully.
+
+If you did this, no further action is needed.
+If you didn't request this change, please contact our support team immediately to secure your account.
+
+Best regards,
+Project Gate Bot`,
   })
 }
 
