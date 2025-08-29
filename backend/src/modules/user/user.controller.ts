@@ -205,7 +205,8 @@ const updateUserById = async (req: Request, res: Response) => {
   // Only admins or above are permitted to update other user's profiles
   if (
     !permissionMap[Privilege.ADMIN].includes(req.user!.privilege) &&
-    userId != req.user!.userId
+    userId != req.user!.userId &&
+    !permissionMap[Privilege.SUPERADMIN].includes(req.user!.privilege)
   ) {
     throw new RequestError(StatusCodes.FORBIDDEN, "Insufficient permissions")
   }
