@@ -75,7 +75,7 @@ export const Footer = () => {
                 <Link href="/privacy"> Privacy Policy </Link>
               </ListItem>
               <ListItem>
-                <Link href="/accessibility"> Accessibility Policy </Link>
+                <Link href="/accessibility"> Accessibility Statement </Link>
               </ListItem>
             </UnorderedList>
           </Box>

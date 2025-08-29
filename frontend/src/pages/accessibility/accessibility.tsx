@@ -9,10 +9,10 @@ export const accessibility = () => {
       <Box width="100%" textAlign="left" p="10" flexWrap="wrap">
         <Breadcrumbs
           previousSegment={"Home"}
-          currentSegment={"Accessibility Policy"}
+          currentSegment={"Accessibility Statement"}
         ></Breadcrumbs>
         <Heading size="lg" m={10}>
-          Accessibility Policy
+          Accessibility Statement
         </Heading>
         <AccessibilityPolicy />
       </Box>

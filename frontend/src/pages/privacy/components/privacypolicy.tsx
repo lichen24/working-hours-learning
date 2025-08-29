@@ -7,19 +7,18 @@ type Section = {
 
 const sections: Section[] = [
   {
-    title: "Privacy notice: theFIRMA’s Project Gate 2.0",
+    title: "Privacy notice: theFIRMA's Project Gate 2.0",
     content: [
-      "This is a privacy notice, which is based on articles 13 and 14 of the EU’s General Data Protection Regulation. This notice applies to the Project Gate 2.0 web application and its users’ information, which are collected and processed.",
+      "This is a privacy notice, which is based on articles 13 and 14 of the EU's General Data Protection Regulation. This notice applies to the Project Gate 2.0 web application and its users' information, which are collected and processed.",
     ],
   },
   {
-    title: "Data Controller ",
+    title: "Data Controller",
     content: [
-      "Turku University of Applied Sciences Ltd",
+      "theFIRMA (operating under Turku University of Applied Sciences)",
       "Joukahaisenkatu 3",
       "20520 Turku, Finland",
-      "Telephone exchange +358 (0) 2 263 350",
-      "kirjaamo@turkuamk.fi",
+      "roope.lehtinen@turkuamk.fi",
     ],
   },
   {
@@ -27,11 +26,11 @@ const sections: Section[] = [
     content: ["Marika Säisä", "marika.saisa@turkuamk.fi"],
   },
   {
-    title: "Contact information of the Data Protection Officer",
+    title: "Contact information for data protection matters",
     content: [
-      "Harri Kilpiö, Data Protection Officer (Turku UAS), tel. +358 50 598 5830",
-      "Please contact in all data protection related matters: tietosuoja@turkuamk.fi",
-      "The messages sent to this address are processed by the Data Protection Officer (DPO) and a data protection specialist working with them and as their substitute.",
+      "Roope Lehtinen",
+      "roope.lehtinen@turkuamk.fi",
+      "Please contact in all data protection related matters via email.",
     ],
   },
   {
@@ -66,7 +65,7 @@ const sections: Section[] = [
     ],
   },
   {
-    title: "Data subjects’ rights",
+    title: "Data subjects' rights",
     content: [
       "According to the General Data Protection Regulation, the data subject has the right:",
       "- to receive information on the processing of their personal data, unless otherwise regulated by the law",
@@ -78,9 +77,9 @@ const sections: Section[] = [
       "- withdraw the consent they have given",
       "- notification obligation of the controller on the rectification/erasure/restricting of processing of personal data",
       "- not to be subject to automated decision-making (the data subject may allow automated decision-making by their consent)",
-      "Data subjects may exercise their rights by contacting the contact person mentioned in the privacy notice or the Data Protection Officer. More information on data subjects’ rights is provided by the contact person and/or Data Protection Officer.",
+      "Data subjects may exercise their rights by contacting the contact person mentioned in the privacy notice or the Data Protection Officer. More information on data subjects' rights is provided by the contact person and/or Data Protection Officer.",
       "If processing the data does not require identifying the data subject without additional information or the controller cannot recognize the data subject, the right to inspection, rectification, data erasure, restriction of processing, obligation to report and transmittal is not applied.",
-      "You have the right to file a complaint with the Data Protection Ombudsman’s office, if you consider that valid data protection legislation has been breached in processing your personal data. The contact details of the DPO can be found in the beginning of the privacy notice. All requests are processed on a case-by-case basis.",
+      "You have the right to file a complaint with the Data Protection Ombudsman's office, if you consider that valid data protection legislation has been breached in processing your personal data. The contact details of the DPO can be found in the beginning of the privacy notice. All requests are processed on a case-by-case basis.",
     ],
   },
 ]
