@@ -139,7 +139,7 @@ export const EditUserModal = ({
               }}
               selectedKey={role}
               bg="gray.50"
-              label="Role"
+              label="Privilege"
               labelOnTop
               required
               borderRadius="2xl"

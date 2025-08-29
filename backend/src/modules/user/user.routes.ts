@@ -11,7 +11,7 @@ export const userRouter = express.Router()
 // Student Profile routes
 userRouter.use("/student-profile", studentProfileRouter)
 
-// Fetch all roles
+// Fetch all users
 userRouter.get(
   "/",
   authMiddleware.verifyOrThrow,

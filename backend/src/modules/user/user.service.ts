@@ -45,6 +45,7 @@ const getAllUsers = async (filterOptions?: AllPaginatedUsersFilter) => {
   const splitNames = filter.name.trim().split(" ")
 
   const conditions = {
+    privilege: { notIn: [Privilege.SUPERADMIN, Privilege.TEACHER] },
     user: {
       OR: [
         {
@@ -609,6 +610,15 @@ const updateUserPrivilege = async ({
   userId,
   newPrivilege,
 }: UpdateUserPrivilege) => {
+  const user = await client.account.findUniqueOrThrow({ where: { id: userId } })
+
+  if (user.privilege === "SUPERADMIN") {
+    throw new RequestError(
+      StatusCodes.FORBIDDEN,
+      "Cannot change privilege of super admin"
+    )
+  }
+
   await client.account.update({
     where: { id: userId },
     data: { privilege: newPrivilege },

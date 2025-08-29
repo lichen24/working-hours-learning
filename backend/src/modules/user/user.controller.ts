@@ -236,6 +236,13 @@ const updateUserPrivilege = async (req: Request, res: Response) => {
     typeof userValidator.updateUserPrivilegeValidator
   >["body"]
 
+  const user = await userService.getUser({ id: userId })
+  if (
+    (req.user!.privilege !== "SUPERADMIN" && user.privilege === "SUPERADMIN") ||
+    user.privilege === "TEACHER"
+  ) {
+    throw new RequestError(StatusCodes.FORBIDDEN, "Insufficient permissions")
+  }
   await userService.updateUserPrivilege({
     userId,
     newPrivilege,

@@ -48,7 +48,9 @@ export const AdminTableContent = ({
             <Td>{item.name}</Td>
           )}
 
-          {activeTab === Tabs.USER_MANAGEMENT && <Td></Td>}
+          {activeTab === Tabs.USER_MANAGEMENT && (
+            <Td>{(item as Account).privilege}</Td>
+          )}
           {activeTab === Tabs.ROLES && <Td>{(item as Role).type}</Td>}
           {activeTab === Tabs.SKILLS && <Td>{(item as Skill).type}</Td>}
 
