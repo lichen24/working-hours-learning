@@ -228,6 +228,21 @@ const updateManyUserAvailability = async (req: Request, res: Response) => {
   res.sendStatus(StatusCodes.NO_CONTENT)
 }
 
+const updateUserPrivilege = async (req: Request, res: Response) => {
+  const { userId } = req.params as z.infer<
+    typeof userValidator.updateUserPrivilegeValidator
+  >["params"]
+  const { newPrivilege } = req.body as z.infer<
+    typeof userValidator.updateUserPrivilegeValidator
+  >["body"]
+
+  await userService.updateUserPrivilege({
+    userId,
+    newPrivilege,
+  })
+  res.sendStatus(StatusCodes.NO_CONTENT)
+}
+
 const confirmUserEmail = async (req: Request, res: Response) => {
   const query = req.query as z.infer<
     typeof userValidator.confirmUserEmailValidator
@@ -270,27 +285,6 @@ const resetPassword = async (req: Request, res: Response) => {
   res.sendStatus(StatusCodes.NO_CONTENT)
 }
 
-const updateUserPrivilege = async (req: Request, res: Response) => {
-  const { userId } = req.params as z.infer<
-    typeof userValidator.updateUserPrivilegeValidator
-  >["params"]
-  const { newPrivilege } = req.body as z.infer<
-    typeof userValidator.updateUserPrivilegeValidator
-  >["body"]
-  if (newPrivilege == "TEACHER") {
-    throw new RequestError(
-      StatusCodes.BAD_REQUEST,
-      "Privilege cannot be updated to TEACHER"
-    )
-  }
-
-  await userService.updateUserPrivilege({
-    userId,
-    newPrivilege,
-  })
-  res.sendStatus(StatusCodes.NO_CONTENT)
-}
-
 export const userController = {
   getAllUsers,
   getUserById,
@@ -300,10 +294,10 @@ export const userController = {
   createAccount,
   createAccountAdmin,
   updateUserById,
+  updateUserPrivilege,
   updateManyUserAvailability,
   confirmUserEmail,
   deleteUserById,
   requestPasswordReset,
   resetPassword,
-  updateUserPrivilege,
 }

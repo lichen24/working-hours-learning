@@ -109,8 +109,7 @@ PUT http://localhost:3001/api/v1/user/privilege-update/student
 Content-Type: application/json
 
 {
-    "userId": "student",
-    "newPrivilege": "STUDENT"
+    "newPrivilege": "TEACHER"
 }
 
 ### Update single student profile

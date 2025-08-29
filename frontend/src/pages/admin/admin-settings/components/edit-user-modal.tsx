@@ -38,7 +38,9 @@ export const EditUserModal = ({
   const userRoles =
     privileges?.reduce(
       (acc, key) => {
-        acc[key] = { text: key }
+        if (key !== "SUPERADMIN" && key !== "TEACHER") {
+          acc[key] = { text: key }
+        }
         return acc
       },
       {} as Record<string, { text: string }>
