@@ -68,7 +68,6 @@ export const EditUserModal = ({
 
   // TODO: Functionality
   const deleteUser = () => {
-    console.log("Delete user with ID:", selectedUser.id)
     setEditUserModalOpen(false)
   }
 

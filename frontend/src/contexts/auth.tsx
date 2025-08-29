@@ -93,7 +93,7 @@ export const AuthProvider = ({ children }: React.PropsWithChildren) => {
   ) => {
     setLoading(true)
     try {
-      await authAPI.login({ email, password })
+      await authAPI.login({ email: email.toLowerCase(), password })
 
       const user = await authAPI.heartbeat()
       setUser(user)

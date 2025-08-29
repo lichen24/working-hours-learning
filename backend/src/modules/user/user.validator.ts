@@ -6,6 +6,7 @@ const lastName = z.string().min(1).max(50)
 const email = z
   .string()
   .email()
+  .transform((email) => email.toLowerCase())
   .refine(
     (email) =>
       email.endsWith("@edu.turkuamk.fi") || email.endsWith("@turkuamk.fi")

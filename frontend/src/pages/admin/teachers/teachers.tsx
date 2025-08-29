@@ -18,7 +18,6 @@ export const Teachers = () => {
     try {
       const response = await staffAPI.getAll()
       const staffData = response?.data || []
-      console.log(staffData)
 
       const teacherUsers: Teacher[] = staffData
         .filter((group) => group.type === "Teachers")
@@ -44,7 +43,6 @@ export const Teachers = () => {
           }))
         )
 
-      console.log("teacherusers: ", teacherUsers)
       setTeachers(teacherUsers)
     } catch (err) {
       console.error("Failed to fetch teachers:", err)

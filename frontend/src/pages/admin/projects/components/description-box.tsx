@@ -22,11 +22,9 @@ export const DescriptionBox = () => {
     member.roles.some((role) => !role.leftAt)
   )
 
-  console.log("Current Members:", currentMembers)
   const formerMembers = project.projectMembers.filter((member) =>
     member.roles.every((role) => role.leftAt)
   )
-  console.log("Former Members:", formerMembers)
 
   return (
     <Box w="95%" border="1px" borderColor="#E9ECEF">

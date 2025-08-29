@@ -21,7 +21,6 @@ export const TeacherTableContent = ({
     )
   }
 
-  console.log("teachers: ", teachers)
   return (
     <>
       {teachers.map((teacher, index) => {
