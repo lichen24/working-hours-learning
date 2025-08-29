@@ -46,7 +46,6 @@ const getById = async (unique: Prisma.BookingWhereUniqueInput) => {
       user: { select: { id: true, firstName: true, lastName: true } },
     },
   })
-
   return booking
 }
 
@@ -110,14 +109,14 @@ const create = async (input: Prisma.BookingUncheckedCreateInput) => {
     where: {
       reservableId: input.reservableId,
       date: input.date,
-      startTime: {
-        gte: input.startTime,
-        lte: input.endTime,
-      },
-      endTime: {
-        gte: input.startTime,
-        lte: input.endTime,
-      },
+      AND: [
+        {
+          startTime: { lt: input.endTime },
+        },
+        {
+          endTime: { gt: input.startTime },
+        },
+      ],
     },
   })
 
