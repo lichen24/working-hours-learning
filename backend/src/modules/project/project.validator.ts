@@ -43,10 +43,10 @@ const getAllOpenPositionsOnProjectValidator = z.object({
 
 const createProjectValidator = z.object({
   body: z.object({
-    name: z.string().min(2).max(40),
-    description: z.string().min(0).max(500),
+    name: z.string().min(2).max(60),
+    description: z.string().min(0).max(3000),
     isUnderNDA: z.boolean(),
-    projectOwner: z.string().min(1).max(40),
+    projectOwner: z.string().min(1).max(80),
     type: z.enum([ProjectType.INTERNAL, ProjectType.EXTERNAL]),
     status: z.enum([
       ProjectStatus.UPCOMING,
@@ -113,10 +113,10 @@ const projectIdValidator = z.object({
 
 const updateProjectValidator = z.object({
   body: z.object({
-    name: z.string().min(2).max(40).optional(),
-    description: z.string().min(0).max(500).optional(),
+    name: z.string().min(2).max(60).optional(),
+    description: z.string().min(0).max(3000).optional(),
     isUnderNDA: z.boolean().optional(),
-    projectOwner: z.string().min(1).max(40),
+    projectOwner: z.string().min(1).max(80),
     type: z.enum([ProjectType.INTERNAL, ProjectType.EXTERNAL]).optional(),
     status: z
       .enum([
