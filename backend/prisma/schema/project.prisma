@@ -1,7 +1,7 @@
 model Project {
     id          String        @id @default(uuid())
-    name        String        @unique @db.VarChar(50)
-    description String        @db.VarChar(500)
+    name        String        @unique @db.VarChar(60)
+    description String        @db.VarChar(3000)
     type        ProjectType   @default(INTERNAL)
     status      ProjectStatus
     isUnderNDA  Boolean
