@@ -17,7 +17,6 @@ import { ProjectSkillSelections } from "./project-skill-selections"
 
 interface SkillProps {
   skills: Skill[]
-  existingSkills?: string[]
 }
 
 const projectTypeSetup = {
@@ -30,7 +29,7 @@ const languageSetup = {
   [ProjectLanguage.SWEDISH]: { text: "SE" },
 } as const
 
-export const ProjectDetailsForm = ({ skills, existingSkills }: SkillProps) => {
+export const ProjectDetailsForm = ({ skills }: SkillProps) => {
   const { control } = useFormContext()
 
   return (
@@ -220,7 +219,7 @@ export const ProjectDetailsForm = ({ skills, existingSkills }: SkillProps) => {
         />
       </Flex>
 
-      <ProjectSkillSelections existingSkills={existingSkills} skills={skills} />
+      <ProjectSkillSelections skills={skills} />
     </Stack>
   )
 }
