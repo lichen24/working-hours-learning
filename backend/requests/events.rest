@@ -10,7 +10,8 @@ Content-Type: application/json
     "description": "A weekend of coding and innovation.",
     "location": "EduCity",
     "eventTypeId": "TECH-CLUB",
-    "startDate": "2024-07-18T01:39:45Z"
+    "startDate": "2024-07-18T01:39:45Z",
+    "endDate": "2025-07-18T01:39:45Z"
 }
 
 ### create an event type
