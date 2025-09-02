@@ -12,6 +12,12 @@ interface RoleProps {
 }
 
 export const SelectRoles = ({ profile, setProfile, roles }: RoleProps) => {
+  // Map roles to RoleOnUser shape for dropdown values
+  const allRoleOptions: RoleOnUser[] = roles.map((role) => ({
+    id: role.id,
+    name: role.name,
+    isInterested: false,
+  }))
   const [selectedRoles, setSelectedRoles] = useState(
     profile.roles.filter((r) => r.isInterested === true)
   ) // roles that the user has set as interesting
@@ -50,8 +56,8 @@ export const SelectRoles = ({ profile, setProfile, roles }: RoleProps) => {
             Interested In Roles
           </FormLabel>
 
-          <MenuElement
-            values={roles}
+          <MenuElement<RoleOnUser>
+            values={allRoleOptions}
             selectedItems={selectedRoles}
             setSelectedItems={setSelectedRoles}
             profileData={profile}
@@ -65,8 +71,8 @@ export const SelectRoles = ({ profile, setProfile, roles }: RoleProps) => {
             Not Interested In Roles
           </FormLabel>
 
-          <MenuElement
-            values={roles}
+          <MenuElement<RoleOnUser>
+            values={allRoleOptions}
             selectedItems={selectedNotInterestedRoles}
             setSelectedItems={setSelectedNotInterestedRoles}
             profileData={profile}
@@ -84,6 +90,12 @@ interface SkillProps {
 }
 
 export const SelectSkills = ({ profile, setProfile, skills }: SkillProps) => {
+  // Map skills to SkillOnUser shape for dropdown values
+  const allSkillOptions: SkillOnUser[] = skills.map((skill) => ({
+    id: skill.id,
+    name: skill.name,
+    wantToLearn: false,
+  }))
   const [selectedSkills, setSelectedSkills] = useState(
     profile.skills.filter((s) => s.wantToLearn === false)
   ) // Skills that the user has set as learned
@@ -122,8 +134,8 @@ export const SelectSkills = ({ profile, setProfile, skills }: SkillProps) => {
             My Skills
           </FormLabel>
 
-          <MenuElement
-            values={skills}
+          <MenuElement<SkillOnUser>
+            values={allSkillOptions}
             selectedItems={selectedSkills}
             setSelectedItems={setSelectedSkills}
             profileData={profile}
@@ -137,8 +149,8 @@ export const SelectSkills = ({ profile, setProfile, skills }: SkillProps) => {
             Skills I Would Like To Learn
           </FormLabel>
 
-          <MenuElement
-            values={skills}
+          <MenuElement<SkillOnUser>
+            values={allSkillOptions}
             selectedItems={skillsToLearn}
             setSelectedItems={setSkillsToLearn}
             profileData={profile}

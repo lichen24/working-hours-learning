@@ -1,3 +1,4 @@
+import { CompetenceTrack } from "@/types/competence-track/response"
 import { RoleOnUser, SkillOnUser, User } from "@/types/user/response"
 import { SmallCloseIcon } from "@chakra-ui/icons"
 import {
@@ -14,7 +15,6 @@ import {
 import { Dispatch, SetStateAction, useState } from "react"
 import { BsChevronDown } from "react-icons/bs"
 import { IconBox } from "../../../components/icon-box"
-import { CompetenceTrack } from "@/types/competence-track/response"
 
 interface MenuWithIconProps {
   icon: React.ReactNode
@@ -134,25 +134,25 @@ export const MenuWithIcon = ({
   )
 }
 
-export interface MenuProps {
-  selectedItems: any
-  setSelectedItems: Dispatch<SetStateAction<any>>
-  values: any
+export interface MenuProps<T extends { id: string; name: string }> {
+  selectedItems: T[]
+  setSelectedItems: Dispatch<SetStateAction<T[]>>
+  values: T[]
   profileData: User
 }
 
-export const MenuElement = ({
+export function MenuElement<T extends { id: string; name: string }>({
   values,
   selectedItems,
   setSelectedItems,
   profileData,
-}: MenuProps) => {
-  const removeItem = (item: RoleOnUser) => {
-    setSelectedItems(selectedItems.filter((i: any) => i.id !== item.id))
+}: MenuProps<T>) {
+  function removeItem(item: T) {
+    setSelectedItems(selectedItems.filter((i) => i.id !== item.id))
   }
 
-  const handleMenuItemClick = (item: RoleOnUser) => {
-    if (selectedItems.some((i: RoleOnUser) => i.id === item.id)) {
+  function handleMenuItemClick(item: T) {
+    if (selectedItems.some((i) => i.id === item.id)) {
       removeItem(item)
       return
     }
@@ -177,34 +177,36 @@ export const MenuElement = ({
         <MenuList>
           <MenuOptionGroup
             type="checkbox"
-            value={selectedItems.map((i: any) => i.name)}
+            value={selectedItems.map((i) => i.name)}
           >
-            {values.map((value: any) => {
-              return (
-                <MenuItemOption
-                  value={value.name}
-                  key={value.id}
-                  onClick={() => handleMenuItemClick(value)}
-                  isDisabled={
-                    (profileData.roles.some(
-                      (role: RoleOnUser) => role.id === value.id
-                    ) ||
-                      profileData.skills.some(
-                        (skill: SkillOnUser) => skill.id === value.id
-                      )) &&
-                    !selectedItems.some((item: any) => item.id === value.id)
-                  }
-                >
-                  {value.name}
-                </MenuItemOption>
-              )
-            })}
+            <div style={{ maxHeight: "300px", overflowY: "auto" }}>
+              {values.map((value) => {
+                return (
+                  <MenuItemOption
+                    value={value.name}
+                    key={value.id}
+                    onClick={() => handleMenuItemClick(value)}
+                    isDisabled={
+                      (profileData.roles.some(
+                        (role: RoleOnUser) => role.id === value.id
+                      ) ||
+                        profileData.skills.some(
+                          (skill: SkillOnUser) => skill.id === value.id
+                        )) &&
+                      !selectedItems.some((item) => item.id === value.id)
+                    }
+                  >
+                    {value.name}
+                  </MenuItemOption>
+                )
+              })}
+            </div>
           </MenuOptionGroup>
         </MenuList>
       </Menu>
 
       <Flex minH={"50px"} w={"100%"} wrap={"wrap"}>
-        {selectedItems.map((value: any) => {
+        {selectedItems.map((value) => {
           return (
             <Button
               key={value.id}
