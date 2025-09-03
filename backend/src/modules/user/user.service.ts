@@ -299,6 +299,7 @@ const create = async (
       password: hash,
       user: {
         create: {
+          bio: "",
           ...userInput,
           studentProfile: {
             create: {
