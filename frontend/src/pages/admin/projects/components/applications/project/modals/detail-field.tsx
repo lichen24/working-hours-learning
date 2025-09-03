@@ -37,7 +37,6 @@ export const DetailField = ({
         borderRadius={borderRadius}
         borderWidth="1px"
         borderColor="gray.200"
-        overflow="hidden"
         fontSize={fontSize}
         h={h}
       >
@@ -45,10 +44,9 @@ export const DetailField = ({
           {title}
         </Text>
         <Text
+          pr="1rem"
           color="firma.shade"
-          overflow="hidden"
-          textOverflow="ellipsis"
-          whiteSpace="nowrap"
+          overflowY="scroll"
           flex="1"
           fontSize={fontSize}
           fontWeight={fontWeight}
