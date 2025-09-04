@@ -53,20 +53,16 @@ export const ApplicationDetailsModal = ({ application, onClose }: Props) => {
               title="Project Applied:"
               value={application.project.name}
             />
-            <Flex gap="1rem">
-              <DetailField
-                title="Group:"
-                value={
-                  application.applicant.studentProfile.studyTrack.shortName
-                }
-              />
-              <DetailField
-                title="Track:"
-                value={
-                  application.applicant.studentProfile.competenceTrack.fullName
-                }
-              />
-            </Flex>
+            <DetailField
+              title="Group:"
+              value={application.applicant.studentProfile.studyTrack.shortName}
+            />
+            <DetailField
+              title="Track:"
+              value={
+                application.applicant.studentProfile.competenceTrack.fullName
+              }
+            />
             <DetailField title="Role Applied:" value={application.role.name} />
           </Flex>
 
