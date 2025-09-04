@@ -42,7 +42,6 @@ export interface Members {
 
 export const ProjectModal = ({ closeModal, projectId, title }: Props) => {
   const [isLoading, setIsLoading] = useState(true)
-  const [existingSkills, setExistingSkills] = useState([""])
   const [existingMembers, setExistingMembers] = useState<Members[]>([])
 
   const queryClient = useQueryClient()
@@ -67,7 +66,6 @@ export const ProjectModal = ({ closeModal, projectId, title }: Props) => {
     const getProjectData = async () => {
       if (projectId) {
         const project = await projectAPI.getById(projectId)
-        setExistingSkills(project.skillsInProject.map((t) => t.id))
         setExistingMembers(
           project.projectMembers.map((t) => ({
             userId: t.userId,
@@ -222,10 +220,7 @@ export const ProjectModal = ({ closeModal, projectId, title }: Props) => {
                     flexDir="column"
                   >
                     <Flex gap={12} flex="1">
-                      <ProjectDetailsForm
-                        skills={skills}
-                        existingSkills={existingSkills}
-                      />
+                      <ProjectDetailsForm skills={skills} />
                       <ProjectMemberSelection
                         roles={roles}
                         existingMembers={existingMembers}
