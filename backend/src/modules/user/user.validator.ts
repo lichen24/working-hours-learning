@@ -107,7 +107,7 @@ const updateUserValidator = z.object({
     studyTrack: z.string().optional(),
     OldPassword: z.string().optional(),
     NewPassword: password.optional(),
-    bio: z.string().max(500).optional(),
+    bio: z.string().max(2500).optional(),
     discordUsername: z.string().nullable().optional(),
     linkedInLink: z.string().nullable().optional(),
     isAvailable: z.boolean().optional(),
