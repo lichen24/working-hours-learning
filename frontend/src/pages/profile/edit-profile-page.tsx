@@ -237,7 +237,7 @@ export const EditProfile = () => {
                   value={profileData.bio ?? ""}
                   maxH={"200px"}
                   width={"95%"}
-                  maxLength={500}
+                  maxLength={2500}
                   onChange={(event) =>
                     setProfileData((prev) => ({
                       ...prev,
