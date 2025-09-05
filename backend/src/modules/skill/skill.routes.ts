@@ -104,7 +104,7 @@ skillRouter.delete(
 
 // Remove many skills from a user by user ID
 skillRouter.delete(
-  "/remove-from-user/:userId/many",
+  "/remove-many-from-user/",
   authMiddleware.verifyOrThrow,
   validator(skillValidator.removeManySkillOnUserValidator),
   skillController.removeManySkillOnUserByUserId

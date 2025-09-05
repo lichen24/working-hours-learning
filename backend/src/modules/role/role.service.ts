@@ -153,9 +153,9 @@ const removeRoleOnUser = async (
   })
 }
 
-const removeManyRoleOnUser = async (roles: Prisma.RolesOnUserWhereInput[]) => {
+const removeManyRoleOnUser = async (input: Prisma.RolesOnUserWhereInput[]) => {
   await client.rolesOnUser.deleteMany({
-    where: { AND: roles },
+    where: { OR: input },
   })
 }
 

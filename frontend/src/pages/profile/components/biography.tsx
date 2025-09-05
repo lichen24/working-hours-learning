@@ -116,11 +116,16 @@ export const Biography = ({ profileId, bio, roles, skills }: Props) => {
         )}
       </Flex>
       <Flex justifyContent="center" gap="20px" mt="40px">
-        <Link to={"/profile/$profileId/change-password"} params={{ profileId }}>
-          <Button backgroundColor="firma.main" mt={"auto"}>
-            Change Password
-          </Button>
-        </Link>
+        {user?.id === profileId && (
+          <Link
+            to={"/profile/$profileId/change-password"}
+            params={{ profileId }}
+          >
+            <Button backgroundColor="firma.main" mt={"auto"}>
+              Change Password
+            </Button>
+          </Link>
+        )}
       </Flex>
     </Flex>
   )

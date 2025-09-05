@@ -157,16 +157,11 @@ const removeSkillOnUserByUserId = async (req: Request, res: Response) => {
 }
 
 const removeManySkillOnUserByUserId = async (req: Request, res: Response) => {
-  const body = req.body as z.infer<
+  const { data } = req.body as z.infer<
     typeof skillValidator.removeManySkillOnUserValidator
   >["body"]
 
-  const removals = body.skillIds.map((skill) => ({
-    userId: req.user!.userId,
-    skillId: skill,
-  }))
-
-  await skillService.removeManySkillOnUser(removals)
+  await skillService.removeManySkillOnUser(data)
 
   res.sendStatus(StatusCodes.NO_CONTENT)
 }

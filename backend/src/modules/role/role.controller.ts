@@ -124,16 +124,11 @@ const removeRoleOnUserByUserId = async (req: Request, res: Response) => {
 }
 
 const removeManyRoleOnUserByUserId = async (req: Request, res: Response) => {
-  const body = req.body as z.infer<
+  const { data } = req.body as z.infer<
     typeof roleValidator.removeManyRoleOnUserValidator
   >["body"]
 
-  const removals = body.roles.map((role) => ({
-    userId: req.user!.userId,
-    roleId: role,
-  }))
-
-  await roleService.removeManyRoleOnUser(removals)
+  await roleService.removeManyRoleOnUser(data)
 
   res.sendStatus(StatusCodes.NO_CONTENT)
 }

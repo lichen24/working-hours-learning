@@ -75,15 +75,16 @@ Content-Type: application/json
 }
 
 ### remove skills from user
-DELETE http://localhost:3001/api/v1/skill/remove-from-user/student/many
+DELETE http://localhost:3001/api/v1/skill/remove-many-from-user/
 Content-Type: application/json
 
-{
-    "skillIds": [
-        "leadership",
-        "react"
-    ]
+{"data":[{
+    "userId":"admin",
+    "skillId": 
+        "leadership"}]
 }
+    
+
 
 ### remove skill on role
 DELETE http://localhost:3001/api/v1/skills/remove-from-role/figma

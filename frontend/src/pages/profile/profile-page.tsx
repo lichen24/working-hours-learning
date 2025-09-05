@@ -143,7 +143,6 @@ export const Profile = () => {
                 label={"Has graduated?"}
               />
 
-              {/* TODO: Replace hardcoded student ID with backend data once available */}
               <IconText
                 text={user.studentProfile?.studentId ?? "-"}
                 icon={BsPerson}

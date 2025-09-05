@@ -70,11 +70,13 @@ const removeRoleOnUserValidator = z.object({
 })
 
 const removeManyRoleOnUserValidator = z.object({
-  params: z.object({
-    userId: z.string(),
-  }),
   body: z.object({
-    roles: z.string().array(),
+    data: z
+      .object({
+        userId: z.string(),
+        roleId: z.string(),
+      })
+      .array(),
   }),
 })
 

@@ -166,7 +166,7 @@ const removeManySkillOnUser = async (
   skills: Prisma.SkillsOnUserWhereInput[]
 ) => {
   await client.skillsOnUser.deleteMany({
-    where: { AND: skills },
+    where: { OR: skills },
   })
 }
 

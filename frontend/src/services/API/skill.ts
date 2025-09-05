@@ -185,20 +185,17 @@ const removeFromUser = async (
 }
 
 // Remove many skills from a user by user ID
-const removeManyFromUser = async (
-  userId: string,
-  userData: SkillDeleteManyUserPayload
-) => {
+const removeManyFromUser = async (userData: SkillDeleteManyUserPayload) => {
   try {
     const response = await API.delete<void>(
-      `/api/v1/skill/remove-from-user/${safePathParam(userId)}/many`,
+      `/api/v1/skill/remove-many-from-user`,
       {
         data: userData,
       }
     )
     return response.data
   } catch (error) {
-    console.error(`Failed to remove skills from user ID '${userId}':`, error)
+    console.error(`Failed to remove skills from user:`, error)
     throw error
   }
 }
