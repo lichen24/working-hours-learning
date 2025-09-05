@@ -40,24 +40,24 @@ export const EditProfile = () => {
 
   const removeRoles = async () => {
     const roleRemovals = {
-      roles: profile!.roles
+      data: profile!.roles
         .filter((role) => !profileData!.roles.some(({ id }) => id === role.id))
-        .map((role) => role.id),
+        .map((role) => ({ userId: profile.id, roleId: role.id })),
     }
 
-    await roleAPI.removeManyFromUser(profile!.id, roleRemovals)
+    await roleAPI.removeManyFromUser(roleRemovals)
   }
 
   const removeSkills = async () => {
     const skillRemovals = {
-      skillIds: profile!.skills
+      data: profile!.skills
         .filter(
           (skill) => !profileData!.skills.some(({ id }) => id === skill.id)
         )
-        .map((skill) => skill.id),
+        .map((skill) => ({ userId: profile.id, skillId: skill.id })),
     }
 
-    await skillAPI.removeManyFromUser(profile!.id, skillRemovals)
+    await skillAPI.removeManyFromUser(skillRemovals)
   }
 
   const addRoles = async () => {

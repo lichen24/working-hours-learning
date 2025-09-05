@@ -40,5 +40,5 @@ export interface SkillDeleteUserPayload {
 }
 
 export interface SkillDeleteManyUserPayload {
-  skillIds: string[]
+  data: { userId: string; skillId: string }[]
 }

@@ -136,21 +136,18 @@ const removeFromUser = async (
   }
 }
 
-// Remove a role from a user by user ID
-const removeManyFromUser = async (
-  userId: string,
-  roleData: RoleDeleteManyUserPayload
-) => {
+// Remove a many roles from a user
+const removeManyFromUser = async (roleData: RoleDeleteManyUserPayload) => {
   try {
     const response = await API.delete<void>(
-      `/api/v1/role/${safePathParam(userId)}/many`,
+      `/api/v1/role/remove/remove-many-from-user/`,
       {
         data: roleData,
       }
     )
     return response.data
   } catch (error) {
-    console.error(`Failed to remove role from user ID '${userId}':`, error)
+    console.error(`Failed to remove role from user ID :`, error)
     throw error
   }
 }

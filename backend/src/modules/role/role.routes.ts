@@ -81,9 +81,9 @@ roleRouter.delete(
   roleController.removeRoleOnUserByUserId
 )
 
-// Remove many roles from a user by user ID
+// Remove many roles from a user
 roleRouter.delete(
-  "/:userId/many",
+  "/remove/remove-many-from-user/",
   authMiddleware.verifyOrThrow,
   validator(roleValidator.removeManyRoleOnUserValidator),
   roleController.removeManyRoleOnUserByUserId

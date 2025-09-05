@@ -101,11 +101,13 @@ const removeSkillOnUserValidator = z.object({
 })
 
 const removeManySkillOnUserValidator = z.object({
-  params: z.object({
-    userId: z.string(),
-  }),
   body: z.object({
-    skillIds: z.string().array(),
+    data: z
+      .object({
+        userId: z.string(),
+        skillId: z.string(),
+      })
+      .array(),
   }),
 })
 

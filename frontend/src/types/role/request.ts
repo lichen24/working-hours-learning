@@ -22,7 +22,7 @@ export interface RoleDeleteUserPayload {
 }
 
 export interface RoleDeleteManyUserPayload {
-  roles: string[]
+  data: { userId: string; roleId: string }[]
 }
 
 export interface RoleDeletePayload {
