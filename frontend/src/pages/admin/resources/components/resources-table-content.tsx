@@ -60,21 +60,16 @@ export const ResourcesTableContent = () => {
         setSelectedFilters={setSelectedFilters}
         categories={{ categories }}
       />
-      {viewMode === "course" ? (
-        <ResourcesTable
-          data={resourcePageData.courseWise.data}
-          viewMode={viewMode}
-          selectedCategories={selectedFilters}
-          viewProfile={viewProfile}
-        />
-      ) : (
-        <ResourcesTable
-          data={resourcePageData.yearWise.data}
-          viewMode={viewMode}
-          selectedCategories={selectedFilters}
-          viewProfile={viewProfile}
-        />
-      )}
+      <ResourcesTable
+        data={
+          viewMode === "course"
+            ? resourcePageData.courseWise.data
+            : resourcePageData.yearWise.data
+        }
+        viewMode={viewMode}
+        selectedCategories={selectedFilters}
+        viewProfile={viewProfile}
+      />
       {openProfileModal && studentData && (
         <StudentProfileModal
           closeModal={closeProfile}

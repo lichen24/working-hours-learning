@@ -32,6 +32,7 @@ export interface StudentData {
 export interface StudentApplicationData {
   id: string
   status: string
+  priority: number
   project: {
     id: string
     name: string

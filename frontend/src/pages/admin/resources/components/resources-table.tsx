@@ -38,12 +38,15 @@ interface ApplicationsList {
 }
 
 const ListProjects = ({ projects }: ProjectList) => {
+  // making copy of projects, dont mutate original list.
+
+  const projectsCopy = [...projects]
   for (
-    let amountOfProjects = projects.length;
+    let amountOfProjects = projectsCopy.length;
     amountOfProjects < 3;
     amountOfProjects++
   ) {
-    projects.push({
+    projectsCopy.push({
       id: String(amountOfProjects),
       name: " -",
     })
@@ -51,7 +54,7 @@ const ListProjects = ({ projects }: ProjectList) => {
 
   return (
     <>
-      {projects.map((project) => (
+      {projectsCopy.map((project) => (
         <Td key={project.id}>{project.name}</Td>
       ))}
     </>
@@ -59,13 +62,17 @@ const ListProjects = ({ projects }: ProjectList) => {
 }
 
 const ListApplications = ({ applications }: ApplicationsList) => {
+  const sortedApplications = [...applications].sort(
+    (a, b) => a.priority - b.priority
+  )
   for (
-    let amountOfProjects = applications.length;
-    amountOfProjects < 3;
-    amountOfProjects++
+    let amountOfApplications = sortedApplications.length;
+    amountOfApplications < 3;
+    amountOfApplications++
   ) {
-    applications.push({
-      id: String(amountOfProjects),
+    sortedApplications.push({
+      id: String(amountOfApplications),
+      priority: amountOfApplications,
       status: "",
       project: { id: "-", name: " -" },
     })
@@ -73,7 +80,7 @@ const ListApplications = ({ applications }: ApplicationsList) => {
 
   return (
     <>
-      {applications.map((application) => (
+      {sortedApplications.map((application) => (
         <Td key={application.id}>{application.project.name}</Td>
       ))}
     </>

@@ -20,30 +20,22 @@ export const ResourcesControls = ({
   setSelectedFilters,
   categories,
 }: ResourcesControlsProps) => {
-  let title: string
-  if (viewMode === "course") {
-    title = "Courses"
-  } else {
-    title = "Years"
-  }
+  const title = viewMode === "course" ? "Courses" : "Years"
+
   return (
     <Flex justifyContent="space-between" alignItems="center" mt="3">
       <Flex alignItems="center" gap="7">
         <Button
-          pt="6"
-          pb="6"
-          pr="10"
-          pl="10"
+          px="10"
+          py="6"
           variant={viewMode === "course" ? "blue" : "outline"}
           onClick={() => setViewMode("course")}
         >
           Course-wise
         </Button>
         <Button
-          pt="6"
-          pb="6"
-          pr="10"
-          pl="10"
+          py="6"
+          px="10"
           variant={viewMode === "year" ? "blue" : "outline"}
           onClick={() => setViewMode("year")}
         >
