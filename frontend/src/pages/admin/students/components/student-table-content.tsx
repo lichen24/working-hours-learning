@@ -5,6 +5,7 @@ import { Student } from "@/types/user/response"
 import { displayErrorToast } from "@/utils/toast-manager"
 import { CheckIcon } from "@chakra-ui/icons"
 import { Checkbox, Flex, Img, Switch, Td, Text, Tr } from "@chakra-ui/react"
+import { Link } from "@tanstack/react-router"
 import { useState } from "react"
 import { StudentProfileModal } from "../../components/student-profile/student-profile-modal.tsx"
 import { GraduateStudentsModal } from "./graduate-students-modal"
@@ -77,7 +78,14 @@ export const StudentTableContent = ({
           </Td>
           <Td>{index + 1}</Td>
           <Td>
-            {student.user?.firstName} {student.user?.lastName}
+            <Link
+              to={"/admin/students/$studentId"}
+              params={{
+                studentId: student.id,
+              }}
+            >
+              {student.user?.firstName} {student.user?.lastName}
+            </Link>
           </Td>
           <Td>{student.username}</Td>
           <Td>
@@ -152,7 +160,14 @@ export const GraduatedStudentTableContent = ({
     <Tr key={student.id}>
       <Td>{index + 1}</Td>
       <Td>
-        {student.user?.firstName} {student.user?.lastName}
+        <Link
+          to={"/admin/students/$studentId"}
+          params={{
+            studentId: student.id,
+          }}
+        >
+          {student.user?.firstName} {student.user?.lastName}
+        </Link>
       </Td>
       <Td>{student.username}</Td>
       <Td>{student.user?.studentProfile?.studyTrack?.fullName}</Td>

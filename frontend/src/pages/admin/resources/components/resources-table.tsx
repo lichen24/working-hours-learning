@@ -20,6 +20,7 @@ import {
   Thead,
   Tr,
 } from "@chakra-ui/react"
+import { Link } from "@tanstack/react-router"
 
 interface ResourcesTableProps {
   data: CourseWiseData[] | YearWiseData[]
@@ -214,7 +215,16 @@ export const ResourcesTable = ({
               {course.students.map((student, index) => (
                 <Tr key={index}>
                   <Td>{index + 1}</Td>
-                  <Td>{student.name}</Td>
+                  <Td>
+                    <Link
+                      to={"/admin/students/$studentId"}
+                      params={{
+                        studentId: student.id,
+                      }}
+                    >
+                      {student.name}
+                    </Link>
+                  </Td>
                   <ListApplications applications={student.applications} />
                   {viewMode === "year" && (
                     <Td>{student.course?.name || "-"}</Td>
