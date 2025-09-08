@@ -63,7 +63,7 @@ const ListProjects = ({ projects }: ProjectList) => {
 
 const ListApplications = ({ applications }: ApplicationsList) => {
   const sortedApplications = [...applications].sort(
-    (a, b) => a.priority - b.priority
+    (a, b) => b.priority - a.priority
   )
   for (
     let amountOfApplications = sortedApplications.length;
