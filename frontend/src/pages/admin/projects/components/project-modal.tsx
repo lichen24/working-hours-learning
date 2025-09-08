@@ -42,7 +42,6 @@ export interface Members {
 
 export const ProjectModal = ({ closeModal, projectId, title }: Props) => {
   const [isLoading, setIsLoading] = useState(true)
-  const [existingMembers, setExistingMembers] = useState<Members[]>([])
 
   const queryClient = useQueryClient()
   const toast = useToast()
@@ -66,12 +65,12 @@ export const ProjectModal = ({ closeModal, projectId, title }: Props) => {
     const getProjectData = async () => {
       if (projectId) {
         const project = await projectAPI.getById(projectId)
-        setExistingMembers(
-          project.projectMembers.map((t) => ({
-            userId: t.userId,
-            roleId: t.roles[0].id,
-          }))
+
+        // show only active members with any active role
+        const filteredMembers = project.projectMembers.filter((m) =>
+          m.roles.some((r) => !r.leftAt)
         )
+
         let applicationDeadline = undefined
         if (project.applicationDeadline) {
           applicationDeadline = dayjs(project.applicationDeadline).format(
@@ -92,9 +91,9 @@ export const ProjectModal = ({ closeModal, projectId, title }: Props) => {
           isUnderNDA: project.isUnderNDA,
           status: project.status,
           projectOwner: project.projectOwner,
-          projectMembers: project.projectMembers.map((member) => ({
+          projectMembers: filteredMembers.map((member) => ({
             userId: member.userId,
-            roleId: member.roles[0].id,
+            roleId: member.roles.filter((r) => !r.leftAt)[0].id, // show first active role
           })),
           openPositionsOnProject: project.openPositionsOnProject.map((t) => ({
             roleId: t.roleId,
@@ -221,10 +220,7 @@ export const ProjectModal = ({ closeModal, projectId, title }: Props) => {
                   >
                     <Flex gap={12} flex="1">
                       <ProjectDetailsForm skills={skills} />
-                      <ProjectMemberSelection
-                        roles={roles}
-                        existingMembers={existingMembers}
-                      />
+                      <ProjectMemberSelection roles={roles} />
                       <ProjectPositions roles={roles} skills={skills} />
                     </Flex>
                   </ModalBody>

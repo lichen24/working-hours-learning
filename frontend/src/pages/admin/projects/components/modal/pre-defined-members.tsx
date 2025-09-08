@@ -2,7 +2,7 @@ import TrashIcon from "@/assets/admin-delete-icon.png"
 import { TextInput } from "@/components/text-input"
 import { userAPI } from "@/services/API/user"
 import { Role } from "@/types/role/response"
-import { UserAdminResponse } from "@/types/user/response"
+import { StudentAdminResponse } from "@/types/user/response"
 import {
   Button,
   Flex,
@@ -13,7 +13,6 @@ import {
   Stack,
 } from "@chakra-ui/react"
 import { useQuery } from "@tanstack/react-query"
-import { useEffect } from "react"
 import { Controller, useFieldArray, useFormContext } from "react-hook-form"
 import ReactSelect, { SingleValue } from "react-select"
 import { Members } from "../project-modal"
@@ -26,25 +25,22 @@ type OptionType = {
   value: string
   label: string
 }
-export const ProjectMemberSelection = ({
-  roles,
-  existingMembers,
-}: RoleProps) => {
+export const ProjectMemberSelection = ({ roles }: RoleProps) => {
   const { control } = useFormContext()
   const { fields, append, remove } = useFieldArray({
     control,
     name: "projectMembers",
   })
 
-  useEffect(() => {
-    append(existingMembers)
-  }, [append, existingMembers])
-
-  const { data: userData } = useQuery<UserAdminResponse>({
-    queryKey: ["users,"],
-    queryFn: () => userAPI.getAll(),
+  const { data: userData } = useQuery<StudentAdminResponse>({
+    queryKey: ["users"],
+    queryFn: () => userAPI.getAllStudents(),
   })
-  const users = userData?.data.map((data) => data.user) ?? []
+
+  const users =
+    userData?.data
+      .map((data) => data?.user)
+      .filter((user) => user?.studentProfile?.graduationDate === null) ?? []
 
   return (
     <Stack spacing={8} w="2xl" maxW="500px">
@@ -78,14 +74,14 @@ export const ProjectMemberSelection = ({
                 <ReactSelect
                   isSearchable={true}
                   options={users.map((user) => ({
-                    value: user.id,
-                    label: user.firstName + " " + user.lastName,
+                    value: user?.id ?? "",
+                    label: user?.firstName + " " + user?.lastName,
                   }))}
                   value={users
-                    .filter((user) => field.value?.includes(user.id))
+                    .filter((user) => field.value?.includes(user?.id))
                     .map((user) => ({
-                      value: user.id,
-                      label: user.firstName + " " + user.lastName,
+                      value: user?.id ?? "",
+                      label: user?.firstName + " " + user?.lastName,
                     }))}
                   onChange={(newValue: SingleValue<OptionType>) =>
                     field.onChange(newValue?.value)
