@@ -1,8 +1,8 @@
 import { Privilege } from "@/types/user/enums.ts"
 import { createFileRoute, redirect } from "@tanstack/react-router"
-import { Students } from "../../pages/admin/students/students.tsx"
+import { Students } from "../../../pages/admin/students/students.tsx"
 
-export const Route = createFileRoute("/admin/students")({
+export const Route = createFileRoute("/admin/students/")({
   beforeLoad: ({ context }) => {
     const user = context.auth.user
 

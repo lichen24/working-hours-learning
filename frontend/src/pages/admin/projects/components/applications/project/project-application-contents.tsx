@@ -5,6 +5,7 @@ import { Application } from "@/types/application/response"
 import { PaginationFilter } from "@/types/pagination/response"
 import { CloseIcon } from "@chakra-ui/icons"
 import { Divider, Flex, Img, Td, Tr } from "@chakra-ui/react"
+import { Link } from "@tanstack/react-router"
 import { useState } from "react"
 import { ApplicationPriorityConfig } from "./application-priority-dropdown"
 import { AcceptApplicationModal } from "./modals/accept-application-modal"
@@ -29,7 +30,14 @@ export const ProjectApplicationContents = ({ applications, filter }: Props) => {
         <Tr key={app.id}>
           <Td>{index + 1}</Td>
           <Td>
-            {app.applicant.firstName} {app.applicant.lastName}
+            <Link
+              to={"/admin/students/$studentId"}
+              params={{
+                studentId: app.applicant.id,
+              }}
+            >
+              {app.applicant.firstName} {app.applicant.lastName}
+            </Link>
           </Td>
           <Td>{app.applicant.studentProfile.studyTrack.shortName}</Td>
           <Td>{app.applicant.studentProfile.competenceTrack.fullName}</Td>

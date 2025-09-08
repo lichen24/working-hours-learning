@@ -12,7 +12,7 @@ import {
   Thead,
   Tr,
 } from "@chakra-ui/react"
-import { useRouter } from "@tanstack/react-router"
+import { Link, useRouter } from "@tanstack/react-router"
 import { useCallback, useState } from "react"
 import { ConfirmationModal } from "../../components/confirmation-modal"
 
@@ -105,7 +105,16 @@ export const ProjectMemberTable = ({ members, status, projectId }: Props) => {
         <Tbody>
           {filteredMembers.map((member, index) => (
             <Tr key={index}>
-              <Td>{member.firstName + " " + member.lastName}</Td>
+              <Td>
+                <Link
+                  to={"/admin/students/$studentId"}
+                  params={{
+                    studentId: member.userId,
+                  }}
+                >
+                  {member.firstName + " " + member.lastName}
+                </Link>
+              </Td>
               <Td>
                 {member.roles.map((role, idx) =>
                   idx !== member.roles.length - 1 ? role.name + ", " : role.name
