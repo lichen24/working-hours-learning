@@ -18,8 +18,8 @@ import {
   hardcodedSampleUsers,
   hardcodedSkills,
   hardcodedStudyTracks,
+  hardCodedSuperAdmin,
 } from "./data"
-import { hardCodedSuperAdmin } from "./production/data"
 import { generateReservables } from "./varausapp-data"
 
 const main = async () => {
