@@ -19,6 +19,9 @@ const PASSWORD = bcrypt.hashSync("password", 10)
 
 export type CreateUserSeed = Prisma.UserCreateInput & { account: Account }
 export type CreateManagementOnUserSeed = ManagementOnUser
+export type CreateSuperAdmin = Prisma.SudoCreateInput & {
+  account: Omit<Account, "id">
+}
 
 export type CreateOpenPositionSeed =
   Prisma.OpenPositionsOnProjectUncheckedCreateInput
@@ -195,6 +198,18 @@ export function generateFakeOpenPositions(projects, roles) {
 export const hardCodedRandomizedProjects = generateFakeProjects(20)
 
 export const hardcodedFakeUsers = generateFakeStudents(40)
+
+export const hardCodedSuperAdmin: CreateSuperAdmin = {
+  account: {
+    isEmailConfirmed: true,
+    username: faker.internet.userName(),
+    password: faker.internet.password({ length: 39 }),
+    privilege: "SUPERADMIN",
+    lastLogin: null,
+    updatedAt: new Date(),
+    createdAt: new Date(),
+  },
+}
 
 export const hardcodedSampleUsers: Omit<CreateUserSeed, "isAvailable">[] = [
   {
