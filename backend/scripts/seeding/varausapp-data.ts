@@ -5,6 +5,7 @@ const itemNames = [
   "iPhone",
   "iPad",
   "Jabra",
+  "Jabra 2",
   "Apple Workstation",
   "Microphone Lark M2",
 ]
