@@ -35,6 +35,7 @@ export const ProjectApplicationTable = ({ projectId }: Project) => {
   const applications = applicationResponse?.applications ?? []
   const count = applicationResponse?.countOfApplication ?? 0
   const declined = filter.status === ApplicationStatus.REJECTED
+  const accepted = filter.status === ApplicationStatus.ACCEPTED
   const [sortDir, setSortDir] = useState<"asc" | "desc">("asc")
 
   const sortBy = (header: string) => {
@@ -63,7 +64,10 @@ export const ProjectApplicationTable = ({ projectId }: Project) => {
     { title: "Name" },
     { title: "Group" },
     { title: "Track" },
-    { title: declined ? "Declined on" : "Applied on", icon: true },
+    {
+      title: declined ? "Declined on" : accepted ? "Accepted on" : "Applied on",
+      icon: true,
+    },
     { title: "Role", icon: true },
     { title: "Skills" },
     { title: "Application" },
