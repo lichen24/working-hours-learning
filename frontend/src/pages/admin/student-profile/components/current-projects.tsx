@@ -1,19 +1,10 @@
 import { Route } from "@/routes/admin/students/$studentId"
 import { Flex, Table, Tbody, Td, Text, Th, Thead, Tr } from "@chakra-ui/react"
-import { useQuery } from "@tanstack/react-query"
-import { roleAPI } from "@/services/API/role"
 import { ProjectTypeTag } from "./project-tags"
 
 export const CurrentProjects = () => {
   const { projects } = Route.useLoaderData()
   const border = "1px solid #E9ECEF"
-
-  const { data: roles } = useQuery({
-    queryKey: ["roles"],
-    queryFn: () => roleAPI.getAll(),
-  })
-
-  const roleMap = new Map(roles?.data.map((role) => [role.id, role.name]) ?? [])
 
   const tableHeaders = [
     { title: "Project Name" },
@@ -50,9 +41,7 @@ export const CurrentProjects = () => {
             {projects.map((project) => (
               <Tr key={project.name}>
                 <Td border={border}>{project.name}</Td>
-                <Td border={border}>
-                  {project.roles.map((roleId) => roleMap.get(roleId))}
-                </Td>
+                <Td border={border}>{project.roleNames}</Td>
                 <Td border={border}>
                   <ProjectTypeTag type={project.type} />
                 </Td>
