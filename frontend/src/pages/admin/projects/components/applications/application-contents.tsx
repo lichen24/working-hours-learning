@@ -51,7 +51,7 @@ export const ApplicationContents = ({
         <Td>
           {project.projectManagers.map((manager) => manager.name).join(", ")}
         </Td>
-        <Td>{project.technologies}</Td>
+        <Td>{project.technologies.map((t) => t).join(", ")}</Td>
         <Td>{languages}</Td>
         <Td>
           <Box h="full" w="full">
