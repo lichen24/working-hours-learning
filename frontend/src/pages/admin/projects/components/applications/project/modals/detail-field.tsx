@@ -46,7 +46,7 @@ export const DetailField = ({
         <Text
           pr="1rem"
           color="firma.shade"
-          overflowY="scroll"
+          overflowY="auto"
           flex="1"
           fontSize={fontSize}
           fontWeight={fontWeight}
