@@ -1,4 +1,3 @@
-import { GetScrumMaster } from "@/pages/projects/components/get-scrum-master"
 import { Route } from "@/routes/admin/projects/$projectId"
 import {
   Box,
@@ -53,9 +52,9 @@ export const InfoBox = () => {
         </Flex>
         <Divider w="85%" alignSelf={"center"} />
         <Flex ml={"5"} mt={"5"}>
-          <Box>
+          <Box pb={"5"}>
             <Text color="#8385A4">Scrum master:</Text>
-            <GetScrumMaster project={project} />
+            <Text mt={"3"}>{project.scrumMaster ?? "-"}</Text>
           </Box>
         </Flex>
         <Box px="15px">

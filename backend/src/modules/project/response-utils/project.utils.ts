@@ -50,6 +50,11 @@ const projectSelectInput = Prisma.validator<Prisma.ProjectSelect>()({
             },
           },
         },
+        orderBy: {
+          role: {
+            name: "asc",
+          },
+        },
       },
     },
   },
@@ -93,7 +98,11 @@ const adminProjectSelectInput = Prisma.validator<Prisma.ProjectSelect>()({
     select: {
       _count: { select: { projectMembers: { where: { leftAt: null } } } },
       projectMembers: {
-        where: { roleId: "manager" },
+        where: {
+          role: {
+            name: "Scrum Master",
+          },
+        },
         select: {
           leftAt: true,
           user: { select: { firstName: true, lastName: true, id: true } },
@@ -222,8 +231,18 @@ const projectResponseMap = (project: PrismaProjectPayload) => {
     })
   })
 
-  const projectMembers: ProjectMemberMapped[] = Array.from(membersMap.values())
+  const getCurrentScrumMaster = (projectMembers: ProjectMemberMapped[]) => {
+    const currentScrumMaster = projectMembers.find((member) =>
+      member.roles.some(
+        (role) => role.name === "Scrum Master" && role.leftAt === null
+      )
+    )
+    if (currentScrumMaster) {
+      return currentScrumMaster.firstName + " " + currentScrumMaster.lastName
+    }
+  }
 
+  const projectMembers: ProjectMemberMapped[] = Array.from(membersMap.values())
   const now = new Date()
   const overdue =
     project.endDate != null &&
@@ -237,6 +256,7 @@ const projectResponseMap = (project: PrismaProjectPayload) => {
     type: project.type,
     status: project.status,
     projectOwner: project.projectOwner,
+    scrumMaster: getCurrentScrumMaster(projectMembers),
     languages: project.languages.map((language) => language.language),
 
     projectMembers,

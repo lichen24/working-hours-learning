@@ -81,6 +81,7 @@ export interface Project {
   name: string
   description: string
   projectOwner: string
+  scrumMaster: string
   type: ProjectType
   status: ProjectStatus
   languages: LanguageOnProject[]
