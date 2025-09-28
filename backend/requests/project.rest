@@ -11,7 +11,7 @@ GET http://localhost:3001/api/v1/project/project_one/open-positions
 GET http://localhost:3001/api/v1/project/project-notes
 
 ### Get a project by its ID
-GET http://localhost:3001/api/v1/project/ee9ce6e3-a146-4407-b7ab-a3a569c895c7
+GET http://localhost:3001/api/v1/project/e714b150-ca1f-4ce9-a666-c0df9e3dfbf3
 
 ### Get project notes by project ID
 GET http://localhost:3001/api/v1/project/project-notes/project_four

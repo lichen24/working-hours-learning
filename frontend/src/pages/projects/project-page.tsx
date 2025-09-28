@@ -160,30 +160,7 @@ export const ProjectPage = () => {
             <Text color={"firma.shade"} pr={2}>
               Scrum master:
             </Text>
-
-            {project.projectMembers.length ? (
-              project.projectMembers.map(
-                ({ userId, roles, firstName, lastName }) => {
-                  // Check if this user has at least one active "scrum master" role
-                  const hasActiveScrumMaster = roles.some(
-                    (role) =>
-                      role.name.toLowerCase() === "scrum master" &&
-                      role.status.toLowerCase() === "active"
-                  )
-
-                  if (hasActiveScrumMaster) {
-                    return (
-                      <Text key={userId} pr={4}>
-                        {firstName} {lastName}
-                      </Text>
-                    )
-                  }
-                  return null
-                }
-              )
-            ) : (
-              <Text>-</Text>
-            )}
+            <Text>{project.scrumMaster ?? "Not yet selected"}</Text>
           </Flex>
 
           <Spacer />
