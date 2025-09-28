@@ -64,6 +64,22 @@ export const ProjectApplicationControls = ({
           Declined Applications
         </Button>
 
+        <Button
+          py="1.5rem"
+          px="1.5rem"
+          onClick={() =>
+            setFilter((prev) => ({
+              ...prev,
+              status: ApplicationStatus.ACCEPTED,
+            }))
+          }
+          variant={
+            filter.status === ApplicationStatus.ACCEPTED ? "primary" : "white"
+          }
+        >
+          Accepted Applications
+        </Button>
+
         <ApplicationPriorityDropdown
           selected={selectedPriority}
           onSelect={handlePrioritySelect}

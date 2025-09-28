@@ -19,6 +19,7 @@ interface Props {
 
 export const ProjectApplicationContents = ({ applications, filter }: Props) => {
   const declined = filter.status === ApplicationStatus.REJECTED
+  const accepted = filter.status === ApplicationStatus.ACCEPTED
   const [applicationData, setApplicationData] = useState<Application>()
   const [applicationId, setApplicationId] = useState("")
   const [openDetailsModal, setOpenDetailsModal] = useState(false)
@@ -60,17 +61,21 @@ export const ProjectApplicationContents = ({ applications, filter }: Props) => {
                   setApplicationData(app)
                 }}
               />
-              <Divider orientation="vertical" />
-              <Img
-                src={CheckedIcon}
-                alt="Accept application icon"
-                h="20px"
-                cursor="pointer"
-                onClick={() => {
-                  setOpenAcceptModal(true)
-                  setApplicationId(app.id)
-                }}
-              />
+              {!accepted && (
+                <>
+                  <Divider orientation="vertical" />
+                  <Img
+                    src={CheckedIcon}
+                    alt="Accept application icon"
+                    h="20px"
+                    cursor="pointer"
+                    onClick={() => {
+                      setOpenAcceptModal(true)
+                      setApplicationId(app.id)
+                    }}
+                  />
+                </>
+              )}
               {!declined && (
                 <>
                   <Divider orientation="vertical" />
