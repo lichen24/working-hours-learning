@@ -44,7 +44,7 @@ export const ProjectHistory = () => {
                 <Td border={border}>
                   <ProjectStatusTag status={project.status} />
                 </Td>
-                <Td border={border}>{project.roles}</Td>
+                <Td border={border}>{project.roleNames}</Td>
                 <Td border={border}>
                   <Flex w="full">
                     <ProjectDateTag dateText="From" date={project.joinedAt} />

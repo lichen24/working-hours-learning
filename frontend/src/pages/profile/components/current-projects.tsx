@@ -5,6 +5,7 @@ import { ProjectTypeTag } from "./project-type-tag"
 export const CurrentProjects = () => {
   const { projects } = Route.useLoaderData()
   const border = "1px solid #E9ECEF"
+
   const tableHeaders = [
     { title: "Project Name" },
     { title: "Role" },
@@ -40,7 +41,7 @@ export const CurrentProjects = () => {
             {projects.map((project) => (
               <Tr key={project.name}>
                 <Td border={border}>{project.name}</Td>
-                <Td border={border}>{project.roles}</Td>
+                <Td border={border}>{project.roleNames}</Td>
                 <Td border={border}>
                   <ProjectTypeTag type={project.type} />
                 </Td>

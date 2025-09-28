@@ -232,7 +232,17 @@ const getProjectByUserId = async (
         include: {
           projectMembers: {
             where: { userId: input.userId },
-            select: { roleId: true, joinedAt: true, leftAt: true },
+            select: {
+              roleId: true,
+              joinedAt: true,
+              leftAt: true,
+              role: {
+                select: {
+                  id: true,
+                  name: true,
+                },
+              },
+            },
           },
         },
       },

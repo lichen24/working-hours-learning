@@ -69,7 +69,7 @@ export const StudentProfileModal = ({ closeModal, studentData }: Props) => {
       <ProjectRow
         key={project.name}
         title={project.name}
-        value={project.roles.join(", ")}
+        value={project.roleNames.join(", ")}
       />
     ))
   }
