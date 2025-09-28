@@ -43,6 +43,7 @@ PUT http://localhost:3001/api/v1/application/application_3
 Content-Type: application/json
 
 {
+    "roleId": "backend",
     "priority": 0,
     "body": "Ipsum"
 }

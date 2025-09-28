@@ -1,5 +1,6 @@
 import { toastBaseConfig } from "@/config/toast"
 import { projectAPI } from "@/services/API/project"
+import { ApplicationUpdatePayload } from "@/types/application/request"
 import { Application } from "@/types/application/response"
 import { OpenPositionOnProject } from "@/types/project/response"
 import { displayErrorToast } from "@/utils/toast-manager"
@@ -25,7 +26,7 @@ interface EditApplication {
   isOpen: boolean
   onClose: () => void
   application: Application
-  onSave: (updatedApplication: Application) => void
+  onSave: (id: string, updatedApplication: ApplicationUpdatePayload) => void
   usedPriorities: number[]
 }
 
@@ -44,7 +45,7 @@ export const EditApplicationModal = ({
   const toast = useToast()
 
   const [localApplication, setLocalApplication] = useState({
-    position: application.role.name,
+    roleId: "",
     body: "",
     priority: 0,
   })
@@ -68,7 +69,7 @@ export const EditApplicationModal = ({
 
     if (isOpen) {
       setLocalApplication({
-        position: application.role.name || "",
+        roleId: application.role.id || "",
         body: application.body || "",
         priority: application.priority || 0,
       })
@@ -77,6 +78,7 @@ export const EditApplicationModal = ({
   }, [isOpen, application])
 
   const handleChange = (field: string, value: unknown) => {
+    console.log("field and value: ", field, value)
     setLocalApplication((prev) => ({
       ...prev,
       [field]: value,
@@ -84,9 +86,9 @@ export const EditApplicationModal = ({
   }
 
   const handleSave = () => {
-    const { position, body, priority } = localApplication
+    const { roleId, body, priority } = localApplication
 
-    if (!position || !body || priority > 2 || priority < 0) {
+    if (!roleId || !body || priority > 2 || priority < 0) {
       toast({
         ...toastBaseConfig.error,
         title: "Incomplete form",
@@ -108,10 +110,7 @@ export const EditApplicationModal = ({
       return
     }
 
-    onSave({
-      ...application,
-      ...localApplication,
-    })
+    onSave(application.id, localApplication)
 
     toast({
       ...toastBaseConfig.success,
@@ -135,12 +134,12 @@ export const EditApplicationModal = ({
             <FormControl isRequired>
               <FormLabel fontWeight="700">Select Position</FormLabel>
               <Select
-                value={localApplication.position}
-                onChange={(e) => handleChange("position", e.target.value)}
+                value={localApplication.roleId}
+                onChange={(e) => handleChange("roleId", e.target.value)}
                 borderRadius="40px"
               >
                 {openPositions.map((pos) => (
-                  <option key={pos.id} value={pos.id}>
+                  <option key={pos.roleId} value={pos.roleId}>
                     {pos.role}
                   </option>
                 ))}
