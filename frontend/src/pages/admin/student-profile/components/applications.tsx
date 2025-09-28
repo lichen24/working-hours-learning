@@ -131,7 +131,7 @@ export const Applications = () => {
                     </Td>
                     <Td border={border} py="2" pl="2" fontSize="15px">
                       <Link
-                        to={"/projects/$projectId"}
+                        to={"/admin/projects/$projectId"}
                         params={{ projectId: application.project.id }}
                       >
                         {application.project.name}
@@ -285,7 +285,7 @@ export const Applications = () => {
                     </Td>
                     <Td border={border} py="2" pl="2" fontSize="15px">
                       <Link
-                        to={"/projects/$projectId"}
+                        to={"/admin/projects/$projectId"}
                         params={{ projectId: application.project.id }}
                       >
                         {application.project.name}
@@ -324,7 +324,7 @@ export const Applications = () => {
                     </Td>
                     <Td border={border} py="2" pl="2" fontSize="15px">
                       <Link
-                        to={"/projects/$projectId"}
+                        to={"/admin/projects/$projectId"}
                         params={{ projectId: application.project.id }}
                       >
                         {application.project.name}

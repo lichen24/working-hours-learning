@@ -17,13 +17,15 @@ export const Route = createFileRoute("/admin/students/$studentId/")({
     }
   },
   loader: async ({ params }) => {
-    const [user, applications, projects, projectHistory] = await Promise.all([
-      userAPI.getById(params.studentId, FormatType.FULL),
-      applicationAPI.getByUserId(params.studentId),
-      projectAPI.getByUserId(params.studentId, "current"),
-      projectAPI.getByUserId(params.studentId, "history"),
-    ])
-    return { user, applications, projects, projectHistory }
+    const [user, applications, projects, currentProjects, projectHistory] =
+      await Promise.all([
+        userAPI.getById(params.studentId, FormatType.FULL),
+        applicationAPI.getByUserId(params.studentId),
+        projectAPI.getAll(),
+        projectAPI.getByUserId(params.studentId, "current"),
+        projectAPI.getByUserId(params.studentId, "history"),
+      ])
+    return { user, applications, projects, currentProjects, projectHistory }
   },
   pendingComponent: Loading,
   component: StudentProfile,

@@ -42,6 +42,7 @@ const userProjectResponseMap = (project: PrismaProjectPayload) => {
 
   return {
     // Basic information
+    id: project.id,
     name: project.name,
     type: project.type,
     status: project.status,
