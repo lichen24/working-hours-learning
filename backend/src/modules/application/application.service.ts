@@ -250,7 +250,7 @@ const createApplication = async (
 
 const updateApplicationById = async (
   unique: Prisma.ApplicationsOnProjectWhereUniqueInput,
-  input: Pick<Prisma.ApplicationsOnProjectCreateInput, "priority" | "body">
+  input: Prisma.ApplicationsOnProjectUncheckedUpdateInput
 ) => {
   const existingApplication =
     await client.applicationsOnProject.findUniqueOrThrow({
@@ -283,14 +283,16 @@ const updateApplicationById = async (
     const application = existingApplications[i]
 
     if (application && application.id === existingApplication.id) {
-      application.priority = input.priority
-      application.body = input.body
+      const priority = input.priority
+      const body = input.body
+      const roleId = input.roleId
 
       await client.applicationsOnProject.update({
         where: { id: application.id },
         data: {
-          priority: application.priority,
-          body: application.body,
+          priority: priority,
+          body: body,
+          roleId: roleId,
         },
       })
       break

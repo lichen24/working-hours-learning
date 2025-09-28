@@ -1,4 +1,5 @@
 import { applicationAPI } from "@/services/API/application"
+import { ApplicationUpdatePayload } from "@/types/application/request"
 import { Application } from "@/types/application/response"
 import { displayErrorToast } from "@/utils/toast-manager"
 import { DeleteIcon, EditIcon } from "@chakra-ui/icons"
@@ -14,6 +15,7 @@ import {
   Thead,
   Tr,
 } from "@chakra-ui/react"
+import { useQuery, useQueryClient } from "@tanstack/react-query"
 import { Link } from "@tanstack/react-router"
 import { useState } from "react"
 import declined from "../../../assets/iconizer-close-circle.svg"
@@ -22,11 +24,20 @@ import { Route } from "../../../routes/_auth/profile.$profileId/index"
 import { DeleteConfirmationModal } from "./delete-confirmation-modal"
 import { EditApplicationModal } from "./edit-application"
 
-export const OpenApplications = () => {
-  const { applications } = Route.useLoaderData()
+const applicationQuery = (userId: string) => ({
+  queryKey: ["applications", userId],
+  queryFn: () => applicationAPI.getByUserId(userId),
+})
 
-  const [allApplications, setAllApplications] =
-    useState<Application[]>(applications)
+export const OpenApplications = () => {
+  const { user } = Route.useLoaderData()
+  const queryClient = useQueryClient()
+
+  const { data: applications } = useQuery<Application[]>(
+    applicationQuery(user.id)
+  )
+  const allApplications = applications ?? []
+
   const [isDeleteModalOpen, setDeleteModalOpen] = useState(false)
   const [applicationDelete, setApplicationDelete] = useState<string | null>(
     null
@@ -45,9 +56,10 @@ export const OpenApplications = () => {
     if (applicationDelete) {
       try {
         await applicationAPI.deleteById(applicationDelete)
-        setAllApplications((prev) =>
-          prev.filter((app) => app.id !== applicationDelete)
-        )
+
+        queryClient.invalidateQueries({
+          queryKey: ["applications"],
+        })
       } catch (error) {
         displayErrorToast(error, null)
       } finally {
@@ -62,13 +74,16 @@ export const OpenApplications = () => {
     setEditModalOpen(true)
   }
 
-  const saveEdit = async (updatedApplication: Application) => {
-    await applicationAPI.updateById(updatedApplication.id, updatedApplication)
-    setAllApplications((prev) =>
-      prev.map((app) =>
-        app.id === updatedApplication.id ? updatedApplication : app
-      )
-    )
+  const saveEdit = async (
+    id: string,
+    updatedApplication: ApplicationUpdatePayload
+  ) => {
+    await applicationAPI.updateById(id, updatedApplication)
+
+    queryClient.invalidateQueries({
+      queryKey: ["applications"],
+    })
+
     setEditModalOpen(false)
   }
 

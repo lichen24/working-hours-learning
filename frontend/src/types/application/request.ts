@@ -5,6 +5,7 @@ export interface ApplicationCreatePayload {
 }
 
 export interface ApplicationUpdatePayload {
+  roleId: string
   priority: number
   body: string
 }

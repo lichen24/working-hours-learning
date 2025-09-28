@@ -62,6 +62,7 @@ const createApplicationValidator = z.object({
 
 const updateApplicationValidator = z.object({
   body: z.object({
+    roleId: z.string(),
     priority: z
       .number()
       .min(0, '"priority" must be greater than or equal to 0')
