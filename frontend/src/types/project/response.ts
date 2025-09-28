@@ -130,6 +130,7 @@ export interface StudentOnProject {
   joinedAt: Date
   leftAt: Date | null
   name: string
+  id: string
   roles: string[]
   roleNames: string[]
   type: ProjectType

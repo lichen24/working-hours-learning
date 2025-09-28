@@ -1,5 +1,6 @@
 import { Route } from "@/routes/_auth/profile.$profileId"
 import { Flex, Table, Tbody, Td, Text, Th, Thead, Tr } from "@chakra-ui/react"
+import { Link } from "@tanstack/react-router"
 import { ProjectTypeTag } from "./project-type-tag"
 
 export const CurrentProjects = () => {
@@ -40,8 +41,15 @@ export const CurrentProjects = () => {
           <Tbody bg="white">
             {projects.map((project) => (
               <Tr key={project.name}>
-                <Td border={border}>{project.name}</Td>
-                <Td border={border}>{project.roleNames}</Td>
+                <Td border={border}>
+                  <Link
+                    to={"/projects/$projectId"}
+                    params={{ projectId: project.id }}
+                  >
+                    {project.name}
+                  </Link>
+                </Td>
+                <Td border={border}>{project.roleNames.join(", ")}</Td>
                 <Td border={border}>
                   <ProjectTypeTag type={project.type} />
                 </Td>
