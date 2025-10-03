@@ -1,3 +1,5 @@
+# Changes made here does not affect production
+# Only for development 
 services:
   db:
     image: postgres:latest
