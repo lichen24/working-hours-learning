@@ -5,13 +5,13 @@ set -e
 if [ -f "./backend/docker-compose.yaml" ] && docker ps | grep -q "postgres"; then
     echo "Docker PostgreSQL container running."
     DB_PROVIDER="postgresql"
-    DB_URI="postgres:password@localhost:5432/projectgate"
+    DB_URI="postgres:password@localhost:5435/projectgate"
 else
     # Fallback if user wants to use manual configuration instead
     if [ $# -lt 2 ]; then
         echo "Please give provider and database URI as parameters"
-        echo "Example 1: ./setup.sh postgresql root@localhost:5432/projectgate"
-        echo "Example 2 with password: ./setup.sh postgresql postgres:password@localhost:5432/projectgate"
+        echo "Example 1: ./setup.sh postgresql root@localhost:5435/projectgate"
+        echo "Example 2 with password: ./setup.sh postgresql postgres:password@localhost:5435/projectgate"
         exit 1
     fi
     DB_PROVIDER=$1
