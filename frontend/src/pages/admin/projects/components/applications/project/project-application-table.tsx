@@ -4,6 +4,7 @@ import { ApplicationStatus } from "@/types/application/enums"
 import { ApplicationsPaginated } from "@/types/application/response"
 import { PaginationFilter } from "@/types/pagination/response"
 import { keepPreviousData, useQuery } from "@tanstack/react-query"
+import { useNavigate, useSearch } from "@tanstack/react-router"
 import { useEffect, useState } from "react"
 import { ProjectApplicationContents } from "./project-application-contents"
 import { ProjectApplicationControls } from "./project-application-controls"
@@ -23,8 +24,10 @@ interface Project {
 }
 
 export const ProjectApplicationTable = ({ projectId }: Project) => {
-  const [offset, setOffset] = useState<number>(0)
-  const [take, setTake] = useState<number>(10)
+  const navigate = useNavigate()
+  const search = useSearch({ strict: false })
+  const { page = 1, take = 10 } = search
+  const offset = (Number(page) - 1) * take
   const [filter, setFilter] = useState<PaginationFilter>({
     status: ApplicationStatus.OPEN,
     project: projectId,
@@ -51,13 +54,13 @@ export const ProjectApplicationTable = ({ projectId }: Project) => {
       sortBy,
       orderBy: newSortDir,
     }))
-    setOffset(0)
+    navigate({ to: ".", search: { page: 1 } })
   }
 
-  // Reset offset if filter or take changes
+  // Reset to page 1 if filter changes
   useEffect(() => {
-    setOffset(0)
-  }, [filter, take])
+    navigate({ to: ".", search: { ...search, page: 1 } })
+  }, [filter])
 
   const headers = [
     { title: "No" },
@@ -80,11 +83,7 @@ export const ProjectApplicationTable = ({ projectId }: Project) => {
       <AdminTable
         headers={headers}
         controls={
-          <ProjectApplicationControls
-            setTake={setTake}
-            filter={filter}
-            setFilter={setFilter}
-          />
+          <ProjectApplicationControls filter={filter} setFilter={setFilter} />
         }
         contents={
           <ProjectApplicationContents
@@ -96,7 +95,6 @@ export const ProjectApplicationTable = ({ projectId }: Project) => {
           offset,
           take,
           count,
-          setOffset,
         }}
         onSort={sortBy}
       />

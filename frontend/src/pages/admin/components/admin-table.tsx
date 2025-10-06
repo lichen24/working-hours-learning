@@ -17,10 +17,9 @@ import React from "react"
 import OrderIcon from "../../../assets/admin-order-icon.png"
 
 interface PaginatorProps {
-  offset: number
   take: number
   count: number
-  setOffset: (offset: number) => void
+  offset: number
 }
 
 interface Props {
@@ -110,10 +109,9 @@ export const AdminTable = ({
           </Table>
         </Box>
         <DynamicPaginator
-          offset={pagination.offset}
           take={pagination.take}
           count={pagination.count}
-          setOffset={pagination.setOffset}
+          offset={pagination.offset}
         />
       </Flex>
     </Box>

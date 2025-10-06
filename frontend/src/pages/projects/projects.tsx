@@ -10,7 +10,7 @@ import { Role } from "@/types/role/response"
 import { Skill } from "@/types/skill/response"
 import { Flex, Heading, Icon, Text } from "@chakra-ui/react"
 import { keepPreviousData, useQuery } from "@tanstack/react-query"
-import { Link } from "@tanstack/react-router"
+import { Link, useSearch } from "@tanstack/react-router"
 import dayjs from "dayjs"
 import { useEffect, useState } from "react"
 import { BsCalendar, BsCode, BsGear, BsList, BsPeople } from "react-icons/bs"
@@ -48,7 +48,11 @@ const languageQuery = () => ({
 })
 
 export const Projects = () => {
-  const [offset, setOffset] = useState<number>(0)
+  const search = useSearch({ strict: false })
+  const { page = 1 } = search
+  const take = 10
+  const offset = (Number(page) - 1) * take
+
   const [sortingValues, setSortingValues] = useState<string[]>([])
   const [nameSearchValue, setNameSearchValue] = useState<string>("")
   // Only these one are matching to the filtering values
@@ -235,9 +239,8 @@ export const Projects = () => {
         ))}
         <DynamicPaginator
           offset={offset}
-          take={10}
+          take={take}
           count={projectResponse?.count ?? 0}
-          setOffset={setOffset}
         />
       </Flex>
     </PageContainer>

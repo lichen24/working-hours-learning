@@ -1,6 +1,5 @@
 import { StudyTrackCreatePayload } from "@/types/study-track/request"
 import { StudyTrack } from "@/types/study-track/response"
-import { safePathParam } from "@/utils/safe-path-param"
 import { API } from "../config"
 
 // Fetch all study tracks
@@ -18,7 +17,7 @@ const getAll = async () => {
 const getById = async (studyTrackId: string) => {
   try {
     const response = await API.get<StudyTrack>(
-      `/api/v1/study-track/${safePathParam(studyTrackId)}`
+      `/api/v1/study-track/${studyTrackId}`
     )
     return response.data
   } catch (error) {
@@ -45,7 +44,7 @@ const create = async (studyTrackData: StudyTrackCreatePayload) => {
 const deleteById = async (studyTrackId: string) => {
   try {
     const response = await API.delete<void>(
-      `/api/v1/study-track/${safePathParam(studyTrackId)}`
+      `/api/v1/study-track/${studyTrackId}`
     )
     return response.data
   } catch (error) {

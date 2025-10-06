@@ -8,11 +8,10 @@ import { ProjectStatusDropdown } from "../project-status-dropdown"
 import { ProjectTypeDropdown } from "../project-type-dropdown"
 
 interface Props {
-  setTake: (take: number) => void
   setFilter: React.Dispatch<React.SetStateAction<PaginationFilter>>
 }
 
-export const ProjectControls = ({ setTake, setFilter }: Props) => {
+export const ProjectControls = ({ setFilter }: Props) => {
   const [selectedStatus, setSelectedStatus] = useState<ProjectStatus[]>([])
 
   const [selectedType, setSelectedType] = useState<ProjectType | null>(null)
@@ -54,7 +53,7 @@ export const ProjectControls = ({ setTake, setFilter }: Props) => {
       wrap="wrap"
       w="100%"
     >
-      <EntriesDropDown setTake={setTake} />
+      <EntriesDropDown />
       <Flex gap={8} alignItems="center">
         <SearchBar handleSearch={handleSearch} />
         <ProjectTypeDropdown

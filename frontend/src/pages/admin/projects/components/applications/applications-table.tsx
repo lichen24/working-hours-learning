@@ -1,12 +1,14 @@
 import { PaginationFilter } from "@/types/pagination/response.ts"
+import { useSearch } from "@tanstack/react-router"
 import { useState } from "react"
 import { AdminTable } from "../../../components/admin-table"
 import { ProjectControls } from "../project-controls"
 import { ApplicationContents } from "./application-contents"
 
 export const ApplicationsTable = () => {
-  const [offset, setOffset] = useState<number>(0)
-  const [take, setTake] = useState<number>(10)
+  const search = useSearch({ strict: false })
+  const { page = 1, take = 10 } = search
+  const offset = (Number(page) - 1) * take
   const [count, setCount] = useState<number>(0)
   const [filter, setFilter] = useState<PaginationFilter>({})
 
@@ -24,7 +26,7 @@ export const ApplicationsTable = () => {
   return (
     <AdminTable
       headers={headers}
-      controls={<ProjectControls setTake={setTake} setFilter={setFilter} />}
+      controls={<ProjectControls setFilter={setFilter} />}
       contents={
         <ApplicationContents
           offset={offset}
@@ -37,7 +39,6 @@ export const ApplicationsTable = () => {
         offset,
         take,
         count,
-        setOffset,
       }}
     />
   )

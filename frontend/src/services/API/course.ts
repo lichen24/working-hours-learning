@@ -9,12 +9,16 @@ import {
   PaginatedCourses,
   UsersCourses,
 } from "@/types/course/response"
-import { safePathParam } from "@/utils/safe-path-param"
+import { PaginationFilter } from "@/types/pagination/response"
 import { API } from "../config"
 import { buildPaginationParams } from "@/utils/build-pagination-params.ts"
 
 // Fetch all courses
-const getAll = async (offset?: number, take?: number, filters?: object) => {
+const getAll = async (
+  offset?: number,
+  take?: number,
+  filters?: PaginationFilter
+) => {
   try {
     const params = buildPaginationParams(offset, take, filters)
     const response = await API.get<PaginatedCourses>("/api/v1/course", {
@@ -30,9 +34,7 @@ const getAll = async (offset?: number, take?: number, filters?: object) => {
 // Fetch a course by ID
 const getById = async (courseId: string) => {
   try {
-    const response = await API.get<Course>(
-      `/api/v1/course/${safePathParam(courseId)}`
-    )
+    const response = await API.get<Course>(`/api/v1/course/${courseId}`)
     return response.data
   } catch (error) {
     console.error(`Failed to fetch course with ID '${courseId}':`, error)
@@ -44,7 +46,7 @@ const getById = async (courseId: string) => {
 const getByUserId = async (userId: string) => {
   try {
     const response = await API.get<UsersCourses[]>(
-      `/api/v1/course/user/${safePathParam(userId)}`
+      `/api/v1/course/user/${userId}`
     )
     return response.data
   } catch (error) {
@@ -93,7 +95,7 @@ const create = async (courseData: CourseCreatePayload) => {
 const addStudent = async (courseId: string, userId: string) => {
   try {
     const response = await API.post<void>(
-      `/api/v1/course/add-student/${safePathParam(courseId)}`,
+      `/api/v1/course/add-student/${courseId}`,
       {
         userId,
       }
@@ -112,7 +114,7 @@ const updateById = async (
 ) => {
   try {
     const response = await API.put<void>(
-      `/api/v1/course/${safePathParam(courseId)}`,
+      `/api/v1/course/${courseId}`,
       courseData
     )
     return response.data
@@ -125,9 +127,7 @@ const updateById = async (
 // Delete a course by ID
 const deleteById = async (courseId: string) => {
   try {
-    const response = await API.delete<void>(
-      `/api/v1/course/${safePathParam(courseId)}`
-    )
+    const response = await API.delete<void>(`/api/v1/course/${courseId}`)
     return response.data
   } catch (error) {
     console.error(`Failed to delete course with ID '${courseId}':`, error)

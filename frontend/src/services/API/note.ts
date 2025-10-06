@@ -1,6 +1,5 @@
 import { NoteCreatePayload, NoteUpdatePayload } from "@/types/note/request"
 import { Note } from "@/types/note/response"
-import { safePathParam } from "@/utils/safe-path-param"
 import { API } from "../config"
 
 // Fetch all notes
@@ -17,9 +16,7 @@ const getAll = async () => {
 // Fetch notes for a specific user by ID
 const getByUserId = async (userId: string) => {
   try {
-    const response = await API.get<Note[]>(
-      `/api/v1/note/${safePathParam(userId)}`
-    )
+    const response = await API.get<Note[]>(`/api/v1/note/${userId}`)
     return response.data
   } catch (error) {
     console.error(`Failed to fetch notes for user ID '${userId}':`, error)
@@ -41,10 +38,7 @@ const create = async (noteData: NoteCreatePayload) => {
 // Update a note by ID
 const updateById = async (noteId: string, noteData: NoteUpdatePayload) => {
   try {
-    const response = await API.put<void>(
-      `/api/v1/note/${safePathParam(noteId)}`,
-      noteData
-    )
+    const response = await API.put<void>(`/api/v1/note/${noteId}`, noteData)
     return response.data
   } catch (error) {
     console.error(`Failed to update note with ID '${noteId}':`, error)
@@ -55,9 +49,7 @@ const updateById = async (noteId: string, noteData: NoteUpdatePayload) => {
 // Delete a note by ID
 const deleteById = async (noteId: string) => {
   try {
-    const response = await API.delete<void>(
-      `/api/v1/note/${safePathParam(noteId)}`
-    )
+    const response = await API.delete<void>(`/api/v1/note/${noteId}`)
     return response.data
   } catch (error) {
     console.error(`Failed to delete note with ID '${noteId}':`, error)

@@ -4,7 +4,7 @@ import {
   EventUpdatePayload,
 } from "@/types/event/request"
 import { PaginatedEvents, EventType } from "@/types/event/response"
-import { safePathParam } from "@/utils/safe-path-param"
+import { PaginationFilter } from "@/types/pagination/response"
 import { API } from "../config"
 import { buildPaginationParams } from "@/utils/build-pagination-params.ts"
 
@@ -20,7 +20,11 @@ const getAllTypes = async () => {
 }
 
 // Fetch all events with pagination and filters
-const getAll = async (offset?: number, take?: number, filters?: object) => {
+const getAll = async (
+  offset?: number,
+  take?: number,
+  filters?: PaginationFilter
+) => {
   try {
     const params = buildPaginationParams(offset, take, filters)
     const response = await API.get<PaginatedEvents>("/api/v1/event", {
@@ -61,10 +65,7 @@ const updateById = async (
   eventData: Partial<EventUpdatePayload>
 ) => {
   try {
-    const response = await API.put<void>(
-      `/api/v1/event/${safePathParam(eventId)}`,
-      eventData
-    )
+    const response = await API.put<void>(`/api/v1/event/${eventId}`, eventData)
     return response.data
   } catch (error) {
     console.error(`Failed to update event with ID '${eventId}':`, error)
@@ -75,9 +76,7 @@ const updateById = async (
 // Delete an event by ID
 const deleteById = async (eventId: string) => {
   try {
-    const response = await API.delete<void>(
-      `/api/v1/event/${safePathParam(eventId)}`
-    )
+    const response = await API.delete<void>(`/api/v1/event/${eventId}`)
     return response.data
   } catch (error) {
     console.error(`Failed to delete event with ID '${eventId}':`, error)

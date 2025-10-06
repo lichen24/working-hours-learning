@@ -9,7 +9,6 @@ import {
 } from "@/types/application/response"
 import { PaginationFilter } from "@/types/pagination/response"
 import { buildPaginationParams } from "@/utils/build-pagination-params.ts"
-import { safePathParam } from "@/utils/safe-path-param"
 import { API } from "../config"
 
 // Fetch all applications
@@ -37,7 +36,7 @@ const getAll = async (
 const getById = async (applicationId: string) => {
   try {
     const response = await API.get<Application>(
-      `/api/v1/application/${safePathParam(applicationId)}`
+      `/api/v1/application/${applicationId}`
     )
     return response.data
   } catch (error) {
@@ -79,7 +78,7 @@ const getCountOfOpenApplications = async () => {
 const getByUserId = async (userId: string) => {
   try {
     const response = await API.get<Application[]>(
-      `/api/v1/application/user/${safePathParam(userId)}`
+      `/api/v1/application/user/${userId}`
     )
     return response.data
   } catch (error) {
@@ -95,7 +94,7 @@ const getByUserId = async (userId: string) => {
 const getByProjectId = async (projectId: string) => {
   try {
     const response = await API.get<Application[]>(
-      `/api/v1/application/project/${safePathParam(projectId)}`
+      `/api/v1/application/project/${projectId}`
     )
     return response.data
   } catch (error) {
@@ -111,7 +110,7 @@ const getByProjectId = async (projectId: string) => {
 const getOpenPositionById = async (openPositionId: string) => {
   try {
     const response = await API.get<ApplicationOpenPosition[]>(
-      `/api/v1/application/open-positions/${safePathParam(openPositionId)}`
+      `/api/v1/application/open-positions/${openPositionId}`
     )
     return response.data
   } catch (error) {
@@ -127,7 +126,7 @@ const getOpenPositionById = async (openPositionId: string) => {
 const getOpenPositionsCountByProjectId = async (projectId: string) => {
   try {
     const response = await API.get<Record<string, number>>(
-      `/api/v1/application/open-positions/count/${safePathParam(projectId)}`
+      `/api/v1/application/open-positions/count/${projectId}`
     )
     return response.data
   } catch (error) {
@@ -160,7 +159,7 @@ const updateById = async (
 ) => {
   try {
     const response = await API.put<void>(
-      `/api/v1/application/${safePathParam(applicationId)}`,
+      `/api/v1/application/${applicationId}`,
       applicationData
     )
     return response.data
@@ -177,7 +176,7 @@ const updateById = async (
 const acceptById = async (applicationId: string) => {
   try {
     const response = await API.put<void>(
-      `/api/v1/application/${safePathParam(applicationId)}/accept`
+      `/api/v1/application/${applicationId}/accept`
     )
     return response.data
   } catch (error) {
@@ -193,7 +192,7 @@ const acceptById = async (applicationId: string) => {
 const declineById = async (applicationId: string) => {
   try {
     const response = await API.put<void>(
-      `/api/v1/application/${safePathParam(applicationId)}/reject`
+      `/api/v1/application/${applicationId}/reject`
     )
     return response.data
   } catch (error) {
@@ -209,7 +208,7 @@ const declineById = async (applicationId: string) => {
 const deleteById = async (applicationId: string) => {
   try {
     const response = await API.delete<void>(
-      `/api/v1/application/${safePathParam(applicationId)}`
+      `/api/v1/application/${applicationId}`
     )
     return response.data
   } catch (error) {

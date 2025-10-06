@@ -1,14 +1,15 @@
 import { Flex, Text, Select } from "@chakra-ui/react"
+import { useNavigate, useSearch } from "@tanstack/react-router"
 import { BsChevronDown } from "react-icons/bs"
 
-interface Props {
-  setTake: (take: number) => void
-}
+export const EntriesDropDown = () => {
+  const navigate = useNavigate()
+  const search = useSearch({ strict: false })
+  const { take = 10 } = search
 
-export const EntriesDropDown = ({ setTake }: Props) => {
   const handleChange = (event: React.ChangeEvent<HTMLSelectElement>) => {
     const selected = parseInt(event.target.value)
-    setTake(selected)
+    navigate({ to: ".", search: { ...search, page: 1, take: selected } })
   }
 
   return (
@@ -22,7 +23,7 @@ export const EntriesDropDown = ({ setTake }: Props) => {
         icon={<BsChevronDown />}
         borderRadius={0}
         onChange={handleChange}
-        defaultValue="10"
+        value={take}
       >
         <option value="10">10</option>
         <option value="25">25</option>

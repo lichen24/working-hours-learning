@@ -8,12 +8,16 @@ import {
   RoleUpdateUserPayload,
 } from "@/types/role/request"
 import { PaginatedRoles, Role, RoleType } from "@/types/role/response"
+import { PaginationFilter } from "@/types/pagination/response"
 import { buildPaginationParams } from "@/utils/build-pagination-params.ts"
-import { safePathParam } from "@/utils/safe-path-param"
 import { API } from "../config"
 
 // Fetch all roles with pagination and filters
-const getAll = async (offset?: number, take?: number, filters?: object) => {
+const getAll = async (
+  offset?: number,
+  take?: number,
+  filters?: PaginationFilter
+) => {
   try {
     const params = buildPaginationParams(offset, take, filters)
     const response = await API.get<PaginatedRoles>("/api/v1/role", {
@@ -40,9 +44,7 @@ const getAllRoleTypes = async () => {
 // Fetch a role by ID
 const getById = async (roleId: string) => {
   try {
-    const response = await API.get<Role>(
-      `/api/v1/role/${safePathParam(roleId)}`
-    )
+    const response = await API.get<Role>(`/api/v1/role/${roleId}`)
     return response.data
   } catch (error) {
     console.error(`Failed to fetch role with ID '${roleId}':`, error)
@@ -75,10 +77,7 @@ const createType = async (roleData: { name: string }) => {
 // Update a role by ID
 const updateById = async (roleId: string, roleData: RoleUpdatePayload) => {
   try {
-    const response = await API.put<void>(
-      `/api/v1/role/${safePathParam(roleId)}`,
-      roleData
-    )
+    const response = await API.put<void>(`/api/v1/role/${roleId}`, roleData)
     return response.data
   } catch (error) {
     console.error(`Failed to update role with ID '${roleId}':`, error)
@@ -89,10 +88,7 @@ const updateById = async (roleId: string, roleData: RoleUpdatePayload) => {
 // Add a role to a user by user ID
 const addToUser = async (userId: string, roleData: RoleUpdateUserPayload) => {
   try {
-    const response = await API.put<void>(
-      `/api/v1/role/${safePathParam(userId)}/`,
-      roleData
-    )
+    const response = await API.put<void>(`/api/v1/role/${userId}/`, roleData)
     return response.data
   } catch (error) {
     console.error(`Failed to add role to user ID '${userId}':`, error)
@@ -107,7 +103,7 @@ const addManyToUser = async (
 ) => {
   try {
     const response = await API.put<void>(
-      `/api/v1/role/${safePathParam(userId)}/many`,
+      `/api/v1/role/${userId}/many`,
       roleData
     )
     return response.data
@@ -123,12 +119,9 @@ const removeFromUser = async (
   roleData: RoleDeleteUserPayload
 ) => {
   try {
-    const response = await API.delete<void>(
-      `/api/v1/role/${safePathParam(userId)}/`,
-      {
-        data: roleData,
-      }
-    )
+    const response = await API.delete<void>(`/api/v1/role/${userId}/`, {
+      data: roleData,
+    })
     return response.data
   } catch (error) {
     console.error(`Failed to remove role from user ID '${userId}':`, error)
@@ -155,12 +148,9 @@ const removeManyFromUser = async (roleData: RoleDeleteManyUserPayload) => {
 // Delete a role by ID
 const deleteById = async (roleId: string, roleData: RoleDeletePayload) => {
   try {
-    const response = await API.delete<void>(
-      `/api/v1/role/${safePathParam(roleId)}`,
-      {
-        data: { body: roleData },
-      }
-    )
+    const response = await API.delete<void>(`/api/v1/role/${roleId}`, {
+      data: { body: roleData },
+    })
     return response.data
   } catch (error) {
     console.error(`Failed to delete role with ID '${roleId}':`, error)
@@ -171,10 +161,9 @@ const deleteById = async (roleId: string, roleData: RoleDeletePayload) => {
 // Delete a role type by name
 const deleteType = async (name: string, typeData: { name: string }) => {
   try {
-    const response = await API.delete<void>(
-      `/api/v1/role/role-type/${safePathParam(name)}`,
-      { data: { body: typeData } }
-    )
+    const response = await API.delete<void>(`/api/v1/role/role-type/${name}`, {
+      data: { body: typeData },
+    })
     return response.data
   } catch (error) {
     console.error(`Failed to delete role with ID '${name}':`, error)

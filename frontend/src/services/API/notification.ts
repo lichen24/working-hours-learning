@@ -4,7 +4,6 @@ import {
   NotificationDeletePayload,
 } from "@/types/notification/request"
 import { Notification } from "@/types/notification/response"
-import { safePathParam } from "@/utils/safe-path-param"
 import { API } from "../config"
 
 // Fetch all notifications of authenticated user
@@ -47,7 +46,7 @@ const markAsReadAll = async () => {
 const markAsReadById = async (notificationId: string) => {
   try {
     const response = await API.put<void>(
-      `/api/v1/notification/${safePathParam(notificationId)}`
+      `/api/v1/notification/${notificationId}`
     )
     return response.data
   } catch (error) {
@@ -66,7 +65,7 @@ const deleteById = async (
 ) => {
   try {
     const response = await API.delete<void>(
-      `/api/v1/notification/${safePathParam(notificationId)}`,
+      `/api/v1/notification/${notificationId}`,
       { data: { body: notificationData } }
     )
     return response.data

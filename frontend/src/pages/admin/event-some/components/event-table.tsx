@@ -1,4 +1,5 @@
 import { keepPreviousData, useQuery } from "@tanstack/react-query"
+import { useNavigate, useSearch } from "@tanstack/react-router"
 import { AdminTable } from "../../components/admin-table"
 import { useEffect, useState } from "react"
 import { EventTableContent } from "./event-table-content"
@@ -18,12 +19,16 @@ const eventQuery = (
 })
 
 export const EventTable = () => {
-  const [offset, setOffset] = useState<number>(0)
-  const [take, setTake] = useState<number>(10)
+  const navigate = useNavigate()
+  const search = useSearch({ strict: false })
+  const { page = 1, take = 10 } = search
+
   const [filter, setFilter] = useState<PaginationFilter>({
     status: EventStatus.UPCOMING,
   })
   const [sortDir, setSortDir] = useState<"asc" | "desc">("asc")
+
+  const offset = (Number(page) - 1) * take
 
   const { data: eventResponse, refetch } = useQuery(
     eventQuery(offset, take, filter)
@@ -31,10 +36,10 @@ export const EventTable = () => {
   const events = eventResponse?.data ?? []
   const count = eventResponse?.count ?? 0
 
-  // Change offset to 0 on tab/filter/take change
+  // Reset to page 1 on filter change
   useEffect(() => {
-    setOffset(0)
-  }, [filter, take])
+    navigate({ to: ".", search: { ...search, page: 1 } })
+  }, [filter])
 
   const handleSort = (header: string) => {
     let sortBy: string
@@ -48,6 +53,7 @@ export const EventTable = () => {
       sortBy,
       orderBy: newSortDir,
     }))
+    navigate({ to: ".", search: { page: 1 } })
   }
 
   // Table headers
@@ -72,14 +78,8 @@ export const EventTable = () => {
           fetchEvents={refetch}
         />
       }
-      controls={
-        <TableControls
-          setTake={setTake}
-          filter={filter}
-          setFilter={setFilter}
-        />
-      }
-      pagination={{ offset, take, count, setOffset }}
+      controls={<TableControls filter={filter} setFilter={setFilter} />}
+      pagination={{ take, count, offset }}
       onSort={handleSort}
     />
   )
