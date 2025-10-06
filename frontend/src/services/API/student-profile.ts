@@ -3,14 +3,13 @@ import {
   UpdateStudentProfilePayload,
 } from "@/types/student-profile/request"
 import { StudentProfile } from "@/types/student-profile/response"
-import { safePathParam } from "@/utils/safe-path-param"
 import { API } from "../config"
 
 // Get a user's student profile by ID
 const getById = async (userId: string) => {
   try {
     const response = await API.get<StudentProfile>(
-      `/api/v1/user/student-profile/${safePathParam(userId)}`
+      `/api/v1/user/student-profile/${userId}`
     )
     return response.data
   } catch (error) {
@@ -29,7 +28,7 @@ const update = async (
 ) => {
   try {
     const response = await API.put<void>(
-      `/api/v1/user/student-profile/${safePathParam(userId)}`,
+      `/api/v1/user/student-profile/${userId}`,
       userData
     )
     return response.data

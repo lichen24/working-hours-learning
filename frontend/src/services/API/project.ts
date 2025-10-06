@@ -14,7 +14,6 @@ import {
   StudentOnProject,
 } from "@/types/project/response"
 import { buildPaginationParams } from "@/utils/build-pagination-params.ts"
-import { safePathParam } from "@/utils/safe-path-param"
 import { API } from "../config"
 
 // Fetch all projects with pagination
@@ -82,9 +81,7 @@ const getNotes = async () => {
 // Fetch a project by ID
 const getById = async (projectId: string) => {
   try {
-    const response = await API.get<Project>(
-      `/api/v1/project/${safePathParam(projectId)}`
-    )
+    const response = await API.get<Project>(`/api/v1/project/${projectId}`)
     return response.data
   } catch (error) {
     console.error("Failed to fetch project by ID:", error)
@@ -109,7 +106,7 @@ const getCurrentWeekNotes = async () => {
 const getNotesByProject = async (projectId: string) => {
   try {
     const response = await API.get<ProjectNote[]>(
-      `/api/v1/project/project-notes/${safePathParam(projectId)}`
+      `/api/v1/project/project-notes/${projectId}`
     )
     return response.data
   } catch (error) {
@@ -122,7 +119,7 @@ const getNotesByProject = async (projectId: string) => {
 const getByUserId = async (userId: string, status: string) => {
   try {
     const response = await API.get<StudentOnProject[]>(
-      `/api/v1/project/user/${safePathParam(userId)}?status=${status}`
+      `/api/v1/project/user/${userId}?status=${status}`
     )
     return response.data
   } catch (error) {
@@ -149,7 +146,7 @@ const addStudentToProject = async (
 ) => {
   try {
     const response = await API.post<void>(
-      `/api/v1/project/${safePathParam(projectId)}/add`,
+      `/api/v1/project/${projectId}/add`,
       data
     )
     return response.data
@@ -163,7 +160,7 @@ const addStudentToProject = async (
 const startNewPhase = async (projectId: string) => {
   try {
     const response = await API.post<void>(
-      `/api/v1/project/${safePathParam(projectId)}/start-new-phase`
+      `/api/v1/project/${projectId}/start-new-phase`
     )
     return response.data
   } catch (error) {
@@ -176,7 +173,7 @@ const startNewPhase = async (projectId: string) => {
 const addNotes = async (projectId: string, noteData: NoteCreatePayload) => {
   try {
     const response = await API.post<void>(
-      `/api/v1/project/${safePathParam(projectId)}`,
+      `/api/v1/project/${projectId}`,
       noteData
     )
     return response.data
@@ -193,7 +190,7 @@ const updateById = async (
 ) => {
   try {
     const response = await API.put<void>(
-      `/api/v1/project/${safePathParam(projectId)}`,
+      `/api/v1/project/${projectId}`,
       projectData
     )
     return response.data
@@ -207,7 +204,7 @@ const updateById = async (
 const updateNoteById = async (noteId: string, noteData: NoteUpdatePayload) => {
   try {
     const response = await API.put<void>(
-      `/api/v1/project/project-notes/${safePathParam(noteId)}`,
+      `/api/v1/project/project-notes/${noteId}`,
       noteData
     )
     return response.data
@@ -235,10 +232,7 @@ const removeStudentFromPhase = async (
   body: { userId: string }
 ) => {
   try {
-    await API.put<void>(
-      `/api/v1/project/${safePathParam(projectId)}/remove`,
-      body
-    )
+    await API.put<void>(`/api/v1/project/${projectId}/remove`, body)
   } catch (error) {
     console.error("Failed to remove student from phase:", error)
     throw error
@@ -248,9 +242,7 @@ const removeStudentFromPhase = async (
 // Delete a project
 const deleteById = async (projectId: string) => {
   try {
-    const response = await API.delete<void>(
-      `/api/v1/project/${safePathParam(projectId)}`
-    )
+    const response = await API.delete<void>(`/api/v1/project/${projectId}`)
     return response.data
   } catch (error) {
     console.error("Failed to delete project:", error)
@@ -262,7 +254,7 @@ const deleteById = async (projectId: string) => {
 const deleteNoteById = async (noteId: string) => {
   try {
     const response = await API.delete<void>(
-      `/api/v1/project/project-notes/${safePathParam(noteId)}`
+      `/api/v1/project/project-notes/${noteId}`
     )
     return response.data
   } catch (error) {

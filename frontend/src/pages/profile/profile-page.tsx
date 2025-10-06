@@ -56,8 +56,7 @@ export const Profile = () => {
   const location = useLocation()
 
   useEffect(() => {
-    const urlParams = new URLSearchParams(location.search)
-    const tabParam = urlParams.get("tab")
+    const tabParam = location.search.tab
 
     if (tabParam === "current") {
       setSelectedTab(3)

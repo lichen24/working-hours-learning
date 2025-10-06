@@ -3,9 +3,11 @@ import { Loading } from "@/components/loading"
 import { Courses } from "@/pages/admin/courses/courses"
 import { courseAPI } from "@/services/API/course"
 import { Privilege } from "@/types/user/enums"
+import { paginationSearchSchema } from "@/utils/pagination-search-validator"
 import { createFileRoute, redirect } from "@tanstack/react-router"
 
 export const Route = createFileRoute("/admin/courses/")({
+  validateSearch: paginationSearchSchema,
   beforeLoad: ({ context }) => {
     const user = context.auth.user
 

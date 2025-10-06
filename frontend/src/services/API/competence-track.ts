@@ -1,4 +1,3 @@
-import { safePathParam } from "@/utils/safe-path-param"
 import {
   CompetenceTrackCreatePayload,
   CompetenceTrackUpdatePayload,
@@ -23,7 +22,7 @@ const getAll = async () => {
 const getById = async (competenceTrackId: string) => {
   try {
     const response = await API.get<CompetenceTrack>(
-      `/api/v1/competence-track/${safePathParam(competenceTrackId)}`
+      `/api/v1/competence-track/${competenceTrackId}`
     )
     return response.data
   } catch (error) {
@@ -56,7 +55,7 @@ const updateById = async (
 ) => {
   try {
     const response = await API.put<void>(
-      `/api/v1/competence-track/${safePathParam(competenceTrackId)}`,
+      `/api/v1/competence-track/${competenceTrackId}`,
       trackData
     )
     return response.data
@@ -73,7 +72,7 @@ const updateById = async (
 const deleteById = async (competenceTrackId: string) => {
   try {
     const response = await API.delete<void>(
-      `/api/v1/competence-track/${safePathParam(competenceTrackId)}`
+      `/api/v1/competence-track/${competenceTrackId}`
     )
     return response.data
   } catch (error) {

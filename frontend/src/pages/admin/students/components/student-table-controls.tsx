@@ -12,7 +12,7 @@ import { TwoColumnDropdownMenu } from "./two-column-drop-down-menu.tsx"
 interface Props {
   markStudentAs: string | null
   setMarkStudentAs: (status: string | null) => void
-  setTake: (take: number) => void
+
   setFilter: React.Dispatch<React.SetStateAction<PaginationFilter>>
   filter: PaginationFilter
 }
@@ -26,7 +26,7 @@ const studentStatusOptions = [
 export const TableControls = ({
   markStudentAs,
   setMarkStudentAs,
-  setTake,
+
   setFilter,
   filter,
 }: Props) => {
@@ -68,7 +68,7 @@ export const TableControls = ({
 
   return (
     <Flex gap="2%" alignItems="center" wrap="wrap" w="100%">
-      <EntriesDropDown setTake={setTake} />
+      <EntriesDropDown />
       {studentStatusOptions.map(({ status, label }) => (
         <Button
           key={label}

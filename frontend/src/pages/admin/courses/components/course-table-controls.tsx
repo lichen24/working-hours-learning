@@ -16,11 +16,10 @@ import { PaginationFilter } from "@/types/pagination/response.ts"
 import { CourseStatus } from "@/types/course/enums.ts"
 
 interface Props {
-  setTake: (take: number) => void
   setFilter: React.Dispatch<React.SetStateAction<PaginationFilter>>
 }
 
-export const TableControls = ({ setTake, setFilter }: Props) => {
+export const TableControls = ({ setFilter }: Props) => {
   const [selectedStatuses, setSelectedStatuses] = useState<CourseStatus[]>([])
 
   const handleSearch = (query: string) => {
@@ -47,7 +46,7 @@ export const TableControls = ({ setTake, setFilter }: Props) => {
 
   return (
     <Flex justifyContent="space-between" w="100%" alignItems="center">
-      <EntriesDropDown setTake={setTake} />
+      <EntriesDropDown />
       <Flex gap="8" alignItems="center">
         <SearchBar handleSearch={handleSearch} />
         <Menu>

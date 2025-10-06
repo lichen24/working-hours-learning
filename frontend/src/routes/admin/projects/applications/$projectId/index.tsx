@@ -3,11 +3,13 @@ import { Loading } from "@/components/loading"
 import { ProjectOpenApplications } from "@/pages/admin/projects/project-open-application"
 import { projectAPI } from "@/services/API/project"
 import { Privilege } from "@/types/user/enums"
+import { paginationSearchSchema } from "@/utils/pagination-search-validator"
 import { createFileRoute, redirect } from "@tanstack/react-router"
 
 export const Route = createFileRoute(
   "/admin/projects/applications/$projectId/"
 )({
+  validateSearch: paginationSearchSchema,
   beforeLoad: ({ context }) => {
     const user = context.auth.user
 

@@ -12,7 +12,6 @@ import {
   UserSimple,
 } from "@/types/user/response"
 import { buildPaginationParams } from "@/utils/build-pagination-params.ts"
-import { safePathParam } from "@/utils/safe-path-param"
 import { API } from "../config"
 
 // Fetch all users with pagination offset and take
@@ -44,7 +43,7 @@ const getById = async <T extends FormatType>(userId: string, format: T) => {
   }
   try {
     const response = await API.get<UserFormatResponseMap[T]>(
-      `/api/v1/user/${safePathParam(userId)}`,
+      `/api/v1/user/${userId}`,
       { params: { type: format } }
     )
     return response.data
@@ -57,9 +56,7 @@ const getById = async <T extends FormatType>(userId: string, format: T) => {
 // Fetch a user's profile image by ID
 const getProfileImageById = async (userId: string) => {
   try {
-    const response = await API.get<string>(
-      `/api/v1/user/image/${safePathParam(userId)}`
-    )
+    const response = await API.get<string>(`/api/v1/user/image/${userId}`)
     return response.data
   } catch (error) {
     console.error(
@@ -181,10 +178,7 @@ const updateProfile = async (
   userData: Partial<UserUpdatePayload>
 ) => {
   try {
-    const response = await API.put<void>(
-      `/api/v1/user/${safePathParam(userId)}`,
-      userData
-    )
+    const response = await API.put<void>(`/api/v1/user/${userId}`, userData)
     return response.data
   } catch (error) {
     console.error(`Failed to update profile for user ID '${userId}':`, error)
@@ -197,10 +191,7 @@ const updateTeacher = async (
   userData: UserTeacherCreatePayload
 ) => {
   try {
-    const response = await API.put<void>(
-      `/api/v1/user/${safePathParam(userId)}`,
-      userData
-    )
+    const response = await API.put<void>(`/api/v1/user/${userId}`, userData)
     return response.data
   } catch (error) {
     console.error(`Failed to update teacher for user ID '${userId}':`, error)
@@ -212,7 +203,7 @@ const updateTeacher = async (
 const updatePrivilege = async (userId: string, privilege: string) => {
   try {
     const response = await API.put<void>(
-      `/api/v1/user/privilege-update/${safePathParam(userId)}`,
+      `/api/v1/user/privilege-update/${userId}`,
       { newPrivilege: privilege }
     )
     return response.data
@@ -241,9 +232,7 @@ const confirmEmail = async (token: string) => {
 // Delete a user by ID
 const deleteById = async (userId: string) => {
   try {
-    const response = await API.delete<void>(
-      `/api/v1/user/${safePathParam(userId)}`
-    )
+    const response = await API.delete<void>(`/api/v1/user/${userId}`)
     return response.data
   } catch (error) {
     console.error(`Failed to delete user with ID '${userId}':`, error)

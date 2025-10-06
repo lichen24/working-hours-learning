@@ -8,6 +8,7 @@ import {
   useQuery,
   useQueryClient,
 } from "@tanstack/react-query"
+import { useNavigate, useSearch } from "@tanstack/react-router"
 import { useEffect, useState } from "react"
 import { AdminTable } from "../../components/admin-table"
 import { AdminTableContent } from "./admin-table-content"
@@ -61,10 +62,14 @@ const skillQuery = (
 })
 
 export const AdminSettingsTable = ({ setActiveTab, activeTab }: Props) => {
-  const [offset, setOffset] = useState<number>(0)
-  const [take, setTake] = useState<number>(10)
+  const navigate = useNavigate()
+  const search = useSearch({ strict: false })
+  const { page = 1, take = 10 } = search
+
   const [filter, setFilter] = useState<PaginationFilter>({})
   const [sortDir, setSortDir] = useState<"asc" | "desc">("asc")
+
+  const offset = (Number(page) - 1) * take
 
   const queryClient = useQueryClient()
 
@@ -99,13 +104,13 @@ export const AdminSettingsTable = ({ setActiveTab, activeTab }: Props) => {
       sortBy,
       orderBy: newSortDir,
     }))
-    setOffset(0)
+    navigate({ to: "/admin/settings", search: { page: 1 } })
   }
 
-  // Change offset to 0 on tab/filter/take change
+  // Reset to page 1 on tab/filter change
   useEffect(() => {
-    setOffset(0)
-  }, [activeTab, filter, take])
+    navigate({ to: "/admin/settings", search: { ...search, page: 1 } })
+  }, [activeTab, filter])
 
   const headers =
     activeTab === Tabs.USER_MANAGEMENT
@@ -172,11 +177,10 @@ export const AdminSettingsTable = ({ setActiveTab, activeTab }: Props) => {
         <AdminTableControls
           dataType={activeTab}
           setDataType={setActiveTab}
-          setTake={setTake}
           setFilter={setFilter}
         />
       }
-      pagination={{ offset, take, count, setOffset }}
+      pagination={{ take, count, offset }}
       onSort={handleSort}
     />
   )

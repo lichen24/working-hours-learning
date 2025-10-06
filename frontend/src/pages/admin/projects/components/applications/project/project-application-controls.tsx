@@ -9,16 +9,11 @@ import { useState } from "react"
 import { ApplicationPriorityDropdown } from "./application-priority-dropdown"
 
 interface Props {
-  setTake: (take: number) => void
   filter: PaginationFilter
   setFilter: React.Dispatch<React.SetStateAction<PaginationFilter>>
 }
 
-export const ProjectApplicationControls = ({
-  setTake,
-  filter,
-  setFilter,
-}: Props) => {
+export const ProjectApplicationControls = ({ filter, setFilter }: Props) => {
   const [selectedPriority, setSelectedPriority] =
     useState<ApplicationPriority | null>(null)
 
@@ -33,7 +28,7 @@ export const ProjectApplicationControls = ({
 
   return (
     <Flex alignItems="center" justify="space-between" w="full" wrap="wrap">
-      <EntriesDropDown setTake={setTake} />
+      <EntriesDropDown />
 
       <Flex alignItems="center" gap="3%">
         <Button

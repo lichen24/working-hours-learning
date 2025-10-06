@@ -1,5 +1,6 @@
 import { PaginationFilter } from "@/types/pagination/response.ts"
 import { ProjectStatus } from "@/types/project/enums"
+import { useSearch } from "@tanstack/react-router"
 import { useState } from "react"
 import { AdminTable } from "../../components/admin-table"
 import { ProjectContents } from "./project-contents"
@@ -7,8 +8,9 @@ import { ProjectControls } from "./project-controls"
 import { ProjectStatusDropdown } from "./project-status-dropdown"
 
 export const ProjectTable = () => {
-  const [offset, setOffset] = useState<number>(0)
-  const [take, setTake] = useState<number>(10)
+  const search = useSearch({ strict: false })
+  const { page = 1, take = 10 } = search
+  const offset = (Number(page) - 1) * take
   const [count, setCount] = useState<number>(0)
   const [selectedStatuses, setSelectedStatuses] = useState<ProjectStatus[]>([])
   const [filter, setFilter] = useState<PaginationFilter>({})
@@ -38,7 +40,6 @@ export const ProjectTable = () => {
       headers={headers}
       controls={
         <ProjectControls
-          setTake={setTake}
           setFilter={setFilter}
           statusDropdown={
             <ProjectStatusDropdown
@@ -60,7 +61,6 @@ export const ProjectTable = () => {
         offset,
         take,
         count,
-        setOffset,
       }}
     />
   )

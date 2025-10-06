@@ -1,4 +1,5 @@
 import { keepPreviousData, useQuery } from "@tanstack/react-query"
+import { useSearch } from "@tanstack/react-router"
 import {
   Box,
   Flex,
@@ -24,8 +25,12 @@ const eventQuery = (offset: number, filter: PaginationFilter) => ({
 })
 
 export const EventsPage = () => {
+  const search = useSearch({ strict: false })
+  const { page = 1 } = search
+  const take = 6
+  const offset = (Number(page) - 1) * take
+
   const [eventStatus, setEventStatus] = useState(EventStatus.UPCOMING)
-  const [offset, setOffset] = useState<number>(0)
   const { data: eventResponse } = useQuery(
     eventQuery(offset, { status: eventStatus })
   )
@@ -40,7 +45,6 @@ export const EventsPage = () => {
 
   const handleCloseClick = () => {
     setIsOpen(false)
-    setOffset(0)
   }
 
   const makeEventCards = () =>
@@ -61,7 +65,6 @@ export const EventsPage = () => {
     <Box p={5} width="100%" bgColor="gray.100">
       <Tabs
         onChange={(index) => {
-          setOffset(0)
           setEventStatus(index === 0 ? EventStatus.UPCOMING : EventStatus.PAST)
           setIsOpen(false)
         }}
@@ -123,12 +126,7 @@ export const EventsPage = () => {
             </Text>
           </Flex>
           {count > 0 && isOpen && (
-            <DynamicPaginator
-              offset={offset}
-              count={count}
-              take={6}
-              setOffset={setOffset}
-            />
+            <DynamicPaginator offset={offset} count={count} take={take} />
           )}
         </TabPanels>
       </Tabs>

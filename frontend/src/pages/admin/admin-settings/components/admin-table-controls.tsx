@@ -8,14 +8,12 @@ import { Tabs } from "./admin-settings-table"
 interface Props {
   dataType: string
   setDataType: (type: Tabs) => void
-  setTake: (take: number) => void
   setFilter: React.Dispatch<React.SetStateAction<PaginationFilter>>
 }
 
 export const AdminTableControls = ({
   dataType,
   setDataType,
-  setTake,
   setFilter,
 }: Props) => {
   const options = Object.values(Tabs)
@@ -33,7 +31,7 @@ export const AdminTableControls = ({
 
   return (
     <Flex gap="4%" flexWrap="wrap" w="100%">
-      <EntriesDropDown setTake={setTake} />
+      <EntriesDropDown />
       {options.map((option) => (
         <Button
           key={option}

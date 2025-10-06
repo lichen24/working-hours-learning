@@ -7,16 +7,11 @@ import { SearchBar } from "../../components/searchbar"
 import { ProjectTypeDropdown } from "./project-type-dropdown"
 
 interface Props {
-  setTake: (take: number) => void
   setFilter: React.Dispatch<React.SetStateAction<PaginationFilter>>
   statusDropdown?: React.ReactNode
 }
 
-export const ProjectControls = ({
-  setTake,
-  setFilter,
-  statusDropdown,
-}: Props) => {
+export const ProjectControls = ({ setFilter, statusDropdown }: Props) => {
   const [selectedType, setSelectedType] = React.useState<ProjectType | null>(
     null
   )
@@ -50,7 +45,7 @@ export const ProjectControls = ({
       wrap="wrap"
       w="100%"
     >
-      <EntriesDropDown setTake={setTake} />
+      <EntriesDropDown />
       <Flex gap={8} alignItems="center">
         <SearchBar handleSearch={handleSearch} />
         <ProjectTypeDropdown

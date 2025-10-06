@@ -4,6 +4,7 @@ import { StudentStatus } from "@/types/user/enums"
 import { StudentAdminResponse } from "@/types/user/response"
 import { Box } from "@chakra-ui/react"
 import { keepPreviousData, useQuery } from "@tanstack/react-query"
+import { useNavigate, useSearch } from "@tanstack/react-router"
 import { useEffect, useState } from "react"
 import { AdminTable } from "../../components/admin-table"
 import { GraduateStudentsModal } from "./graduate-students-modal.tsx"
@@ -24,11 +25,15 @@ const studentQuery = (
 })
 
 export const StudentTable = () => {
-  const [offset, setOffset] = useState(0)
-  const [take, setTake] = useState(10)
+  const navigate = useNavigate()
+  const search = useSearch({ strict: false })
+  const { page = 1, take = 10 } = search
+
   const [filter, setFilter] = useState<PaginationFilter>({
     status: StudentStatus.ACTIVE,
   })
+
+  const offset = (Number(page) - 1) * take
 
   const { data: studentResponse } = useQuery<StudentAdminResponse>(
     studentQuery(offset, take, filter)
@@ -50,13 +55,13 @@ export const StudentTable = () => {
       sortBy,
       orderBy: newSortDir,
     }))
-    setOffset(0)
+    navigate({ to: ".", search: { page: 1 } })
   }
 
-  // Change offset to 0 on tab/filter/take change
+  // Reset to page 1 on filter change
   useEffect(() => {
-    setOffset(0)
-  }, [filter, take])
+    navigate({ to: ".", search: { ...search, page: 1 } })
+  }, [filter])
 
   // Mark checked students as inactive or graduated
   const [selectedStudents, setSelectedStudents] = useState<string[]>([])
@@ -123,13 +128,12 @@ export const StudentTable = () => {
           <TableControls
             markStudentAs={markStudentAs}
             setMarkStudentAs={setMarkStudentAs}
-            setTake={setTake}
             setFilter={setFilter}
             filter={filter}
           />
         }
         onSort={handleSort}
-        pagination={{ offset, take, count, setOffset }}
+        pagination={{ take, count, offset }}
       />
 
       {/* Confirmation modal for mark student/s as graduated */}

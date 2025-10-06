@@ -1,13 +1,12 @@
 import { Error } from "@/components/error.tsx"
-import { roleAPI } from "@/services/API/role.ts"
-import { skillAPI } from "@/services/API/skill.ts"
-import { userAPI } from "@/services/API/user.ts"
-import { Privilege, StudentStatus } from "@/types/user/enums.ts"
+import { Privilege } from "@/types/user/enums.ts"
+import { paginationSearchSchema } from "@/utils/pagination-search-validator"
 import { createFileRoute, redirect } from "@tanstack/react-router"
 import { AdminSettings } from "../../pages/admin/admin-settings/admin-settings.tsx"
 import { Loading } from "@/components/loading.tsx"
 
 export const Route = createFileRoute("/admin/settings")({
+  validateSearch: paginationSearchSchema,
   beforeLoad: ({ context }) => {
     const user = context.auth.user
 

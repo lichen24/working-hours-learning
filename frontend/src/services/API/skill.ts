@@ -11,12 +11,16 @@ import {
   SkillUpdateUserPayload,
 } from "@/types/skill/request"
 import { PaginatedSkills } from "@/types/skill/response"
+import { PaginationFilter } from "@/types/pagination/response"
 import { buildPaginationParams } from "@/utils/build-pagination-params.ts"
-import { safePathParam } from "@/utils/safe-path-param"
 import { API } from "../config"
 
 // Fetch all skills with pagination and filters
-const getAll = async (offset?: number, take?: number, filters?: object) => {
+const getAll = async (
+  offset?: number,
+  take?: number,
+  filters?: PaginationFilter
+) => {
   try {
     const params = buildPaginationParams(offset, take, filters)
     const response = await API.get<PaginatedSkills>("/api/v1/skill", {
@@ -44,7 +48,7 @@ const create = async (skillData: SkillCreatePayload) => {
 const addToRole = async (skillId: string, roleData: SkillUpdateRolePayload) => {
   try {
     const response = await API.post<void>(
-      `/api/v1/skill/${safePathParam(skillId)}/add`,
+      `/api/v1/skill/${skillId}/add`,
       roleData
     )
     return response.data
@@ -61,7 +65,7 @@ const addOnProject = async (
 ) => {
   try {
     const response = await API.post<void>(
-      `/api/v1/skill/${safePathParam(skillId)}/add-on-project`,
+      `/api/v1/skill/${skillId}/add-on-project`,
       projectData
     )
     return response.data
@@ -74,10 +78,7 @@ const addOnProject = async (
 // Update a skill by ID
 const updateById = async (skillId: string, skillData: SkillUpdatePayload) => {
   try {
-    const response = await API.put<void>(
-      `/api/v1/skill/${safePathParam(skillId)}`,
-      skillData
-    )
+    const response = await API.put<void>(`/api/v1/skill/${skillId}`, skillData)
     return response.data
   } catch (error) {
     console.error(`Failed to update skill with ID '${skillId}':`, error)
@@ -88,10 +89,7 @@ const updateById = async (skillId: string, skillData: SkillUpdatePayload) => {
 // Add a skill to a user by user ID
 const addToUser = async (userId: string, userData: SkillUpdateUserPayload) => {
   try {
-    const response = await API.put<void>(
-      `/api/v1/skill/${safePathParam(userId)}/`,
-      userData
-    )
+    const response = await API.put<void>(`/api/v1/skill/${userId}/`, userData)
     return response.data
   } catch (error) {
     console.error(`Failed to add skill to user ID '${userId}':`, error)
@@ -106,7 +104,7 @@ const addManyToUser = async (
 ) => {
   try {
     const response = await API.put<void>(
-      `/api/v1/skill/${safePathParam(userId)}/many`,
+      `/api/v1/skill/${userId}/many`,
       userData
     )
     return response.data
@@ -119,9 +117,7 @@ const addManyToUser = async (
 // Change the type of a skill by skill ID
 const changeType = async (skillId: string) => {
   try {
-    const response = await API.put<void>(
-      `/api/v1/skill/${safePathParam(skillId)}/change-type`
-    )
+    const response = await API.put<void>(`/api/v1/skill/${skillId}/change-type`)
     return response.data
   } catch (error) {
     console.error(`Failed to change type of skill ID '${skillId}':`, error)
@@ -136,7 +132,7 @@ const removeFromRole = async (
 ) => {
   try {
     const response = await API.delete<void>(
-      `/api/v1/skill/remove-from-role/${safePathParam(skillId)}`,
+      `/api/v1/skill/remove-from-role/${skillId}`,
       {
         data: { body: roleData },
       }
@@ -155,7 +151,7 @@ const removeFromProject = async (
 ) => {
   try {
     const response = await API.delete<void>(
-      `/api/v1/skill/remove-from-project/${safePathParam(skillId)}`,
+      `/api/v1/skill/remove-from-project/${skillId}`,
       { data: { body: projectData } }
     )
     return response.data
@@ -172,7 +168,7 @@ const removeFromUser = async (
 ) => {
   try {
     const response = await API.delete<void>(
-      `/api/v1/skill/remove-from-user/${safePathParam(userId)}`,
+      `/api/v1/skill/remove-from-user/${userId}`,
       {
         data: userData,
       }
@@ -203,9 +199,7 @@ const removeManyFromUser = async (userData: SkillDeleteManyUserPayload) => {
 // Delete a skill by ID
 const deleteById = async (skillId: string) => {
   try {
-    const response = await API.delete<void>(
-      `/api/v1/skill/${safePathParam(skillId)}`
-    )
+    const response = await API.delete<void>(`/api/v1/skill/${skillId}`)
     return response.data
   } catch (error) {
     console.error(`Failed to delete skill with ID '${skillId}':`, error)

@@ -6,12 +6,11 @@ import { PaginationFilter } from "@/types/pagination/response.ts"
 import { EventStatus } from "@/types/event/enums.ts"
 
 interface Props {
-  setTake: (take: number) => void
   filter: PaginationFilter
   setFilter: React.Dispatch<React.SetStateAction<PaginationFilter>>
 }
 
-export const TableControls = ({ setTake, filter, setFilter }: Props) => {
+export const TableControls = ({ filter, setFilter }: Props) => {
   const eventStatusOptions = Object.values(EventStatus)
 
   const setEventStatus = (status: EventStatus) => {
@@ -37,7 +36,7 @@ export const TableControls = ({ setTake, filter, setFilter }: Props) => {
     <Flex justifyContent="space-between" w="100%" alignItems="center">
       {/* Left: Show entries */}
       <Box>
-        <EntriesDropDown setTake={setTake} />
+        <EntriesDropDown />
       </Box>
 
       {/* Right: Event status buttons & Search */}
