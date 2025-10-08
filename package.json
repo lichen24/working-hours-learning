@@ -32,7 +32,8 @@
     "**/*.{js,ts,jsx,tsx}": [
       "npx biome check --write",
       "npx biome lint"
-    ]
+    ],
+    "backend/scripts/**/*.{js,ts,jsx,tsx}": []
   },
   "devDependencies": {
     "@biomejs/biome": "^1.9.4",
