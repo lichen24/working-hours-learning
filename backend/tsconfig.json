@@ -4,8 +4,6 @@
     "esModuleInterop": true,
     "strict": true,
     "moduleResolution": "Node",
-    "noEmit": true,
-
     "outDir": "dist",
 
     "forceConsistentCasingInFileNames": true,

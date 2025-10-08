@@ -1,8 +1,8 @@
 import { Box, Flex } from "@chakra-ui/react"
-import { ReactNode } from "react"
+import type { ReactNode } from "react"
 import { NotificationMenu } from "../components/navbar/notification-menu"
-import { AdminProfileMenu } from "../pages/admin/components/admin-profile-menu"
 import { AdminPanel } from "../pages/admin/components/AdminPanel"
+import { AdminProfileMenu } from "../pages/admin/components/admin-profile-menu"
 import { SearchBar } from "../pages/admin/components/searchbar"
 
 interface AdminLayoutProps {

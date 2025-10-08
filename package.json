@@ -2,25 +2,42 @@
   "name": "project-gate-2.0",
   "version": "1.0.0",
   "private": true,
+  "packageManager": "npm@10.8.2",
   "workspaces": [
     "backend",
     "frontend"
   ],
   "scripts": {
-    "prepare": "husky"
+    "prepare": "husky",
+    "dev": "turbo dev",
+    "dev:backend": "turbo dev --filter=pg2.0-backend",
+    "dev:frontend": "turbo dev --filter=pg2.0-frontend",
+    "build": "turbo build",
+    "build:backend": "turbo build --filter=pg2.0-backend",
+    "build:frontend": "turbo build --filter=pg2.0-frontend",
+    "start": "turbo start --filter=pg2.0-backend",
+    "start:backend": "turbo start --filter=pg2.0-backend",
+    "lint": "turbo lint",
+    "lint:backend": "turbo lint --filter=pg2.0-backend",
+    "lint:frontend": "turbo lint --filter=pg2.0-frontend",
+    "format": "npx biome format --write .",
+    "format:check": "npx biome format .",
+    "lint:check": "npx biome lint .",
+    "check": "npx biome check .",
+    "check:write": "npx biome check --write .",
+    "test": "turbo test",
+    "test:backend": "turbo test --filter=pg2.0-backend"
   },
   "lint-staged": {
-    "frontend/**/*.{js,ts,jsx,tsx}": [
-      "npm run lint:staged --workspace=frontend",
-      "npm run eslint:staged --workspace=frontend"
-    ],
-    "backend/**/*.{js,ts}": [
-      "npm run lint:staged --workspace=backend",
-      "npm run eslint:staged --workspace=backend"
+    "**/*.{js,ts,jsx,tsx}": [
+      "npx biome check --write",
+      "npx biome lint"
     ]
   },
   "devDependencies": {
+    "@biomejs/biome": "^1.9.4",
     "husky": "^9.1.7",
-    "lint-staged": "^16.1.2"
+    "lint-staged": "^16.1.2",
+    "turbo": "^2.5.8"
   }
 }
