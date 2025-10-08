@@ -38,11 +38,8 @@ code .
 
 To ensure a consistent and efficient development environment, install the following extensions:
 
-- **[Prettier – Code Formatter](./docs/extensions/prettier.md)**
-  Automatically formats your code according to defined style rules.
-
-- **[ESLint](./docs/extensions/eslint.md)**
-  Highlights and automatically fixes linting issues.
+- **[Biome](https://marketplace.visualstudio.com/items?itemName=biomejs.biome)**
+  Provides linting and formatting for the project.
 
 Optionally you can also install Conventional Commits extension to help with git commit messages:
 
@@ -51,7 +48,17 @@ Optionally you can also install Conventional Commits extension to help with git 
 
 ## Setup
 
-First you need to install either [Docker](https://www.docker.com/get-started/) or [PostgreSQL](https://www.postgresql.org/download/).
+### Prerequisites
+
+Install the following:
+
+1. **[Node.js](https://nodejs.org/)** (version 20.x or higher recommended)
+   - Check your version: `node --version`
+   - npm comes bundled with Node.js
+
+2. **Database** - Choose one option:
+   - **[Docker](https://www.docker.com/get-started/)** (Recommended)
+   - [PostgreSQL](https://www.postgresql.org/download/) (Alternative)
 
 For Macbook users who don't want to download docker and somehow want to use postgresql, follow this guide for the postgres setup: [Postgres Setup with Macbook](./docs/mac-guide.md)
 
@@ -76,6 +83,63 @@ You need to run the `setup.sh` script in the `root folder`.
 ```
 
 The setup script will install dependencies for backend and frontend, seed the database with dummy data, create .env files for both and generate JWT keys.
+
+## Running the Project
+
+The project uses npm workspaces and Turbo for monorepo management. You can run commands from the root directory:
+
+### Development
+```bash
+# Run both backend and frontend in development mode
+npm run dev
+
+# Run only backend
+npm run dev:backend
+
+# Run only frontend
+npm run dev:frontend
+```
+
+### Building
+```bash
+# Build both backend and frontend
+npm run build
+
+# Build only backend
+npm run build:backend
+
+# Build only frontend
+npm run build:frontend
+```
+
+### Linting and Formatting
+```bash
+# Run linting on both projects
+npm run lint
+
+# Lint specific project
+npm run lint:backend
+npm run lint:frontend
+
+# Format code with Biome
+npm run format
+
+# Check formatting
+npm run format:check
+
+# Run Biome check (lint + format)
+npm run check
+npm run check:write  # with auto-fix
+```
+
+### Testing
+```bash
+# Run all tests
+npm run test
+
+# Run backend tests only
+npm run test:backend
+```
 
 ## Backend
 

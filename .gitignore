@@ -6,3 +6,10 @@ build/
 TODO*
 /.vscode
 /.idea
+
+# Turbo
+.turbo/
+.turbo
+
+# Bun
+.bun/
