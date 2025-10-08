@@ -6,7 +6,8 @@ import {
 } from "@/types/statistics/response"
 import { displayErrorToast } from "@/utils/toast-manager"
 import { Box, Flex } from "@chakra-ui/react"
-import { useEffect, useState } from "react"
+import { keepPreviousData, useQuery } from "@tanstack/react-query"
+import { useEffect } from "react"
 import { AdminLayout } from "../../layouts/admin"
 import { AdminHeader } from "./components/admin-header"
 import { StudentAvailability } from "./components/dashboard/available-box"
@@ -20,41 +21,42 @@ interface DashboardData {
   projects: DashboardProjectCount
 }
 
+const defaultDashboardData: DashboardData = {
+  availability: {
+    available: 0,
+    unavailable: 0,
+  },
+  staff: {
+    openApplicationCount: 0,
+    vacancies: 0,
+    intern: 0,
+  },
+  projects: {
+    COMPLETED: 0,
+    ONGOING: 0,
+    UPCOMING: 0,
+    total: 0,
+  },
+}
+
 export const AdminDashboard = () => {
-  const [dashboardData, setDashboardData] = useState<DashboardData>({
-    availability: {
-      available: 0,
-      unavailable: 0,
-    },
-    staff: {
-      openApplicationCount: 0,
-      vacancies: 0,
-      intern: 0,
-    },
-    projects: {
-      COMPLETED: 0,
-      ONGOING: 0,
-      UPCOMING: 0,
-      total: 0,
-    },
+  const { data, isError, error } = useQuery({
+    queryKey: ["dashboard"],
+    queryFn: statisticsAPI.getDashboardData,
+    placeholderData: keepPreviousData,
   })
+  const dashboardData = data ?? defaultDashboardData
 
   useEffect(() => {
-    const loadData = async () => {
-      try {
-        const response = await statisticsAPI.getDashboardData()
-
-        setDashboardData(response)
-      } catch (error) {
-        displayErrorToast(error, null, {
-          title: "Something went wrong",
-          description:
-            "Failed to load dashboard data, please refresh the page to try again",
-        })
-      }
+    if (isError) {
+      displayErrorToast(error, null, {
+        title: "Something went wrong",
+        description:
+          "Failed to load dashboard data, please refresh the page to try again",
+      })
     }
-    loadData()
-  }, [])
+  }, [isError, error])
+
   return (
     <AdminLayout>
       <Box position="relative">
