@@ -1,32 +1,38 @@
 import { AdminLayout } from "@/layouts/admin"
 import { Button, Flex, Heading } from "@chakra-ui/react"
+import { keepPreviousData, useQuery } from "@tanstack/react-query"
 import { useEffect, useState } from "react"
 
 import { staffAPI } from "@/services/API/staff"
 import { userAPI } from "@/services/API/user"
+import { displayErrorToast } from "@/utils/toast-manager"
 import { CreateTeacherModal } from "./components/create-teacher-modal"
 import { EditTeacherModal } from "./components/edit-confirm-modal"
-import { Teacher, TeacherTable } from "./components/teacher-table"
+import type { Teacher } from "./components/teacher-table"
+import { TeacherTable } from "./components/teacher-table"
 
 export const Teachers = () => {
-  const [teachers, setTeachers] = useState<Teacher[]>([])
   const [openModal, setOpenModal] = useState(false)
-  const [selectedTeacher, setSelectedTeacher] = useState<Teacher | null>(null)
   const [editConfirmOpen, setEditConfirmOpen] = useState(false)
+  const [selectedTeacher, setSelectedTeacher] = useState<Teacher | null>(null)
 
-  const fetchTeachers = async () => {
-    try {
-      const response = await staffAPI.getAll()
+  const {
+    data: teachers = [],
+    isError,
+    error,
+  } = useQuery({
+    queryKey: ["teachers"],
+    queryFn: staffAPI.getAll,
+    select: (response) => {
       const staffData = response?.data || []
-
-      const teacherUsers: Teacher[] = staffData
+      return staffData
         .filter((group) => group.type === "Teachers")
         .flatMap((group) =>
           group.users.map((u) => ({
             user: {
               role: {
                 type: group.type,
-                name: "Teacher", // ensure this is a string
+                name: "Teacher",
               },
               user: {
                 account: {
@@ -42,17 +48,19 @@ export const Teachers = () => {
             },
           }))
         )
-
-      setTeachers(teacherUsers)
-    } catch (err) {
-      console.error("Failed to fetch teachers:", err)
-      setTeachers([])
-    }
-  }
+    },
+    placeholderData: keepPreviousData,
+  })
 
   useEffect(() => {
-    fetchTeachers()
-  }, [])
+    if (isError && error) {
+      displayErrorToast(error, null, {
+        title: "Something went wrong",
+        description:
+          "Failed to load teachers data. Please refresh the page to try again.",
+      })
+    }
+  }, [isError, error])
 
   return (
     <AdminLayout>
@@ -77,7 +85,6 @@ export const Teachers = () => {
                   setEditConfirmOpen(true)
                 } else {
                   await userAPI.createTeacher(payload)
-                  await fetchTeachers()
                   setSelectedTeacher(null)
                 }
               }}
@@ -92,7 +99,6 @@ export const Teachers = () => {
             setSelectedTeacher(null)
           }}
           onEdit={async () => {
-            await fetchTeachers()
             setEditConfirmOpen(false)
             setSelectedTeacher(null)
           }}
