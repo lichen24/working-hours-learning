@@ -96,16 +96,18 @@ const adminProjectSelectInput = Prisma.validator<Prisma.ProjectSelect>()({
   },
   projectPhases: {
     select: {
-      _count: { select: { projectMembers: { where: { leftAt: null } } } },
       projectMembers: {
-        where: {
-          role: {
-            name: "Scrum Master",
-          },
-        },
+        where: { leftAt: null },
         select: {
-          leftAt: true,
-          user: { select: { firstName: true, lastName: true, id: true } },
+          user: {
+            select: { firstName: true, lastName: true, id: true },
+          },
+          role: {
+            select: {
+              id: true,
+              name: true,
+            },
+          },
         },
       },
     },
@@ -305,33 +307,25 @@ const projectAdminCombine = (
   > & { _sum: { count: number | null } })[]
 ) => {
   return projects.map((project) => {
-    // Collect all active managers with IDs
-    const projectManagers = project.projectPhases
-      .flatMap((phase) =>
-        phase.projectMembers
-          .filter((member) => member.leftAt === null)
-          .map((member) => ({
+    // All active members
+    const members = project.projectPhases.flatMap(
+      (phase) => phase.projectMembers
+    )
+
+    const totalMembers = new Set(members.map((member) => member.user.id)).size
+    // Filter and map scrum masters in their own list
+    const scrumMastersMap = new Map(
+      members
+        .filter((member) => member.role.name === "Scrum Master")
+        .map((member) => [
+          member.user.id,
+          {
             id: member.user.id,
             name: `${member.user.firstName} ${member.user.lastName}`,
-          }))
-      )
-      // Remove duplicates by user ID
-      .reduce<Map<string, { id: string; name: string }>>((map, manager) => {
-        if (!map.has(manager.id)) map.set(manager.id, manager)
-        return map
-      }, new Map())
-      .values()
-
-    // Flatten to array
-    const managersArray = Array.from(projectManagers)
-
-    // Count total active members across all phases
-    const totalMembers = project.projectPhases.reduce((sum, phase) => {
-      const activeMembers = phase.projectMembers.filter(
-        (member) => member.leftAt === null
-      )
-      return sum + activeMembers.length
-    }, 0)
+          },
+        ])
+    )
+    const scrumMasters = Array.from(scrumMastersMap.values())
 
     // Open positions (sum of counts minus total active members, clamped to 0)
     const totalOpenPositions = Math.max(
@@ -347,7 +341,7 @@ const projectAdminCombine = (
       type: project.type,
       status: project.status,
       language: project.languages.map((l) => l.lang),
-      projectManagers: managersArray,
+      projectManagers: scrumMasters,
       technologies: project.skillsInProject.map((s) => s.skill.name),
       openApplications: project._count.applications,
       memberCount: totalMembers,
