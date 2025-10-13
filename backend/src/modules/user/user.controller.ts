@@ -14,46 +14,14 @@ import { userUtils } from "./user.utils"
 import { userValidator } from "./user.validator"
 
 const getUserById = async (req: Request, res: Response) => {
-  const query = req.query as z.infer<
-    typeof userValidator.getUserValidator
-  >["query"]
-
   const params = req.params as z.infer<
     typeof userValidator.getUserValidator
   >["params"]
 
-  const userId = params.userId ?? req.user!.userId
+  const userId = params.userId
 
-  if (query.type === "SIMPLE") {
-    const user = await userService.getUserSimple({ id: userId })
-
-    const coursesOnStudent = await courseService.getCoursesByUserId({
-      studentId: user.id,
-    })
-
-    const course = coursesOnStudent.find(
-      (courseOnStudent) => courseOnStudent.course.isActive
-    )
-
-    res
-      .status(StatusCodes.OK)
-      .send(userUtils.accountSimpleResponseMap(user, !!course))
-    return
-  }
-
-  const user = await userService.getUser({
-    id: userId,
-  })
-
-  const coursesOnStudent = await courseService.getCoursesByUserId({
-    studentId: userId,
-  })
-
-  const course = coursesOnStudent.find(
-    (courseOnStudent) => courseOnStudent.course.isActive
-  )
-
-  res.status(StatusCodes.OK).json(userUtils.accountResponseMap(user, !!course))
+  const user = await userService.getUser({ id: userId })
+  res.status(StatusCodes.OK).json(userUtils.accountResponseMap(user, req))
 }
 
 const getAllUsers = async (req: Request, res: Response) => {

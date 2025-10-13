@@ -1,5 +1,5 @@
 import { statisticsAPI } from "@/services/API/statistics"
-import {
+import type {
   DashboardAvailability,
   DashboardProjectCount,
   DashboardStaff,

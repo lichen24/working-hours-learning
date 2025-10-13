@@ -1,5 +1,5 @@
-import { Privilege } from "./enums"
 import { Pagination } from "@/types/pagination/response.ts"
+import { Privilege } from "./enums"
 
 export interface RoleOnUser {
   id: string
@@ -28,7 +28,6 @@ export interface User {
   username: string
   discord: string | null
   linkedIn: string | null
-  isIntern: boolean
   bio: string | null
   profileImage: string
   isAvailable: boolean
@@ -58,7 +57,6 @@ export interface UserSimple {
   lastName?: string
   username: string
   profileImage: string
-  isIntern: boolean
   privilege: Privilege
   lastLogin: Date
   studentProfile?: StudentProfileOnUserSimple | null

@@ -28,9 +28,11 @@ export const StudentProfileModal = ({ closeModal, studentData }: Props) => {
   const [projectStatus, setProjectStatus] = useState<"current" | "former">(
     "current"
   )
-  const userId = studentData.id //user's uuid
 
-  const { data: user } = useQuery<User>({
+  //student's uuid, not shown in modal
+  const userId = studentData.id
+
+  const { data: student } = useQuery<User>({
     queryKey: ["student"],
     queryFn: () => userAPI.getById(userId, FormatType.FULL),
     placeholderData: keepPreviousData,
@@ -75,20 +77,20 @@ export const StudentProfileModal = ({ closeModal, studentData }: Props) => {
   }
 
   // Render add to project and edit profile modals if they are set to true
-  if (openAddToProjectModal && user) {
+  if (openAddToProjectModal && student) {
     return (
       <AddStudentToProjectModal
         closeModal={() => setOpenAddToProjectModal(false)}
-        studentData={user}
+        studentData={student}
       />
     )
   }
 
-  if (openEditProfileModal && user) {
+  if (openEditProfileModal && student) {
     return (
       <EditStudentProfileModal
         closeModal={() => setOpenEditProfileModal(false)}
-        studentData={user}
+        studentData={student}
       />
     )
   }
@@ -109,22 +111,24 @@ export const StudentProfileModal = ({ closeModal, studentData }: Props) => {
             {/* Student info */}
             <ProfileRow
               title="Name"
-              value={user?.firstName + " " + user?.lastName}
+              value={student?.firstName + " " + student?.lastName}
               isFirstRow
             />
-            <ProfileRow title="Email" value={user?.username} />
+            <ProfileRow title="Email" value={student?.username} />
             <ProfileRow
               title="Project Availability"
-              value={user?.isAvailable ? "Yes" : "No"}
+              value={student?.isAvailable ? "Yes" : "No"}
             />
             <ProfileRow
               title="Studying"
-              value={user?.studentProfile?.studyTrack}
+              value={student?.studentProfile?.studyTrack}
             />
+
             <ProfileRow
               title="Student ID"
-              value={user?.studentProfile?.studentId} //student id number
+              value={student?.studentProfile?.studentId}
             />
+
             <ProfileRow
               title="Course"
               value={courses.map((course) => course.course.name).join(", ")}

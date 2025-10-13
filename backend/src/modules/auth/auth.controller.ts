@@ -7,7 +7,6 @@ import {
   JWT_REFRESH_TOKEN_COOKIE,
   JWT_REFRESH_TOKEN_EXPIRES_IN,
 } from "../../utils/jwt"
-import { courseService } from "../course/course.service"
 import { userService } from "../user/user.service"
 import { userUtils } from "../user/user.utils"
 import { authService } from "./auth.service"
@@ -28,17 +27,7 @@ const refreshToken = async (req: Request, res: Response) => {
 const heartbeat = async (req: Request, res: Response) => {
   const user = await userService.getUserSimple({ id: req.user!.userId })
 
-  const coursesOnStudent = await courseService.getCoursesByUserId({
-    studentId: user.id,
-  })
-
-  const course = coursesOnStudent.find(
-    (courseOnStudent) => courseOnStudent.course.isActive
-  )
-
-  res
-    .status(StatusCodes.OK)
-    .send(userUtils.accountSimpleResponseMap(user, !!course))
+  res.status(StatusCodes.OK).send(userUtils.accountSimpleResponseMap(user))
 }
 
 const login = async (req: Request, res: Response) => {
