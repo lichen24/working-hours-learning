@@ -1,4 +1,5 @@
-import { Prisma } from "@prisma/client"
+import { Prisma, Privilege } from "@prisma/client"
+import { Request } from "express"
 import * as fs from "fs/promises"
 import path from "path"
 import env from "../../utils/env"
@@ -83,7 +84,6 @@ const accountSimpleSelectInput = Prisma.validator<Prisma.AccountSelect>()({
         select: {
           graduationDate: true,
           enrollmentYear: true,
-          studentId: true,
           studyTrack: {
             select: {
               fullName: true,
@@ -127,17 +127,20 @@ const accountAdminSelectInput = Prisma.validator<Prisma.AccountSelect>()({
             },
           },
           graduationDate: true,
-          studentId: true,
         },
       },
     },
   },
 })
 
-const accountResponseMap = (
-  account: PrismaAccountPayload,
-  isIntern: boolean
-) => {
+const accountResponseMap = (account: PrismaAccountPayload, req: Request) => {
+  const studentId =
+    req.user?.privilege === Privilege.TEACHER
+      ? account.user?.studentProfile?.studentId
+      : req.user?.userId === account.id
+        ? account.user?.studentProfile?.studentId
+        : "-"
+
   return {
     // Basic information
     id: account.id,
@@ -150,7 +153,6 @@ const accountResponseMap = (
     linkedIn: account.user?.linkedInLink,
 
     // Profile
-    isIntern,
     bio: account.user?.bio,
     profileImage: `${env.BACKEND_HOST}/api/v1/user/image/${account.user?.id}`,
     isAvailable: account.user?.isAvailable,
@@ -179,15 +181,12 @@ const accountResponseMap = (
       enrollmentYear: account.user?.studentProfile.enrollmentYear,
       studyTrack: account.user?.studentProfile.studyTrack?.fullName,
       competenceTrack: account.user?.studentProfile.competenceTrack?.fullName,
-      studentId: account.user?.studentProfile.studentId,
+      studentId: studentId,
     },
   }
 }
 
-const accountSimpleResponseMap = (
-  account: PrismaAccountSimplePayload,
-  isIntern: boolean
-) => {
+const accountSimpleResponseMap = (account: PrismaAccountSimplePayload) => {
   return {
     // Basic information
     id: account.user?.id,
@@ -199,7 +198,6 @@ const accountSimpleResponseMap = (
     profileImage: `${env.BACKEND_HOST}/api/v1/user/image/${account.user?.id}`,
 
     // Misc
-    isIntern,
     privilege: account.privilege,
     lastLogin: account.lastLogin,
 
@@ -209,7 +207,6 @@ const accountSimpleResponseMap = (
       enrollmentYear: account.user?.studentProfile.enrollmentYear,
       studyTrack: account.user?.studentProfile.studyTrack?.fullName,
       competenceTrack: account.user?.studentProfile.competenceTrack?.fullName,
-      studentId: account.user?.studentProfile.studentId,
     },
   }
 }

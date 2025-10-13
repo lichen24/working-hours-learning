@@ -10,6 +10,7 @@ import {
 } from "@chakra-ui/react"
 
 interface Props {
+  disabled?: boolean
   placeholder: string
   isRequired?: boolean
   type: string
@@ -23,6 +24,7 @@ interface Props {
 }
 
 export const IconInput = ({
+  disabled = false,
   placeholder,
   type,
   icon,
@@ -60,12 +62,13 @@ export const IconInput = ({
           </InputLeftElement>
 
           <Input
+            disabled={disabled}
             placeholder={placeholder}
             type={type}
             value={value}
             onChange={onChange}
             h="100%"
-            w="full"
+            w={w}
             pl="3rem"
             borderRadius="full"
             bg={bg}

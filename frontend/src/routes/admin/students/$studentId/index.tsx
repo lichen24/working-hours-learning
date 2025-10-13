@@ -25,7 +25,13 @@ export const Route = createFileRoute("/admin/students/$studentId/")({
         projectAPI.getByUserId(params.studentId, "current"),
         projectAPI.getByUserId(params.studentId, "history"),
       ])
-    return { user, applications, projects, currentProjects, projectHistory }
+    return {
+      user,
+      applications,
+      projects,
+      currentProjects,
+      projectHistory,
+    }
   },
   pendingComponent: Loading,
   component: StudentProfile,

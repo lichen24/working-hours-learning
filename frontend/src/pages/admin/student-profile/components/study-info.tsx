@@ -56,13 +56,11 @@ export const StudyInfo = () => {
         icon={BsMortarboard}
         label={"Has graduated?"}
       />
-
       <IconText
         text={user.studentProfile?.studentId ?? "-"}
         icon={BsPerson}
         label={"Student id"}
       />
-
       <IconText
         text={user.isAvailable ? "Yes" : "No"}
         icon={BsEye}

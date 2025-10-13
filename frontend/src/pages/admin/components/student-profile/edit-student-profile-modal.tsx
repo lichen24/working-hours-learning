@@ -9,6 +9,7 @@ import { noteAPI } from "@/services/API/note.ts"
 import { studyTrackAPI } from "@/services/API/study-track.ts"
 import { userAPI } from "@/services/API/user.ts"
 import { StudyTrack } from "@/types/study-track/response.ts"
+import { Privilege } from "@/types/user/enums.ts"
 import { User } from "@/types/user/response.ts"
 import { displayErrorToast } from "@/utils/toast-manager.ts"
 import { Box, Flex, Text, Textarea } from "@chakra-ui/react"
@@ -21,23 +22,18 @@ import { ConfirmationModal } from "../confirmation-modal.tsx"
 interface Props {
   closeModal: (value: boolean) => void
   studentData: User
-  // setStudentId: (value: string) => void
 }
 
-export const EditStudentProfileModal = ({
-  closeModal,
-  studentData,
-  // setStudentId,
-}: Props) => {
+export const EditStudentProfileModal = ({ closeModal, studentData }: Props) => {
   const { user } = useAuth()
+
   const [openConfirmationModal, setOpenConfirmationModal] = useState(false)
   const [firstName, setFirstName] = useState(studentData.firstName)
   const [lastName, setLastName] = useState(studentData.lastName)
   const [username, setUsername] = useState(studentData.username)
-  // const [userId, setUserId] = useState(studentData.id) // is this needed ?
   const [studentId, setStudentId] = useState(
     studentData.studentProfile?.studentId ?? ""
-  ) // student id number
+  )
   const [studyTracks, setStudyTracks] = useState<StudyTrack[]>([])
   const [studyTrack, setStudyTrack] = useState<string>()
   const [note, setNote] = useState("")
@@ -87,7 +83,6 @@ export const EditStudentProfileModal = ({
           studentId: studentId,
           studyTrack: studyTrack,
         })
-        // setStudentId(userId) // change ?
         refreshResourcePage = true
         await queryClient.invalidateQueries({ queryKey: ["student"] })
       }
@@ -180,6 +175,7 @@ export const EditStudentProfileModal = ({
           />
 
           <IconInput
+            disabled={user?.privilege !== Privilege.TEACHER}
             label="Student ID number"
             placeholder="Enter student ID number"
             type="text"
