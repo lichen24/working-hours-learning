@@ -20,5 +20,6 @@ build:
       - backend/node_modules/
   before_script:
     - npm ci
+    - cd backend && npx prisma generate && cd ..
   script:
     - npm run build
