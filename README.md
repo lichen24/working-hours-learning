@@ -187,7 +187,7 @@ Branch policies:
 
 If you encounter issues:
 
-1. Confirm all dependencies are installed (`npm install`).
+1. Confirm all dependencies are installed (`npm install`) or sometimes removing node_modules and re-installing helps.
 2. Run linting checks (`npm run lint`).
 3. Check the console for errors and search for solutions online.
 4. If problems persist, reach out to the project maintainers.
