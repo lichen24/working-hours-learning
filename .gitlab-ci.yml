@@ -5,9 +5,9 @@ stages:
 
 build:
   stage: build
-  image: node:20
+  image: node:22
   only:
-    - chore/routetree-gen-fix
+    - dev
   # cache for faster builds - it will check out the package-lock hash
   # If hash differs, runs npm ci aka clean install
   cache:
