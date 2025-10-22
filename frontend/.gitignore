@@ -25,6 +25,5 @@ routeTree.gen.ts
 *.sln
 *.sw?
 
-src/routeTree.gen.ts
 
 .code-workspace
