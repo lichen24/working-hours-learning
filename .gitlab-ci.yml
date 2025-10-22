@@ -5,7 +5,7 @@ stages:
 
 build:
   stage: build
-  image: node:20
+  image: node:22
   only:
     - dev
   # cache for faster builds - it will check out the package-lock hash
@@ -20,6 +20,6 @@ build:
       - backend/node_modules/
   before_script:
     - npm ci
+    - cd backend && npx prisma generate && cd ..
   script:
-    - npm run build:frontend
-    - npm run build:backend
+    - npm run build
