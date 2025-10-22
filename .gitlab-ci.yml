@@ -6,8 +6,10 @@ stages:
 build:
   stage: build
   image: node:22
-  only:
-    - dev
+  # Only works before merge-request AND on merge to dev
+  rules:
+  - if: $CI_PIPELINE_SOURCE == "merge_request_event"
+  - if: $CI_COMMIT_BRANCH == "dev"
   # cache for faster builds - it will check out the package-lock hash
   # If hash differs, runs npm ci aka clean install
   cache:
