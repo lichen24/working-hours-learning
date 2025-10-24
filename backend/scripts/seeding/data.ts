@@ -1,14 +1,14 @@
 import { faker } from "@faker-js/faker"
 import {
   $Enums,
-  Account,
-  ApplicationsOnProject,
-  Course,
-  ManagementOnUser,
-  Prisma,
+  type Account,
+  type ApplicationsOnProject,
+  type Course,
+  type ManagementOnUser,
+  type Prisma,
   Privilege,
-  Project,
-  ProjectMemberPosition,
+  type Project,
+  type ProjectMemberPosition,
   ProjectStatus,
   ProjectType,
 } from "@prisma/client"
@@ -104,9 +104,9 @@ function generateFakeProjects(
     let randomStartDate = new Date()
     let randomEndDate: Date | null = new Date()
     let randomDeadLine = new Date()
-    let applicationDeadLine = new Date()
+    const applicationDeadLine = new Date()
     let isUnderNDA = false
-    let projectLanguages: { lang: string }[] = []
+    const projectLanguages: { lang: string }[] = []
     if (languageRandomizer === 0) {
       projectLanguages.push(languages[0])
     } else if (languageRandomizer === 1) {
@@ -163,8 +163,11 @@ function generateFakeProjects(
   })
 }
 
-export function generateFakeOpenPositions(projects, roles) {
-  let openPositions: {
+export function generateFakeOpenPositions(
+  projects: { id: string }[],
+  roles: { id: string }[]
+) {
+  const openPositions: {
     id: string
     projectId: string
     count: number
@@ -343,7 +346,7 @@ export const hardcodedManagementTeam: CreateManagementOnUserSeed[] = [
   {
     id: "management_01",
     title: "CEO",
-    type: $Enums.ManagementOnUserType["CEO"],
+    type: $Enums.ManagementOnUserType.CEO,
     startAt: new Date("2020-01-01"),
     endAt: null,
     userId: "admin",
@@ -497,43 +500,93 @@ export const hardcodedRoles: Prisma.RoleCreateInput[] = [
       },
     },
   },
+  {
+    id: "qa_mentor",
+    name: "QA Mentor",
+    roleType: {
+      connectOrCreate: {
+        where: { name: "Mentor" },
+        create: { name: "Mentor" },
+      },
+    },
+  },
+  {
+    id: "frontend_mentor",
+    name: "Frontend Mentor",
+    roleType: {
+      connectOrCreate: {
+        where: { name: "Mentor" },
+        create: { name: "Mentor" },
+      },
+    },
+  },
+  {
+    id: "backend_mentor",
+    name: "Backend Mentor",
+    roleType: {
+      connectOrCreate: {
+        where: { name: "Mentor" },
+        create: { name: "Mentor" },
+      },
+    },
+  },
+  {
+    id: "scrum_mentor",
+    name: "Scrum Mentor",
+    roleType: {
+      connectOrCreate: {
+        where: { name: "Mentor" },
+        create: { name: "Mentor" },
+      },
+    },
+  },
+  {
+    id: "design_mentor",
+    name: "Design Mentor",
+    roleType: {
+      connectOrCreate: {
+        where: { name: "Mentor" },
+        create: { name: "Mentor" },
+      },
+    },
+  },
 ]
 
 export const hardcodedSkills = [
   {
     id: "leadership",
     name: "Leadership",
-    type: $Enums.SkillType["SOFTSKILL"],
+    type: $Enums.SkillType.SOFTSKILL,
   },
   {
     id: "react",
     name: "React.js",
-    type: $Enums.SkillType["TECHNOLOGY"],
+    type: $Enums.SkillType.TECHNOLOGY,
   },
   {
     id: "node",
     name: "Node.js",
-    type: $Enums.SkillType["TECHNOLOGY"],
+    type: $Enums.SkillType.TECHNOLOGY,
   },
   {
     id: "java",
     name: "Java",
-    type: $Enums.SkillType["TECHNOLOGY"],
+    type: $Enums.SkillType.TECHNOLOGY,
   },
   {
     id: "javascript",
     name: "JavaScript",
-    type: $Enums.SkillType["TECHNOLOGY"],
+    type: $Enums.SkillType.TECHNOLOGY,
   },
   {
     id: "typescript",
     name: "Typescript",
-    type: $Enums.SkillType["TECHNOLOGY"],
+    type: $Enums.SkillType.TECHNOLOGY,
   },
   {
     id: "figma",
     name: "Figma",
-    type: $Enums.SkillType["TECHNOLOGY"],
+    type: $Enums.SkillType.TECHNOLOGY,
   },
 ]
 
