@@ -2,8 +2,22 @@ import { Privilege } from "@prisma/client"
 import { client } from "../../db/prisma"
 import { staffUtils } from "./staff.utils"
 
+interface TeacherUser {
+  user: {
+    account: {
+      username: string
+    }
+    id: string
+    firstName: string
+    lastName: string
+    discordUsername: string | null
+    linkedInLink: string | null
+  }
+}
 const getStaff = async () => {
-  const roleTypes = await client.roleType.findMany({ select: { name: true } })
+  const roleTypes = (
+    await client.roleType.findMany({ select: { name: true } })
+  ).map((type) => type.name)
 
   const teachers = await client.account.findMany({
     select: {
@@ -24,20 +38,14 @@ const getStaff = async () => {
       },
     })
 
+  // Helper function to get users by role type
   const getUsersFromRoles = (roleType: string) => {
-    const uniqueProjectMemberIds = new Set<string>()
-
-    const projectMembers = currentlyWorkingProjectMembers.filter(
-      (p) => p.role.type === roleType
-    )
-
-    const uniqueProjectMembers = projectMembers.filter((u) => {
-      if (uniqueProjectMemberIds.has(u.user.id)) return false
-      uniqueProjectMemberIds.add(u.user.id)
-      return true
-    })
-
-    return uniqueProjectMembers
+    return currentlyWorkingProjectMembers
+      .filter((p) => p.role.type === roleType)
+      .filter(
+        (member, index, array) =>
+          array.findIndex((m) => m.user.id === member.user.id) === index
+      )
   }
 
   const result: {
@@ -59,36 +67,24 @@ const getStaff = async () => {
       }
     }[]
   }[] = roleTypes.map((type) => ({
-    type: type.name,
-    users: getUsersFromRoles(type.name),
+    type: type,
+    users: getUsersFromRoles(type),
   }))
-
-  /* TODO!
-  Needs to be changed in to more modular and scalable way for putting management roles in to number 2 spot in the staff page
-  */
-  if (roleTypes.find((value) => value.name.includes("management"))) {
-    const removed = result.splice(
-      result.findIndex((value) => value.type.includes("management"))
-    )
-    result.unshift(...removed)
-  }
 
   // Add Teachers to be first value of the list
   result.unshift({
     type: "Teachers",
-    users: teachers as {
-      user: {
-        account: {
-          username: string
-        }
-        id: string
-        firstName: string
-        lastName: string
-        discordUsername: string | null
-        linkedInLink: string | null
-      }
-    }[],
+    users: teachers as TeacherUser[],
   })
+
+  // Sort roles to have priority roles first
+  const priorityRoles = ["Teachers", "Mini management", "Mentor"]
+  const roleOrder = [
+    ...priorityRoles,
+    ...roleTypes.filter((t) => !priorityRoles.includes(t)),
+  ]
+
+  result.sort((a, b) => roleOrder.indexOf(a.type) - roleOrder.indexOf(b.type))
 
   return { data: result }
 }
