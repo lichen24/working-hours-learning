@@ -1,14 +1,14 @@
+import crypto from "node:crypto"
+import path from "node:path"
 import { Prisma, Privilege } from "@prisma/client"
 import bcrypt from "bcrypt"
-import crypto from "crypto"
 import { StatusCodes } from "http-status-codes"
-import path from "path"
 import { client } from "../../db/prisma"
-import { AllPaginatedUsersFilter } from "../../types/request-filter"
+import type { AllPaginatedUsersFilter } from "../../types/request-filter"
 import { emailUtils } from "../../utils/email"
 import env from "../../utils/env"
 import { RequestError } from "../../utils/errors"
-import { UpdateUserInput } from "./user.types"
+import type { UpdateUserInput } from "./user.types"
 import { userUtils } from "./user.utils"
 
 export const USER_PROFILE_IMAGES = path.join(
@@ -25,9 +25,13 @@ const getUser = async (unique: Prisma.AccountWhereUniqueInput) => {
 }
 
 const getAllUsers = async (filterOptions?: AllPaginatedUsersFilter) => {
+  const page = Number(filterOptions?.page ?? 1)
+  const take = Number(filterOptions?.take ?? 10)
+  const offset = (page - 1) * take
+
   const filter = {
-    take: filterOptions?.take,
-    offset: filterOptions?.offset ?? 0,
+    take,
+    offset,
     name: String(filterOptions?.name ?? ""),
     sortBy: filterOptions?.sortBy ?? "privilege",
     orderBy: filterOptions?.orderBy ?? "asc",
@@ -87,8 +91,8 @@ const getAllUsers = async (filterOptions?: AllPaginatedUsersFilter) => {
   const data = await client.account.findMany({
     where: conditions,
     select: userUtils.accountSimpleSelectInput,
-    ...(filter?.take && { take: filter.take }),
-    skip: filter.offset,
+    take,
+    skip: offset,
     orderBy,
   })
 
@@ -153,9 +157,13 @@ const getAdminDashboardData = async () => {
 }
 
 const getAllStudents = async (filterOptions?: AllPaginatedUsersFilter) => {
+  const page = Number(filterOptions?.page ?? 1)
+  const take = Number(filterOptions?.take ?? 10)
+  const offset = (page - 1) * take
+
   const filter = {
-    take: filterOptions?.take,
-    offset: filterOptions?.offset ?? 0,
+    take,
+    offset,
     courses: filterOptions?.courses ?? undefined,
     name: String(filterOptions?.name ?? ""),
     years: filterOptions?.years ?? undefined,
@@ -259,8 +267,8 @@ const getAllStudents = async (filterOptions?: AllPaginatedUsersFilter) => {
       },
     },
     select: userUtils.accountAdminSelectInput,
-    ...(filter?.take && { take: filter.take }),
-    skip: filter.offset,
+    take,
+    skip: offset,
     orderBy,
   })
   const count = await client.account.count({
@@ -346,7 +354,7 @@ const createAsAdmin = async (
   const hash = await bcrypt.hash(input.password, 10)
 
   const account =
-    studentProfileData != undefined
+    studentProfileData !== undefined
       ? await client.account.create({
           data: {
             ...input,
@@ -387,11 +395,7 @@ const createAsAdmin = async (
   await emailUtils.sendMail({
     email: input.username,
     subject: "Your newly created Project Gate 2.0 account",
-    text:
-      "Welcome to Project Gate Here is your created account credentials \n" +
-      `username: ${input.username} \n` +
-      `password: ${input.password}\n` +
-      "Good Luck, Have Fun!",
+    text: `Welcome to Project Gate Here is your created account credentials \nusername: ${input.username} \npassword: ${input.password}\nGood Luck, Have Fun!`,
   })
   if (env.REQUIRE_EMAIL_CONFIRMATION) {
     await emailUtils.sendMail({

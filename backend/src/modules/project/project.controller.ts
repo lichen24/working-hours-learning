@@ -1,9 +1,9 @@
-import { $Enums } from "@prisma/client"
-import { Request, Response } from "express"
+import type { $Enums } from "@prisma/client"
+import type { Request, Response } from "express"
 import { StatusCodes } from "http-status-codes"
-import { z } from "zod"
+import type { z } from "zod"
 import { projectService } from "./project.service"
-import { projectValidator } from "./project.validator"
+import type { projectValidator } from "./project.validator"
 import { projectUtils } from "./response-utils/project.utils"
 import { userProjectsUtils } from "./response-utils/userProjects.utils"
 
@@ -18,10 +18,6 @@ const getAllProjects = async (req: Request, res: Response) => {
   const result = {
     ...response,
     data: response.data.map(projectUtils.projectResponseMap),
-  }
-
-  if (!query.offset && !query.take) {
-    return res.status(StatusCodes.OK).json(result)
   }
 
   return res.status(StatusCodes.OK).json(result)
@@ -152,7 +148,7 @@ const createProject = async (req: Request, res: Response) => {
     projectPhases: {
       create: {
         startDate: new Date(),
-        ...(projectMembers && projectMembers.length
+        ...(projectMembers?.length
           ? {
               projectMembers: {
                 createMany: {

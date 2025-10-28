@@ -1,29 +1,24 @@
-import { PaginationFilter } from "@/types/pagination/response.ts"
-import {
+import type { PaginationParams } from "@/types/pagination/request"
+import type { PaginationFilter } from "@/types/pagination/response.ts"
+import type {
   AddStudentToProjectPayload,
   AssignApplicationDeadline,
   NoteCreatePayload,
   NoteUpdatePayload,
   ProjectCreatePayload,
 } from "@/types/project/request"
-import {
+import type {
   AdminProjectsPaginated,
   PaginatedProjects,
   Project,
   ProjectNote,
   StudentOnProject,
 } from "@/types/project/response"
-import { buildPaginationParams } from "@/utils/build-pagination-params.ts"
 import { API } from "../config"
 
 // Fetch all projects with pagination
-const getAll = async (
-  offset?: number,
-  take?: number,
-  filters?: PaginationFilter
-) => {
+const getAll = async (params?: PaginationParams & PaginationFilter) => {
   try {
-    const params = buildPaginationParams(offset, take, filters)
     const response = await API.get<PaginatedProjects>("/api/v1/project", {
       params,
     })
@@ -34,13 +29,8 @@ const getAll = async (
   }
 }
 
-const getAllAdmin = async (
-  offset: number,
-  take: number,
-  filters: PaginationFilter
-) => {
+const getAllAdmin = async (params?: PaginationParams & PaginationFilter) => {
   try {
-    const params = buildPaginationParams(offset, take, filters)
     const response = await API.get<AdminProjectsPaginated>(
       "/api/v1/project/admin/all",
       { params }
@@ -219,7 +209,7 @@ const assignProjectApplicationDeadline = async (
   data: AssignApplicationDeadline
 ) => {
   try {
-    await API.put<void>(`/api/v1/project/application-deadline/set`, data)
+    await API.put<void>("/api/v1/project/application-deadline/set", data)
   } catch (error) {
     console.error("Failed to update project note:", error)
     throw error

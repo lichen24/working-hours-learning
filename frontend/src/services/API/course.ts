@@ -1,26 +1,21 @@
-import {
+import type {
   CourseCreatePayload,
   CourseUpdatePayload,
 } from "@/types/course/request"
-import {
+import type {
   Course,
   CourseEnrollmentPercentage,
   CourseUsersCount,
   PaginatedCourses,
   UsersCourses,
 } from "@/types/course/response"
-import { PaginationFilter } from "@/types/pagination/response"
+import type { PaginationParams } from "@/types/pagination/request"
+import type { PaginationFilter } from "@/types/pagination/response"
 import { API } from "../config"
-import { buildPaginationParams } from "@/utils/build-pagination-params.ts"
 
 // Fetch all courses
-const getAll = async (
-  offset?: number,
-  take?: number,
-  filters?: PaginationFilter
-) => {
+const getAll = async (params?: PaginationParams & PaginationFilter) => {
   try {
-    const params = buildPaginationParams(offset, take, filters)
     const response = await API.get<PaginatedCourses>("/api/v1/course", {
       params,
     })

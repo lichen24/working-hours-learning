@@ -3,11 +3,11 @@ import { languageAPI } from "@/services/API/language.ts"
 import { projectAPI } from "@/services/API/project.ts"
 import { roleAPI } from "@/services/API/role.ts"
 import { skillAPI } from "@/services/API/skill.ts"
-import { Language } from "@/types/language/response.ts"
-import { PaginationFilter } from "@/types/pagination/response.ts"
+import type { Language } from "@/types/language/response.ts"
+import type { PaginationFilter } from "@/types/pagination/response.ts"
 import { ProjectStatus, ProjectType } from "@/types/project/enums"
-import { Role } from "@/types/role/response"
-import { Skill } from "@/types/skill/response"
+import type { Role } from "@/types/role/response"
+import type { Skill } from "@/types/skill/response"
 import { Flex, Heading, Icon, Text } from "@chakra-ui/react"
 import { keepPreviousData, useQuery } from "@tanstack/react-query"
 import { Link, useSearch } from "@tanstack/react-router"
@@ -18,14 +18,18 @@ import projectsPageHero from "../../assets/projects-page-hero.png"
 import { HeroImage } from "../../components/hero-image.tsx"
 import { PageContainer } from "../../components/page-container.tsx"
 import {
-  FilterCategories,
+  type FilterCategories,
   SearchAndFilterElement,
 } from "../../components/search-bar/search-and-filter-element.tsx"
 import { ProjectContainer } from "./components/project-container.tsx"
 
-const projectQuery = (offset: number, filters: PaginationFilter) => ({
-  queryKey: ["projects", offset, filters],
-  queryFn: () => projectAPI.getAll(offset, 10, filters),
+const projectQuery = (
+  page: number,
+  take: number,
+  filters: PaginationFilter
+) => ({
+  queryKey: ["projects", page, take, filters],
+  queryFn: () => projectAPI.getAll({ page, take, ...filters }),
   placeholderData: keepPreviousData,
 })
 
@@ -51,7 +55,6 @@ export const Projects = () => {
   const search = useSearch({ strict: false })
   const { page = 1 } = search
   const take = 10
-  const offset = (Number(page) - 1) * take
 
   const [sortingValues, setSortingValues] = useState<string[]>([])
   const [nameSearchValue, setNameSearchValue] = useState<string>("")
@@ -64,7 +67,7 @@ export const Projects = () => {
   const currentDate = new Date()
 
   const { data: projectResponse } = useQuery(
-    projectQuery(offset, projectFilter)
+    projectQuery(page, take, projectFilter)
   )
   const { data: roleResponse } = useQuery(roleQuery())
   const { data: skillResponse } = useQuery(skillQuery())
@@ -75,7 +78,7 @@ export const Projects = () => {
     setProjectFilter((prev) => {
       const updated = { ...prev }
       if (nameSearchValue === "") {
-        delete updated.name
+        updated.name = undefined
       } else {
         updated.name = nameSearchValue
       }
@@ -216,10 +219,9 @@ export const Projects = () => {
               <Flex align="center">
                 <Icon as={BsCalendar} color="firma.red" mr={"4px"} />
                 <Text color="firma.red">
-                  {"Application Deadline: " +
-                    dayjs(projectResponse?.data[0]?.applicationDeadline).format(
-                      "DD-MM-YYYY"
-                    )}
+                  {`Application Deadline: ${dayjs(
+                    projectResponse?.data[0]?.applicationDeadline
+                  ).format("DD-MM-YYYY")}`}
                 </Text>
               </Flex>
             ) : (
@@ -238,7 +240,7 @@ export const Projects = () => {
           </Link>
         ))}
         <DynamicPaginator
-          offset={offset}
+          page={page}
           take={take}
           count={projectResponse?.count ?? 0}
         />

@@ -1,14 +1,18 @@
 import { Prisma } from "@prisma/client"
 import { StatusCodes } from "http-status-codes"
 import { client } from "../../db/prisma"
-import { AllPaginatedRolesFilter } from "../../types/request-filter"
+import type { AllPaginatedRolesFilter } from "../../types/request-filter"
 import { RequestError } from "../../utils/errors"
-import { updateRoleOnUser } from "./role.types"
+import type { updateRoleOnUser } from "./role.types"
 
 const getAllRoles = async (filterOptions?: AllPaginatedRolesFilter) => {
+  const page = Number(filterOptions?.page ?? 1)
+  const take = Number(filterOptions?.take ?? 10)
+  const offset = (page - 1) * take
+
   const filter = {
-    take: filterOptions?.take,
-    offset: filterOptions?.offset ?? 0,
+    take,
+    offset,
     sortBy: filterOptions?.sortBy ?? "name",
     orderDir: filterOptions?.orderBy ?? "asc",
     name: String(filterOptions?.name ?? ""),
@@ -27,8 +31,8 @@ const getAllRoles = async (filterOptions?: AllPaginatedRolesFilter) => {
         },
       },
     },
-    ...(filter?.take && { take: filter.take }),
-    skip: filter.offset,
+    take,
+    skip: offset,
     orderBy: { [filter.sortBy]: filter.orderDir },
   })
 

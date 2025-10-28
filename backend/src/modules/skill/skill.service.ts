@@ -1,14 +1,18 @@
 import { Prisma, SkillType } from "@prisma/client"
 import { StatusCodes } from "http-status-codes"
 import { client } from "../../db/prisma"
-import { AllPaginatedSkillsFilter } from "../../types/request-filter"
+import type { AllPaginatedSkillsFilter } from "../../types/request-filter"
 import { RequestError } from "../../utils/errors"
-import { updateSkillOnUser } from "./skill.types"
+import type { updateSkillOnUser } from "./skill.types"
 
 const getAllSkills = async (filterOptions?: AllPaginatedSkillsFilter) => {
+  const page = Number(filterOptions?.page ?? 1)
+  const take = Number(filterOptions?.take ?? 10)
+  const offset = (page - 1) * take
+
   const filter = {
-    take: filterOptions?.take,
-    offset: filterOptions?.offset ?? 0,
+    take,
+    offset,
     sortBy: filterOptions?.sortBy ?? "name",
     orderDir: filterOptions?.orderBy ?? "asc",
     name: String(filterOptions?.name ?? ""),
@@ -20,8 +24,8 @@ const getAllSkills = async (filterOptions?: AllPaginatedSkillsFilter) => {
       type: { in: filter.types },
       name: { contains: filter.name, mode: Prisma.QueryMode.insensitive },
     },
-    ...(filter?.take && { take: filter.take }),
-    skip: filter.offset,
+    take,
+    skip: offset,
     orderBy: { [filter.sortBy]: filter.orderDir },
   })
 

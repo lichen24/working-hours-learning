@@ -1,7 +1,7 @@
 import { Prisma } from "@prisma/client"
 import { StatusCodes } from "http-status-codes"
 import { client } from "../../db/prisma"
-import { AllPaginatedEventsFilter } from "../../types/request-filter"
+import type { AllPaginatedEventsFilter } from "../../types/request-filter"
 import { RequestError } from "../../utils/errors"
 
 const getAllEventTypes = async () => {
@@ -11,11 +11,15 @@ const getAllEventTypes = async () => {
 }
 
 const getAllEvents = async (filterOptions?: AllPaginatedEventsFilter) => {
+  const page = Number(filterOptions?.page ?? 1)
+  const take = Number(filterOptions?.take ?? 10)
+  const offset = (page - 1) * take
+
   const filter: AllPaginatedEventsFilter & {
     startDate?: object
   } = {
-    take: filterOptions?.take,
-    offset: filterOptions?.offset ?? 0,
+    take,
+    page,
     name: String(filterOptions?.name ?? ""),
     status: filterOptions?.status ?? undefined,
     startDate: {},
@@ -29,7 +33,7 @@ const getAllEvents = async (filterOptions?: AllPaginatedEventsFilter) => {
   } else if (filter?.status === "Upcoming Events") {
     filter.startDate = { gt: now }
   } else {
-    delete filter.startDate
+    filter.startDate = undefined
   }
 
   let orderBy = {}
@@ -47,8 +51,8 @@ const getAllEvents = async (filterOptions?: AllPaginatedEventsFilter) => {
       startDate: filter?.startDate,
       title: { contains: filter.name, mode: Prisma.QueryMode.insensitive },
     },
-    ...(filter?.take && { take: filter.take }),
-    skip: filter.offset,
+    take,
+    skip: offset,
     orderBy,
     include: {
       eventType: true,

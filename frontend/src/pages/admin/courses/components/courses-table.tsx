@@ -1,11 +1,11 @@
 import { courseAPI } from "@/services/API/course"
-import { AdminTable } from "../../components/admin-table"
+import type { PaginationFilter } from "@/types/pagination/response.ts"
 import { keepPreviousData, useQuery } from "@tanstack/react-query"
 import { useSearch } from "@tanstack/react-router"
+import { useState } from "react"
+import { AdminTable } from "../../components/admin-table"
 import { CourseContents } from "./course-table-contents"
 import { TableControls } from "./course-table-controls"
-import { useState } from "react"
-import { PaginationFilter } from "@/types/pagination/response.ts"
 
 export const CourseTable = () => {
   const search = useSearch({ strict: false })
@@ -13,11 +13,9 @@ export const CourseTable = () => {
 
   const [filter, setFilter] = useState<PaginationFilter>({})
 
-  const offset = (Number(page) - 1) * take
-
   const { data: coursesResponse } = useQuery({
-    queryKey: ["course", offset, take, filter],
-    queryFn: () => courseAPI.getAll(offset, take, filter),
+    queryKey: ["course", page, take, filter],
+    queryFn: () => courseAPI.getAll({ page, take, ...filter }),
     placeholderData: keepPreviousData,
   })
 
@@ -45,7 +43,7 @@ export const CourseTable = () => {
       headers={headers}
       controls={<TableControls setFilter={setFilter} />}
       contents={<CourseContents participants={participants} course={courses} />}
-      pagination={{ take, count, offset }}
-    ></AdminTable>
+      pagination={{ take, count, page }}
+    />
   )
 }

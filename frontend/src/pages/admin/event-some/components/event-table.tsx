@@ -1,20 +1,16 @@
-import { keepPreviousData, useQuery } from "@tanstack/react-query"
-import { useNavigate, useSearch } from "@tanstack/react-router"
-import { AdminTable } from "../../components/admin-table"
-import { useEffect, useState } from "react"
-import { EventTableContent } from "./event-table-content"
-import { TableControls } from "./event-table-controls"
-import { PaginationFilter } from "@/types/pagination/response.ts"
 import { eventAPI } from "@/services/API/event.ts"
 import { EventStatus } from "@/types/event/enums.ts"
+import type { PaginationFilter } from "@/types/pagination/response.ts"
+import { keepPreviousData, useQuery } from "@tanstack/react-query"
+import { useNavigate, useSearch } from "@tanstack/react-router"
+import { useEffect, useState } from "react"
+import { AdminTable } from "../../components/admin-table"
+import { EventTableContent } from "./event-table-content"
+import { TableControls } from "./event-table-controls"
 
-const eventQuery = (
-  offset: number,
-  take: number,
-  filters: PaginationFilter
-) => ({
-  queryKey: ["events", offset, take, filters],
-  queryFn: () => eventAPI.getAll(offset, take, filters),
+const eventQuery = (page: number, take: number, filters: PaginationFilter) => ({
+  queryKey: ["events", page, take, filters],
+  queryFn: () => eventAPI.getAll({ page, take, ...filters }),
   placeholderData: keepPreviousData,
 })
 
@@ -28,10 +24,8 @@ export const EventTable = () => {
   })
   const [sortDir, setSortDir] = useState<"asc" | "desc">("asc")
 
-  const offset = (Number(page) - 1) * take
-
   const { data: eventResponse, refetch } = useQuery(
-    eventQuery(offset, take, filter)
+    eventQuery(Number(page), take, filter)
   )
   const events = eventResponse?.data ?? []
   const count = eventResponse?.count ?? 0
@@ -79,7 +73,7 @@ export const EventTable = () => {
         />
       }
       controls={<TableControls filter={filter} setFilter={setFilter} />}
-      pagination={{ take, count, offset }}
+      pagination={{ take, count, page: Number(page) }}
       onSort={handleSort}
     />
   )

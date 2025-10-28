@@ -1,36 +1,28 @@
-import { PaginationFilter } from "@/types/pagination/response"
+import type { PaginationParams } from "@/types/pagination/request"
+import type { PaginationFilter } from "@/types/pagination/response"
 import { FormatType } from "@/types/user/enums"
-import {
+import type {
   UserCreatePayload,
   UserTeacherCreatePayload,
   UserUpdatePayload,
 } from "@/types/user/request"
-import {
+import type {
   StudentAdminResponse,
   User,
   UserAdminResponse,
   UserSimple,
 } from "@/types/user/response"
-import { buildPaginationParams } from "@/utils/build-pagination-params.ts"
 import { API } from "../config"
 
-// Fetch all users with pagination offset and take
-const getAll = async (
-  offset?: number,
-  take?: number,
-  filters?: PaginationFilter
-) => {
+// Fetch all users with pagination
+const getAll = async (params?: PaginationParams & PaginationFilter) => {
   try {
-    const params = buildPaginationParams(offset, take, filters)
     const response = await API.get<UserAdminResponse>("/api/v1/user/", {
       params,
     })
     return response.data
   } catch (error) {
-    console.error(
-      `Failed to fetch paginated active students with offset '${offset}' and take '${take}':`,
-      error
-    )
+    console.error("Failed to fetch users:", error)
     throw error
   }
 }
@@ -67,14 +59,9 @@ const getProfileImageById = async (userId: string) => {
   }
 }
 
-// Fetch active students with pagination offset and take
-const getAllStudents = async (
-  offset?: number,
-  take?: number,
-  filters?: PaginationFilter
-) => {
+// Fetch active students with pagination
+const getAllStudents = async (params?: PaginationParams & PaginationFilter) => {
   try {
-    const params = buildPaginationParams(offset, take, filters)
     const response = await API.get<StudentAdminResponse>(
       "/api/v1/user/admin/students",
       {
@@ -83,10 +70,7 @@ const getAllStudents = async (
     )
     return response.data
   } catch (error) {
-    console.error(
-      `Failed to fetch paginated active students with offset '${offset}' and take '${take}':`,
-      error
-    )
+    console.error("Failed to fetch students:", error)
     throw error
   }
 }
@@ -97,7 +81,7 @@ const getPrivileges = async () => {
     const response = await API.get<string[]>("/api/v1/user/admin/privileges")
     return response.data
   } catch (error) {
-    console.error(`Failed to get all privileges:`, error)
+    console.error("Failed to get all privileges:", error)
     throw error
   }
 }

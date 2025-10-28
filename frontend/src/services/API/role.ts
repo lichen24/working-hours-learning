@@ -1,4 +1,6 @@
-import {
+import type { PaginationParams } from "@/types/pagination/request"
+import type { PaginationFilter } from "@/types/pagination/response"
+import type {
   RoleCreatePayload,
   RoleDeleteManyUserPayload,
   RoleDeletePayload,
@@ -7,19 +9,12 @@ import {
   RoleUpdatePayload,
   RoleUpdateUserPayload,
 } from "@/types/role/request"
-import { PaginatedRoles, Role, RoleType } from "@/types/role/response"
-import { PaginationFilter } from "@/types/pagination/response"
-import { buildPaginationParams } from "@/utils/build-pagination-params.ts"
+import type { PaginatedRoles, Role, RoleType } from "@/types/role/response"
 import { API } from "../config"
 
 // Fetch all roles with pagination and filters
-const getAll = async (
-  offset?: number,
-  take?: number,
-  filters?: PaginationFilter
-) => {
+const getAll = async (params?: PaginationParams & PaginationFilter) => {
   try {
-    const params = buildPaginationParams(offset, take, filters)
     const response = await API.get<PaginatedRoles>("/api/v1/role", {
       params,
     })
@@ -133,14 +128,14 @@ const removeFromUser = async (
 const removeManyFromUser = async (roleData: RoleDeleteManyUserPayload) => {
   try {
     const response = await API.delete<void>(
-      `/api/v1/role/remove/remove-many-from-user/`,
+      "/api/v1/role/remove/remove-many-from-user/",
       {
         data: roleData,
       }
     )
     return response.data
   } catch (error) {
-    console.error(`Failed to remove role from user ID :`, error)
+    console.error("Failed to remove role from user ID :", error)
     throw error
   }
 }

@@ -1,7 +1,7 @@
 import { userAPI } from "@/services/API/user"
-import { PaginationFilter } from "@/types/pagination/response"
+import type { PaginationFilter } from "@/types/pagination/response"
 import { StudentStatus } from "@/types/user/enums"
-import { StudentAdminResponse } from "@/types/user/response"
+import type { StudentAdminResponse } from "@/types/user/response"
 import { Box } from "@chakra-ui/react"
 import { keepPreviousData, useQuery } from "@tanstack/react-query"
 import { useNavigate, useSearch } from "@tanstack/react-router"
@@ -15,12 +15,12 @@ import {
 import { TableControls } from "./student-table-controls"
 
 const studentQuery = (
-  offset: number,
+  page: number,
   take: number,
   filters: PaginationFilter
 ) => ({
-  queryKey: ["users", offset, take, filters],
-  queryFn: () => userAPI.getAllStudents(offset, take, filters),
+  queryKey: ["users", page, take, filters],
+  queryFn: () => userAPI.getAllStudents({ page, take, ...filters }),
   placeholderData: keepPreviousData,
 })
 
@@ -33,10 +33,8 @@ export const StudentTable = () => {
     status: StudentStatus.ACTIVE,
   })
 
-  const offset = (Number(page) - 1) * take
-
   const { data: studentResponse } = useQuery<StudentAdminResponse>(
-    studentQuery(offset, take, filter)
+    studentQuery(page, take, filter)
   )
   const students = studentResponse?.data ?? []
   const count = studentResponse?.count ?? 0
@@ -133,7 +131,7 @@ export const StudentTable = () => {
           />
         }
         onSort={handleSort}
-        pagination={{ take, count, offset }}
+        pagination={{ take, count, page }}
       />
 
       {/* Confirmation modal for mark student/s as graduated */}

@@ -1,9 +1,9 @@
-import { Prisma, ProjectStatus } from "@prisma/client"
+import { type Prisma, ProjectStatus } from "@prisma/client"
 import { StatusCodes } from "http-status-codes"
 import cron from "node-cron"
-import { languageMap } from "../../db/languages"
+import type { languageMap } from "../../db/languages"
 import { client } from "../../db/prisma"
-import { AllPaginatedProjectsFilter } from "../../types/request-filter"
+import type { AllPaginatedProjectsFilter } from "../../types/request-filter"
 import { RequestError } from "../../utils/errors"
 import { projectUtils } from "./response-utils/project.utils"
 import { userProjectsUtils } from "./response-utils/userProjects.utils"
@@ -91,12 +91,14 @@ const getAllProjects = async <TSelect extends Prisma.ProjectSelect>(
 ): Promise<{
   data: Prisma.ProjectGetPayload<{ select: TSelect }>[]
   count: number
-  offset: number
-  take?: number
+  page: number
+  take: number
 }> => {
+  const page = Number(filterOptions?.page ?? 1)
+  const take = Number(filterOptions?.take ?? 10)
+  const offset = (page - 1) * take
+
   const filters = {
-    offset: Number(filterOptions?.offset ?? 0),
-    take: Number(filterOptions?.take),
     name: String(filterOptions?.name ?? ""),
     sortBy: filterOptions?.sortBy ?? "name",
     orderDir: filterOptions?.orderBy ?? "asc",
@@ -149,16 +151,16 @@ const getAllProjects = async <TSelect extends Prisma.ProjectSelect>(
   const data = await client.project.findMany({
     where: conditions,
     select: select as TSelect,
-    skip: filters.offset,
-    ...(filters.take && { take: filters.take }),
+    take,
+    skip: offset,
     orderBy: { [filters.sortBy]: filters.orderDir },
   })
 
   return {
     data,
     count,
-    offset: filters.offset,
-    take: filters.take,
+    page,
+    take,
   }
 }
 
@@ -207,9 +209,9 @@ const getProjectByUserId = async (
   currentOrHistory?: "current" | "history"
 ) => {
   const filter =
-    currentOrHistory == "current"
+    currentOrHistory === "current"
       ? null
-      : currentOrHistory == "history"
+      : currentOrHistory === "history"
         ? { not: null }
         : undefined
 

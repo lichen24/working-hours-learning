@@ -1,6 +1,6 @@
 import { projectAPI } from "@/services/API/project"
-import { PaginationFilter } from "@/types/pagination/response.ts"
-import { AdminProjectsPaginated } from "@/types/project/response"
+import type { PaginationFilter } from "@/types/pagination/response.ts"
+import type { AdminProjectsPaginated } from "@/types/project/response"
 import { Box, Flex, Td, Text, Tr } from "@chakra-ui/react"
 import { keepPreviousData, useQuery } from "@tanstack/react-query"
 import { Link } from "@tanstack/react-router"
@@ -8,30 +8,30 @@ import { projectStatusTag } from "../project-status-tag"
 import { projectTypeTag } from "../project-type-tag"
 
 const projectQuery = (
-  offset: number,
+  page: number,
   take: number,
   filters: PaginationFilter
 ) => ({
-  queryKey: ["projects", offset, take, filters],
-  queryFn: () => projectAPI.getAllAdmin(offset, take, filters),
+  queryKey: ["projects", page, take, filters],
+  queryFn: () => projectAPI.getAllAdmin({ page, take, ...filters }),
   placeholderData: keepPreviousData,
 })
 
 interface Props {
-  offset: number
+  page: number
   take: number
   filter: PaginationFilter
   setCount: (count: number) => void
 }
 
 export const ApplicationContents = ({
-  offset,
+  page,
   take,
   filter,
   setCount,
 }: Props) => {
   const { data: adminProjectResponse } = useQuery<AdminProjectsPaginated>(
-    projectQuery(offset, take, filter)
+    projectQuery(page, take, filter)
   )
 
   const adminProjects = adminProjectResponse?.data ?? []

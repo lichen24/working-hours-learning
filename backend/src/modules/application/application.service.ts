@@ -1,14 +1,18 @@
-import { Prisma } from "@prisma/client"
+import type { Prisma } from "@prisma/client"
 import { StatusCodes } from "http-status-codes"
 import { client } from "../../db/prisma"
-import { FilterApplicationSchema } from "../../types/request-filter"
+import type { FilterApplicationSchema } from "../../types/request-filter"
 import { RequestError } from "../../utils/errors"
 import { applicationUtils } from "./application.utils"
 
 const getAllApplications = async (query?: FilterApplicationSchema) => {
+  const page = Number(query?.page ?? 1)
+  const take = Number(query?.take ?? 10)
+  const offset = (page - 1) * take
+
   const filter: FilterApplicationSchema = {
-    take: query?.take ? query.take : 10,
-    offset: query?.offset ? query.offset : 0,
+    take,
+    page,
     filter: query?.filter ? query.filter : "",
     status: query?.status ? query.status : undefined,
     priority: typeof query?.priority === "number" ? query.priority : undefined,
@@ -42,16 +46,16 @@ const getAllApplications = async (query?: FilterApplicationSchema) => {
   const applications = await client.applicationsOnProject.findMany({
     where,
     select: applicationUtils.applicationSelectInput,
-    take: filter.take,
-    skip: filter.offset,
+    take,
+    skip: offset,
     orderBy: { [filter.sortBy as string]: filter.orderBy },
   })
 
   return {
     applications,
     countOfApplication,
-    offset: filter.offset,
-    take: filter.take,
+    page,
+    take,
   }
 }
 
@@ -191,12 +195,12 @@ const getOpenPositionsOnProjectCount = async (
 
   const openPositionsCount: Record<string, number> = {}
 
-  openPositions.forEach((pos) => {
+  for (const pos of openPositions) {
     const openPositionKey = pos.roleId
     const totalOpen = pos._sum.count ?? 0
     const filled = filledPositionsMap[pos.roleId] ?? 0
     openPositionsCount[openPositionKey] = Math.max(totalOpen - filled, 0)
-  })
+  }
 
   return openPositionsCount
 }

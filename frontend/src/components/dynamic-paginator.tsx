@@ -1,11 +1,11 @@
-import { Box, Flex, Text, Button } from "@chakra-ui/react"
-import { Link, LinkProps, useSearch } from "@tanstack/react-router"
+import { Box, Button, Flex, Text } from "@chakra-ui/react"
+import { Link, type LinkProps, useSearch } from "@tanstack/react-router"
 import { useEffect } from "react"
 
 interface PaginatorProps {
   take: number | undefined
   count: number | undefined
-  offset: number | undefined
+  page: number | undefined
   pageParam?: string
 }
 
@@ -47,21 +47,22 @@ const PaginationButton = ({
 export const DynamicPaginator = ({
   take,
   count,
-  offset,
+  page,
   pageParam = "page",
 }: PaginatorProps) => {
   const search = useSearch({ strict: false })
 
   useEffect(() => {
     window.scrollTo({ top: 0, behavior: "smooth" })
-  }, [offset])
+  }, [page])
 
-  if (take === undefined || count === undefined || offset === undefined) {
+  if (take === undefined || count === undefined || page === undefined) {
     return null
   }
 
-  const currentPage = Math.ceil(offset / take) + 1
-  const pageLimit = Math.ceil(count / take)
+  const currentPage = page
+  const pageLimit = Math.max(Math.ceil(count / take), 1)
+  const offset = (page - 1) * take
   const showAmount = 5
 
   // determine the start and end numbers to show on the pagination

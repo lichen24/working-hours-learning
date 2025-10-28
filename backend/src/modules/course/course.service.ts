@@ -1,13 +1,17 @@
 import { Prisma } from "@prisma/client"
 import { StatusCodes } from "http-status-codes"
 import { client } from "../../db/prisma"
-import { AllPaginatedCoursesFilter } from "../../types/request-filter"
+import type { AllPaginatedCoursesFilter } from "../../types/request-filter"
 import { RequestError } from "../../utils/errors"
 
 const getAll = async (filterOptions?: AllPaginatedCoursesFilter) => {
+  const page = Number(filterOptions?.page ?? 1)
+  const take = Number(filterOptions?.take ?? 10)
+  const offset = (page - 1) * take
+
   const filter = {
-    take: filterOptions?.take,
-    offset: filterOptions?.offset ?? 0,
+    take,
+    offset,
     name: String(filterOptions?.name ?? ""),
     status: filterOptions?.status ?? [],
   }
@@ -31,8 +35,8 @@ const getAll = async (filterOptions?: AllPaginatedCoursesFilter) => {
       ...(endDate && { endDate }),
       name: { contains: filter.name, mode: Prisma.QueryMode.insensitive },
     },
-    ...(filter?.take && { take: filter.take }),
-    skip: filter.offset,
+    take,
+    skip: offset,
   })
 
   const count = await client.course.count({

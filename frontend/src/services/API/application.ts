@@ -1,24 +1,19 @@
-import {
+import type {
   ApplicationCreatePayload,
   ApplicationUpdatePayload,
 } from "@/types/application/request"
-import {
+import type {
   Application,
   ApplicationOpenPosition,
   ApplicationsPaginated,
 } from "@/types/application/response"
-import { PaginationFilter } from "@/types/pagination/response"
-import { buildPaginationParams } from "@/utils/build-pagination-params.ts"
+import type { PaginationParams } from "@/types/pagination/request"
+import type { PaginationFilter } from "@/types/pagination/response"
 import { API } from "../config"
 
 // Fetch all applications
-const getAll = async (
-  offset?: number,
-  take?: number,
-  filters?: PaginationFilter
-) => {
+const getAll = async (params?: PaginationParams & PaginationFilter) => {
   try {
-    const params = buildPaginationParams(offset, take, filters)
     const response = await API.get<ApplicationsPaginated>(
       "/api/v1/application",
       {
