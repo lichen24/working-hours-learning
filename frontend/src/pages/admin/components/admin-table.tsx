@@ -13,13 +13,13 @@ import {
   Tr,
   useMediaQuery,
 } from "@chakra-ui/react"
-import React from "react"
+import type React from "react"
 import OrderIcon from "../../../assets/admin-order-icon.png"
 
 interface PaginatorProps {
   take: number
   count: number
-  offset: number
+  page: number
 }
 
 interface Props {
@@ -45,7 +45,7 @@ export const AdminTable = ({
       <Flex fontWeight="500" direction="column">
         {/* Table toolbar */}
         <Flex py="1%" px="2%">
-          {controls ?? <></>}
+          {controls}
         </Flex>
 
         <Box overflowX="auto" w="100%">
@@ -111,7 +111,7 @@ export const AdminTable = ({
         <DynamicPaginator
           take={pagination.take}
           count={pagination.count}
-          offset={pagination.offset}
+          page={pagination.page}
         />
       </Flex>
     </Box>

@@ -1,4 +1,6 @@
-import {
+import type { PaginationParams } from "@/types/pagination/request"
+import type { PaginationFilter } from "@/types/pagination/response"
+import type {
   SkillCreatePayload,
   SkillDeleteManyUserPayload,
   SkillDeleteProjectPayload,
@@ -10,19 +12,12 @@ import {
   SkillUpdateRolePayload,
   SkillUpdateUserPayload,
 } from "@/types/skill/request"
-import { PaginatedSkills } from "@/types/skill/response"
-import { PaginationFilter } from "@/types/pagination/response"
-import { buildPaginationParams } from "@/utils/build-pagination-params.ts"
+import type { PaginatedSkills } from "@/types/skill/response"
 import { API } from "../config"
 
 // Fetch all skills with pagination and filters
-const getAll = async (
-  offset?: number,
-  take?: number,
-  filters?: PaginationFilter
-) => {
+const getAll = async (params?: PaginationParams & PaginationFilter) => {
   try {
-    const params = buildPaginationParams(offset, take, filters)
     const response = await API.get<PaginatedSkills>("/api/v1/skill", {
       params,
     })
@@ -184,14 +179,14 @@ const removeFromUser = async (
 const removeManyFromUser = async (userData: SkillDeleteManyUserPayload) => {
   try {
     const response = await API.delete<void>(
-      `/api/v1/skill/remove-many-from-user`,
+      "/api/v1/skill/remove-many-from-user",
       {
         data: userData,
       }
     )
     return response.data
   } catch (error) {
-    console.error(`Failed to remove skills from user:`, error)
+    console.error("Failed to remove skills from user:", error)
     throw error
   }
 }

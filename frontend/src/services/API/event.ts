@@ -1,12 +1,12 @@
-import {
+import type {
   EventCreatePayload,
   EventTypeCreatePayload,
   EventUpdatePayload,
 } from "@/types/event/request"
-import { PaginatedEvents, EventType } from "@/types/event/response"
-import { PaginationFilter } from "@/types/pagination/response"
+import type { EventType, PaginatedEvents } from "@/types/event/response"
+import type { PaginationParams } from "@/types/pagination/request"
+import type { PaginationFilter } from "@/types/pagination/response"
 import { API } from "../config"
-import { buildPaginationParams } from "@/utils/build-pagination-params.ts"
 
 // Fetch all event types
 const getAllTypes = async () => {
@@ -20,13 +20,8 @@ const getAllTypes = async () => {
 }
 
 // Fetch all events with pagination and filters
-const getAll = async (
-  offset?: number,
-  take?: number,
-  filters?: PaginationFilter
-) => {
+const getAll = async (params?: PaginationParams & PaginationFilter) => {
   try {
-    const params = buildPaginationParams(offset, take, filters)
     const response = await API.get<PaginatedEvents>("/api/v1/event", {
       params,
     })

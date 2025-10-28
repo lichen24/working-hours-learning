@@ -1,4 +1,4 @@
-import { StaffProfile } from "@/types/staff/response"
+import type { StaffProfile } from "@/types/staff/response"
 import { Box } from "@chakra-ui/react"
 import { useSearch } from "@tanstack/react-router"
 import { AdminTable } from "../../components/admin-table"
@@ -21,7 +21,6 @@ export const TeacherTable = ({
 }: TeacherTableProps) => {
   const search = useSearch({ strict: false })
   const { page = 1, take = 10 } = search
-  const offset = (Number(page) - 1) * take
 
   const headers = [
     { title: "No" },
@@ -44,7 +43,7 @@ export const TeacherTable = ({
         }
         controls={<TeacherTableControls />}
         pagination={{
-          offset: offset,
+          page: page,
           take: take,
           count: teachers.length,
         }}

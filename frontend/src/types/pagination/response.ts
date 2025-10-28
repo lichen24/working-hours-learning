@@ -1,20 +1,20 @@
-import { ApplicationStatus } from "@/types/application/enums"
-import { EventStatus } from "@/types/event/enums.ts"
-import { CourseStatus } from "@/types/course/enums.ts"
-import { ProjectStatus, ProjectType } from "@/types/project/enums.ts"
-import { StudentStatus } from "@/types/user/enums.ts"
+import type { ApplicationStatus } from "@/types/application/enums"
+import type { CourseStatus } from "@/types/course/enums.ts"
+import type { EventStatus } from "@/types/event/enums.ts"
+import type { ProjectStatus, ProjectType } from "@/types/project/enums.ts"
+import type { StudentStatus } from "@/types/user/enums.ts"
 
 export interface Pagination<T> {
   data: T[]
   count?: number
-  offset?: number
+  page?: number
   take?: number
 }
 
 export interface ApplicationPagination<T> {
   applications: T[]
   countOfApplication?: number
-  offset?: number
+  page?: number
   take?: number
 }
 

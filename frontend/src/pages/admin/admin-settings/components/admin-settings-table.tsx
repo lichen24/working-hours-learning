@@ -1,8 +1,8 @@
 import { roleAPI } from "@/services/API/role.ts"
 import { skillAPI } from "@/services/API/skill.ts"
 import { userAPI } from "@/services/API/user.ts"
-import { PaginationFilter } from "@/types/pagination/response.ts"
-import { PaginatedSkills, Skill } from "@/types/skill/response.ts"
+import type { PaginationFilter } from "@/types/pagination/response.ts"
+import type { PaginatedSkills, Skill } from "@/types/skill/response.ts"
 import {
   keepPreviousData,
   useQuery,
@@ -27,36 +27,36 @@ interface Props {
 
 const userQuery = (
   activeTab: Tabs,
-  offset: number,
+  page: number,
   take: number,
   filters: PaginationFilter
 ) => ({
-  queryKey: ["users", offset, take, filters],
-  queryFn: () => userAPI.getAll(offset, take, filters),
+  queryKey: ["users", page, take, filters],
+  queryFn: () => userAPI.getAll({ page, take, ...filters }),
   placeholderData: keepPreviousData,
   enabled: activeTab === Tabs.USER_MANAGEMENT,
 })
 
 const roleQuery = (
   activeTab: Tabs,
-  offset: number,
+  page: number,
   take: number,
   filters: PaginationFilter
 ) => ({
-  queryKey: ["roles", offset, take, filters],
-  queryFn: () => roleAPI.getAll(offset, take, filters),
+  queryKey: ["roles", page, take, filters],
+  queryFn: () => roleAPI.getAll({ page, take, ...filters }),
   placeholderData: keepPreviousData,
   enabled: activeTab === Tabs.ROLES,
 })
 
 const skillQuery = (
   activeTab: Tabs,
-  offset: number,
+  page: number,
   take: number,
   filters: PaginationFilter
 ) => ({
-  queryKey: ["skills", offset, take, filters],
-  queryFn: () => skillAPI.getAll(offset, take, filters),
+  queryKey: ["skills", page, take, filters],
+  queryFn: () => skillAPI.getAll({ page, take, ...filters }),
   placeholderData: keepPreviousData,
   enabled: activeTab === Tabs.SKILLS,
 })
@@ -69,18 +69,16 @@ export const AdminSettingsTable = ({ setActiveTab, activeTab }: Props) => {
   const [filter, setFilter] = useState<PaginationFilter>({})
   const [sortDir, setSortDir] = useState<"asc" | "desc">("asc")
 
-  const offset = (Number(page) - 1) * take
-
   const queryClient = useQueryClient()
 
   const { data: userResponse } = useQuery(
-    userQuery(activeTab, offset, take, filter)
+    userQuery(activeTab, Number(page), take, filter)
   )
   const { data: roleResponse } = useQuery(
-    roleQuery(activeTab, offset, take, filter)
+    roleQuery(activeTab, Number(page), take, filter)
   )
   const { data: skillResponse } = useQuery(
-    skillQuery(activeTab, offset, take, filter)
+    skillQuery(activeTab, Number(page), take, filter)
   )
 
   const response =
@@ -136,7 +134,7 @@ export const AdminSettingsTable = ({ setActiveTab, activeTab }: Props) => {
 
   const onSkillDeleteSuccess = (deletedId: string) => {
     queryClient.setQueryData(
-      ["skills", offset, take, filter],
+      ["skills", Number(page), take, filter],
       (oldData: PaginatedSkills) => {
         if (!oldData) return oldData
         return {
@@ -149,7 +147,7 @@ export const AdminSettingsTable = ({ setActiveTab, activeTab }: Props) => {
 
   const onSkillUpdateSuccess = (updatedSkill: Skill) => {
     queryClient.setQueryData(
-      ["skills", offset, take, filter],
+      ["skills", Number(page), take, filter],
       (oldData: PaginatedSkills) => {
         if (!oldData) return oldData
         return {
@@ -180,7 +178,7 @@ export const AdminSettingsTable = ({ setActiveTab, activeTab }: Props) => {
           setFilter={setFilter}
         />
       }
-      pagination={{ take, count, offset }}
+      pagination={{ take, count, page: Number(page) }}
       onSort={handleSort}
     />
   )

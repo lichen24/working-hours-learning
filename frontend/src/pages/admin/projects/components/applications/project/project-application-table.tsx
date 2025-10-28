@@ -1,8 +1,8 @@
 import { AdminTable } from "@/pages/admin/components/admin-table"
 import { applicationAPI } from "@/services/API/application"
 import { ApplicationStatus } from "@/types/application/enums"
-import { ApplicationsPaginated } from "@/types/application/response"
-import { PaginationFilter } from "@/types/pagination/response"
+import type { ApplicationsPaginated } from "@/types/application/response"
+import type { PaginationFilter } from "@/types/pagination/response"
 import { keepPreviousData, useQuery } from "@tanstack/react-query"
 import { useNavigate, useSearch } from "@tanstack/react-router"
 import { useEffect, useState } from "react"
@@ -10,12 +10,12 @@ import { ProjectApplicationContents } from "./project-application-contents"
 import { ProjectApplicationControls } from "./project-application-controls"
 
 const applicationQuery = (
-  offset: number,
+  page: number,
   take: number,
   filters: PaginationFilter
 ) => ({
-  queryKey: ["applications", offset, take, filters],
-  queryFn: () => applicationAPI.getAll(offset, take, filters),
+  queryKey: ["applications", page, take, filters],
+  queryFn: () => applicationAPI.getAll({ page, take, ...filters }),
   placeholderData: keepPreviousData,
 })
 
@@ -27,13 +27,12 @@ export const ProjectApplicationTable = ({ projectId }: Project) => {
   const navigate = useNavigate()
   const search = useSearch({ strict: false })
   const { page = 1, take = 10 } = search
-  const offset = (Number(page) - 1) * take
   const [filter, setFilter] = useState<PaginationFilter>({
     status: ApplicationStatus.OPEN,
     project: projectId,
   })
   const { data: applicationResponse } = useQuery<ApplicationsPaginated>(
-    applicationQuery(offset, take, filter)
+    applicationQuery(page, take, filter)
   )
   const applications = applicationResponse?.applications ?? []
   const count = applicationResponse?.countOfApplication ?? 0
@@ -92,7 +91,7 @@ export const ProjectApplicationTable = ({ projectId }: Project) => {
           />
         }
         pagination={{
-          offset,
+          page,
           take,
           count,
         }}
