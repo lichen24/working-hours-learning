@@ -1,8 +1,8 @@
 import TrashIcon from "@/assets/admin-delete-icon.png"
 import { TextInput } from "@/components/text-input"
 import { userAPI } from "@/services/API/user"
-import { Role } from "@/types/role/response"
-import { StudentAdminResponse } from "@/types/user/response"
+import type { Role } from "@/types/role/response"
+import type { StudentAdminResponse } from "@/types/user/response"
 import {
   Button,
   Flex,
@@ -14,8 +14,8 @@ import {
 } from "@chakra-ui/react"
 import { useQuery } from "@tanstack/react-query"
 import { Controller, useFieldArray, useFormContext } from "react-hook-form"
-import ReactSelect, { SingleValue } from "react-select"
-import { Members } from "../project-modal"
+import ReactSelect, { type SingleValue } from "react-select"
+import type { Members } from "../project-modal"
 
 interface RoleProps {
   roles: Role[]
@@ -54,6 +54,7 @@ export const ProjectMemberSelection = ({ roles }: RoleProps) => {
             placeholder="Enter Name..."
             type="text"
             isRequired
+            maxLength={80}
             value={field.value ?? ""}
             onChange={field.onChange}
             borderRadius="2xl"
@@ -73,15 +74,16 @@ export const ProjectMemberSelection = ({ roles }: RoleProps) => {
 
                 <ReactSelect
                   isSearchable={true}
+                  required={true}
                   options={users.map((user) => ({
                     value: user?.id ?? "",
-                    label: user?.firstName + " " + user?.lastName,
+                    label: `${user?.firstName} ${user?.lastName}`,
                   }))}
                   value={users
                     .filter((user) => field.value?.includes(user?.id))
                     .map((user) => ({
                       value: user?.id ?? "",
-                      label: user?.firstName + " " + user?.lastName,
+                      label: `${user?.firstName} ${user?.lastName}`,
                     }))}
                   onChange={(newValue: SingleValue<OptionType>) =>
                     field.onChange(newValue?.value)
@@ -113,7 +115,7 @@ export const ProjectMemberSelection = ({ roles }: RoleProps) => {
                       color: "var(--chakra-colors-firma-text)",
                     }),
                   }}
-                ></ReactSelect>
+                />
               </FormControl>
             )}
           />
@@ -125,6 +127,7 @@ export const ProjectMemberSelection = ({ roles }: RoleProps) => {
               <FormControl>
                 <FormLabel fontSize="sm">Role to be assigned</FormLabel>
                 <Select
+                  isRequired={true}
                   placeholder="Select Role"
                   value={field.value}
                   onChange={field.onChange}

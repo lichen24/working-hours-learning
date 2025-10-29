@@ -7,6 +7,8 @@ interface Props {
   w?: string
   value?: string
   isRequired?: boolean
+  maxLength?: number
+  minLength?: number
   bg?: string
   borderColor?: string
   borderRadius?: string
@@ -20,6 +22,8 @@ export const TextInput = ({
   label,
   value,
   isRequired,
+  maxLength,
+  minLength,
   onChange,
   bg = "gray.50",
   borderColor = "gray.200",
@@ -47,6 +51,8 @@ export const TextInput = ({
       </Flex>
 
       <Input
+        maxLength={maxLength}
+        minLength={minLength}
         placeholder={placeholder}
         type={type}
         value={value}

@@ -91,6 +91,7 @@ function generateFakeProjects(
   const languages = [
     { lang: "FIN", name: "Finnish" },
     { lang: "ENG", name: "English" },
+    { lang: "SWE", name: "Swedish" },
   ]
 
   return Array.from({ length: amount }).map(() => {

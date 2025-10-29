@@ -2,8 +2,8 @@ import { Loading } from "@/components/loading"
 import { projectAPI } from "@/services/API/project"
 import { roleAPI } from "@/services/API/role"
 import { skillAPI } from "@/services/API/skill"
-import { ProjectLanguage, ProjectStatus } from "@/types/project/enums"
-import { ProjectCreatePayload } from "@/types/project/request"
+import { type ProjectLanguage, ProjectStatus } from "@/types/project/enums"
+import type { ProjectCreatePayload } from "@/types/project/request"
 import {
   Box,
   Button,
@@ -151,13 +151,12 @@ export const ProjectModal = ({ closeModal, projectId, title }: Props) => {
       }
       if (projectId) {
         return await projectAPI.updateById(projectId, payload)
-      } else {
-        return await projectAPI.create(payload)
       }
+      return await projectAPI.create(payload)
     },
     onSuccess: () => {
       toast({
-        title: `Project created successfully!`,
+        title: "Project created successfully!",
         status: "success",
         duration: 2000,
         isClosable: true,
@@ -174,10 +173,14 @@ export const ProjectModal = ({ closeModal, projectId, title }: Props) => {
       })
     },
   })
+
   const handleSubmit = methods.handleSubmit(
     (data) => {
-      createProject.mutate(data)
-      closeModal(false)
+      createProject.mutate(data, {
+        onSuccess: () => {
+          closeModal(false)
+        },
+      })
     },
     (errors) => {
       console.log("Validation errors:", errors)
