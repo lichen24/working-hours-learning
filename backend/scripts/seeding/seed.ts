@@ -1,24 +1,24 @@
 import { faker } from "@faker-js/faker"
-import { $Enums } from "@prisma/client"
+import type { $Enums } from "@prisma/client"
 import bcrypt from "bcrypt"
 import { client } from "../../src/db/prisma"
 import {
-  CreateProjectSeed,
+  type CreateProjectSeed,
   generateFakeOpenPositions,
+  hardCodedEventType,
+  hardCodedRandomizedProjects,
+  hardCodedSuperAdmin,
   hardcodedCompetenceTracks,
   hardcodedCourse,
   hardcodedEvents,
-  hardCodedEventType,
   hardcodedFakeUsers,
   hardcodedNotifications,
   hardcodedProjectMembers,
   hardcodedProjects,
-  hardCodedRandomizedProjects,
   hardcodedRoles,
   hardcodedSampleUsers,
   hardcodedSkills,
   hardcodedStudyTracks,
-  hardCodedSuperAdmin,
 } from "./data"
 import { generateReservables } from "./varausapp-data"
 
@@ -98,6 +98,7 @@ export const createLanguages = async () => {
     data: [
       { lang: "FIN", name: "Finnish" },
       { lang: "ENG", name: "English" },
+      { lang: "SWE", name: "Swedish" },
     ],
   })
   console.log("Created languages")
@@ -341,7 +342,7 @@ const addSkillsAndRolesForUsers = async () => {
     for (let i = 0; i < amountOfRoles; i++) {
       // Get a random role id for user
       const randomizerRoles = Math.floor(Math.random() * roles.length)
-      let isInterestedValue
+      let isInterestedValue: boolean
       // Check if user is already assigned the role
       const alreadyAssignedRole = await client.rolesOnUser.findFirst({
         where: { userId: user.id, roleId: roles[randomizerRoles].id },
@@ -368,7 +369,7 @@ const addSkillsAndRolesForUsers = async () => {
     for (let i = 0; i < amountOfSkills; i++) {
       // Get random skill index
       const randomizerSkills = Math.floor(Math.random() * skills.length)
-      let isInterestedValue
+      let isInterestedValue: boolean
       // Check if the skill is already assigned for the student
       const alreadyAssignedSkill = await client.skillsOnUser.findFirst({
         where: { userId: user.id, skillId: skills[randomizerSkills].id },
@@ -559,7 +560,7 @@ const createProject = async () => {
   const projects: Omit<CreateProjectSeed, "projectPhases">[] = []
   projects.push(...hardCodedRandomizedProjects, ...hardcodedProjects)
 
-  for (let project of projects) {
+  for (const project of projects) {
     const previouslyCreatedProject = await client.project.findFirst({
       where: {
         name: project.name,
@@ -692,7 +693,7 @@ const assignUsersToProjects = async () => {
   for (const position of openPositions) {
     let leftAt: Date | null = new Date()
     let usedRole = 0
-    let availableUsers = await client.user.findMany({
+    const availableUsers = await client.user.findMany({
       where: {
         account: {
           AND: [
@@ -743,62 +744,62 @@ const assignUsersToProjects = async () => {
           },
         })
         break
-      } else {
-        // Get randomizer for what user will be assigned to the project.
-        const memberRandomizer = Math.floor(Math.random() * 100 + usedRole)
-        // If the randomizer is less than 50, assign the main student account for the position
-        if (memberRandomizer <= 50) {
-          const countOftestStudentProjects =
-            await client.projectMemberPosition.count({
-              where: { userId: mandatoryProjectMembers[1].userId },
-            })
-          if (countOftestStudentProjects <= 4) {
-            const alreadyInProject =
-              await client.projectMemberPosition.findFirst({
-                where: {
-                  roleId: position.roleId,
-                  userId: mandatoryProjectMembers[1].userId,
-                  projectPhaseId: projectPhase.id,
-                },
-              })
-            if (!alreadyInProject) {
-              await client.projectMemberPosition.create({
-                data: {
-                  roleId: position.roleId,
-                  userId: mandatoryProjectMembers[1].userId,
-                  projectPhaseId: projectPhase.id,
-                  joinedAt: faker.date.between({
-                    from: position.project.startDate,
-                    to: Date.now(),
-                  }),
-                  leftAt,
-                },
-              })
-            }
-            // Increase the minimum value in a way that it can never be less than 50 again
-            usedRole = 51
-          }
-        }
-        // If the randomizer is between 50 and 75, assign random user with the position
-        if (memberRandomizer > 50 && memberRandomizer <= 75) {
-          const randomUserIndex = Math.floor(
-            Math.random() * availableUsers.length
-          )
-          await client.projectMemberPosition.create({
-            data: {
-              roleId: position.roleId,
-              userId: availableUsers[randomUserIndex].id,
-              projectPhaseId: projectPhase.id,
-              joinedAt: faker.date.between({
-                from: position.project.startDate,
-                to: Date.now(),
-              }),
-              leftAt,
-            },
+      }
+      // Get randomizer for what user will be assigned to the project.
+      const memberRandomizer = Math.floor(Math.random() * 100 + usedRole)
+      // If the randomizer is less than 50, assign the main student account for the position
+      if (memberRandomizer <= 50) {
+        const countOftestStudentProjects =
+          await client.projectMemberPosition.count({
+            where: { userId: mandatoryProjectMembers[1].userId },
           })
-          // Remove the assigned user from the total list of users to prevent duplicate values
-          availableUsers.splice(randomUserIndex, 1)
+        if (countOftestStudentProjects <= 4) {
+          const alreadyInProject = await client.projectMemberPosition.findFirst(
+            {
+              where: {
+                roleId: position.roleId,
+                userId: mandatoryProjectMembers[1].userId,
+                projectPhaseId: projectPhase.id,
+              },
+            }
+          )
+          if (!alreadyInProject) {
+            await client.projectMemberPosition.create({
+              data: {
+                roleId: position.roleId,
+                userId: mandatoryProjectMembers[1].userId,
+                projectPhaseId: projectPhase.id,
+                joinedAt: faker.date.between({
+                  from: position.project.startDate,
+                  to: Date.now(),
+                }),
+                leftAt,
+              },
+            })
+          }
+          // Increase the minimum value in a way that it can never be less than 50 again
+          usedRole = 51
         }
+      }
+      // If the randomizer is between 50 and 75, assign random user with the position
+      if (memberRandomizer > 50 && memberRandomizer <= 75) {
+        const randomUserIndex = Math.floor(
+          Math.random() * availableUsers.length
+        )
+        await client.projectMemberPosition.create({
+          data: {
+            roleId: position.roleId,
+            userId: availableUsers[randomUserIndex].id,
+            projectPhaseId: projectPhase.id,
+            joinedAt: faker.date.between({
+              from: position.project.startDate,
+              to: Date.now(),
+            }),
+            leftAt,
+          },
+        })
+        // Remove the assigned user from the total list of users to prevent duplicate values
+        availableUsers.splice(randomUserIndex, 1)
       }
     }
   }

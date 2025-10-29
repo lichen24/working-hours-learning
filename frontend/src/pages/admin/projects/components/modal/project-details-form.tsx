@@ -1,12 +1,13 @@
 import { TextInput } from "@/components/text-input"
 import { ProjectLanguage, ProjectType } from "@/types/project/enums"
-import { Skill } from "@/types/skill/response"
+import type { Skill } from "@/types/skill/response"
 import {
   Button,
   ButtonGroup,
   Checkbox,
   Flex,
   FormControl,
+  FormErrorMessage,
   FormLabel,
   Select,
   Stack,
@@ -40,6 +41,8 @@ export const ProjectDetailsForm = ({ skills }: SkillProps) => {
         rules={{ required: "Project name is required" }}
         render={({ field }) => (
           <TextInput
+            minLength={2}
+            maxLength={60}
             label="Project Name"
             placeholder="Enter project name"
             type="text"
@@ -132,6 +135,7 @@ export const ProjectDetailsForm = ({ skills }: SkillProps) => {
               Description
             </FormLabel>
             <Textarea
+              maxLength={3000}
               {...field}
               placeholder="Write here.."
               minH="120px"
@@ -182,8 +186,8 @@ export const ProjectDetailsForm = ({ skills }: SkillProps) => {
           rules={{
             required: "At least one language is required",
           }}
-          render={({ field }) => (
-            <FormControl isRequired>
+          render={({ field, fieldState }) => (
+            <FormControl isRequired isInvalid={!!fieldState.error}>
               <FormLabel fontSize="sm">Languages</FormLabel>
               <ButtonGroup>
                 {Object.entries(languageSetup).map(([value, { text }]) => {
@@ -214,6 +218,9 @@ export const ProjectDetailsForm = ({ skills }: SkillProps) => {
                   )
                 })}
               </ButtonGroup>
+              {fieldState.error && (
+                <FormErrorMessage>{fieldState.error.message}</FormErrorMessage>
+              )}
             </FormControl>
           )}
         />

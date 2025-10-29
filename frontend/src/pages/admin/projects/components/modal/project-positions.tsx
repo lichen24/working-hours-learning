@@ -1,6 +1,6 @@
 import TrashIcon from "@/assets/admin-delete-icon.png"
-import { Role } from "@/types/role/response"
-import { Skill } from "@/types/skill/response"
+import type { Role } from "@/types/role/response"
+import type { Skill } from "@/types/skill/response"
 import {
   Button,
   Flex,
@@ -12,7 +12,7 @@ import {
   Stack,
 } from "@chakra-ui/react"
 import { Controller, useFieldArray, useFormContext } from "react-hook-form"
-import ReactSelect, { MultiValue } from "react-select"
+import ReactSelect, { type MultiValue } from "react-select"
 interface RoleProps {
   roles: Role[]
   skills: Skill[]
@@ -41,6 +41,7 @@ export const ProjectPositions = ({ roles, skills }: RoleProps) => {
               <FormControl>
                 <FormLabel fontSize="sm">Position Name</FormLabel>
                 <Select
+                  isRequired={true}
                   placeholder="Select Role"
                   value={field.value}
                   onChange={field.onChange}
@@ -78,7 +79,10 @@ export const ProjectPositions = ({ roles, skills }: RoleProps) => {
               <FormControl>
                 <FormLabel fontSize="sm">Amount</FormLabel>
                 <Input
+                  min={1}
+                  max={9999}
                   placeholder=""
+                  isRequired={true}
                   type="number"
                   fontSize="l"
                   value={field.value}
@@ -103,6 +107,7 @@ export const ProjectPositions = ({ roles, skills }: RoleProps) => {
               <FormControl>
                 <FormLabel fontSize="sm">Skills on role</FormLabel>
                 <ReactSelect
+                  required={true}
                   isMulti
                   closeMenuOnSelect={false}
                   options={skills.map((s) => ({ value: s.id, label: s.name }))}
