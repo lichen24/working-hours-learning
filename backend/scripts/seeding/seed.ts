@@ -713,8 +713,12 @@ const assignUsersToProjects = async () => {
             { id: { not: "student" } },
           ],
         },
+        studentProfile: {
+          graduationDate: null,
+        },
       },
     })
+
     const projectPhase = await client.projectPhase.findFirstOrThrow({
       where: {
         projectId: position.projectId,
@@ -727,6 +731,7 @@ const assignUsersToProjects = async () => {
     } else {
       leftAt = null
     }
+
     // Go through each position for the amount of times as there is open positions
     for (let i = 0; i <= position.count; i++) {
       // If the role is manager, assign scrum master user as the manager and break the loop
@@ -745,8 +750,10 @@ const assignUsersToProjects = async () => {
         })
         break
       }
+
       // Get randomizer for what user will be assigned to the project.
       const memberRandomizer = Math.floor(Math.random() * 100 + usedRole)
+
       // If the randomizer is less than 50, assign the main student account for the position
       if (memberRandomizer <= 50) {
         const countOftestStudentProjects =
@@ -786,6 +793,7 @@ const assignUsersToProjects = async () => {
         const randomUserIndex = Math.floor(
           Math.random() * availableUsers.length
         )
+
         await client.projectMemberPosition.create({
           data: {
             roleId: position.roleId,
