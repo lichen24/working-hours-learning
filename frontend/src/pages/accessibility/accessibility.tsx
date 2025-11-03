@@ -10,8 +10,8 @@ export const accessibility = () => {
         <Breadcrumbs
           previousSegment={"Home"}
           currentSegment={"Accessibility Statement"}
-        ></Breadcrumbs>
-        <Heading size="lg" m={10}>
+        />
+        <Heading size="lg" m={4}>
           Accessibility Statement
         </Heading>
         <AccessibilityPolicy />
