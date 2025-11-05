@@ -12,6 +12,7 @@ import { useNavigate } from "@tanstack/react-router"
 import dayjs from "dayjs"
 import { useState } from "react"
 import RegisterCalender from "../../../../assets/register-calendar.png"
+import { ConfirmationModal } from "../../components/confirmation-modal"
 import { ProjectModal } from "./project-modal"
 import { projectStatusTag } from "./project-status-tag"
 
@@ -21,8 +22,19 @@ export const InfoBox = () => {
   const navigate = useNavigate()
   const [modalOpen, setModalOpen] = useState(false)
 
+  const [archiveConfirmOpen, setArchiveConfirmOpen] = useState(false)
+
   const handleProjectApplications = () => {
     navigate({ to: `/admin/projects/applications/${project.id}` })
+  }
+
+  const handleArchiveClick = () => {
+    setArchiveConfirmOpen(true)
+  }
+
+  const handleArchiveConfirm = () => {
+    console.log("Project archived", project.id)
+    setArchiveConfirmOpen(false)
   }
 
   // Filter members
@@ -36,7 +48,7 @@ export const InfoBox = () => {
 
   return (
     <Box w="95%">
-      <Heading fontWeight={600} fontSize="35px"></Heading>
+      <Heading fontWeight={600} fontSize="35px" />
 
       <Flex border="1px" borderColor="#E9ECEF" direction="column">
         <Flex justifyContent="space-between" w="100%" my="20px">
@@ -154,11 +166,23 @@ export const InfoBox = () => {
         </Flex>
       </Flex>
 
-      <Flex mt="5" ml="20" width={"100%"}>
+      <Flex mt="5" ml="4" width={"100%"}>
+        <Button p="6" onClick={handleArchiveClick}>
+          Archive project
+        </Button>
         <Button p="6" onClick={handleProjectApplications}>
           Project Applications
         </Button>
       </Flex>
+      {archiveConfirmOpen && (
+        <ConfirmationModal
+          closeModal={setArchiveConfirmOpen}
+          onSave={handleArchiveConfirm}
+          title="Archive project"
+          action="archive"
+          subject="this project"
+        />
+      )}
     </Box>
   )
 }
