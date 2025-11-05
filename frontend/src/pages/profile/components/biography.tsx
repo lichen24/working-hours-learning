@@ -23,7 +23,9 @@ export const Biography = ({ profileId, bio, roles, skills }: Props) => {
     <Flex direction={"column"} pt={"20px"}>
       <Text color={"firma.shade"}>ABOUT ME</Text>
 
-      <Text mt={"10px"}>{bio}</Text>
+      <Text mt={"10px"} whiteSpace="pre-line">
+        {bio}
+      </Text>
 
       <Flex mt={"20px"}>
         <Flex direction={"column"}>
