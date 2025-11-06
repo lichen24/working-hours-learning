@@ -18,6 +18,7 @@ import { API } from "../config"
 
 // Fetch all projects with pagination
 const getAll = async (params?: PaginationParams & PaginationFilter) => {
+  console.log("projectAPI.getAll called with params:", params)
   try {
     const response = await API.get<PaginatedProjects>("/api/v1/project", {
       params,
