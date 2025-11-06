@@ -1,17 +1,17 @@
-import { Error } from "@/components/error"
+import { Error as ErrorComponent } from "@/components/error"
 import { Loading } from "@/components/loading"
 import { projectAPI } from "@/services/API/project"
-import { paginationSearchSchema } from "@/utils/pagination-search-validator"
+import { projectSearchSchema } from "@/utils/pagination-search-validator"
 import { createFileRoute } from "@tanstack/react-router"
 import { Projects } from "../../../pages/projects/projects"
 
 export const Route = createFileRoute("/_auth/projects/")({
-  validateSearch: paginationSearchSchema,
+  validateSearch: projectSearchSchema,
   loader: async () => {
     const projectResponse = await projectAPI.getAll()
     return { projectResponse }
   },
-  errorComponent: Error,
+  errorComponent: ErrorComponent,
   pendingComponent: Loading,
   component: Projects,
 })

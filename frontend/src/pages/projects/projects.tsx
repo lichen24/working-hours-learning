@@ -3,17 +3,16 @@ import { languageAPI } from "@/services/API/language.ts"
 import { projectAPI } from "@/services/API/project.ts"
 import { roleAPI } from "@/services/API/role.ts"
 import { skillAPI } from "@/services/API/skill.ts"
-import type { Language } from "@/types/language/response.ts"
 import type { PaginationFilter } from "@/types/pagination/response.ts"
 import { ProjectStatus, ProjectType } from "@/types/project/enums"
-import type { Role } from "@/types/role/response"
-import type { Skill } from "@/types/skill/response"
+import type { projectSearchSchema } from "@/utils/pagination-search-validator"
 import { Flex, Heading, Icon, Text } from "@chakra-ui/react"
 import { keepPreviousData, useQuery } from "@tanstack/react-query"
-import { Link, useSearch } from "@tanstack/react-router"
+import { Link, useNavigate, useSearch } from "@tanstack/react-router"
 import dayjs from "dayjs"
-import { useEffect, useState } from "react"
+import { useCallback, useMemo } from "react"
 import { BsCalendar, BsCode, BsGear, BsList, BsPeople } from "react-icons/bs"
+import type { z } from "zod"
 import projectsPageHero from "../../assets/projects-page-hero.png"
 import { HeroImage } from "../../components/hero-image.tsx"
 import { PageContainer } from "../../components/page-container.tsx"
@@ -22,6 +21,8 @@ import {
   SearchAndFilterElement,
 } from "../../components/search-bar/search-and-filter-element.tsx"
 import { ProjectContainer } from "./components/project-container.tsx"
+
+type ProjectSearchParams = z.infer<typeof projectSearchSchema>
 
 const projectQuery = (
   page: number,
@@ -51,117 +52,174 @@ const languageQuery = () => ({
   placeholderData: keepPreviousData,
 })
 
+const PROJECT_STATUSES = Object.values(ProjectStatus)
+const PROJECT_TYPES = Object.values(ProjectType)
+const OPEN_POSITIONS_LABEL = "Open Positions"
+
+const formatEnumValue = (value: string) =>
+  value.charAt(0).toUpperCase() + value.slice(1).toLowerCase()
+
 export const Projects = () => {
   const search = useSearch({ strict: false })
-  const { page = 1 } = search
+  const navigate = useNavigate()
+  const {
+    page = 1,
+    name,
+    status,
+    type,
+    role,
+    skills,
+    language,
+    openPositions,
+  } = search
   const take = 10
-
-  const [sortingValues, setSortingValues] = useState<string[]>([])
-  const [nameSearchValue, setNameSearchValue] = useState<string>("")
-  // Only these one are matching to the filtering values
-  const [projectFilter, setProjectFilter] = useState<PaginationFilter>({})
-  const projectStatuses = Object.values(ProjectStatus)
-  const projectTypes = Object.values(ProjectType)
-  const openPositionsLabel = "Open Positions"
 
   const currentDate = new Date()
 
-  const { data: projectResponse } = useQuery(
-    projectQuery(page, take, projectFilter)
-  )
   const { data: roleResponse } = useQuery(roleQuery())
   const { data: skillResponse } = useQuery(skillQuery())
   const { data: languages } = useQuery(languageQuery())
 
-  // Update data on search bar value change
-  useEffect(() => {
-    setProjectFilter((prev) => {
-      const updated = { ...prev }
-      if (nameSearchValue === "") {
-        updated.name = undefined
-      } else {
-        updated.name = nameSearchValue
+  // Build filter object from URL params
+  const projectFilter: PaginationFilter = useMemo(() => {
+    const filter: PaginationFilter = {
+      ...(name && { name }),
+      ...(status?.length && { status }),
+      ...(type?.length && { type }),
+      ...(role?.length && { role }),
+      ...(skills?.length && { skills }),
+      ...(language?.length && { language }),
+      ...(openPositions && { openPositions }),
+    }
+
+    return filter
+  }, [name, status, type, role, skills, language, openPositions])
+
+  const { data: projectResponse } = useQuery(
+    projectQuery(page, take, projectFilter)
+  )
+
+  // Convert URL params back to display format for the filter UI
+  const sortingValues = useMemo(() => {
+    const values: string[] = []
+
+    if (status) {
+      for (const s of status) {
+        values.push(formatEnumValue(s))
       }
-      return updated
-    })
-  }, [nameSearchValue])
+    }
 
-  // Update filter based on sortingValues
-  useEffect(() => {
-    if (sortingValues.length > 0) {
-      const normalizedSortingValues = new Set(
-        sortingValues.map((v) => v.toLowerCase())
+    if (type) {
+      for (const t of type) {
+        values.push(formatEnumValue(t))
+      }
+    }
+
+    if (openPositions) {
+      values.push(OPEN_POSITIONS_LABEL)
+    }
+
+    if (language) {
+      values.push(...language)
+    }
+
+    if (role && roleResponse?.data) {
+      // Map role IDs back to role names for display
+      const roleNames = roleResponse.data
+        .filter((r) => role.includes(r.id))
+        .map((r) => r.name)
+      values.push(...roleNames)
+    }
+
+    if (skills) {
+      values.push(...skills)
+    }
+
+    return values
+  }, [status, type, openPositions, language, role, skills, roleResponse?.data])
+
+  // Parse filter selections and update URL params
+  const setSortingValues = useCallback(
+    (newSortingValues: string[]) => {
+      const normalizedValues = new Set(
+        newSortingValues.map((v) => v.toLowerCase())
       )
 
-      // Sorting values are not stored by type, so they have to be found
-      // Set.has is much faster than Array.includes, so it reduces computational time
-      const statuses = projectStatuses.filter((status) =>
-        normalizedSortingValues.has(status.toLowerCase())
+      const newStatuses = PROJECT_STATUSES.filter((s) =>
+        normalizedValues.has(s.toLowerCase())
       )
 
-      const openPositions = normalizedSortingValues.has(
-        openPositionsLabel.toLowerCase()
+      const newTypes = PROJECT_TYPES.filter((t) =>
+        normalizedValues.has(t.toLowerCase())
       )
 
-      const types = projectTypes.filter((type) =>
-        normalizedSortingValues.has(type.toLowerCase())
+      const newOpenPositions = normalizedValues.has(
+        OPEN_POSITIONS_LABEL.toLowerCase()
       )
 
-      const roles: Role[] =
-        roleResponse?.data.filter((role) =>
-          normalizedSortingValues.has(role.name.toLowerCase())
-        ) ?? []
+      const newRoles =
+        roleResponse?.data
+          ?.filter((r) => normalizedValues.has(r.name.toLowerCase()))
+          .map((r) => r.id) ?? []
 
-      const skills: Skill[] =
-        skillResponse?.data.filter((skill) =>
-          normalizedSortingValues.has(skill.name.toLowerCase())
-        ) ?? []
+      const newSkills =
+        skillResponse?.data
+          ?.filter((s) => normalizedValues.has(s.name.toLowerCase()))
+          .map((s) => s.name) ?? []
 
-      const language: Language[] =
-        languages?.filter((language) =>
-          normalizedSortingValues.has(language.name.toLowerCase())
-        ) ?? []
+      const newLanguages =
+        languages
+          ?.filter((l) => normalizedValues.has(l.name.toLowerCase()))
+          .map((l) => l.name) ?? []
 
-      setProjectFilter((prev) => ({
-        ...prev,
-        status: statuses.length > 0 ? statuses : undefined,
-        type: types.length > 0 ? types : undefined,
-        role: roles.length > 0 ? roles.map((role) => role.id) : undefined,
-        skills:
-          skills.length > 0 ? skills.map((skill) => skill.name) : undefined,
-        openPositions: openPositions ? true : undefined,
-        language:
-          language.length > 0 ? language.map((lang) => lang.name) : undefined,
-      }))
-    } else setProjectFilter({})
-  }, [
-    languages,
-    projectStatuses,
-    projectTypes,
-    roleResponse?.data,
-    skillResponse?.data,
-    sortingValues,
-  ])
+      const newSearch: Partial<ProjectSearchParams> = {
+        page: search.page,
+        take: search.take,
+        name: search.name,
+        status: newStatuses.length ? newStatuses : undefined,
+        type: newTypes.length ? newTypes : undefined,
+        role: newRoles.length ? newRoles : undefined,
+        skills: newSkills.length ? newSkills : undefined,
+        language: newLanguages.length ? newLanguages : undefined,
+        openPositions: newOpenPositions ? true : undefined,
+      }
 
-  // Set required elements for the search bar
+      navigate({
+        to: ".",
+        search: newSearch,
+      })
+    },
+    [navigate, search, roleResponse?.data, skillResponse?.data, languages]
+  )
+
+  const setNameSearchValue = useCallback(
+    (newName: string) => {
+      navigate({
+        to: ".",
+        search: {
+          ...search,
+          name: newName || undefined,
+          page: 1, // Reset to first page on new search
+        },
+      })
+    },
+    [navigate, search]
+  )
+
   const filter: FilterCategories[] = [
     {
       icon: <BsGear />,
       label: "Project Status",
       content: {
-        "Project Status": projectStatuses.map(
-          (status) => status[0].toUpperCase() + status.slice(1).toLowerCase()
-        ),
-        Positions: [openPositionsLabel],
+        "Project Status": PROJECT_STATUSES.map(formatEnumValue),
+        Positions: [OPEN_POSITIONS_LABEL],
       },
     },
     {
       icon: <BsPeople />,
       label: "Project Type",
       content: {
-        "Project Type": projectTypes.map(
-          (status) => status[0].toUpperCase() + status.slice(1).toLowerCase()
-        ),
+        "Project Type": PROJECT_TYPES.map(formatEnumValue),
         Language: languages?.map((language) => language.name) ?? [],
       },
     },
@@ -190,6 +248,7 @@ export const Projects = () => {
         heading={"Projects"}
         sortingValues={sortingValues}
         setSortingValues={setSortingValues}
+        nameSearchValue={name ?? ""}
         setNameSearchValue={setNameSearchValue}
         filter={filter}
       />

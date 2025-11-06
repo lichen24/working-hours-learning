@@ -8,9 +8,9 @@ import {
   Tabs,
 } from "@chakra-ui/react"
 
-import { TabsType } from "@/pages/varaus-app/homePage/HomePage"
-import { ReservableType } from "@/types/varaus-app/enums"
-import { ReactElement } from "react"
+import type { TabsType } from "@/pages/varaus-app/homePage/HomePage"
+import type { ReservableType } from "@/types/varaus-app/enums"
+import type { ReactElement } from "react"
 import { BsList } from "react-icons/bs"
 import { Filter } from "./filter"
 import { SearchBar } from "./search-bar"
@@ -19,6 +19,7 @@ import { SortingValueElement } from "./sorting-value-element"
 interface Props {
   sortingValues: string[]
   setSortingValues: (values: string[]) => void
+  nameSearchValue?: string
   setNameSearchValue: (value: string) => void
   heading: string
   filter: FilterCategories[]
@@ -39,6 +40,7 @@ export const SearchAndFilterElement = ({
   // TODO: Make items go nicely on two rows on smaller screens
   sortingValues,
   setSortingValues,
+  nameSearchValue,
   setNameSearchValue,
   heading,
   filter,
@@ -72,6 +74,7 @@ export const SearchAndFilterElement = ({
       >
         <SearchBar
           setSortingValues={setSortingValues}
+          nameSearchValue={nameSearchValue ?? ""}
           setNameSearchValue={setNameSearchValue}
         />
         <Divider pt="10px" />
@@ -93,9 +96,9 @@ export const SearchAndFilterElement = ({
             paddingRight={"8%"}
           >
             <Flex flexGrow={0.5}>
-              {filter.map((filter, index) => (
+              {filter.map((filter) => (
                 <Filter
-                  key={index}
+                  key={filter.label}
                   icon={filter.icon || <BsList />}
                   label={filter.label}
                   content={filter.content}
@@ -108,7 +111,7 @@ export const SearchAndFilterElement = ({
             <Flex flexGrow={0.6}>
               <Tabs variant="enclosed" size="lg">
                 <TabList>
-                  {tabs.map((tab, index) => (
+                  {tabs.map((tab) => (
                     <Tab
                       onClick={() => {
                         setDeviceType!(tab.reservableType)
@@ -117,7 +120,7 @@ export const SearchAndFilterElement = ({
                         color: "firma.main",
                         borderBottom: "2px solid",
                       }}
-                      key={index}
+                      key={tab.label}
                     >
                       {tab.label}
                     </Tab>

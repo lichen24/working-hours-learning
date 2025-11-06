@@ -8,6 +8,24 @@ const SERVER_BASE_URL = import.meta.env.VITE_SERVER_BASE_URL
 export const API = axios.create({
   baseURL: SERVER_BASE_URL,
   withCredentials: true,
+  paramsSerializer: {
+    serialize: (params) => {
+      const parts: string[] = []
+
+      for (const [key, value] of Object.entries(params)) {
+        if (value === undefined || value === null) continue
+
+        if (Array.isArray(value)) {
+          // Join array values with commas, add trailing comma to ensure backend parses as array
+          parts.push(`${key}=${value.join(",")},`)
+        } else {
+          parts.push(`${key}=${encodeURIComponent(String(value))}`)
+        }
+      }
+
+      return parts.join("&")
+    },
+  },
 })
 
 API.interceptors.response.use(

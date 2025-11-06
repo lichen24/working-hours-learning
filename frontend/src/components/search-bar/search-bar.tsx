@@ -5,10 +5,15 @@ import { IconBox } from "../icon-box"
 
 interface Props {
   setSortingValues: (value: string[]) => void
+  nameSearchValue?: string
   setNameSearchValue: (value: string) => void
 }
 
-export const SearchBar = ({ setSortingValues, setNameSearchValue }: Props) => {
+export const SearchBar = ({
+  setSortingValues,
+  nameSearchValue = "",
+  setNameSearchValue,
+}: Props) => {
   // Do not make since atm to make this global component
   // because the buttons may vary, and the logic is simple.
   // TODO: Maybe create a input theme variant called search?
@@ -75,6 +80,7 @@ export const SearchBar = ({ setSortingValues, setNameSearchValue }: Props) => {
           fontWeight={"500"}
           placeholder={"Search..."}
           _placeholder={{ color: "#2B2E48" }}
+          value={nameSearchValue}
           onChange={(event) => setNameSearchValue(event.target.value)}
         />
       </Flex>
