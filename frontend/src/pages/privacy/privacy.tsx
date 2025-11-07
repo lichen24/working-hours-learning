@@ -10,8 +10,8 @@ export const privacy = () => {
         <Breadcrumbs
           previousSegment={"Home"}
           currentSegment={"Privacy Policy"}
-        ></Breadcrumbs>
-        <Heading size="lg" m={10}>
+        />
+        <Heading size="lg" m={4}>
           Privacy Policy
         </Heading>
         <PrivacyPolicy />
