@@ -1,9 +1,9 @@
-import PGlogo from "../../assets/project-gate-small-logo.svg"
-import { ErrorMessage } from "@/components/error-message"
-import { toastBaseConfig } from "@/config/toast"
-import { Route } from "@/routes/register"
-import { userAPI } from "@/services/API/user"
-import { UserCreatePayload } from "@/types/user/request"
+import PGlogo from "../../assets/project-gate-small-logo.svg";
+import { ErrorMessage } from "@/components/error-message";
+import { toastBaseConfig } from "@/config/toast";
+import { Route } from "@/routes/register";
+import { userAPI } from "@/services/API/user";
+import { UserCreatePayload } from "@/types/user/request";
 import {
   Box,
   Button,
@@ -15,34 +15,34 @@ import {
   Text,
   useMediaQuery,
   useToast,
-} from "@chakra-ui/react"
-import { useRouter } from "@tanstack/react-router"
-import { HttpStatusCode, isAxiosError } from "axios"
-import { useState } from "react"
-import { ZodIssue } from "zod"
-import { Sideimage } from "../login/components/sideimage.tsx"
-import { FormContent } from "./components/form-content"
+} from "@chakra-ui/react";
+import { useRouter } from "@tanstack/react-router";
+import { HttpStatusCode, isAxiosError } from "axios";
+import { useState } from "react";
+import { ZodIssue } from "zod";
+import { Sideimage } from "../login/components/sideimage.tsx";
+import { FormContent } from "./components/form-content";
 
 export const Register = () => {
   const { competenceTracks, studyTracks, coursesResponse } =
-    Route.useLoaderData()
-  const courses = coursesResponse.data
-  const toast = useToast()
-  const router = useRouter()
-  const [firstName, setFirstName] = useState("")
-  const [lastName, setLastName] = useState("")
-  const [email, setEmail] = useState("")
-  const [password, setPassword] = useState("")
-  const [confirmPassword, setConfirmPassword] = useState("")
-  const [studentId, setStudentId] = useState("")
-  const [competenceTrackId, setCompetenceTrackId] = useState("")
-  const [studyTrackId, setStudyTrackId] = useState("")
-  const [enrollmentYear, setEnrollmentYear] = useState(0)
-  const [errorMessage, setErrorMessage] = useState("")
-  const [errorTitle, setErrorTitle] = useState("")
-  const [openErrorModal, setOpenErrorModal] = useState(false)
-  const [isBigScreen] = useMediaQuery("(min-width: 1480px)")
-  const [courseId, setCourseId] = useState("")
+    Route.useLoaderData();
+  const courses = coursesResponse.data;
+  const toast = useToast();
+  const router = useRouter();
+  const [firstName, setFirstName] = useState("");
+  const [lastName, setLastName] = useState("");
+  const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
+  const [confirmPassword, setConfirmPassword] = useState("");
+  const [studentId, setStudentId] = useState("");
+  const [competenceTrackId, setCompetenceTrackId] = useState("");
+  const [studyTrackId, setStudyTrackId] = useState("");
+  const [enrollmentYear, setEnrollmentYear] = useState(0);
+  const [errorMessage, setErrorMessage] = useState("");
+  const [errorTitle, setErrorTitle] = useState("");
+  const [openErrorModal, setOpenErrorModal] = useState(false);
+  const [isBigScreen] = useMediaQuery("(min-width: 1480px)");
+  const [courseId, setCourseId] = useState("");
 
   const isFormFilled =
     firstName &&
@@ -52,14 +52,14 @@ export const Register = () => {
     confirmPassword &&
     studyTrackId &&
     competenceTrackId &&
-    enrollmentYear
+    enrollmentYear;
 
   const handleRegister = async () => {
     if (password !== confirmPassword) {
-      setErrorTitle("Password Error")
-      setErrorMessage("Passwords do not match.")
-      setOpenErrorModal(true)
-      return
+      setErrorTitle("Password Error");
+      setErrorMessage("Passwords do not match.");
+      setOpenErrorModal(true);
+      return;
     }
 
     const userData: UserCreatePayload = {
@@ -72,62 +72,64 @@ export const Register = () => {
       competenceTrackId,
       enrollmentYear,
       courseId,
-    }
+    };
 
     try {
-      await userAPI.create(userData)
+      await userAPI.create(userData);
       toast({
         ...toastBaseConfig.success,
         title: "Account created",
         description:
           "Please check your email to confirm your account before logging in",
-      })
+      });
 
-      await router.navigate({ to: "/login" })
+      await router.navigate({ to: "/login" });
     } catch (error) {
       if (isAxiosError(error)) {
-        const { response } = error
+        const { response } = error;
 
         if (response) {
           const {
             data: { error },
-          } = response
+          } = response;
 
           if (error?.name === "ZodError") {
-            const { issues }: { issues: ZodIssue[] } = error
+            const { issues }: { issues: ZodIssue[] } = error;
             // Map issue path to get error types (email, password)
-            const errorTypes = issues.map((issue) => issue.path[1])
-            const isEmailError = errorTypes.includes("email")
-            const isPasswordError = errorTypes.includes("password")
+            const errorTypes = issues.map((issue) => issue.path[1]);
+            const isEmailError = errorTypes.includes("email");
+            const isPasswordError = errorTypes.includes("password");
 
             // TODO: Update error messages when Figma design is made
             if (isEmailError && isPasswordError) {
-              setErrorTitle("E-mail and Password Error")
+              setErrorTitle("E-mail and Password Error");
               setErrorMessage(
                 "Please use your university e-mail address. Please ensure the password is at least 8 characters long and includes a mix of letters, numbers, and special characters."
-              )
+              );
             } else if (isEmailError) {
-              setErrorTitle("E-mail Error")
-              setErrorMessage("Please use your university e-mail address.")
+              setErrorTitle("E-mail Error");
+              setErrorMessage("Please use your university e-mail address.");
             } else if (isPasswordError) {
-              setErrorTitle("Password Error")
+              setErrorTitle("Password Error");
               setErrorMessage(
                 "The password does not meet security requirements. Please ensure it is at least 8 characters long and includes a mix of letters, numbers, and special characters."
-              )
+              );
             }
 
-            setOpenErrorModal(true)
+            setOpenErrorModal(true);
           }
         }
 
         if (error.status === HttpStatusCode.Conflict) {
-          setErrorTitle("E-mail Error")
-          setErrorMessage("This e-mail is already in use")
-          setOpenErrorModal(true)
+          setErrorTitle("E-mail Error");
+          setErrorMessage(
+            "Email not accepted. Try logging in or use a different one."
+          );
+          setOpenErrorModal(true);
         }
       }
     }
-  }
+  };
 
   return (
     <Box bg="white" minH="100vh" position="relative">
@@ -226,11 +228,11 @@ export const Register = () => {
             title={errorTitle}
             description={errorMessage}
             closeModal={() => {
-              setOpenErrorModal(false)
+              setOpenErrorModal(false);
             }}
           />
         )}
       </Flex>
     </Box>
-  )
-}
+  );
+};
