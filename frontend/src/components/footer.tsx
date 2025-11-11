@@ -89,8 +89,8 @@ export const Footer = () => {
                 9072080
               </ListItem>
               <ListItem>
-                <Icon as={EmailIcon} mr={2} color="firma.main" />
-                info@projectgate.com
+                <Icon as={EmailIcon} mr={2} color="firma.main" />{" "}
+                thefirma@edu.turkuamk.fi
               </ListItem>
               <ListItem>
                 <Icon as={InfoIcon} mr={2} color="firma.main" /> Joukahaisenkatu
