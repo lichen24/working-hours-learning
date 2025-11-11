@@ -122,7 +122,9 @@ export const Register = () => {
 
         if (error.status === HttpStatusCode.Conflict) {
           setErrorTitle("E-mail Error")
-          setErrorMessage("This e-mail is already in use")
+          setErrorMessage(
+            "Email not accepted. Try logging in or use a different one."
+          )
           setOpenErrorModal(true)
         }
       }
