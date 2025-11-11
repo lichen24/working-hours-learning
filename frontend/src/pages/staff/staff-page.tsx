@@ -1,15 +1,32 @@
+import { SearchBar } from "@/components/search-bar/search-bar"
 import { Flex, Heading, Text } from "@chakra-ui/react"
-import { useState } from "react"
+import { useNavigate, useSearch } from "@tanstack/react-router"
+import { useCallback } from "react"
 import projectsPageHero from "../../assets/projects-page-hero.png"
 import { HeroImage } from "../../components/hero-image"
 import { PageContainer } from "../../components/page-container"
 import { Route } from "../../routes/_auth/staff"
-import { SearchBar } from "./components/search-bar"
 import { StaffContainer } from "./components/staff-container"
 
 export const Staff = () => {
+  const search = useSearch({ strict: false })
+  const navigate = useNavigate()
   const { staff } = Route.useLoaderData()
-  const [nameSearchValue, setNameSearchValue] = useState<string>("")
+  const { name } = search
+
+  const setNameSearchValue = useCallback(
+    (newName: string) => {
+      navigate({
+        to: ".",
+        search: {
+          ...search,
+          name: newName || undefined,
+        },
+      })
+    },
+    [navigate, search]
+  )
+
   return (
     <PageContainer>
       <Flex direction="column" justifyContent="center" w="100%" mx="auto">
@@ -40,7 +57,10 @@ export const Staff = () => {
         top="-150px"
         justifyContent="center"
       >
-        <SearchBar setNameSearchValue={setNameSearchValue} />
+        <SearchBar
+          nameSearchValue={name}
+          setNameSearchValue={setNameSearchValue}
+        />
       </Flex>
 
       <Flex
@@ -56,7 +76,7 @@ export const Staff = () => {
           Here are all the wonderful staff in theFIRMA
         </Text>
 
-        <StaffContainer staff={staff} nameSearchValue={nameSearchValue} />
+        <StaffContainer staff={staff} nameSearchValue={name || ""} />
       </Flex>
     </PageContainer>
   )

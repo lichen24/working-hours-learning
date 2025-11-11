@@ -4,7 +4,7 @@ import { useRef } from "react"
 import { IconBox } from "../icon-box"
 
 interface Props {
-  setSortingValues: (value: string[]) => void
+  setSortingValues?: (value: string[]) => void
   nameSearchValue?: string
   setNameSearchValue: (value: string) => void
 }
@@ -35,7 +35,7 @@ export const SearchBar = ({
   // The clear all button - left side of 'Search' button
   const clearAllValues = () => {
     setNameSearchValue("")
-    setSortingValues([])
+    setSortingValues?.([])
     if (inputRef.current) {
       inputRef.current.value = ""
     }
