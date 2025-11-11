@@ -1,5 +1,5 @@
 import { useAuth } from "@/hooks/use-auth"
-import { RoleOnUser, SkillOnUser } from "@/types/user/response"
+import type { RoleOnUser, SkillOnUser } from "@/types/user/response"
 import { EditIcon } from "@chakra-ui/icons"
 import { Button, Center, Divider, Flex, Text } from "@chakra-ui/react"
 import { Link } from "@tanstack/react-router"
@@ -108,17 +108,14 @@ export const Biography = ({ profileId, bio, roles, skills }: Props) => {
         ) : (
           <Text>No skills added.</Text>
         )}
-
-        {user?.id === profileId && (
+      </Flex>
+      {user?.id === profileId && (
+        <Flex justifyContent="center" gap="20px" mt="40px">
           <Link to={"/profile/$profileId/edit"} params={{ profileId }}>
             <Button rightIcon={<EditIcon />} mt={"auto"}>
               Edit Profile
             </Button>
           </Link>
-        )}
-      </Flex>
-      <Flex justifyContent="center" gap="20px" mt="40px">
-        {user?.id === profileId && (
           <Link
             to={"/profile/$profileId/change-password"}
             params={{ profileId }}
@@ -127,8 +124,8 @@ export const Biography = ({ profileId, bio, roles, skills }: Props) => {
               Change Password
             </Button>
           </Link>
-        )}
-      </Flex>
+        </Flex>
+      )}
     </Flex>
   )
 }
