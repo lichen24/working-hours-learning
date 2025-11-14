@@ -34,6 +34,25 @@ Open VS Code inside the project folder
 code .
 ```
 
+## Git Workflow
+
+This is mandatory for all developers
+
+- Avoid committing directly to the `main` or `dev` branches.
+- All development work should happen on [feature branches](./docs/git/feature-branches.md).
+
+Conventional Commit messages:
+
+In this link you find more information regarding commits in this project:
+
+- **[Conventional Git Commits](./docs/git/conventional-commits.md)**
+
+Branch policies:
+
+- `main` is protected; only repository owners can merge to it. It should always contain stable, error-free code.
+- `dev` and `staging` are also protected; only repository maintainers and owners can merge to them.
+- All merge requests should target the `dev` branch.
+
 ### Install VS Code Extensions
 
 To ensure a consistent and efficient development environment, install the following extensions:
@@ -78,6 +97,7 @@ You can find more documentation on Docker setup from [Docker setup documentation
 After having either `Docker container` running or `PostgreSQL` installed.
 
 You need to run the `setup.sh` script in the `root folder`.
+
 ```bash
 ./setup.sh postgresql postgres:password@localhost:5432/projectgate
 ```
@@ -89,6 +109,7 @@ The setup script will install dependencies for backend and frontend, seed the da
 The project uses npm workspaces and Turbo for monorepo management. You can run commands from the root directory:
 
 ### Development
+
 ```bash
 # Run both backend and frontend in development mode
 npm run dev
@@ -101,6 +122,7 @@ npm run dev:frontend
 ```
 
 ### Building
+
 ```bash
 # Build both backend and frontend
 npm run build
@@ -113,6 +135,7 @@ npm run build:frontend
 ```
 
 ### Linting and Formatting
+
 ```bash
 # Run linting on both projects
 npm run lint
@@ -133,6 +156,7 @@ npm run check:write  # with auto-fix
 ```
 
 ### Testing
+
 ```bash
 # Run all tests
 npm run test
@@ -169,19 +193,6 @@ Here is listed the backend documentation that is `Mandatory` to read as a fronte
 - [Components](./frontend/docs/components.md)
 - [Structure](./frontend/docs/structure.md)
 - [Theme](./frontend//docs/theme.md)
-
-## Git Workflow
-
-This is mandatory for all developers
-
-- Avoid committing directly to the `main` or `dev` branches.
-- All development work should happen on [feature branches](./docs/git/feature-branches.md).
-
-Branch policies:
-
-- `main` is protected; only repository owners can merge to it. It should always contain stable, error-free code.
-- `dev` and `staging` are also protected; only repository maintainers and owners can merge to them.
-- All merge requests should target the `dev` branch.
 
 ## Troubleshooting
 
