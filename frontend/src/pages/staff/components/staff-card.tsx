@@ -1,9 +1,9 @@
 import { userAPI } from "@/services/API/user.ts"
-import { StaffProfile } from "@/types/staff/response"
+import type { StaffProfile } from "@/types/staff/response"
 import { Box, Button, Flex, Image, Text, useClipboard } from "@chakra-ui/react"
 import { useQuery } from "@tanstack/react-query"
 import { Link } from "@tanstack/react-router"
-import { useState } from "react"
+import { useRef, useState } from "react"
 import { BiMailSend } from "react-icons/bi"
 import { BsDiscord, BsLinkedin } from "react-icons/bs"
 import { GoMail } from "react-icons/go"
@@ -26,6 +26,20 @@ export const StaffCard = ({ profile }: Props) => {
   const [isHoveringDiscord, setIsHoveringDiscord] = useState(false)
   const [isHoveringlinkedIn, setIsHoveringLinkedIn] = useState(false)
   const { data: profilePicture } = useQuery(profilePictureQuery(profile))
+  const hideTimeout = useRef<NodeJS.Timeout | null>(null)
+  const handleMouseEnter = () => {
+    if (hideTimeout.current) {
+      clearTimeout(hideTimeout.current)
+      hideTimeout.current = null
+    }
+    setIsHoveringEmail(true)
+  }
+  const handleMouseLeave = () => {
+    hideTimeout.current = setTimeout(() => {
+      setIsHoveringEmail(false)
+      hideTimeout.current = null
+    }, 100)
+  }
 
   return (
     <Box
@@ -56,12 +70,12 @@ export const StaffCard = ({ profile }: Props) => {
           {profile.user.lastName} {profile.user.firstName}
         </Link>
       </Text>
-      {profile.role ? <Text>{profile.role.name}</Text> : <Flex></Flex>}
+      {profile.role ? <Text>{profile.role.name}</Text> : <Flex />}
 
       <Box
         position="relative"
-        onMouseEnter={() => setIsHoveringEmail(true)}
-        onMouseLeave={() => setIsHoveringEmail(false)}
+        onMouseEnter={handleMouseEnter}
+        onMouseLeave={handleMouseLeave}
       >
         <Text
           as={"a"}
