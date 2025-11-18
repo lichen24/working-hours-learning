@@ -1,10 +1,6 @@
-import { Error } from "@/components/error"
+import { Error as ErrorComponent } from "@/components/error"
 import { Loading } from "@/components/loading"
 import { Resources } from "@/pages/admin/resources/resources"
-import { applicationAPI } from "@/services/API/application"
-import { noteAPI } from "@/services/API/note"
-import { projectAPI } from "@/services/API/project"
-import { userAPI } from "@/services/API/user"
 import { Privilege } from "@/types/user/enums"
 import { createFileRoute, redirect } from "@tanstack/react-router"
 
@@ -18,17 +14,7 @@ export const Route = createFileRoute("/admin/resources")({
       throw redirect({ to: "/login" })
     }
   },
-  loader: async () => {
-    const [studentsResponse, applications, projectResponse, notes] =
-      await Promise.all([
-        userAPI.getAllStudents(),
-        applicationAPI.getAll(),
-        projectAPI.getAll(),
-        noteAPI.getAll(),
-      ])
-    return { studentsResponse, applications, projectResponse, notes }
-  },
-  errorComponent: Error,
+  errorComponent: ErrorComponent,
   pendingComponent: Loading,
   component: Resources,
 })

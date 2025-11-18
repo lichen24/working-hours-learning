@@ -1,11 +1,14 @@
-import { Box } from "@chakra-ui/react"
-import { useEffect, useState, useMemo } from "react"
-import { keepPreviousData, useQuery } from "@tanstack/react-query"
+import { StudentProfileModal } from "@/pages/admin/components/student-profile/student-profile-modal.tsx"
 import { statisticsAPI } from "@/services/API/statistics"
-import { ResourcePageData, StudentData } from "@/types/resource-page/response"
+import type {
+  ResourcePageData,
+  StudentData,
+} from "@/types/resource-page/response"
+import { Box } from "@chakra-ui/react"
+import { keepPreviousData, useQuery } from "@tanstack/react-query"
+import { useEffect, useMemo, useState } from "react"
 import { ResourcesControls } from "./resources-controls"
 import { ResourcesTable } from "./resources-table"
-import { StudentProfileModal } from "@/pages/admin/components/student-profile/student-profile-modal.tsx"
 
 export const ResourcesTableContent = () => {
   const [viewMode, setViewMode] = useState<"course" | "year">("course")
@@ -24,11 +27,33 @@ export const ResourcesTableContent = () => {
 
   const closeProfile = () => setOpenProfileModal(false)
 
-  const { data: resourcesData } = useQuery<ResourcePageData>({
+  const {
+    data: resourcesData,
+    isError,
+    isLoading,
+  } = useQuery<ResourcePageData>({
     queryKey: ["resourcePage"],
     queryFn: () => statisticsAPI.getResourcePageData(),
     placeholderData: keepPreviousData,
   })
+
+  // Early return for loading state
+  if (isLoading) {
+    return (
+      <Box border="1px" pt="2px" borderColor="#EBEDF0" p="4">
+        Loading resources...
+      </Box>
+    )
+  }
+
+  // Early return for error state (backend down)
+  if (isError || !resourcesData) {
+    return (
+      <Box border="1px" pt="2px" borderColor="#EBEDF0" p="4">
+        Unable to load resources data.
+      </Box>
+    )
+  }
 
   const resourcePageData = useMemo(() => {
     return (
