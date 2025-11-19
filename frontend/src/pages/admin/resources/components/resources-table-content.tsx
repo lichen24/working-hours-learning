@@ -37,24 +37,6 @@ export const ResourcesTableContent = () => {
     placeholderData: keepPreviousData,
   })
 
-  // Early return for loading state
-  if (isLoading) {
-    return (
-      <Box border="1px" pt="2px" borderColor="#EBEDF0" p="4">
-        Loading resources...
-      </Box>
-    )
-  }
-
-  // Early return for error state (backend down)
-  if (isError || !resourcesData) {
-    return (
-      <Box border="1px" pt="2px" borderColor="#EBEDF0" p="4">
-        Unable to load resources data.
-      </Box>
-    )
-  }
-
   const resourcePageData = useMemo(() => {
     return (
       resourcesData ?? {
@@ -75,6 +57,24 @@ export const ResourcesTableContent = () => {
     setSelectedFilters([])
     changeFilters()
   }, [viewMode, resourcePageData])
+
+  // Early return for loading state
+  if (isLoading) {
+    return (
+      <Box border="1px" pt="2px" borderColor="#EBEDF0" p="4">
+        Loading resources...
+      </Box>
+    )
+  }
+
+  // Early return for error state (backend down)
+  if (isError || !resourcesData) {
+    return (
+      <Box border="1px" pt="2px" borderColor="#EBEDF0" p="4">
+        Unable to load resources data.
+      </Box>
+    )
+  }
 
   return (
     <Box border="1px" pt="2px" borderColor="#EBEDF0">
