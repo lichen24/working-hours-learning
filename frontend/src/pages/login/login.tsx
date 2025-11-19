@@ -181,16 +181,6 @@ export const Login = () => {
                       mb="16px"
                     />
                   </InputGroup>
-                  <HStack justify="flex-end">
-                    <Link
-                      fontSize="16px"
-                      fontWeight="600"
-                      color="#6473FF"
-                      href="/forgot-password"
-                    >
-                      Forgot Password
-                    </Link>
-                  </HStack>
                 </FormControl>
               </VStack>
 
@@ -207,6 +197,16 @@ export const Login = () => {
                 >
                   Login
                 </Button>
+                <HStack justify="flex-end">
+                    <Link
+                      fontSize="16px"
+                      fontWeight="600"
+                      color="#6473FF"
+                      href="/forgot-password"
+                    >
+                      Forgot Password
+                    </Link>
+                  </HStack>
                 <Text
                   textAlign="center"
                   color="#8385A4"
@@ -221,11 +221,11 @@ export const Login = () => {
                 </Text>
                 {!bigScreen && (
                   <Grid templateColumns="repeat(2, 1fr)" gap="15px">
-                    <Link href="https://thefirma.fi" isExternal>
+                    <Link href="https://thefirma.fi" isExternal display="flex" alignItems="flex-end" justifyContent="center">
                       <Image src={firmalogodark} alt="The Firma Logo" />
                     </Link>
                     <Link href="https://www.turkuamk.fi" isExternal>
-                      <Image src={turkuamklogodark} alt="Turku AMK Logo" />
+                      <Image src={turkuamklogodark} alt="Turku AMK Logo" mb="11px" />
                     </Link>
                   </Grid>
                 )}
