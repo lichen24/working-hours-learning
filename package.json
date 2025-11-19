@@ -39,5 +39,9 @@
     "husky": "^9.1.7",
     "lint-staged": "^16.1.2",
     "turbo": "^2.5.8"
+  },
+  "dependencies": {
+    "date-fns": "^4.1.0",
+    "react-datepicker": "^8.8.0"
   }
 }
