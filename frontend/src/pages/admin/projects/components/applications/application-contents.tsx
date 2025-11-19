@@ -56,12 +56,7 @@ export const ApplicationContents = ({
         <Td>
           <Box h="full" w="full">
             <Flex gap="2%" alignItems="center">
-              <Link to={project.id}>
-                <Text textDecor="underline" cursor="pointer">
-                  Open Applications
-                </Text>
-              </Link>
-              ({project.openApplications})
+              <Link to={project.id}> ({project.openApplications}) </Link>
             </Flex>
           </Box>
         </Td>
