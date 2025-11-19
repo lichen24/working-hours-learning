@@ -1,3 +1,7 @@
+import { enGB } from "date-fns/locale"
+import DatePicker, { registerLocale } from "react-datepicker"
+import "react-datepicker/dist/react-datepicker.css"
+
 import { TextInput } from "@/components/text-input"
 import { ProjectLanguage, ProjectType } from "@/types/project/enums"
 import type { Skill } from "@/types/skill/response"
@@ -15,6 +19,8 @@ import {
 } from "@chakra-ui/react"
 import { Controller, useFormContext } from "react-hook-form"
 import { ProjectSkillSelections } from "./project-skill-selections"
+
+registerLocale("en-GB", enGB)
 
 interface SkillProps {
   skills: Skill[]
@@ -60,15 +66,15 @@ export const ProjectDetailsForm = ({ skills }: SkillProps) => {
           control={control}
           rules={{ required: "Start date is required" }}
           render={({ field }) => (
-            <TextInput
-              label="Start Date"
-              placeholder="YYYY-MM-DD"
-              type="date"
-              isRequired
-              value={field.value ?? ""}
-              onChange={field.onChange}
-              borderRadius="2xl"
-            />
+            <FormControl isRequired>
+              <FormLabel>Start Date</FormLabel>
+              <DatePicker
+                locale="en-GB"
+                selected={field.value ?? null}
+                onChange={(date) => field.onChange(date)}
+                placeholderText="YYYY-MM-DD"
+              />
+            </FormControl>
           )}
         />
         <Controller
@@ -76,16 +82,15 @@ export const ProjectDetailsForm = ({ skills }: SkillProps) => {
           control={control}
           rules={{ required: "Deadline is required" }}
           render={({ field }) => (
-            <TextInput
-              w="sm"
-              label="DeadLine"
-              placeholder="YYYY-MM-DD"
-              type="date"
-              isRequired
-              value={field.value ?? ""}
-              onChange={field.onChange}
-              borderRadius="2xl"
-            />
+            <FormControl isRequired>
+              <FormLabel>Deadline</FormLabel>
+              <DatePicker
+                locale="en-GB"
+                selected={field.value ?? null}
+                onChange={(date) => field.onChange(date)}
+                placeholderText="YYYY-MM-DD"
+              />
+            </FormControl>
           )}
         />
         <Controller
