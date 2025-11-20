@@ -41,6 +41,8 @@ import { Route as AuthProfileProfileIdIndexRouteImport } from './routes/_auth/pr
 import { Route as AdminProfileProfileIdEditProfileRouteImport } from './routes/admin/profile.$profileId/edit-profile'
 import { Route as AdminProfileProfileIdChangePasswordRouteImport } from './routes/admin/profile.$profileId/change-password'
 import { Route as AdminCoursesCourseIdEditRouteImport } from './routes/admin/courses/$courseId/edit'
+import { Route as AuthProfileProfileIdSelfAssessmentRouteImport } from './routes/_auth/profile.$profileId/self-assessment'
+import { Route as AuthProfileProfileIdPeerAssessmentRouteImport } from './routes/_auth/profile.$profileId/peer-assessment'
 import { Route as AuthProfileProfileIdEditRouteImport } from './routes/_auth/profile.$profileId/edit'
 import { Route as AuthProfileProfileIdChangePasswordRouteImport } from './routes/_auth/profile.$profileId/change-password'
 import { Route as AdminProjectsApplicationsProjectIdIndexRouteImport } from './routes/admin/projects/applications/$projectId/index'
@@ -246,6 +248,18 @@ const AdminCoursesCourseIdEditRoute =
     path: '/admin/courses/$courseId/edit',
     getParentRoute: () => rootRouteImport,
   } as any)
+const AuthProfileProfileIdSelfAssessmentRoute =
+  AuthProfileProfileIdSelfAssessmentRouteImport.update({
+    id: '/profile/$profileId/self-assessment',
+    path: '/profile/$profileId/self-assessment',
+    getParentRoute: () => AuthRoute,
+  } as any)
+const AuthProfileProfileIdPeerAssessmentRoute =
+  AuthProfileProfileIdPeerAssessmentRouteImport.update({
+    id: '/profile/$profileId/peer-assessment',
+    path: '/profile/$profileId/peer-assessment',
+    getParentRoute: () => AuthRoute,
+  } as any)
 const AuthProfileProfileIdEditRoute =
   AuthProfileProfileIdEditRouteImport.update({
     id: '/profile/$profileId/edit',
@@ -293,6 +307,8 @@ export interface FileRoutesByFullPath {
   '/working-hours': typeof AuthWorkingHoursIndexLazyRoute
   '/profile/$profileId/change-password': typeof AuthProfileProfileIdChangePasswordRoute
   '/profile/$profileId/edit': typeof AuthProfileProfileIdEditRoute
+  '/profile/$profileId/peer-assessment': typeof AuthProfileProfileIdPeerAssessmentRoute
+  '/profile/$profileId/self-assessment': typeof AuthProfileProfileIdSelfAssessmentRoute
   '/admin/courses/$courseId/edit': typeof AdminCoursesCourseIdEditRoute
   '/admin/profile/$profileId/change-password': typeof AdminProfileProfileIdChangePasswordRoute
   '/admin/profile/$profileId/edit-profile': typeof AdminProfileProfileIdEditProfileRoute
@@ -332,6 +348,8 @@ export interface FileRoutesByTo {
   '/working-hours': typeof AuthWorkingHoursIndexLazyRoute
   '/profile/$profileId/change-password': typeof AuthProfileProfileIdChangePasswordRoute
   '/profile/$profileId/edit': typeof AuthProfileProfileIdEditRoute
+  '/profile/$profileId/peer-assessment': typeof AuthProfileProfileIdPeerAssessmentRoute
+  '/profile/$profileId/self-assessment': typeof AuthProfileProfileIdSelfAssessmentRoute
   '/admin/courses/$courseId/edit': typeof AdminCoursesCourseIdEditRoute
   '/admin/profile/$profileId/change-password': typeof AdminProfileProfileIdChangePasswordRoute
   '/admin/profile/$profileId/edit-profile': typeof AdminProfileProfileIdEditProfileRoute
@@ -373,6 +391,8 @@ export interface FileRoutesById {
   '/_auth/working-hours/': typeof AuthWorkingHoursIndexLazyRoute
   '/_auth/profile/$profileId/change-password': typeof AuthProfileProfileIdChangePasswordRoute
   '/_auth/profile/$profileId/edit': typeof AuthProfileProfileIdEditRoute
+  '/_auth/profile/$profileId/peer-assessment': typeof AuthProfileProfileIdPeerAssessmentRoute
+  '/_auth/profile/$profileId/self-assessment': typeof AuthProfileProfileIdSelfAssessmentRoute
   '/admin/courses/$courseId/edit': typeof AdminCoursesCourseIdEditRoute
   '/admin/profile/$profileId/change-password': typeof AdminProfileProfileIdChangePasswordRoute
   '/admin/profile/$profileId/edit-profile': typeof AdminProfileProfileIdEditProfileRoute
@@ -414,6 +434,8 @@ export interface FileRouteTypes {
     | '/working-hours'
     | '/profile/$profileId/change-password'
     | '/profile/$profileId/edit'
+    | '/profile/$profileId/peer-assessment'
+    | '/profile/$profileId/self-assessment'
     | '/admin/courses/$courseId/edit'
     | '/admin/profile/$profileId/change-password'
     | '/admin/profile/$profileId/edit-profile'
@@ -453,6 +475,8 @@ export interface FileRouteTypes {
     | '/working-hours'
     | '/profile/$profileId/change-password'
     | '/profile/$profileId/edit'
+    | '/profile/$profileId/peer-assessment'
+    | '/profile/$profileId/self-assessment'
     | '/admin/courses/$courseId/edit'
     | '/admin/profile/$profileId/change-password'
     | '/admin/profile/$profileId/edit-profile'
@@ -493,6 +517,8 @@ export interface FileRouteTypes {
     | '/_auth/working-hours/'
     | '/_auth/profile/$profileId/change-password'
     | '/_auth/profile/$profileId/edit'
+    | '/_auth/profile/$profileId/peer-assessment'
+    | '/_auth/profile/$profileId/self-assessment'
     | '/admin/courses/$courseId/edit'
     | '/admin/profile/$profileId/change-password'
     | '/admin/profile/$profileId/edit-profile'
@@ -778,6 +804,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AdminCoursesCourseIdEditRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/_auth/profile/$profileId/self-assessment': {
+      id: '/_auth/profile/$profileId/self-assessment'
+      path: '/profile/$profileId/self-assessment'
+      fullPath: '/profile/$profileId/self-assessment'
+      preLoaderRoute: typeof AuthProfileProfileIdSelfAssessmentRouteImport
+      parentRoute: typeof AuthRoute
+    }
+    '/_auth/profile/$profileId/peer-assessment': {
+      id: '/_auth/profile/$profileId/peer-assessment'
+      path: '/profile/$profileId/peer-assessment'
+      fullPath: '/profile/$profileId/peer-assessment'
+      preLoaderRoute: typeof AuthProfileProfileIdPeerAssessmentRouteImport
+      parentRoute: typeof AuthRoute
+    }
     '/_auth/profile/$profileId/edit': {
       id: '/_auth/profile/$profileId/edit'
       path: '/profile/$profileId/edit'
@@ -817,6 +857,8 @@ interface AuthRouteChildren {
   AuthWorkingHoursIndexLazyRoute: typeof AuthWorkingHoursIndexLazyRoute
   AuthProfileProfileIdChangePasswordRoute: typeof AuthProfileProfileIdChangePasswordRoute
   AuthProfileProfileIdEditRoute: typeof AuthProfileProfileIdEditRoute
+  AuthProfileProfileIdPeerAssessmentRoute: typeof AuthProfileProfileIdPeerAssessmentRoute
+  AuthProfileProfileIdSelfAssessmentRoute: typeof AuthProfileProfileIdSelfAssessmentRoute
   AuthProfileProfileIdIndexRoute: typeof AuthProfileProfileIdIndexRoute
 }
 
@@ -836,6 +878,10 @@ const AuthRouteChildren: AuthRouteChildren = {
   AuthProfileProfileIdChangePasswordRoute:
     AuthProfileProfileIdChangePasswordRoute,
   AuthProfileProfileIdEditRoute: AuthProfileProfileIdEditRoute,
+  AuthProfileProfileIdPeerAssessmentRoute:
+    AuthProfileProfileIdPeerAssessmentRoute,
+  AuthProfileProfileIdSelfAssessmentRoute:
+    AuthProfileProfileIdSelfAssessmentRoute,
   AuthProfileProfileIdIndexRoute: AuthProfileProfileIdIndexRoute,
 }
 

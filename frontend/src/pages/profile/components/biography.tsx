@@ -117,6 +117,22 @@ export const Biography = ({ profileId, bio, roles, skills }: Props) => {
             </Button>
           </Link>
           <Link
+            to={"/profile/$profileId/self-assessment"}
+            params={{ profileId }}
+          >
+            <Button backgroundColor="firma.main" mt={"auto"}>
+              Self-Assessment
+            </Button>
+          </Link>
+          <Link
+            to={"/profile/$profileId/peer-assessment"}
+            params={{ profileId }}
+          >
+            <Button backgroundColor="firma.main" mt={"auto"}>
+              Peer Assessment
+            </Button>
+          </Link>
+          <Link
             to={"/profile/$profileId/change-password"}
             params={{ profileId }}
           >
