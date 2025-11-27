@@ -17,7 +17,7 @@ GET http://localhost:3001/api/v1/project/e714b150-ca1f-4ce9-a666-c0df9e3dfbf3
 GET http://localhost:3001/api/v1/project/project-notes/project_four
 
 ### Get a projects by user's ID
-GET http://localhost:3001/api/v1/project/user/student?status=current
+GET http://localhost:3001/api/v1/project/user/scrum_master?status=current
 
 ### Get a projects history by user ID
 GET http://localhost:3001/api/v1/project/user/student/history
@@ -73,11 +73,12 @@ Content-Type: application/json
 }
 
 ### Add student to project
-POST http://localhost:3001/api/v1/project/project_one_phase_one/add
+POST http://localhost:3001/api/v1/project/project_two/add
 Content-Type: application/json
 
 {
-    "userId": "qa"
+    "userId": "qa",
+    "roleId": "backend_mentor"
 }
 
 ### Create a new position for "project_one"
@@ -92,7 +93,12 @@ Content-Type: application/json
 
 
 ### Create a new phase for a project
-POST http://localhost:3001/api/v1/project/project_four/start-new-phase
+POST http://localhost:3001/api/v1/project/start-new-phase
+Content-Type: application/json
+
+{
+    "phase": "test"
+}
 
 ### End project
 POST http://localhost:3001/api/v1/project/project_three/end-project
@@ -112,9 +118,10 @@ Content-Type: application/json
 {
     "name": "Clockwork",
     "description": "Ipsum",
-    "type": "EXTERNAL",
+    "type": "INTERNAL",
     "status": "COMPLETED",
-    "isUnderNDA": true
+    "isUnderNDA": true,
+    "projectOwner": "John Doe"
 }
 
 ### Update position on "project_one"

@@ -34,18 +34,17 @@ const getStaff = async () => {
       where: { leftAt: null },
       select: {
         user: { select: staffUtils.userStaffSelect },
-        role: { select: { name: true, type: true } },
+        projectMemberRoles: {
+          select: { role: { select: { name: true, type: true } } },
+        },
       },
     })
 
   // Helper function to get users by role type
   const getUsersFromRoles = (roleType: string) => {
-    return currentlyWorkingProjectMembers
-      .filter((p) => p.role.type === roleType)
-      .filter(
-        (member, index, array) =>
-          array.findIndex((m) => m.user.id === member.user.id) === index
-      )
+    return currentlyWorkingProjectMembers.filter((p) =>
+      p.projectMemberRoles.filter((r) => r.role.type === roleType)
+    )
   }
 
   const result: {

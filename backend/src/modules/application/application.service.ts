@@ -132,10 +132,9 @@ const getUserManagerPositionInProject = async (
   return await client.projectMemberPosition.findFirst({
     where: {
       userId: manager.userId,
-      roleId: "manager",
+      projectMemberRoles: { some: { roleId: "manager" } },
       leftAt: null,
       projectPhase: {
-        projectId: projectUniqueInput.id,
         endDate: null,
       },
     },
@@ -179,15 +178,22 @@ const getOpenPositionsOnProjectCount = async (
 
   const filledPositions = await client.projectMemberPosition.findMany({
     where: {
-      projectPhase: { projectId: input.id },
+      projectId: input.id,
       leftAt: null,
+    },
+    include: {
+      projectMemberRoles: {
+        where: { endDate: null },
+        select: { roleId: true },
+      },
     },
   })
 
   const filledPositionsMap = filledPositions.reduce(
     (acc, pos) => {
-      acc[pos.roleId] = (acc[pos.roleId] || 0) + 1
-
+      for (const role of pos.projectMemberRoles) {
+        acc[role.roleId] = (acc[role.roleId] || 0) + 1
+      }
       return acc
     },
     {} as Record<string, number>

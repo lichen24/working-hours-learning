@@ -110,10 +110,10 @@ projectRouter.post(
 
 // Start a new phase for a project
 projectRouter.post(
-  "/:projectId/start-new-phase",
+  "/start-new-phase",
   authMiddleware.verifyOrThrow,
   permissionMiddleware.isAdmin,
-  validator(projectValidator.projectIdValidator),
+  validator(projectValidator.startNewProjectPhaseValidator),
   projectController.startNewPhaseById
 )
 

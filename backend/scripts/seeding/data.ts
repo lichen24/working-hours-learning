@@ -31,7 +31,7 @@ export type CreateProjectApplicationSeed = ApplicationsOnProject
 
 export type CreateProjectSeed = Project & {
   languages: Prisma.LanguagesOnProjectCreateManyProjectInput[]
-  projectPhases: Prisma.ProjectPhaseCreateWithoutProjectInput[]
+  projectPhases: Prisma.ProjectPhasesCreateWithoutProjectMemberInput[]
 }
 export type CreateCourseSeed = Course
 export type CreateEventTypeSeed = {
@@ -641,7 +641,7 @@ export const hardcodedCourse: Omit<
 
 export const hardcodedProjectMembers: Omit<
   CreateMemberPositionSeed,
-  "projectPhaseId" | "roleId"
+  "projectPhaseId" | "roleId" | "id" | "projectId" | "phase"
 >[] = [
   {
     userId: "scrum_master",

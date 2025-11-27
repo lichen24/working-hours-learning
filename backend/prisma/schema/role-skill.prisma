@@ -28,7 +28,7 @@ model Role {
     openPositionsOnProject OpenPositionsOnProject[]
     projectWork            ProjectWork[]
     rolesOnSkills          RolesOnSkills[]
-    projectMemberPosition  ProjectMemberPosition[]
+    projectMemberRoles      ProjectMemberRoles[]
 
     @@map("roles")
 }

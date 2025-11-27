@@ -74,6 +74,9 @@ const main = async () => {
   // Create Project
   await createProject()
 
+  // Create Project
+  await phase()
+
   // Create open positions
   await createOpenPositions()
 
@@ -572,13 +575,6 @@ const createProject = async () => {
       await client.project.create({
         data: {
           ...data,
-          projectPhases: {
-            create: {
-              phase: 1,
-              startDate: data.startDate,
-              endDate: data.endDate,
-            },
-          },
           languages: {
             // Create new languages_on_project values for each assigned language
             create: languages.map((language) => ({ lang: language.lang })),
@@ -589,6 +585,21 @@ const createProject = async () => {
   }
 
   console.log("Created project")
+}
+
+//phase
+
+const phase = async () => {
+  await client.projectPhases.create({
+    data: {
+      phase: "Spring-2025",
+      isActive: true,
+      startDate: new Date(),
+      endDate: new Date("2025-06-01"),
+    },
+  })
+
+  console.log("Project phase created:")
 }
 
 // Create open Positions
@@ -719,11 +730,11 @@ const assignUsersToProjects = async () => {
       },
     })
 
-    const projectPhase = await client.projectPhase.findFirstOrThrow({
+    const projectPhase = await client.projectPhases.findFirstOrThrow({
       where: {
-        projectId: position.projectId,
+        isActive: true,
       },
-      select: { id: true },
+      select: { phase: true },
     })
 
     if (position.project.status === "COMPLETED") {
@@ -738,14 +749,17 @@ const assignUsersToProjects = async () => {
       if (position.roleId === "manager") {
         await client.projectMemberPosition.create({
           data: {
-            roleId: position.roleId,
+            projectId: position.projectId,
             userId: mandatoryProjectMembers[0].userId,
-            projectPhaseId: projectPhase.id,
+            phase: projectPhase.phase,
             joinedAt: faker.date.between({
               from: position.project.startDate,
               to: Date.now(),
             }),
             leftAt,
+            projectMemberRoles: {
+              create: { roleId: position.roleId },
+            },
           },
         })
         break
@@ -764,18 +778,17 @@ const assignUsersToProjects = async () => {
           const alreadyInProject = await client.projectMemberPosition.findFirst(
             {
               where: {
-                roleId: position.roleId,
                 userId: mandatoryProjectMembers[1].userId,
-                projectPhaseId: projectPhase.id,
+                phase: projectPhase.phase,
               },
             }
           )
           if (!alreadyInProject) {
             await client.projectMemberPosition.create({
               data: {
-                roleId: position.roleId,
+                projectId: position.projectId,
                 userId: mandatoryProjectMembers[1].userId,
-                projectPhaseId: projectPhase.id,
+                phase: projectPhase.phase,
                 joinedAt: faker.date.between({
                   from: position.project.startDate,
                   to: Date.now(),
@@ -796,9 +809,9 @@ const assignUsersToProjects = async () => {
 
         await client.projectMemberPosition.create({
           data: {
-            roleId: position.roleId,
+            projectId: position.projectId,
             userId: availableUsers[randomUserIndex].id,
-            projectPhaseId: projectPhase.id,
+            phase: projectPhase.phase,
             joinedAt: faker.date.between({
               from: position.project.startDate,
               to: Date.now(),
@@ -840,9 +853,8 @@ const createApplicationsForProjects = async () => {
           where: {
             userId: t.studentId,
             projectPhase: {
-              phase: 1,
+              phase: "Spring-2025",
             },
-            roleId: openPositionsOnProject[randomizedProject].roleId,
           },
         })
         if (alreadyInProject) {

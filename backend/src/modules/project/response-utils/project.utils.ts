@@ -1,5 +1,6 @@
 import { Prisma } from "@prisma/client"
 import { formatISO, getISOWeek, startOfISOWeek } from "date-fns"
+import { ReasonPhrases } from "http-status-codes"
 
 type PrismaProjectPayload = Prisma.ProjectGetPayload<{
   select: typeof projectSelectInput
@@ -29,20 +30,29 @@ const projectSelectInput = Prisma.validator<Prisma.ProjectSelect>()({
   endDate: true,
   deadLine: true,
   applicationDeadline: true,
-  projectPhases: {
-    include: {
-      projectMembers: {
+  projectMembers: {
+    select: {
+      joinedAt: true,
+      leftAt: true,
+      phase: true,
+      projectPhase: {
         select: {
-          joinedAt: true,
-          leftAt: true,
-          user: {
-            select: {
-              id: true,
-              firstName: true,
-              lastName: true,
-              account: { select: { username: true } },
-            },
-          },
+          phase: true,
+          isActive: true,
+          startDate: true,
+          endDate: true,
+        },
+      },
+      user: {
+        select: {
+          id: true,
+          firstName: true,
+          lastName: true,
+          account: { select: { username: true } },
+        },
+      },
+      projectMemberRoles: {
+        select: {
           role: {
             select: {
               id: true,
@@ -94,14 +104,14 @@ const adminProjectSelectInput = Prisma.validator<Prisma.ProjectSelect>()({
       applications: { where: { status: "OPEN" } },
     },
   },
-  projectPhases: {
+  projectMembers: {
+    where: { leftAt: null },
     select: {
-      projectMembers: {
-        where: { leftAt: null },
+      user: {
+        select: { firstName: true, lastName: true, id: true },
+      },
+      projectMemberRoles: {
         select: {
-          user: {
-            select: { firstName: true, lastName: true, id: true },
-          },
           role: {
             select: {
               id: true,
@@ -122,61 +132,51 @@ const adminProjectSelectInput = Prisma.validator<Prisma.ProjectSelect>()({
 const getOpenPositionCount = (
   roleId: string,
   count: number,
-  projectPhases: {
-    projectMembers: {
-      leftAt: Date | null
-      joinedAt: Date
-      user: {
-        id: string
-        firstName: string
-        lastName: string
-        account: { username: string }
-      }
+  projectMembers: {
+    leftAt: Date | null
+    joinedAt: Date
+    user: {
+      id: string
+      firstName: string
+      lastName: string
+      account: { username: string }
+    }
+    projectMemberRoles: {
       role: { id: string; name: string }
     }[]
-    id: string
-    startDate: Date
-    endDate: Date | null
-    phase: number
-    projectId: string
   }[]
 ) => {
-  const latestProjectPhase = projectPhases.find(
-    (phase) => phase.endDate === null
-  )
-  const filteredProjectMembers = latestProjectPhase?.projectMembers.filter(
-    (member) => member.leftAt === null && member.role.id.match(roleId)
-  )
+  const activeMembersWithRole = projectMembers.filter((member) => {
+    return (
+      member.leftAt === null &&
+      member.projectMemberRoles.some(
+        (memberRole) => memberRole.role.id === roleId
+      )
+    )
+  }).length
 
-  return filteredProjectMembers ? count - filteredProjectMembers.length : count
+  return count - activeMembersWithRole
 }
 
 const getMemberCount = (
-  projectPhases: {
-    projectMembers: {
-      leftAt: Date | null
-      joinedAt: Date
-      user: {
-        id: string
-        firstName: string
-        lastName: string
-        account: { username: string }
-      }
+  projectMembers: {
+    leftAt: Date | null
+    joinedAt: Date
+    user: {
+      id: string
+      firstName: string
+      lastName: string
+      account: { username: string }
+    }
+    projectMemberRoles: {
       role: { id: string; name: string }
     }[]
-    id: string
-    startDate: Date
-    endDate: Date | null
-    phase: number
-    projectId: string
   }[]
 ) => {
-  return projectPhases.reduce((count, phase) => {
-    const activeMembers = phase.projectMembers.filter(
-      (member) => member.leftAt === null
-    )
-    return count + activeMembers.length
-  }, 0)
+  const activeMembers = projectMembers.filter(
+    (member) => member.leftAt === null
+  )
+  return activeMembers.length
 }
 
 export enum ProjectMemberStatus {
@@ -190,7 +190,7 @@ interface ProjectMemberRole {
   joinedAt: Date
   leftAt: Date | null
   status: ProjectMemberStatus
-  phase: number
+  phase: string
 }
 
 interface ProjectMemberMapped {
@@ -204,19 +204,19 @@ interface ProjectMemberMapped {
 const projectResponseMap = (project: PrismaProjectPayload) => {
   const membersMap = new Map<string, ProjectMemberMapped>()
 
-  project.projectPhases.forEach((phase) => {
-    phase.projectMembers.forEach((member) => {
-      const userId = member.user.id
+  for (const member of project.projectMembers) {
+    const userId = member.user.id
 
+    for (const memberRole of member.projectMemberRoles) {
       const roleData: ProjectMemberRole = {
-        id: member.role.id,
-        name: member.role.name,
+        id: memberRole.role.id,
+        name: memberRole.role.name,
         joinedAt: member.joinedAt,
         leftAt: member.leftAt,
         status: member.leftAt
           ? ProjectMemberStatus.INACTIVE
           : ProjectMemberStatus.ACTIVE,
-        phase: phase.phase,
+        phase: member.projectPhase?.phase ?? "",
       }
 
       if (!membersMap.has(userId)) {
@@ -230,8 +230,8 @@ const projectResponseMap = (project: PrismaProjectPayload) => {
       } else {
         membersMap.get(userId)!.roles.push(roleData)
       }
-    })
-  })
+    }
+  }
 
   const getCurrentScrumMaster = (projectMembers: ProjectMemberMapped[]) => {
     const currentScrumMaster = projectMembers.find((member) =>
@@ -240,7 +240,7 @@ const projectResponseMap = (project: PrismaProjectPayload) => {
       )
     )
     if (currentScrumMaster) {
-      return currentScrumMaster.firstName + " " + currentScrumMaster.lastName
+      return `${currentScrumMaster.firstName} ${currentScrumMaster.lastName}`
     }
   }
 
@@ -262,7 +262,7 @@ const projectResponseMap = (project: PrismaProjectPayload) => {
     languages: project.languages.map((language) => language.language),
 
     projectMembers,
-    memberCount: getMemberCount(project.projectPhases),
+    memberCount: getMemberCount(project.projectMembers),
     isUnderNDA: project.isUnderNDA,
 
     openPositionsOnProject: project.openPositionsOnProject.map(
@@ -274,7 +274,7 @@ const projectResponseMap = (project: PrismaProjectPayload) => {
           id: skill.id,
           name: skill.name,
         })),
-        count: getOpenPositionCount(role.id, count, project.projectPhases),
+        count: getOpenPositionCount(role.id, count, project.projectMembers),
         totalCount: count,
       })
     ),
@@ -291,7 +291,7 @@ const projectResponseMap = (project: PrismaProjectPayload) => {
     deadLine: project.deadLine,
     endDate: project.endDate,
     applicationDeadline: project.applicationDeadline,
-    projectPhases: project.projectPhases,
+    projectPhases: project.projectMembers,
     overdue,
   }
 }
@@ -308,15 +308,16 @@ const projectAdminCombine = (
 ) => {
   return projects.map((project) => {
     // All active members
-    const members = project.projectPhases.flatMap(
-      (phase) => phase.projectMembers
-    )
-
+    const members = project.projectMembers
     const totalMembers = new Set(members.map((member) => member.user.id)).size
     // Filter and map scrum masters in their own list
     const scrumMastersMap = new Map(
       members
-        .filter((member) => member.role.name === "Scrum Master")
+        .filter((member) =>
+          member.projectMemberRoles.some(
+            (role) => role.role.name === "Scrum Master"
+          )
+        )
         .map((member) => [
           member.user.id,
           {

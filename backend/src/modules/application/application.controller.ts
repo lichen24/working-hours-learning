@@ -1,13 +1,13 @@
 import { Privilege } from "@prisma/client"
-import { Request, Response } from "express"
+import type { Request, Response } from "express"
 import { StatusCodes } from "http-status-codes"
-import { z } from "zod"
+import type { z } from "zod"
 import { RequestError } from "../../utils/errors"
 import { permissionMap } from "../../utils/permission"
 import { projectService } from "../project/project.service"
 import { userService } from "../user/user.service"
 import { applicationService } from "./application.service"
-import { applicationValidator } from "./application.validator"
+import type { applicationValidator } from "./application.validator"
 
 const getAllApplications = async (req: Request, res: Response) => {
   const query = req.query as z.infer<
@@ -190,9 +190,7 @@ const acceptApplication = async (req: Request, res: Response) => {
     status: "ACCEPTED",
   })
 
-  const phaseId = await projectService.getLatestProjectPhase({
-    id: application.projectId,
-  })
+  const phaseId = await projectService.getLatestProjectPhase()
 
   const { applicant } = await applicationService.getApplicationById({
     id: applicationId,
@@ -201,8 +199,10 @@ const acceptApplication = async (req: Request, res: Response) => {
   await projectService.addStudentToProject([
     {
       userId: applicant.id,
-      projectPhaseId: phaseId,
-      roleId: application.roleId,
+      projectId: application.projectId,
+      projectMemberRoles: {
+        createMany: { data: { roleId: application.roleId } },
+      },
     },
   ])
 

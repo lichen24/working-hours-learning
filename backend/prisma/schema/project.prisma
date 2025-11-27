@@ -12,10 +12,10 @@ model Project {
     startDate           DateTime       @db.Date
     endDate             DateTime?      @db.Date
     deadLine            DateTime       @db.Date
-    projectPhases ProjectPhase[]
-
-    skillsInProject SkillOnProject[]
-
+    
+    // Relations
+    skillsInProject        SkillOnProject[]
+    projectMembers         ProjectMemberPosition[]
     applications           ApplicationsOnProject[]
     languages              LanguagesOnProject[]
     openPositionsOnProject OpenPositionsOnProject[]
@@ -29,20 +29,6 @@ model Project {
     @@map("projects")
 }
 
-model ProjectPhase {
-    id String @id @default(uuid())
-
-    phase     Int       @default(0)
-    startDate DateTime  @db.Date
-    endDate   DateTime? @db.Date
-
-    projectMembers ProjectMemberPosition[]
-
-    projectId String
-    project   Project @relation(fields: [projectId], references: [id])
-
-    @@map("project_phases")
-}
 
 enum ProjectType {
     INTERNAL
@@ -55,24 +41,46 @@ enum ProjectStatus {
     COMPLETED
 }
 
+model ProjectPhases {
+    phase String @unique
+    isActive Boolean @default(false)
+    startDate DateTime
+    endDate DateTime?
+
+    projectMember ProjectMemberPosition[]
+    @@map("project_phases")
+}
+
 model ProjectMemberPosition {
-    
-    user   User   @relation(fields: [userId], references: [id])
+    id String @unique @default(uuid())
     userId String
+    projectId String
+    phase String?
 
-    projectPhase   ProjectPhase @relation(fields: [projectPhaseId], references: [id])
-    projectPhaseId String
-
-    role   Role   @relation(fields: [roleId], references: [id])
-    roleId String
+    user   User   @relation(fields: [userId], references: [id])
+    project   Project @relation(fields: [projectId], references: [id])
+    projectMemberRoles ProjectMemberRoles[]
+    projectPhase ProjectPhases? @relation(fields: [phase],references: [phase])
 
     joinedAt DateTime  @default(now())
     leftAt   DateTime?
 
-    @@unique([userId, projectPhaseId, roleId])
     @@map("users_positions")
 }
 
+model ProjectMemberRoles{
+    projectMemberId String
+    roleId  String
+
+    projectMember ProjectMemberPosition @relation(fields: [projectMemberId], references: [id])
+    role Role @relation(fields:[roleId], references: [id])
+
+    startDate DateTime @default(now())
+    endDate DateTime?
+
+    @@unique([projectMemberId,roleId])
+    @@map("project_member_roles")
+}
 
 model UsersOnNDAProject {
     userId String
