@@ -12,13 +12,12 @@ const userProjectSelectInput = Prisma.validator<Prisma.ProjectSelect>()({
 
   startDate: true,
   endDate: true,
-  projectPhases: {
-    include: {
-      projectMembers: {
+  projectMembers: {
+    select: {
+      joinedAt: true,
+      leftAt: true,
+      projectMemberRoles: {
         select: {
-          joinedAt: true,
-          leftAt: true,
-          roleId: true,
           role: {
             select: {
               id: true,
@@ -36,9 +35,6 @@ const userProjectSelectInput = Prisma.validator<Prisma.ProjectSelect>()({
  */
 const userProjectResponseMap = (project: PrismaProjectPayload) => {
   // Get the latest project phase
-  const latestProjectPhase = project.projectPhases.reduce((max, obj) =>
-    obj.phase > max.phase ? obj : max
-  )
 
   return {
     // Basic information
@@ -47,11 +43,11 @@ const userProjectResponseMap = (project: PrismaProjectPayload) => {
     type: project.type,
     status: project.status,
     // user info
-    joinedAt: latestProjectPhase.projectMembers[0]?.joinedAt,
-    leftAt: latestProjectPhase.projectMembers[0]?.leftAt,
-    roles: latestProjectPhase.projectMembers.map((member) => member.roleId),
-    roleNames: latestProjectPhase.projectMembers.map(
-      (member) => member.role.name
+    joinedAt: project.projectMembers[0]?.joinedAt,
+    leftAt: project.projectMembers[0]?.leftAt,
+    roles: project.projectMembers[0]?.projectMemberRoles.map((t) => t.role.id),
+    roleNames: project.projectMembers[0]?.projectMemberRoles.map(
+      (t) => t.role.name
     ),
   }
 }

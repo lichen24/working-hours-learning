@@ -145,23 +145,20 @@ const createProject = async (req: Request, res: Response) => {
   await projectService.createProject({
     ...projectCreateData,
     status: status,
-    projectPhases: {
-      create: {
-        startDate: new Date(),
-        ...(projectMembers?.length
-          ? {
-              projectMembers: {
-                createMany: {
-                  data: projectMembers.map((member) => ({
-                    ...member,
-                    joinedAt: new Date(),
-                  })),
-                },
-              },
-            }
-          : {}),
-      },
-    },
+    startDate: new Date(),
+    ...(projectMembers?.length
+      ? {
+          projectMembers: {
+            createMany: {
+              data: projectMembers.map((member) => ({
+                ...member,
+                joinedAt: new Date(),
+              })),
+            },
+          },
+        }
+      : {}),
+
     languages: {
       createMany: {
         data: languages.map((langCode) => ({
@@ -243,21 +240,26 @@ const addStudentToProject = async (req: Request, res: Response) => {
     typeof projectValidator.addStudentToProjectValidator
   >["body"]
 
-  const projectPhaseId = await projectService.getLatestProjectPhase({
-    id: projectId,
-  })
+  const phase = await projectService.getLatestProjectPhase()
 
-  await projectService.addStudentToProject([{ projectPhaseId, userId, roleId }])
+  await projectService.addStudentToProject([
+    {
+      userId,
+      projectId,
+      phase,
+      projectMemberRoles: { createMany: { data: { roleId } } },
+    },
+  ])
 
   res.sendStatus(StatusCodes.CREATED)
 }
 
 const startNewPhaseById = async (req: Request, res: Response) => {
-  const { projectId } = req.params as z.infer<
-    typeof projectValidator.projectIdValidator
-  >["params"]
+  const { phase } = req.body as z.infer<
+    typeof projectValidator.startNewProjectPhaseValidator
+  >["body"]
 
-  await projectService.startNewPhase({ id: projectId })
+  await projectService.startNewPhase({ phase })
   res.sendStatus(StatusCodes.NO_CONTENT)
 }
 
@@ -282,8 +284,8 @@ const updateProjectById = async (req: Request, res: Response) => {
 
   const { openPositionsOnProject, skills, projectMembers, ...data } = body
 
-  let status: $Enums.ProjectStatus = "UPCOMING"
-  if (data.startDate) {
+  let status: $Enums.ProjectStatus = data.status || "UPCOMING"
+  if (data.startDate && !data.status) {
     if (new Date(data.startDate) < new Date()) {
       status = "ONGOING"
     }
@@ -296,50 +298,58 @@ const updateProjectById = async (req: Request, res: Response) => {
     {
       ...data,
       status: status,
-      skillsInProject: {
-        createMany: {
-          data: skills!.map((skill) => ({ skillId: skill })) || [],
-          skipDuplicates: true,
-        },
-      },
-      openPositionsOnProject: {
-        upsert:
-          openPositionsOnProject?.map((position) => ({
-            where: {
-              projectId_roleId: {
-                projectId: projectId,
+      ...(skills &&
+        skills.length > 0 && {
+          skillsInProject: {
+            createMany: {
+              data: skills.map((skill) => ({ skillId: skill })),
+              skipDuplicates: true,
+            },
+          },
+        }),
+      ...(openPositionsOnProject &&
+        openPositionsOnProject.length > 0 && {
+          openPositionsOnProject: {
+            upsert: openPositionsOnProject.map((position) => ({
+              where: {
+                projectId_roleId: {
+                  projectId: projectId,
+                  roleId: position.roleId,
+                },
+              },
+              create: {
                 roleId: position.roleId,
+                count: position.count,
+                skillsOnOpenPositions: {
+                  create: position.skills.map((skillId) => ({
+                    skillId: skillId,
+                  })),
+                },
               },
-            },
-            create: {
-              roleId: position.roleId,
-              count: position.count,
-              skillsOnOpenPositions: {
-                create: position.skills.map((skill) => ({ skillId: skill })),
+              update: {
+                roleId: position.roleId,
+                count: position.count,
+                skillsOnOpenPositions: {
+                  create: position.skills.map((skillId) => ({
+                    skillId: skillId,
+                  })),
+                },
               },
-            },
-            update: {
-              roleId: position.roleId,
-              count: position.count,
-              skillsOnOpenPositions: {
-                create: position.skills.map((skill) => ({ skillId: skill })),
-              },
-            },
-          })) || [],
-      },
+            })),
+          },
+        }),
     }
   )
-  const currentProjectPhase = await projectService.getLatestProjectPhase({
-    id: projectId,
-  })
+  const currentProjectPhase = await projectService.getLatestProjectPhase()
   if (projectMembers) {
     const projectMembersMapped = projectMembers.map((member) => ({
       userId: member.userId,
-      roleId: member.roleId,
-      projectPhaseId: currentProjectPhase,
+      projectId: projectId,
+      phase: currentProjectPhase,
+      projectMemberRoles: { createMany: { data: { roleId: member.roleId } } },
     }))
 
-    projectService.addStudentToProject(projectMembersMapped)
+    await projectService.addStudentToProject(projectMembersMapped)
   }
 
   res.sendStatus(StatusCodes.NO_CONTENT)
@@ -369,11 +379,9 @@ const removeStudentFromProject = async (req: Request, res: Response) => {
     typeof projectValidator.addStudentToProjectValidator
   >["body"]
 
-  const projectPhaseId = await projectService.getLatestProjectPhase({
-    id: projectId,
-  })
+  const phase = await projectService.getLatestProjectPhase()
 
-  await projectService.removeStudentFromProject({ projectPhaseId, userId })
+  await projectService.removeStudentFromProject({ projectId, phase, userId })
 
   res.sendStatus(StatusCodes.NO_CONTENT)
 }
@@ -386,7 +394,9 @@ const assignProjectApplicationDeadline = async (
     typeof projectValidator.assignProjectApplicationDeadlineValidator
   >["body"]
 
-  await projectService.assignProjectApplicationDeadline({ applicationDeadline })
+  await projectService.assignProjectApplicationDeadline({
+    applicationDeadline,
+  })
 
   res.sendStatus(StatusCodes.OK)
 }

@@ -39,12 +39,10 @@ const hasOpenPositions = async (roles?: string[]) => {
           {
             where: {
               projectPhase: {
-                projectId: t.id,
+                phase: t.id,
               },
               leftAt: null,
-              role: {
-                id: { in: roles },
-              },
+              projectMemberRoles: { some: { roleId: { in: roles } } },
             },
           }
         )
@@ -69,7 +67,7 @@ const hasOpenPositions = async (roles?: string[]) => {
         const currentMembers = await client.projectMemberPosition.count({
           where: {
             projectPhase: {
-              projectId: project.projectId,
+              phase: project.projectId,
             },
             leftAt: null,
           },
@@ -217,27 +215,22 @@ const getProjectByUserId = async (
 
   const projects = await client.project.findMany({
     where: {
-      projectPhases: {
+      projectMembers: {
         some: {
-          projectMembers: {
-            some: {
-              userId: input.userId,
-              leftAt: filter,
-            },
-          },
+          userId: input.userId,
+          leftAt: filter,
         },
       },
     },
     select: {
       ...userProjectsUtils.userProjectSelectInput,
-      projectPhases: {
-        include: {
-          projectMembers: {
-            where: { userId: input.userId },
+      projectMembers: {
+        where: { userId: input.userId },
+        select: {
+          joinedAt: true,
+          leftAt: true,
+          projectMemberRoles: {
             select: {
-              roleId: true,
-              joinedAt: true,
-              leftAt: true,
               role: {
                 select: {
                   id: true,
@@ -260,15 +253,11 @@ const getProjectByUserIdSimplified = async (
 ) => {
   const projects = await client.project.findMany({
     where: {
-      projectPhases: {
+      endDate: null,
+      projectMembers: {
         some: {
-          endDate: null,
-          projectMembers: {
-            some: {
-              userId: input.userId,
-              leftAt: null,
-            },
-          },
+          userId: input.userId,
+          leftAt: null,
         },
       },
     },
@@ -282,18 +271,16 @@ const getProjectByUserIdSimplified = async (
   return projects
 }
 
-const getLatestProjectPhase = async (
-  unique: Prisma.ProjectWhereUniqueInput
-) => {
-  const phase = await client.projectPhase.findFirstOrThrow({
+const getLatestProjectPhase = async () => {
+  const phase = await client.projectPhases.findFirst({
     where: {
-      project: unique,
+      isActive: true,
       endDate: null,
     },
     orderBy: { phase: "desc" },
-    select: { id: true },
+    select: { phase: true },
   })
-  return phase.id
+  return phase?.phase
 }
 
 const getProjectNotesCurrentWeek = async () => {
@@ -323,15 +310,17 @@ const getAllOpenPositionsOnProject = async (
 
 // Function to get the amount of working positions on a project
 const getCountOfFilledPositions = async (
-  input: Prisma.ProjectPhaseWhereInput,
-  role: Prisma.ProjectMemberPositionWhereInput
+  input: Prisma.ProjectMemberPositionWhereInput,
+  role: Prisma.ProjectMemberRolesWhereInput
 ) => {
   const count = await client.projectMemberPosition.count({
     where: {
-      projectPhase: {
-        projectId: input.projectId,
-        endDate: null,
-        projectMembers: { some: { roleId: role.roleId } },
+      projectId: input.projectId,
+      projectMemberRoles: {
+        every: {
+          roleId: role.roleId,
+          endDate: null,
+        },
       },
       leftAt: null,
     },
@@ -413,15 +402,12 @@ const createPositionOnProject = async (
 const addStudentToProject = async (
   input: Prisma.ProjectMemberPositionUncheckedCreateInput[]
 ) => {
-  await client.projectMemberPosition.createMany({
-    data: input,
-    skipDuplicates: true,
-  })
-
-  await client.projectMemberPosition.updateMany({
-    where: { OR: input },
-    data: { leftAt: null },
-  })
+  for (const data of input) {
+    const { projectMemberRoles, ...memberData } = data
+    await client.projectMemberPosition.create({
+      data: { ...memberData, projectMemberRoles },
+    })
+  }
 }
 
 const updateProjectNotes = async (
@@ -452,47 +438,34 @@ const updatePositionOnProject = async (
   })
 }
 
-const startNewPhase = async (unique: Prisma.ProjectWhereUniqueInput) => {
-  const project = await client.project.findUniqueOrThrow({
-    where: unique,
-    select: { id: true, projectPhases: { orderBy: { phase: "desc" } } },
+const startNewPhase = async (unique: Prisma.ProjectPhasesWhereUniqueInput) => {
+  const phase = await client.projectPhases.findFirst({
+    where: { isActive: false },
   })
 
-  const lastPhase = project.projectPhases[0]
-  let newPhase = 1
-
-  if (lastPhase) {
-    await client.projectPhase.update({
-      where: {
-        id: lastPhase.id,
-      },
+  if (phase) {
+    await client.projectPhases.update({
+      where: phase,
       data: { endDate: new Date() },
     })
-    newPhase = lastPhase.phase + 1
   }
 
-  await client.projectPhase.create({
+  await client.projectPhases.create({
     data: {
       startDate: new Date(),
-      phase: newPhase,
-      projectId: project.id,
+      phase: unique.phase!,
     },
   })
 }
 
 const endProject = async (unique: Prisma.ProjectWhereUniqueInput) => {
-  const project = await client.project.findUniqueOrThrow({
-    where: unique,
-    select: { id: true, projectPhases: { orderBy: { phase: "desc" } } },
+  const phase = await client.projectPhases.findFirst({
+    where: { isActive: true },
   })
 
-  const lastPhase = project.projectPhases[0]
-
-  if (lastPhase) {
-    await client.projectPhase.update({
-      where: {
-        id: lastPhase.id,
-      },
+  if (phase) {
+    await client.projectPhases.update({
+      where: phase,
       data: { endDate: new Date() },
     })
   }
@@ -557,18 +530,14 @@ const removeStudentFromProject = async (
   const existingMember = await client.projectMemberPosition.findFirstOrThrow({
     where: {
       userId: input.userId,
-      projectPhaseId: input.projectPhaseId,
+      phase: input.phase,
       leftAt: null,
     },
   })
 
   await client.projectMemberPosition.update({
     where: {
-      userId_projectPhaseId_roleId: {
-        userId: existingMember.userId,
-        projectPhaseId: existingMember.projectPhaseId,
-        roleId: existingMember.roleId,
-      },
+      id: existingMember.id,
     },
     data: {
       leftAt: new Date(),

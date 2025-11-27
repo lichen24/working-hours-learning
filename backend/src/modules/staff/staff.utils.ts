@@ -9,20 +9,6 @@ const userStaffSelect = Prisma.validator<Prisma.UserSelect>()({
   linkedInLink: true,
 })
 
-const rolesOnProjectMembersSelectInput =
-  Prisma.validator<Prisma.ProjectMemberPositionSelect>()({
-    user: {
-      select: userStaffSelect,
-    },
-    role: {
-      select: {
-        name: true,
-        type: true,
-      },
-    },
-  })
-
 export const staffUtils = {
-  rolesOnProjectMembersSelectInput,
   userStaffSelect,
 }

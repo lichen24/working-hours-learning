@@ -23,10 +23,10 @@ GET http://localhost:3001/api/v1/application/open-positions/count/project_one
 GET http://localhost:3001/api/v1/application/open-positions/count/project_one
 
 ### Accept an application for a project
-PUT http://localhost:3001/api/v1/application/29616d74-0201-41e4-a46a-f031c83d468a/accept
+PUT http://localhost:3001/api/v1/application/a61881ed-2a36-405b-ba8a-43dcfc9586a6/accept
 
 ### Reject an application for a project
-PUT http://localhost:3001/api/v1/application/27869c6f-3086-4e54-a90d-399f6cc029a9/reject
+PUT http://localhost:3001/api/v1/application/a61881ed-2a36-405b-ba8a-43dcfc9586a6/reject
 
 ### Create a new application on a project
 POST http://localhost:3001/api/v1/application/
