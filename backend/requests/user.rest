@@ -8,7 +8,7 @@ GET http://localhost:3001/api/v1/user/image/super_admin
 GET http://localhost:3001/api/v1/user/count/availableCount
 
 ### Get all active users for admin
-GET http://localhost:3001/api/v1/user/admin/GRADUATED
+GET http://localhost:3001/api/v1/user/admin/students
 
 ### Create a new user aka. register
 POST http://localhost:3001/api/v1/user/

@@ -160,7 +160,6 @@ const getAllStudents = async (filterOptions?: AllPaginatedUsersFilter) => {
   const page = Number(filterOptions?.page ?? 1)
   const take = Number(filterOptions?.take ?? 10)
   const offset = (page - 1) * take
-
   const filter = {
     take,
     offset,
@@ -187,21 +186,35 @@ const getAllStudents = async (filterOptions?: AllPaginatedUsersFilter) => {
     ]
   }
 
-  let activityConditions = {}
-  let studentProfileConditions = {}
+  const activityConditions = []
+  const studentProfileConditions = []
 
-  if (filter.activityStatus === "ACTIVE") {
-    activityConditions = { positions: { some: { leftAt: null } } }
-  } else if (filter.activityStatus === "INACTIVE") {
-    activityConditions = { positions: { every: { leftAt: { not: null } } } }
-  } else if (filter.activityStatus === "GRADUATED") {
-    studentProfileConditions = { graduationDate: { not: null } }
+  if (filter.activityStatus?.length) {
+    if (filter.activityStatus.includes("ACTIVE")) {
+      activityConditions.push({
+        positions: {
+          every: { leftAt: null },
+        },
+      })
+      studentProfileConditions.push({ graduationDate: null })
+    }
+    if (filter.activityStatus.includes("INACTIVE")) {
+      activityConditions.push({
+        positions: {
+          every: { leftAt: { not: null } },
+        },
+      })
+      studentProfileConditions.push({ graduationDate: null })
+    }
+    if (filter.activityStatus.includes("GRADUATED")) {
+      studentProfileConditions.push({ graduationDate: { not: null } })
+    }
   }
 
   const splitNames = filter.name.trim().split(" ")
 
   const paginationFilter = {
-    ...activityConditions,
+    ...(activityConditions.length > 0 && { OR: activityConditions }),
     OR: [
       {
         AND: [
@@ -247,7 +260,9 @@ const getAllStudents = async (filterOptions?: AllPaginatedUsersFilter) => {
       },
     ],
     studentProfile: {
-      ...studentProfileConditions,
+      ...(studentProfileConditions.length > 0 && {
+        OR: studentProfileConditions,
+      }),
       enrollmentYear: {
         in: filter.years?.map(Number),
       },
@@ -258,7 +273,6 @@ const getAllStudents = async (filterOptions?: AllPaginatedUsersFilter) => {
       },
     },
   }
-
   const data = await client.account.findMany({
     distinct: ["id"],
     where: {
@@ -615,7 +629,9 @@ const updateUserPrivilege = async ({
   userId,
   newPrivilege,
 }: UpdateUserPrivilege) => {
-  const user = await client.account.findUniqueOrThrow({ where: { id: userId } })
+  const user = await client.account.findUniqueOrThrow({
+    where: { id: userId },
+  })
 
   if (user.privilege === "SUPERADMIN") {
     throw new RequestError(

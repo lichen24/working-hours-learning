@@ -1,9 +1,10 @@
 import { courseAPI } from "@/services/API/course"
-import { Course } from "@/types/course/response"
-import { PaginationFilter } from "@/types/pagination/response.ts"
+import type { Course } from "@/types/course/response"
+import type { PaginationFilter } from "@/types/pagination/response.ts"
 import { StudentStatus } from "@/types/user/enums"
 import { Button, Flex } from "@chakra-ui/react"
-import React, { useEffect, useState } from "react"
+import type React from "react"
+import { useEffect, useState } from "react"
 import { EntriesDropDown } from "../../components/entries-drop-down"
 import { SearchBar } from "../../components/searchbar"
 import { DropdownMenu } from "./drop-down-menu.tsx"
@@ -26,7 +27,6 @@ const studentStatusOptions = [
 export const TableControls = ({
   markStudentAs,
   setMarkStudentAs,
-
   setFilter,
   filter,
 }: Props) => {
@@ -53,10 +53,7 @@ export const TableControls = ({
   const handleSearch = (query: string) => {
     if (query === "") {
       // Remove the `name` key from the object
-      const newFilter = { ...filter }
-      if ("name" in newFilter) {
-        delete newFilter.name
-      }
+      const { name, ...newFilter } = filter
       setFilter(newFilter)
       return
     }
@@ -72,7 +69,7 @@ export const TableControls = ({
       {studentStatusOptions.map(({ status, label }) => (
         <Button
           key={label}
-          onClick={() => setFilter((prev) => ({ ...prev, status }))}
+          onClick={() => setFilter((prev) => ({ ...prev, status: [status] }))}
           variant={filter.status === status ? "firma.main" : "white"}
           maxW="180px"
           h="50px"

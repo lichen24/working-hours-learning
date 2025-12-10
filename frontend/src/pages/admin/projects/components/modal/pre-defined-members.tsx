@@ -2,6 +2,7 @@ import TrashIcon from "@/assets/admin-delete-icon.png"
 import { TextInput } from "@/components/text-input"
 import { userAPI } from "@/services/API/user"
 import type { Role } from "@/types/role/response"
+import { StudentStatus } from "@/types/user/enums"
 import type { StudentAdminResponse } from "@/types/user/response"
 import {
   Button,
@@ -16,7 +17,6 @@ import { useQuery } from "@tanstack/react-query"
 import { Controller, useFieldArray, useFormContext } from "react-hook-form"
 import ReactSelect, { type SingleValue } from "react-select"
 import type { Members } from "../project-modal"
-
 interface RoleProps {
   roles: Role[]
   existingMembers?: Members[]
@@ -32,15 +32,15 @@ export const ProjectMemberSelection = ({ roles }: RoleProps) => {
     name: "projectMembers",
   })
 
-  const { data: userData } = useQuery<StudentAdminResponse>({
-    queryKey: ["users"],
-    queryFn: () => userAPI.getAllStudents(),
+  const studentsQuery = (status: StudentStatus[]) => ({
+    queryKey: ["users", status],
+    queryFn: () => userAPI.getAllStudents({ status }),
   })
 
-  const users =
-    userData?.data
-      .map((data) => data?.user)
-      .filter((user) => user?.studentProfile?.graduationDate === null) ?? []
+  const { data: userData } = useQuery<StudentAdminResponse>(
+    studentsQuery([StudentStatus.ACTIVE, StudentStatus.INACTIVE])
+  )
+  const users = userData?.data.map((data) => data?.user) ?? []
 
   return (
     <Stack spacing={8} w="2xl" maxW="500px">
