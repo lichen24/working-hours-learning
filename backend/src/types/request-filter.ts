@@ -48,7 +48,7 @@ export type FilterAllProjects<T = object> = Filter<{
   T
 
 export const filterUserSchema = {
-  status: z.enum(["ACTIVE", "INACTIVE", "GRADUATED"]).optional(),
+  status: z.array(z.enum(["ACTIVE", "INACTIVE", "GRADUATED"])).optional(),
   courses: z.array(z.string()).optional(),
   name: z.coerce.string().optional(),
   years: z.array(z.string()).optional(),

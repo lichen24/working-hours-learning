@@ -1,6 +1,6 @@
 import type { PaginationParams } from "@/types/pagination/request"
 import type { PaginationFilter } from "@/types/pagination/response"
-import { FormatType } from "@/types/user/enums"
+import { FormatType, StudentStatus } from "@/types/user/enums"
 import type {
   UserCreatePayload,
   UserTeacherCreatePayload,
@@ -59,7 +59,7 @@ const getProfileImageById = async (userId: string) => {
   }
 }
 
-// Fetch active students with pagination
+// Fetch students with pagination
 const getAllStudents = async (params?: PaginationParams & PaginationFilter) => {
   try {
     const response = await API.get<StudentAdminResponse>(

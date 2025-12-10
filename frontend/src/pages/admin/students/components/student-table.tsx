@@ -30,7 +30,7 @@ export const StudentTable = () => {
   const { page = 1, take = 10 } = search
 
   const [filter, setFilter] = useState<PaginationFilter>({
-    status: StudentStatus.ACTIVE,
+    status: [StudentStatus.ACTIVE],
   })
 
   const { data: studentResponse } = useQuery<StudentAdminResponse>(
@@ -59,7 +59,7 @@ export const StudentTable = () => {
   // Reset to page 1 on filter change
   useEffect(() => {
     navigate({ to: ".", search: { ...search, page: 1 } })
-  }, [filter])
+  }, [filter, navigate, search])
 
   // Mark checked students as inactive or graduated
   const [selectedStudents, setSelectedStudents] = useState<string[]>([])
@@ -70,7 +70,7 @@ export const StudentTable = () => {
   useEffect(() => {
     setSelectedStudents([])
     setMarkStudentAs(null)
-  }, [filter.status])
+  }, [filter.status, setSelectedStudents, setMarkStudentAs])
 
   useEffect(() => {
     if (selectedStudents.length === 0 && markStudentAs) {
