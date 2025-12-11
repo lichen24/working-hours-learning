@@ -215,48 +215,52 @@ const getAllStudents = async (filterOptions?: AllPaginatedUsersFilter) => {
 
   const paginationFilter = {
     ...(activityConditions.length > 0 && { OR: activityConditions }),
-    OR: [
+    AND: [
       {
-        AND: [
+        OR: [
           {
-            firstName: {
-              contains: splitNames[0],
-              mode: Prisma.QueryMode.insensitive,
-            },
+            AND: [
+              {
+                firstName: {
+                  contains: splitNames[0],
+                  mode: Prisma.QueryMode.insensitive,
+                },
+              },
+              {
+                lastName: {
+                  contains: splitNames?.[1] ?? "",
+                  mode: Prisma.QueryMode.insensitive,
+                },
+              },
+            ],
           },
           {
-            lastName: {
-              contains: splitNames?.[1] ?? "",
-              mode: Prisma.QueryMode.insensitive,
+            AND: [
+              {
+                firstName: {
+                  contains: splitNames?.[1] ?? "",
+                  mode: Prisma.QueryMode.insensitive,
+                },
+              },
+              {
+                lastName: {
+                  contains: splitNames[0],
+                  mode: Prisma.QueryMode.insensitive,
+                },
+              },
+            ],
+          },
+          {
+            studentProfile: {
+              studyTrack: {
+                fullName: {
+                  contains: filter.name,
+                  mode: Prisma.QueryMode.insensitive,
+                },
+              },
             },
           },
         ],
-      },
-      {
-        AND: [
-          {
-            firstName: {
-              contains: splitNames?.[1] ?? "",
-              mode: Prisma.QueryMode.insensitive,
-            },
-          },
-          {
-            lastName: {
-              contains: splitNames[0],
-              mode: Prisma.QueryMode.insensitive,
-            },
-          },
-        ],
-      },
-      {
-        studentProfile: {
-          studyTrack: {
-            fullName: {
-              contains: filter.name,
-              mode: Prisma.QueryMode.insensitive,
-            },
-          },
-        },
       },
     ],
     studentProfile: {
