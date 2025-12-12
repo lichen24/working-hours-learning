@@ -3,6 +3,7 @@ import { StatusCodes } from "http-status-codes"
 import { z } from "zod"
 import { eventService } from "./event.service"
 import { eventValidator } from "./event.validator"
+import { RequestError } from "@/utils/errors"
 
 const getEvents = async (req: Request, res: Response) => {
   const query = req.query as z.infer<
@@ -22,7 +23,12 @@ const createEvent = async (req: Request, res: Response) => {
   const body = req.body as z.infer<
     typeof eventValidator.createEventValidator
   >["body"]
-
+  if (Date.parse(body.startDate) >= Date.parse(body.endDate)) {
+    throw new RequestError(
+      StatusCodes.BAD_REQUEST,
+      "endDate must be after startDate"
+    )
+  }
   await eventService.create(body)
 
   res.sendStatus(StatusCodes.CREATED)

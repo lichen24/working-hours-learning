@@ -14,7 +14,7 @@ const createEventValidator = z.object({
     eventTypeId: z.string(),
     location: z.string(),
     startDate: z.string().datetime(),
-    endDate: z.string().datetime().optional(),
+    endDate: z.string().datetime(),
   }),
 })
 
