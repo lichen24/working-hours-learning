@@ -1,7 +1,7 @@
 import { useAuth } from "@/hooks/use-auth"
 import { ConfirmationModal } from "@/pages/admin/components/confirmation-modal"
 import { courseAPI } from "@/services/API/course"
-import { Course, UsersCourses } from "@/types/course/response"
+import type { Course, UsersCourses } from "@/types/course/response"
 import { displayErrorToast } from "@/utils/toast-manager"
 import {
   Box,
@@ -43,9 +43,11 @@ export const CourseModal = ({ title, openModal, center = true }: Props) => {
       try {
         if (!userId) return
         const courseResponse = await courseAPI.getAll()
-        const courseData = courseResponse.data
+        const activeCourses = courseResponse.data.filter(
+          (course) => course.isActive === true
+        )
         const userCourseData = await courseAPI.getByUserId(userId)
-        setCourses(courseData)
+        setCourses(activeCourses)
         setUsersCourses(userCourseData)
       } catch (err) {
         console.error("Failed to get courses:", err)
