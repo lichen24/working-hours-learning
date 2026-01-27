@@ -28,9 +28,9 @@ const getAllEvents = async (filterOptions?: AllPaginatedEventsFilter) => {
   }
 
   const now = new Date()
-  if (filter?.status === "Past Events") {
+  if (filter?.status === "PAST") {
     filter.startDate = { lt: now }
-  } else if (filter?.status === "Upcoming Events") {
+  } else if (filter?.status === "UPCOMING") {
     filter.startDate = { gt: now }
   } else {
     filter.startDate = undefined

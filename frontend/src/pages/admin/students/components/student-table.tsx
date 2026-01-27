@@ -5,7 +5,7 @@ import type { StudentAdminResponse } from "@/types/user/response"
 import { Box } from "@chakra-ui/react"
 import { keepPreviousData, useQuery } from "@tanstack/react-query"
 import { useNavigate, useSearch } from "@tanstack/react-router"
-import { useEffect, useState } from "react"
+import { useCallback, useEffect, useMemo, useState } from "react"
 import { AdminTable } from "../../components/admin-table"
 import { GraduateStudentsModal } from "./graduate-students-modal.tsx"
 import {
@@ -26,12 +26,32 @@ const studentQuery = (
 
 export const StudentTable = () => {
   const navigate = useNavigate()
-  const search = useSearch({ strict: false })
-  const { page = 1, take = 10 } = search
+  const search = useSearch({ from: "/admin/students/" })
+  const {
+    page = 1,
+    take = 10,
+    name,
+    status = [StudentStatus.ACTIVE],
+    courses,
+    years,
+    sortBy,
+    orderBy,
+  } = search
 
-  const [filter, setFilter] = useState<PaginationFilter>({
-    status: [StudentStatus.ACTIVE],
-  })
+  // Extract single status for UI (backend accepts array)
+  const currentStatus = status[0] ?? StudentStatus.ACTIVE
+
+  const filter = useMemo(
+    () => ({
+      ...(name && { name }),
+      ...(status?.length && { status }),
+      ...(courses?.length && { courses }),
+      ...(years?.length && { years }),
+      ...(sortBy && { sortBy }),
+      ...(orderBy && { orderBy }),
+    }),
+    [name, status, courses, years, sortBy, orderBy]
+  )
 
   const { data: studentResponse } = useQuery<StudentAdminResponse>(
     studentQuery(page, take, filter)
@@ -42,24 +62,47 @@ export const StudentTable = () => {
 
   // Sorts student table contents by last name or availability when sort icon is clicked
   const handleSort = (header: string) => {
-    let sortBy: string
-    if (header === "Name") sortBy = "name"
-    else if (header === "Available For Project") sortBy = "availability"
+    let newSortBy: string
+    if (header === "Name") newSortBy = "name"
+    else if (header === "Available For Project") newSortBy = "availability"
+    else return
 
     const newSortDir = sortDir === "asc" ? "desc" : "asc"
     setSortDir(newSortDir)
-    setFilter((prev) => ({
-      ...prev,
-      sortBy,
-      orderBy: newSortDir,
-    }))
-    navigate({ to: ".", search: { page: 1 } })
+    navigate({
+      to: ".",
+      search: { ...search, sortBy: newSortBy, orderBy: newSortDir, page: 1 },
+    })
   }
 
-  // Reset to page 1 on filter change
-  useEffect(() => {
-    navigate({ to: ".", search: { ...search, page: 1 } })
-  }, [filter, navigate, search])
+  // Navigation callbacks for filter updates
+  const handleStatusChange = useCallback(
+    (newStatus: StudentStatus) => {
+      navigate({ to: ".", search: { ...search, status: [newStatus], page: 1 } })
+    },
+    [navigate, search]
+  )
+
+  const handleCoursesChange = useCallback(
+    (newCourses: string[] | undefined) => {
+      navigate({ to: ".", search: { ...search, courses: newCourses, page: 1 } })
+    },
+    [navigate, search]
+  )
+
+  const handleYearsChange = useCallback(
+    (newYears: string[] | undefined) => {
+      navigate({ to: ".", search: { ...search, years: newYears, page: 1 } })
+    },
+    [navigate, search]
+  )
+
+  const handleSearch = useCallback(
+    (searchName: string | undefined) => {
+      navigate({ to: ".", search: { ...search, name: searchName, page: 1 } })
+    },
+    [navigate, search]
+  )
 
   // Mark checked students as inactive or graduated
   const [selectedStudents, setSelectedStudents] = useState<string[]>([])
@@ -70,7 +113,7 @@ export const StudentTable = () => {
   useEffect(() => {
     setSelectedStudents([])
     setMarkStudentAs(null)
-  }, [filter.status, setSelectedStudents, setMarkStudentAs])
+  }, [currentStatus])
 
   useEffect(() => {
     if (selectedStudents.length === 0 && markStudentAs) {
@@ -87,7 +130,7 @@ export const StudentTable = () => {
 
   // Table headers for graduated, active and inactive students
   const headers =
-    filter.status === StudentStatus.GRADUATED
+    currentStatus === StudentStatus.GRADUATED
       ? [
           { title: "No" },
           { title: "Name", icon: true },
@@ -109,10 +152,10 @@ export const StudentTable = () => {
   return (
     <Box>
       <AdminTable
-        checkbox={filter.status !== StudentStatus.GRADUATED}
+        checkbox={currentStatus !== StudentStatus.GRADUATED}
         headers={headers}
         contents={
-          filter.status === StudentStatus.GRADUATED ? (
+          currentStatus === StudentStatus.GRADUATED ? (
             <GraduatedStudentTableContent students={students} />
           ) : (
             <StudentTableContent
@@ -126,8 +169,14 @@ export const StudentTable = () => {
           <TableControls
             markStudentAs={markStudentAs}
             setMarkStudentAs={setMarkStudentAs}
-            setFilter={setFilter}
-            filter={filter}
+            status={currentStatus}
+            courses={courses}
+            years={years}
+            searchValue={name}
+            onStatusChange={handleStatusChange}
+            onCoursesChange={handleCoursesChange}
+            onYearsChange={handleYearsChange}
+            onSearch={handleSearch}
           />
         }
         onSort={handleSort}

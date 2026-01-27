@@ -1,6 +1,7 @@
 import { AdminLayout } from "@/layouts/admin"
 import { AdminHeader } from "@/pages/admin/components/admin-header"
 import { Button, Flex } from "@chakra-ui/react"
+import { useSearch } from "@tanstack/react-router"
 import { useState } from "react"
 import { AdminSettingsTable, Tabs } from "./components/admin-settings-table"
 import { CreateRoleModal } from "./components/create-role-modal"
@@ -9,7 +10,8 @@ import { CreateSkillModal } from "./components/create-skill-modal"
 import { DeleteRoleTypeModal } from "./components/delete-type-modal"
 
 export const AdminSettings = () => {
-  const [activeTab, setActiveTab] = useState<Tabs>(Tabs.USER_MANAGEMENT)
+  const search = useSearch({ from: "/admin/settings" })
+  const activeTab = (search.tab as Tabs) ?? Tabs.USER_MANAGEMENT
   const [openModal, setOpenModal] = useState(false)
   const [openTypeModal, setOpenTypeModal] = useState(false)
   const [deleteTypeModal, setDeleteTypeModal] = useState(false)
@@ -57,7 +59,7 @@ export const AdminSettings = () => {
           </Flex>
         </Flex>
 
-        <AdminSettingsTable setActiveTab={setActiveTab} activeTab={activeTab} />
+        <AdminSettingsTable />
 
         {/* Show the modal for Roles or Skills */}
         {openModal &&

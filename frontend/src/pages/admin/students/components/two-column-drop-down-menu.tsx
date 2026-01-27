@@ -1,3 +1,4 @@
+import type { Course } from "@/types/course/response"
 import { CheckIcon } from "@chakra-ui/icons"
 import {
   Box,
@@ -13,80 +14,50 @@ import {
   Text,
 } from "@chakra-ui/react"
 import { BsChevronDown } from "react-icons/bs"
-import { Course } from "@/types/course/response"
-import { PaginationFilter } from "@/types/pagination/response"
 
 interface Props {
   title: string
   column1: Course[]
   column2: string[]
-  filter: PaginationFilter
-  setFilter: (filter: object) => void
+  selectedCourses: string[]
+  selectedYears: string[]
+  onCoursesChange: (courses: string[] | undefined) => void
+  onYearsChange: (years: string[] | undefined) => void
 }
 
 export const TwoColumnDropdownMenu = ({
   title,
   column1,
   column2,
-  filter,
-  setFilter,
+  selectedCourses,
+  selectedYears,
+  onCoursesChange,
+  onYearsChange,
 }: Props) => {
-  const selectedYears = filter.years ?? []
-  const selectedCourses = filter.courses ?? []
   const selectedCourseNames = selectedCourses
     .map((id) => column1.find((c) => c.id === id)?.name)
     .filter(Boolean)
 
   const handleYearSelect = (item: string) => {
-    const isSelected = selectedYears?.includes(item)
+    const isSelected = selectedYears.includes(item)
 
-    setFilter((prev: PaginationFilter) => {
-      const currentYears = prev.years ?? []
+    const updatedYears = isSelected
+      ? selectedYears.filter((year) => year !== item)
+      : [...selectedYears, item]
 
-      const updatedYears: string[] = isSelected
-        ? currentYears.filter((year: string) => year !== item)
-        : [...currentYears, item]
-
-      // Set null and delete property from filter in array is empty
-      if (updatedYears.length === 0) {
-        const newFilter: PaginationFilter = { ...prev }
-        delete newFilter.years
-        return {
-          ...newFilter,
-        }
-      }
-
-      return {
-        ...prev,
-        years: updatedYears,
-      }
-    })
+    // Pass undefined if array is empty to remove from URL
+    onYearsChange(updatedYears.length === 0 ? undefined : updatedYears)
   }
 
   const handleCourseSelect = (item: Course) => {
-    const isSelected = selectedCourses?.includes(item.id)
+    const isSelected = selectedCourses.includes(item.id)
 
-    setFilter((prev: PaginationFilter) => {
-      const currentCourses = prev.courses ?? []
+    const updatedCourses = isSelected
+      ? selectedCourses.filter((courseId) => courseId !== item.id)
+      : [...selectedCourses, item.id]
 
-      const updatedCourses: string[] = isSelected
-        ? currentCourses.filter((courseId) => courseId !== item.id)
-        : [...(currentCourses ?? []), item.id]
-
-      // Set null and delete property from filter in array is empty
-      if (updatedCourses.length === 0) {
-        const newFilter: PaginationFilter = { ...prev }
-        delete newFilter.courses
-        return {
-          ...newFilter,
-        }
-      }
-
-      return {
-        ...prev,
-        courses: updatedCourses,
-      }
-    })
+    // Pass undefined if array is empty to remove from URL
+    onCoursesChange(updatedCourses.length === 0 ? undefined : updatedCourses)
   }
 
   return (

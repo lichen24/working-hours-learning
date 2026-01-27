@@ -9,7 +9,7 @@ import {
   useQueryClient,
 } from "@tanstack/react-query"
 import { useNavigate, useSearch } from "@tanstack/react-router"
-import { useEffect, useState } from "react"
+import { useCallback, useMemo, useState } from "react"
 import { AdminTable } from "../../components/admin-table"
 import { AdminTableContent } from "./admin-table-content"
 import { AdminTableControls } from "./admin-table-controls"
@@ -18,11 +18,6 @@ export enum Tabs {
   USER_MANAGEMENT = "User Management",
   ROLES = "Roles",
   SKILLS = "Skills",
-}
-
-interface Props {
-  setActiveTab: (tab: Tabs) => void
-  activeTab: Tabs
 }
 
 const userQuery = (
@@ -61,12 +56,22 @@ const skillQuery = (
   enabled: activeTab === Tabs.SKILLS,
 })
 
-export const AdminSettingsTable = ({ setActiveTab, activeTab }: Props) => {
+export const AdminSettingsTable = () => {
   const navigate = useNavigate()
-  const search = useSearch({ strict: false })
-  const { page = 1, take = 10 } = search
+  const search = useSearch({ from: "/admin/settings" })
+  const { page = 1, take = 10, tab, name, sortBy, orderBy } = search
 
-  const [filter, setFilter] = useState<PaginationFilter>({})
+  const activeTab = (tab as Tabs) ?? Tabs.USER_MANAGEMENT
+
+  const filter = useMemo(
+    () => ({
+      ...(name && { name }),
+      ...(sortBy && { sortBy }),
+      ...(orderBy && { orderBy }),
+    }),
+    [name, sortBy, orderBy]
+  )
+
   const [sortDir, setSortDir] = useState<"asc" | "desc">("asc")
 
   const queryClient = useQueryClient()
@@ -92,23 +97,31 @@ export const AdminSettingsTable = ({ setActiveTab, activeTab }: Props) => {
   const count = response?.count ?? 0
 
   const handleSort = (header: string) => {
-    let sortBy: string
+    let newSortBy: string
+    if (header === "Name") newSortBy = "name"
+    else return
 
-    if (header === "Name") sortBy = "name"
     const newSortDir = sortDir === "asc" ? "desc" : "asc"
     setSortDir(newSortDir)
-    setFilter((prev) => ({
-      ...prev,
-      sortBy,
-      orderBy: newSortDir,
-    }))
-    navigate({ to: "/admin/settings", search: { page: 1 } })
+    navigate({
+      to: ".",
+      search: { ...search, sortBy: newSortBy, orderBy: newSortDir, page: 1 },
+    })
   }
 
-  // Reset to page 1 on tab/filter change
-  useEffect(() => {
-    navigate({ to: "/admin/settings", search: { ...search, page: 1 } })
-  }, [activeTab, filter])
+  const handleTabChange = useCallback(
+    (newTab: Tabs) => {
+      navigate({ to: ".", search: { ...search, tab: newTab, page: 1 } })
+    },
+    [navigate, search]
+  )
+
+  const handleSearch = useCallback(
+    (searchName: string | undefined) => {
+      navigate({ to: ".", search: { ...search, name: searchName, page: 1 } })
+    },
+    [navigate, search]
+  )
 
   const headers =
     activeTab === Tabs.USER_MANAGEMENT
@@ -174,8 +187,9 @@ export const AdminSettingsTable = ({ setActiveTab, activeTab }: Props) => {
       controls={
         <AdminTableControls
           dataType={activeTab}
-          setDataType={setActiveTab}
-          setFilter={setFilter}
+          setDataType={handleTabChange}
+          searchValue={name}
+          onSearch={handleSearch}
         />
       }
       pagination={{ take, count, page: Number(page) }}

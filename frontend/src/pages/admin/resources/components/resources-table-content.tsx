@@ -6,13 +6,16 @@ import type {
 } from "@/types/resource-page/response"
 import { Box } from "@chakra-ui/react"
 import { keepPreviousData, useQuery } from "@tanstack/react-query"
-import { useEffect, useMemo, useState } from "react"
+import { useNavigate, useSearch } from "@tanstack/react-router"
+import { useCallback, useEffect, useMemo, useState } from "react"
 import { ResourcesControls } from "./resources-controls"
 import { ResourcesTable } from "./resources-table"
 
 export const ResourcesTableContent = () => {
-  const [viewMode, setViewMode] = useState<"course" | "year">("course")
-  const [selectedFilters, setSelectedFilters] = useState<string[]>([])
+  const navigate = useNavigate()
+  const search = useSearch({ from: "/admin/resources" })
+  const { viewMode = "course", filters = [] } = search
+
   const [categories, setCategories] = useState<string[]>([])
 
   // The student data that is displayed in the student profile modal
@@ -46,6 +49,20 @@ export const ResourcesTableContent = () => {
     )
   }, [resourcesData])
 
+  const handleViewModeChange = useCallback(
+    (mode: "course" | "year") => {
+      navigate({ to: ".", search: { viewMode: mode, filters: [] } })
+    },
+    [navigate]
+  )
+
+  const handleFiltersChange = useCallback(
+    (newFilters: string[]) => {
+      navigate({ to: ".", search: { ...search, filters: newFilters } })
+    },
+    [navigate, search]
+  )
+
   useEffect(() => {
     const changeFilters = () => {
       if (viewMode === "course") {
@@ -54,7 +71,6 @@ export const ResourcesTableContent = () => {
         setCategories(resourcePageData.yearWise.enrollmentYears)
       }
     }
-    setSelectedFilters([])
     changeFilters()
   }, [viewMode, resourcePageData])
 
@@ -80,9 +96,9 @@ export const ResourcesTableContent = () => {
     <Box border="1px" pt="2px" borderColor="#EBEDF0">
       <ResourcesControls
         viewMode={viewMode}
-        setViewMode={setViewMode}
-        selectedFilters={selectedFilters}
-        setSelectedFilters={setSelectedFilters}
+        setViewMode={handleViewModeChange}
+        selectedFilters={filters}
+        setSelectedFilters={handleFiltersChange}
         categories={{ categories }}
       />
       <ResourcesTable
@@ -92,7 +108,7 @@ export const ResourcesTableContent = () => {
             : resourcePageData.yearWise.data
         }
         viewMode={viewMode}
-        selectedCategories={selectedFilters}
+        selectedCategories={filters}
         viewProfile={viewProfile}
       />
       {openProfileModal && studentData && (

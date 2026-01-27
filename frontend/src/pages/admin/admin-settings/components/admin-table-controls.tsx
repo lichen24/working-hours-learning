@@ -1,6 +1,4 @@
-import { PaginationFilter } from "@/types/pagination/response.ts"
 import { Button, Flex } from "@chakra-ui/react"
-import React from "react"
 import { EntriesDropDown } from "../../components/entries-drop-down"
 import { SearchBar } from "../../components/searchbar"
 import { Tabs } from "./admin-settings-table"
@@ -8,25 +6,19 @@ import { Tabs } from "./admin-settings-table"
 interface Props {
   dataType: string
   setDataType: (type: Tabs) => void
-  setFilter: React.Dispatch<React.SetStateAction<PaginationFilter>>
+  searchValue: string | undefined
+  onSearch: (query: string | undefined) => void
 }
 
 export const AdminTableControls = ({
   dataType,
   setDataType,
-  setFilter,
+  searchValue,
+  onSearch,
 }: Props) => {
   const options = Object.values(Tabs)
   const handleSearch = (query: string) => {
-    setFilter((prev) => {
-      const updated = { ...prev }
-      if (query === "") {
-        delete updated.name
-      } else {
-        updated.name = query
-      }
-      return updated
-    })
+    onSearch(query === "" ? undefined : query)
   }
 
   return (
@@ -45,7 +37,7 @@ export const AdminTableControls = ({
           {option}
         </Button>
       ))}
-      <SearchBar handleSearch={handleSearch} />
+      <SearchBar handleSearch={handleSearch} searchValue={searchValue} />
     </Flex>
   )
 }

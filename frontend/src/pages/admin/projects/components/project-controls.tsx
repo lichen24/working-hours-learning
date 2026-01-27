@@ -1,40 +1,27 @@
-import { PaginationFilter } from "@/types/pagination/response.ts"
-import { ProjectType } from "@/types/project/enums"
+import type { ProjectType } from "@/types/project/enums"
 import { Flex } from "@chakra-ui/react"
-import React from "react"
 import { EntriesDropDown } from "../../components/entries-drop-down"
 import { SearchBar } from "../../components/searchbar"
 import { ProjectTypeDropdown } from "./project-type-dropdown"
 
 interface Props {
-  setFilter: React.Dispatch<React.SetStateAction<PaginationFilter>>
+  selectedType: ProjectType | null
+  onTypeSelect: (type: ProjectType | null) => void
+  onSearch: (query: string) => void
+  searchValue: string
   statusDropdown?: React.ReactNode
 }
 
-export const ProjectControls = ({ setFilter, statusDropdown }: Props) => {
-  const [selectedType, setSelectedType] = React.useState<ProjectType | null>(
-    null
-  )
-
+export const ProjectControls = ({
+  selectedType,
+  onTypeSelect,
+  onSearch,
+  searchValue,
+  statusDropdown,
+}: Props) => {
   const handleTypeSelect = (item: ProjectType) => {
-    const newType = item === selectedType ? undefined : item
-    setSelectedType(newType ?? null)
-    setFilter((prev) => ({
-      ...prev,
-      type: newType ? [newType] : undefined,
-    }))
-  }
-
-  const handleSearch = (query: string) => {
-    setFilter((prev) => {
-      const updated = { ...prev }
-      if (query === "") {
-        delete updated.name
-      } else {
-        updated.name = query
-      }
-      return updated
-    })
+    const newType = item === selectedType ? null : item
+    onTypeSelect(newType)
   }
 
   return (
@@ -47,7 +34,7 @@ export const ProjectControls = ({ setFilter, statusDropdown }: Props) => {
     >
       <EntriesDropDown />
       <Flex gap={8} alignItems="center">
-        <SearchBar handleSearch={handleSearch} />
+        <SearchBar handleSearch={onSearch} searchValue={searchValue} />
         <ProjectTypeDropdown
           selected={selectedType}
           onSelect={handleTypeSelect}
