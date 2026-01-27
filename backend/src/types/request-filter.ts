@@ -59,7 +59,7 @@ export const filterUserSchema = {
 }
 
 export const filterEventSchema = {
-  status: z.enum(["Upcoming Events", "Past Events"]).optional(),
+  status: z.enum(["UPCOMING", "PAST"]).optional(),
   name: z.coerce.string().optional(),
   page: z.coerce.number().int().min(1).optional(),
   take: z.coerce.number().int().min(1).optional(),

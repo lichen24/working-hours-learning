@@ -1,20 +1,29 @@
-import React, { useState } from "react"
 import { SearchIcon } from "@chakra-ui/icons"
 import {
+  Circle,
   Flex,
   Input,
   InputGroup,
   InputLeftElement,
-  Circle,
 } from "@chakra-ui/react"
+import React, { useState } from "react"
 // TODO Needs refactoring / reDO
 
 interface SearchBarProps {
   handleSearch?: (query: string) => void
+  searchValue?: string
 }
 
-export const SearchBar = ({ handleSearch }: SearchBarProps) => {
-  const [searchValue, setSearchValue] = useState("")
+export const SearchBar = ({
+  handleSearch,
+  searchValue: externalValue,
+}: SearchBarProps) => {
+  const [searchValue, setSearchValue] = useState(externalValue ?? "")
+
+  // Sync with external value when it changes (e.g., on page load or navigation)
+  React.useEffect(() => {
+    setSearchValue(externalValue ?? "")
+  }, [externalValue])
 
   const onChange = (event: React.ChangeEvent<HTMLInputElement>) => {
     const value = event.target.value

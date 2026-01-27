@@ -1,12 +1,12 @@
-import { Error } from "@/components/error.tsx"
+import { Error as ErrorComponent } from "@/components/error.tsx"
+import { Loading } from "@/components/loading.tsx"
 import { Privilege } from "@/types/user/enums.ts"
-import { paginationSearchSchema } from "@/utils/pagination-search-validator"
+import { adminSettingsSearchSchema } from "@/utils/pagination-search-validator"
 import { createFileRoute, redirect } from "@tanstack/react-router"
 import { AdminSettings } from "../../pages/admin/admin-settings/admin-settings.tsx"
-import { Loading } from "@/components/loading.tsx"
 
 export const Route = createFileRoute("/admin/settings")({
-  validateSearch: paginationSearchSchema,
+  validateSearch: adminSettingsSearchSchema,
   beforeLoad: ({ context }) => {
     const user = context.auth.user
 
@@ -16,7 +16,7 @@ export const Route = createFileRoute("/admin/settings")({
       throw redirect({ to: "/login" })
     }
   },
-  errorComponent: Error,
+  errorComponent: ErrorComponent,
   pendingComponent: Loading,
   component: AdminSettings,
 })

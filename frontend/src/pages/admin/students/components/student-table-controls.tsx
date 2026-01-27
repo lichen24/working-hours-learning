@@ -1,9 +1,7 @@
 import { courseAPI } from "@/services/API/course"
 import type { Course } from "@/types/course/response"
-import type { PaginationFilter } from "@/types/pagination/response.ts"
 import { StudentStatus } from "@/types/user/enums"
 import { Button, Flex } from "@chakra-ui/react"
-import type React from "react"
 import { useEffect, useState } from "react"
 import { EntriesDropDown } from "../../components/entries-drop-down"
 import { SearchBar } from "../../components/searchbar"
@@ -14,8 +12,15 @@ interface Props {
   markStudentAs: string | null
   setMarkStudentAs: (status: string | null) => void
 
-  setFilter: React.Dispatch<React.SetStateAction<PaginationFilter>>
-  filter: PaginationFilter
+  status: StudentStatus
+  courses?: string[]
+  years?: string[]
+  searchValue?: string
+
+  onStatusChange: (status: StudentStatus) => void
+  onCoursesChange: (courses: string[] | undefined) => void
+  onYearsChange: (years: string[] | undefined) => void
+  onSearch: (name: string | undefined) => void
 }
 
 const studentStatusOptions = [
@@ -27,22 +32,30 @@ const studentStatusOptions = [
 export const TableControls = ({
   markStudentAs,
   setMarkStudentAs,
-  setFilter,
-  filter,
+
+  status,
+  courses: selectedCourses,
+  years: selectedYears,
+  searchValue,
+
+  onStatusChange,
+  onCoursesChange,
+  onYearsChange,
+  onSearch,
 }: Props) => {
-  const [courses, setCourses] = useState<Course[]>([])
-  const years: string[] = []
+  const [courseList, setCourseList] = useState<Course[]>([])
+  const yearsList: string[] = []
   const currentYear = new Date().getFullYear()
   const pastYears = 8
   for (let i = 0; i < pastYears; i++) {
-    years.push(String(currentYear - i))
+    yearsList.push(String(currentYear - i))
   }
 
   useEffect(() => {
     const fetchCourses = async () => {
       try {
         const courses = await courseAPI.getAll()
-        setCourses(courses.data)
+        setCourseList(courses.data)
       } catch (error) {
         console.error("Failed to fetch courses:", error)
       }
@@ -52,25 +65,20 @@ export const TableControls = ({
 
   const handleSearch = (query: string) => {
     if (query === "") {
-      // Remove the `name` key from the object
-      const { name, ...newFilter } = filter
-      setFilter(newFilter)
+      onSearch(undefined)
       return
     }
-    setFilter({
-      ...filter,
-      name: query,
-    })
+    onSearch(query)
   }
 
   return (
     <Flex gap="2%" alignItems="center" wrap="wrap" w="100%">
       <EntriesDropDown />
-      {studentStatusOptions.map(({ status, label }) => (
+      {studentStatusOptions.map(({ status: btnStatus, label }) => (
         <Button
           key={label}
-          onClick={() => setFilter((prev) => ({ ...prev, status: [status] }))}
-          variant={filter.status === status ? "firma.main" : "white"}
+          onClick={() => onStatusChange(btnStatus)}
+          variant={status === btnStatus ? "firma.main" : "white"}
           maxW="180px"
           h="50px"
           m="none"
@@ -78,23 +86,25 @@ export const TableControls = ({
           {label}
         </Button>
       ))}
-      <SearchBar handleSearch={handleSearch} />
+      <SearchBar handleSearch={handleSearch} searchValue={searchValue} />
 
-      {filter.status !== StudentStatus.GRADUATED && (
+      {status !== StudentStatus.GRADUATED && (
         <Flex gap="8" wrap="wrap">
           <TwoColumnDropdownMenu
             title="Courses"
-            column1={courses}
-            column2={years}
-            filter={filter}
-            setFilter={setFilter}
+            column1={courseList}
+            column2={yearsList}
+            selectedCourses={selectedCourses ?? []}
+            selectedYears={selectedYears ?? []}
+            onCoursesChange={onCoursesChange}
+            onYearsChange={onYearsChange}
           />
           <DropdownMenu
             title="Mark as"
             items={["Graduate"]} // TODO: Add inactive and active when added to backend
             selected={markStudentAs}
             setSelected={setMarkStudentAs}
-            filter={filter}
+            status={status}
           />
         </Flex>
       )}

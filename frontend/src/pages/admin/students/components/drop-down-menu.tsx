@@ -1,4 +1,3 @@
-import { PaginationFilter } from "@/types/pagination/response.ts"
 import { StudentStatus } from "@/types/user/enums"
 import {
   Box,
@@ -17,7 +16,7 @@ import { BsChevronDown } from "react-icons/bs"
 interface Props {
   title: string
   items: string[]
-  filter: PaginationFilter
+  status: StudentStatus
   selected: string | null
   setSelected: (status: string | null) => void
 }
@@ -25,18 +24,18 @@ interface Props {
 export const DropdownMenu = ({
   title,
   items,
-  filter,
+  status,
   selected,
   setSelected,
 }: Props) => {
-  const handleSelect = (status: string) => {
-    setSelected(status === selected ? null : status)
+  const handleSelect = (item: string) => {
+    setSelected(item === selected ? null : item)
   }
   // Remove mark as active if active students are selected
   const filteredStatus =
-    filter.status === StudentStatus.ACTIVE
+    status === StudentStatus.ACTIVE
       ? items.filter((item) => item !== "Active")
-      : filter.status === StudentStatus.INACTIVE
+      : status === StudentStatus.INACTIVE
         ? items.filter((item) => item !== "Inactive")
         : items
 
@@ -73,10 +72,10 @@ export const DropdownMenu = ({
         </MenuButton>
 
         <MenuList p="0" border="1px solid #E9ECEF" overflow="auto">
-          {filteredStatus.map((status) => (
+          {filteredStatus.map((item) => (
             <MenuItem
-              key={status}
-              onClick={() => handleSelect(status)}
+              key={item}
+              onClick={() => handleSelect(item)}
               borderBottom="1px solid #E9ECEF"
               justifyContent="center"
               p="5%"
@@ -88,17 +87,17 @@ export const DropdownMenu = ({
                 icon={
                   <Circle
                     size="50%"
-                    bg={status === selected ? "firma.main" : "transparent"}
+                    bg={item === selected ? "firma.main" : "transparent"}
                   />
                 }
                 pointerEvents="none"
-                isChecked={status === selected}
+                isChecked={item === selected}
               />
               <Text
-                color={status === selected ? "firma.main" : "firma.shade"}
+                color={item === selected ? "firma.main" : "firma.shade"}
                 fontWeight="medium"
               >
-                {status}
+                {item}
               </Text>
             </MenuItem>
           ))}

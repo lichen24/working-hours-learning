@@ -20,7 +20,6 @@ export interface ApplicationPagination<T> {
 
 export interface PaginationFilter {
   status?:
-    | StudentStatus
     | StudentStatus[]
     | ProjectStatus[]
     | EventStatus
