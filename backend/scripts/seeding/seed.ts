@@ -789,6 +789,7 @@ const assignUsersToProjects = async () => {
                 projectId: position.projectId,
                 userId: mandatoryProjectMembers[1].userId,
                 phase: projectPhase.phase,
+                projectMemberRoles: { create: { roleId: position.roleId } },
                 joinedAt: faker.date.between({
                   from: position.project.startDate,
                   to: Date.now(),
@@ -811,6 +812,7 @@ const assignUsersToProjects = async () => {
           data: {
             projectId: position.projectId,
             userId: availableUsers[randomUserIndex].id,
+            projectMemberRoles: { create: { roleId: position.roleId } },
             phase: projectPhase.phase,
             joinedAt: faker.date.between({
               from: position.project.startDate,
