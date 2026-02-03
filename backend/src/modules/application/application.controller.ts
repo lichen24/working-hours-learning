@@ -44,12 +44,12 @@ const getApplicationsByUserId = async (req: Request, res: Response) => {
     typeof applicationValidator.getApplicationsByUserIdValidator
   >["query"]
 
-  // Only SM's and above are permitted to get other user's applications
+  // Only Admins and above are permitted to get other user's applications
   if (
-    !permissionMap[Privilege.SM].includes(req.user!.privilege) &&
+    !permissionMap[Privilege.ADMIN].includes(req.user!.privilege) &&
     userId !== req.user?.userId
   ) {
-    throw new RequestError(StatusCodes.FORBIDDEN, "Insufficient permissions")
+    return res.status(StatusCodes.OK).json([])
   }
 
   const applications = await applicationService.getApplicationsByUserId({

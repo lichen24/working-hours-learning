@@ -51,7 +51,7 @@ const IconText = ({ text, icon: IconComponent, label }: IconTextProps) => {
 }
 
 export const Profile = () => {
-  const { user } = Route.useLoaderData()
+  const { user, applications } = Route.useLoaderData()
   const [selectedTab, setSelectedTab] = useState(0)
   const location = useLocation()
 
@@ -95,7 +95,7 @@ export const Profile = () => {
             borderRadius={"full"}
             border={"4px solid"}
             borderColor={"firma.whiteBg"}
-            alt={name + " profile picture"}
+            alt={`${name} profile picture`}
             h={{ sm: "100px", md: "150px" }}
           />
 
@@ -189,14 +189,18 @@ export const Profile = () => {
                 Project History
               </Tab>
 
-              <Tab
-                _selected={{
-                  color: "firma.main",
-                  borderBottom: "2px solid",
-                }}
-              >
-                Open Applications
-              </Tab>
+              {applications.length !== 0 ? (
+                <Tab
+                  _selected={{
+                    color: "firma.main",
+                    borderBottom: "2px solid",
+                  }}
+                >
+                  Open Applications
+                </Tab>
+              ) : (
+                " "
+              )}
 
               <Tab
                 _selected={{
