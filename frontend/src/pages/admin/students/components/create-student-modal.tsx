@@ -4,10 +4,10 @@ import { competenceTrackAPI } from "@/services/API/competence-track"
 import { courseAPI } from "@/services/API/course"
 import { studyTrackAPI } from "@/services/API/study-track"
 import { userAPI } from "@/services/API/user"
-import { CompetenceTrack } from "@/types/competence-track/response"
-import { Course } from "@/types/course/response"
-import { StudyTrack } from "@/types/study-track/response"
-import { UserAdminCreatePayload } from "@/types/user/request"
+import type { CompetenceTrack } from "@/types/competence-track/response"
+import type { Course } from "@/types/course/response"
+import type { StudyTrack } from "@/types/study-track/response"
+import type { UserAdminCreatePayload } from "@/types/user/request"
 import {
   Button,
   Divider,
@@ -24,7 +24,7 @@ import {
 } from "@chakra-ui/react"
 import { HttpStatusCode, isAxiosError } from "axios"
 import { useEffect, useState } from "react"
-import { ZodIssue } from "zod"
+import type { ZodIssue } from "zod"
 import { FormContent } from "../../../register/components/form-content"
 
 interface Props {
@@ -66,7 +66,10 @@ export const CreateStudentModal = ({ closeModal }: Props) => {
 
       const fetchCoursesData = async () => {
         const courses = await courseAPI.getAll()
-        setCourses(courses.data)
+        const activeCourses = courses.data.filter(
+          (course) => course.isActive === true
+        )
+        setCourses(activeCourses)
       }
       fetchCoursesData()
       fetchCompetenceTracksData()
