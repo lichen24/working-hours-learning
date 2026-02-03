@@ -1,5 +1,5 @@
-import { CompetenceTrack } from "@/types/competence-track/response"
-import { Course } from "@/types/course/response"
+import type { CompetenceTrack } from "@/types/competence-track/response"
+import type { Course } from "@/types/course/response"
 import {
   Box,
   Button,
@@ -120,37 +120,50 @@ export const DropdownList = ({
                       {year}
                     </MenuItem>
                   ))
-                : dropDownOptions.map((item, index) => {
-                    return (
-                      <MenuItem
-                        key={index}
-                        onClick={() => {
-                          let selectedValue: string
-                          let displayValue: string
+                : dropDownOptions
+                    .filter((item) => {
+                      if (isCourse(item)) {
+                        return item.isActive === true
+                      }
+                      return true
+                    })
+                    .map((item) => {
+                      const getKey = () => {
+                        if (isCompetenceTrack(item)) {
+                          return item.id
+                        }
+                      }
 
-                          if (isCompetenceTrack(item)) {
-                            selectedValue = item.id
-                            displayValue = `${item.fullName} (${item.shortName})`
-                          } else if (isCourse(item)) {
-                            selectedValue = item.id
-                            displayValue = item.name
-                          } else {
-                            selectedValue = item
-                            displayValue = item
-                          }
+                      return (
+                        <MenuItem
+                          key={getKey()}
+                          onClick={() => {
+                            let selectedValue: string
+                            let displayValue: string
 
-                          setValue(displayValue)
-                          onChange(selectedValue)
-                        }}
-                      >
-                        {isCompetenceTrack(item)
-                          ? `${item.fullName} (${item.shortName})`
-                          : isCourse(item)
-                            ? item.name
-                            : item}
-                      </MenuItem>
-                    )
-                  })}
+                            if (isCompetenceTrack(item)) {
+                              selectedValue = item.id
+                              displayValue = `${item.fullName} (${item.shortName})`
+                            } else if (isCourse(item)) {
+                              selectedValue = item.id
+                              displayValue = item.name
+                            } else {
+                              selectedValue = item
+                              displayValue = item
+                            }
+
+                            setValue(displayValue)
+                            onChange(selectedValue)
+                          }}
+                        >
+                          {isCompetenceTrack(item)
+                            ? `${item.fullName} (${item.shortName})`
+                            : isCourse(item)
+                              ? item.name
+                              : item}
+                        </MenuItem>
+                      )
+                    })}
             </MenuList>
           </Flex>
         </Menu>
