@@ -1,5 +1,5 @@
-import { CourseStatus } from "./enums"
-import { Pagination } from "@/types/pagination/response.ts"
+import type { Pagination } from "@/types/pagination/response.ts"
+import type { CourseStatus } from "./enums"
 
 export interface Course {
   id: string
@@ -27,6 +27,7 @@ export interface CourseUsersCount {
 export interface CourseEnrollmentPercentage {
   courseName: string
   percentage: number
+  isActive: boolean
 }
 
 export interface UsersCourses {

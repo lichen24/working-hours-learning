@@ -1,7 +1,7 @@
 import peoplesmall from "@/assets/peoplesmall.png"
 import { useAuth } from "@/hooks/use-auth"
 import { courseAPI } from "@/services/API/course"
-import { CourseEnrollmentPercentage } from "@/types/course/response"
+import type { CourseEnrollmentPercentage } from "@/types/course/response"
 import { displayErrorToast } from "@/utils/toast-manager"
 import { Box, Flex, Text } from "@chakra-ui/react"
 import { useEffect, useState } from "react"
@@ -25,7 +25,7 @@ export const StudentStatistic = () => {
     }
 
     if (user) loadData()
-  }, [])
+  }, [user])
 
   // Hardcoded for now, need to come up with better idea
   const scrollColors = [
@@ -95,26 +95,26 @@ export const StudentStatistic = () => {
             viewBox="0 0 170 170"
             style={{ transform: "rotate(-90deg)" }} // Start from top
           >
-            {scrollData &&
-              scrollData.map((item, index) => (
-                <circle
-                  key={item.label}
-                  cx="85"
-                  cy="85"
-                  r="70"
-                  fill="none"
-                  stroke={item.color}
-                  strokeWidth="25"
-                  {...calculatePath(item.value, index)}
-                  style={{
-                    transformOrigin: "center",
-                  }}
-                />
-              ))}
+            <title>Student enrollment distribution by course</title>
+            {scrollData?.map((item, index) => (
+              <circle
+                key={item.label}
+                cx="85"
+                cy="85"
+                r="70"
+                fill="none"
+                stroke={item.color}
+                strokeWidth="25"
+                {...calculatePath(item.value, index)}
+                style={{
+                  transformOrigin: "center",
+                }}
+              />
+            ))}
           </svg>
           <img
             src={peoplesmall}
-            alt="Student Statistics"
+            alt=""
             style={{
               position: "absolute",
               top: "50%",
@@ -128,15 +128,14 @@ export const StudentStatistic = () => {
 
         {/* WORKING NO TOUCHING SIR! */}
         <Flex direction="column" gap="8px" ml="12px" mt="12px">
-          {scrollData &&
-            scrollData.map((item) => (
-              <Flex key={item.label} align="center" gap="8px">
-                <Box w="13px" h="13px" borderRadius="4px" bg={item.color} />
-                <Text fontSize="13px" color={item.color}>
-                  {item.label} ({Math.round(item.value)}%)
-                </Text>
-              </Flex>
-            ))}
+          {scrollData?.map((item) => (
+            <Flex key={item.label} align="center" gap="8px">
+              <Box w="13px" h="13px" borderRadius="4px" bg={item.color} />
+              <Text fontSize="13px" color={item.color}>
+                {item.label} ({Math.round(item.value)}%)
+              </Text>
+            </Flex>
+          ))}
         </Flex>
       </Flex>
     </Box>
