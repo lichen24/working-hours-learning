@@ -98,8 +98,16 @@ After having either `Docker container` running or `PostgreSQL` installed.
 
 You need to run the `setup.sh` script in the `root folder`.
 
+`If you use postgreSQL locally:`
+
 ```bash
 ./setup.sh postgresql postgres:password@localhost:5432/projectgate
+```
+
+`If you use Docker:`
+
+```bash
+./setup.sh postgresql postgres:password@localhost:5435/projectgate
 ```
 
 The setup script will install dependencies for backend and frontend, seed the database with dummy data, create .env files for both and generate JWT keys.
