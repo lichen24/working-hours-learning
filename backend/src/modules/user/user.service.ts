@@ -193,7 +193,7 @@ const getAllStudents = async (filterOptions?: AllPaginatedUsersFilter) => {
     if (filter.activityStatus.includes("ACTIVE")) {
       activityConditions.push({
         positions: {
-          every: { leftAt: null },
+          some: { leftAt: null },
         },
       })
       studentProfileConditions.push({ graduationDate: null })
@@ -201,7 +201,7 @@ const getAllStudents = async (filterOptions?: AllPaginatedUsersFilter) => {
     if (filter.activityStatus.includes("INACTIVE")) {
       activityConditions.push({
         positions: {
-          every: { leftAt: { not: null } },
+          none: { leftAt: null },
         },
       })
       studentProfileConditions.push({ graduationDate: null })
@@ -263,19 +263,29 @@ const getAllStudents = async (filterOptions?: AllPaginatedUsersFilter) => {
         ],
       },
     ],
-    studentProfile: {
-      ...(studentProfileConditions.length > 0 && {
-        OR: studentProfileConditions,
-      }),
-      enrollmentYear: {
-        in: filter.years?.map(Number),
-      },
-    },
-    coursesOnStudent: {
-      some: {
-        courseId: { in: filter.courses },
-      },
-    },
+    ...(studentProfileConditions.length > 0 || filter.years !== undefined
+      ? {
+          studentProfile: {
+            ...(studentProfileConditions.length > 0 && {
+              OR: studentProfileConditions,
+            }),
+            ...(filter.years !== undefined && {
+              enrollmentYear: {
+                in: filter.years?.map(Number),
+              },
+            }),
+          },
+        }
+      : {}),
+    ...(filter.courses !== undefined
+      ? {
+          coursesOnStudent: {
+            some: {
+              courseId: { in: filter.courses },
+            },
+          },
+        }
+      : {}),
   }
   const data = await client.account.findMany({
     distinct: ["id"],
