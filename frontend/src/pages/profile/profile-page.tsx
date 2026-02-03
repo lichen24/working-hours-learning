@@ -226,9 +226,18 @@ export const Profile = () => {
                 <ProjectHistory />
               </TabPanel>
 
-              <TabPanel>
-                <OpenApplications />
-              </TabPanel>
+              {applications.length !== 0 ? (
+                <TabPanel
+                  _selected={{
+                    color: "firma.main",
+                    borderBottom: "2px solid",
+                  }}
+                >
+                  <OpenApplications />
+                </TabPanel>
+              ) : (
+                " "
+              )}
 
               <TabPanel>
                 <CurrentProjects />
