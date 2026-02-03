@@ -91,6 +91,7 @@ const getCountOfUsersOnCourse = async () => {
     courseId: course.id,
     courseName: course.name,
     studentCount: course._count.coursesOnStudent,
+    isActive: course.isActive,
   }))
 
   return studentsOnCourse
