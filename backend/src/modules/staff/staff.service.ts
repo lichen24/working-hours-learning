@@ -40,12 +40,31 @@ const getStaff = async () => {
       },
     })
 
-  // Helper function to get users by role type
-  const getUsersFromRoles = (roleType: string) => {
-    return currentlyWorkingProjectMembers.filter((p) =>
-      p.projectMemberRoles.filter((r) => r.role.type === roleType)
-    )
+  // Prebucket by role type once to avoid repeated scans and duplicate users per tab
+  const membersByRoleType = new Map<
+    string,
+    Map<
+      string,
+      (typeof currentlyWorkingProjectMembers)[number] & {
+        role: { name: string; type: string }
+      }
+    >
+  >()
+
+  for (const member of currentlyWorkingProjectMembers) {
+    for (const { role } of member.projectMemberRoles) {
+      let bucket = membersByRoleType.get(role.type)
+      if (!bucket) {
+        bucket = new Map()
+        membersByRoleType.set(role.type, bucket)
+      }
+      if (bucket.has(member.user.id)) continue
+      bucket.set(member.user.id, { ...member, role })
+    }
   }
+
+  const getUsersFromRoles = (roleType: string) =>
+    Array.from(membersByRoleType.get(roleType)?.values() ?? [])
 
   const result: {
     type: string
