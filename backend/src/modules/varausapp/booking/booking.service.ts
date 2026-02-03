@@ -155,13 +155,13 @@ const deleteOldReservations = async () => {
   now.setHours(0, 0, 0, 0)
 
   const oneWeekAgo = new Date(now)
-  oneWeekAgo.setDate(now.getDay() - 7)
+  oneWeekAgo.setDate(now.getDate() - 7)
 
   await client.booking.deleteMany({ where: { date: { lte: oneWeekAgo } } })
 }
 
 // This cron job runs every day at 3AM.
-cron.schedule("0 3 * * 0", deleteOldReservations, {
+cron.schedule("0 3 * * *", deleteOldReservations, {
   timezone: "Europe/Helsinki",
 })
 
