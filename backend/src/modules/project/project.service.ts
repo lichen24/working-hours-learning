@@ -532,6 +532,7 @@ const removeStudentFromProject = async (
       userId: input.userId,
       phase: input.phase,
       leftAt: null,
+      projectId: input.projectId,
     },
   })
 
