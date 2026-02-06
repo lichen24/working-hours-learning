@@ -6,6 +6,7 @@ import type {
   NoteCreatePayload,
   NoteUpdatePayload,
   ProjectCreatePayload,
+  ProjectUpdatePayload,
 } from "@/types/project/request"
 import type {
   AdminProjectsPaginated,
@@ -18,7 +19,6 @@ import { API } from "../config"
 
 // Fetch all projects with pagination
 const getAll = async (params?: PaginationParams & PaginationFilter) => {
-  console.log("projectAPI.getAll called with params:", params)
   try {
     const response = await API.get<PaginatedProjects>("/api/v1/project", {
       params,
@@ -177,7 +177,7 @@ const addNotes = async (projectId: string, noteData: NoteCreatePayload) => {
 // Update an existing project without changing language
 const updateById = async (
   projectId: string,
-  projectData: Partial<ProjectCreatePayload>
+  projectData: ProjectUpdatePayload
 ) => {
   try {
     const response = await API.put<void>(

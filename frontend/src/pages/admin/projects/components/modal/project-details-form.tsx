@@ -24,6 +24,7 @@ registerLocale("en-GB", enGB)
 
 interface SkillProps {
   skills: Skill[]
+  isEditMode?: boolean
 }
 
 const projectTypeSetup = {
@@ -36,7 +37,10 @@ const languageSetup = {
   [ProjectLanguage.SWEDISH]: { text: "SE" },
 } as const
 
-export const ProjectDetailsForm = ({ skills }: SkillProps) => {
+export const ProjectDetailsForm = ({
+  skills,
+  isEditMode = false,
+}: SkillProps) => {
   const { control } = useFormContext()
 
   return (
@@ -189,10 +193,13 @@ export const ProjectDetailsForm = ({ skills }: SkillProps) => {
           name="languages"
           control={control}
           rules={{
-            required: "At least one language is required",
+            required: isEditMode ? false : "At least one language is required",
           }}
           render={({ field, fieldState }) => (
-            <FormControl isRequired isInvalid={!!fieldState.error}>
+            <FormControl
+              isRequired={!isEditMode}
+              isInvalid={!!fieldState.error}
+            >
               <FormLabel fontSize="sm">Languages</FormLabel>
               <ButtonGroup>
                 {Object.entries(languageSetup).map(([value, { text }]) => {
@@ -201,6 +208,7 @@ export const ProjectDetailsForm = ({ skills }: SkillProps) => {
                     <Button
                       key={value}
                       onClick={() => {
+                        if (isEditMode) return // Disable editing in edit mode
                         if (isSelected) {
                           field.onChange(
                             field.value.filter((lang: string) => lang !== value)
@@ -217,6 +225,8 @@ export const ProjectDetailsForm = ({ skills }: SkillProps) => {
                       }}
                       bg={isSelected ? "firma.main" : "gray.50"}
                       color={isSelected ? "white" : "#AEB4BD"}
+                      cursor={isEditMode ? "not-allowed" : "pointer"}
+                      opacity={isEditMode ? 0.6 : 1}
                     >
                       {text}
                     </Button>
