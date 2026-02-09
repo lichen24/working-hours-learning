@@ -1,10 +1,10 @@
 import { OpenApplications } from "@/pages/admin/projects/open-applications"
 import { Privilege } from "@/types/user/enums"
-import { paginationSearchSchema } from "@/utils/pagination-search-validator"
+import { projectSearchSchema } from "@/utils/pagination-search-validator"
 import { createFileRoute, redirect } from "@tanstack/react-router"
 
 export const Route = createFileRoute("/admin/projects/applications/")({
-  validateSearch: paginationSearchSchema,
+  validateSearch: projectSearchSchema,
   beforeLoad: ({ context }) => {
     const user = context.auth.user
 
