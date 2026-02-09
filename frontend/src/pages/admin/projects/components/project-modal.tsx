@@ -3,7 +3,10 @@ import { projectAPI } from "@/services/API/project"
 import { roleAPI } from "@/services/API/role"
 import { skillAPI } from "@/services/API/skill"
 import { type ProjectLanguage, ProjectStatus } from "@/types/project/enums"
-import type { ProjectCreatePayload } from "@/types/project/request"
+import type {
+  ProjectCreatePayload,
+  ProjectUpdatePayload,
+} from "@/types/project/request"
 import {
   Box,
   Button,
@@ -125,17 +128,41 @@ export const ProjectModal = ({ closeModal, projectId, title }: Props) => {
 
   const createProject = useMutation({
     mutationFn: async (data: ProjectCreatePayload) => {
-      if (data.applicationDeadline) {
-        data.applicationDeadline = new Date(
-          data.applicationDeadline
-        ).toISOString()
+      if (projectId) {
+        // Building ProjectUpdatePayload - exclude languages
+        const { languages, ...dataWithoutLanguages } = data
+        const payload: ProjectUpdatePayload = {
+          name: dataWithoutLanguages.name,
+          description: dataWithoutLanguages.description,
+          startDate: new Date(dataWithoutLanguages.startDate).toISOString(),
+          deadLine: new Date(dataWithoutLanguages.deadLine).toISOString(),
+          applicationDeadline: dataWithoutLanguages.applicationDeadline
+            ? new Date(dataWithoutLanguages.applicationDeadline).toISOString()
+            : undefined,
+          type: dataWithoutLanguages.type,
+          isUnderNDA: dataWithoutLanguages.isUnderNDA,
+          status: dataWithoutLanguages.status,
+          projectOwner: dataWithoutLanguages.projectOwner,
+          skills: dataWithoutLanguages.skills ?? [],
+          projectMembers: dataWithoutLanguages.projectMembers ?? [],
+          openPositionsOnProject:
+            dataWithoutLanguages.openPositionsOnProject.map((pos) => ({
+              roleId: pos.roleId,
+              count: Number(pos.totalCount),
+              skills: pos.skills,
+            })),
+        }
+        return await projectAPI.updateById(projectId, payload)
       }
+      // Building ProjectCreatePayload
       const payload: ProjectCreatePayload = {
         name: data.name,
         description: data.description,
         startDate: new Date(data.startDate).toISOString(),
         deadLine: new Date(data.deadLine).toISOString(),
-        applicationDeadline: data.applicationDeadline,
+        applicationDeadline: data.applicationDeadline
+          ? new Date(data.applicationDeadline).toISOString()
+          : undefined,
         type: data.type,
         isUnderNDA: data.isUnderNDA,
         status: data.status,
@@ -148,9 +175,6 @@ export const ProjectModal = ({ closeModal, projectId, title }: Props) => {
           count: Number(pos.totalCount),
           skills: pos.skills,
         })),
-      }
-      if (projectId) {
-        return await projectAPI.updateById(projectId, payload)
       }
       return await projectAPI.create(payload)
     },
@@ -222,7 +246,10 @@ export const ProjectModal = ({ closeModal, projectId, title }: Props) => {
                     flexDir="column"
                   >
                     <Flex gap={12} flex="1">
-                      <ProjectDetailsForm skills={skills} />
+                      <ProjectDetailsForm
+                        skills={skills}
+                        isEditMode={!!projectId}
+                      />
                       <ProjectMemberSelection roles={roles} />
                       <ProjectPositions roles={roles} skills={skills} />
                     </Flex>

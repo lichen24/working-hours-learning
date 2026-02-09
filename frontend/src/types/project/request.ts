@@ -1,4 +1,4 @@
-import { ProjectLanguage, ProjectStatus, ProjectType } from "./enums"
+import type { ProjectLanguage, ProjectStatus, ProjectType } from "./enums"
 
 export interface ProjectCreatePayload {
   name: string
@@ -22,22 +22,23 @@ export interface ProjectCreatePayload {
 }
 
 export interface ProjectUpdatePayload {
-  name: string
-  description: string
-  isUnderNDA: boolean
-  type: ProjectType
-  status: ProjectStatus
-  startDate: string
-  deadLine: string
-  languages: ProjectLanguage[]
+  name?: string
+  description?: string
+  isUnderNDA?: boolean
+  type?: ProjectType
+  status?: ProjectStatus
+  startDate?: string
+  deadLine?: string
+  endDate?: string
+  applicationDeadline?: string
   projectOwner: string
-  projectMembers: { userId: string; roleId: string }[]
-  openPositionsOnProject: {
+  projectMembers?: { userId: string; roleId: string }[]
+  openPositionsOnProject?: {
     roleId: string
     count: number
     skills: string[]
   }[]
-  skills: string[]
+  skills?: string[]
 }
 
 export interface NoteCreatePayload {
