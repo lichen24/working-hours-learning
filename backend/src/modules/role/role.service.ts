@@ -7,8 +7,8 @@ import type { updateRoleOnUser } from "./role.types"
 
 const getAllRoles = async (filterOptions?: AllPaginatedRolesFilter) => {
   const page = Number(filterOptions?.page ?? 1)
-  const take = Number(filterOptions?.take ?? 10)
-  const offset = (page - 1) * take
+  const take = filterOptions?.take ? Number(filterOptions.take) : undefined
+  const offset = take ? (page - 1) * take : undefined
 
   const filter = {
     take,
@@ -21,8 +21,10 @@ const getAllRoles = async (filterOptions?: AllPaginatedRolesFilter) => {
 
   const data = await client.role.findMany({
     where: {
-      type: { in: filter.types },
-      name: { contains: filter.name, mode: Prisma.QueryMode.insensitive },
+      type: filter.types ? { in: filter.types } : undefined,
+      name: filter.name
+        ? { contains: filter.name, mode: Prisma.QueryMode.insensitive }
+        : undefined,
     },
     include: {
       rolesOnSkills: {
@@ -38,8 +40,10 @@ const getAllRoles = async (filterOptions?: AllPaginatedRolesFilter) => {
 
   const count = await client.role.count({
     where: {
-      type: { in: filter.types },
-      name: { contains: filter.name, mode: Prisma.QueryMode.insensitive },
+      type: filter.types ? { in: filter.types } : undefined,
+      name: filter.name
+        ? { contains: filter.name, mode: Prisma.QueryMode.insensitive }
+        : undefined,
     },
   })
 
