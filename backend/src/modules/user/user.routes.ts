@@ -44,6 +44,14 @@ userRouter.get(
   userController.getUsersAdminByActivityStatus
 )
 
+// Fetch all student names and IDs
+userRouter.get(
+  "/admin/users/names",
+  authMiddleware.verifyOrThrow,
+  permissionMiddleware.isAdmin,
+  userController.getAllUserNamesAndIds
+)
+
 // Fetch user privileges
 userRouter.get(
   "/admin/privileges",

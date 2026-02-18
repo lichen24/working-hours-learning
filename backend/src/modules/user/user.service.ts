@@ -156,6 +156,30 @@ const getAdminDashboardData = async () => {
   return { available, unavailable, intern }
 }
 
+const getAllUserNamesAndIds = async () => {
+  return await client.account.findMany({
+    where: {
+      privilege: { not: Privilege.SUPERADMIN },
+      NOT: {
+        user: {
+          studentProfile: {
+            graduationDate: { not: null },
+          },
+        },
+      },
+    },
+    select: {
+      user: {
+        select: {
+          id: true,
+          firstName: true,
+          lastName: true,
+        },
+      },
+    },
+  })
+}
+
 const getAllStudents = async (filterOptions?: AllPaginatedUsersFilter) => {
   const page = Number(filterOptions?.page ?? 1)
   const take = Number(filterOptions?.take ?? 10)
@@ -668,6 +692,7 @@ export const userService = {
   getUserLogo,
   getPrivilege,
   getAdminDashboardData,
+  getAllUserNamesAndIds,
   getAllStudents,
   create,
   createAsAdmin,

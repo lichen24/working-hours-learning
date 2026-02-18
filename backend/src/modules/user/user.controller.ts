@@ -1,17 +1,17 @@
+import crypto from "node:crypto"
+import fs from "node:fs"
+import path from "node:path"
 import { $Enums, Privilege } from "@prisma/client"
-import crypto from "crypto"
-import { Request, Response } from "express"
-import fs from "fs"
+import type { Request, Response } from "express"
 import { StatusCodes } from "http-status-codes"
 import { toSvg } from "jdenticon"
-import path from "path"
-import { z } from "zod"
+import type { z } from "zod"
 import { RequestError } from "../../utils/errors"
 import { permissionMap } from "../../utils/permission"
 import { courseService } from "../course/course.service"
 import { USER_PROFILE_IMAGES, userService } from "./user.service"
 import { userUtils } from "./user.utils"
-import { userValidator } from "./user.validator"
+import type { userValidator } from "./user.validator"
 
 const getUserById = async (req: Request, res: Response) => {
   const params = req.params as z.infer<
@@ -40,6 +40,15 @@ const getUsersAdminByActivityStatus = async (req: Request, res: Response) => {
 
   const activeStudents = await userService.getAllStudents(query)
   res.status(StatusCodes.OK).json(activeStudents)
+}
+
+const getAllUserNamesAndIds = async (_req: Request, res: Response) => {
+  const users = await userService.getAllUserNamesAndIds()
+  const mapped = users.map((account) => ({
+    id: account.user?.id,
+    name: `${account.user?.firstName} ${account.user?.lastName}`,
+  }))
+  res.status(StatusCodes.OK).json(mapped)
 }
 
 const getUserProfileImageById = async (req: Request, res: Response) => {
@@ -136,10 +145,10 @@ const createAccountAdmin = async (req: Request, res: Response) => {
   }
 
   const studentProfileData =
-    body.studentId == undefined ||
-    body.competenceTrackId == undefined ||
-    body.enrollmentYear == undefined ||
-    body.studyTrackId == undefined
+    body.studentId === undefined ||
+    body.competenceTrackId === undefined ||
+    body.enrollmentYear === undefined ||
+    body.studyTrackId === undefined
       ? undefined
       : {
           enrollmentYear: body.enrollmentYear,
@@ -173,7 +182,7 @@ const updateUserById = async (req: Request, res: Response) => {
   // Only admins or above are permitted to update other user's profiles
   if (
     !permissionMap[Privilege.ADMIN].includes(req.user!.privilege) &&
-    userId != req.user!.userId &&
+    userId !== req.user!.userId &&
     !permissionMap[Privilege.SUPERADMIN].includes(req.user!.privilege)
   ) {
     throw new RequestError(StatusCodes.FORBIDDEN, "Insufficient permissions")
@@ -266,6 +275,7 @@ export const userController = {
   getUserById,
   getUserProfileImageById,
   getUsersAdminByActivityStatus,
+  getAllUserNamesAndIds,
   getPrivileges,
   createAccount,
   createAccountAdmin,
