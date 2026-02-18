@@ -1,8 +1,14 @@
-import { Event } from "@/types/event/response"
+import type { Event } from "@/types/event/response"
 import { Box, Heading, Image, Text } from "@chakra-ui/react"
 
 export const Card = ({ event }: { event: Event }) => {
   const startDate = new Date(event.startDate)
+  const endDate = new Date(event.endDate)
+  const formatTime = (d: Date) =>
+    `${d.getHours().toString().padStart(2, "0")}:${d
+      .getMinutes()
+      .toString()
+      .padStart(2, "0")}`
   return (
     <Box
       p={5}
@@ -23,14 +29,8 @@ export const Card = ({ event }: { event: Event }) => {
       </Box>
       <Text mb={4}>{event.description}</Text>
       <Box>
-        <Text>
-          Time:{" "}
-          {startDate.toLocaleTimeString("fi-FI", {
-            hour: "2-digit",
-            minute: "2-digit",
-            hour12: false,
-          })}
-        </Text>
+        <Text>Starting at: {formatTime(startDate)}</Text>
+        <Text>Finished at: {formatTime(endDate)}</Text>
         <Text>Location: {event.location}</Text>
         <Text>Date: {startDate.toLocaleDateString()}</Text>
       </Box>
