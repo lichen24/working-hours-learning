@@ -1,6 +1,6 @@
 import type { PaginationParams } from "@/types/pagination/request"
 import type { PaginationFilter } from "@/types/pagination/response"
-import { FormatType, StudentStatus } from "@/types/user/enums"
+import { FormatType } from "@/types/user/enums"
 import type {
   UserCreatePayload,
   UserTeacherCreatePayload,
@@ -71,6 +71,19 @@ const getAllStudents = async (params?: PaginationParams & PaginationFilter) => {
     return response.data
   } catch (error) {
     console.error("Failed to fetch students:", error)
+    throw error
+  }
+}
+
+// Fetch all user names and IDs without pagination
+const getAllUserNamesAndIds = async () => {
+  try {
+    const response = await API.get<{ id: string; name: string }[]>(
+      "/api/v1/user/admin/users/names"
+    )
+    return response.data
+  } catch (error) {
+    console.error("Failed to fetch user names and IDs:", error)
     throw error
   }
 }
@@ -236,6 +249,7 @@ export const userAPI = {
   deleteById,
   getProfileImageById,
   getAllStudents,
+  getAllUserNamesAndIds,
   getPrivileges,
   confirmEmail,
   sendPasswordResetRequest,

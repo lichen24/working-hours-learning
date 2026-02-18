@@ -2,8 +2,6 @@ import TrashIcon from "@/assets/admin-delete-icon.png"
 import { TextInput } from "@/components/text-input"
 import { userAPI } from "@/services/API/user"
 import type { Role } from "@/types/role/response"
-import { StudentStatus } from "@/types/user/enums"
-import type { StudentAdminResponse } from "@/types/user/response"
 import {
   Button,
   Flex,
@@ -32,15 +30,15 @@ export const ProjectMemberSelection = ({ roles }: RoleProps) => {
     name: "projectMembers",
   })
 
-  const studentsQuery = (status: StudentStatus[]) => ({
-    queryKey: ["users", status],
-    queryFn: () => userAPI.getAllStudents({ status }),
+  const studentsQuery = () => ({
+    queryKey: ["users"],
+    queryFn: () => userAPI.getAllUserNamesAndIds(),
   })
 
-  const { data: userData } = useQuery<StudentAdminResponse>(
-    studentsQuery([StudentStatus.ACTIVE, StudentStatus.INACTIVE])
+  const { data: userData } = useQuery<{ id: string; name: string }[]>(
+    studentsQuery()
   )
-  const users = userData?.data.map((data) => data?.user) ?? []
+  const users = userData ?? []
 
   return (
     <Stack spacing={8} w="2xl" maxW="500px">
@@ -77,13 +75,13 @@ export const ProjectMemberSelection = ({ roles }: RoleProps) => {
                   required={true}
                   options={users.map((user) => ({
                     value: user?.id ?? "",
-                    label: `${user?.firstName} ${user?.lastName}`,
+                    label: user?.name ?? "",
                   }))}
                   value={users
-                    .filter((user) => field.value?.includes(user?.id))
+                    .filter((user) => field.value === user?.id)
                     .map((user) => ({
                       value: user?.id ?? "",
-                      label: `${user?.firstName} ${user?.lastName}`,
+                      label: user?.name ?? "",
                     }))}
                   onChange={(newValue: SingleValue<OptionType>) =>
                     field.onChange(newValue?.value)
