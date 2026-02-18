@@ -284,10 +284,26 @@ const updateProjectById = async (req: Request, res: Response) => {
 
   const { openPositionsOnProject, skills, projectMembers, ...data } = body
 
-  let status: $Enums.ProjectStatus = data.status || "UPCOMING"
-  if (data.startDate && !data.status) {
-    if (new Date(data.startDate) < new Date()) {
+  const existingProject = await projectService.getProjectById({ id: projectId })
+
+  // Determine status based on dates if status not provided
+  let status: $Enums.ProjectStatus = data.status || existingProject.status
+
+  if (!data.status) {
+    const endDate = data.endDate
+      ? new Date(data.endDate)
+      : existingProject.endDate
+    const startDate = data.startDate
+      ? new Date(data.startDate)
+      : new Date(existingProject.startDate)
+    const now = new Date()
+
+    if (endDate && endDate <= now) {
+      status = "COMPLETED"
+    } else if (startDate <= now) {
       status = "ONGOING"
+    } else {
+      status = "UPCOMING"
     }
   }
 

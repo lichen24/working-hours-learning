@@ -31,7 +31,7 @@ export interface ProjectUpdatePayload {
   deadLine?: string
   endDate?: string
   applicationDeadline?: string
-  projectOwner: string
+  projectOwner?: string
   projectMembers?: { userId: string; roleId: string }[]
   openPositionsOnProject?: {
     roleId: string

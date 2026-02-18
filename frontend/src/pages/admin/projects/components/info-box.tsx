@@ -7,22 +7,26 @@ import {
   Heading,
   Img,
   Text,
+  useToast,
 } from "@chakra-ui/react"
 import { useNavigate } from "@tanstack/react-router"
 import dayjs from "dayjs"
 import { useState } from "react"
 import RegisterCalender from "../../../../assets/register-calendar.png"
 import { ConfirmationModal } from "../../components/confirmation-modal"
+import { EndProjectModal } from "./end-project-modal"
 import { ProjectModal } from "./project-modal"
 import { projectStatusTag } from "./project-status-tag"
 
 export const InfoBox = () => {
   const { project } = Route.useLoaderData()
+  const toast = useToast()
 
   const navigate = useNavigate()
   const [modalOpen, setModalOpen] = useState(false)
 
   const [archiveConfirmOpen, setArchiveConfirmOpen] = useState(false)
+  const [endProjectOpen, setEndProjectOpen] = useState(false)
 
   const handleProjectApplications = () => {
     navigate({ to: `/admin/projects/applications/${project.id}` })
@@ -35,6 +39,10 @@ export const InfoBox = () => {
   const handleArchiveConfirm = () => {
     console.log("Project archived", project.id)
     setArchiveConfirmOpen(false)
+  }
+
+  const handleEndButton = () => {
+    setEndProjectOpen(true)
   }
 
   // Filter members
@@ -93,8 +101,9 @@ export const InfoBox = () => {
           </Flex>
           <Flex mr="5" w="35%">
             <Img src={RegisterCalender} mr="2" />
-            {project.endDate && dayjs(project.endDate).format("DD-MM-YYYY")}
-            {" - "}
+            {project.endDate
+              ? dayjs(project.endDate).format("DD-MM-YYYY")
+              : " - "}
           </Flex>
         </Flex>
 
@@ -162,7 +171,10 @@ export const InfoBox = () => {
           )}
         </Flex>
         <Flex>
-          <Button p="6"> Delete project</Button>
+          <Button p="6" onClick={handleEndButton}>
+            {" "}
+            End project
+          </Button>
         </Flex>
       </Flex>
 
@@ -181,6 +193,12 @@ export const InfoBox = () => {
           title="Archive project"
           action="archive"
           subject="this project"
+        />
+      )}
+      {endProjectOpen && (
+        <EndProjectModal
+          projectId={project.id}
+          closeModal={setEndProjectOpen}
         />
       )}
     </Box>

@@ -122,7 +122,7 @@ const updateProjectValidator = z.object({
     name: z.string().min(2).max(60).optional(),
     description: z.string().min(0).max(3000).optional(),
     isUnderNDA: z.boolean().optional(),
-    projectOwner: z.string().min(1).max(80),
+    projectOwner: z.string().min(1).max(80).optional(),
     type: z.enum([ProjectType.INTERNAL, ProjectType.EXTERNAL]).optional(),
     status: z
       .enum([
