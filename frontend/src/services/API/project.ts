@@ -174,6 +174,19 @@ const addNotes = async (projectId: string, noteData: NoteCreatePayload) => {
   }
 }
 
+// End a project
+const endProject = async (projectId: string) => {
+  try {
+    const response = await API.post<void>(
+      `/api/v1/project/${projectId}/end-project`
+    )
+    return response.data
+  } catch (error) {
+    console.error("Failed to end project:", error)
+    throw error
+  }
+}
+
 // Update an existing project without changing language
 const updateById = async (
   projectId: string,
@@ -267,6 +280,7 @@ export const projectAPI = {
   getCurrentWeekNotes,
   getNotesByProject,
   getByUserId,
+  endProject,
   updateById,
   updateNoteById,
   assignProjectApplicationDeadline,
