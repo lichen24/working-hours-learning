@@ -18,7 +18,7 @@
 
 ## Development and Testing Tools
 
-- **ESLint and Prettier**:
+- **Biome**:
   - Used for linting and code formatting.
   - Enforces coding standards and maintains code quality throughout the development process.
 - **Vite**:
