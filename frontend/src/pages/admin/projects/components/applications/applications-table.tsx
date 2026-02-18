@@ -47,7 +47,7 @@ export const ApplicationsTable = () => {
     { title: "No" },
     { title: "Name" },
     { title: "Scrum Master" },
-    { title: "Technology" },
+    { title: "Technologies" },
     { title: "Language" },
     { title: "Number of applications" },
     { title: "Project Type" },
