@@ -25,26 +25,27 @@ This guide is for a tech stack that uses
 - [React component props](#react-component-props)
 
 ## Introduction
+In this project we use `Biome` to help you follow the style guide, and you are required to install this extension in your VSCode.
+Biome is used as the default formatter and linter for this project.
 
-In this project we use `Prettier` and `ESLint` to help you follow the style guide and you are required to install these extensions in your VSCode.
+- [Biome](https://marketplace.visualstudio.com/items?itemName=biomejs.biome)
+  - Never use @ts-ignore, @ts-expect-error, or any similar comments that disable Biome warnings, those are there for a reason.
 
-- [ESLint](https://marketplace.visualstudio.com/items?itemName=dbaeumer.vscode-eslint)
-  - Never use @ts-ignore or any similar comments that disable `ESLint` warning, those are there for a reason.
-- [Prettier](https://marketplace.visualstudio.com/items?itemName=esbenp.prettier-vscode)
+Never use @ts-ignore, @ts-expect-error, or any similar comments that disable Biome warnings, those are there for a reason.
 
-To use these extensions effectively, you should turn on `format on save` and `organize imports` in VSCode settings.  
+To use this extension effectively, you should turn on `format on save` and `organize imports` in VSCode settings.
 Guides for those can be found below.
 
 ## General
 
 - Fix issues promptly and contact other team members if you are unable to do so yourself.
 - Be accountable for mistakes you have made.
-- You are **required** `Prettier` to maintain consistent code formatting.
+- You are **required** to use `Biome` to maintain consistent code formatting.
   - Add format on save guide
-- You are **required** `ESLint` to enforce code quality and consistency.
-  - **DO NOT** disable `ESLint` in **ANY WAY**
-  - `ESLint` errors need to be fixed before you commit anything
-- Optional extension BetterComments
+- You are **required** to use `Biome` to enforce code quality and consistency.
+  - **DO NOT** disable `Biome` in ANY WAY
+  - **Biome** errors need to be fixed before you commit anything
+Optional extension BetterComments
 
 ## Format On Save
 
@@ -87,7 +88,7 @@ You need to put this in you configuration:
 
 ## Component code formatting
 
-Prettier will handle most of the code formatting for you. Additionally, in components, you should add an empty line between two components if they are at the same level and one of them is longer than one line.
+Biome will handle most of the code formatting for you. Additionally, in components, you should add an empty line between two components if they are at the same level and one of them is longer than one line.
 
 ```tsx
 <>

@@ -6,8 +6,7 @@ Welcome to the frontend for the Project Gate 2.0 project!
 
 - [React v18](https://18.react.dev/)
 - [TypeScript](https://www.typescriptlang.org/docs/)
-- [ESLint](https://eslint.org)
-- [Prettier](https://prettier.io/)
+- [Biome](https://biomejs.dev/)
 - [ChakraUI](https://v2.chakra-ui.com/)
 - [TanStack Router](https://tanstack.com/router/latest)
 
@@ -49,26 +48,25 @@ Run the React app on your machine:
 npm run dev
 ```
 
-### Running ESLint
+### Running Biome
 
-To run ESLint, you have two options:
+To run Biome, you have two options:
 
-1. (Recommended) Install the ESLint extension on VSCode and follow the recommended settings.
+1. (Recommended) Install the **Biome** extension for VS Code and follow the recommended settings for linting and formatting.
 2. Run the following command:
 
 ```bash
-npm run lint
-```
+# Format files (auto-fix)
+npm run format
 
-### Running Prettier
+# Lint files (no auto-fix)
+npm run lint:check
 
-To run Prettier, you have two options:
+# Run full Biome checks (no auto-fix)
+npm run check
 
-1. (Recommended) Install the Prettier extension on VS Code and configure it to format the code on save. Here is a guide on how to do it. [How to Use Prettier in Visual Studio Code](https://www.freecodecamp.org/news/how-to-use-prettier-in-visual-studio-code/)
-2. Run the following command:
-
-```bash
-npm run prettier
+# Run full Biome checks with auto-fix
+npm run check:write
 ```
 
 ## Our Coding Rules
