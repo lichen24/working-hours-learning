@@ -7,8 +7,8 @@ import type { updateSkillOnUser } from "./skill.types"
 
 const getAllSkills = async (filterOptions?: AllPaginatedSkillsFilter) => {
   const page = Number(filterOptions?.page ?? 1)
-  const take = Number(filterOptions?.take ?? 10)
-  const offset = (page - 1) * take
+  const take = filterOptions?.take ? Number(filterOptions.take) : undefined
+  const offset = take ? (page - 1) * take : undefined
 
   const filter = {
     take,
@@ -21,8 +21,10 @@ const getAllSkills = async (filterOptions?: AllPaginatedSkillsFilter) => {
 
   const data = await client.skill.findMany({
     where: {
-      type: { in: filter.types },
-      name: { contains: filter.name, mode: Prisma.QueryMode.insensitive },
+      type: filter.types ? { in: filter.types } : undefined,
+      name: filter.name
+        ? { contains: filter.name, mode: Prisma.QueryMode.insensitive }
+        : undefined,
     },
     take,
     skip: offset,
