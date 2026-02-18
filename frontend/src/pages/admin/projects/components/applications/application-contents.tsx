@@ -1,7 +1,7 @@
 import { projectAPI } from "@/services/API/project"
 import type { PaginationFilter } from "@/types/pagination/response.ts"
 import type { AdminProjectsPaginated } from "@/types/project/response"
-import { Box, Flex, Td, Text, Tr } from "@chakra-ui/react"
+import { Box, Flex, Td, Tr } from "@chakra-ui/react"
 import { keepPreviousData, useQuery } from "@tanstack/react-query"
 import { Link } from "@tanstack/react-router"
 import { projectStatusTag } from "../project-status-tag"
@@ -56,7 +56,7 @@ export const ApplicationContents = ({
         <Td>
           <Box h="full" w="full">
             <Flex gap="2%" alignItems="center">
-              <Link to={project.id}> ({project.openApplications}) </Link>
+              <Link to={project.id}> {project.openApplications} </Link>
             </Flex>
           </Box>
         </Td>
