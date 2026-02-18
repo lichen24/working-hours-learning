@@ -404,9 +404,45 @@ const addStudentToProject = async (
 ) => {
   for (const data of input) {
     const { projectMemberRoles, ...memberData } = data
-    await client.projectMemberPosition.create({
-      data: { ...memberData, projectMemberRoles },
+
+    const existingMember = await client.projectMemberPosition.findFirst({
+      where: {
+        userId: memberData.userId,
+        projectId: memberData.projectId,
+        leftAt: null,
+      },
+      include: {
+        projectMemberRoles: true,
+      },
     })
+
+    // Extract the roleId from the nested create
+    const createManyData = projectMemberRoles?.createMany?.data
+    const roleId = Array.isArray(createManyData)
+      ? createManyData[0]?.roleId
+      : createManyData?.roleId
+
+    if (existingMember) {
+      // Check if the role already exists for this member
+      const hasRole = existingMember.projectMemberRoles.some(
+        (memberRole) => memberRole.roleId === roleId && !memberRole.endDate
+      )
+
+      if (hasRole) {
+        continue
+      }
+
+      await client.projectMemberRoles.create({
+        data: {
+          projectMemberId: existingMember.id,
+          roleId: roleId!,
+        },
+      })
+    } else {
+      await client.projectMemberPosition.create({
+        data: { ...memberData, projectMemberRoles },
+      })
+    }
   }
 }
 
