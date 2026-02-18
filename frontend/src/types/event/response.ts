@@ -8,7 +8,7 @@ export interface Event {
   eventType: EventType
   location: string | null
   startDate: Date
-  endDate: Date
+  endDate: Date | null
   createdAt: Date
   updatedAt: Date
 }
