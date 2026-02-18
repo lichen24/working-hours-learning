@@ -6,8 +6,7 @@ This page contains information about the technologies we use and guides on how t
 
 - [Node.js v20.9.0](https://nodejs.org/en)
 - [Typescript](https://www.typescriptlang.org/)
-- [ESlint](https://eslint.org/)
-- [Prettier](https://prettier.io/)
+- [Biome](https://biomejs.dev/)
 - [Postgresql](https://www.postgresql.org/)
 - [Prisma](https://www.prisma.io/)
 - [Jest](https://jestjs.io/)
@@ -25,7 +24,7 @@ This page contains information about the technologies we use and guides on how t
 - `Node.js` is used to run the backend server and scripts.
 - `TypeScript` is the language used for this project.
 - **RS256 Json Web Tokens** are used for user authentication.
-- `ESlint` and `Prettier` are required to be used for code formatting and problem fixing.
+- `Biome` is required for code formatting and issue fixing.
 - `Code spell checker` is required for consistency and quality of the project.
 - `Prisma` along with `PostgreSQL` is used for database operations.
 - Unit tests are run with `Jest`.
@@ -51,7 +50,7 @@ npm run dev     # Run the development version using Nodemon
 npm start       # Run the production build
 npm run build   # Build TypeScript into JavaScript
 npm run test    # Run unit tests
-npm run prettier # Run prettier formatting
+npm run format  # Run Biome formatting
 ```
 
 ## Database commands
