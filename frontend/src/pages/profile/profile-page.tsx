@@ -208,7 +208,7 @@ export const Profile = () => {
                   borderBottom: "2px solid",
                 }}
               >
-                Own Projects
+                Current Projects
               </Tab>
             </TabList>
 
