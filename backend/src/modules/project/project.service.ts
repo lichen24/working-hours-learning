@@ -90,11 +90,11 @@ const getAllProjects = async <TSelect extends Prisma.ProjectSelect>(
   data: Prisma.ProjectGetPayload<{ select: TSelect }>[]
   count: number
   page: number
-  take: number
+  take?: number
 }> => {
   const page = Number(filterOptions?.page ?? 1)
-  const take = Number(filterOptions?.take ?? 10)
-  const offset = (page - 1) * take
+  const take = filterOptions?.take ? Number(filterOptions.take) : undefined
+  const offset = take ? (page - 1) * take : undefined
 
   const filters = {
     name: String(filterOptions?.name ?? ""),
@@ -108,13 +108,14 @@ const getAllProjects = async <TSelect extends Prisma.ProjectSelect>(
     openPositions: filterOptions?.openPositions ?? undefined,
   }
 
-  let listOfProjects = undefined
+  let listOfProjects: string[] | undefined = undefined
+
   if (filters.openPositions) {
     listOfProjects = await projectService.hasOpenPositions(filters.role)
   }
 
   const conditions: Prisma.ProjectWhereInput = {
-    id: { in: listOfProjects },
+    id: listOfProjects ? { in: listOfProjects } : undefined,
     name: filters.name
       ? { contains: filters.name, mode: "insensitive" }
       : undefined,
@@ -138,7 +139,6 @@ const getAllProjects = async <TSelect extends Prisma.ProjectSelect>(
       ? {
           some: {
             role: { id: { in: filters.role } },
-            count: {},
           },
         }
       : undefined,
