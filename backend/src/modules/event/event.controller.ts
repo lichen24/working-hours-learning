@@ -1,9 +1,9 @@
-import { Request, Response } from "express"
+import type { Request, Response } from "express"
 import { StatusCodes } from "http-status-codes"
-import { z } from "zod"
+import type { z } from "zod"
+import { RequestError } from "../../utils/errors"
 import { eventService } from "./event.service"
-import { eventValidator } from "./event.validator"
-import { RequestError } from "@/utils/errors"
+import type { eventValidator } from "./event.validator"
 
 const getEvents = async (req: Request, res: Response) => {
   const query = req.query as z.infer<
