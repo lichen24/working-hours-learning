@@ -280,7 +280,6 @@ const AdminProjectsApplicationsProjectIdIndexRoute =
   } as any)
 
 export interface FileRoutesByFullPath {
-  '/': typeof AuthIndexLazyRoute
   '/forgot-password': typeof ForgotPasswordRoute
   '/login': typeof LoginRoute
   '/register': typeof RegisterRoute
@@ -291,20 +290,21 @@ export interface FileRoutesByFullPath {
   '/admin/resources': typeof AdminResourcesRoute
   '/admin/settings': typeof AdminSettingsRoute
   '/admin/teachers': typeof AdminTeachersRoute
+  '/': typeof AuthIndexLazyRoute
   '/projects/$projectId': typeof AuthProjectsProjectIdRoute
-  '/accessibility/': typeof AuthAccessibilityIndexRoute
-  '/events/': typeof AuthEventsIndexRoute
-  '/faq/': typeof AuthFaqIndexRoute
-  '/privacy/': typeof AuthPrivacyIndexRoute
-  '/projects/': typeof AuthProjectsIndexRoute
-  '/staff/': typeof AuthStaffIndexRoute
-  '/admin/courses/': typeof AdminCoursesIndexRoute
-  '/admin/projects/': typeof AdminProjectsIndexRoute
-  '/admin/students/': typeof AdminStudentsIndexRoute
-  '/playbooks/': typeof AuthPlaybooksIndexLazyRoute
-  '/test/': typeof AuthTestIndexLazyRoute
-  '/varaus-app/': typeof AuthVarausAppIndexLazyRoute
-  '/working-hours/': typeof AuthWorkingHoursIndexLazyRoute
+  '/accessibility': typeof AuthAccessibilityIndexRoute
+  '/events': typeof AuthEventsIndexRoute
+  '/faq': typeof AuthFaqIndexRoute
+  '/privacy': typeof AuthPrivacyIndexRoute
+  '/projects': typeof AuthProjectsIndexRoute
+  '/staff': typeof AuthStaffIndexRoute
+  '/admin/courses': typeof AdminCoursesIndexRoute
+  '/admin/projects': typeof AdminProjectsIndexRoute
+  '/admin/students': typeof AdminStudentsIndexRoute
+  '/playbooks': typeof AuthPlaybooksIndexLazyRoute
+  '/test': typeof AuthTestIndexLazyRoute
+  '/varaus-app': typeof AuthVarausAppIndexLazyRoute
+  '/working-hours': typeof AuthWorkingHoursIndexLazyRoute
   '/profile/$profileId/change-password': typeof AuthProfileProfileIdChangePasswordRoute
   '/profile/$profileId/edit': typeof AuthProfileProfileIdEditRoute
   '/profile/$profileId/peer-assessment': typeof AuthProfileProfileIdPeerAssessmentRoute
@@ -312,13 +312,13 @@ export interface FileRoutesByFullPath {
   '/admin/courses/$courseId/edit': typeof AdminCoursesCourseIdEditRoute
   '/admin/profile/$profileId/change-password': typeof AdminProfileProfileIdChangePasswordRoute
   '/admin/profile/$profileId/edit-profile': typeof AdminProfileProfileIdEditProfileRoute
-  '/profile/$profileId/': typeof AuthProfileProfileIdIndexRoute
-  '/admin/courses/$courseId/': typeof AdminCoursesCourseIdIndexRoute
-  '/admin/profile/$profileId/': typeof AdminProfileProfileIdIndexRoute
-  '/admin/projects/$projectId/': typeof AdminProjectsProjectIdIndexRoute
-  '/admin/projects/applications/': typeof AdminProjectsApplicationsIndexRoute
-  '/admin/students/$studentId/': typeof AdminStudentsStudentIdIndexRoute
-  '/admin/projects/applications/$projectId/': typeof AdminProjectsApplicationsProjectIdIndexRoute
+  '/profile/$profileId': typeof AuthProfileProfileIdIndexRoute
+  '/admin/courses/$courseId': typeof AdminCoursesCourseIdIndexRoute
+  '/admin/profile/$profileId': typeof AdminProfileProfileIdIndexRoute
+  '/admin/projects/$projectId': typeof AdminProjectsProjectIdIndexRoute
+  '/admin/projects/applications': typeof AdminProjectsApplicationsIndexRoute
+  '/admin/students/$studentId': typeof AdminStudentsStudentIdIndexRoute
+  '/admin/projects/applications/$projectId': typeof AdminProjectsApplicationsProjectIdIndexRoute
 }
 export interface FileRoutesByTo {
   '/forgot-password': typeof ForgotPasswordRoute
@@ -407,7 +407,6 @@ export interface FileRoutesById {
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
-    | '/'
     | '/forgot-password'
     | '/login'
     | '/register'
@@ -418,20 +417,21 @@ export interface FileRouteTypes {
     | '/admin/resources'
     | '/admin/settings'
     | '/admin/teachers'
+    | '/'
     | '/projects/$projectId'
-    | '/accessibility/'
-    | '/events/'
-    | '/faq/'
-    | '/privacy/'
-    | '/projects/'
-    | '/staff/'
-    | '/admin/courses/'
-    | '/admin/projects/'
-    | '/admin/students/'
-    | '/playbooks/'
-    | '/test/'
-    | '/varaus-app/'
-    | '/working-hours/'
+    | '/accessibility'
+    | '/events'
+    | '/faq'
+    | '/privacy'
+    | '/projects'
+    | '/staff'
+    | '/admin/courses'
+    | '/admin/projects'
+    | '/admin/students'
+    | '/playbooks'
+    | '/test'
+    | '/varaus-app'
+    | '/working-hours'
     | '/profile/$profileId/change-password'
     | '/profile/$profileId/edit'
     | '/profile/$profileId/peer-assessment'
@@ -439,13 +439,13 @@ export interface FileRouteTypes {
     | '/admin/courses/$courseId/edit'
     | '/admin/profile/$profileId/change-password'
     | '/admin/profile/$profileId/edit-profile'
-    | '/profile/$profileId/'
-    | '/admin/courses/$courseId/'
-    | '/admin/profile/$profileId/'
-    | '/admin/projects/$projectId/'
-    | '/admin/projects/applications/'
-    | '/admin/students/$studentId/'
-    | '/admin/projects/applications/$projectId/'
+    | '/profile/$profileId'
+    | '/admin/courses/$courseId'
+    | '/admin/profile/$profileId'
+    | '/admin/projects/$projectId'
+    | '/admin/projects/applications'
+    | '/admin/students/$studentId'
+    | '/admin/projects/applications/$projectId'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/forgot-password'
@@ -597,7 +597,7 @@ declare module '@tanstack/react-router' {
     '/_auth': {
       id: '/_auth'
       path: ''
-      fullPath: '/'
+      fullPath: ''
       preLoaderRoute: typeof AuthRouteImport
       parentRoute: typeof rootRouteImport
     }
@@ -646,91 +646,91 @@ declare module '@tanstack/react-router' {
     '/_auth/working-hours/': {
       id: '/_auth/working-hours/'
       path: '/working-hours'
-      fullPath: '/working-hours/'
+      fullPath: '/working-hours'
       preLoaderRoute: typeof AuthWorkingHoursIndexLazyRouteImport
       parentRoute: typeof AuthRoute
     }
     '/_auth/varaus-app/': {
       id: '/_auth/varaus-app/'
       path: '/varaus-app'
-      fullPath: '/varaus-app/'
+      fullPath: '/varaus-app'
       preLoaderRoute: typeof AuthVarausAppIndexLazyRouteImport
       parentRoute: typeof AuthRoute
     }
     '/_auth/test/': {
       id: '/_auth/test/'
       path: '/test'
-      fullPath: '/test/'
+      fullPath: '/test'
       preLoaderRoute: typeof AuthTestIndexLazyRouteImport
       parentRoute: typeof AuthRoute
     }
     '/_auth/playbooks/': {
       id: '/_auth/playbooks/'
       path: '/playbooks'
-      fullPath: '/playbooks/'
+      fullPath: '/playbooks'
       preLoaderRoute: typeof AuthPlaybooksIndexLazyRouteImport
       parentRoute: typeof AuthRoute
     }
     '/admin/students/': {
       id: '/admin/students/'
       path: '/admin/students'
-      fullPath: '/admin/students/'
+      fullPath: '/admin/students'
       preLoaderRoute: typeof AdminStudentsIndexRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/admin/projects/': {
       id: '/admin/projects/'
       path: '/admin/projects'
-      fullPath: '/admin/projects/'
+      fullPath: '/admin/projects'
       preLoaderRoute: typeof AdminProjectsIndexRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/admin/courses/': {
       id: '/admin/courses/'
       path: '/admin/courses'
-      fullPath: '/admin/courses/'
+      fullPath: '/admin/courses'
       preLoaderRoute: typeof AdminCoursesIndexRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/_auth/staff/': {
       id: '/_auth/staff/'
       path: '/staff'
-      fullPath: '/staff/'
+      fullPath: '/staff'
       preLoaderRoute: typeof AuthStaffIndexRouteImport
       parentRoute: typeof AuthRoute
     }
     '/_auth/projects/': {
       id: '/_auth/projects/'
       path: '/projects'
-      fullPath: '/projects/'
+      fullPath: '/projects'
       preLoaderRoute: typeof AuthProjectsIndexRouteImport
       parentRoute: typeof AuthRoute
     }
     '/_auth/privacy/': {
       id: '/_auth/privacy/'
       path: '/privacy'
-      fullPath: '/privacy/'
+      fullPath: '/privacy'
       preLoaderRoute: typeof AuthPrivacyIndexRouteImport
       parentRoute: typeof AuthRoute
     }
     '/_auth/faq/': {
       id: '/_auth/faq/'
       path: '/faq'
-      fullPath: '/faq/'
+      fullPath: '/faq'
       preLoaderRoute: typeof AuthFaqIndexRouteImport
       parentRoute: typeof AuthRoute
     }
     '/_auth/events/': {
       id: '/_auth/events/'
       path: '/events'
-      fullPath: '/events/'
+      fullPath: '/events'
       preLoaderRoute: typeof AuthEventsIndexRouteImport
       parentRoute: typeof AuthRoute
     }
     '/_auth/accessibility/': {
       id: '/_auth/accessibility/'
       path: '/accessibility'
-      fullPath: '/accessibility/'
+      fullPath: '/accessibility'
       preLoaderRoute: typeof AuthAccessibilityIndexRouteImport
       parentRoute: typeof AuthRoute
     }
@@ -744,42 +744,42 @@ declare module '@tanstack/react-router' {
     '/admin/students/$studentId/': {
       id: '/admin/students/$studentId/'
       path: '/admin/students/$studentId'
-      fullPath: '/admin/students/$studentId/'
+      fullPath: '/admin/students/$studentId'
       preLoaderRoute: typeof AdminStudentsStudentIdIndexRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/admin/projects/applications/': {
       id: '/admin/projects/applications/'
       path: '/admin/projects/applications'
-      fullPath: '/admin/projects/applications/'
+      fullPath: '/admin/projects/applications'
       preLoaderRoute: typeof AdminProjectsApplicationsIndexRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/admin/projects/$projectId/': {
       id: '/admin/projects/$projectId/'
       path: '/admin/projects/$projectId'
-      fullPath: '/admin/projects/$projectId/'
+      fullPath: '/admin/projects/$projectId'
       preLoaderRoute: typeof AdminProjectsProjectIdIndexRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/admin/profile/$profileId/': {
       id: '/admin/profile/$profileId/'
       path: '/admin/profile/$profileId'
-      fullPath: '/admin/profile/$profileId/'
+      fullPath: '/admin/profile/$profileId'
       preLoaderRoute: typeof AdminProfileProfileIdIndexRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/admin/courses/$courseId/': {
       id: '/admin/courses/$courseId/'
       path: '/admin/courses/$courseId'
-      fullPath: '/admin/courses/$courseId/'
+      fullPath: '/admin/courses/$courseId'
       preLoaderRoute: typeof AdminCoursesCourseIdIndexRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/_auth/profile/$profileId/': {
       id: '/_auth/profile/$profileId/'
       path: '/profile/$profileId'
-      fullPath: '/profile/$profileId/'
+      fullPath: '/profile/$profileId'
       preLoaderRoute: typeof AuthProfileProfileIdIndexRouteImport
       parentRoute: typeof AuthRoute
     }
@@ -835,7 +835,7 @@ declare module '@tanstack/react-router' {
     '/admin/projects/applications/$projectId/': {
       id: '/admin/projects/applications/$projectId/'
       path: '/admin/projects/applications/$projectId'
-      fullPath: '/admin/projects/applications/$projectId/'
+      fullPath: '/admin/projects/applications/$projectId'
       preLoaderRoute: typeof AdminProjectsApplicationsProjectIdIndexRouteImport
       parentRoute: typeof rootRouteImport
     }

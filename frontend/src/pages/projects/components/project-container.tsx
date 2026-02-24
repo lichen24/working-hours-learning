@@ -1,4 +1,4 @@
-import { Project } from "@/types/project/response"
+import type { Project } from "@/types/project/response"
 import { Box, Center, Divider, Flex, Spacer, Text } from "@chakra-ui/react"
 import { Tag } from "../../../components/tag"
 import { GetScrumMaster } from "./get-scrum-master"
@@ -36,7 +36,13 @@ export const ProjectContainer = ({ project, memberName }: Props) => {
 
         <Spacer />
 
-        <Tag text={project.status} category={"projectStatus"} />
+        <Tag
+          text={
+            project.status.charAt(0).toUpperCase() +
+            project.status.slice(1).toLowerCase()
+          }
+          category={"projectStatus"}
+        />
         {project.openPositionsOnProject.some(({ count }) => count > 0) && (
           <Tag text="Open positions" category={"positions"} />
         )}
@@ -90,7 +96,7 @@ export const ProjectContainer = ({ project, memberName }: Props) => {
 
           <Text color={"firma.shade"} m={"10px"}>
             {project.skillsInProject.length
-              ? project.skillsInProject.map((skill) => skill.name + ", ")
+              ? `${project.skillsInProject.map((skill) => skill.name).join(", ")}`
               : "No technologies"}
           </Text>
         </Flex>
