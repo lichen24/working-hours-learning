@@ -26,3 +26,4 @@ dist-ssr
 
 
 .code-workspace
+src/routeTree.gen.ts
