@@ -51,7 +51,9 @@ export const ProjectContents = ({ page, take, filter, setCount }: Props) => {
     return (
       <Tr key={project.id}>
         <Td>{index + 1}</Td>
-        <Td>{project.name}</Td>
+        <Td>
+          <Link to={`${project.id}`}>{project.name}</Link>
+        </Td>
         <Td>
           {project.projectManagers.map((manager) => manager.name).join(", ")}
         </Td>
