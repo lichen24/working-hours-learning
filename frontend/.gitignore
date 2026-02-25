@@ -26,4 +26,7 @@ dist-ssr
 
 
 .code-workspace
+
+#router and tanstack bloat
 src/routeTree.gen.ts
+.tanstack
