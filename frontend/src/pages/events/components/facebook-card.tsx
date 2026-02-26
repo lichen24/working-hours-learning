@@ -16,20 +16,18 @@ export const FacebookCard = () => {
       </Text>
 
       <iframe
-        src="https://www.facebook.com/plugins/post.php?href=https%3A%2F%2Fwww.facebook.com%2Fthefirmatuas%2Fposts%2Fpfbid0269cM9pmWKQda6FVgo174MWbcDquPZRidL2PmbCDchMgb5Fgf3puTBX51GXpHoFXxl&show_text=true&width=auto"
+        src="https://www.facebook.com/plugins/page.php?href=https%3A%2F%2Fwww.facebook.com%2Fthefirmatuas&tabs=timeline&width=340&height=600&small_header=true&adapt_container_width=true&hide_cover=true&show_facepile=true&appId"
+        title="Facebook Post"
         width="100%"
         height="616px"
-        scrolling="no"
-        frameBorder="0"
         allowFullScreen={true}
         allow="autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share"
-        title="Facebook Post"
         style={{
           border: "none",
           overflow: "hidden",
           borderRadius: "8px",
         }}
-      ></iframe>
+      />
     </Box>
   )
 }
