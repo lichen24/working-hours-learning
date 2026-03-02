@@ -37,6 +37,7 @@ export const DescriptionBox = () => {
               fontSize="15"
               textAlign={"left"}
               mt="5"
+              whiteSpace={"pre-line"}
             >
               {project.description}
             </Text>

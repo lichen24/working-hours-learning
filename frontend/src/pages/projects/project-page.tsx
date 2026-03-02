@@ -1,6 +1,6 @@
 import { Breadcrumbs } from "@/components/breadcrumbs"
 import { ProjectMemberStatus } from "@/types/project/enums"
-import { ProjectMemberOnProject } from "@/types/project/response"
+import type { ProjectMemberOnProject } from "@/types/project/response"
 import {
   Button,
   Divider,
@@ -195,8 +195,7 @@ export const ProjectPage = () => {
             <Flex align="center">
               <Icon as={BsCalendar} color="firma.red" mr={"4px"} />
               <Text color="firma.red">
-                {"Application Deadline: " +
-                  dayjs(project.applicationDeadline).format("DD-MM-YYYY")}
+                {`Application Deadline: ${dayjs(project.applicationDeadline).format("DD-MM-YYYY")}`}
               </Text>
             </Flex>
           )}
@@ -208,7 +207,7 @@ export const ProjectPage = () => {
           <Text color={"firma.shade"} py={"5px"}>
             DESCRIPTION
           </Text>
-          <Text fontWeight={500}>
+          <Text fontWeight={500} whiteSpace={"pre-line"}>
             {project.description ?? "Coming soon..."}
           </Text>
 
