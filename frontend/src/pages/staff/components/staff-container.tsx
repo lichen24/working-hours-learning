@@ -52,7 +52,12 @@ export const StaffContainer = ({ staff, nameSearchValue }: Props) => {
       w="100%"
     >
       <Tabs w={"100%"} index={tabIndex} onChange={(e) => setTabIndex(e)}>
-        <TabList lineHeight={"40px"}>
+        <TabList
+          lineHeight={"40px"}
+          overflowX={"auto"}
+          whiteSpace={"nowrap"}
+          w="100%"
+        >
           {sortedStaff.data.map((item) => (
             <Tab key={item.type}>
               {item.type}{" "}

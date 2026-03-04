@@ -48,9 +48,9 @@ export const Staff = () => {
       <Flex
         bg="white"
         borderRadius="40px"
-        p="20px"
+        p={{ base: "15px", md: "20px" }}
         my="20px"
-        w="80%"
+        w={{ base: "95%", md: "80%" }}
         direction="column"
         shadow="0px 2px 2px rgba(0, 0, 0, 0.15)"
         position="relative"
