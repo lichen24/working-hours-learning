@@ -1,4 +1,4 @@
-import { Prisma } from "@prisma/client"
+import type { Prisma } from "@prisma/client"
 import * as bcrypt from "bcrypt"
 import { StatusCodes } from "http-status-codes"
 import jwt from "jsonwebtoken"
@@ -9,7 +9,7 @@ import {
   JWT_ISSUER,
   JWT_REFRESH_TOKEN_EXPIRES_IN,
   JWT_REFRESH_TOKEN_PUBLIC_KEY,
-  JwtRefreshTokenPayload,
+  type JwtRefreshTokenPayload,
 } from "../../utils/jwt"
 import { authUtils } from "./auth.utils"
 
@@ -57,6 +57,11 @@ const login = async (email: string, password: string) => {
   if (!passwordIsCorrect) {
     throw new RequestError(StatusCodes.UNAUTHORIZED, "Invalid credentials")
   }
+
+  await client.account.update({
+    where: { id: user.id },
+    data: { lastLogin: new Date() },
+  })
 
   const refreshToken = await client.refreshToken.create({
     data: {
