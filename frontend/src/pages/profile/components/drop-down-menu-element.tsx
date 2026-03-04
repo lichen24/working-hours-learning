@@ -1,5 +1,5 @@
-import { CompetenceTrack } from "@/types/competence-track/response"
-import { RoleOnUser, SkillOnUser, User } from "@/types/user/response"
+import type { CompetenceTrack } from "@/types/competence-track/response"
+import type { RoleOnUser, SkillOnUser, User } from "@/types/user/response"
 import { SmallCloseIcon } from "@chakra-ui/icons"
 import {
   Button,
@@ -12,7 +12,7 @@ import {
   MenuOptionGroup,
   Text,
 } from "@chakra-ui/react"
-import { Dispatch, SetStateAction, useState } from "react"
+import { type Dispatch, type SetStateAction, useState } from "react"
 import { BsChevronDown } from "react-icons/bs"
 import { IconBox } from "../../../components/icon-box"
 
@@ -121,9 +121,10 @@ export const MenuWithIcon = ({
         </MenuButton>
 
         <MenuList>
-          {menuOptions.map((item, index) => {
+          {menuOptions.map((item) => {
+            const key = isTrack(item) ? item.id : String(item)
             return (
-              <MenuItem key={index} onClick={() => handleMenuItemClick(item)}>
+              <MenuItem key={key} onClick={() => handleMenuItemClick(item)}>
                 {isTrack(item) ? `${item.fullName} (${item.shortName})` : item}
               </MenuItem>
             )
@@ -181,20 +182,35 @@ export function MenuElement<T extends { id: string; name: string }>({
           >
             <div style={{ maxHeight: "300px", overflowY: "auto" }}>
               {values.map((value) => {
+                const existingInProfile =
+                  profileData.roles.some(
+                    (role: RoleOnUser) => role.id === value.id
+                  ) ||
+                  profileData.skills.some(
+                    (skill: SkillOnUser) => skill.id === value.id
+                  )
+
+                const isSelected = selectedItems.some(
+                  (item) => item.id === value.id
+                )
+
+                const disabled = existingInProfile && !isSelected
+
+                const optionColor = isSelected
+                  ? "#6473FF"
+                  : existingInProfile
+                    ? "#6B7280"
+                    : undefined
+                const optionOpacity = disabled ? 0.6 : 1
+
                 return (
                   <MenuItemOption
                     value={value.name}
                     key={value.id}
                     onClick={() => handleMenuItemClick(value)}
-                    isDisabled={
-                      (profileData.roles.some(
-                        (role: RoleOnUser) => role.id === value.id
-                      ) ||
-                        profileData.skills.some(
-                          (skill: SkillOnUser) => skill.id === value.id
-                        )) &&
-                      !selectedItems.some((item) => item.id === value.id)
-                    }
+                    isDisabled={disabled}
+                    color={optionColor}
+                    opacity={optionOpacity}
                   >
                     {value.name}
                   </MenuItemOption>
