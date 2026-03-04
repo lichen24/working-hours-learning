@@ -207,7 +207,7 @@ export const ProjectPage = () => {
           <Text color={"firma.shade"} py={"5px"}>
             DESCRIPTION
           </Text>
-          <Text fontWeight={500}>
+          <Text fontWeight={500} whiteSpace={"pre-line"}>
             {project.description ?? "Coming soon..."}
           </Text>
 
