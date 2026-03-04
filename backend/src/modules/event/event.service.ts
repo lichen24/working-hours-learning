@@ -44,6 +44,10 @@ const getAllEvents = async (filterOptions?: AllPaginatedEventsFilter) => {
       { eventType: { name: filter.orderBy } },
       { title: filter.orderBy },
     ]
+  } else if (filter.status === "PAST") {
+    orderBy = { startDate: "desc" }
+  } else if (filter.status === "UPCOMING") {
+    orderBy = { startDate: "asc" }
   }
 
   const data = await client.event.findMany({
