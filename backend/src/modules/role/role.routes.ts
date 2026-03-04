@@ -59,7 +59,7 @@ roleRouter.put(
 
 // Add a role to a user by user ID
 roleRouter.put(
-  "/:userId/",
+  "/user/:userId",
   authMiddleware.verifyOrThrow,
   validator(roleValidator.addRoleOnUserValidator),
   roleController.addRoleOnUserByUserId
@@ -67,7 +67,7 @@ roleRouter.put(
 
 // Add many roles to a user by user ID
 roleRouter.put(
-  "/:userId/many",
+  "/user/:userId/many",
   authMiddleware.verifyOrThrow,
   validator(roleValidator.addManyRoleOnUserValidator),
   roleController.addManyRoleOnUserByUserId
@@ -75,7 +75,7 @@ roleRouter.put(
 
 // Remove a role from a user by user ID
 roleRouter.delete(
-  "/:userId/",
+  "/user/:userId",
   authMiddleware.verifyOrThrow,
   validator(roleValidator.removeRoleOnUserValidator),
   roleController.removeRoleOnUserByUserId

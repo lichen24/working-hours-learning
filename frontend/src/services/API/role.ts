@@ -83,7 +83,10 @@ const updateById = async (roleId: string, roleData: RoleUpdatePayload) => {
 // Add a role to a user by user ID
 const addToUser = async (userId: string, roleData: RoleUpdateUserPayload) => {
   try {
-    const response = await API.put<void>(`/api/v1/role/${userId}/`, roleData)
+    const response = await API.put<void>(
+      `/api/v1/role/user/${userId}`,
+      roleData
+    )
     return response.data
   } catch (error) {
     console.error(`Failed to add role to user ID '${userId}':`, error)
@@ -98,7 +101,7 @@ const addManyToUser = async (
 ) => {
   try {
     const response = await API.put<void>(
-      `/api/v1/role/${userId}/many`,
+      `/api/v1/role/user/${userId}/many`,
       roleData
     )
     return response.data
@@ -114,7 +117,7 @@ const removeFromUser = async (
   roleData: RoleDeleteUserPayload
 ) => {
   try {
-    const response = await API.delete<void>(`/api/v1/role/${userId}/`, {
+    const response = await API.delete<void>(`/api/v1/role/user/${userId}`, {
       data: roleData,
     })
     return response.data
