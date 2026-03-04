@@ -27,7 +27,9 @@ export const Card = ({ event }: { event: Event }) => {
         />
         <Heading size="md">{event.title}</Heading>
       </Box>
-      <Text mb={4}>{event.description}</Text>
+      <Text mb={4} whiteSpace="pre-line">
+        {event.description}
+      </Text>
       <Box>
         <Text>Starting at: {formatTime(startDate)}</Text>
         <Text>Finished at: {formatTime(endDate)}</Text>
