@@ -1,6 +1,6 @@
 import { toastBaseConfig } from "@/config/toast"
 import { applicationAPI } from "@/services/API/application"
-import { OpenPositionOnProject } from "@/types/project/response"
+import type { OpenPositionOnProject } from "@/types/project/response"
 import { displayErrorToast } from "@/utils/toast-manager"
 import {
   Flex,
@@ -59,7 +59,13 @@ export const ApplyPositionForm = forwardRef(
 
         closeModal()
       } catch (error) {
-        displayErrorToast(error, null)
+        if (priority) {
+          displayErrorToast(error, null, {
+            title: "Priority unavailable",
+            description:
+              "This priority is already taken, please choose a different one",
+          })
+        } else displayErrorToast(error, null)
       }
     }
 
