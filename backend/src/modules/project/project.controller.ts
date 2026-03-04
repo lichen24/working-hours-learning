@@ -149,12 +149,23 @@ const createProject = async (req: Request, res: Response) => {
     ...(projectMembers?.length
       ? {
           projectMembers: {
-            createMany: {
-              data: projectMembers.map((member) => ({
-                ...member,
-                joinedAt: new Date(),
-              })),
-            },
+            create: projectMembers.map((member) => ({
+              user: {
+                connect: {
+                  id: member.userId,
+                },
+              },
+              joinedAt: new Date(),
+              projectMemberRoles: {
+                create: {
+                  role: {
+                    connect: {
+                      id: member.roleId,
+                    },
+                  },
+                },
+              },
+            })),
           },
         }
       : {}),
