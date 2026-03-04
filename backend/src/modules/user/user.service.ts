@@ -453,7 +453,7 @@ const createAsAdmin = async (
     await emailUtils.sendMail({
       email: input.username,
       subject: "Confirm your email",
-      text: `Click on the link to confirm your email: ${env.FRONTEND_HOST}/verify-email?token=${emailConfirmationToken}`,
+      text: `Click on the link to confirm your email: ${env.FRONTEND_HOST}/verify-email?token=${emailConfirmationToken} \nIf you did not create an account, ignore this message.`,
     })
   }
 
