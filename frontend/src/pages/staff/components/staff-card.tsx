@@ -18,7 +18,9 @@ const profilePictureQuery = (profile: StaffProfile) => ({
 })
 
 export const StaffCard = ({ profile }: Props) => {
-  const { onCopy: onCopyEmail } = useClipboard(profile.user.account.username)
+  const { onCopy: onCopyEmail, hasCopied: hasCopiedEmail } = useClipboard(
+    profile.user.account.username
+  )
   const { onCopy: onCopyDiscord } = useClipboard(
     profile.user.discordUsername || ""
   )
@@ -128,7 +130,9 @@ export const StaffCard = ({ profile }: Props) => {
                 <GoMail color="white" size={"15px"} />
               </Flex>
               <Text fontSize="11px" color={"white"} display={"flex"}>
-                copy {profile.user.account.username}
+                {hasCopiedEmail
+                  ? "Email copied"
+                  : `copy ${profile.user.account.username}`}
               </Text>
             </Button>
             <Button
