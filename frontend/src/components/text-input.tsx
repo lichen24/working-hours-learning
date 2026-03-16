@@ -1,4 +1,4 @@
-import { Flex, FormControl, Input, Text } from "@chakra-ui/react"
+import { Flex, FormControl, FormLabel, Input } from "@chakra-ui/react"
 
 interface Props {
   placeholder: string
@@ -34,7 +34,7 @@ export const TextInput = ({
   return (
     <FormControl mt={mt} isRequired={isRequired} w={w}>
       <Flex>
-        <Text
+        <FormLabel
           textAlign="left"
           color="firma.text"
           mb="2%"
@@ -42,12 +42,7 @@ export const TextInput = ({
           fontWeight="medium"
         >
           {label}
-        </Text>
-        {isRequired && (
-          <Text color="firma.red" fontWeight="medium">
-            *
-          </Text>
-        )}
+        </FormLabel>
       </Flex>
 
       <Input
