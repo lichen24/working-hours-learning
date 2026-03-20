@@ -23,7 +23,7 @@ const sections: Section[] = [
   {
     title: "Did you notice an accessibility problem in our digital service?",
     content: [
-      "Tell us about it and we’ll do our best to correct the deficiency. You can contact us by email at marika.saisa@turkuamk.fi",
+      "Tell us about it and we’ll do our best to correct the deficiency. You can contact us by email at marika.saisa@turkuamk.fi or roope.lehtinen@turkuamk.fi.",
       "Please note that the website is still under development and accessibility is being improved.",
     ],
   },
@@ -49,8 +49,13 @@ const sections: Section[] = [
 export const AccessibilityPolicy = () => {
   return (
     <Box borderRadius="md" flexShrink={0}>
-      {sections.map((section, index) => (
-        <Box key={index} p={4} borderTop="1px solid #E9ECEF" flexWrap="wrap">
+      {sections.map((section) => (
+        <Box
+          key={section.title}
+          p={4}
+          borderTop="1px solid #E9ECEF"
+          flexWrap="wrap"
+        >
           <Text
             color="#8385A4"
             fontSize="md"
@@ -61,9 +66,9 @@ export const AccessibilityPolicy = () => {
           >
             {section.title}
           </Text>
-          {section.content.map((paragraph, i) => (
+          {section.content.map((paragraph) => (
             <Text
-              key={i}
+              key={paragraph}
               color="#2B2E48"
               fontSize="md"
               fontWeight="400"
