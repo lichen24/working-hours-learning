@@ -1,8 +1,10 @@
 import { courseAPI } from "@/services/API/course"
 import type { Course } from "@/types/course/response"
 import { StudentStatus } from "@/types/user/enums"
+import { displayErrorToast } from "@/utils/toast-manager.ts"
 import { Button, Flex } from "@chakra-ui/react"
-import { useEffect, useState } from "react"
+import { useQuery } from "@tanstack/react-query"
+import { useEffect } from "react"
 import { EntriesDropDown } from "../../components/entries-drop-down"
 import { SearchBar } from "../../components/searchbar"
 import { DropdownMenu } from "./drop-down-menu.tsx"
@@ -43,25 +45,33 @@ export const TableControls = ({
   onYearsChange,
   onSearch,
 }: Props) => {
-  const [courseList, setCourseList] = useState<Course[]>([])
+  const {
+    data: courseResponse,
+    isError,
+    error,
+  } = useQuery({
+    queryKey: ["courses"],
+    queryFn: () => courseAPI.getAll(),
+  })
+
+  useEffect(() => {
+    if (isError && error) {
+      displayErrorToast(error, null, {
+        title: "Something went wrong",
+        description:
+          "Failed to load courses. Please refresh the page to try again.",
+      })
+    }
+  }, [isError, error])
+
+  const courseList: Course[] = courseResponse?.data ?? []
+
   const yearsList: string[] = []
   const currentYear = new Date().getFullYear()
   const pastYears = 8
   for (let i = 0; i < pastYears; i++) {
     yearsList.push(String(currentYear - i))
   }
-
-  useEffect(() => {
-    const fetchCourses = async () => {
-      try {
-        const courses = await courseAPI.getAll()
-        setCourseList(courses.data)
-      } catch (error) {
-        console.error("Failed to fetch courses:", error)
-      }
-    }
-    fetchCourses()
-  }, [])
 
   const handleSearch = (query: string) => {
     if (query === "") {
