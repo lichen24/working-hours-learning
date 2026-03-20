@@ -99,6 +99,12 @@ export const Projects = () => {
     projectQuery(page, take, projectFilter)
   )
 
+  const firstProjectDeadline = projectResponse?.data?.[0]?.applicationDeadline
+  const hasUpcomingDeadline =
+    !!firstProjectDeadline &&
+    dayjs(firstProjectDeadline).isValid() &&
+    dayjs(firstProjectDeadline).isAfter(dayjs(currentDate))
+
   // Convert URL params back to display format for the filter UI
   const sortingValues = useMemo(() => {
     const values: string[] = []
@@ -273,14 +279,13 @@ export const Projects = () => {
             pb={"10px"}
             gap={4}
           >
-            {dayjs(projectResponse?.data[0]?.applicationDeadline) >=
-            dayjs(currentDate) ? (
+            {hasUpcomingDeadline ? (
               <Flex align="center">
                 <Icon as={BsCalendar} color="firma.red" mr={"4px"} />
                 <Text color="firma.red">
-                  {`Application Deadline: ${dayjs(
-                    projectResponse?.data[0]?.applicationDeadline
-                  ).format("DD-MM-YYYY")}`}
+                  {`Application Deadline: ${dayjs(firstProjectDeadline).format(
+                    "DD-MM-YYYY"
+                  )}`}
                 </Text>
               </Flex>
             ) : (
