@@ -686,6 +686,30 @@ const deleteOpenPositions = async (unique: Prisma.ProjectWhereUniqueInput) => {
   })
 }
 
+// Sets leftAt on all active members and endDate on their active roles
+const removeAllProjectMembers = async (projectId: string) => {
+  const now = new Date()
+
+  const activeMembers = await client.projectMemberPosition.findMany({
+    where: { projectId, leftAt: null },
+    select: { id: true },
+  })
+
+  if (activeMembers.length === 0) return
+
+  const memberIds = activeMembers.map((m) => m.id)
+
+  await client.projectMemberRoles.updateMany({
+    where: { projectMemberId: { in: memberIds }, endDate: null },
+    data: { endDate: now },
+  })
+
+  await client.projectMemberPosition.updateMany({
+    where: { id: { in: memberIds } },
+    data: { leftAt: now },
+  })
+}
+
 export const projectService = {
   getAllProjects,
   getAllProjectsAdminCountPart,
@@ -713,6 +737,7 @@ export const projectService = {
   assignProjectApplicationDeadline,
   removeStudentFromProject,
   removeRoleFromMember,
+  removeAllProjectMembers,
   deleteProject,
   deleteProjectNote,
   deletePositionOnProject,
