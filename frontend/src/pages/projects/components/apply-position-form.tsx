@@ -101,7 +101,15 @@ export const ApplyPositionForm = forwardRef(
               style={{ borderRadius: "20px", backgroundColor: "#F8F9FA" }}
               onChange={(e) => setApplication(e.target.value)}
               placeholder="Write your application"
+              maxLength={2000}
             />
+            <Text
+              sx={{ fontSize: "xs", fontStyle: "italic" }}
+              color={useColorModeValue("gray.600", "gray.400")}
+              paddingLeft={"0.5vw"}
+            >
+              {`Characters left: ${2000 - applicationText.length}`}
+            </Text>
           </FormControl>
 
           <FormControl height={"130px"}>
