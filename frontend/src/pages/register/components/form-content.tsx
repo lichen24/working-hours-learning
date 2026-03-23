@@ -6,11 +6,11 @@ import NameIcon from "@/assets/register-icon.png"
 import UserTagIcon from "@/assets/register-user-tag.png"
 import EmailIcon from "@/assets/sms.png"
 import { IconInput } from "@/components/icon-input"
-import { CompetenceTrack } from "@/types/competence-track/response"
-import { Course } from "@/types/course/response"
-import { StudyTrack } from "@/types/study-track/response"
+import type { CompetenceTrack } from "@/types/competence-track/response"
+import type { Course } from "@/types/course/response"
+import type { StudyTrack } from "@/types/study-track/response"
 import { Flex } from "@chakra-ui/react"
-import { Dispatch, SetStateAction } from "react"
+import type { Dispatch, SetStateAction } from "react"
 import { DropdownList } from "./drop-down-list"
 
 interface Props {
@@ -136,7 +136,6 @@ export const FormContent = ({
         dropDownOptions={competenceTracks}
         onChange={(e) => setCompetenceTrackId(e.toString())}
         width={studentPage ? "536px" : "256px"}
-        isRequired
       />
       <DropdownList
         icon={UserTagIcon}
@@ -144,13 +143,12 @@ export const FormContent = ({
         dropDownOptions={studyTracks}
         onChange={(e) => setStudyTrackId(e.toString())}
         width={studentPage ? "536px" : "256px"}
-        isRequired
       />
       <DropdownList
         icon={CalendarIcon}
         dropDownOptions={[]}
         heading="Year of Starting Studies"
-        onChange={(e) => setEnrollmentYear(parseInt(e))}
+        onChange={(e) => setEnrollmentYear(Number.parseInt(e))}
         width={studentPage ? "536px" : "256px"}
         isRequired
       />

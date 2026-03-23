@@ -85,8 +85,6 @@ export const CreateStudentModal = ({ closeModal }: Props) => {
     email &&
     password &&
     confirmPassword &&
-    studyTrackId &&
-    competenceTrackId &&
     enrollmentYear &&
     studentId
 
