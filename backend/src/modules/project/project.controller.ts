@@ -448,6 +448,20 @@ const deletePositionOnProject = async (req: Request, res: Response) => {
   res.sendStatus(StatusCodes.NO_CONTENT)
 }
 
+const removeRoleFromMember = async (req: Request, res: Response) => {
+  const { projectId } = req.params as z.infer<
+    typeof projectValidator.removeRoleFromMemberValidator
+  >["params"]
+
+  const { userId, roleId } = req.body as z.infer<
+    typeof projectValidator.removeRoleFromMemberValidator
+  >["body"]
+
+  await projectService.removeRoleFromMember({ projectId, userId, roleId })
+
+  res.sendStatus(StatusCodes.NO_CONTENT)
+}
+
 const deleteProjectNoteByNoteId = async (req: Request, res: Response) => {
   const { noteId } = req.params as z.infer<
     typeof projectValidator.deleteProjectNotesValidator
@@ -479,6 +493,7 @@ export const projectController = {
   updatePositionOnProject,
   assignProjectApplicationDeadline,
   removeStudentFromProject,
+  removeRoleFromMember,
   deleteProjectById,
   deletePositionOnProject,
   deleteProjectNoteByNoteId,

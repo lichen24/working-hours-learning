@@ -243,6 +243,19 @@ const removeStudentFromPhase = async (
   }
 }
 
+// Remove a specific role from a project member
+const removeRoleFromMember = async (
+  projectId: string,
+  body: { userId: string; roleId: string }
+) => {
+  try {
+    await API.put<void>(`/api/v1/project/${projectId}/remove-role`, body)
+  } catch (error) {
+    console.error("Failed to remove role from member:", error)
+    throw error
+  }
+}
+
 // Delete a project
 const deleteById = async (projectId: string) => {
   try {
@@ -285,6 +298,7 @@ export const projectAPI = {
   updateNoteById,
   assignProjectApplicationDeadline,
   removeStudentFromPhase,
+  removeRoleFromMember,
   deleteById,
   deleteNoteById,
 }

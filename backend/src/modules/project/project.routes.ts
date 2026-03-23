@@ -181,6 +181,15 @@ projectRouter.put(
   projectController.removeStudentFromProject
 )
 
+// Remove a role from a project member
+projectRouter.put(
+  "/:projectId/remove-role",
+  authMiddleware.verifyOrThrow,
+  permissionMiddleware.isAdmin,
+  validator(projectValidator.removeRoleFromMemberValidator),
+  projectController.removeRoleFromMember
+)
+
 // Delete a position on a project
 projectRouter.delete(
   "/:projectId/open-positions/:positionId",

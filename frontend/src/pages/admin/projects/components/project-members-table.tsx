@@ -1,6 +1,6 @@
 import TrashIcon from "@/assets/admin-delete-icon.svg"
 import { projectAPI } from "@/services/API/project"
-import { ProjectMemberOnProject } from "@/types/project/response"
+import type { ProjectMemberOnProject } from "@/types/project/response"
 import {
   Box,
   Flex,
@@ -14,7 +14,7 @@ import {
 } from "@chakra-ui/react"
 import { Link, useRouter } from "@tanstack/react-router"
 import { useCallback, useState } from "react"
-import { ConfirmationModal } from "../../components/confirmation-modal"
+import { RemoveRolesModal } from "./remove-roles-modal"
 
 interface Props {
   members: ProjectMemberOnProject[]
@@ -40,9 +40,8 @@ export const ProjectMemberTable = ({ members, status, projectId }: Props) => {
   const filteredMembers = members.filter((m) => {
     if (status === "current") {
       return m.roles.some((r) => !r.leftAt) // any active role
-    } else {
-      return m.roles.every((r) => r.leftAt) // all roles ended
     }
+    return m.roles.every((r) => r.leftAt) // all roles ended
   })
 
   const handleRemoveClick = (member: ProjectMemberOnProject) => {
@@ -50,12 +49,13 @@ export const ProjectMemberTable = ({ members, status, projectId }: Props) => {
     setIsModalOpen(true)
   }
 
-  const handleConfirmRemove = async () => {
+  const handleRemoveRole = async (roleId: string) => {
     if (!selectedMember || !projectId) return
     setIsLoading(true)
     try {
-      await projectAPI.removeStudentFromPhase(projectId, {
+      await projectAPI.removeRoleFromMember(projectId, {
         userId: selectedMember.userId,
+        roleId,
       })
       setSelectedMember(null)
       setIsModalOpen(false)
@@ -88,9 +88,9 @@ export const ProjectMemberTable = ({ members, status, projectId }: Props) => {
       >
         <Thead backgroundColor={"#F8F9FA"}>
           <Tr>
-            {headers.map((header, index) => (
+            {headers.map((header) => (
               <Th
-                key={index}
+                key={header}
                 fontWeight="400"
                 fontSize="14px"
                 lineHeight="21px"
@@ -103,8 +103,8 @@ export const ProjectMemberTable = ({ members, status, projectId }: Props) => {
           </Tr>
         </Thead>
         <Tbody>
-          {filteredMembers.map((member, index) => (
-            <Tr key={index}>
+          {filteredMembers.map((member) => (
+            <Tr key={member.userId}>
               <Td>
                 <Link
                   to={"/admin/students/$studentId"}
@@ -112,13 +112,15 @@ export const ProjectMemberTable = ({ members, status, projectId }: Props) => {
                     studentId: member.userId,
                   }}
                 >
-                  {member.firstName + " " + member.lastName}
+                  {`${member.firstName} ${member.lastName}`}
                 </Link>
               </Td>
               <Td>
-                {member.roles.map((role, idx) =>
-                  idx !== member.roles.length - 1 ? role.name + ", " : role.name
-                )}
+                {member.roles
+                  .filter((r) => (status === "current" ? !r.leftAt : r.leftAt))
+                  .map((role, idx, arr) =>
+                    idx !== arr.length - 1 ? `${role.name}, ` : role.name
+                  )}
               </Td>
               {status === "current" && (
                 <Td>
@@ -141,12 +143,10 @@ export const ProjectMemberTable = ({ members, status, projectId }: Props) => {
       </Table>
 
       {isModalOpen && selectedMember && (
-        <ConfirmationModal
+        <RemoveRolesModal
+          member={selectedMember}
           closeModal={(value) => setIsModalOpen(value)}
-          onSave={handleConfirmRemove}
-          title="Remove Project Member"
-          action="remove"
-          subject={`${selectedMember.firstName} ${selectedMember.lastName} from this project`}
+          onRemoveRole={handleRemoveRole}
           isLoading={isLoading}
         />
       )}

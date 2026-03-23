@@ -582,6 +582,59 @@ const removeStudentFromProject = async (
   })
 }
 
+const removeRoleFromMember = async (input: {
+  projectId: string
+  userId: string
+  roleId: string
+}) => {
+  // Find all positions for this user on this project
+  const memberPositions = await client.projectMemberPosition.findMany({
+    where: {
+      projectId: input.projectId,
+      userId: input.userId,
+    },
+    select: { id: true },
+  })
+
+  if (memberPositions.length === 0) {
+    throw new RequestError(
+      StatusCodes.NOT_FOUND,
+      "No active position found for this user on this project"
+    )
+  }
+
+  const positionIds = memberPositions.map((p) => p.id)
+
+  // End all active assignments of this role across the user's positions
+  await client.projectMemberRoles.updateMany({
+    where: {
+      projectMemberId: { in: positionIds },
+      roleId: input.roleId,
+      endDate: null,
+    },
+    data: {
+      endDate: new Date(),
+    },
+  })
+
+  // For each position, check if any active roles remain — if not, end the position
+  for (const position of memberPositions) {
+    const remainingActiveRoles = await client.projectMemberRoles.count({
+      where: {
+        projectMemberId: position.id,
+        endDate: null,
+      },
+    })
+
+    if (remainingActiveRoles === 0) {
+      await client.projectMemberPosition.update({
+        where: { id: position.id },
+        data: { leftAt: new Date() },
+      })
+    }
+  }
+}
+
 const deleteProject = async (unique: Prisma.ProjectWhereUniqueInput) => {
   const project = await client.project.findUnique({
     where: unique,
@@ -659,6 +712,7 @@ export const projectService = {
   updateProject,
   assignProjectApplicationDeadline,
   removeStudentFromProject,
+  removeRoleFromMember,
   deleteProject,
   deleteProjectNote,
   deletePositionOnProject,
