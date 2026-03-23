@@ -1,6 +1,6 @@
 import { Privilege } from "@/types/user/enums"
 import { Box, Button, Text } from "@chakra-ui/react"
-import { useLocation, useRouter } from "@tanstack/react-router"
+import { Link, useLocation, useRouter } from "@tanstack/react-router"
 import { useAuth } from "../../../hooks/use-auth"
 
 export const AdminPanel = () => {
@@ -78,16 +78,18 @@ export const AdminPanel = () => {
       display="flex"
       flexDirection="column"
     >
-      <Text
-        color="#6473FF"
-        fontStyle="Poppins"
-        fontSize="33px"
-        fontWeight={800}
-        mt={{ "2xl": "27px", lg: "20px" }}
-        ml={{ "2xl": "65px", lg: "40px" }}
-      >
-        Project Gate
-      </Text>
+      <Link to="/admin/dashboard">
+        <Text
+          color="#6473FF"
+          fontStyle="Poppins"
+          fontSize="33px"
+          fontWeight={800}
+          mt={{ "2xl": "27px", lg: "20px" }}
+          ml={{ "2xl": "65px", lg: "40px" }}
+        >
+          Project Gate
+        </Text>
+      </Link>
       <Box
         flex="1"
         display="flex"
