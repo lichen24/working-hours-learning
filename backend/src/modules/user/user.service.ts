@@ -493,6 +493,7 @@ const update = async (
   await client.account.update({
     where: unique,
     data: {
+      username: input.email,
       password: password,
       user: {
         update: {
@@ -500,6 +501,8 @@ const update = async (
           lastName: input.lastName,
           bio: input.bio,
           isAvailable: input.isAvailable,
+          discordUsername: input.discordUsername,
+          linkedInLink: input.linkedInLink,
           studentProfile: {
             update: {
               studyTrackId: input.studyTrack,
