@@ -1,5 +1,5 @@
 import InspectIcon from "@/assets/admin-inspect-icon.png"
-import {
+import type {
   CourseWiseData,
   StudentApplicationData,
   StudentData,
@@ -118,6 +118,7 @@ export const ResourcesTable = ({
           "Project 3",
           "Notes",
         ]
+
   let filteredData = data
   if (selectedCategories.length > 0) {
     filteredData = data.filter((item) =>
@@ -125,10 +126,55 @@ export const ResourcesTable = ({
     )
   }
 
+  const fixed = { no: 3, name: 18, notes: 12, icon: 4 }
+  const fixedSum = fixed.no + fixed.name + fixed.notes + fixed.icon
+  const middleWidth = (100 - fixedSum) / (headers.length - 3)
+
+  const columnWidths = [
+    ...headers.map((header) => {
+      if (header === "No") return fixed.no
+      if (header === "Name") return fixed.name
+      if (header === "Notes") return fixed.notes
+      return middleWidth
+    }),
+    fixed.icon,
+  ]
+
+  const tableStyles = {
+    tableLayout: "fixed",
+    "th:not(:last-child), td:not(:last-child)": {
+      border: "1px solid #EBEDF0",
+      p: "8px",
+      fontSize: "14px",
+    },
+    "th:last-child, td:last-child": {
+      p: "8px",
+      fontSize: "14px",
+    },
+    ...(viewMode === "course" && {
+      "th:nth-child(2),td:nth-child(2),th:nth-child(5),td:nth-child(5),th:nth-child(9),td:nth-child(9)":
+        {
+          borderRight: "3px solid #EBEDF0",
+        },
+    }),
+    ...(viewMode === "year" && {
+      "th:nth-child(2),td:nth-child(2),th:nth-child(6),td:nth-child(6),th:nth-child(9),td:nth-child(9)":
+        {
+          borderRight: "3px solid #EBEDF0",
+        },
+    }),
+  }
+
   return (
     <>
       {filteredData.map((course, groupIndex) => (
-        <Box key={groupIndex} mb="8" border="1px" mt="4" borderColor=" #EBEDF0">
+        <Box
+          key={`${course.name}-${groupIndex}`}
+          mb="8"
+          border="1px"
+          mt="4"
+          borderColor="#EBEDF0"
+        >
           <Box bg="#F8F9FA">
             <Heading
               as="h3"
@@ -158,7 +204,6 @@ export const ResourcesTable = ({
                 Application Submitted By Student
               </Text>
             </Flex>
-
             <Flex
               bg="#F8F9FA"
               h="40px"
@@ -173,104 +218,93 @@ export const ResourcesTable = ({
             </Flex>
           </Flex>
 
-          <Table
-            variant="simple"
-            size="md"
-            width="100%"
-            sx={{
-              "th:not(:last-child), td:not(:last-child)": {
-                border: "1px solid #EBEDF0",
-                p: "8px",
-                fontSize: "14px",
-              },
-              "th:last-child, td:last-child": {
-                p: "8px",
-                fontSize: "14px",
-              },
-              ...(viewMode === "course" && {
-                "th:nth-child(2),td:nth-child(2),th:nth-child(5),td:nth-child(5),th:nth-child(9),td:nth-child(9)":
-                  {
-                    borderRight: "3px  solid #EBEDF0",
-                  },
-              }),
-              ...(viewMode === "year" && {
-                "th:nth-child(2),td:nth-child(2),th:nth-child(6),td:nth-child(6),th:nth-child(9),td:nth-child(9)":
-                  {
-                    borderRight: "3px  solid #EBEDF0",
-                  },
-              }),
-            }}
-          >
-            <Thead bg="#F8F9FA">
-              <Tr>
-                {headers.map((header, idx) => (
-                  <Th
-                    key={idx}
-                    fontWeight="400"
-                    fontSize="14px"
-                    lineHeight="21px"
-                    textTransform="none"
-                    color="#847B8B"
-                  >
-                    {header}
-                  </Th>
+          <Box overflowX={{ base: "auto", lg: "visible" }}>
+            <Table
+              variant="simple"
+              size="md"
+              width="100%"
+              minW={{ base: "980px", lg: "100%" }}
+              sx={tableStyles}
+            >
+              <colgroup>
+                {[...headers, "icon"].map((columnKey, index) => (
+                  <col
+                    key={`col-${columnKey}`}
+                    style={{ width: `${columnWidths[index]}%` }}
+                  />
                 ))}
-                <Th color="#847B8B" />
-              </Tr>
-            </Thead>
-            <Tbody bg="#F8F9FA">
-              {course.students.map((student, index) => (
-                <Tr key={index}>
-                  <Td>{index + 1}</Td>
-                  <Td>
-                    <Link
-                      to={"/admin/students/$studentId"}
-                      params={{
-                        studentId: student.id,
-                      }}
+              </colgroup>
+              <Thead bg="#F8F9FA">
+                <Tr>
+                  {headers.map((header) => (
+                    <Th
+                      key={header}
+                      fontWeight="400"
+                      fontSize="14px"
+                      lineHeight="21px"
+                      textTransform="none"
+                      color="#847B8B"
                     >
-                      {student.name}
-                    </Link>
-                  </Td>
-                  <ListApplications applications={student.applications} />
-                  {viewMode === "year" && (
-                    <Td>{student.course?.name || "-"}</Td>
-                  )}
-                  <ListProjects projects={student.projects} />
-                  <Td>{student.note.note}</Td>
-                  <Td w="40px">
-                    <IconButton
-                      aria-label="View Profile"
-                      size="sm"
-                      variant="outline"
-                      border="none"
-                      color="#2B2E48"
-                      _hover={{ bg: "transparent" }}
-                      _focus={{
-                        bg: "transparent",
-                        boxShadow: "none",
-                        outline: "none",
-                      }}
-                      _active={{
-                        bg: "transparent",
-                        boxShadow: "none",
-                        outline: "none",
-                      }}
-                      icon={
-                        <Img
-                          src={InspectIcon}
-                          alt="Inspect student icon"
-                          h="20px"
-                          w="20px"
-                        />
-                      }
-                      onClick={() => viewProfile(student)}
-                    />
-                  </Td>
+                      {header}
+                    </Th>
+                  ))}
+                  <Th color="#847B8B" />
                 </Tr>
-              ))}
-            </Tbody>
-          </Table>
+              </Thead>
+              <Tbody bg="#F8F9FA">
+                {course.students.map((student, index) => (
+                  <Tr key={student.id}>
+                    <Td textAlign="center" verticalAlign="middle">
+                      {index + 1}
+                    </Td>
+                    <Td>
+                      <Link
+                        to="/admin/students/$studentId"
+                        params={{ studentId: student.id }}
+                      >
+                        {student.name}
+                      </Link>
+                    </Td>
+                    <ListApplications applications={student.applications} />
+                    {viewMode === "year" && (
+                      <Td>{student.course?.name || "-"}</Td>
+                    )}
+                    <ListProjects projects={student.projects} />
+                    <Td>{student.note.note}</Td>
+                    <Td w="40px">
+                      <IconButton
+                        aria-label="View Profile"
+                        size="sm"
+                        variant="outline"
+                        border="none"
+                        color="#2B2E48"
+                        _hover={{ bg: "transparent" }}
+                        _focus={{
+                          bg: "transparent",
+                          boxShadow: "none",
+                          outline: "none",
+                        }}
+                        _active={{
+                          bg: "transparent",
+                          boxShadow: "none",
+                          outline: "none",
+                        }}
+                        icon={
+                          <Img
+                            src={InspectIcon}
+                            alt="Inspect student icon"
+                            h="20px"
+                            w="20px"
+                          />
+                        }
+                        onClick={() => viewProfile(student)}
+                      />
+                    </Td>
+                  </Tr>
+                ))}
+              </Tbody>
+            </Table>
+          </Box>
         </Box>
       ))}
     </>
