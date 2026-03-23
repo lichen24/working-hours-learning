@@ -46,7 +46,10 @@ const getAllUsers = async (filterOptions?: AllPaginatedUsersFilter) => {
     ]
   }
 
-  const splitNames = filter.name.trim().split(" ")
+  const normalizedSearchName = filter.name.replace(/_/g, " ").trim()
+  const [firstNameSearch = "", lastNameSearch = ""] = normalizedSearchName
+    .split(/\s+/)
+    .filter(Boolean)
 
   const conditions = {
     privilege: { notIn: [Privilege.SUPERADMIN, Privilege.TEACHER] },
@@ -56,13 +59,13 @@ const getAllUsers = async (filterOptions?: AllPaginatedUsersFilter) => {
           AND: [
             {
               firstName: {
-                contains: splitNames[0],
+                contains: firstNameSearch,
                 mode: Prisma.QueryMode.insensitive,
               },
             },
             {
               lastName: {
-                contains: splitNames?.[1] ?? "",
+                contains: lastNameSearch,
                 mode: Prisma.QueryMode.insensitive,
               },
             },
@@ -72,13 +75,13 @@ const getAllUsers = async (filterOptions?: AllPaginatedUsersFilter) => {
           AND: [
             {
               firstName: {
-                contains: splitNames?.[1] ?? "",
+                contains: lastNameSearch,
                 mode: Prisma.QueryMode.insensitive,
               },
             },
             {
               lastName: {
-                contains: splitNames[0],
+                contains: firstNameSearch,
                 mode: Prisma.QueryMode.insensitive,
               },
             },
@@ -235,7 +238,10 @@ const getAllStudents = async (filterOptions?: AllPaginatedUsersFilter) => {
     }
   }
 
-  const splitNames = filter.name.trim().split(" ")
+  const normalizedSearchName = filter.name.replace(/_/g, " ").trim()
+  const [firstNameSearch = "", lastNameSearch = ""] = normalizedSearchName
+    .split(/\s+/)
+    .filter(Boolean)
 
   const paginationFilter = {
     ...(activityConditions.length > 0 && { OR: activityConditions }),
@@ -246,13 +252,13 @@ const getAllStudents = async (filterOptions?: AllPaginatedUsersFilter) => {
             AND: [
               {
                 firstName: {
-                  contains: splitNames[0],
+                  contains: firstNameSearch,
                   mode: Prisma.QueryMode.insensitive,
                 },
               },
               {
                 lastName: {
-                  contains: splitNames?.[1] ?? "",
+                  contains: lastNameSearch,
                   mode: Prisma.QueryMode.insensitive,
                 },
               },
@@ -262,13 +268,13 @@ const getAllStudents = async (filterOptions?: AllPaginatedUsersFilter) => {
             AND: [
               {
                 firstName: {
-                  contains: splitNames?.[1] ?? "",
+                  contains: lastNameSearch,
                   mode: Prisma.QueryMode.insensitive,
                 },
               },
               {
                 lastName: {
-                  contains: splitNames[0],
+                  contains: firstNameSearch,
                   mode: Prisma.QueryMode.insensitive,
                 },
               },
@@ -278,7 +284,7 @@ const getAllStudents = async (filterOptions?: AllPaginatedUsersFilter) => {
             studentProfile: {
               studyTrack: {
                 fullName: {
-                  contains: filter.name,
+                  contains: normalizedSearchName,
                   mode: Prisma.QueryMode.insensitive,
                 },
               },

@@ -1,5 +1,9 @@
+import {
+  displaySearchValue,
+  normalizeSearchValue,
+} from "@/utils/search-value-utils"
 import { RepeatIcon, SearchIcon } from "@chakra-ui/icons"
-import { Button, Flex, IconButton, Input, Text } from "@chakra-ui/react"
+import { Flex, IconButton, Input, Text } from "@chakra-ui/react"
 import { useRef } from "react"
 import { IconBox } from "../icon-box"
 
@@ -10,7 +14,6 @@ interface Props {
 }
 
 export const SearchBar = ({
-  setSortingValues,
   nameSearchValue = "",
   setNameSearchValue,
 }: Props) => {
@@ -21,34 +24,12 @@ export const SearchBar = ({
   // TODO: Test and see if submit and reset buttons are not needed
   const inputRef = useRef<HTMLInputElement>(null)
 
-  // 'Search' button clicked
-  const handleSubmit = (event: React.FormEvent<HTMLDivElement>) => {
-    event.preventDefault()
+  const formattedSearchValue = displaySearchValue(nameSearchValue)
 
-    if (inputRef.current) {
-      const inputValue = inputRef.current.value
-      setNameSearchValue(inputValue)
-      inputRef.current.blur() // Make input unfocussed on submit
-    }
-  }
-
-  // The clear all button - left side of 'Search' button
-  const clearAllValues = () => {
-    setNameSearchValue("")
-    setSortingValues?.([])
-    if (inputRef.current) {
-      inputRef.current.value = ""
-    }
-  }
+  const clearAllValues = () => setNameSearchValue("")
 
   return (
-    <Flex
-      as="form"
-      alignItems={"center"}
-      pl={"19px"}
-      pr={"19px"}
-      onSubmit={handleSubmit}
-    >
+    <Flex as="form" alignItems={"center"} pl={"19px"} pr={"19px"}>
       <IconBox icon={<SearchIcon />} />
 
       <Flex
@@ -80,8 +61,10 @@ export const SearchBar = ({
           fontWeight={"500"}
           placeholder={"Search..."}
           _placeholder={{ color: "#2B2E48" }}
-          value={nameSearchValue}
-          onChange={(event) => setNameSearchValue(event.target.value)}
+          value={formattedSearchValue}
+          onChange={(event) =>
+            setNameSearchValue(normalizeSearchValue(event.target.value))
+          }
         />
       </Flex>
 
@@ -91,8 +74,6 @@ export const SearchBar = ({
         icon={<RepeatIcon />}
         onClick={clearAllValues}
       />
-
-      <Button type="submit">Search</Button>
     </Flex>
   )
 }

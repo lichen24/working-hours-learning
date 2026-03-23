@@ -108,6 +108,8 @@ const getAllProjects = async <TSelect extends Prisma.ProjectSelect>(
     openPositions: filterOptions?.openPositions ?? undefined,
   }
 
+  const normalizedProjectName = filters.name.replace(/_/g, " ").trim()
+
   let listOfProjects: string[] | undefined = undefined
 
   if (filters.openPositions) {
@@ -116,8 +118,8 @@ const getAllProjects = async <TSelect extends Prisma.ProjectSelect>(
 
   const conditions: Prisma.ProjectWhereInput = {
     id: listOfProjects ? { in: listOfProjects } : undefined,
-    name: filters.name
-      ? { contains: filters.name, mode: "insensitive" }
+    name: normalizedProjectName
+      ? { contains: normalizedProjectName, mode: "insensitive" }
       : undefined,
     status: { in: filters.status },
     type: { in: filters.type },
