@@ -17,6 +17,8 @@ import {
 
 interface Props {
   closeModal: (value: boolean) => void
+  closeToPrevious?: () => void
+  closeToDefaultView?: () => void
   heading: string
   modalContent: React.ReactNode
   h?: string
@@ -52,6 +54,8 @@ interface Props {
 
 export const AdminModal = ({
   closeModal,
+  closeToPrevious,
+  closeToDefaultView,
   modalContent,
   heading,
   h = "fit-content",
@@ -85,11 +89,28 @@ export const AdminModal = ({
   isLoading,
 }: Props) => {
   const [isBigScreen] = useMediaQuery("(min-width: 1920px)")
+
+  const handleCloseToDefaultView = () => {
+    if (closeToDefaultView) {
+      closeToDefaultView()
+      return
+    }
+    closeModal(false)
+  }
+
+  const handleCloseToPrevious = () => {
+    if (closeToPrevious) {
+      closeToPrevious()
+      return
+    }
+    closeModal(false)
+  }
+
   return (
     <Modal
       isOpen={true}
       size={size ? size : isBigScreen ? "3xl" : "2xl"}
-      onClose={() => closeModal(false)}
+      onClose={handleCloseToDefaultView}
       isCentered={centerModal}
     >
       <ModalOverlay bg="blackAlpha.600" />
@@ -104,6 +125,7 @@ export const AdminModal = ({
       >
         <ModalHeader mt="5%">
           <ModalCloseButton
+            onClick={handleCloseToDefaultView}
             mr="2%"
             mt="2%"
             bg="firma.red"
@@ -212,7 +234,7 @@ export const AdminModal = ({
                 px="15%"
                 py={deleteButton ? "6%" : "8%"}
                 variant="white"
-                onClick={() => closeModal(false)}
+                onClick={handleCloseToPrevious}
               >
                 Cancel
               </Button>

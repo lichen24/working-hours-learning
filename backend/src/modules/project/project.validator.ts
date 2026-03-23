@@ -204,6 +204,16 @@ const deleteProjectNotesValidator = z.object({
   }),
 })
 
+const removeRoleFromMemberValidator = z.object({
+  params: z.object({
+    projectId: z.string(),
+  }),
+  body: z.object({
+    userId: z.string(),
+    roleId: z.string(),
+  }),
+})
+
 export const projectValidator = {
   getAllProjectsValidator,
   getPaginatedProjectsValidator,
@@ -221,6 +231,7 @@ export const projectValidator = {
   updateProjectNotesValidator,
   assignProjectApplicationDeadlineValidator,
   removeStudentFromProjectValidator,
+  removeRoleFromMemberValidator,
   deletePositionOnProjectValidator,
   deleteProjectNotesValidator,
 }

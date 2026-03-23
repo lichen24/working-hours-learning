@@ -1,6 +1,5 @@
 import { Prisma } from "@prisma/client"
 import { formatISO, getISOWeek, startOfISOWeek } from "date-fns"
-import { ReasonPhrases } from "http-status-codes"
 
 type PrismaProjectPayload = Prisma.ProjectGetPayload<{
   select: typeof projectSelectInput
@@ -53,6 +52,8 @@ const projectSelectInput = Prisma.validator<Prisma.ProjectSelect>()({
       },
       projectMemberRoles: {
         select: {
+          startDate: true,
+          endDate: true,
           role: {
             select: {
               id: true,
@@ -211,9 +212,9 @@ const projectResponseMap = (project: PrismaProjectPayload) => {
       const roleData: ProjectMemberRole = {
         id: memberRole.role.id,
         name: memberRole.role.name,
-        joinedAt: member.joinedAt,
-        leftAt: member.leftAt,
-        status: member.leftAt
+        joinedAt: memberRole.startDate,
+        leftAt: memberRole.endDate,
+        status: memberRole.endDate
           ? ProjectMemberStatus.INACTIVE
           : ProjectMemberStatus.ACTIVE,
         phase: member.projectPhase?.phase ?? "",
