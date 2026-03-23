@@ -56,7 +56,7 @@ const createApplicationValidator = z.object({
       .max(2, '"priority" must be less than or equal to 2'),
     body: z
       .string()
-      .max(1000, '"body" must be less than or equal to 1000 characters.'),
+      .max(2000, '"body" must be less than or equal to 2000 characters.'),
   }),
 })
 
@@ -69,7 +69,7 @@ const updateApplicationValidator = z.object({
       .max(2, '"priority" must be less than or equal to 2'),
     body: z
       .string()
-      .max(1000, '"body" must be less than or equal to 1000 characters'),
+      .max(2000, '"body" must be less than or equal to 2000 characters'),
   }),
   params: z.object({
     applicationId: z.string(),
