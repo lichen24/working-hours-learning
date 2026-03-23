@@ -28,23 +28,33 @@ Content-Type: application/json
 {
     "name": "TechnicalShthffeh Sales",
     "isActive": true,
-    "startDate" :"2024-07-18T01:39:45Z",
-    "endDate" :"2024-09-19T01:39:45Z",
+    "startDate": "2024-07-18T01:39:45.000Z",
+    "endDate": "2024-09-19T01:39:45.000Z",
     "requiredHours": 128
 }
 
 
 ### Update a course as a teacher by it's ID
-PUT http://localhost:3001/api/v1/course/ICT
+PUT http://localhost:3001/api/v1/course/thesis
 Content-Type: application/json
 
 {
-    "name": "ICT Projects",
-    "isActive": false,
-    "isInternship": false,
-    "requiredHours": 130
+    "name": "Thesis",
+    "isActive": true,
+    "requiredHours": 400,
+    "endDate": "2026-03-21T01:39:45Z"
 }
 
 
 ### Delete course as a teacher by it's ID
 DELETE http://localhost:3001/api/v1/course/ICT
+
+### Update a course as a teacher by it's ID
+PUT http://localhost:3001/api/v1/course/thesis
+Content-Type: application/json
+
+{
+    "name": "Thesis",
+    "requiredHours": 400,
+    "endDate": "2026-03-10T01:39:45Z"
+}
