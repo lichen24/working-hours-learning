@@ -1,36 +1,163 @@
-model PeerAssessment {
-    id String @id @default(uuid())
+model Document {
+  id       String   @id @default(uuid())
+  name     String
+  semester Semester
+  type     String
 
-    assessor   User   @relation(name: "assessor", fields: [assessorId], references: [id])
-    assessorId String
+  // Relations
+  typeRel         DocumentType      @relation(fields: [type], references: [type])
+  filledDocuments FilledDocument[]
+  sections        DocumentSection[]
 
-    assessed   User   @relation(name: "assessed", fields: [assessedId], references: [id])
-    assessedId String
-
-    course   Course @relation(fields: [courseId], references: [id])
-    courseId String
-
-    project   Project @relation(fields: [projectId], references: [id])
-    projectId String
-
-    assesmentData Json
-
-    @@map("peer_assessments")
+  @@map("documents")
 }
 
-model SelfAssessment {
-    id String @id @default(uuid())
+model FilledDocument {
+  id       String           @id @default(uuid())
+  fillDate DateTime
+  status   String
+  answers  DocumentAnswer[]
 
-    student User   @relation(fields: [userId], references: [id])
-    userId  String
+  documentId      String
+  projectMemberId String
+  projectId       String?
+  assesseeId      String?
 
-    course   Course @relation(fields: [courseId], references: [id])
-    courseId String
+  // Relations
+  statusRel     DocumentStatus
+  document      Document               @relation(fields: [documentId], references: [id])
+  project       Project?               @relation(fields: [projectId], references: [id])
+  projectMember ProjectMemberPosition  @relation("FillerRelation", fields: [projectMemberId], references: [id])
+  assessee      ProjectMemberPosition? @relation("assessee", fields: [assesseeId], references: [id])
 
-    project   Project @relation(fields: [projectId], references: [id])
-    projectId String
+  @@map("filled_documents")
+}
 
-    assesmentData Json
+model DocumentAnswer {
+  answerText       String?
+  itemId           String
+  filledDocumentId String
+  selectedOptionId String?
 
-    @@map("self_assessments")
+  // Relations
+  item           DocumentItem          @relation(fields: [itemId], references: [id])
+  filledDocument FilledDocument        @relation(fields: [filledDocumentId], references: [id])
+  selectedOption MultipleChoiceOption? @relation(fields: [selectedOptionId], references: [id])
+
+  @@id([itemId, filledDocumentId])
+  @@map("document_answers")
+}
+
+model DocumentItem {
+  id          String  @id @default(uuid())
+  itemNumber  Int
+  isMandatory Boolean
+
+  sectionId String
+  section   DocumentSection @relation(fields: [sectionId], references: [id])
+
+  translations   ItemTranslation[]
+  multipleChoice MultipleChoice?
+  freeWordField  FreeWordField?
+  answers        DocumentAnswer[]
+
+  @@map("document_items")
+}
+
+enum DocumentStatus {
+  APPROVED
+  ARCHIVED
+  DECLINED
+  EDITABLE
+  PENDING
+  RESUBMIT
+}
+
+model DocumentType {
+  type      String     @id
+  documents Document[]
+
+  @@map("document_type")
+}
+
+model DocumentSection {
+  id            String               @id @default(uuid())
+  sectionNumber Int
+  items         DocumentItem[]
+  translations  SectionTranslation[]
+
+  documentId String
+  document   Document @relation(fields: [documentId], references: [id])
+
+  @@map("document_sections")
+}
+
+model MultipleChoice {
+  id         String  @id @default(uuid())
+  hasTextBox Boolean
+  itemId     String  @unique
+
+  item    DocumentItem           @relation(fields: [itemId], references: [id])
+  options MultipleChoiceOption[]
+
+  @@map("multiple_choice")
+}
+
+model MultipleChoiceOption {
+  id         String @id @default(uuid())
+  value      Int
+  questionId String
+
+  question        MultipleChoice      @relation(fields: [questionId], references: [id])
+  translations    OptionTranslation[]
+  selectedAnswers DocumentAnswer[]
+
+  @@map("multiple_choice_option")
+}
+
+model FreeWordField {
+  id             String @id @default(uuid())
+  characterLimit Int
+  itemId         String @unique
+
+  item DocumentItem @relation(fields: [itemId], references: [id])
+
+  @@map("free_word_field")
+}
+
+model ItemTranslation {
+  description  String
+  itemId       String
+  languageCode String
+
+  // Relations
+  item     DocumentItem @relation(fields: [itemId], references: [id])
+  language Language     @relation(fields: [languageCode], references: [lang])
+
+  @@id([itemId, languageCode])
+  @@map("item_translations")
+}
+
+model OptionTranslation {
+  description  String
+  optionId     String
+  languageCode String
+
+  option   MultipleChoiceOption @relation(fields: [optionId], references: [id])
+  language Language             @relation(fields: [languageCode], references: [lang])
+
+  @@id([optionId, languageCode])
+  @@map("option_translation")
+}
+
+model SectionTranslation {
+  header       String
+  sectionId    String
+  languageCode String
+
+  section  DocumentSection @relation(fields: [sectionId], references: [id])
+  language Language        @relation(fields: [languageCode], references: [lang])
+
+  @@id([sectionId, languageCode])
+  @@map("section_translations")
 }
