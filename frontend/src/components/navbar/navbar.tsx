@@ -1,8 +1,9 @@
+import { useUserAvailability } from "@/hooks/user-user-availability"
 import { Flex, Spacer, Text, useMediaQuery } from "@chakra-ui/react"
 import { Link, useLocation } from "@tanstack/react-router"
 import { useAuth } from "../../hooks/use-auth"
-import { useUserAvailability } from "@/hooks/user-user-availability"
 import { HamburgerMenu } from "./hamburger-menu"
+import { LinksMenu } from "./links-menu"
 import { NavbarRoutes } from "./navbar-routes"
 import { NotificationMenu } from "./notification-menu"
 import { ProfileMenu } from "./profile-menu"
@@ -58,6 +59,8 @@ export const Navbar = () => {
         {/* Navigation links on large screens */}
         {isLargerThanMenuDrawerBreakpointWidth && <NavbarRoutes />}
         <Spacer />
+        {/* Dropdown menu for links */}
+        <LinksMenu />
         <NotificationMenu />
         {/* Profile dropdown menu on large screens */}
         {userId &&
