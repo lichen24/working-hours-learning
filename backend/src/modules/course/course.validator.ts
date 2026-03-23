@@ -45,6 +45,7 @@ const updateCourseValidator = z.object({
     isActive: z.boolean().optional(),
     isInternship: z.boolean().optional(),
     requiredHours: z.number(),
+    endDate: z.string().optional(),
   }),
   params: z.object({
     courseId: z.string(),

@@ -30,6 +30,14 @@ const getAll = async (filterOptions?: AllPaginatedCoursesFilter) => {
     endDate = { lt: now }
   }
 
+  await client.course.updateMany({
+    where: {
+      endDate: { lt: now },
+      isActive: true,
+    },
+    data: { isActive: false },
+  })
+
   const data = await client.course.findMany({
     where: {
       ...(endDate && { endDate }),
@@ -182,9 +190,30 @@ const update = async (
     throw new RequestError(StatusCodes.NOT_FOUND, "Course not found")
   }
 
+  const updateData = { ...input }
+  const now = new Date()
+  let completed = false
+  if (input.endDate) {
+    const endDate =
+      input.endDate instanceof Date
+        ? input.endDate
+        : new Date(input.endDate as Date | string)
+    if (endDate < now) {
+      updateData.isActive = false
+      completed = true
+    }
+  } else if (course.endDate && new Date(course.endDate) < now) {
+    updateData.isActive = false
+    completed = true
+  }
+
+  if ("status" in input && input.status === "COMPLETED") {
+    updateData.isActive = false
+    completed = true
+  }
   await client.course.update({
     where: unique,
-    data: input,
+    data: updateData,
   })
 }
 
