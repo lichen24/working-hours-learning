@@ -47,7 +47,7 @@ interface Props {
 
 export const NavbarRoutes = ({ direction = "row" }: Props) => {
   return (
-    <Flex gap={"35px"} direction={direction}>
+    <Flex gap={"30px"} direction={direction}>
       <LinkElement to={"/"} label={"Home"} />
       <LinkElement to={"/projects"} label={"Projects"} />
       <LinkElement to={"/staff"} label={"Staff"} />
