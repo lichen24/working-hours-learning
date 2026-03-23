@@ -253,23 +253,20 @@ const getProjectByUserId = async (
 const getProjectByUserIdSimplified = async (
   input: Prisma.ProjectMemberPositionWhereInput
 ) => {
-  const projects = await client.project.findMany({
-    where: {
-      endDate: null,
-      projectMembers: {
-        some: {
-          userId: input.userId,
-          leftAt: null,
+  const projects = await client.projectMemberPosition.findMany({
+    where: { userId: input.userId },
+    orderBy: { joinedAt: "desc" },
+    select: {
+      project: {
+        select: {
+          id: true,
+          name: true,
         },
       },
     },
-    select: {
-      id: true,
-      name: true,
-    },
+    distinct: ["projectId"],
     take: 3,
   })
-
   return projects
 }
 

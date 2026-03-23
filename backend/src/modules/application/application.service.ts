@@ -108,7 +108,8 @@ const getApplicationsByUserIdSimplified = async (
         },
       },
     },
-    orderBy: { priority: "asc" },
+    take: 3,
+    orderBy: { appliedAt: "desc" },
   })
 
   return applications

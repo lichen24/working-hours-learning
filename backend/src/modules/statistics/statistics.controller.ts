@@ -1,4 +1,4 @@
-import { Request, Response } from "express"
+import type { Request, Response } from "express"
 import { StatusCodes } from "http-status-codes"
 import { applicationService } from "../application/application.service"
 import { courseService } from "../course/course.service"
@@ -6,7 +6,7 @@ import { notesService } from "../note/note.service"
 import { projectService } from "../project/project.service"
 import { studentProfileService } from "../user/studentProfile/studentProfile.service"
 import { userService } from "../user/user.service"
-import { studentData } from "./statistics.types"
+import type { studentData } from "./statistics.types"
 
 // Get Admin Dashboard Data
 const getDashboardStatistics = async (_req: Request, res: Response) => {
@@ -75,9 +75,14 @@ const getResourcePageData = async (_req: Request, res: Response) => {
                 applicantId: student.student.id,
                 courseId: t.id,
               }),
-            projects: await projectService.getProjectByUserIdSimplified({
-              userId: student.student.id,
-            }),
+            projects: (
+              await projectService.getProjectByUserIdSimplified({
+                userId: student.student.id,
+              })
+            ).map((project) => ({
+              id: project.project.id,
+              name: project.project.name,
+            })),
             note: await notesService.getLatestNote({
               userTarget: student.student.id,
             }),
