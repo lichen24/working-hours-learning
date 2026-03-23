@@ -1,4 +1,4 @@
-import { Prisma } from "@prisma/client"
+import type { Prisma } from "@prisma/client"
 import { StatusCodes } from "http-status-codes"
 import { client } from "../../db/prisma"
 import { RequestError } from "../../utils/errors"
@@ -31,6 +31,16 @@ const create = async (input: Prisma.StudyTrackUncheckedCreateInput) => {
   })
 }
 
+const updateStudyTrackById = async (
+  unique: Prisma.StudyTrackWhereUniqueInput,
+  input: Prisma.StudyTrackUpdateInput
+) => {
+  await client.studyTrack.update({
+    where: unique,
+    data: input,
+  })
+}
+
 const deleteById = async (
   unique: Prisma.StudyTrackWhereUniqueInput,
   studentProfile: Prisma.StudentProfileWhereInput
@@ -57,5 +67,6 @@ export const studyTrackService = {
   getAll,
   getStudyTrackById,
   create,
+  updateStudyTrackById,
   deleteById,
 }
