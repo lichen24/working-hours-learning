@@ -45,21 +45,30 @@ export const DescriptionBox = () => {
         </Flex>
       </Flex>
 
-      <Flex justifyContent="space-between" w="100%" ml="5">
-        <Box>
-          <Text color="#8385A4">SKILLS: </Text>
-          <Text fontWeight={"semibold"} fontSize="15" textAlign={"left"} mt="1">
+      <Flex
+        justifyContent="space-between"
+        overflowX="auto"
+        w={{ base: "90%", md: "85%" }}
+        ml={{ base: 2, md: 5 }}
+      >
+        <Box w="full">
+          <Text color="#8385A4" fontSize={{ base: "sm", md: "md" }}>
+            SKILLS:
+          </Text>
+          <Flex flexWrap="wrap" gap={2} mt={1}>
             {project.skillsInProject.map((t) => (
               <Button
                 key={t.id}
                 bg="#F8F9FA"
-                borderColor={"#E9ECEF"}
-                textColor={"black"}
+                borderColor="#E9ECEF"
+                textColor="black"
+                size={{ base: "sm", md: "md" }}
+                fontSize={{ base: "xs", md: "sm" }}
               >
                 {t.name}
               </Button>
             ))}
-          </Text>
+          </Flex>
         </Box>
       </Flex>
 

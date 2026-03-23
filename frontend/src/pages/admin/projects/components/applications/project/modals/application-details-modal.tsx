@@ -1,5 +1,5 @@
 import { AdminModal } from "@/pages/admin/components/admin-modal"
-import { Application } from "@/types/application/response"
+import type { Application } from "@/types/application/response"
 import { Flex } from "@chakra-ui/react"
 import { useState } from "react"
 import { ApplicationPriorityConfig } from "../application-priority-dropdown"
@@ -75,13 +75,21 @@ export const ApplicationDetailsModal = ({ application, onClose }: Props) => {
             fontWeight="medium"
           />
 
-          <Flex w="70%" gap="0.5rem" flexDir="column" mt="1%">
+          <Flex
+            w="100%"
+            whiteSpace="nowrap"
+            gap="0.5rem"
+            flexDir="column"
+            mt="1%"
+          >
             <DetailField
               title="Skills:"
               value={application.applicant.skills
                 .map((skill) => skill.skill.name)
                 .join(", ")}
             />
+          </Flex>
+          <Flex w="70%" gap="0.5rem" flexDir="column" mt="1%">
             <DetailField
               title="Applied on:"
               value={new Date(application.appliedAt).toLocaleDateString()}
