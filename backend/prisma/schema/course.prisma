@@ -9,8 +9,6 @@ model Course {
     endDate DateTime?
 
     coursesOnStudent CoursesOnStudent[]
-    peerAssessments  PeerAssessment[]
-    selfAssessments  SelfAssessment[]
     projectWeeks     ProjectWeek[]
     playBookEntrys   PlayBookEntry[]
     projectApplications ApplicationsOnProject[]

@@ -1,34 +1,32 @@
 model Project {
-    id          String        @id @default(uuid())
-    name        String        @unique @db.VarChar(60)
-    description String        @db.VarChar(3000)
-    type        ProjectType   @default(INTERNAL)
-    status      ProjectStatus
-    isUnderNDA  Boolean
+    id           String        @id @default(uuid())
+    name         String        @unique @db.VarChar(60)
+    description  String        @db.VarChar(3000)
+    type         ProjectType   @default(INTERNAL)
+    status       ProjectStatus
+    isUnderNDA   Boolean
     projectOwner String
 
     // Dates and phases
     applicationDeadline DateTime?
-    startDate           DateTime       @db.Date
-    endDate             DateTime?      @db.Date
-    deadLine            DateTime       @db.Date
-    
+    startDate           DateTime  @db.Date
+    endDate             DateTime? @db.Date
+    deadLine            DateTime  @db.Date
+
     // Relations
     skillsInProject        SkillOnProject[]
     projectMembers         ProjectMemberPosition[]
     applications           ApplicationsOnProject[]
     languages              LanguagesOnProject[]
     openPositionsOnProject OpenPositionsOnProject[]
-    peerAssessments        PeerAssessment[]
-    selfAssessments        SelfAssessment[]
     projectWorks           ProjectWork[]
     projectWeeks           ProjectWeek[]
     UsersOnNDAProject      UsersOnNDAProject[]
     ProjectNotes           ProjectNotes[]
+    filledDocuments        FilledDocument[]
 
     @@map("projects")
 }
-
 
 enum ProjectType {
     INTERNAL
@@ -42,25 +40,28 @@ enum ProjectStatus {
 }
 
 model ProjectPhases {
-    phase String @unique
-    isActive Boolean @default(false)
+    phase     String    @unique
+    isActive  Boolean   @default(false)
     startDate DateTime
-    endDate DateTime?
+    endDate   DateTime?
 
     projectMember ProjectMemberPosition[]
+
     @@map("project_phases")
 }
 
 model ProjectMemberPosition {
-    id String @unique @default(uuid())
-    userId String
+    id        String  @unique @default(uuid())
+    userId    String
     projectId String
-    phase String?
+    phase     String?
 
-    user   User   @relation(fields: [userId], references: [id])
-    project   Project @relation(fields: [projectId], references: [id])
+    user               User                 @relation(fields: [userId], references: [id])
+    project            Project              @relation(fields: [projectId], references: [id])
     projectMemberRoles ProjectMemberRoles[]
-    projectPhase ProjectPhases? @relation(fields: [phase],references: [phase])
+    projectPhase       ProjectPhases?       @relation(fields: [phase], references: [phase])
+    assesseeOf         FilledDocument[]     @relation("assessee")
+    FilledDocuments    FilledDocument[]     @relation("FillerRelation")
 
     joinedAt DateTime  @default(now())
     leftAt   DateTime?
@@ -68,17 +69,17 @@ model ProjectMemberPosition {
     @@map("users_positions")
 }
 
-model ProjectMemberRoles{
+model ProjectMemberRoles {
     projectMemberId String
-    roleId  String
+    roleId          String
 
     projectMember ProjectMemberPosition @relation(fields: [projectMemberId], references: [id])
-    role Role @relation(fields:[roleId], references: [id])
+    role          Role                  @relation(fields: [roleId], references: [id])
 
-    startDate DateTime @default(now())
-    endDate DateTime?
+    startDate DateTime  @default(now())
+    endDate   DateTime?
 
-    @@unique([projectMemberId,roleId])
+    @@unique([projectMemberId, roleId])
     @@map("project_member_roles")
 }
 
