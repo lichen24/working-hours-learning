@@ -12,12 +12,12 @@ interface Props {
   markStudentAs: string | null
   setMarkStudentAs: (status: string | null) => void
 
-  status: StudentStatus
+  status?: StudentStatus
   courses?: string[]
   years?: string[]
   searchValue?: string
 
-  onStatusChange: (status: StudentStatus) => void
+  onStatusChange: (status?: StudentStatus) => void
   onCoursesChange: (courses: string[] | undefined) => void
   onYearsChange: (years: string[] | undefined) => void
   onSearch: (name: string | undefined) => void
@@ -77,7 +77,9 @@ export const TableControls = ({
       {studentStatusOptions.map(({ status: btnStatus, label }) => (
         <Button
           key={label}
-          onClick={() => onStatusChange(btnStatus)}
+          onClick={() =>
+            onStatusChange(status === btnStatus ? undefined : btnStatus)
+          }
           variant={status === btnStatus ? "firma.main" : "white"}
           maxW="180px"
           h="50px"
@@ -104,7 +106,7 @@ export const TableControls = ({
             items={["Graduate"]} // TODO: Add inactive and active when added to backend
             selected={markStudentAs}
             setSelected={setMarkStudentAs}
-            status={status}
+            status={status ?? StudentStatus.ACTIVE}
           />
         </Flex>
       )}

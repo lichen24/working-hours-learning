@@ -31,26 +31,30 @@ export const StudentTable = () => {
     page = 1,
     take = 10,
     name,
-    status = [StudentStatus.ACTIVE],
+    status,
     courses,
     years,
     sortBy,
     orderBy,
   } = search
 
-  // Extract single status for UI (backend accepts array)
-  const currentStatus = status[0] ?? StudentStatus.ACTIVE
+  // Extract single status for UI (backend accepts array).
+  const currentStatus = status?.[0]
+  const statusFilter =
+    status?.length && status.length > 0
+      ? status
+      : [StudentStatus.ACTIVE, StudentStatus.INACTIVE]
 
   const filter = useMemo(
     () => ({
       ...(name && { name }),
-      ...(status?.length && { status }),
+      status: statusFilter,
       ...(courses?.length && { courses }),
       ...(years?.length && { years }),
       ...(sortBy && { sortBy }),
       ...(orderBy && { orderBy }),
     }),
-    [name, status, courses, years, sortBy, orderBy]
+    [name, statusFilter, courses, years, sortBy, orderBy]
   )
 
   const { data: studentResponse } = useQuery<StudentAdminResponse>(
@@ -77,8 +81,15 @@ export const StudentTable = () => {
 
   // Navigation callbacks for filter updates
   const handleStatusChange = useCallback(
-    (newStatus: StudentStatus) => {
-      navigate({ to: ".", search: { ...search, status: [newStatus], page: 1 } })
+    (newStatus?: StudentStatus) => {
+      navigate({
+        to: ".",
+        search: {
+          ...search,
+          status: newStatus ? [newStatus] : undefined,
+          page: 1,
+        },
+      })
     },
     [navigate, search]
   )
