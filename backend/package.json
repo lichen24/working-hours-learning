@@ -9,6 +9,7 @@
     "start": "cross-env NODE_ENV=production ts-node -r tsconfig-paths/register src/index.ts",
     "test": "jest jest --verbose ./tests",
     "seed": "prisma migrate reset -f && tsx ./scripts/seeding/seed.ts",
+    "staging-seed": "prisma migrate reset -f && tsx ./scripts/seeding/staging-seed.ts",
     "varausappSeed": "tsx ./scripts/seeding/varausapp/seed.ts",
     "seed:up": "tsx ./scripts/seeding/seed.ts",
     "seed:down": "prisma migrate reset"

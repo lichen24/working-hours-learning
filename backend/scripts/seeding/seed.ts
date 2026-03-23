@@ -599,7 +599,7 @@ const phase = async () => {
     },
   })
 
-  console.log("Project phase created:")
+  console.log("Project phase created")
 }
 
 // Create open Positions
