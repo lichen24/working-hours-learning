@@ -1,8 +1,8 @@
-import { Request, Response } from "express"
+import type { Request, Response } from "express"
 import { StatusCodes } from "http-status-codes"
-import { z } from "zod"
+import type { z } from "zod"
 import { competenceTrackService } from "./competence-track.service"
-import { competenceTrackValidator } from "./competence-track.validator"
+import type { competenceTrackValidator } from "./competence-track.validator"
 
 const getAllCompetenceTracks = async (_: Request, res: Response) => {
   const competenceTracks = await competenceTrackService.getAll()
@@ -26,7 +26,7 @@ const createNewCompetenceTrack = async (req: Request, res: Response) => {
     typeof competenceTrackValidator.createCompetenceTrackValidator
   >["body"]
 
-  await competenceTrackService.create(body)
+  await competenceTrackService.createCompetenceTrack(body)
 
   res.sendStatus(StatusCodes.CREATED)
 }
@@ -40,7 +40,10 @@ const updateCompetenceTrackById = async (req: Request, res: Response) => {
     typeof competenceTrackValidator.updateCompetenceTrackValidator
   >["params"]
 
-  await competenceTrackService.update({ id: competenceTrackId }, body)
+  await competenceTrackService.updateCompetenceTrackById(
+    { id: competenceTrackId },
+    body
+  )
 
   res.sendStatus(StatusCodes.NO_CONTENT)
 }

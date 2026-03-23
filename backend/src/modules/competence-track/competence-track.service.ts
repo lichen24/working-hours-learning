@@ -1,4 +1,4 @@
-import { Prisma } from "@prisma/client"
+import type { Prisma } from "@prisma/client"
 import { PrismaClientKnownRequestError } from "@prisma/client/runtime/library"
 import { StatusCodes } from "http-status-codes"
 import { client } from "../../db/prisma"
@@ -18,8 +18,10 @@ const getById = async (unique: Prisma.CompetenceTrackWhereUniqueInput) => {
   return competenceTrack
 }
 
-const create = async (input: Prisma.CompetenceTrackCreateInput) => {
-  const existingCompetenceTrack = await client.competenceTrack.findMany({
+const createCompetenceTrack = async (
+  input: Prisma.CompetenceTrackCreateInput
+) => {
+  const existingCompetenceTrack = await client.competenceTrack.findFirst({
     where: { fullName: input.fullName, shortName: input.shortName },
   })
 
@@ -35,33 +37,14 @@ const create = async (input: Prisma.CompetenceTrackCreateInput) => {
   })
 }
 
-const update = async (
+const updateCompetenceTrackById = async (
   unique: Prisma.CompetenceTrackWhereUniqueInput,
   input: Prisma.CompetenceTrackUpdateInput
 ) => {
-  try {
-    await client.competenceTrack.update({
-      where: unique,
-      data: input,
-    })
-  } catch (error) {
-    if (error instanceof PrismaClientKnownRequestError) {
-      if (error.code == "P2002") {
-        throw new RequestError(
-          StatusCodes.BAD_REQUEST,
-          "Competence track name already in use"
-        )
-      }
-
-      if (error.code == "P2025") {
-        throw new RequestError(
-          StatusCodes.NOT_FOUND,
-          "Competence track not found"
-        )
-      }
-    }
-    throw error
-  }
+  await client.competenceTrack.update({
+    where: unique,
+    data: input,
+  })
 }
 
 const deleteById = async (
@@ -87,8 +70,8 @@ const deleteById = async (
 }
 
 export const competenceTrackService = {
-  create,
-  update,
+  createCompetenceTrack,
+  updateCompetenceTrackById,
   getAll,
   getById,
   deleteById,

@@ -2,25 +2,25 @@
 GET http://localhost:3001/api/v1/competence-track
 
 ### Get competence track by it's ID
-GET http://localhost:3001/api/v1/competence-track/deai
+GET http://localhost:3001/api/v1/competence-track/b9109ef9-1456-4214-9b11-5d6bb253f66a
 
 ### Create a new competence track
-POST http://localhost:3001/api/v1/competence-tracks
+POST http://localhost:3001/api/v1/competence-track
 Content-Type: application/json
 
 {
- "fullName": "Data Engineering and Artificial Intelligence",
- "shortName": "A"
+ "fullName": "Data AI Track",
+ "shortName": "M"
 }
 
 ### Update existing competence track by it's ID
-PUT http://localhost:3001/api/v1/competence-tracks/deai
+PUT http://localhost:3001/api/v1/competence-track/f087827d-d689-4d87-962c-221ba5147b40
 Content-Type: application/json
 
 {
-    "fullName": "Cyber security",
-    "shortName": "X"
+    "fullName": "Cyber security Track",
+    "shortName": "Z"
 }
 
 ### Delete an existing competence track
-DELETE http://localhost:3001/api/v1/competence-tracks/gait
+DELETE http://localhost:3001/api/v1/competence-track/b79b670f-6079-4634-8b73-1db044ff47a2
