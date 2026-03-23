@@ -38,7 +38,7 @@ export const ProjectPositions = ({ roles, skills }: RoleProps) => {
             name={`openPositionsOnProject.${index}.roleId`}
             control={control}
             render={({ field }) => (
-              <FormControl>
+              <FormControl isRequired={true}>
                 <FormLabel fontSize="sm">Position Name</FormLabel>
                 <Select
                   isRequired={true}
@@ -76,13 +76,12 @@ export const ProjectPositions = ({ roles, skills }: RoleProps) => {
               },
             }}
             render={({ field }) => (
-              <FormControl>
+              <FormControl isRequired={true}>
                 <FormLabel fontSize="sm">Amount</FormLabel>
                 <Input
                   min={1}
                   max={9999}
                   placeholder=""
-                  isRequired={true}
                   type="number"
                   fontSize="l"
                   value={field.value}
@@ -104,7 +103,7 @@ export const ProjectPositions = ({ roles, skills }: RoleProps) => {
             name={`openPositionsOnProject.${index}.skills`}
             control={control}
             render={({ field }) => (
-              <FormControl>
+              <FormControl isRequired={true}>
                 <FormLabel fontSize="sm">Skills on role</FormLabel>
                 <ReactSelect
                   required={true}

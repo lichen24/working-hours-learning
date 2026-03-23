@@ -67,7 +67,7 @@ export const ProjectMemberSelection = ({ roles }: RoleProps) => {
             name={`projectMembers.${index}.userId`}
             control={control}
             render={({ field }) => (
-              <FormControl>
+              <FormControl isRequired={true}>
                 <FormLabel fontSize="sm">Member Name</FormLabel>
 
                 <ReactSelect
@@ -122,7 +122,7 @@ export const ProjectMemberSelection = ({ roles }: RoleProps) => {
             name={`projectMembers.${index}.roleId`}
             control={control}
             render={({ field }) => (
-              <FormControl>
+              <FormControl isRequired={true}>
                 <FormLabel fontSize="sm">Role to be assigned</FormLabel>
                 <Select
                   isRequired={true}
