@@ -50,7 +50,7 @@ export const TableControls = ({
     isError,
     error,
   } = useQuery({
-    queryKey: ["courses"],
+    queryKey: ["courses", "all"],
     queryFn: () => courseAPI.getAll(),
   })
 
