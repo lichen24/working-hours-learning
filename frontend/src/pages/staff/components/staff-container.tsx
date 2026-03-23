@@ -18,16 +18,30 @@ interface Props {
 
 export const StaffContainer = ({ staff, nameSearchValue }: Props) => {
   const [tabIndex, setTabIndex] = useState(0)
-  const searchValue = nameSearchValue.toLowerCase()
+  const normalizedSearchValue = nameSearchValue
+    .replace(/_/g, " ")
+    .trim()
+    .toLowerCase()
+  const [firstNameSearch = "", lastNameSearch = ""] = normalizedSearchValue
+    .split(/\s+/)
+    .filter(Boolean)
 
   const sortedStaff = {
     data: staff.data.map((type) => ({
       type: type.type,
-      users: type.users.filter(
-        (user) =>
-          user.user.firstName.toLowerCase().includes(searchValue) ||
-          user.user.lastName.toLowerCase().includes(searchValue)
-      ),
+      users: type.users.filter((user) => {
+        const firstName = user.user.firstName.toLowerCase()
+        const lastName = user.user.lastName.toLowerCase()
+
+        return (
+          firstName.includes(normalizedSearchValue) ||
+          lastName.includes(normalizedSearchValue) ||
+          (firstName.includes(firstNameSearch) &&
+            lastName.includes(lastNameSearch)) ||
+          (firstName.includes(lastNameSearch) &&
+            lastName.includes(firstNameSearch))
+        )
+      }),
     })),
   }
 

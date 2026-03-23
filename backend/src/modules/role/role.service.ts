@@ -19,11 +19,13 @@ const getAllRoles = async (filterOptions?: AllPaginatedRolesFilter) => {
     types: filterOptions?.types ?? undefined,
   }
 
+  const normalizedRoleName = filter.name.replace(/_/g, " ").trim()
+
   const data = await client.role.findMany({
     where: {
       type: filter.types ? { in: filter.types } : undefined,
-      name: filter.name
-        ? { contains: filter.name, mode: Prisma.QueryMode.insensitive }
+      name: normalizedRoleName
+        ? { contains: normalizedRoleName, mode: Prisma.QueryMode.insensitive }
         : undefined,
     },
     include: {
@@ -41,8 +43,8 @@ const getAllRoles = async (filterOptions?: AllPaginatedRolesFilter) => {
   const count = await client.role.count({
     where: {
       type: filter.types ? { in: filter.types } : undefined,
-      name: filter.name
-        ? { contains: filter.name, mode: Prisma.QueryMode.insensitive }
+      name: normalizedRoleName
+        ? { contains: normalizedRoleName, mode: Prisma.QueryMode.insensitive }
         : undefined,
     },
   })

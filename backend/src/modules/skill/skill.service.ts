@@ -19,11 +19,13 @@ const getAllSkills = async (filterOptions?: AllPaginatedSkillsFilter) => {
     types: (filterOptions?.types as SkillType[]) ?? undefined,
   }
 
+  const normalizedSkillName = filter.name.replace(/_/g, " ").trim()
+
   const data = await client.skill.findMany({
     where: {
       type: filter.types ? { in: filter.types } : undefined,
-      name: filter.name
-        ? { contains: filter.name, mode: Prisma.QueryMode.insensitive }
+      name: normalizedSkillName
+        ? { contains: normalizedSkillName, mode: Prisma.QueryMode.insensitive }
         : undefined,
     },
     take,
@@ -34,7 +36,10 @@ const getAllSkills = async (filterOptions?: AllPaginatedSkillsFilter) => {
   const count = await client.skill.count({
     where: {
       type: { in: filter.types },
-      name: { contains: filter.name, mode: Prisma.QueryMode.insensitive },
+      name: {
+        contains: normalizedSkillName,
+        mode: Prisma.QueryMode.insensitive,
+      },
     },
   })
 

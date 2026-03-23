@@ -1,3 +1,7 @@
+import {
+  displaySearchValue,
+  normalizeSearchValue,
+} from "@/utils/search-value-utils"
 import { SearchIcon } from "@chakra-ui/icons"
 import {
   Circle,
@@ -25,13 +29,7 @@ export const SearchBar = ({
     setSearchValue(externalValue ?? "")
   }, [externalValue])
 
-  const onChange = (event: React.ChangeEvent<HTMLInputElement>) => {
-    const value = event.target.value
-    setSearchValue(value)
-    if (handleSearch) {
-      handleSearch(value)
-    }
-  }
+  const formattedSearchValue = displaySearchValue(searchValue)
 
   return (
     <Flex h="50px" w="200px">
@@ -43,8 +41,10 @@ export const SearchBar = ({
         </InputLeftElement>
         <Input
           type="text"
-          value={searchValue}
-          onChange={onChange}
+          value={formattedSearchValue}
+          onChange={(event) =>
+            handleSearch?.(normalizeSearchValue(event.target.value))
+          }
           bg="#FFFFFF"
           color="#747474"
           fontStyle="Poppins"
