@@ -379,6 +379,10 @@ const updateProjectById = async (req: Request, res: Response) => {
     await projectService.addStudentToProject(projectMembersMapped)
   }
 
+  if (status === "COMPLETED" && existingProject.status !== "COMPLETED") {
+    await projectService.removeAllProjectMembers(projectId)
+  }
+
   res.sendStatus(StatusCodes.NO_CONTENT)
 }
 
