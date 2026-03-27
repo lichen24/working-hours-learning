@@ -342,8 +342,8 @@ const getCountOfOpenPositions = async () => {
     select: { count: true },
   })
 
-  const countOfFilledPositions = await client.projectMemberPosition.count({
-    where: { projectPhase: { endDate: null }, leftAt: null },
+  const countOfFilledPositions = await client.projectMemberRoles.count({
+    where: { endDate: null },
   })
 
   return { totalPositions, countOfFilledPositions }
