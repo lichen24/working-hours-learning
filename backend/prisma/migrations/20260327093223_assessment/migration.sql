@@ -39,7 +39,7 @@ DROP TABLE "self_assessments";
 CREATE TABLE "documents" (
     "id" TEXT NOT NULL,
     "name" TEXT NOT NULL,
-    "semester" "Semester" NOT NULL,
+    "semester" TEXT NOT NULL,
     "type" TEXT NOT NULL,
 
     CONSTRAINT "documents_pkey" PRIMARY KEY ("id")
@@ -157,6 +157,9 @@ CREATE UNIQUE INDEX "free_word_field_itemId_key" ON "free_word_field"("itemId");
 
 -- AddForeignKey
 ALTER TABLE "documents" ADD CONSTRAINT "documents_type_fkey" FOREIGN KEY ("type") REFERENCES "document_type"("type") ON DELETE RESTRICT ON UPDATE CASCADE;
+
+-- AddForeignKey
+ALTER TABLE "documents" ADD CONSTRAINT "documents_semester_fkey" FOREIGN KEY ("semester") REFERENCES "project_phases"("phase") ON DELETE RESTRICT ON UPDATE CASCADE;
 
 -- AddForeignKey
 ALTER TABLE "filled_documents" ADD CONSTRAINT "filled_documents_documentId_fkey" FOREIGN KEY ("documentId") REFERENCES "documents"("id") ON DELETE RESTRICT ON UPDATE CASCADE;

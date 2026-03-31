@@ -46,6 +46,7 @@ model ProjectPhases {
     endDate   DateTime?
 
     projectMember ProjectMemberPosition[]
+    document      Document[]
 
     @@map("project_phases")
 }
