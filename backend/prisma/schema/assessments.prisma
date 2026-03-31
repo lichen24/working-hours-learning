@@ -1,11 +1,12 @@
 model Document {
-  id       String   @id @default(uuid())
+  id       String        @id @default(uuid())
   name     String
-  semester Semester
+  semester String
   type     String
 
   // Relations
   typeRel         DocumentType      @relation(fields: [type], references: [type])
+  phase           ProjectPhases     @relation(fields: [semester], references: [phase])
   filledDocuments FilledDocument[]
   sections        DocumentSection[]
 
