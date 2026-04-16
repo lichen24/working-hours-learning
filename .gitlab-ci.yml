@@ -24,6 +24,7 @@ build:
       - backend/node_modules/
   before_script:
     - npm ci
+    - cd frontend && npx @tanstack/router-cli generate && cd ..
     - cd backend && npx prisma generate && cd ..
   script:
     - npm run build
