@@ -2,6 +2,7 @@ import type { PaginationParams } from "@/types/pagination/request"
 import type { PaginationFilter } from "@/types/pagination/response"
 import { FormatType } from "@/types/user/enums"
 import type {
+  UserAdminCreatePayload,
   UserCreatePayload,
   UserTeacherCreatePayload,
   UserUpdatePayload,
@@ -111,7 +112,7 @@ const create = async (userData: UserCreatePayload) => {
 }
 
 // Create a new user as an admin
-const createAsAdmin = async (userData: UserCreatePayload) => {
+const createAsAdmin = async (userData: UserAdminCreatePayload) => {
   try {
     const response = await API.post<void>("/api/v1/user/admin/", userData)
     return response.data
