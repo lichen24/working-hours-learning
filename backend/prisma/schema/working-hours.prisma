@@ -1,67 +1,45 @@
-model ProjectWeek {
-    weekId        String        @unique @default(uuid())
-    student       User          @relation(fields: [userId], references: [id])
-    userId        String
-    course        Course        @relation(fields: [courseId], references: [id])
-    projects      Project       @relation(fields: [projectId], references: [id])
-    projectId     String
-    courseId      String
-    week          Int
-    createdAt     DateTime      @default(now())
-    updatedAt     DateTime      @updatedAt
-    adminsComment String?
-    accepted      Boolean       @default(false)
-    sent          Boolean       @default(false)
-    projectWorks  ProjectWork[]
+// working-hours.prisma
+// This schema references existing User model (from user.prisma) and course.prisma(if exists)
 
-    @@id([courseId, userId, weekId, projectId])
-    @@map("project_weeks")
+model WorkingHourEntries {
+  id String @id @default(uuid())
+  projectMemberId  String   // FK to ProjectMemberPosition.id (from project.prisma)
+  roleId           String   // FK to Role.id (through ProjectMemberRoles)
+  description      String
+  isRemote         Boolean
+  status           String   // References WorkingHoursStatus.status
+  week             Int
+  startTime        DateTime
+  endTime          DateTime
+  createdAt        DateTime @default(now())
+  updatedAt        DateTime @updatedAt
+  approvedAt       DateTime?
+  approverId       String?  // References User.id (approver)
+  comment          String?
+
+  // Relations
+  projectMemberRole ProjectMemberRoles @relation(fields: [projectMemberId, roleId], references: [projectMemberId, roleId])
+  statusRelation   WorkingHoursStatus    @relation(fields: [status], references: [status])
+  approver         User?                 @relation(fields: [approverId], references: [id])
+  usedEntries      UsedEntries[]
+ 
+ }
+
+model WorkingHoursStatus {
+  status     String   @id  // WAITING_FOR_APPROVAL, APPROVED, DENIED
+
 }
 
-model ProjectWork {
-    id              String      @id @default(uuid())
-    projects        Project     @relation(fields: [projectId], references: [id])
-    projectId       String
-    projectWeeks    ProjectWeek @relation(fields: [courseId, userId, weekId, projectId], references: [courseId, userId, weekId, projectId])
-    weekId          String
-    courseId        String
-    userId          String
-    workType        WorkType
-    roles           Role        @relation(fields: [roleId], references: [id])
-    roleId          String
-    workDescription String
-    startTime       DateTime
-    endTime         DateTime
-    workDuration    Int
-    adminsComment   String?
-    accepted        Boolean     @default(false)
-    sent            Boolean     @default(false)
+model UsedEntries {
+  entryId               String
+  students_on_courseId  String  // Single field matching UML
+  createdAt             DateTime @default(now())
+  updatedAt             DateTime @updatedAt
 
-    @@map("project_works")
-}
+  // Relations
+  working_hour_entry WorkingHourEntries @relation(fields: [entryId], references: [id])
+  course_student    CoursesOnStudent @relation(fields: [students_on_courseId], references: [ courseId ])
 
-enum WorkType {
-    ONSITE
-    REMOTE
-}
-
-enum Semester {
-    SPRING
-    SUMMER
-    AUTUMN
-}
-
-model PlayBookEntry {
-    id               String   @id @default(uuid())
-    semester         Semester
-    isIntern         Boolean
-    accepted         Boolean  @default(false)
-    course           Course   @relation(fields: [courseId], references: [id])
-    courseId         String
-    student          User     @relation(fields: [studentId], references: [id])
-    studentId        String
-    internshipLength Int?
-    createdAt        DateTime @default(now())
-
-    @@map("playbook_entries")
+  @@unique([entryId, students_on_courseId ])  // Fields cannot be null ,Only one per table,Now 2-field composite key
+  @@map("used_entries")
 }
