@@ -17,12 +17,18 @@ model Course {
 }
 
 model CoursesOnStudent {
-    courseId String
-    course   Course @relation(fields: [courseId], references: [id])
+  courseId       String
+  studentId      String
+  completedHours Int      @default(0)
+  surplusHours   Float?
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
 
-    studentId String
-    student   User   @relation(fields: [studentId], references: [id])
+  // Relations
+  course         Course   @relation(fields: [courseId], references: [id])
+  student        User     @relation(fields: [studentId], references: [id])
+  entries        WorkingHourEntries[]  // This connects to working hours
 
-    @@unique([courseId, studentId])
-    @@map("course_students")
+  @@unique([courseId, studentId])
+  @@map("course_students")
 }
