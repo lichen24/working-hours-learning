@@ -19,8 +19,6 @@ model Project {
     applications           ApplicationsOnProject[]
     languages              LanguagesOnProject[]
     openPositionsOnProject OpenPositionsOnProject[]
-    projectWorks           ProjectWork[]
-    projectWeeks           ProjectWeek[]
     UsersOnNDAProject      UsersOnNDAProject[]
     ProjectNotes           ProjectNotes[]
     filledDocuments        FilledDocument[]

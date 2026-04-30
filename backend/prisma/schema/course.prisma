@@ -9,8 +9,6 @@ model Course {
     endDate DateTime?
 
     coursesOnStudent CoursesOnStudent[]
-    projectWeeks     ProjectWeek[]
-    playBookEntrys   PlayBookEntry[]
     projectApplications ApplicationsOnProject[]
 
     @@map("courses")

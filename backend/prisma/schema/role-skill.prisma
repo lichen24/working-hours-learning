@@ -26,7 +26,6 @@ model Role {
 
     applications           ApplicationsOnProject[]
     openPositionsOnProject OpenPositionsOnProject[]
-    projectWork            ProjectWork[]
     rolesOnSkills          RolesOnSkills[]
     projectMemberRoles      ProjectMemberRoles[]
 

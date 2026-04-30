@@ -24,8 +24,6 @@ model User {
     positions         ProjectMemberPosition[]
     applications      ApplicationsOnProject[]
     coursesOnStudent  CoursesOnStudent[]
-    projectWeeks      ProjectWeek[]
-    playBookEntries   PlayBookEntry[]
     booking           Booking[]
     notification      Notification[]
     management        ManagementOnUser[]
