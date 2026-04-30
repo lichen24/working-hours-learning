@@ -74,6 +74,7 @@ model ProjectMemberRoles {
 
     projectMember ProjectMemberPosition @relation(fields: [projectMemberId], references: [id])
     role          Role                  @relation(fields: [roleId], references: [id])
+    hourEntries   WorkingHourEntriesRevision[]
 
     startDate DateTime  @default(now())
     endDate   DateTime?

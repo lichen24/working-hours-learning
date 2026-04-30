@@ -1,45 +1,65 @@
-// working-hours.prisma
-// This schema references existing User model (from user.prisma) and course.prisma(if exists)
-
 model WorkingHourEntries {
-  id String @id @default(uuid())
-  projectMemberId  String   // FK to ProjectMemberPosition.id (from project.prisma)
-  roleId           String   // FK to Role.id (through ProjectMemberRoles)
-  description      String
-  isRemote         Boolean
-  status           String   // References WorkingHoursStatus.status
+  id               String @id @default(uuid())
   week             Int
-  startTime        DateTime
-  endTime          DateTime
-  createdAt        DateTime @default(now())
-  updatedAt        DateTime @updatedAt
+  status           WorkingHoursStatus
+  approverId       String?
   approvedAt       DateTime?
-  approverId       String?  // References User.id (approver)
-  comment          String?
-
+  
   // Relations
-  projectMemberRole ProjectMemberRoles @relation(fields: [projectMemberId, roleId], references: [projectMemberId, roleId])
-  statusRelation   WorkingHoursStatus    @relation(fields: [status], references: [status])
   approver         User?                 @relation(fields: [approverId], references: [id])
   usedEntries      UsedEntries[]
- 
+
+  //Timestamps
+  createdAt        DateTime @default(now())
+  updatedAt        DateTime @updatedAt
+
+ @@map("working_hour_entries")
  }
 
-model WorkingHoursStatus {
-  status     String   @id  // WAITING_FOR_APPROVAL, APPROVED, DENIED
+ model WorkingHourEntriesRevision {
+  entryId          String
+  revision         Int
+  projectMemberId  String
+  roleId           String
+  description      String
+  isRemote         Boolean
+  startTime        DateTime
+  endTime          DateTime
+  commenter        String?
+  comment          String?
+
+  //Relations
+  entry WorkingHourEntries  @relation(fields: [entryId], references: [id])
+  projectMemberRole ProjectMemberRoles @relation(fields: [projectMemberId, roleId], references: [projectMemberId, roleId])
+  commenterId   User?   @relation(fields: [commenter], references: [id])
+
+  //Timestamps
+  createdAt        DateTime @default(now())
+  updatedAt        DateTime @updatedAt
+
+  @@unique([entryId, revision])
+  @@map("working_hour_entry_revision")
+ }
+
+enum WorkingHoursStatus {
+  PENDING
+  APPROVED 
+  DENIED
 
 }
 
 model UsedEntries {
   entryId               String
-  students_on_courseId  String  // Single field matching UML
-  createdAt             DateTime @default(now())
-  updatedAt             DateTime @updatedAt
+  students_on_courseId  String
 
   // Relations
   working_hour_entry WorkingHourEntries @relation(fields: [entryId], references: [id])
   course_student    CoursesOnStudent @relation(fields: [students_on_courseId], references: [ courseId ])
 
-  @@unique([entryId, students_on_courseId ])  // Fields cannot be null ,Only one per table,Now 2-field composite key
+  //Timestamps
+  createdAt             DateTime @default(now())
+  updatedAt             DateTime @updatedAt
+
+  @@unique([entryId, students_on_courseId ])
   @@map("used_entries")
 }
