@@ -10,6 +10,7 @@ model Course {
 
     coursesOnStudent CoursesOnStudent[]
     projectApplications ApplicationsOnProject[]
+    courseAllocation  WorkingHourEntries[]
 
     @@map("courses")
 }

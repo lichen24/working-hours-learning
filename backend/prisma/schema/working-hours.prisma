@@ -1,12 +1,14 @@
 model WorkingHourEntries {
   id               String @id @default(uuid())
   week             Int
+  allocation       String
   status           WorkingHoursStatus
   approverId       String?
   approvedAt       DateTime?
   
   // Relations
-  approver         User?                 @relation(fields: [approverId], references: [id])
+  approver         User?      @relation(fields: [approverId], references: [id])
+  allocatedCourse  Course     @relation(fields: [allocation], references: [id])
   usedEntries      UsedEntries[]
 
   //Timestamps
