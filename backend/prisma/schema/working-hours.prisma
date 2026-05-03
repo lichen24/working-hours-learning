@@ -52,16 +52,16 @@ enum WorkingHoursStatus {
 
 model UsedEntries {
   entryId               String
-  students_on_courseId  String
+  studentsOnCourseId  String
 
   // Relations
-  working_hour_entry WorkingHourEntries @relation(fields: [entryId], references: [id])
-  course_student    CoursesOnStudent @relation(fields: [students_on_courseId], references: [ courseId ])
+  workingHourEntry WorkingHourEntries @relation(fields: [entryId], references: [id])
+  courseStudent    CoursesOnStudent @relation(fields: [studentsOnCourseId], references: [ courseId ])
 
   //Timestamps
   createdAt             DateTime @default(now())
   updatedAt             DateTime @updatedAt
 
-  @@unique([entryId, students_on_courseId ])
+  @@unique([entryId, studentsOnCourseId ])
   @@map("used_entries")
 }
