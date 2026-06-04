@@ -1,67 +1,107 @@
 model WorkingHourEntries {
-  id               String @id @default(uuid())
+  id               String              @id @default(uuid())
   week             Int
-  allocation       String
+
+  // Better naming than "allocation"
+  courseId         String
+
   status           WorkingHoursStatus
+
   approverId       String?
   approvedAt       DateTime?
-  
+
   // Relations
-  approver         User?      @relation(fields: [approverId], references: [id])
-  allocatedCourse  Course     @relation(fields: [allocation], references: [id])
+
+  // Course allocation
+  allocatedCourse  Course
+    @relation(fields: [courseId], references: [id])
+
+  // Approver
+  approver         User?
+    @relation("ApproverEntries", fields: [approverId], references: [id])
+
+  // Used entries
   usedEntries      UsedEntries[]
 
-  //Timestamps
+  // Revisions
+  revisions        WorkingHourEntriesRevision[]
+
+  // Timestamps
   createdAt        DateTime @default(now())
   updatedAt        DateTime @updatedAt
 
- @@map("working_hour_entries")
- }
-
- model WorkingHourEntriesRevision {
-  entryId          String
-  revision         Int
-  projectMemberId  String
-  roleId           String
-  description      String
-  isRemote         Boolean
-  startTime        DateTime
-  endTime          DateTime
-  commenter        String?
-  comment          String?
-
-  //Relations
-  entry WorkingHourEntries  @relation(fields: [entryId], references: [id])
-  projectMemberRole ProjectMemberRoles @relation(fields: [projectMemberId, roleId], references: [projectMemberId, roleId])
-  commenterId   User?   @relation(fields: [commenter], references: [id])
-
-  //Timestamps
-  createdAt        DateTime @default(now())
-  updatedAt        DateTime @updatedAt
-
-  @@unique([entryId, revision])
-  @@map("working_hour_entry_revision")
- }
-
-enum WorkingHoursStatus {
-  PENDING
-  APPROVED 
-  DENIED
-
+  @@map("working_hour_entries")
 }
 
-model UsedEntries {
-  entryId               String
-  studentsOnCourseId  String
+
+
+model WorkingHourEntriesRevision {
+  entryId          String
+  revision         Int
+
+  projectMemberId  String
+  roleId           String
+
+  description      String
+  isRemote         Boolean
+
+  startTime        DateTime
+  endTime          DateTime
+
+  comment          String?
+
+  commenterId      String?
 
   // Relations
-  workingHourEntry WorkingHourEntries @relation(fields: [entryId], references: [id])
-  courseStudent    CoursesOnStudent @relation(fields: [studentsOnCourseId], references: [ courseId ])
 
-  //Timestamps
+  entry WorkingHourEntries
+    @relation(fields: [entryId], references: [id])
+
+  projectMemberRole ProjectMemberRoles
+    @relation(
+      fields: [projectMemberId, roleId],
+      references: [projectMemberId, roleId]
+    )
+
+  commenter User?
+    @relation("RevisionCommenter", fields: [commenterId], references: [id])
+
+  // Timestamps
+  createdAt        DateTime @default(now())
+  updatedAt        DateTime @updatedAt
+
+  @@id([entryId, revision])
+
+  @@map("working_hour_entry_revision")
+}
+
+
+
+model UsedEntries {
+  entryId              String
+  studentsOnCourseId   String
+
+  // Relations
+
+  workingHourEntry WorkingHourEntries
+    @relation(fields: [entryId], references: [id])
+
+  courseStudent CoursesOnStudent
+    @relation(fields: [studentsOnCourseId], references: [id])
+
+  // Timestamps
   createdAt             DateTime @default(now())
   updatedAt             DateTime @updatedAt
 
-  @@unique([entryId, studentsOnCourseId ])
+  @@id([entryId, studentsOnCourseId])
+
   @@map("used_entries")
+}
+
+
+
+enum WorkingHoursStatus {
+  PENDING
+  APPROVED
+  RESUBMITTED
 }

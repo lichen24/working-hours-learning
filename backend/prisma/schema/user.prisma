@@ -30,6 +30,14 @@ model User {
     usersOnNDAProject UsersOnNDAProject[]
     refreshToken      RefreshToken[]
 
+    // Admin approvals
+    approvedEntries WorkingHourEntries[]
+      @relation("ApproverEntries")
+
+    // Revision comments
+    revisionComments WorkingHourEntriesRevision[]
+      @relation("RevisionCommenter")
+
     userSettings UserSettings?
 
     @@id(id)
