@@ -1,35 +1,35 @@
 model Course {
-    id   String @id @default(uuid())
-    name String @unique
+  id   String @id @default(uuid())
+  name String @unique
 
-    isActive      Boolean
-    priorityIndex Int?    
-    requiredHours Int
-    startDate DateTime?
-    endDate DateTime?
+  isActive      Boolean
+  priorityIndex Int?
+  requiredHours Int
+  startDate     DateTime?
+  endDate       DateTime?
 
-    coursesOnStudent CoursesOnStudent[]
-    projectApplications ApplicationsOnProject[]
-    courseAllocation  WorkingHourEntries[]
+  coursesOnStudent    CoursesOnStudent[]
+  projectApplications ApplicationsOnProject[]
+  courseAllocation    WorkingHourEntries[]
 
-    @@map("courses")
+  @@map("courses")
 }
 
 model CoursesOnStudent {
   courseId       String
   studentId      String
-  completedHours Int      @default(0)
+  completedHours Int    @default(0)
   surplusHours   Float?
 
   // Relations
-  course         Course   @relation(fields: [courseId], references: [id])
-  student        User     @relation(fields: [studentId], references: [id])
-  entries        WorkingHourEntries[]
+  course      Course        @relation(fields: [courseId], references: [id])
+  student     User          @relation(fields: [studentId], references: [id])
+  usedEntries UsedEntries[]
 
   //Timestamps
-  createdAt      DateTime @default(now())
-  updatedAt      DateTime @updatedAt
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
 
-  @@unique([courseId, studentId])
+  @@id([courseId, studentId])
   @@map("course_students")
 }

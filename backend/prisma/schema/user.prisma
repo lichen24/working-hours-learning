@@ -1,153 +1,151 @@
 model User {
-    // Basic info
-    id        String @unique
-    firstName String
-    lastName  String
+  // Basic info
+  id        String @unique
+  firstName String
+  lastName  String
 
-    // Socials
-    discordUsername String?
-    linkedInLink    String?
+  // Socials
+  discordUsername String?
+  linkedInLink    String?
 
-    // Misc
-    bio         String? @db.VarChar(2500)
-    isAvailable Boolean @default(false)
+  // Misc
+  bio         String? @db.VarChar(2500)
+  isAvailable Boolean @default(false)
 
-    updatedAt DateTime @updatedAt
+  updatedAt DateTime @updatedAt
 
-    // Student profile
-    studentProfile StudentProfile? @relation()
+  // Student profile
+  studentProfile StudentProfile? @relation()
 
-    // Relations
-    account           Account                 @relation(fields: [id], references: [id])
-    skills            SkillsOnUser[]
-    roles             RolesOnUser[]
-    positions         ProjectMemberPosition[]
-    applications      ApplicationsOnProject[]
-    coursesOnStudent  CoursesOnStudent[]
-    booking           Booking[]
-    notification      Notification[]
-    management        ManagementOnUser[]
-    usersOnNDAProject UsersOnNDAProject[]
-    refreshToken      RefreshToken[]
+  // Relations
+  account           Account                 @relation(fields: [id], references: [id])
+  skills            SkillsOnUser[]
+  roles             RolesOnUser[]
+  positions         ProjectMemberPosition[]
+  applications      ApplicationsOnProject[]
+  coursesOnStudent  CoursesOnStudent[]
+  booking           Booking[]
+  notification      Notification[]
+  management        ManagementOnUser[]
+  usersOnNDAProject UsersOnNDAProject[]
+  refreshToken      RefreshToken[]
 
-    // Admin approvals
-    approvedEntries WorkingHourEntries[]
-      @relation("ApproverEntries")
+  // Working hours
+  approvedEntries WorkingHourEntries[] @relation("ApproverEntries")
 
-    // Revision comments
-    revisionComments WorkingHourEntriesRevision[]
-      @relation("RevisionCommenter")
+  // Revision comments
+  revisionComments WorkingHourEntriesRevision[] @relation("RevisionCommenter")
 
-    userSettings UserSettings?
+  userSettings UserSettings?
 
-    @@id(id)
-    @@map("users")
+  @@id(id)
+  @@map("users")
 }
 
 model AccountConfirmationToken {
-    token String                       @id
-    type  AccountConfirmationTokenType
+  token String                       @id
+  type  AccountConfirmationTokenType
 
-    accountId String
-    account   Account @relation(fields: [accountId], references: [id])
+  accountId String
+  account   Account @relation(fields: [accountId], references: [id])
 
-    createdAt DateTime  @default(now())
-    expiredAt DateTime?
+  createdAt DateTime  @default(now())
+  expiredAt DateTime?
 
-    @@map("user_confirmation_tokens")
+  @@map("user_confirmation_tokens")
 }
 
 enum AccountConfirmationTokenType {
-    FORGOT_PASSWORD
-    EMAIL_CONFIRMATION
+  FORGOT_PASSWORD
+  EMAIL_CONFIRMATION
 }
 
 model Account {
-    id       String @id @default(uuid())
-    username String @unique @db.VarChar(50)
-    password String
+  id       String @id @default(uuid())
+  username String @unique @db.VarChar(50)
+  password String
 
-    // Email confirmation
-    isEmailConfirmed Boolean   @default(false)
-    privilege        Privilege @default(STUDENT)
-    lastLogin        DateTime? 
+  // Email confirmation
+  isEmailConfirmed Boolean   @default(false)
+  privilege        Privilege @default(STUDENT)
+  lastLogin        DateTime?
 
-    updatedAt DateTime @updatedAt
-    createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  createdAt DateTime @default(now())
 
-    // Relations
-    AccountConfirmationToken AccountConfirmationToken[]
-    sudo                     Sudo?                      @relation()
-    user                     User?                      @relation()
-    targetUsername           Note[]                     @relation("targetUsername")
-    writerUsername           Note[]                     @relation("writerUsername")
-    Note                     Note[]
+  // Relations
+  AccountConfirmationToken AccountConfirmationToken[]
+  sudo                     Sudo?                      @relation()
+  user                     User?                      @relation()
+  targetUsername           Note[]                     @relation("targetUsername")
+  writerUsername           Note[]                     @relation("writerUsername")
+  Note                     Note[]
 }
 
 model Sudo {
-    id        String
-   
-    account Account @relation(fields: [id], references: [id])
+  id String
 
-    @@unique([id])
+  account Account @relation(fields: [id], references: [id])
+
+  @@unique([id])
 }
 
 model Note {
-    id             String  @id @default(uuid())
-    userTarget     String
-    userWriter     String
-    targetUsername Account @relation(name: "targetUsername", fields: [userTarget], references: [id])
-    writerUsername Account @relation(name: "writerUsername", fields: [userWriter], references: [id])
+  id             String  @id @default(uuid())
+  userTarget     String
+  userWriter     String
+  targetUsername Account @relation(name: "targetUsername", fields: [userTarget], references: [id])
+  writerUsername Account @relation(name: "writerUsername", fields: [userWriter], references: [id])
 
-    note String
+  note String
 
-    updatedAt DateTime @updatedAt
-    createdAt DateTime @default(now())
-    Account   Account? @relation(fields: [accountId], references: [id])
-    accountId String?
+  updatedAt DateTime @updatedAt
+  createdAt DateTime @default(now())
+  Account   Account? @relation(fields: [accountId], references: [id])
+  accountId String?
 }
 
 model StudentProfile {
-    id   String @id @default(uuid())
-    user User   @relation(fields: [id], references: [id])
+  id   String @id @default(uuid())
+  user User   @relation(fields: [id], references: [id])
 
-    graduationDate DateTime?
-    enrollmentYear Int
-    studentId      String
+  graduationDate DateTime?
+  enrollmentYear Int
+  studentId      String
 
-    studyTrackId String?
-    studyTrack   StudyTrack? @relation(fields: [studyTrackId], references: [id])
+  studyTrackId String?
+  studyTrack   StudyTrack? @relation(fields: [studyTrackId], references: [id])
 
-    competenceTrack   CompetenceTrack? @relation(fields: [competenceTrackId], references: [id])
-    competenceTrackId String?
+  competenceTrack   CompetenceTrack? @relation(fields: [competenceTrackId], references: [id])
+  competenceTrackId String?
 
-    @@map("student_profiles")
+  @@map("student_profiles")
 }
 
 model StudyTrack {
-    id             String           @id @default(uuid())
-    fullName       String
-    shortName      String           @unique
-    studentProfile StudentProfile[]
+  id             String           @id @default(uuid())
+  fullName       String
+  shortName      String           @unique
+  studentProfile StudentProfile[]
 
-    @@map("study_tracks")
+  @@map("study_tracks")
 }
 
 model CompetenceTrack {
-    id             String           @id @default(uuid())
-    fullName       String           @unique
-    shortName      String           @unique
-    studentProfile StudentProfile[]
+  id             String           @id @default(uuid())
+  fullName       String           @unique
+  shortName      String           @unique
+  studentProfile StudentProfile[]
 
-    @@map("competence_tracks")
+  @@map("competence_tracks")
 }
 
 enum Privilege {
-    ADMIN
-    STUDENT
-    SOME
-    QA
-    SM
-    TEACHER
-    SUPERADMIN
+  ADMIN
+  STUDENT
+  SOME
+  QA
+  SM
+  TEACHER
+  SUPERADMIN
 }

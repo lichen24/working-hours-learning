@@ -1,102 +1,100 @@
 model Skill {
-    id   String    @id @default(uuid())
-    name String    @db.VarChar(50)
-    type SkillType
+  id   String    @id @default(uuid())
+  name String    @db.VarChar(50)
+  type SkillType
 
-    rolesOnSkills          RolesOnSkills[]
-    users                  SkillsOnUser[]
-    projects               SkillOnProject[]
-    SkillsOnOpenPositions  SkillsOnOpenPositions[]
+  rolesOnSkills         RolesOnSkills[]
+  users                 SkillsOnUser[]
+  projects              SkillOnProject[]
+  SkillsOnOpenPositions SkillsOnOpenPositions[]
 
-    @@map("skills")
+  @@map("skills")
 }
 
 enum SkillType {
-    TECHNOLOGY
-    SOFTSKILL
+  TECHNOLOGY
+  SOFTSKILL
 }
 
 model Role {
-    id   String   @id @default(uuid())
-    name String   @db.VarChar(50)
-    type String
-    
-    roleType RoleType  @relation(fields: [type], references: [name])
-    users RolesOnUser[] @relation("roles")
+  id   String @id @default(uuid())
+  name String @db.VarChar(50)
+  type String
 
-    applications           ApplicationsOnProject[]
-    openPositionsOnProject OpenPositionsOnProject[]
-    rolesOnSkills          RolesOnSkills[]
-    projectMemberRoles      ProjectMemberRoles[]
+  roleType RoleType      @relation(fields: [type], references: [name])
+  users    RolesOnUser[] @relation("roles")
 
-    @@map("roles")
+  applications           ApplicationsOnProject[]
+  openPositionsOnProject OpenPositionsOnProject[]
+  rolesOnSkills          RolesOnSkills[]
+  projectMemberRoles     ProjectMemberRoles[]
+
+  @@map("roles")
 }
 
 model RoleType {
-    name    String  @id
-    createdAt DateTime @default(now())
-    updatedAt   DateTime @updatedAt
+  name      String   @id
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
 
-    role Role[]
+  role Role[]
 
-    @@map("role_type")
+  @@map("role_type")
 }
 
-
-
 model RolesOnSkills {
-    skillId String
-    skill   Skill  @relation(fields: [skillId], references: [id], onDelete: Cascade)
+  skillId String
+  skill   Skill  @relation(fields: [skillId], references: [id], onDelete: Cascade)
 
-    roleId String
-    role   Role   @relation(fields: [roleId], references: [id])
+  roleId String
+  role   Role   @relation(fields: [roleId], references: [id])
 
-    @@id([skillId, roleId])
-    @@map("skills_roles")
+  @@id([skillId, roleId])
+  @@map("skills_roles")
 }
 
 model SkillsOnUser {
-    user   User   @relation(fields: [userId], references: [id])
-    userId String
+  user   User   @relation(fields: [userId], references: [id])
+  userId String
 
-    skill   Skill  @relation(fields: [skillId], references: [id], onDelete: Cascade)
-    skillId String
+  skill   Skill  @relation(fields: [skillId], references: [id], onDelete: Cascade)
+  skillId String
 
-    wantToLearn Boolean
+  wantToLearn Boolean
 
-    @@id([userId, skillId])
-    @@map("users_skills")
+  @@id([userId, skillId])
+  @@map("users_skills")
 }
 
 model SkillsOnOpenPositions {
-    openPositionsOnProject   OpenPositionsOnProject @relation(fields: [openPositionsOnProjectId], references: [id])
-    openPositionsOnProjectId String
-    skill                    Skill                  @relation(fields: [skillId], references: [id])
-    skillId                  String
+  openPositionsOnProject   OpenPositionsOnProject @relation(fields: [openPositionsOnProjectId], references: [id])
+  openPositionsOnProjectId String
+  skill                    Skill                  @relation(fields: [skillId], references: [id])
+  skillId                  String
 
-    @@unique([openPositionsOnProjectId, skillId])
+  @@unique([openPositionsOnProjectId, skillId])
 }
 
 model SkillOnProject {
-    skill   Skill  @relation(fields: [skillId], references: [id], onDelete: Cascade)
-    skillId String
+  skill   Skill  @relation(fields: [skillId], references: [id], onDelete: Cascade)
+  skillId String
 
-    project   Project @relation(fields: [projectId], references: [id])
-    projectId String
+  project   Project @relation(fields: [projectId], references: [id])
+  projectId String
 
-    @@unique([skillId, projectId])
-    @@map("project_skills")
+  @@unique([skillId, projectId])
+  @@map("project_skills")
 }
 
 model RolesOnUser {
-    user   User   @relation(fields: [userId], references: [id])
-    userId String
+  user   User   @relation(fields: [userId], references: [id])
+  userId String
 
-    role   Role   @relation("roles", fields: [roleId], references: [id])
-    roleId String
+  role   Role   @relation("roles", fields: [roleId], references: [id])
+  roleId String
 
-    isInterested Boolean
+  isInterested Boolean
 
-    @@id([userId, roleId])
-    @@map("users_roles")
+  @@id([userId, roleId])
+  @@map("users_roles")
 }

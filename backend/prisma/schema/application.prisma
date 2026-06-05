@@ -1,41 +1,41 @@
 model OpenPositionsOnProject {
-    id    String @id @default(uuid())
-    count Int    @db.SmallInt
+  id    String @id @default(uuid())
+  count Int    @db.SmallInt
 
-    projectId String
-    roleId    String
+  projectId String
+  roleId    String
 
-    project               Project                 @relation(fields: [projectId], references: [id])
-    role                  Role                    @relation(fields: [roleId], references: [id])
-    skillsOnOpenPositions SkillsOnOpenPositions[]
+  project               Project                 @relation(fields: [projectId], references: [id])
+  role                  Role                    @relation(fields: [roleId], references: [id])
+  skillsOnOpenPositions SkillsOnOpenPositions[]
 
-    @@unique([projectId, roleId])
-    @@map("project_open_positions")
+  @@unique([projectId, roleId])
+  @@map("project_open_positions")
 }
 
 enum ApplicationStatus {
-    OPEN
-    REJECTED
-    ACCEPTED
+  OPEN
+  REJECTED
+  ACCEPTED
 }
 
 model ApplicationsOnProject {
-    id       String            @id @default(uuid())
-    priority Int               @db.SmallInt
-    body     String
-    status   ApplicationStatus @default(OPEN)
+  id       String            @id @default(uuid())
+  priority Int               @db.SmallInt
+  body     String
+  status   ApplicationStatus @default(OPEN)
 
-    appliedAt DateTime @default(now())
+  appliedAt DateTime @default(now())
 
-    applicantId String
-    projectId   String
-    roleId      String
-    courseId    String
+  applicantId String
+  projectId   String
+  roleId      String
+  courseId    String
 
-    applicant User    @relation(fields: [applicantId], references: [id])
-    project   Project @relation(fields: [projectId], references: [id])
-    role      Role    @relation(fields: [roleId], references: [id])
-    course    Course  @relation(fields: [courseId], references: [id])
+  applicant User    @relation(fields: [applicantId], references: [id])
+  project   Project @relation(fields: [projectId], references: [id])
+  role      Role    @relation(fields: [roleId], references: [id])
+  course    Course  @relation(fields: [courseId], references: [id])
 
-    @@map("projects_applications")
+  @@map("projects_applications")
 }

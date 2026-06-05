@@ -1,47 +1,47 @@
 model UserSettings {
-    id String @id @default(uuid())
+  id String @id @default(uuid())
 
-    user   User   @relation(fields: [userId], references: [id])
-    userId String @unique
+  user   User   @relation(fields: [userId], references: [id])
+  userId String @unique
 
-    userNotificationSettingsId String
+  userNotificationSettingsId String
 
-    userMiscellaneousSettings UserMiscellaneousSettings?
-    userNotificationSettings  UserNotificationSettings?
+  userMiscellaneousSettings UserMiscellaneousSettings?
+  userNotificationSettings  UserNotificationSettings?
 
-    @@map("user_settings")
+  @@map("user_settings")
 }
 
 model UserMiscellaneousSettings {
-    id String @id @default(uuid())
+  id String @id @default(uuid())
 
-    isAvailableForProject Boolean @default(false)
+  isAvailableForProject Boolean @default(false)
 
-    userSettings   UserSettings @relation(fields: [userSettingsId], references: [id])
-    userSettingsId String       @unique
+  userSettings   UserSettings @relation(fields: [userSettingsId], references: [id])
+  userSettingsId String       @unique
 
-    @@map("user_miscellaneous_settings")
+  @@map("user_miscellaneous_settings")
 }
 
 model UserNotificationSettings {
-    id String @id @default(uuid())
+  id String @id @default(uuid())
 
-    userNotificationEventSettings UserNotificationEventSettings?
+  userNotificationEventSettings UserNotificationEventSettings?
 
-    userSettings   UserSettings @relation(fields: [userSettingsId], references: [id])
-    userSettingsId String       @unique
+  userSettings   UserSettings @relation(fields: [userSettingsId], references: [id])
+  userSettingsId String       @unique
 
-    @@map("user_notification_settings")
+  @@map("user_notification_settings")
 }
 
 model UserNotificationEventSettings {
-    id String @id @default(uuid())
+  id String @id @default(uuid())
 
-    // This needs to be more proad than just one boolean value
-    isEnabled Boolean @default(false)
+  // This needs to be more proad than just one boolean value
+  isEnabled Boolean @default(false)
 
-    userNotificationSettings   UserNotificationSettings? @relation(fields: [userNotificationSettingsId], references: [id])
-    userNotificationSettingsId String                    @unique
+  userNotificationSettings   UserNotificationSettings? @relation(fields: [userNotificationSettingsId], references: [id])
+  userNotificationSettingsId String                    @unique
 
-    @@map("user_notification_event_settings")
+  @@map("user_notification_event_settings")
 }
